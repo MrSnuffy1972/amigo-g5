@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (916080 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 242 raw-word lines |
-| Functions named and described | pass, 196 of 196 named (11 author symbols), 196 of 196 described (16 by rule, 167 by the local model) |
+| Functions named and described | pass, 199 of 199 named (11 author symbols), 199 of 199 described (16 by rule, 169 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3135 of 3135 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 326122 bytes, 98 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6554 of 6575 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 326122 bytes, 101 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 7793 of 7814 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 28817 |
-| code | 25964 |
-| data | 344442 |
-| padding | 1785 |
+| code | 27344 |
+| data | 343063 |
+| padding | 1784 |
 | unused | 515072 |
 
 ## Code units
@@ -30,10 +30,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Helter Skelter (1990)(Audiogenic)[cr SKR][a].adf:Type | 2 | 434 | 12 |
 | Helter Skelter (1990)(Audiogenic)[cr SKR][a].adf:hs | 1 | 205 | 12 |
 | Helter Skelter (1990)(Audiogenic)[cr SKR][a].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3103 | 65 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3106 | 65 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 143 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
-| Helter Skelter (1990)(Audiogenic)[cr SKR][a].adf:hs.img (raw code file, load address unknown) | 1 | 3650 | 98 |
+| Helter Skelter (1990)(Audiogenic)[cr SKR][a].adf:hs.img (raw code file, load address unknown) | 1 | 4033 | 101 |
 
 ## Cases handled
 
@@ -221,7 +221,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_pointer_value`: Selects a word from one of two memory locations based on a condition and stores it in a global variable.
 - `frag_movea_lea_bra`: Short code fragment that copies a fixed memory address to a0, then loads the address of the memory at an offset from a0 into a0, then jumps to another point in the code.
 - `validate_and_process_input`: Reads input values from a buffer, performs comparisons with thresholds, updates pointers in a structure, and returns a validation result based on comparison outcomes.
+- `update_object_state`: Updates object position and state variables, processes collision data, and manages object lifecycle including counter updates and pointer adjustments.
+- `update_collision_values`: Processes word values from a structure, performs arithmetic operations including additions and subtractions, applies lookup table transformations based on results, and compares a value against a threshold before updating a global variable.
 - `process_and_validate_input`: Processes input values from a buffer, performs arithmetic operations and comparisons with thresholds, updates pointers in a structure, and returns a validation result based on the processing outcome.
+- `adjust_and_process_position`: Clears a global variable, initializes a counter, processes position data, and adjusts values based on comparison results with a fixed threshold.
 - `update_and_process_positions`: Updates position values in a structure by negating longword values at specific offsets, increments a counter, and calls other routines to process and validate position data based on conditional checks.
 - `update_position_values_2`: Reads word values from a structure at offsets 2 and 6, performs arithmetic operations with data from memory locations, updates the structure values, and compares them with input values to return a result.
 - `process_and_insert_elements`: Processes word values to calculate offsets into memory tables, checks bits in memory locations, and inserts elements into lists with specific flags and values based on conditions.

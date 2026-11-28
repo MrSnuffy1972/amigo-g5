@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (901184 top-level bytes in 49 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
 | Functions named and described | pass, 96 of 96 named (0 author symbols), 96 of 96 described (31 by rule, 63 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3696 of 3696 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 3702 of 3702 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 35672 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 8185 of 8185 instructions identical in start and length, 0 mismatches |
 
@@ -18,16 +18,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 287662 |
-| code | 38360 |
-| data | 169556 |
-| padding | 10342 |
+| code | 38554 |
+| data | 169360 |
+| padding | 10344 |
 | unused | 395264 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Galaxy '89 (1989)(Kingsoft)[cr Powerdrive].adf:type | 2 | 363 | 12 |
+| Galaxy '89 (1989)(Kingsoft)[cr Powerdrive].adf:type | 2 | 434 | 12 |
 | Galaxy '89 (1989)(Kingsoft)[cr Powerdrive].adf:galaxy89 | 3 | 7664 | 81 |
 | Galaxy '89 (1989)(Kingsoft)[cr Powerdrive].adf:bootblock | 1 | 157 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |

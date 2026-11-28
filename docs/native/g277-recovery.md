@@ -89,7 +89,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `verify_memory_content`: Compares the contents of a memory location against a specific constant value before branching.
 - `get_global_pointer_value`: Returns a value from a global variable or zero if the value matches a register.
 - `return_immediately_2`: The routine returns immediately without any side effects.
-- `install_exception_handlers`: Obtains a base address from another routine and caches it in a global variable.
+- `build_dos_vector_stub_table`: Allocates a block of memory via a library, stores the pointer in a global variable, and populates the block with a series of two-word entries consisting of a constant and a function pointer.
 - `copy_and_execute_code_block`: Copies a block of code, modifies certain bytes, calls a routine via a pointer, and then executes a routine if a certain condition is met.
 - `call_indirect_through_pointer`: The routine loads a pointer from a register and calls the routine pointed to by that pointer before returning.
 - `tiny_moveq_move_rts`: Small routine of 3 instructions that loads 0 into d0, then copies d0 to d1, then returns.
@@ -99,7 +99,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `allocate_string_metadata`: Parses a string to determine its length and then allocates enough memory to store the string and its associated metadata.
 - `check_list_integrity`: Evaluates a return value from a routine and exits if it does not equal a specific error code.
 - `return_immediately_3`: The routine performs no operations and returns.
-- `traverse_pointer_chain`: Uses a register as an index into a table, then repeatedly follows a chain of pointers until a null pointer is encountered.
+- `walk_linked_list_via_d1_index`: Saves a2, indexes a table by d1 shifted left twice, follows the pointer chain calling a subroutine until a null pointer, then returns the last value in d0 and d1.
 - `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
 - `tiny_moveq_rts_2`: Small routine of 2 instructions that loads 1 into d0, then returns.
 - `construct_path_string`: Calculates the length of a string from a global pointer and allocates a new string structure.
@@ -108,7 +108,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_size_bounds`: Calculates a difference between two values in a table and updates a global variable if the difference is less than or equal to a certain value.
 - `update_table_entry`: Updates an entry in a table at an offset calculated from a global variable and calls an indirect function pointer.
 - `traverse_linked_list`: Recursively traverses a structure if a certain condition is met and certain memory or register values are non-zero.
-- `conditional_recursive_call`: Checks if a value in a register is non-zero and, if so, calls another routine before returning.
+- `dispatch_sound_by_index_or_return_zero`: If d1 is zero returns zero in d0 and d1; otherwise scales d1 by four, loads the longword at that offset into d0, calls the sound routine, then returns one in d0 and d1.
 - `update_table_value`: Checks a global value against a limit and, depending on a flag, increments or decrements a value in a table or stores a new value.
 - `initialize_memory_block`: Writes a series of constant values, including zeros and certain constants, into a memory block pointed to by a register.
 - `loop_until_flag_set`: If the input value in d1 is non-zero, it loops while calling another routine and waiting for a global variable's least significant bit to toggle.
@@ -126,21 +126,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_string_content`: Checks if the first character of a string at a pointer location is a null terminator.
 - `store_register_to_global_5`: Stores the value held in a register into a global variable.
 - `append_string_to_buffer`: Copies a null-terminated string into a buffer and updates the buffer's end pointer and length-related metadata or or size-related fields.
-- `copy_string_to_buffer`: Sets certain structure fields and copies a null-terminated string from a global pointer to a buffer, advancing the source pointer.
+- `setup_io_request_and_copy_name`: Stores d0 and fixed command words into the a2 request block, computes a length from d0, then copies a null-terminated string from the pointer at 48(a3) into 8(a2) and advances that pointer.
 - `return_constant_value`: Returns a constant value of all ones.
-- `ensure_path_separator`: Copies a string to a buffer, adds a slash if a slash is not present, and then appends a second string to the same buffer.
+- `concatenate_paths_with_separator`: Stores a null terminator at the destination buffer, then copies characters from the first source pointer until the terminator, inserting a slash if the last copied character is not a slash, and finally copies characters from the second source pointer until its terminator.
 - `update_string_buffer_metadata`: Calculates string lengths, clears trailing bytes in a buffer, and copies string data to a new location.
 - `update_string_and_copy`: If a return value is non-zero, it writes that value to a global array, modifies nearby array elements, and copies a string from a source address to a destination address.
 - `return_immediately_6`: This routine returns without performing any observable work on memory or I/O.
-- `check_string_for_colon_and_call`: If a certain global flag is set, it scans a null-terminated string in a0 for a colon character, calling another routine when the colon is absent, and then calls another routine unconditionally.
+- `scan_string_for_colon_then_call`: Reads a flag from a global variable and, when it is non-zero, scans the zero-terminated string in a0 one byte at a time, jumping past the loop when a colon is found.
 - `scan_string_for_terminator`: iterates through a null-terminated string and stops if a colon character is encountered.
-- `call_other_routine_chain`: The routine calls another routine, passes its return value to another routine, then calls another routine and returns.
+- `build_and_register_resource_entry`: Scales d1 by four into a3, allocates a 1005-byte block at offset 52, then passes the block, d3 and the block pointer through three helper calls before restoring d3 and a3.
 - `compare_input_to_constant`: Loads an input value from a register and compares it with a constant.
 - `store_task_reference`: Calls a routine through a pointer stored in a global variable and, if a register value is zero or a table entry is negative, stores the register value into a field of the returned structure.
 - `get_global_address`: Returns the address of a global variable.
 - `find_string_end`: Iterates through a string starting from a calculated offset until a null terminator or a forward slash character is found, then terminates the string at that position.
 - `tiny_clr_move_rts`: Small routine of 3 instructions that clears (a0), then copies d0 to d1, then returns.
-- `copy_string_from_table`: Copies a null-terminated string from a table entry selected by an index in a register to a destination buffer, using a register-based length limit.
+- `copy_string_from_d1_offset_to_d2`: Selects a string from a fixed table or from an offset based on d1, then copies bytes into the buffer at a0 until a null byte or d3 count expires, returning status in d0 and d1.
 - `copy_string_with_limit`: If a global pointer or value is valid, it copies a string from a global address to a destination address until a null terminator or a certain count is reached.
 - `pass_through_register`: This routine copies the value from a register directly into the return register.
 - `loop_until_flag_set_2`: Executes a loop that calls other routines and checks a global variable's least significant bit, eventually setting a global variable to a constant value.
@@ -277,7 +277,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_global_index`: Sets a global variable to zero and calls other routines.
 - `execute_empty_calls`: This routine is empty, calling other routines without further logic.
 - `traverse_and_set_global_bit`: Calculates an offset from a pointer and a byte, then enters a loop that sets a global variable to one and recursively calls another routine while decrementing a counter.
-- `iterate_and_set_global_bit`: Checks a pointer and a bitmask, then enters a loop that sets a global variable to one while recursively calling another routine and decrementing a local variable if certain bits remain set.
+- `process_button_input_2`: Sets d5 to 4, clears d6, loads a word from a global variable into d6, adds d6 to d5, and then performs conditional checks and calls a routine based on bits in d0 and a global variable.
 - `return_masked_bit_result`: Executes a series of loops and calls a routine that performs bitwise rotation and inversion, returning a masked version of the result.
 - `rotate_bits_and_invert`: Performs a bitwise rotation and inversion on a value from a global variable and returns it.
 - `execute_empty_call_2`: This routine is empty and only calls itself.
@@ -288,7 +288,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_table_entry`: Performs a search in a table to clear an entry if a certain value matches.
 - `copy_data_blocks`: Copies a block of words from a source table to a destination buffer using a loop.
 - `merge_and_shift_data`: Merges bits from a source buffer into a destination buffer and shifts pointer or data pointers.
-- `apply_bit_mask_to_buffer`: Applies a bitwise mask or its inverse to a buffer while copying or updating words from a source buffer.
+- `merge_bits_into_buffer`: Merges bits from a source buffer into a destination buffer using a bitmask, then copies remaining words from the source to the destination in a loop.
 - `update_buffer_with_mask`: Updates a destination buffer with masked or certain bits from a source buffer.
 - `copy_and_mask_buffer_2`: Copies words from a source buffer to a destination buffer while applying a bitmask and updating a pointer or offset.
 - `execute_infinite_loop_3`: the routine executes an infinite loop without performing any further operations or modifying any registers or memory.
@@ -315,7 +315,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `iterate_pointer_list_and_set_constants`: Iterates through a list of pointers, checking the high bit of each pointer's value and advancing the pointer by a fixed offset, then writes a sequence of constant values to certain registers or memory locations.
 - `apply_bitmask_to_buffer_2`: Iterates through a buffer, performing bitwise OR, bitwise AND, and bit-rotation or bit-swapping operations before storing the result back to the buffer.
 - `mask_and_store_bytes`: Applies a bitmask or its inverse to bytes in a buffer and stores them back into a buffer located at a calculated offset.
-- `return_void`: the routine is empty and performs no operations before returning.
+- `perform_bitwise_manipulation`: Performs a series of bitwise AND and OR operations on a byte using various rotations and masks.
 - `initialize_buffer_values`: Sets a global variable to a specific value and copies a sequence of words from one memory location to another, while also clearing a global variable.
 - `update_global_pointer_constants`: Sets a global variable to a constant value based on its current state and then updates a pair of global variables with a new pointer value.
 - `set_global_variable`: Assigns a constant value to a global variable based on a condition and copies a word from one memory location to another.
@@ -323,7 +323,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `apply_bitmask_to_memory_segments`: Iterates through several memory pointers, applying a bitmask and a bit-rotated value to those memory locations, while also updating a secondary pointer or counter.
 - `execute_unconditional_calls`: This routine performs a sequence of unconditional calls to another routine.
 - `initialize_global_state_and_loop`: Checks if a global variable is zero, then initializes several global or table-based values using arithmetic or bit-shifted copies of previous routine return values.
-- `update_buffer_with_scaled_index`: Calculates scaled offsets and increments a counter to check against a limit, while updating a global variable.
+- `update_table_with_rotated_mask_2`: Updates a table using a bit-rotated mask and a loop that checks a certain limit.
 - `update_scaled_index_variable`: Calculates a scaled offset and a limit, then increments a counter and compares it against a calculated value.
 - `update_table_with_rotated_mask`: Uses a bit-rotated mask to perform bitwise AND and OR operations on specific offsets within a table.
 - `compute_and_loop_index`: Computes a value and uses a loop to increment a register until it matches a calculated value, while also calling other routines.
@@ -398,7 +398,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_loop_with_calls`: Loads a value from a pointer and executes a loop a fixed number of times while calling other routines.
 - `preserve_global_variable`: stores the current value of a global variable on the stack, calls another routine, and restores the original value to that global variable before returning.
 - `initialize_global_buffer`: Sets a sequence of global variables and a global pointer to specific constant values or zero.
-- `unpack_and_store_data`: Reads bytes from a source pointer and selectively stores certain bytes into a destination buffer based on bitmask checks.
+- `initialize_data_structure`: Loads several bytes from a source into various global locations, clears a range of memory using a loop, and populates a table based on bit tests of a byte from the source.
 - `update_global_state_4`: Modifies a global variable by setting it to zero or a specific value and conditionally executes other routines based on its state.
 - `process_bitstream_metadata`: Initializes a global variable and certain pointers, then searches through a table to check for a bitmask match or a specific value.
 - `traverse_table_and_clear`: Recursively calls another routine and checks a global variable before setting a global variable to zero.

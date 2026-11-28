@@ -243,7 +243,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `init_work_tables_and_flags`: Sets several working variables and flag fields, scans a length table for its largest entry, and zeroes a chain of fourteen fixed-size entries.
 - `advance_audio_channel_state`: Advances the playback state of four audio channels each time it is called: it writes the DMA enable bits, moves each channel's data pointer and volume along, and on a counted step loads the next pattern entry and clamps the per-channel values to their limits.
-- `step_channel_sequence_entry`: Processes one entry of a sequenced channel stream: a special end marker stores the next delay value and returns, while any other entry looks up a table row by a nibble index and updates that channel's pointer, length and volume fields.
+- `process_event_record_list`: Copies one record from a source address into a buffer and returns early when its marker word is the end code.
 - `extract_nibble_from_state`: Masks a state variable down to four bits and shifts them into the low bits, then returns the caller's data register unchanged.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
@@ -259,7 +259,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_memory_blocks`: The routine checks a value at a pointer, copies a block of bytes from a source to a destination, and then copies a second block of bytes between different memory locations.
 - `decode_packed_stream_loop`: Main unpacking loop for a flagged bit stream: it reads a flag bit, copies a backward run of earlier output when the flag is set, and repeats until the output pointer reaches its limit, calling the bit readers for each decision.
 - `decrement_counter`: The routine decrements a local register or variable a fixed number of times before returning.
-- `test_register_bits`: Tests a bitmask in a register and a low bit in another register without any side effects.
+- `check_conditional_bits`: Returns immediately if the 31st bit of a 32-bit value is set or if the 0th bit of a 16-bit value is clear; otherwise it returns.
 - `unpack_bit_stream`: The routine processes a bit stream by checking a flag bit and either copying a value from a pointer or updating a value using a bit-shifted or modified bitmask.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)

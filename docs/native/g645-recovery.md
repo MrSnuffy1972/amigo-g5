@@ -55,7 +55,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_two_table_entries`: Calls two function pointers read from a table at fixed offsets from a base register, in sequence, then returns.
 - `release_resources_and_return`: Allocates a resource through a library function and returns early with its result if the allocation fails.
 - `parse_string_into_tokens`: Splits a null-terminated input string in place into up to thirty-two tokens by writing terminators at whitespace and quote boundaries, storing a pointer to each token in a table and incrementing a token count held in a global variable.
-- `call_indirect_table_entry`: Calls one function through a pointer read from a global variable at a fixed offset and returns, with no other operations.
+- `call_global_library_function`: Calls one library function through a library base read from a global variable at a fixed offset, passing no arguments, and returns.
 - `lookup_indexed_table_slot`: Clears a word in a structure, then validates an index against a stored count and checks that the indexed slot is non-zero.
 - `release_indexed_slot_status`: Looks up a pointer, returns a sentinel value if it is null, and returns zero if a flag bit is set.
 - `init_and_invoke_callbacks`: Conditionally loads a value through an indirect function call from a global variable's table and stores the result in a structure field, copies another structure field into a second field, and then calls a routine with fixed arguments before calling another routine.
@@ -282,7 +282,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_audio_channel_state`: Clears several global variables and a small structure, writes hardware control and audio length registers, copies a block of words from a table into a buffer, and sets a handler pointer before waiting in a short countdown loop.
 - `copy_table_to_buffer_and_delay`: Clears a flag byte, stores a value into a global variable and a small structure, copies ten words from a table at an offset into a buffer, then sets further flag bytes and a computed pointer before running a countdown loop.
 - `rotate_bits_into_accumulators`: Computes a byte from masked global bits and shifts one bit into each of two 16-bit global variables, then returns a scaled value of that byte.
-- `update_sprite_state_and_copper`: Decrements a per-channel countdown and, on reaching zero, clears a flag and copies a block of four words into a second structure, then sets a DMA control bit.
+- `advance_audio_channel_state_3`: Counts down a per-channel timer and, when it reaches zero, reloads four words from a source record into the audio channel's pointer, length, period and volume registers.
 - `shift_keyboard_serial_bit`: Shifts a bit from the keyboard serial register into a global variable and stores either 255 or 0 into a table entry indexed by that variable, returning zero.
 - `advance_audio_channel_state_2`: Checks a global mode variable and a flag byte, then selects one of three table offsets and rotates entries of a table in place, copying the end value back to the start.
 - `call_table_builder_and_return`: Calls another routine that builds a table of entries, then returns zero as its result.
@@ -312,7 +312,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `spin_delay_then_wait`: Runs a counted countdown loop of about three thousand iterations, then loops until a specific bit of a global variable is clear.
 - `loop_while_bit_set`: While bit four of a global variable is set, sets the low two bits of that variable and calls another routine, repeating until the bit clears.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
-- `reset_port_and_wait_bit`: Clears one bit of a global variable and writes to hardware registers in a loop, then polls a parallel port status register for a set bit with a bounded countdown.
+- `poll_status_and_write_hardware`: Polls a bit in a global variable while performing a countdown loop and writing values to hardware registers and memory locations.
 - `clear_word_and_set_field`: Writes zero to one word and the value sixteen to another word at fixed offsets from a register-held base pointer.
 - `wait_until_flag_set`: Loops until a specific bit of a global variable becomes set, then returns.
 - `copy_words_with_set_high_bit`: Stores four global words into fixed offsets of a base pointer, each with the high bit forced to one.
@@ -322,8 +322,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_global_flag_to_one`: Stores the value one into a global variable and returns.
 - `call_library_and_store_result`: Calls a library function at a fixed negative offset from a library base loaded from a global variable, and stores the returned value into another global variable.
 - `call_library_function_no_result`: Calls a library function at a fixed negative offset from a library base loaded from a global variable, discarding any return value.
-- `allocate_and_initialize_block`: Calls a library function to allocate a memory block, fills in fields including a stored parameter and flag bytes, and calls further library functions, returning the block address or zero.
-- `reset_object_and_recurse`: Recursively processes a linked structure when a pointer field is non-zero, sets a byte field to all ones and a four-byte field to all ones, then calls another routine on a byte field value and again with a constant second argument.
+- `allocate_indexed_record_block`: Obtains a slot index from an unnamed routine and, when valid, allocates a 34-byte block through a library call with flags 65537.
+- `release_record_chain`: Recursively releases a linked chain of records, processing the linked record first when its link field is set.
 - `store_word_and_pointer_in_node`: Calls a library-backed allocation routine with a second argument, and if it returns a non-null block, stores a byte value, a word from the second argument, and the first argument pointer into fixed offsets of that block.
 - `reset_node_and_release_it`: If the given pointer is non-null, it sets a byte field to 255 and clears two longword fields of the structure, then passes the pointer and a word field to another routine and returns its result.
 - `call_indirect_via_global`: Loads a function pointer from a global variable at a fixed negative offset and calls it, with no other operations.

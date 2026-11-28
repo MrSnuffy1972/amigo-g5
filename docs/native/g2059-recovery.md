@@ -80,7 +80,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_and_clear_data`: Copies a block of data from one memory location to another based on a condition and then clears a sequence of words in a table.
 - `clear_memory_table`: It performs a calculation on a global variable and then fills a table with zeros.
 - `execute_unreachable_instructions`: Executes three instructions located within a code gap.
-- `copy_data_to_offset_block`: It copies a large block of data to a fixed destination and then copies a second block of data to a destination offset by a global variable.
+- `copy_two_data_blocks`: If a global variable is non-zero, it copies a block of data to a fixed destination and then copies a second block of data to a destination offset by that same global variable.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
 - `assign_register_to_global_recursively`: Repeatedly assigns a value from a register to a global variable by calling itself until a specific condition is met.
@@ -146,7 +146,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_infinite_loop`: Enters an infinite loop that performs no other actions.
 - `update_global_word`: Increments a global word and performs a bitwise XOR on another global value.
 - `update_joystick_status`: Reads input from joystick and mouse hardware registers and updates a global variable with a masked version of the input.
-- `return_empty_routine`: This routine is empty and performs no operations before returning.
+- `decode_joystick_word_to_direction_bits`: Takes a joystick word in d0 and sets direction bits in d1 for up, down, left and right by testing bit patterns and an xor of shifted copies.
 - `mask_and_distribute_words`: Copies a sequence of words to a destination while simultaneously masking each word and storing the result into three separate memory locations via incrementing pointers.
 - `copy_and_mask_words`: Copies words from a source to a destination while simultaneously storing a masked version of each word into three different memory locations.
 - `update_memory_and_fill_table`: Clears specific bits of a global variable, loads several 32-bit values into global variables, calls another routine three times with different parameters, and fills a table with incrementing word values.
@@ -201,7 +201,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `wait_ciab_timer`: Waits until a global variable's low bit clears, then waits until another routine stops returning one, using the CIAB timer channel A to pace the busy-wait loops.
 - `set_timer_constants`: Checks if a global variable's low bit is clear and a register value is not one, then writes three constant values to a global variable.
 - `set_ciab_timer`: It writes three constant values to a global variable in sequence.
-- `call_unpack_resource_container`: Calls a routine that parses a structured data container to extract and decompress embedded data blocks.
+- `call_unpack_resource_chunk`: Calls a routine that parses a structured data block to extract and decompress embedded data.
 - `unpack_resource_container`: Parses a structured data container by locating specific magic markers to extract and decompress embedded data blocks.
 - `copy_variable_length_data`: Iterates through a buffer to copy or move blocks of data of varying lengths based on values found within the buffer.
 

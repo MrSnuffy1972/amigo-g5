@@ -64,7 +64,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decode_compressed_bitstream_to_buffer`: Copies an initial block of bytes from one buffer to another, then repeatedly reads bits from a 32-bit bit reader and expands them into a decoded byte stream written backwards from a pointer, looping until that pointer reaches a bound.
 - `extract_bits_from_long_backwards`: Reads a longword backwards from the address in a0, stores its low byte in the word at the address in a5, sets the extend flag from the value 16 in the condition code register and rotates d0 right through the extend bit.
 - `shift_register_bits_loop`: Repeatedly shifts the data register right by one bit, decrementing a loop counter initialised from the 16-bit value in the d1 register until it reaches -1.
-- `execute_callback_loop`: Calls a routine to set a value in d6, executes a function at the address in a1, and then enters a loop that runs two passes, calling a routine and invoking a function pointer from a global variable at offset negative 210 on each pass.
+- `free_memory_blocks_in_loop_2`: Calls a routine, then enters a loop that runs three passes, invoking a routine and dereferencing a pointer stored in a global variable at offset negative 210 on each pass.
 - `decrement_until_minus_one`: Decrements a local variable until it reaches negative one and then returns.
 
 ### Hong Kong Phooey (1990)(HiTEC Software)[cr Angels - Defjam - Genesis].adf:bootblock

@@ -7,9 +7,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (930288 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 32 raw-word lines |
-| Functions named and described | pass, 177 of 177 named (0 author symbols), 177 of 177 described (55 by rule, 116 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3731 of 3731 (100.00%) |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 35 raw-word lines |
+| Functions named and described | pass, 178 of 178 named (0 author symbols), 178 of 178 described (56 by rule, 116 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3732 of 3732 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 5593 of 5593 instructions identical in start and length, 0 mismatches |
 
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 155961 |
-| code | 27610 |
-| data | 18939 |
+| code | 27622 |
+| data | 18927 |
 | padding | 1250 |
 | unused | 726528 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Frantic Freddie.adf:FranticFreddie | 2 | 316 | 13 |
+| Frantic Freddie.adf:FranticFreddie | 2 | 319 | 14 |
 | Frantic Freddie.adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
@@ -48,7 +48,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address (play-rs-m1500-unpk02): 237 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500-unpk02): 237 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500): 428 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 140 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 141 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 16 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 10 immediate, 3 jump target, 3 address
 
 ## Cracktros (kept, not protection)
@@ -65,6 +65,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Frantic Freddie.adf:FranticFreddie
 
 - `setup_video_registers_2`: Initializes video display registers by setting up jump table entries with addresses of hardware control routines, then executes these routines in sequence to configure display parameters.
+- `fall_through_entry_11`: Entry point part-way through straight-line code: runs three instructions (ori.b, ori.b, ori.b) and then falls through into the code that follows, with no return of its own.
 - `copy_and_shift_bytes`: Copies bytes from a source table to a destination based on bit operations, shifting data and managing control flow through conditional branches and subroutine calls.
 - `rotate_right_and_store`: Performs a right rotate operation on a 32-bit value from memory, stores the lower byte of the original value to a table, and returns the rotated value with bit 31 set.
 - `recursive_bit_shift_operation`: Performs recursive bit shifting operations with conditional subroutine calls, handling bit rotation and loop control based on input parameters.

@@ -6,11 +6,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (924432 top-level bytes in 15 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 94 raw-word lines |
-| Functions named and described | pass, 224 of 224 named (0 author symbols), 224 of 224 described (7 by rule, 155 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2750 of 2750 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
+| Bytes classified (1317918 top-level bytes in 16 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 97 raw-word lines |
+| Functions named and described | pass, 227 of 227 named (0 author symbols), 227 of 227 described (10 by rule, 157 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2748 of 2750 (99.93%) |
+| Recovered without load address (counted in proof 1, flagged) | 393536 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 5741 of 5746 instructions identical in start and length, 2 mismatches |
 
 ## Bytes by class (top level)
@@ -18,9 +18,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 5129 |
-| code | 21928 |
-| data | 204516 |
-| padding | 2171 |
+| code | 21956 |
+| data | 597917 |
+| padding | 2228 |
 | unused | 690688 |
 
 ## Code units
@@ -35,19 +35,25 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Rick Dangerous (1989)(Micro Style)[cr QTX][a].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 473 | 19 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3884 | 157 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3891 | 158 |
+| logged disk load from Rick Dangerous (1989)(Micro Style)[cr QTX][a].adf | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 2 |
+| unit:u0#packproof-None#unpacked | 1 | 0 | 0 |
 
 ## Cases handled
 
-- runtime segment an address (play-long-joy): 14 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 14 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 382 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2328 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- rick dangerous (1989)(micro style)[cr qtx][a]/Rick Dangerous (1989)(Micro Style)[cr QTX][a].adf: 5 executed PCs whose RAM was overwritten before any snapshot match its bytes 452272-452352: recovered as a unit run at an address
+- 2 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 18 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - rick dangerous (1989)(micro style)[cr qtx][a]/Rick Dangerous (1989)(Micro Style)[cr QTX][a].adf:rick: PowerPacker 2.3 (xfd) stream found by ancient scan (18912 -> 69672 bytes) but only 0 of 15 sampled windows are in reference RAM: not used
+- u0#packproof-None: code lead from fmtread (393536 bytes, code), 150 of 150 windows confirmed in reference RAM at an address: recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 operand, 1 jump target
+- rick dangerous (1989)(micro style)[cr qtx][a]/Rick Dangerous (1989)(Micro Style)[cr QTX][a].adf: 1 logged loads cover 0 bytes of the image
 - rick dangerous (1989)(micro style)[cr qtx][a]/Rick Dangerous (1989)(Micro Style)[cr QTX][a].adf:rickdangrous: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 - 1 executed PCs start inside another executed instruction (overlapping-instruction idiom): decoded and counted as instruction starts
+- 1 never-loaded region(s), 393536 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -56,7 +62,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Copy protection found
 
 - `enter_supervisor_and_set_hardware` (rickdangrous): Switches to supervisor state through the system library, then writes to the CIA port, DMA control and interrupt enable registers. Kind: loader/environment setup with potential sabotage/integrity check. Pass path: not determined.
-- `return_immediately` (runtime segment an address (play-long-joy)): The routine is empty and performs no operations before returning. Kind: sabotage path / dummy function. Pass path: the code following the call is skipped or the routine is a placeholder for a failed check.
+- `set_clear_bits` (runtime segment an address): Sets bit 7 and bit 3 of a global variable at offset 53504, then clears bit 3 of the same variable, followed by setting bit 3 again, before jumping to another location. Kind: disk hardware check. Pass path: CIAB_PRB value read and compared against expected hardware signature.
 
 ## Functions
 
@@ -95,7 +101,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Wait
 
-- `build_handler_table_from_sizes`: Finds the largest value in a linked list, then fills a table sized from it with a counted pattern and stores a handler address in it.
+- `find_max_and_prepare_buffer_2`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `copy_stack_and_jump`: Copies sixteen bytes from a memory location to the stack and then calls another routine.
 - `parse_time_fields_and_branch`: Stores a long from the structure in a1 into a counter at offset 220, then walks a digit string from a table, converting each character to a number by subtracting 48 and accumulating it into a field at offset 216.
 - `parse_digits_into_table`: Reads a long from the structure at a1 as an index into the table at a0 and stores the byte found there into the long at offset 220 of a1.
@@ -115,7 +121,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_empty_stub`: Contains only a return and performs no work.
 - `spin_register_until_zero`: Decrements a 32-bit register in a loop until it reaches zero, then returns.
 - `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (chk.w) and then falls through into the code that follows, with no return of its own.
-- `decode_run_length_bytes_backwards`: Decodes a stream of run-length and back-reference codes, writing bytes backwards from the end of a buffer until the write pointer reaches the start.
+- `decode_run_length_backwards`: Reads two little-endian words from the stack, combines their bytes into a bit offset and a bit count, and sets d7 to a space character minus the offset.
 - `tiny_moveq`: Small routine of 1 instruction that loads 1 into d0.
 - `decrement_byte_with_wrap`: Decrements a byte counter for a given number of iterations and resets it to a space character whenever it reaches zero.
 - `record_undecoded_routine`: The decompiler timed out on this three-instruction routine, so its behaviour cannot be recovered from the listed facts.
@@ -126,15 +132,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `trap_and_init_hardware_state`: The routine invokes a trap, then writes a sequence of values to global and hardware-mapped locations, each followed by a call to the same helper, and then enters a polling loop that repeatedly calls the helper and tests flags until a condition is met.
-- `return_immediately`: The routine is empty and performs no operations before returning.
+- `load_and_trap`: Loads a specific value into a global variable at offset 128, executes a trap instruction, and then branches to an address with a displacement of 22.
+- `set_clear_bits`: Sets bit 7 and bit 3 of a global variable at offset 53504, then clears bit 3 of the same variable, followed by setting bit 3 again, before jumping to another location.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `copy_data_blocks`: copies a block of data from a source pointer to two different destination memory areas using a loop.
 - `reset_hardware_and_globals`: Sets several global variables and hardware registers to zero or specific constant values.
 - `evaluate_table_and_branch`: Checks a value in a table via an index and either calls another routine or updates a global variable and a status flag.
-- `initialize_and_process_data_stream`: Resets hardware and global state, then parses a compressed data stream to populate a lookup table.
+- `reset_and_evaluate_table`: Calls a routine to reset hardware and globals, then performs a series of conditional calls based on the values of global variables and a table.
 - `install_global_handler_pointer`: Stores the address of a fixed handler routine into a global longword variable at the vector address 112 and then returns.
 - `process_bitfield_flags`: iterates through bits of a value to check specific flags and updates a global structure with values from a table based on those flags.
 - `initialize_memory_tables`: clears several memory ranges, populates a table with specific values derived from an index, and fills a sequence of bytes with a repeating pattern.
@@ -153,9 +159,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `execute_repeated_routines`: Calls a specific routine multiple times in a loop.
+- `execute_iterative_subroutine_calls`: Calls a routine twice, then enters a loop that calls the same routine seven times while incrementing a value in a register and adjusting a pointer in a0 by an offset of thirty.
 - `update_string_table`: Iterates through a two-dimensional data structure to perform character-based replacements and pattern matching.
-- `execute_triple_routine`: Calls a specific routine three times in succession.
+- `redraw_cursor_and_name_buffer`: Converts the grid cursor position d2/d3 and the name-entry index d7 into screen coordinates and calls the draw routine three times to redraw the cursor, the name buffer and the current character.
 - `update_status_byte`: Stores the address of the routine itself into a global variable and then overwrites that same variable with a constant byte value.
 - `process_cia_input`: Checks bits in a global variable and performs bitwise operations and assignments to a global variable while interacting with CIA hardware registers.
 - `process_input_state`: Evaluates bits within a global variable and hardware input registers to calculate and store new values into a routine address and a global byte.
@@ -166,11 +172,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `wait_and_flip_bit`: Waits until a global variable is less than one, then performs a bitwise XOR on a register and a global variable.
 - `setup_blt_registers`: Writes several constant values to a series of registers and memory locations, including hardware registers for DMA and bitplane operations.
 - `shift_color_data`: Iterates through a source table and stores the left-shifted values into a global variable array.
+- `modify_and_test`: Increments a data register by 51, toggles a bit in another data register, tests a bit in a memory location using the first register as an offset, modifies a memory location through a pointer with a constant offset, and performs additional bit operations on memory locations.
 - `transform_color_table`: Zeros out a table and then performs a multi-pass transformation on sixteen words by applying conditional increments based on bitmasks and shifting values.
 - `transform_and_copy_table`: Copies a block of memory to itself, then performs bitwise reductions on a sixteen-word table before shifting the results left and storing them in a global variable.
 - `call_another_routine`: An empty wrapper that simply calls another routine and returns the concatenated results of two registers.
 - `traverse_linked_list_structure`: Iterates through a linked list of data structures by following pointers until a null terminator is reached.
-- `process_structured_data_list`: Iterates through a list of pointers, calling another routine for each element until a null terminator is encountered.
+- `copy_structured_data_loop`: Reads a byte from a buffer, checks if it is the end marker, and if not, calculates an offset by shifting the value left by five, adds it to a base address, and calls another routine to copy data to the resulting destination before incrementing the source pointer and looping.
 - `copy_structured_data`: Copies a series of bytes from a source buffer to a destination buffer using a non-contiguous pattern of offsets.
 - `initialize_global_values`: Stores two specific longword values into two consecutive global variables.
 - `update_obfuscated_values`: Performs bitwise shifts and arithmetic operations to update two global variables based on their current contents.
@@ -184,7 +191,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `assign_global_pointers`: Sets several global variables to specific addresses and values, then calls another routine.
 - `process_data_table`: Iterates through a table using a pointer to perform conditional updates and assignments to global variables.
 - `call_other_routine`: Calls another routine and then performs a block data copy from a lookup table.
-- `call_unnamed_routine`: Performs a sequence of calls to another routine.
+- `execute_sequence_of_calls`: Performs a sequence of calls to another routine using two different base addresses derived from a global pointer and bit-changed values.
 - `execute_bytecode_loop`: Decrements a value, then enters a loop that executes a routine multiple times while checking a global variable and performing blitter operations.
 - `execute_bytecode_loop_alt`: Increments a value, then enters a loop that executes a routine multiple times while checking a global variable and performing blitter operations.
 - `reset_and_call_routine`: Sets a function pointer to zero, clears a global variable, and then performs several calls to another routine.
@@ -210,7 +217,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_table_entry_to_globals`: Calculates an offset into a table using a multiplier and loads a series of words and a longword into global variables.
 - `copy_and_initialize_data`: Copies a block of memory from one location to another using a loop and then initializes several global variables and pointers with values from a data structure.
 - `clear_memory_segments`: Clears four non-contiguous blocks of memory by writing zeros to them in a loop.
-- `initialize_state_and_call_routines`: Sets two global variables to a maximum byte value and executes a sequence of four routine calls.
+- `initialize_global_bytes`: Calls a routine, writes the value 255 to four consecutive bytes starting at a global address, calls four other routines, and returns.
 - `clear_memory_blocks`: Clears four large, non-contiguous blocks of memory by writing zeros to them in a loop.
 - `update_table_index`: Updates a global index and pointer based on values read from a table, including conditional logic for resetting offsets and updating a secondary pointer.
 - `clear_global_byte`: Sets a specific global byte to zero.
@@ -293,7 +300,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `search_table_for_bounds`: Iterates through a table of values to find an entry that satisfies multiple range comparisons against values stored in a structure.
 - `return_empty_stack`: This routine is empty and performs no operations before returning.
 - `return_stack_value`: returns the value currently stored at the top of the stack.
-- `check_bounds`: Compares two short integers against a minimum and maximum range stored within a structure.
+- `check_coordinate_bounds`: Compares two 16-bit values in d0 and d1 against four 16-bit values in a structure and sets or clears the carry flag based on the result.
 - `verify_multiple_ranges`: Performs several range checks by comparing values derived from global variables and pointers against bounds stored in a structure.
 - `set_high_bit`: Sets the most significant bit of a byte located at an offset within a structure pointed to by a pointer in a structure.
 - `calculate_composite_collision_mask`: Computes a bitmask by performing bitwise OR operations on multiple bytes retrieved from a table using various offsets.
@@ -311,6 +318,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_nested_loops`: Executes nested loops that check specific bits in registers and perform repeated routine calls.
 - `copy_data_block`: Copies a block of data from a source table to four destination memory locations using a loop.
 
+### logged disk load from Rick Dangerous (1989)(Micro Style)[cr QTX][a].adf
+
+- `frag_lea_move_subq_bne_jmp`: Short code fragment that loads the address of a fixed memory address into a1, then copies 40672 to d0, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then subtracts 1 from d0, then branches if the last result was not zero, then jumps to another point in the code.
+
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `record_undecoded_routine_2`: The decompiler timed out on this seven-instruction runtime routine, so its behaviour cannot be recovered from the listed facts.
+- `frag_lea_ori`: Short code fragment that loads the address of a fixed memory address into a0, then merges 0 into d0 (4 times in a row).
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.

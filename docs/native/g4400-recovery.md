@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1647622 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 23 raw-word lines |
-| Functions named and described | pass, 521 of 521 named (0 author symbols), 521 of 521 described (269 by rule, 251 by the local model) |
+| Functions named and described | pass, 560 of 560 named (0 author symbols), 560 of 560 described (289 by rule, 270 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1012 of 1012 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 10704 of 10704 instructions identical in start and length, 0 mismatches |
@@ -17,9 +17,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | class | bytes |
 |---|---|
-| asset | 410797 |
-| code | 39102 |
-| data | 1059992 |
+| asset | 408353 |
+| code | 40680 |
+| data | 1060858 |
 | padding | 4867 |
 | unused | 132864 |
 
@@ -38,7 +38,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 257 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 7 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 456 | 46 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 61 | 34 |
 
 ## Cases handled
@@ -79,6 +79,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_movement_delta` (Disk.1 +an address loaded at an address (61440 bytes)): Calculates movement differences between current and previous positions, updates a global variable based on direction, and calls another routine multiple times while adjusting the global variable value. Kind: disk hardware check. Pass path: The routine modifies CIAB_PRB to simulate movement and checks for changes in the hardware state, indicating a disk or track integrity check..
 - `modify_output_bits` (Disk.1 +an address loaded at an address (61440 bytes)): Reads a byte from memory, modifies its bits using bitwise operations with a rotated value, and writes the result back to memory while conditionally clearing one bit. Kind: disk hardware check. Pass path: CIAB_PRB is modified and returned as in_D0w + 3U.
 - `handle_disk_operations` (Disk.1 +an address loaded at an address (61440 bytes)): Handles disk operations including reading file headers, validating format signatures, and processing data blocks while managing hardware registers. Kind: disk track/checksum verification. Pass path: if (uVar1 == _DAT_0000040a) break; - continues to next iteration, successful check leads to incrementing _DAT_0000040e.
+- `frag_move_rts_2` (runtime segment an address): Short code fragment that copies d2 to a fixed memory address, then returns. Kind: disk hardware check. Pass path: CIAB_PRB read value matches expected hardware signature.
 
 ## Functions
 
@@ -580,9 +581,48 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `frag_clr_addi_cmp_bne_movem_rts`: Short code fragment that clears d0, then adds 1 to d0, then compares d0 with an address, then branches if the last result was not zero, then adds 1 to d1, then compares d1 with a fixed memory address, then branches if the last result was not zero, then restores saved registers from the stack, then returns.
 - `frag_move_clr_addi_cmp_bne_rts_2`: Short code fragment that copies d0 to the stack, then clears d0, then adds 1 to d0, then compares d0 with an address, then branches if the last result was not zero, then copies the top of the stack to d0, then returns.
+- `format_number_string`: Writes a formatted number string to memory starting at a fixed address, processing bytes from input buffer and converting them to ASCII digits with leading zeros.
+- `frag_move_lea_bsr_addi_cmp_bne_bra`: Short code fragment that copies 2 to d4, then loads the address of a fixed memory address into a5, then calls another routine, then adds 12 to d6, then adds 1 to d3, then compares d3 with 10, then branches if the last result was not zero, then jumps to another point in the code.
+- `format_score_digits`: Writes a series of formatted numeric digits to a memory buffer, starting with a fixed byte value and followed by decimal representations of data from another source, then appends a termination marker.
+- `frag_move_lea_bsr_addi_cmp_bne_bra_2`: Short code fragment that copies 2 to d4, then loads the address of a fixed memory address into a5, then calls another routine, then adds 12 to d6, then adds 1 to d3, then compares d3 with 10, then branches if the last result was not zero, then jumps to another point in the code.
+- `format_score_digits_2`: Writes a formatted score string to memory starting at a global address, processing individual digit characters from input data and inserting spaces and termination markers.
+- `frag_move_lea_bsr_addi_cmp_bne_bra_3`: Short code fragment that copies 2 to d4, then loads the address of a fixed memory address into a5, then calls another routine, then adds 12 to d6, then adds 1 to d3, then compares d3 with 10, then branches if the last result was not zero, then jumps to another point in the code.
+- `initialize_game_state_4`: Loads two bytes from a fixed memory location and stores them at specific offsets, then sets up several registers with predefined values before calling another routine.
+- `setup_input_processing`: Performs a right rotate operation on a register, then loads two bytes from a fixed memory location and stores them at specific offsets, followed by setting up registers and calling another routine.
+- `configure_data_transfer`: Shifts a register left by six bits, then loads two bytes from a fixed memory location and stores them at specific offsets, followed by setting up registers and calling another routine.
+- `initialize_input_state`: Sets multiple global variables to specific values and prepares input processing parameters before calling another routine, then branches to a different location.
+- `verify_input_value`: Compares a global variable with a constant and branches if they are not equal, then performs conditional checks on another global variable before setting up registers and calling another routine.
+- `validate_input_condition`: Compares a global variable with a constant and branches if they are not equal, then performs conditional checks on another global variable before setting up registers and calling another routine.
+- `validate_and_setup`: Compares a global variable with several constants and branches based on the results, then sets up multiple registers with predefined values before calling another routine.
+- `frag_cmpi_bne_move_lea_bsr_bra`: Short code fragment that compares the memory at an offset from a6 with 65535, then branches if the last result was not zero, then copies 0 to d7, then copies 0 to d6, then copies 1 to d5, then copies 2 to d4, then loads the address of a fixed memory address into a5, then calls another routine, then jumps to another point in the code.
+- `empty_stub_11`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_addi_move_movem_rts`: Short code fragment that adds 48 to d1, then copies d1 to the memory at a2 (advancing a2), then adds 58 to d0, then copies d0 to the memory at a2 (advancing a2), then restores saved registers from the stack, then returns.
+- `update_array_values`: Updates values in a data structure by performing arithmetic operations on elements and storing results back to the same structure.
+- `process_input_data`: Processes input data from a buffer, updates game state variables, and handles conditional logic based on input values.
+- `frag_cmp_bne_clr_move_add_bra`: Short code fragment that compares d7 with 253, then branches if the last result was not zero, then clears d5, then clears d4, then copies the memory at a5 (advancing a5) to d5, then copies the memory at a5 (advancing a5) to d4, then adds d5 to d5, then adds d4 to d4, then jumps to another point in the code.
+- `check_and_process_data`: Compares a register with a constant and branches if they are not equal, then saves several registers, clears a register, loads a byte from memory, and compares it with multiple constants before branching.
+- `frag_addi_adda_bra_2`: Short code fragment that adds 1 to d6, then adds 1 to a5, then jumps to another point in the code.
+- `frag_lsr_move_sub_adda_movem_bra`: Short code fragment that shifts d6 right by 1, then copies 19 to d7, then subtracts d6 from d7, then adds d7 to a1, then restores saved registers from the stack, then jumps to another point in the code.
+- `calculate_address_offset`: Calculates an address offset using input values, performs arithmetic operations, and jumps to a calculated address.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `copy_pattern_data`: Copies pattern data from two source locations to a destination, processing multiple bytes with loop iterations and address calculations.
+- `compare_and_loop`: Compares byte values between two memory locations in a loop, updating a counter based on comparison results.
+- `tiny_move_rts_2`: Small routine of 2 instructions that copies 1 to d7, then returns.
+- `tiny_move_rts_3`: Small routine of 2 instructions that copies 2 to d7, then returns.
+- `copy_memory_block`: Copies a block of memory from one location to another using a loop with predefined count and handles specific memory addresses.
+- `frag_move_bsr_clr_movem_rts`: Short code fragment that copies 65535 to the memory at an offset from a6, then calls frag_move_clr_addi_cmp_bne_rts_2, then clears the memory at an offset from a6, then restores saved registers from the stack, then returns.
+- `frag_lea_move_cmp_bne_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a1, then copies 8 to d1, then copies the memory at a2 (advancing a2) to d0, then compares d0 with the memory at a1 (advancing a1), then branches if the last result was not zero, then loops back while counting down d1, then copies 1 to d7, then returns.
+- `tiny_clr_rts`: Small routine of 2 instructions that clears d7, then returns.
+- `copy_data_with_offset`: Copies data between memory locations with offset calculations, processing multiple bytes in a loop and updating address pointers.
+- `frag_cmp_bne_move_movem_rts`: Short code fragment that compares d7 with 10, then branches if the last result was not zero, then copies 65535 to d7, then copies d7 to the memory at an offset from a6, then restores saved registers from the stack, then returns.
+- `copy_word_sequence`: Copies a sequence of six 16-bit values from one memory location to another, advancing the destination pointer by four bytes after each copy.
 - `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `frag_move_bsr_rts_6`: Short code fragment that copies 0 to d0, then copies 0 to d1, then calls empty_stub, then returns.
+- `frag_move_bsr_rts_7`: Short code fragment that copies 0 to d0, then copies 0 to d1, then calls empty_stub_3, then returns.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_move_rts_2`: Short code fragment that copies d2 to a fixed memory address, then returns.
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_12`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)

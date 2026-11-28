@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (917760 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 28 raw-word lines |
 | Functions named and described | pass, 134 of 134 named (0 author symbols), 134 of 134 described (3 by rule, 128 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2349 of 2351 (99.91%) |
+| Executed addresses (reference run) in recovered, described code | pass, 2528 of 2530 (99.92%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 3951 of 3956 instructions identical in start and length, 4 mismatches |
 
@@ -37,8 +37,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - 5th Gear/5th Gear.adf: custom-format (non-DOS) disk, 1641 non-empty blocks: matched against track-loaded segments
 - 5th Gear/5th Gear.adf: the boot block reads 2048 bytes from disk offset 1024 to an address (found statically); recovered as a unit
-- runtime segment an address: 1502 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 427 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1651 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 457 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 422 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate+address
 - 5th Gear/5th Gear.adf: 1 logged loads cover 2048 bytes of the image

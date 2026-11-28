@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (4896675 top-level bytes in 60 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 156 of 156 named (0 author symbols), 156 of 156 described (75 by rule, 73 by the local model) |
+| Functions named and described | pass, 166 of 166 named (0 author symbols), 166 of 166 described (75 by rule, 83 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1232 of 1232 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 65408 bytes, 2 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8276 of 8276 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 65408 bytes, 12 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 9196 of 9196 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2501918 |
-| code | 35462 |
-| data | 1169073 |
+| code | 50506 |
+| data | 1154029 |
 | padding | 16718 |
 | unused | 1173504 |
 
@@ -29,11 +29,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Cortex (Europe).adf:LOADER | 2 | 465 | 43 |
 | Cortex (Europe).ipf#adf:LOADER | 2 | 465 | 43 |
-| Cortex (Europe).adf:bootblock | 1 | 10 | 1 |
-| Cortex (Europe).ipf#adf:bootblock | 1 | 10 | 1 |
+| Cortex (Europe).adf:bootblock | 1 | 93 | 1 |
+| Cortex (Europe).ipf#adf:bootblock | 1 | 93 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2862 | 66 |
-| Cortex (Europe).adf:SPACE (raw code file, load address unknown) | 1 | 2232 | 1 |
-| Cortex (Europe).ipf#adf:SPACE (raw code file, load address unknown) | 1 | 2232 | 1 |
+| Cortex (Europe).adf:SPACE (raw code file, load address unknown) | 1 | 4031 | 6 |
+| Cortex (Europe).ipf#adf:SPACE (raw code file, load address unknown) | 1 | 4031 | 6 |
 
 ## Cases handled
 
@@ -226,7 +226,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Cortex (Europe).adf:SPACE (raw code file, load address unknown)
 
 - `initialize_system`: Initializes system memory regions by clearing large blocks of RAM, configures interrupt and DMA control registers, and performs a series of subroutine calls with specific register values before returning.
+- `copy_tile_data_3`: Copies tile data from a source address to multiple destination offsets with specific byte offsets and increments, then updates pointers and returns.
+- `update_display_buffers`: Updates display buffer pointers and calls a data loading routine while incrementing a counter, then jumps to another routine when counter reaches 16.
+- `load_sprite_data`: Loads sprite data from multiple source addresses into a destination buffer with specific offsets and increments, then returns.
+- `initialize_buffer_loop`: Initializes buffer pointers and loops through data with specific increments until counter reaches 16, then returns.
+- `handle_audio_video`: Handles audio and video register updates including sound channels, display registers, and interrupt control, then calls another routine before returning.
 
 ### Cortex (Europe).ipf#adf:SPACE (raw code file, load address unknown)
 
 - `initialize_system_2`: Initializes system memory regions by clearing large blocks of RAM, configures interrupt and DMA control registers, and performs a series of subroutine calls with specific register values before returning.
+- `update_dma_control`: Sets a DMA control register bit and calls another routine before returning.
+- `update_display_buffers_2`: Updates display buffer pointers and calls a data loading routine while incrementing a counter, then jumps to another routine when counter reaches 16.
+- `load_sprite_data_2`: Loads sprite data from multiple source addresses into a destination buffer with specific offsets and increments, then returns.
+- `initialize_buffer_loop_2`: Initializes buffer pointers and loops through data with specific increments until counter reaches 16, then returns.
+- `initialize_audio_dma`: Sets up audio DMA registers and configures bit 15 of DMACON to enable DMA channels, then returns.

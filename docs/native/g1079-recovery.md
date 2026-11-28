@@ -6,35 +6,36 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901248 top-level bytes in 40 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 727 of 727 named (18 author symbols), 727 of 727 described (174 by rule, 69 by the local model) |
+| Bytes classified (998416 top-level bytes in 41 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 3 raw-word lines |
+| Functions named and described | pass, 829 of 829 named (18 author symbols), 829 of 829 described (204 by rule, 67 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 641 of 641 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 11288 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 26899 of 26899 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 28141 of 28141 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 523197 |
-| code | 121810 |
-| data | 233370 |
-| padding | 9047 |
+| asset | 608614 |
+| code | 126870 |
+| data | 240058 |
+| padding | 9050 |
 | unused | 13824 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Patrician, The (1992)(Ascon)(Disk 1 of 3)[a].adf:Patrician | 4 | 24842 | 564 |
+| Patrician, The (1992)(Ascon)(Disk 1 of 3)[a].adf:Patrician | 4 | 24940 | 567 |
 | Patrician, The (1992)(Ascon)(Disk 1 of 3)[a].adf:HD-INSTALL | 1 | 647 | 22 |
 | Port-Handler | 1 | 306 | 1 |
 | generic | 7 | 11 | 4 |
-| tfmx.obj | 1 | 1072 | 133 |
+| tfmx.obj | 1 | 1144 | 174 |
 | Patrician, The (1992)(Ascon)(Disk 1 of 3)[a].adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| Patrician, The (1992)(Ascon)(Disk 1 of 3)[a].adf:Patrician#unpacked | 4 | 1072 | 58 |
 | mdat.2 (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
@@ -42,6 +43,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- Patrician: code lead from fmtread (97168 bytes, hunk exe), 0 of 15 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
 - patrician, the (1992)(ascon)(disk 1 of 3)[a]/Patrician, The (1992)(Ascon)(Disk 1 of 3)[a].adf:Songs/mdat.2: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 4 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 4 branch displacement
 - 1 never-loaded region(s), 11288 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
@@ -55,6 +57,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `modify_interrupt_mask` (Patrician): Checks a word in a global variable and, if non-zero, performs several bit set and bit clear operations on the hardware interrupt mask register. Kind: disk hardware check. Pass path: CIAB_PRB read value indicates valid disk hardware or proper disk presence.
 - `perform_device_io` (Patrician): Saves registers, calls several routines via a pointer in a global variable to manage device ports and operations, and returns with d0 set to either one or zero. Kind: trackdisk device I/O check. Pass path: branch taken when tst.l d0 is zero (success case), followed by movea.l an address.l, a0.
 - `initialize_audio_structure_2` (tfmx.obj): Initializes audio parameters by calculating table offsets based on structure values, copying data from tables to another structure, and setting up hardware registers for audio output. Kind: disk hardware check. Pass path: ADKCON register read/write operations succeed without triggering protection traps.
+- `save_system_state_and_disable_hardware` (Patrician#unpacked): Programs the interface port, forbids task switching, saves the interrupt vector and interrupt and DMA states, disables interrupts and DMA, clears blitter control, and returns. Kind: disk hardware check. Pass path: CIAB_PRB register read and comparison operation.
 
 ## Functions
 
@@ -69,6 +72,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_and_populate_data_table`: Clears a block of memory using a loop, then repeatedly calls a routine to load a value from a table into a destination and another routine to process that value, following a series of conditional checks.
 - `check_hardware_status_and_delay`: Checks specific bits in the CIAA and POTGOR registers; if certain conditions are met, it calls a routine via a pointer in a6 within a loop that runs 149 times, otherwise it returns a value in d0.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `run_intro_challenge_sequence`: Samples a bounded timer value, configures graphics and blitter data, handles input, compares sentinel-terminated byte sequences, performs final hardware calls, clears d0 and returns.
+- `mark_mismatch_and_retry_intro`: Stores negative one in a comparison buffer, performs four graphics and input calls, tests a global flag, sets it when clear, then branches back to retry.
+- `cleanup_intro_and_release_system`: Performs blitter, copy, calculation and input calls, pops a longword into d0, then jumps to the system resource release function.
 - `process_data_and_call_library`: Calls a routine with a pointer in d1 and d4, then if a global variable is non-zero, performs arithmetic involving a multiplication and an addition to update a global variable, and finally calls several routines using a pointer from a structure in a6.
 - `update_status_and_call_routine`: Sets a global word to zero, calls a routine using a pointer from a global structure, and if the return value is not zero, updates a global longword and calls two more routines via the same structure before checking if a global longword equals 80 and calling another routine.
 - `execute_hardware_sequence`: Calls five different routines in sequence, including one that uses a value in d1, before returning.
@@ -310,7 +316,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_system_state_3`: Calls several subroutines, clears a global word, checks a bit in a word from a table, calls a subroutine, performs arithmetic on d2, updates several values in a structure, and calls multiple subroutines to update system state.
 - `execute_data_sequence`: Calls a subroutine, loads a pointer into a0, calls a subroutine, calls another subroutine with d1 set to 50, and calls a third subroutine with a pointer in a0 before branching.
 - `frag_jsr_move_lea_bne_bra`: Short code fragment that calls another routine, then copies 1 to a fixed memory address, then loads the address of a fixed memory address into a0, then calls another routine, then copies 80 to d1, then calls another routine, then loads the address of a fixed memory address into a0, then calls another routine, then branches if the last result was not zero, then jumps to another point in the code.
-- `configure_blitter_parameters`: Initializes blitter parameters by calling two routines, setting a global longword to zero, performing comparisons and arithmetic operations, and calculating offsets for hardware registers.
+- `initialize_indexed_system_counter`: Sets bits in d4 and the byte through a3, invokes table and blitter functions, clears one global longword, and conditionally derives another counter from indexed table data.
 - `calculate_system_offsets`: Performs several arithmetic operations involving division and multiplication to update global longwords, calls multiple routines, and performs bitwise operations and comparisons to determine subsequent branches.
 - `frag_lea_bra_2`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
 - `compare_and_branch`: Compares a longword in d0 to a longword at a global address, and if it is not less than or equal, checks if the third bit of a word from a global variable is set; otherwise it loads a pointer into a0 and branches to another address.
@@ -696,6 +702,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_23`: Short code fragment that jumps to another point in the code.
 - `frag_bra_24`: Short code fragment that jumps to another point in the code.
 - `frag_bra_25`: Short code fragment that jumps to another point in the code.
+- `jump_to_update_pointer_table_entry`: Jump stub: passes control straight on to update_pointer_table_entry.
+- `jump_to_frag_move_tst_bne_bsr_bra`: Jump stub: passes control straight on to frag_move_tst_bne_bsr_bra.
+- `jump_to_frag_addq_bra`: Jump stub: passes control straight on to frag_addq_bra.
+- `jump_to_frag_clr_st_rts`: Jump stub: passes control straight on to frag_clr_st_rts.
 - `frag_addq_bra`: Short code fragment that adds 1 to the memory at an offset from a0, then jumps to another point in the code.
 - `frag_st_move_cmp_bne_bra`: Short code fragment that sets the memory at an offset from a0 to all ones, then copies the memory at an offset from a5 to d0, then compares d0 with the memory at an offset from a5, then branches if the last result was not zero, then copies the memory at an offset from a5 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_addq_bsr_st_rts`: Short code fragment that adds 1 to the memory at an offset from a5, then calls another routine, then sets the memory at an offset from a6 to all ones, then returns.
@@ -740,6 +750,37 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_39`: Short code fragment that jumps to another point in the code.
 - `frag_bra_40`: Short code fragment that jumps to another point in the code.
 - `frag_bra_41`: Short code fragment that jumps to another point in the code.
+- `jump_to_copy_and_update_flags`: Jump stub: passes control straight on to copy_and_update_flags.
+- `branch_to_tfmx_entry_one`: Branches directly to the first TFMX continuation without modifying registers, memory or the stack and does not return locally.
+- `jump_to_frag_move_add_addq_bra_2`: Jump stub: passes control straight on to frag_move_add_addq_bra_2.
+- `jump_to_frag_move_addq_bra_4`: Jump stub: passes control straight on to frag_move_addq_bra_4.
+- `branch_to_tfmx_entry_two`: Branches directly to the second TFMX continuation without modifying registers, memory or the stack and does not return locally.
+- `jump_to_frag_tst_bne_addq_bra`: Jump stub: passes control straight on to frag_tst_bne_addq_bra.
+- `jump_to_frag_move_ext_add_bra`: Jump stub: passes control straight on to frag_move_ext_add_bra.
+- `jump_to_frag_move_add_addq_bra`: Jump stub: passes control straight on to frag_move_add_addq_bra.
+- `jump_to_frag_clr_addq_tst_bne_move_bra`: Jump stub: passes control straight on to frag_clr_addq_tst_bne_move_bra.
+- `branch_to_tfmx_entry_three`: Branches directly to the third TFMX continuation without modifying registers, memory or the stack and does not return locally.
+- `branch_to_tfmx_entry_four`: Branches directly to the fourth TFMX continuation without modifying registers, memory or the stack and does not return locally.
+- `jump_to_frag_move_bra_6`: Jump stub: passes control straight on to frag_move_bra_6.
+- `jump_to_frag_move_tst_bne_bra`: Jump stub: passes control straight on to frag_move_tst_bne_bra.
+- `jump_to_update_accumulator_values`: Jump stub: passes control straight on to update_accumulator_values.
+- `jump_to_frag_clr_move_addq_bra`: Jump stub: passes control straight on to frag_clr_move_addq_bra.
+- `jump_to_frag_st_addq_bra`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_decrement_and_branch_2`: Jump stub: passes control straight on to decrement_and_branch_2.
+- `jump_to_decrement_and_branch_2_2`: Jump stub: passes control straight on to decrement_and_branch_2.
+- `jump_to_decrement_and_branch_2_3`: Jump stub: passes control straight on to decrement_and_branch_2.
+- `jump_to_decrement_and_branch_2_4`: Jump stub: passes control straight on to decrement_and_branch_2.
+- `branch_to_tfmx_scaled_value`: Branches directly to the TFMX scaled-value path without modifying registers, memory or the stack and does not return locally.
+- `jump_to_frag_st_addq_bra_2`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_move_lsl_or_bsr_bra`: Jump stub: passes control straight on to frag_move_lsl_or_bsr_bra.
+- `jump_to_frag_st_addq_bra_3`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_st_addq_bra_4`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_st_addq_bra_5`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_st_addq_bra_6`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_st_addq_bra_7`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_st_addq_bra_8`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_st_addq_bra_9`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_st_addq_bra_10`: Jump stub: passes control straight on to frag_st_addq_bra.
 - `frag_tst_beq_addq_bra`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was zero, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_st_addq_bra`: Short code fragment that sets the memory at an offset from a5 to all ones, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_clr_addq_tst_bne_move_bra`: Short code fragment that clears the memory at an offset from a5 (3 times in a row), then adds 1 to the memory at an offset from a5, then tests the memory at an offset from a6, then branches if the last result was not zero, then copies the memory at an offset from a5 to a fixed memory address, then jumps to another point in the code.
@@ -758,12 +799,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_add_addq_bra_2`: Short code fragment that copies the memory at an offset from a5 to d0, then adds d0 to d0, then adds the memory at an offset from a5 to d0, then adds the memory at an offset from a6 to d0, then copies d0 to the memory at an offset from a5, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_move_addq_bra_4`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a5, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_move_lsl_or_bsr_bra`: Short code fragment that copies the memory at an offset from a5 to the memory at an offset from a6, then copies the memory at an offset from a5 to d0, then shifts d0 left by 4, then merges d0 into the memory at an offset from a6, then copies the memory at an offset from a6 to d0, then calls another routine, then jumps to another point in the code.
+- `load_tfmx_byte_and_table_pointer`: Loads a byte from four bytes through a5 into d2, loads a PC-relative table address into a1, then branches onward.
 - `frag_moveq_lea_bra`: Short code fragment that loads 0 into d2, then loads the address of a location in the code into a1, then jumps to another point in the code.
 - `compute_scaled_value_and_store`: Computes a scaled value by multiplying two values and shifting the result, then stores the computed value in a structure at multiple memory locations based on conditional logic.
 - `frag_move_tst_bne_bra`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a5, then tests the memory at an offset from a5, then branches if the last result was not zero, then copies the memory at an offset from a6 to the memory at an offset from a5, then jumps to another point in the code.
 - `copy_and_update_flags`: Copies a byte from one location to another, sets a flag byte, and performs conditional updates to word values in a structure based on test results.
+- `copy_note_bytes_and_advance`: Copies command bytes from a6 into several a5 fields, halves one byte, conditionally copies a word, clears a word, increments the position, and branches onward.
+- `store_four_command_bytes`: Copies four bytes from a6 into consecutive control fields at a5, increments the word position field, and branches to the next dispatch stage.
 - `frag_clr_bra_2`: Short code fragment that clears the memory at an offset from a5 (4 times in a row), then jumps to another point in the code.
-- `calculate_pointer_offset_2`: Calculates an address offset using a lookup table, stores the result in a global variable, and uses the value to perform a conditional jump.
+- `decrement_active_countdown`: Tests two a5 status bytes, branches for disabled or zero states, preserves the sentinel value, otherwise decrements the countdown byte and continues.
+- `set_countdown_sentinel`: Sets the countdown byte at a5 to all bits set, then branches to the shared continuation path.
+- `load_decremented_command_count`: Loads a command byte from a6 into d0, subtracts one, stores the result in the a5 countdown field, and branches onward.
+- `select_indexed_sequence_pointer`: Saves current pointer and word fields, masks a command index, loads an indexed longword, adds the base, updates a5 state, and branches to dispatch.
 - `frag_move_bra_6`: Short code fragment that copies the memory at an offset from a5 to the memory at an offset from a5 (2 times in a row), then jumps to another point in the code.
 - `update_accumulator_values`: Updates an accumulator by adding a value, performs conditional logic based on comparison results, and calculates a scaled result using multiplication and bit shifting.
 - `frag_clr_move_addq_bra`: Short code fragment that clears the memory at an offset from a5, then copies the memory at an offset from a6 to the memory at an offset from a5, then copies the memory at an offset from a6 to the memory at a4, then copies 1 to the memory at an offset from a5, then copies 1 to the memory at an offset from a4, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
@@ -809,3 +856,64 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
+
+### Patrician, The (1992)(Ascon)(Disk 1 of 3)[a].adf:Patrician#unpacked
+
+- `initialize_game_hardware_and_assets`: Calls initialization stages, installs an interrupt vector, enables interrupts and DMA, clears memory, configures graphics data, performs rendering calls, restores services, and returns.
+- `ack_interrupt_restore_registers`: Saves d0 through d7 and a0 through a6, calls one routine, clears a memory word, acknowledges an interrupt request, restores registers, and returns from exception.
+- `run_intro_state_machine`: Updates a state word, calls drawing and transition code for matching states, tests the fire button, repeats while a completion word is clear, then returns.
+- `advance_or_initialize_transition`: Checks the current state, decrements timing words, prepares source and destination pointers, calls one of two transition operations, sets a flag when initializing, and returns.
+- `tick_state_delay_and_advance`: Decrements a delay word, branches away while nonzero, reloads it with 392, increments the state word, and returns.
+- `copy_timed_table_word`: Decrements and reloads a timer, indexes a word table, copies the selected word to two destinations, advances the index, and marks completion after fifteen entries.
+- `copy_timed_word_pair`: Decrements and reloads a timer, indexes two caller supplied word tables, copies their entries to two destinations, advances the index, then advances state after seventeen entries.
+- `fetch_and_wrap_pointer_entry`: Loads a pointer cursor, fetches one longword into a2, advances the cursor, and resets the stored cursor to an earlier table address at the boundary.
+- `expand_tiles_into_planar_rows`: Uses each source byte to select six bytes, writes them into six destination planes, advances across 33 columns and nineteen rows, then returns.
+- `increase_color_word_until_limit`: Repeatedly sets and tests a flag byte, adds 273 to a color word, and exits through a shared branch when the word reaches 4095.
+- `decrease_color_word_until_zero`: Repeatedly sets and tests a flag byte, subtracts 273 from a color word, and exits through a shared branch when the subtraction produces zero.
+- `animate_geometry_downward`: Adjusts four coordinate words and a step word, calls six update stages, tests blitter DMA, decrements a repetition counter, and repeats until it reaches zero.
+- `animate_geometry_upward`: Calls six update stages, tests blitter DMA, adjusts four coordinate words and a step word in the opposite direction, decrements a counter, and repeats until zero.
+- `fill_blitter_destination_block`: Returns early when a control word is zero; otherwise waits for the blitter, selects a destination offset, configures constant fill registers, starts the blit, and returns.
+- `toggle_copper_bitmap_pointer`: Inverts a selector word, writes one of two bitmap pointers into four copper words, stores the alternate pointer for later use, and returns.
+- `clear_bitmap_with_blitter`: Waits until the blitter is idle, loads a destination pointer, configures a zero-source blit with zero modulo, starts a rectangular clear, and returns.
+- `rotate_seven_coordinate_pairs`: Loads two indexed scale values, transforms seven coordinate pairs around fixed centers using signed multiplication and shifts, writes the results sequentially, and returns.
+- `clip_and_draw_six_edges`: Processes six coordinate pairs, orders and clips each line against horizontal and vertical bounds, calculates intersections, calls the line drawer for visible segments, and returns.
+- `draw_line_with_blitter`: Orders endpoints, computes framebuffer start and line deltas, selects an octant control value, waits for the blitter, writes line-mode registers, and starts the blit.
+- `copy_bitmap_region_with_blitter`: Offsets a bitmap pointer, waits for the blitter, assigns matching source and destination pointers, sets masks and modulos, starts the rectangular copy, and returns.
+- `save_system_state_and_disable_hardware`: Programs the interface port, forbids task switching, saves the interrupt vector and interrupt and DMA states, disables interrupts and DMA, clears blitter control, and returns.
+- `restore_system_graphics_state`: Restores the interrupt vector and interrupt and DMA settings, opens graphics.library, installs its copper pointers, closes the library, permits task switching, and returns.
+- `decrement_packed_decimal_words`: Walks words from a0 toward a1 in d5 strides, subtracts one from each nonzero packed digit, clears a status word after changes, and returns.
+- `increment_packed_decimal_toward_target`: Compares three packed digit fields between a0 and a1, increments eligible source digits when their differences meet a threshold, advances both pointers, and repeats through a2.
+- `write_copper_pointer_pair`: Writes two adjacent copper register numbers and the two halves of d0 through a0, using d1 and d1 plus two, then returns.
+- `build_copper_pointer_lists`: Writes several bitmap pointers and register pairs into two copper list areas, then calls the pointer writer eight times for repeated entries and returns.
+- `initialize_audio_sample_tables`: Scans bytes to find a maximum, builds 31 sample pointers and clears their starts, enables a port bit, sets a counter, silences four channels, and clears state.
+- `silence_four_audio_channels`: Clears the volume words for all four audio channels, disables their four DMA bits, and returns.
+- `advance_audio_tick_counter`: Saves working registers, increments an audio tick byte, compares it with the configured limit, branches to channel updates while below it, otherwise clears the tick and continues.
+- `update_all_four_audio_channels`: Loads four channel-state addresses and the four audio hardware bases in turn, calls the channel updater for each, then branches to the shared audio continuation.
+- `select_period_nibble_mode`: Divides the tick byte by three, branches according to the remainder, otherwise extracts the upper nibble of a channel byte into d0 and continues.
+- `extract_lower_period_nibble`: Loads a channel byte into d0, keeps its lower four bits, and branches to the shared period selection code.
+- `load_base_period_word`: Loads the channel base period word into d2 and branches to the common hardware store.
+- `lookup_period_threshold`: Doubles the selected index, loads a period table word into d2, scans up to 37 thresholds against the channel word, and returns if none match.
+- `store_audio_period_word`: Writes d2 into the audio period register at a5 and returns.
+- `prepare_pattern_channels`: Computes a pattern offset from playback state, clears an aggregate DMA word, initializes each of four channel states through one call, then branches to audio activation.
+- `decode_channel_sample_entry`: Copies a pattern longword into channel state, derives a sample index, loads sample pointer and length fields, calculates loop data when present, writes hardware length, and continues.
+- `configure_nonlooping_sample_state`: Calculates the channel sample pointer, stores repeat and hardware length values, tests the period and mode, optionally calls pitch setup, then branches to final channel processing.
+- `start_channel_dma_and_sample`: Masks and stores the period, disables the channel DMA bit, clears a state byte, writes sample pointer, length and period to hardware, accumulates DMA bits, then continues.
+- `enable_dma_and_advance_pattern`: Runs two delay loops, enables accumulated audio DMA, writes loop pointers and lengths for four channels, advances the pattern offset and index, restores registers when playback ends.
+- `compare_current_and_target_period`: Masks the current period into d2, stores it as a target field, clears a direction byte, compares it with the existing period, and marks upward movement when smaller.
+- `clear_target_period_word`: Clears the target period word in channel state and returns.
+- `raise_period_toward_target`: Captures a new step byte, clears its source, adds the step to the current period, clamps at the target, clears the target when reached, writes hardware period, and returns.
+- `lower_period_toward_target`: Subtracts d0 from the current period, compares the result with the target, clamps and clears the target when crossed, writes the hardware period, and returns.
+- `calculate_vibrato_period_increase`: Captures a depth byte, indexes a waveform table from the phase byte, scales the value by depth, adds it to the base period when phase is nonnegative, and continues.
+- `apply_vibrato_period_decrease`: Subtracts d2 from d0, writes the resulting audio period, derives a phase increment from the depth byte, adds it to the phase byte, and returns.
+- `restore_base_audio_period`: Copies the channel base period word into the audio hardware period register and returns.
+- `dispatch_audio_effect_mode`: Tests the encoded effect word, extracts its lower mode nibble, branches to six specialized effect paths, otherwise writes the current period and returns.
+- `increase_audio_volume_clamped`: Extracts the upper nibble of a command byte, adds it to the channel volume, clamps the value at 64, writes the hardware volume, and returns.
+- `decrease_audio_volume_clamped`: Extracts the lower nibble of a command byte, subtracts it from channel volume, clamps negative results to zero, writes the hardware volume, and returns.
+- `decrease_period_with_lower_bound`: Subtracts the command byte from the stored period, masks to twelve bits, clamps values below 113 while preserving upper flags, writes the hardware period, and returns.
+- `increase_period_with_upper_bound`: Adds the command byte to the stored period, masks to twelve bits, clamps values at 856 while preserving upper flags, writes the hardware period, and returns.
+- `dispatch_pattern_control_command`: Extracts the lower nibble of a channel command and branches for values eleven, twelve, thirteen or fifteen; otherwise it returns.
+- `write_cia_audio_filter_bit`: Extracts the lowest command bit, shifts it into position, clears that bit in CIAA_PRA, merges the new value, and returns.
+- `toggle_pattern_repeat_flag`: Inverts the pattern control flag byte and returns.
+- `select_pattern_and_toggle_flag`: Subtracts one from a command byte, stores it as the pattern index, inverts the pattern control flag, and returns.
+- `clamp_and_write_channel_volume`: Clamps the command byte to at most 64, writes it into the audio channel volume register, and returns.
+- `set_audio_tick_limit`: Masks a command byte to five bits, returns if zero, otherwise clears the tick counter, stores the new tick limit, and returns.

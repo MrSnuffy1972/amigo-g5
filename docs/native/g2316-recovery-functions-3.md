@@ -5,6 +5,12 @@
 ### King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][a].adf:kq1
 (continued)
 
+- `increment_and_compare_value_2`: Increments a 16-bit value at offset -6 of a structure in a5, moves a value from offset -14 of the structure into d0, decrements the value at offset -14, compares d0 to a value at offset -16, and branches based on the result or otherwise branches to another location.
+- `execute_parameter_parsing_with_d4`: Pushes the word in d4 onto the stack, calls a routine at the address in a2, and compares the result in d0 to 65535.
+- `increment_and_branch_2`: Increments a 16-bit value at a negative offset from a5 and branches to another location.
+- `branch_with_offset_value`: Loads a 16-bit word from an offset of negative 6 from a5 into d0 and branches to another routine.
+- `perform_signed_division_2`: The routine reads two signed inputs, flips the sign flag based on their signs, calls another routine and optionally negates its result, then combines that result with the second input into a 32-bit value.
+- `prepare_signed_division_2`: Clears d4, checks the sign of d0 and d1, negates them if they are negative, increments d4 if d0 was negative, and then calls another routine before moving d1 into d0 and branching.
 - `call_and_return_concatenated_2`: The routine calls another routine and returns a 64-bit value formed by concatenating the original D1 contents with the value left in D1 by the call.
 - `recursive_call_4`: The routine calls another routine and then returns.
 - `swap_and_rotate_words_2_2`: Swaps the high and low words of a value, then repeatedly doubles a pair of words while propagating carry and performing conditional subtract.
@@ -18,6 +24,7 @@
 - `chain_result_to_output`: Passes the result of a function call to a write wrapper followed by an output wrapper.
 - `process_scripted_event_2`: Checks a pointer stored in a structure at an offset from a register and invokes the function it points to if non-null, then calls another routine.
 - `process_scripted_event`: The routine checks a set of flags stored in a structure pointed to by a4 and conditionally calls other routines with values taken from that structure, updates a pointer field from the structure, and optionally invokes a supervisor-mode callback and a global function pointer.
+- `process_scripted_event_3`: Tests two long values in a global structure, performs conditional operations based on word values, calls library functions with parameters from the structure, and manages stack space before returning.
 - `restore_stack_and_return`: Moves the value at the top of the stack into register d4, unlinks a5, and returns.
 - `process_file_handle`: Checks if an index is valid within a range and if a pointer in a table is non-zero, then either calls another routine with the value at that pointer or sets the pointer to zero, finally returning a status.
 - `call_close_2`: Wrapper that calls the dos library function Close and returns its result to the caller.

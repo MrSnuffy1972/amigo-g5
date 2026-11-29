@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901520 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 16 of 16 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 2973 of 2973 named (139 author symbols), 2973 of 2973 described (256 by rule, 2590 by the local model) |
+| Functions named and described | pass, 2979 of 2979 named (139 author symbols), 2979 of 2979 described (256 by rule, 2593 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 390 of 390 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 48200 of 48201 instructions identical in start and length, 0 mismatches |
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 253168 |
-| code | 163234 |
-| data | 374728 |
+| code | 163246 |
+| data | 374716 |
 | padding | 6454 |
 | unused | 103936 |
 
@@ -27,16 +27,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][a].adf:Install | 3 | 5285 | 159 |
+| King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][a].adf:Install | 3 | 5287 | 161 |
 | stack | 2 | 117 | 2 |
 | SkidRow | 2 | 233 | 8 |
 | endcli | 2 | 182 | 3 |
 | click | 1 | 3 | 1 |
 | King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][a].adf:amiga3v.drv | 3 | 889 | 66 |
 | King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][a].adf:mt32.drv | 3 | 564 | 45 |
-| King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][a].adf:prog | 3 | 35935 | 2390 |
+| King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][a].adf:prog | 3 | 35937 | 2392 |
 | King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][a].adf:amigasnd.drv | 3 | 3107 | 166 |
-| King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][a].adf:kq1 | 3 | 1809 | 120 |
+| King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][a].adf:kq1 | 3 | 1811 | 122 |
 | King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][a].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 2 |
@@ -123,6 +123,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `_creat`: Passes its argument to a routine that searches a table of pointers and potentially updates an entry.
 - `_open`: Iterates through a table of 6-byte entries to find an empty slot, potentially locking, deleting, or opening files using various library functions, and stores the resulting file handle and flags into the table.
 - `_read`: Calls _Chk_Abort, __IoErr, __Read, __main and _geta4.
+- `initialize_installation`: Sets up installation data by loading a string address, calling a library function with a constant, storing the result in a global variable, and then branching based on the result.
 - `_geta4`: Loads the constant value seven thousand one hundred and sixty-six into register a4 and returns.
 - `__main`: The routine allocates a block of memory and initializes fields in a global structure, then obtains the current task and either processes a Workbench message or parses command-line arguments.
 - `tiny_move`: Small routine of 1 instruction that copies d0 to d5.
@@ -164,6 +165,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `__abort`: Passes the result of a function call to a write wrapper followed by an output wrapper.
 - `_exit`: The routine checks a global variable and, if non-zero, calls the routine stored there as a cleanup handler, then calls the standard exit routine.
 - `__exit`: The routine releases resources allocated during installation and then terminates the installer.
+- `free_memory_blocks`: Frees two memory blocks using a global variable's values and then calls Forbid.
 - `tiny_move_unlk_rts`: Small routine of 3 instructions that copies (a7)+ to d4, then removes the stack frame held in a5, then returns.
 - `_close`: Validates a file descriptor against a table, checks a bit in the structure at offset 1, calls another routine to close the file if the bit is not set, and clears the value in the table.
 - `_Close`: Jump stub: passes control straight on to __Close.
@@ -1537,6 +1539,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `build_match_list_standard_2`: Pushes several values from the stack frame onto the stack, calls a routine, adjusts the stack pointer, stores the result in a local variable, and branches to another location.
 - `build_match_list_with_param`: Pushes several values from the stack frame onto the stack, including a value from offset 20 of the stack frame, calls a routine, adjusts the stack pointer, stores the result in a local variable, and branches to another location.
 - `process_linked_list_entry_2`: Processes a linked list entry by filtering and reorganizing its data, then checks table values and performs conditional operations based on the results.
-- `frag_move_jsr_lea_bra`: Short code fragment that copies the memory at an offset from a5 to the stack (4 times in a row), then calls filter_and_reorganize_linked_list, then loads the address of the memory at an offset from a7 into a7, then copies d0 to the memory at an offset from a5, then jumps to another point in the code.
 
 The function list continues in: g2316-recovery-functions-2.md, g2316-recovery-functions-3.md.

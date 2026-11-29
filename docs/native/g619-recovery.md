@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (921264 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 69 raw-word lines |
-| Functions named and described | pass, 187 of 187 named (0 author symbols), 187 of 187 described (4 by rule, 181 by the local model) |
+| Functions named and described | pass, 196 of 196 named (0 author symbols), 196 of 196 described (12 by rule, 182 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1508 of 1508 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4631 of 4631 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4634 of 4634 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 35159 |
-| code | 18280 |
-| data | 779491 |
+| code | 18884 |
+| data | 778887 |
 | padding | 270 |
 | unused | 88064 |
 
@@ -30,8 +30,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Lotus Esprit Turbo Challenge.adf:bootblock | 1 | 18 | 2 |
 | logged disk load from Lotus Esprit Turbo Challenge.adf boot-block load | 1 | 127 | 2 |
 | logged disk load from Lotus Esprit Turbo Challenge.adf boot-block load | 1 | 134 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4222 | 179 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 130 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4398 | 185 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 133 | 5 |
 
 ## Cases handled
 
@@ -129,6 +129,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_state_and_indices`: Calls three different routines in sequence, checks a global variable against 20, and based on bit tests of another global variable, modifies a counter value, performs bitwise operations on it, and updates several global variables with the value 1.
 - `initialize_global_value`: Writes a 16-bit constant value to a global memory location and returns zero in a register.
 - `initialize_dma_registers`: Sets all DMA control bits and interrupt enable bits to their maximum value, then copies a block of data from a program area to a custom chip register area.
+- `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
+- `copy_render_data`: Copies 32-bit words and 16-bit words from multiple source addresses to a destination address with specific offsets, repeating this pattern 59 times while incrementing the destination pointer.
+- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_9`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_10`: Empty routine: returns to the caller immediately without doing anything.
 - `call_stub`: Call stub: calls one other routine as a subroutine and returns to its own caller when that routine returns.
 - `update_global_index`: Checks a global variable against a constant and, if certain conditions are met, updates that global variable to a new value.
 - `check_and_update_global_state`: Checks if a global variable equals a specific value and calls another routine if so.
@@ -165,11 +171,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_structured_data_2`: Copies blocks of data from one memory area to another, clearing specific offsets within each block during the process.
 - `update_sprite_attribute_table`: Parses a command stream to update or copy sprite or tile attribute data in a global buffer.
 - `apply_bitmask_to_buffer`: Iterates through a source table to perform bitwise OR operations on specific bit positions within a destination buffer.
-- `update_state_and_copy_data`: Updates state-related globals and function pointers, performs a nested loop to copy a block of data, and updates a table-driven pointer or offset.
+- `update_state_globals`: Updates state-related global variables based on bit tests and counter values, calls several helper routines, and modifies function pointers and table entries under specific conditions.
 - `set_bit_in_byte`: Sets a specific bit in a byte at a memory location pointed to by a register, where the bit index is determined by a register value masked or otherwise masked with a bitmask.
 - `clear_function_pointer`: Replaces a global function pointer with a previously saved address.
 - `swap_function_pointers`: Saves two function pointers from a table, calls another routine, and then restores the original pointers and updates a global variable.
-- `check_value_range`: Compares a value against certain thresholds and conditionally calls another routine.
+- `scale_and_branch_value`: Scales a word value, clamps it to a minimum threshold, and conditionally calls another routine based on the result.
 - `copy_memory_block`: Performs a nested loop to copy data from one memory location to another in large chunks.
 - `populate_data_table`: Repeatedly calls a routine to copy a block of data from a source table to a destination table using a nested loop structure.
 - `copy_structured_data`: Copies data from a source table to a destination table using a nested loop with specific offsets.
@@ -232,8 +238,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_recursive_call`: The routine calls itself and then returns.
 - `initialize_shift_operations`: Sets up address pointers in registers a0, a1, and a2, then calls another routine and returns.
 - `multiply_and_branch`: Multiplies several values and uses a result to calculate a jump target for a function call.
-- `compute_bit_shifted_values_2`: Calculates bit-shifted or bit-rotated values and stores them in a destination, using a loop that checks a global variable and potentially calls another routine via a pointer.
-- `execute_indirect_jump`: Compares two values and, if they are not equal, performs an indirect jump to a function selected from a table via a scaled index.
 - `compute_bit_shifted_values`: Calculates a series of bit-shifted or bit-rotated values using a sequence of left-shifts and carry-bit propagation, then stores the resulting bytes into a destination buffer offset by a global variable.
 - `looped_shift_with_table_lookup`: The routine repeatedly shifts an input value, using a table pointer when the value becomes zero, decrementing a short counter derived from an unable to be determined input register until it reaches minus one.
 - `traverse_hierarchical_tree_structure`: Iteratively descends through a tree or linked structure by checking for zero values and moving to a parent or child node using a series of conditional checks.
@@ -248,6 +252,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_shifted_values`: Performs iterative bit-shift operations on data values in registers updating memory locations through an address register, then loops to process shifted data with a table lookup and bit shifting computation.
 - `update_shifted_values_2`: Performs iterative bit-shift operations on data values in registers updating memory locations through an address register, and then processes a table lookup with shifted data.
 - `shift_and_update_values`: Performs iterative bit-shift operations on data values in registers d3, d4, d6, and d7, updating memory locations through address register a.
+- `process_shifted_values`: Performs multiple table lookups with different shift values and accumulates results in registers, then calls various computation routines based on conditional branches.
+- `execute_tree_traversal`: Executes hierarchical tree traversals with specific parameters, updates a counter and buffer location, and loops through multiple iterations before branching to a common exit point.
 - `perform_bit_shifted_computation`: Performs iterative bit-shift operations on data values in registers d3, d4, d6, and d7, updating memory locations through address register a2, then branches to another routine.
 - `unpack_nibbles_and_expand_table`: Unpacks nibbles from a source buffer into a series of byte arrays and uses those values to index into a table for generating an expanded data set.
 - `clear_memory_range`: Clears a range of memory by setting several global variables to zero and then zeroing out a block of memory using a pointer and a loop.
@@ -255,4 +261,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `update_global_values`: Performs a series of additions using several global variables and constant values.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
 - `decode_joystick_direction_bits`: Reads a value from a memory location, decodes certain bits using an XOR-shift technique, and stores the result in a global variable, while also performing certain arithmetic on a pointer-based value.

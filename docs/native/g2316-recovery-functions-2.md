@@ -5,6 +5,7 @@
 ### King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][a].adf:prog
 (continued)
 
+- `frag_move_jsr_lea_bra`: Short code fragment that copies the memory at an offset from a5 to the stack (4 times in a row), then calls filter_and_reorganize_linked_list, then loads the address of the memory at an offset from a7 into a7, then copies d0 to the memory at an offset from a5, then jumps to another point in the code.
 - `process_linked_list_4`: Processes a linked list by filtering and reorganizing its entries based on table values, then performs conditional checks and updates related data structures.
 - `build_match_list_short_branch`: Pushes several values from the stack frame onto the stack, calls a routine, adjusts the stack pointer, stores the result in a local variable, and performs a short branch to another location.
 - `process_linked_list_entry_3`: Processes a linked list entry by filtering and reorganizing it, then checks table values and performs polygon point testing based on the results.
@@ -1085,6 +1086,7 @@
 - `save_and_jump_to_handler`: The routine saves registers d3 through d7 and a1 through a7 to a memory location pointed to by a value on the stack, then jumps to a pointer retrieved from the stack.
 - `call_handler_with_conditional_save`: The routine checks a word from the stack; if it is non-zero, it saves registers from a pointer in a4 to the stack and jumps to a pointer in a1, otherwise it sets d0 to one and returns.
 - `clear_zero_table_and_dispatch`: The routine clears a block of memory to zero, stores a pointer to a library base, copies a global variable into a local slot and checks a flag in that variable.
+- `initialize_installation_2`: Sets up installation data by loading a string address, calling a library function with a constant, storing the result in a global variable, and then branching based on the result.
 - `load_address_into_a4`: The routine loads the constant value 7ffe into register a4 and returns.
 - `initiate_game_state`: The routine initializes a game state structure pointed to by a global variable, sets several flags in the structure, writes a magic constant into a table entry and then dispatches to other routines to load resources and start execution.
 - `copy_d0_to_d5`: The routine copies the contents of register d0 into register d5.
@@ -1159,6 +1161,7 @@
 - `clear_and_branch_5`: Sets d0 to zero and performs a relative branch.
 - `recursive_handler_check`: Checks a global variable for a non-zero value and, if set, calls the routine stored there.
 - `process_event_queue`: The routine checks a set of flags stored via a base pointer and, when set, invokes another routine with arguments derived from those flags and a table of function pointers.
+- `handle_global_conditions`: Tests two long values in a global structure, performs conditional operations on word values, calls library functions with parameters from the structure, and manages stack space before returning.
 - `unlock_mutex`: Copies a long value from the stack into d4, unlocks the mutex in a5, and returns.
 - `call_close_3`: Performs an indirect jump to call the close routine.
 - `call_close`: Wrapper that calls the dos library function Close and returns its result to the caller.
@@ -1426,6 +1429,7 @@
 - `check_and_close_file`: Checks if two bits are set in a byte at offset 12 of a structure; if they are, it calls a routine, writes the value 4 to a memory location, and returns -1, otherwise it loads a byte from an offset in a pointer, writes two values to a table, and calls another routine if bit 3 of the byte at offset 12 is set.
 - `update_structure_data`: Writes a 32-bit value and a 16-bit value to a structure at an offset determined by a multiplier, then calls another routine if a specific bit is set in a byte at offset 12 of a structure.
 - `copy_memory_range`: Copies a block of memory byte-by-byte from one address to another, handling forward and backward copying depending on the relative order of the source and destination pointers using a signed repeat count.
+- `load_and_store_string`: Loads a string address from memory location 3174 into register a1, calls a library function using vector -408(a6), stores the returned value to memory location -32496(a4), and branches based on whether the result is zero.
 - `load_a4_with_end_of_mem`: Loads the address of a specific memory location into A4 and returns.
 - `tokenize_and_store_string`: Parses a string into individual tokens by handling whitespace and quoted substrings, then stores the resulting pointers into a new array.
 - `set_d0_limit_and_branch`: Moves the contents of D0 to D0, sets D0 to a 16-bit constant, and branches to another location.
@@ -1458,9 +1462,3 @@
 - `fetch_and_call_byte`: Loads a pointer from a negative offset from a5, increments that pointer, and calls a routine with the byte at that location as a signed word, looping if the result in d0 is not 65535.
 - `process_audio_parameter_buffer`: Increments a pointer in a table, checks a byte at the new location, and if non-zero, compares a word from the table against a value and adds it to a destination offset before branching based on a status check.
 - `execute_parameter_parsing`: Pushes the constant 32 onto the stack, calls a routine at the address in a2, and compares the result in d0 to 65535.
-- `increment_and_compare_value_2`: Increments a 16-bit value at offset -6 of a structure in a5, moves a value from offset -14 of the structure into d0, decrements the value at offset -14, compares d0 to a value at offset -16, and branches based on the result or otherwise branches to another location.
-- `execute_parameter_parsing_with_d4`: Pushes the word in d4 onto the stack, calls a routine at the address in a2, and compares the result in d0 to 65535.
-- `increment_and_branch_2`: Increments a 16-bit value at a negative offset from a5 and branches to another location.
-- `branch_with_offset_value`: Loads a 16-bit word from an offset of negative 6 from a5 into d0 and branches to another routine.
-- `perform_signed_division_2`: The routine reads two signed inputs, flips the sign flag based on their signs, calls another routine and optionally negates its result, then combines that result with the second input into a 32-bit value.
-- `prepare_signed_division_2`: Clears d4, checks the sign of d0 and d1, negates them if they are negative, increments d4 if d0 was negative, and then calls another routine before moving d1 into d0 and branching.

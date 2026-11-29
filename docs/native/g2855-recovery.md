@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901360 top-level bytes in 27 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 130 of 130 named (0 author symbols), 130 of 130 described (41 by rule, 70 by the local model) |
+| Functions named and described | pass, 131 of 131 named (0 author symbols), 131 of 131 described (41 by rule, 71 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1403 of 1404 (99.93%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3461 of 3462 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3467 of 3468 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 395079 |
-| code | 12788 |
-| data | 146988 |
+| code | 12884 |
+| data | 146892 |
 | padding | 5001 |
 | unused | 341504 |
 
@@ -29,15 +29,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Beat It (1988)(Softgang)[cr GSC].adf:install | 3 | 406 | 7 |
 | install | 3 | 406 | 7 |
-| Beat It (1988)(Softgang)[cr GSC].adf:Type | 2 | 117 | 2 |
+| Beat It (1988)(Softgang)[cr GSC].adf:Type | 2 | 140 | 2 |
 | Port-Handler | 1 | 306 | 1 |
 | Disk-Validator | 1 | 386 | 1 |
 | Beat It (1988)(Softgang)[cr GSC].adf:GSCINTRO | 2 | 142 | 8 |
-| Beat It (1988)(Softgang)[cr GSC].adf:game | 10 | 1567 | 98 |
+| Beat It (1988)(Softgang)[cr GSC].adf:game | 10 | 1572 | 99 |
 | Beat It (1988)(Softgang)[cr GSC].adf:bootblock | 1 | 118 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 
 ## Cases handled
 
@@ -201,6 +201,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_cmp_bcs_bgt_andi_rts`: Short code fragment that copies the memory at a1 to d2, then compares d0 with d2, then branches if the carry flag is set, then copies the memory at an offset from a1 to d2, then compares d0 with d2, then branches if the comparison was greater, then masks the status register with 65534, then returns (2 times in a row).
 - `validate_character_range`: Validates if a character value falls within specific ranges and sets processor flags accordingly to indicate valid or invalid characters.
 - `wait_joystick_input`: Waits for specific joystick button states by polling hardware registers until both button 6 and button 7 are pressed, then returns.
+- `copy_pixel_data`: Copies 94 words from one memory area to another using a loop, then processes two bytes from a buffer through a lookup table and calls a pixel update routine twice.
 - `copy_and_update_pixels`: Copies pixel data from source locations to destination addresses, updating counters and performing multiple iterations of data transfer operations.
 
 ### Beat It (1988)(Softgang)[cr GSC].adf:bootblock
@@ -219,4 +220,4 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `frag_move_jmp`: Short code fragment that copies a fixed memory address to d6, then jumps to another point in the code.

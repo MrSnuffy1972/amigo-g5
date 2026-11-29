@@ -5,6 +5,91 @@
 ### Secret of Monkey Island, The (1990)(LucasFilm Games)(Disk 1 of 4)[cr SKR][a].adf:Main#unpacked
 (continued)
 
+- `fetch_and_store_bytes_2`: Loads bytes from a global pointer, stores them in a table with an index based on a register value, and continues until it encounters a specific byte value.
+- `conditional_script_calls_2`: Checks a bitmask against a global byte and conditionally calls another routine, performing no other data operations.
+- `fetch_script_byte_via_index_2`: Calls another routine, stores the returned word into a global word, and returns a byte from a table indexed by that word.
+- `store_word_and_return_byte`: The routine stores the low word of its parameter into a word in a global variable and then returns a byte from a table indexed by that parameter.
+- `conditional_script_calls_3`: Checks a bitmask against a global byte and conditionally calls another routine once or twice, performing no other data operation.
+- `write_script_byte`: Calls a helper routine and stores a byte from a parameter into a global byte indexed by a global word.
+- `push_and_increment`: Pushes a register value onto the stack, sets the register to one, and then branches to another routine.
+- `check_table_bounds`: Extends a byte value to a long, calculates an offset, and checks if a value at a table location is non-zero.
+- `increment_and_check_limit`: Increments a register, compares it against a constant, and if it exceeds that constant, pushes a new value onto the stack and calls another routine.
+- `evaluate_conditional_logic`: Performs several conditional checks against a global variable and a parameter, potentially updating a global variable and calling other routines, and returns a calculated or or-ed value.
+- `calculate_max_difference`: Computes the absolute difference between two pairs of short integers stored in a global structure and returns the larger of the two results.
+- `calculate_max_absolute_difference`: Computes the absolute difference between two pairs of short integers stored at a memory offset and returns the larger of the two results.
+- `calculate_absolute_difference`: Calculates the absolute difference between two pairs of values and returns the largest difference found.
+- `frag_move_sub_bge_neg_bra`: Short code fragment that copies d0 to d1, then copies the memory at an offset from a7 to d0, then subtracts the memory at an offset from a4 from d0, then branches if the comparison was greater or equal, then copies d0 to d2, then negates d2, then jumps to another point in the code.
+- `compare_and_assign`: Compares a 16-bit value in a register with another and assigns the smaller to the first if it's less than or equal, then branches to continue execution.
+- `function_epilogue_7`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `decrement_timers_and_mark_done`: The routine loops over twenty entries, and for each entry marked active it subtracts a high word from a stored integer, marking the entry done and clearing its timer when the value underflows.
+- `copy_string_and_dispatch_2`: Copies a null-terminated string from a pointer into a local buffer and then calls another routine with the buffer and a constant offset, followed by a call with the buffer and a parameter, provided a range check passes.
+- `process_script_command_list_2_2`: The routine calls another routine with a global address and an argument, calls another routine with a global address, conditionally calls another routine with a constant when a global word equals a specific value, then calls another routine and returns.
+- `initialize_script_object_params`: Calls another routine with a global address and certain parameters, then calls another routine with a global address.
+- `read_word_from_pointer`: Reads a 16-bit word from memory location pointed to by a parameter and returns it as a result in a register.
+- `copy_string_with_null_termination`: Copies bytes from one string to another until reaching the null terminator, then continues copying all remaining characters including the null byte.
+- `accumulate_word_to_global`: The routine calls another routine to obtain a word, adds it to a global integer, and stores the sum back to that global location.
+- `call_and_return`: Calls another routine and immediately returns without performing any additional operations or data manipulation.
+- `process_script_entry`: Compares a byte from a global structure at offset 8228 of a4 with 2, and if they match, it calculates an offset into a table at a3 and a second table at a2.
+- `clear_matching_entries_3`: The routine calls another routine and then stores a constant byte into a global byte.
+- `process_conditional_pointer_decrement`: Retrieves a byte from a pointer and stores it in a global variable.
+- `adjust_pointer_on_mismatch_2`: Compares a bit-shifted word from a global variable with a divided short from another global location, and if they differ, subtracts two from a pointer value in a global table.
+- `adjust_pointer_on_mismatch_3`: Checks a masked byte at a calculated address and, if a certain condition is met, decrements a global pointer and calls another routine.
+- `decrement_pointer_on_bit_test`: Decrements a global integer by two if a specific bit is set in a byte retrieved from a table using a global pointer and offset.
+- `adjust_global_pointer`: Retrieves a value from another routine and, if a specific byte in a table is non-zero, decrements a global integer by two and calls another routine.
+- `adjust_pointer_on_mismatch`: Compares a bit-shifted word from a global variable with a divided short from another global location, and if they differ, subtracts two from a global integer and calls another routine.
+- `set_flag_and_store_delta`: Sets a global flag to 255 and stores the difference between two global integer values into a table when a byte flag in a global variable is not 255.
+- `process_conditional_loop`: Fetches a word, masks it, and enters a loop that executes a routine or branches based on a bitmask in a global variable while incrementing a global counter.
+- `fetch_and_update_pointer`: Calls a routine to fetch a byte pointer, moves a byte into a register, pushes a word onto the stack, calls another routine, restores the stack, increments a global pointer, and loops while decrementing a register.
+- `store_constant_value_entry`: Calls another routine, loads a constant word into a register, calls another routine, and then calls another routine with that constant as an argument.
+- `resolve_and_dispatch_value`: It calls another routine, loads a word from a global word into a register, calls another routine, then calls another routine with that word as argument.
+- `fetch_and_forward_value`: The routine reads a word from a global variable, calls another routine, and passes the read word to another routine.
+- `execute_conditional_script_call_3`: Fetches a value and, if it is non-zero, executes a routine or calls another routine using a value from a global table.
+- `self_recursive_call`: Clears a word on the stack, calls a routine at a fixed address, adjusts the stack pointer, moves a value from the stack to a data register, then returns.
+- `load_word_from_offset`: The routine calls another routine, loads a word from an address computed from a parameter plus a constant offset, calls another routine, calls another routine with the loaded word, calls another routine, and returns.
+- `read_table_value_and_dispatch`: The routine reads a word from a table via an offset stored in a global variable, then calls another routine with that value and performs additional calls to other routines.
+- `read_word_from_table_and_dispatch`: The routine reads a word from a table via an offset, then calls another routine with that value.
+- `read_table_word_and_dispatch`: The routine reads a word from a table via a pointer stored in a global variable, then calls another routine with that word.
+- `read_table_word_and_dispatch_2`: The routine reads a word from a table using an offset derived from a global variable, then calls another routine with that word.
+- `process_and_branch_on_result`: Calls a routine and pushes the return value onto the stack, then calls another routine and adjusts the stack pointer.
+- `fetch_byte_and_return`: Calls another routine that loads a byte pointer from a global variable, increments the stored pointer value, and returns the byte pointed to by the updated pointer.
+- `process_resolved_value`: Calls a routine to fetch and resolve a value, pushes the result onto the stack, and then calls another routine to accumulate that value into a global integer if the resolved value is non-zero.
+- `fetch_byte_and_return_2`: Calls another routine that loads a byte pointer from a global variable, increments the stored pointer value, and returns the byte pointed to by the updated pointer.
+- `compare_script_values`: Fetches three values using a series of calls and then executes another routine based on a comparison between the second and third values.
+- `fetch_and_increment`: Loads a byte from a global variable, increments the pointer stored in that variable, and returns the loaded byte.
+- `execute_conditional_subroutine_sequence`: Executes a sequence of subroutines where the execution path or subsequent calls depend on the return values of previous calls or a comparison of previously returned values.
+- `fetch_and_increment_2`: Loads a byte from a global variable, increments the variable's value, and returns the loaded byte.
+- `execute_conditional_branch_less_than`: Resolves a script value and calls another routine twice, then calls a third routine based on a comparison of two previously resolved values.
+- `fetch_and_increment_3`: Loads a byte from a global variable, increments the pointer stored in that variable, and returns the loaded byte.
+- `execute_conditional_script_branch`: Executes a sequence of subroutines based on a comparison of values returned from a routine, including a conditional branch to another routine.
+- `fetch_byte_pair`: Loads two bytes from a global pointer, increments the pointer twice, and returns the byte values in sequence.
+- `compare_result_with_function`: Fetches three values and then compares a value returned by a specific function against a result from another routine to decide which branch to take.
+- `frag_jsr_unlk_rts`: Short code fragment that calls call_fetch_byte_twice, then removes the stack frame held in a5, then returns.
+- `execute_script_branch_logic`: Resolves a script value and executes a routine or a conditional branch based on a comparison of two previously resolved script values.
+- `fetch_and_increment_4`: Loads a byte from a global variable, increments the variable's value, and returns the loaded byte.
+- `initialize_global_flag`: Stores a constant word in a local variable, calls another routine with no argument, then calls another routine passing the stored constant, and returns.
+- `resolve_and_process_entry`: Calls a routine to resolve a script value with a mask, and if the result is zero, it fetches a byte from a table and calls another routine to process a matching entry by ID.
+- `initialize_input_buffer`: Clears a 32-byte stack buffer, calls another routine to obtain a 16-bit value, and passes that value and the buffer to another routine.
+- `resolve_and_read_script`: Loads a global byte and a word from another routine, calls a routine with a stack buffer, then calls another routine with a combined value derived from the word and a bit test of the byte and a value from the buffer.
+- `process_script_command_and_clear`: Calls a routine to obtain a word and fills a stack buffer, computes table pointers from a global byte, conditionally calls another routine, masks a byte at a computed address, clears a word and two bytes, writes a byte to a global byte, then calls another routine with a combined value.
+- `execute_conditional_branch_4`: The routine calls another routine to obtain a value, calls another routine to obtain a second value, and then calls either another routine or a different routine based on a comparison of the masked bits of the first value and the second value.
+- `fetch_and_return_byte`: Calls a routine that loads a byte pointer from a global variable, increments the stored pointer value, and returns the byte pointed to by that pointer.
+- `execute_recursive_traversal`: Performs an infinite recursive traversal that calls itself or another routine using a value retrieved from a table or a constant.
+- `fetch_byte_and_store`: Calls a routine that loads a byte pointer from a global variable, increments the stored pointer value, and returns the byte pointed to by that pointer, then moves a 32-bit value from a global location into another global location.
+- `execute_conditional_script_sequence`: Evaluates a bitmask against a global byte to determine which of two subroutines to call.
+- `fetch_byte_and_return_3`: Calls a routine that loads a byte pointer from a global variable, increments the stored pointer value, and returns the byte pointed to by that pointer.
+- `save_registers_and_load_data`: Saves multiple registers to the stack, loads a value from memory into a register, and then branches to another routine with specific data preparation.
+- `update_table_attribute_offset`: Compares a word value against a register and, if not equal, calculates a new pointer or offset within a table and updates a register or pointer.
+- `set_table_attributes`: Iterates through a table, setting a high bit in a byte at a calculated offset, and updates a global byte.
+- `update_register_and_restore_stack`: Increments a register and a pointer, compares a global byte to a register, and if the register is not less than or equal to that byte, restores registers from the stack and returns.
+- `conditional_flag_check`: Obtains a word from another routine, calls another routine with that word, calls another routine with a constant, calls another routine, and conditionally calls another routine if a byte at an offset from a parameter is non-zero before returning.
+- `update_object_state_and_trigger_scripts`: Updates two word tables indexed by a byte from a global variable using values from two other global words, then writes those values into two byte tables.
+- `reconstruct_and_schedule_script`: Reconstructs a long value, copies a block of bytes, and updates a table with a pointer or a flag-modified byte.
+- `copy_bytes_and_schedule_script`: Copies a block of bytes from one memory area to another using a counter, calls another routine to obtain a byte, stores that byte and a flag into a structure, writes pointers into global tables indexed by the byte, and updates a flag byte in a table.
+- `compare_and_set_flag`: Loads a word from a helper and compares it with a global byte, conditionally calls another routine, calls another routine, and stores a constant byte into a global byte.
+- `execute_script_logic`: Executes a sequence of script-related operations including updating script tables, checking flag conditions, and updating script-related pointers or state-related words or bytes based on a lookup in a table.
+- `update_script_state_4`: Copies a word from a global variable to a byte field, calls another routine, and conditionally updates script-related words and bytes based on a global word flag.
+- `process_nested_data_2`: Calls three separate routines sequentially without performing any direct data manipulation or returning a value.
+- `setup_frame_and_load_constants`: Sets up a stack frame, saves registers, loads a constant value into a register, and branches to another routine for further processing.
 - `process_string_list_and_clear_entry`: Iterates through a list of pointers, and if a match is found with a global pointer, it calls another routine, clears a table entry, and then shifts elements in a list to remove an entry.
 - `compact_non_zero_list`: The routine iterates through a list of shorts, shifting non-zero values to fill zero gaps and updating a global pointer and a byte value.
 - `process_string_list_cleanup`: Increments registers, compares a register against a constant, and if a certain condition is met, restores registers, unlocks a pointer, and returns.
@@ -200,11 +285,11 @@
 - `parse_script_byte_stream_2`: Walks a byte stream pointed to by its parameter, copying non-control bytes to a buffer via a global pointer and handling control bytes by dispatching to another routine or writing bytes to a global buffer.
 - `search_table_and_dispatch_2`: The routine obtains a word via resolve_script_value and searches a range of entries in three byte-indexed tables for a match, then calls another routine with a computed offset if found, otherwise calls another routine with a fixed offset.
 - `conditional_dispatch_by_value_2`: The routine obtains a short via resolve_script_value and if it is zero calls another routine with a fixed offset, otherwise it calls two other routines with values derived from global memory.
-- `load_or_advance_pointer`: Loads a table address based on a parameter or advances a global pointer by six bytes, then calls another routine with the resulting value.
+- `select_and_update_pointer_2`: The routine checks a parameter field and either loads a fixed address or adds a constant to a global pointer, then calls another routine with the resulting pointer.
 - `build_32bit_value`: Constructs a 32-bit integer from four consecutive bytes pointed to by the input parameter and returns the result.
 - `clear_buffer_and_store_params`: The routine clears a fixed number of bytes in a global buffer, stores two words from the parameters into global words, and conditionally calls another routine.
 - `find_and_dispatch_script`: The routine checks a global byte and a global word, then searches a set of tables for a matching entry and dispatches a call based on the found entry, falling back to alternative lookups when the word is large.
-- `compute_pointer_from_table`: Reads a table indexed by the high word of the input parameter, adds six to the retrieved value, and stores the result into a global variable.
+- `set_pointer_from_table_3`: The routine computes an address from a table indexed by the high word of the parameter, adds a constant, stores the result into a global variable, and if the result is zero replaces it with a fixed offset from a global variable.
 - `set_pointer_from_table_2`: It computes an address from a table indexed by a parameter, adds a constant, and stores the result in a global variable, then calls a lookup routine.
 - `load_and_invoke_helper`: Loads a word from a global variable, passes it to another routine, then restores the original value of the variable before returning.
 - `lookup_parameter_in_tables_2`: The routine masks a byte from a global variable with the low word of the parameter, stores the result, then searches two different tables for a unable match and writes several fields in a global variable before returning a status code.
@@ -304,7 +389,7 @@
 - `reset_word_and_add_two`: Clears a 16-bit word at a fixed global offset and adds two to a short counter at another fixed global offset.
 - `process_xor_and_increment`: Xors bytes from a global location with a value, calls another routine, and if the result is zero, copies a byte through a pointer and increments a global counter by a fixed amount.
 - `reset_word_and_add_four`: Clears a 16-bit word at a fixed global offset and adds four to a short counter at another fixed global offset.
-- `check_and_xor_result`: Calls another routine and stores a flag indicating whether the result equals -1 in a global variable, then returns the result XORed with a byte from another global variable.
+- `xor_byte_with_word_2`: Calls another routine, stores a flag derived from the result into a word in a global variable, then returns the result xored with a byte from a global variable.
 - `xor_decrypt_two_bytes_2`: Calls another routine with a stack buffer, a size of one, and a pointer from a global variable, stores a flag in a global variable, and returns a value derived from XORing stack bytes with a global byte.
 - `xor_decrypt_four_bytes_2`: Calls another routine with a stack buffer, a size of one, and a pointer from a global variable, stores a flag in a global variable, and returns a 32-bit value derived from XORing stack bytes with a global byte.
 - `decode_and_update_range`: Reads a pointer from a table indexed by a global byte, copies several bytes from that pointer into global variables and a local buffer, and then updates a range or certain global bounds using a computed offset or value-based logic.
@@ -369,7 +454,7 @@
 - `initialize_three_structures_2`: Calls another routine three times with three different constant arguments.
 - `fill_two_short_tables`: Writes sequential short values from zero upward into two separate areas referenced through a global variable pointer, advancing the destination by two bytes each iteration for 32 iterations.
 - `decode_and_dispatch_script_2`: The routine reads a byte from a global variable to index a table of routine pointers, stores the selected pointer in a global variable, and if a flag is set and the index is non-zero it calls another routine with an offset address, scales the returned word, and calls another routine with the scaled value.
-- `update_short_pairs`: Iterates through 32 pairs of shorts in two tables, compares values, updates the second table with values from the first when they differ, and calls another routine with an indexed value from a third table.
+- `sync_short_table_entries_2`: Iterates over a fixed number of short pairs, compares two tables and updates the second with the first when they differ, then calls another routine with an indexed value.
 - `copy_script_data_block`: This routine copies a block of sixteen bytes from a source area in memory to a destination area in a global table.
 - `copy_bytes_via_table_2`: The routine copies 16 bytes from a source area addressed by a global variable pointer and an index table into a destination area referenced through a global variable pointer, using an offset derived from another global variable.
 - `copy_string_and_dispatch_3`: Copies a null-terminated string from a pointer into a local buffer and then calls another routine with the buffer and a constant offset, followed by another call with the buffer and a parameter.
@@ -384,15 +469,16 @@
 - `free_memory_twice_2`: Performs two free-memory calls via indirect function pointers derived from a global variable, using the same offset twice.
 - `initialize_interrupt_structure_2`: Writes constant bytes and pointers into a structure in memory, stores a self-reference as a code pointer, and calls an indirect routine obtained from a global variable.
 - `call_rem_int_server_2`: Library stub: loads its arguments and the exec library base, calls RemIntServer and returns its result to the caller.
-- `check_file_attribute`: Uses directory and file information to check if a specific value is present in a global variable.
+- `check_current_directory_info_2`: The routine calls two functions via a library base stored in a global variable, then calls another function via the same base and returns a boolean indicating whether a field in a structure pointed to by a global variable equals a constant.
 - `copy_strings_from_table_2`: The routine disables interrupts with Forbid and enables them with Permit, then iterates a table referenced via a global variable.
-- `verify_file_size`: Checks file information to determine if a file size meets specific criteria and returns a status value.
-- `process_resource_table`: If a global variable is zero, copies strings from a table and checks file information, then iterates a table and for each entry calls routines to copy strings and check file information, returning on error.
+- `check_file_info_2`: The routine obtains a pointer from a global variable and calls a library function through it.
+- `copy_strings_and_check_file_4`: If a byte in a global variable is zero, copies strings from a table referenced via a global variable, checks file info via a library call through a pointer from a global variable, initializes format state by clearing a counter and storing an argument, then iterates a table referenced via a global variable and for each entry calls routines to copy strings and check file info, returning on error.
 - `fill_buffer_from_value_2`: Writes a byte value repeatedly into a buffer, advancing the pointer and decrementing a count, if the count is non-zero.
 - `copy_bytes_between_buffers`: Copies bytes from a source buffer to a destination buffer, advancing both pointers and decrementing a length, if the length is non-zero.
 - `fill_buffer_with_input`: Reads input values in a loop until a limit is reached or specific control codes are encountered, then stores the results into a buffer.
 - `clear_byte_at_pointer_2`: Clears a byte at the address held in a pointer and then returns.
 - `scale_and_store_values_2`: Multiplies two input values by eight and stores the results at memory locations pointed to by parameters.
+- `jump_to_call_loop_counter_2`: Jump stub: passes control straight on to call_loop_counter_2.
 - `verify_range_and_test_bit`: Checks if a word loaded from a pointer's offset matches two different global words and, if so, calls another routine to check if a bit or value is non-zero.
 - `return_zero_constant_4`: The routine contains no operations and returns the constant zero.
 - `update_global_state_from_param_2`: The routine decrements a byte in a table indexed by a parameter, conditionally calls other routines and sets a flag, reads bytes via a pointer derived from the parameter, stores several values into global words, and copies a global word to another global location.
@@ -506,10 +592,10 @@
 - `fetch_byte_from_script_block_2`: Checks a flag in a script block and may invoke other routines, then decrements a short counter in the block and either returns a byte from a pointer or recursively processes the block.
 - `iterate_linked_list_and_process_2`: Saves registers, checks bit flags in a structure at offset 6160 of a4, calculates a difference between words at offsets 4 and 12 of that structure, and if the difference is non-zero, calls another routine before calling a final routine unconditionally.
 - `execute_io_operation`: Checks a signal flag in a global variable and, if set, clears a 16-bit word in a global variable before calling a function pointer from a table.
-- `perform_file_seek`: Executes a function pointer from a structure to perform a seek operation, handles errors by updating a structure, and calculates a new position based on the provided parameters.
-- `execute_read_operation`: Calls a function pointer from a table to perform a read operation and updates a global variable with a status code if the operation fails.
-- `execute_open_operation`: Calls a function pointer from a table to perform an open operation and updates a global variable with a status code if the operation returns zero.
-- `execute_lock_and_open`: Attempts to lock a resource and then open it, updating a global variable with a status code if either operation fails.
+- `dos_seek_wrapper_2`: The routine checks a signal flag via another routine, clears a global word, calls a function pointer from a global variable and on error records an error word, then computes a return value based on parameters and a function pointer result.
+- `dos_read_wrapper_2`: The routine checks a signal flag via another routine, clears a global word, calls a function pointer obtained from a global variable and on error stores an error word from another function pointer into globals before returning the result.
+- `dos_open_wrapper_2`: The routine checks a signal flag via another routine, clears a global word, calls a function pointer from a global variable and if the result is zero records an error word and returns a failure value.
+- `dos_lock_open_wrapper_2`: The routine checks a signal flag via another routine, clears a global word, attempts a lock via a function pointer and on success opens via another pointer, recording an error on failure.
 - `dos_delete_open_wrapper`: The routine checks a signal flag via another routine, clears a global word, conditionally unlocks and deletes via function pointers, then opens via a function pointer and records an error on failure.
 - `close_resource`: Calls a function pointer from a table to close a resource.
 - `compute_fixed_point_product_2`: Takes two 32-bit fixed-point values from registers and returns their product as a 32-bit fixed-point value.

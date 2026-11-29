@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (1412416 top-level bytes in 58 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 7 raw-word lines |
 | Functions named and described | pass, 61 of 61 named (0 author symbols), 61 of 61 described (36 by rule, 22 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 649 of 649 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 651 of 651 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 67338 bytes, 9 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1433 of 1433 instructions identical in start and length, 0 mismatches |
 
@@ -37,7 +37,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - DragonScape_v1.1/DragonScape_v1.1.hdf: hard-disk image (AmigaDOS OFS, 1632 blocks): its filesystem parses and all 54 files in it are byte-identical to the extracted tree DragonScape_v1.1_hdf, which is recovered file by file; no block outside the filesystem holds data
 - 8 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 491 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 493 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - DragonScape_v1.1/DragonScape_v1.1_hdf/DragonScape/data/Scape: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - DragonScape_v1.1/DragonScape_v1.1_hdf/DragonScape/data/tile3.dat: raw code file no run loaded verbatim: recovered position-independently (load address unknown)

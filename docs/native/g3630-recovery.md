@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (902656 top-level bytes in 48 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 64 raw-word lines |
-| Functions named and described | pass, 42 of 42 named (0 author symbols), 42 of 42 described (24 by rule, 17 by the local model) |
+| Functions named and described | pass, 44 of 44 named (0 author symbols), 44 of 44 described (24 by rule, 19 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 231 of 231 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1213 of 1213 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1214 of 1214 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 646028 |
-| code | 3706 |
-| data | 83943 |
+| code | 4774 |
+| data | 82875 |
 | padding | 9747 |
 | unused | 159232 |
 
@@ -27,15 +27,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| run | 2 | 435 | 12 |
-| endcli | 2 | 117 | 2 |
+| run | 2 | 687 | 14 |
+| endcli | 2 | 208 | 2 |
 | Final Assault (1988)(Infogrames).adf:biv | 2 | 59 | 11 |
 | Final Assault (1988)(Infogrames).adf:load | 3 | 163 | 2 |
 | Final Assault (1988)(Infogrames).adf:bootblock | 1 | 38 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 352 | 11 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 353 | 11 |
 
 ## Cases handled
 
@@ -56,7 +56,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Copy protection found
 
-- `initialize_disk_io` (runtime segment an address): Initializes disk I/O structures by allocating memory, setting up message ports, and configuring device requests. Kind: disk hardware check. Pass path: the routine continues normally after successful hardware setup and signal allocation, with no branching based on invalid disk state.
+- `initialize_dma_controller` (runtime segment an address): Sets up DMA controller registers and interrupt enable bits, configures hardware ports for disk I/O operations, and initializes system memory management structures for device communication. Kind: disk hardware check. Pass path: branch where ADKCON, CIAB_PRB, DSKLEN, DSKPTH, DSKSYNC are read and validated without triggering a failure.
 
 ## Functions
 
@@ -75,6 +75,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_and_process_3`: Initializes multiple global variables with zero or specific values, processes data pointers, and performs conditional operations based on status flags.
 - `initialize_structure`: Initializes multiple fields in a data structure with zero or specific values, processes pointers, and performs conditional operations based on a status flag.
 - `initialize_and_process`: Initializes multiple global variables with zero or specific values, processes data pointers, and performs conditional operations based on structure offsets before jumping to an unresolved address.
+- `check_and_modify_flag`: Tests a bit in a global variable and conditionally modifies another global variable's byte.
+- `process_entity_data`: Loads and processes multiple data fields from a table using an index from a global variable, then stores results into a structure.
 
 ### endcli
 
@@ -115,7 +117,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_disk_io`: Initializes disk I/O structures by allocating memory, setting up message ports, and configuring device requests.
+- `initialize_dma_controller`: Sets up DMA controller registers and interrupt enable bits, configures hardware ports for disk I/O operations, and initializes system memory management structures for device communication.
 - `frag_move_bra_3`: Short code fragment that copies 32770 to d4, then jumps to another point in the code.
 - `frag_move_bra_4`: Short code fragment that copies 32771 to d4, then jumps to another point in the code, then copies 32773 to d4, then jumps to another point in the code.
 - `frag_moveq_move_bra`: Short code fragment that loads 0 into d2, then loads 0 into d1, then copies 32778 to d4, then jumps to another point in the code.

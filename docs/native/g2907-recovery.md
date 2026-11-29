@@ -11,14 +11,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 22 of 22 named (0 author symbols), 22 of 22 described (3 by rule, 12 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 17 of 17 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 503 of 503 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 504 of 504 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| code | 1240 |
-| data | 1703 |
+| code | 1244 |
+| data | 1699 |
 | padding | 1 |
 | unused | 899072 |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Blade Warrior (1989)(ImageWorks)[cr FLT].adf:bootblock | 1 | 98 | 6 |
 | logged disk load from Blade Warrior (1989)(ImageWorks)[cr FLT].adf boot-block load | 1 | 163 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 242 | 14 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 243 | 14 |
 
 ## Cases handled
 
@@ -64,7 +64,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `process_loop_and_restore`: Processes a loop that decrements counters and clears flags, then calls other routines to handle state changes before restoring custom registers and returning from the interrupt.
+- `clear_and_wait`: Clears a global flag at offset 921 and waits for it to become zero by decrementing a counter, then clears another global flag at offset 920 and processes a buffer while checking the same flag.
 - `frag_eori_bne_addq_lea_moveq_move_adda`: Short code fragment that exclusive-ors 1 into the memory at an offset from a5, then branches if the last result was not zero, then adds 2 to the memory at an offset from a5, then loads the address of the memory at an offset from a6 into a0, then loads 3 into d1, then copies a location in the code to d0, then copies d0 to the memory at a0, then adds 16 to a0, then loops back while counting down d1, then returns.
 - `toggle_and_decrement_buffer`: Toggles a bit in a global variable and, if the result is zero and another condition is met, decrements a counter and fills a buffer with a constant value using a loop.
 - `split_nibbles_into_table`: Calls a routine 32 times, then iterates over a table of 32 words, splitting each word into four-bit nibbles and storing them with their negated values into a destination structure.

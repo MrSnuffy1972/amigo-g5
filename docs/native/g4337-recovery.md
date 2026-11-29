@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (901120 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 88 of 88 named (0 author symbols), 88 of 88 described (16 by rule, 65 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 351 of 351 (100.00%) |
+| Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 10 raw-word lines |
+| Functions named and described | pass, 89 of 89 named (0 author symbols), 89 of 89 described (17 by rule, 65 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 583 of 583 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2666 of 2666 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2668 of 2668 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 149013 |
-| code | 11356 |
-| data | 47951 |
+| code | 11404 |
+| data | 47903 |
 | padding | 1600 |
 | unused | 691200 |
 
@@ -27,12 +27,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Marietto (1997)(L. Carminati).adf:1 | 9 | 2648 | 87 |
+| Marietto (1997)(L. Carminati).adf:1 | 9 | 2660 | 88 |
 | Marietto (1997)(L. Carminati).adf:bootblock | 1 | 18 | 1 |
 
 ## Cases handled
 
-- 7 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- 8 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 
 ## Cracktros (kept, not protection)
 
@@ -131,6 +131,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_audio_dma_lengths`: Updates DMA lengths for four audio channels based on a global variable and hardware status flags, then returns.
 - `mute_all_audio_channels`: The routine sets the volume registers for all four audio channels to zero, effectively silencing the sound hardware.
 - `setup_graphics_registers`: Sets up graphics hardware registers including sprite positions, coprocessor addresses, interrupt configurations, and DMA control registers, then calls routines to manage task execution and blitter operations.
+- `frag_move_rte`: Short code fragment that copies a1 to a fixed memory address, then returns from the exception.
 - `handle_input_interrupt`: Handles input interrupts by reading hardware registers, checking bit conditions, updating global variables based on input data, and managing interrupt enable/disable states with specific register writes.
 - `setup_system_interrupts`: Initializes interrupt and DMA control registers, calls several system routines for task management, and returns.
 - `configure_system_resources`: Configures system resources by managing task priorities, disabling interrupts, calling various system routines for resource management, and setting up graphics hardware registers with specific values.

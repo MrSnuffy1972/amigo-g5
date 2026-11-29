@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901120 top-level bytes in 27 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 91 of 91 named (0 author symbols), 91 of 91 described (1 by rule, 88 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 672 of 672 (100.00%) |
+| Bytes classified (901184 top-level bytes in 28 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 2 raw-word lines |
+| Functions named and described | pass, 92 of 92 named (0 author symbols), 92 of 92 described (2 by rule, 88 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2620 of 2620 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3434 of 3434 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3435 of 3435 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 782611 |
-| code | 13662 |
-| data | 89698 |
+| code | 13664 |
+| data | 89760 |
 | padding | 5933 |
 | unused | 9216 |
 
@@ -31,10 +31,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Top Secret (1992)(C. Simon)(PD).adf:godtr | 1 | 89 | 3 |
 | Top Secret (1992)(C. Simon)(PD).adf:TopSecret | 1 | 3105 | 80 |
 | Top Secret (1992)(C. Simon)(PD).adf:bootblock | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 
 ## Cases handled
 
-- 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- 3 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- top secret (1992)(c. simon)(pd)/Top Secret (1992)(C. Simon)(PD).adf:Intro: TNM Cruncher 1.1 (xfd) stream found by ancient scan (22800 -> 97444 bytes) but only 0 of 21 sampled windows are in reference RAM: not used
+- top secret (1992)(c. simon)(pd)/Top Secret (1992)(C. Simon)(PD).adf:godtr: TetraPack 2.1 (xfd) stream found by ancient scan (3752 -> 4948 bytes) but only 0 of 2 sampled windows are in reference RAM: not used
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 jump target
 
 ## Cracktros (kept, not protection)
 
@@ -73,8 +78,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_music_module_file`: Opens, reads and closes a DOS file named TopSecret mod dot music, storing the read result in a state field.
 - `load_map_data_file`: Opens, reads and closes the DOS file TopSecret Map.Dat through the DOS library, storing the read result in a state field.
 - `load_win_lose_data_file`: Opens, reads and closes one of the DOS files TopSecret LoseTro.crk or TopSecret WinTro.crk, then makes one unnamed call.
-- `load_graphics_files_pair`: Loads two graphics files through DOS open, read and close sequences, with an unnamed call between them, using the file name TopSecret GrubNuts gfx.
-- `load_graphics_files_pair_alt`: Loads two graphics files through DOS open, read and close sequences, with an unnamed call between them, using a different starting address for the first file.
+- `load_grubnuts_graphics`: Repeats the open, read and close sequence for the graphics file TopSecret GrubNuts gfx twice in order, with an unnamed call between, in the same pattern as its neighbour.
+- `load_grubnuts_graphics_2`: Repeats the open, read and close sequence for the graphics file TopSecret GrubNuts gfx twice in order, with an unnamed call between, in the same pattern as its neighbour.
 - `decompress_body_data`: Searches for a specific four-byte tag in a buffer and then performs a decompression routine that expands bytes into a destination table based on bit-length and sign.
 - `expand_bit_rows_into_bytes`: Reads a header-sized block of bit data and expands each source byte into output bytes by testing each bit position, writing one fill value for clear bits and another for set bits.
 - `fill_row_offset_table`: Writes five pairs of row address words into a table, each row address advanced by a fixed row stride from the previous one.
@@ -139,7 +144,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `reset_positions_and_call_next`: Writes four 32-bit starting positions into a structure at offset 174 of a4 and then calls another routine.
 - `decode_keyboard_key_code`: Reads the keyboard serial register, converts the byte to a key code and looks up the matching character in a key table.
 - `handle_keypress_actions`: Reacts to the decoded key value: the letter p toggles a stored word once per press, the escape key clears one counter, and one other special key code clears a second counter.
-- `call_routine_seven_times`: Calls another routine seven times in a loop.
+- `execute_repeatedly`: Executes another routine seven times in a loop.
 - `divide_value_ten_seven_times`: Copies a 32-bit value into a scratch word, then seven times divides the scratch word by ten and calls another routine after each division.
 - `call_next_routine_once`: Calls another routine once and then returns.
 - `divide_counter_ten_twice`: Copies a 16-bit counter into a scratch word, then divides it by ten twice, calling another routine after each division.
@@ -149,3 +154,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Top Secret (1992)(C. Simon)(PD).adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.

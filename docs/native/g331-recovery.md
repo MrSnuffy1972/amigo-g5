@@ -8,28 +8,28 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (915392 top-level bytes in 33 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 259 of 259 named (0 author symbols), 259 of 259 described (23 by rule, 236 by the local model) |
+| Functions named and described | pass, 285 of 285 named (0 author symbols), 285 of 285 described (35 by rule, 248 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2033 of 2033 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 33947 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3902 of 3902 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4395 of 4395 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 497785 |
-| code | 18622 |
-| data | 109139 |
-| padding | 7734 |
+| code | 21596 |
+| data | 106155 |
+| padding | 7744 |
 | unused | 282112 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Seconds Out (1988)(TyneSoft)[a2].adf:.prg | 1 | 3017 | 182 |
-| Seconds Out (1988)(TyneSoft)[a2].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 875 | 76 |
+| Seconds Out (1988)(TyneSoft)[a2].adf:.prg | 1 | 3021 | 184 |
+| Seconds Out (1988)(TyneSoft)[a2].adf:bootblock | 1 | 127 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1449 | 98 |
 | Seconds Out (1988)(TyneSoft)[a2].adf:WIN.PI1 (raw code file, load address unknown) | 1 | 0 | 0 |
 | Seconds Out (1988)(TyneSoft)[a2].adf:.tos (raw code file, load address unknown) | 1 | 0 | 0 |
 
@@ -40,7 +40,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - seconds out (1988)(tynesoft)[a2]/Seconds Out (1988)(TyneSoft)[a2].adf:WIN.PI1: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - seconds out (1988)(tynesoft)[a2]/Seconds Out (1988)(TyneSoft)[a2].adf:.tos: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 call target
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 call target, 1 operand
 - 2 never-loaded region(s), 33947 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -181,10 +181,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_scattered_bytes`: Copies five bytes from a source address calculated from a global variable and d0 to a destination address in a1, specifically targeting offsets of zero, 8000, 16000, and 24000 within a loop of six iterations.
 - `load_pointers`: Loads a long value from a memory address into a6, moves it to a4, and loads another long value into a5.
 - `dispatch_scattered_data`: Reads a byte from a table, compares it against two constants, and if neither matches, calls a routine with a pointer in a1 before jumping to a new address.
+- `fall_through_entry_4`: Entry point part-way through straight-line code: runs two instructions (bclr.b, addi.l) and then falls through into the code that follows, with no return of its own.
 - `jump_with_offset_a4`: Copies d6 to a6 and jumps to an address stored in a pointer, or alternatively adds 280 to a4, copies a4 to a6, and jumps to an address stored in a pointer.
 - `load_pointer_registers`: Loads a global pointer into a register and copies that pointer to another register, then loads a second global address into a third register.
 - `dispatch_byte_command`: Loads a byte from a pointer in a5, and based on its value, either jumps to another routine, performs an arithmetic operation on the byte and jumps, or branches to different locations.
 - `execute_jump_routine`: Sets a1 to the value in a6, calls a routine, and then jumps to an address calculated by adding one to d6.
+- `fall_through_entry_5`: Entry point part-way through straight-line code: runs two instructions (bclr.b, addi.l) and then falls through into the code that follows, with no return of its own.
 - `jump_with_offset_a4_large`: Copies d6 to a6 and jumps to an address stored in a pointer, or alternatively adds 320 to a4, copies a4 to a6, and jumps to an address stored in a pointer.
 - `compare_byte_sequences`: Compares up to six bytes from a table at a0 with bytes from a destination at a1, then either clears or sets a 16-bit value in a global variable based on the comparison result.
 - `tiny_move`: Small routine of 1 instruction that copies 7 to d7.
@@ -243,23 +245,27 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Seconds Out (1988)(TyneSoft)[a2].adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+- `initialize_game_data`: Initializes game data structures by setting up pointers and copying values from one memory location to another.
+- `frag_move_bra`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `jump_to_table_entry`: Jumps to an address at a fixed address.l and then returns.
-- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
+- `initialize_data_loop`: Initializes a data structure by writing a word value to a global variable, then repeatedly writes a fixed long value to memory locations while incrementing the word value until it reaches a threshold.
 - `copy_data_blocks_loop`: Loops up to six times, reading a byte from a table at a0, masking it, and calling a subroutine with a pointer in a4.
 - `copy_data_blocks_2`: Copies bytes from a source table to two destination tables in a loop that runs seven times, incrementing the pointers by 40 decimal each iteration.
 - `perform_bitblock_transfers`: Calls another routine twice, each time using different source and destination addresses and a constant value in d0.
 - `increment_table_byte`: Sets d1 to 4, adds the value of d0 to a byte at an offset of 4 from a global address, and then branches to an earlier instruction if the byte is not greater than 9, otherwise it jumps to another routine.
 - `decrement_and_jump`: Subtracts 10 from a byte at a pointer in a0, sets d0 to 1, decrements d1, and then either branches to a previous instruction or jumps to another routine.
+- `copy_data_blocks_4`: Copies data blocks between memory locations based on conditional logic, using a loop counter and offset calculations to determine source and destination addresses for multiple data transfers.
+- `frag_ori_rts`: Short code fragment that merges 1792 into the status register, then returns.
 - `copy_nested_data_blocks`: Performs a triple-nested loop that copies words between memory locations, updates several global pointers and counters, and calls another routine.
 - `process_bit_streams_loop`: Loops four times, copying a word from a global variable to a new location, calling a subroutine, and incrementing two pointers by 4960 decimal each iteration.
 - `process_bit_streams`: Performs nested loops to shift bits from a source word into a destination word, updating several global counters and pointers.
 - `execute_table_entry`: Calculates addresses from a table using d0 and d6, compares a value at a calculated address to a constant, and if not equal, performs arithmetic to determine a jump target and calls another routine.
+- `frag_cmpi_bge_addq_blt_jsr_jmp`: Short code fragment that compares a fixed memory address with 9, then branches if the comparison was greater or equal, then adds 1 to a fixed memory address, then compares a fixed memory address with 9, then branches if the comparison was less, then calls another routine, then jumps to another point in the code.
 - `copy_table_entries_2`: Copies 134 words from a table located via a pointer in a global table to another global table, using a loop.
 - `branch_on_sign`: Tests a longword at a specific address and either branches to another routine or jumps to a different routine based on the sign bit.
-- `clear_and_fill_memory_blocks`: Clears a global word, then loops to clear blocks of memory at offsets from a pointer, optionally fills blocks with a value derived from a bit shift, and calls a subroutine.
 - `swap_and_copy_blocks`: Copies several longwords from a source to a destination, exchanges two registers, and repeats this process in a loop three times.
 - `branch_on_sign_and_skip`: Tests a longword at a specific address and either branches to another routine or performs a branch to skip the next instruction.
 - `fill_and_clear_memory_blocks`: Clears a global word, then performs a loop to fill memory blocks with 65535, followed by conditional logic to fill blocks with 32768 or 0, and finally calls a subroutine.
@@ -268,19 +274,34 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decrement_global_byte`: Writes 9 to a global byte, decrements another global byte, and then branches to an earlier instruction if the result is not negative, otherwise it jumps to another routine.
 - `decrement_and_jump_byte`: Stores 5 in a byte at a specific address, decrements a byte at another address, and then either branches to a previous instruction or jumps to another routine.
 - `copy_data_blocks_3`: Sets a global word to all ones, clears two global words, and then enters a loop that runs four times, copying data from a table to two destination tables using a subroutine.
+- `and_data_blocks`: Performs bitwise AND operations between corresponding words in two memory regions, updating the destination with the result of each operation across a fixed number of iterations.
+- `clear_global_words`: Clears multiple global word variables to zero and sets specific word values at designated memory locations, performing a series of direct memory writes with immediate values.
+- `initialize_data_structure_4`: Initializes a data structure by clearing counters and setting up loop conditions, then iteratively updates values based on conditional checks and calls another routine to process data blocks.
+- `frag_lea_jmp`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `move_data_blocks`: Copies data blocks between memory regions using long word transfers for main data and word transfers for additional data, iterating through a fixed number of iterations to complete the operation.
 - `reset_parameters_and_copy`: Sets three global words to specific values, increments a fourth global word, and then copies a word from a table to another global variable based on a shifted version of that word.
 - `reset_global_parameters_2`: Clears one global word, sets another to 101, and sets a third to 2.
 - `clear_global_word_2`: Clears a 16-bit global variable and returns.
+- `frag_tst_beq_subq_jmp`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then subtracts 1 from a fixed memory address, then jumps to another point in the code.
+- `frag_tst_bne_clr_move_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then clears a fixed memory address (3 times in a row), then copies 65535 to a fixed memory address, then returns.
 - `manage_counters_and_jump`: Increments a global word and performs conditional checks to clear or modify other global words, then loads several values into d4, d5, d6, and d0 before jumping to another routine.
 - `increment_and_jump`: Increments a global word by 1, sets another global word to 65535, and jumps to another routine.
 - `copy_memory_blocks_2`: Performs a nested loop to copy five 16-bit words from one memory location to another, incrementing the source and destination pointers by 36 bytes after each inner loop.
+- `frag_subq_bne_rts`: Short code fragment that subtracts 1 from d0, then branches if the last result was not zero, then returns.
+- `frag_lea_bsr`: Short code fragment that loads the address of a fixed memory address into a6, then calls another routine, then loads the address of a fixed memory address into a6.
+- `clear_memory_blocks_2`: Clears multiple memory locations in nested loops by decrementing counters and performing word-level clears across multiple memory regions with specific offsets.
+- `frag_move_jsr_jmp`: Short code fragment that copies an address to a fixed memory address, then calls another routine (2 times in a row), then copies an address to a fixed memory address, then calls another routine, then jumps to another point in the code.
+- `frag_move_clr_jmp`: Short code fragment that copies 27 to d0, then clears d6, then copies 5 to d4, then copies 4 to d5, then copies 2 to a fixed memory address, then jumps to another point in the code.
+- `execute_table_operations`: Executes table entry operations with various parameters, performs memory copying and data processing steps, and manages execution flow through different jump targets based on conditions.
+- `update_display_buffers`: Updates display buffer contents by clearing word-sized values at multiple memory locations and performing bit manipulation operations.
+- `clear_large_buffer`: Clears a large buffer of memory locations by setting specific long word values to zero, iterating through a fixed number of iterations to clear all designated memory locations.
 - `copy_structured_data_4`: Copies six bytes from a source address calculated from a global variable and a byte in d0 to a destination address in a1, repeating this process six times.
 - `dispatch_table_command`: Loads a byte from a table at a location pointed to by a register, compares it against two constants, and if neither matches, subtracts 41 from it, calls another routine, and jumps to an address stored in a register plus one.
-- `jump_via_register`: Moves the value of a register to a pointer and jumps to the address contained in that pointer.
+- `frag_bclr_addi_movea_jmp`: Short code fragment that clears bit 0 of d6, then adds 8 to d6, then copies d6 to a6, then jumps to another point in the code.
 - `jump_via_offset_pointer`: Adds a constant to a register and then jumps to the address stored in that register.
 - `modify_and_jump_offset`: Loads a byte from a table at a location pointed to by a register, compares it against several constants, and if it is less than 10, adds 28 to it, otherwise it jumps to a specific address.
 - `copy_and_jump`: Subtracts 41 from a byte in d0, copies six bytes from a source address calculated from a global variable and d0 to a destination in a1, and then jumps to an address stored in a6 plus one.
-- `jump_via_register_direct`: Moves the value of a register to a pointer and jumps to the address contained in that pointer.
+- `frag_bclr_addi_movea_jmp_2`: Short code fragment that clears bit 0 of d6, then adds 8 to d6, then copies d6 to a6, then jumps to another point in the code.
 - `jump_via_offset_pointer_alt`: Adds a constant to a register and then jumps to the address stored in that register.
 - `compare_table_bytes`: Compares bytes from two different locations in a loop that runs up to five times, and clears a global word if the loop completes.
 - `set_global_word`: Sets a 16-bit value in a global variable to all ones and returns.
@@ -290,16 +311,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_conditional_table_logic`: Compares a global word against two constants, and if neither matches, decrements a global word, calculates a table index, loads two words from that table, and then calls another routine via a jump.
 - `increment_global_word`: Increments a 16-bit value in a global variable by one and returns.
 - `clear_global_word_3`: Clears a 16-bit value in a global variable and returns.
+- `clear_and_copy_blocks_2`: Clears specific memory locations in a buffer and then copies data blocks from one region to another using word transfers, iterating through multiple iterations to complete the operation.
 - `process_table_entries`: Calls another routine to calculate an address, then uses a value from a global variable to index into a table, performs arithmetic on that index, and stores the result back in a global variable before calling another routine three times with different parameters.
-- `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_lea_movea_adda_move_bsr_rts`: Short code fragment that loads the address of a fixed memory address into a0, then copies a fixed memory address to a1, then adds 2960 to a1, then copies 30 to d0, then calls setup_blt_and_loop, then returns.
+- `copy_string_with_null_termination`: Copies bytes from one memory location to another while decrementing a counter, handling null-terminated strings by writing null bytes and continuing until the counter reaches zero.
+- `process_input_mapping`: Processes input mappings by reading values from a table, checking for specific conditions, and storing results in a global array based on bitwise operations and conditional branches.
 - `open_libraries`: Attempts to open two libraries using a library function; if successful, it stores the resulting pointers in two different global variables.
-- `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
-- `fall_through_entry_3`: Entry point part-way through straight-line code: runs one instruction (movea.w) and then falls through into the code that follows, with no return of its own.
+- `setup_coprocessor_and_interrupts`: Sets up interrupt vectors by saving old handlers and installing new ones, configures custom hardware registers including sprite control and DMA settings, then copies data between memory locations using a loop.
+- `fall_through_entry_3`: Entry point part-way through straight-line code: runs two instructions (movea.w, movea.w) and then falls through into the code that follows, with no return of its own.
 - `tiny_ori_rts`: Small routine of 2 instructions that merges 0 into d0, then returns.
+- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
 - `check_and_clear_byte`: Checks a byte in a global variable; if it is non-zero, it clears a 32-bit global variable and returns.
 - `read_keyboard_and_reset`: Reads a byte from the keyboard serial register into d0, calls another routine, writes 4c to the keyboard serial register, and then calls another routine before returning.
-- `tiny_rte`: Small routine of 1 instruction that returns from the exception.
-- `push_global_long`: Pushes a 32-bit value from a global variable onto the stack and returns.
+- `update_interrupt_handlers`: Updates interrupt handler pointers in global variables and configures custom hardware registers when a counter reaches zero and another condition is met.
+- `frag_clr_tst_beq_rts`: Short code fragment that clears a fixed memory address, then tests a fixed memory address, then branches if the last result was zero, then returns.
+- `frag_lea_move_rts`: Short code fragment that loads the address of a fixed memory address into a6, then copies 16896 to the memory at an offset from a6, then copies 11393 to the memory at an offset from a6, then copies 62657 to the memory at an offset from a6, then copies 56 to the memory at an offset from a6, then copies 208 to the memory at an offset from a6, then copies an address to a fixed memory address, then returns.
 - `wait_for_bit_2`: Enters a loop that repeatedly tests bit 14 of a byte at an offset of 2 from the address in a6 until that bit is cleared.
 - `update_joystick_status`: Reads the CIAA port and custom register to check specific bits, then updates a global variable with a bitmask based on the joystick direction and button state.
 - `modify_and_store_byte`: Performs bitwise operations on a register, stores the result in a global byte, and then either stores a byte from a table into another global byte or stores a zero into a table location.

@@ -6,32 +6,35 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (647153 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 127 of 127 named (0 author symbols), 127 of 127 described (45 by rule, 79 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 0 of 0 (0.00%) |
+| Bytes classified (647297 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 0 raw-word lines |
+| Functions named and described | pass, 140 of 140 named (0 author symbols), 140 of 140 described (65 by rule, 73 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1013 of 1013 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4146 of 4146 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4205 of 4205 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2744 |
-| code | 15274 |
-| data | 629131 |
-| padding | 4 |
+| code | 15390 |
+| data | 629157 |
+| padding | 6 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| FM1 | 1 | 4078 | 122 |
-| game.slave | 1 | 68 | 5 |
+| FM1 | 1 | 4078 | 103 |
+| game.slave | 1 | 68 | 6 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 59 | 31 |
 
 ## Cases handled
 
 - FatalMission_v1.0/FatalMission_v1.0.hdf: hard-disk image (AmigaDOS OFS, 704 blocks): its filesystem parses and all 5 files in it are byte-identical to the extracted tree FatalMission_v1.0_hdf, which is recovered file by file; no block outside the filesystem holds data
+- 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 
 ## Cracktros (kept, not protection)
 
@@ -142,27 +145,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_clr_move_rts`: Short code fragment that clears the memory at an offset from a6 (4 times in a row), then copies 15 to the memory at an offset from a6, then returns.
 - `frag_movem_movea_bsr_rts`: Short code fragment that saves registers on the stack, then copies an address to a6, then calls another routine, then restores saved registers from the stack, then returns.
 - `frag_bsr_addq_move_cmp_ble_rts`: Short code fragment that calls another routine, then adds 1 to the memory at an offset from a5, then copies the memory at an offset from a5 to d0, then compares d0 with the memory at an offset from a5, then branches if the comparison was less or equal, then returns.
-- `update_counter_and_address`: Clears a word value at offset 42 of a5, increments a word counter at offset 46 of a5, compares it to 65, and if equal, updates several counters and calculates a new address from a table before branching to another routine.
-- `frag_clr_move_addi_bra`: Short code fragment that clears the memory at an offset from a5, then copies the memory at an offset from a5 to the memory at an offset from a5, then adds 242 to the memory at an offset from a5, then jumps to another point in the code.
-- `process_object_data`: Processes four data fields from a structure by loading each field into d0, setting a counter in d2, calling two subroutines, and storing a final counter value at offset 150 of a6.
 - `frag_move_andi_tst_bne_rts`: Short code fragment that copies d0 to d5, then masks d0 with 61440, then tests d0, then branches if the last result was not zero, then returns.
-- `transform_and_store_data`: Transforms a word value by swapping bytes, masking and shifting bits, calculates an address from a table, and stores multiple values from that address to various global offsets based on a counter value.
-- `copy_and_clear`: Checks if a register equals two, clears a word value at an offset, and copies data from a pointer to multiple memory locations with specific offsets.
-- `copy_and_update_values`: Copies values between memory locations based on comparison results, clears a word value at an offset, then returns.
-- `initialize_structure_fields_2`: Initializes various fields of a structure with data from another structure when a specific condition is met, including clearing certain flags and copying word-sized values from source to destination offsets.
 - `route_by_masked_value`: Processes a word value by masking its lower and upper bytes, compares the masked value against several constants, and stores or modifies global variables based on the comparison results.
-- `frag_cmp_bne_move_rts`: Short code fragment that compares d6 with 2048, then branches if the last result was not zero, then copies d5 to the memory at an offset from a5, then returns.
-- `frag_cmp_bne_bclr_rts`: Short code fragment that compares d6 with 1536, then branches if the last result was not zero, then clears bit 1 of a fixed memory address, then returns.
-- `set_flag_if_register_matches`: If a register equals a specific value, sets bit 1 of a global variable.
-- `calculate_and_store_addresses_2`: Calculates memory addresses based on division and multiplication operations, stores these addresses along with a fixed value into specific locations, then returns.
-- `frag_neg_cmp_bne_move_rts`: Short code fragment that negates d5, then compares d2 with 1, then branches if the last result was not zero, then copies d5 to the memory at an offset from a5, then returns.
-- `frag_cmp_bne_move_rts_2`: Short code fragment that compares d2 with 2, then branches if the last result was not zero, then copies d5 to the memory at an offset from a5, then returns.
-- `frag_cmp_bne_move_rts_3`: Short code fragment that compares d2 with 3, then branches if the last result was not zero, then copies d5 to the memory at an offset from a5, then returns.
-- `frag_tst_bne_move_rts`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was not zero, then copies d5 to the memory at an offset from a5, then returns.
-- `frag_cmp_bne_move_rts_4`: Short code fragment that compares d2 with 1, then branches if the last result was not zero, then copies d5 to the memory at an offset from a5, then returns.
-- `frag_cmp_bne_move_rts_5`: Short code fragment that compares d2 with 2, then branches if the last result was not zero, then copies d5 to the memory at an offset from a5, then returns.
-- `frag_cmp_bne_move_rts_6`: Short code fragment that compares d2 with 3, then branches if the last result was not zero, then copies d5 to the memory at an offset from a5, then returns.
-- `frag_tst_bne_move_rts_2`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was not zero, then copies d5 to the memory at an offset from a5, then returns.
 - `update_position_and_flags`: Updates position values in a structure and sets flags based on conditions, then stores the combined flags word to another structure.
 - `frag_movem_bsr_rts`: Short code fragment that saves registers on the stack, then calls another routine, then restores saved registers from the stack, then returns.
 - `process_data_with_tables`: Processes input data using lookup tables and bit manipulation operations, performing conditional copying and arithmetic calculations based on input values.
@@ -173,6 +157,41 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `tiny_moveq_rts`: Small routine of 2 instructions that loads 255 into d0, then returns.
 - `initialize_system_components`: Initializes system components by setting up interrupt vectors and configuring hardware registers, then enables all interrupts.
+- `initialize_system`: Sets up system components by configuring interrupt vectors and initializing hardware registers, then performs conditional initialization based on system status checks.
 - `frag_move_add_btst_beq`: Short code fragment that copies a location in the code to d0, then adds an address to d0, then tests bit 1 of d1, then branches if the last result was zero.
 - `return_constant`: Returns the constant 1024 in d0 to the caller without any other effect.
 - `frag_move_movem_lea_movea_adda_moveq_js`: Short code fragment that copies 32767 to the memory at an offset from a6, then saves registers on the stack, then loads the address of a location in the code into a0, then copies a location in the code to a1, then adds an address to a1, then copies a location in the code to a2, then loads 112 into d0, then calls another routine, then restores saved registers from the stack, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_2`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_3`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_4`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_5`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_6`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_7`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_8`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_9`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_10`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_11`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_12`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_13`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_14`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_15`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_16`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_17`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_18`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_19`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_20`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_21`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_22`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_23`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_24`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_25`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_26`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_27`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_28`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.

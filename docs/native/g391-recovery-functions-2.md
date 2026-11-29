@@ -5,6 +5,100 @@
 ### Railroad Tycoon (1990)(MicroProse)(Disk 1 of 2).adf:game
 (continued)
 
+- `update_table_element`: Subtracts a value from a global variable and adds a value to a specific element in a table.
+- `calculate_clipping_rect`: Computes the intersection between a source or destination rectangle and a global viewport, updating global clipping boundaries and source/destination offsets.
+- `clamp_and_return_param_2`: Executes a routine to clamp a value within a range and returns a casted parameter.
+- `copy_string_with_limit_10`: Copies a null-terminated string from a source pointer to a destination pointer while ensuring a maximum length limit is not exceeded.
+- `apply_graphics_attributes_5`: Updates a pointer in a structure, executes several function pointers, and modifies a byte in a global structure.
+- `copy_string_to_buffer_7`: Copies a null-terminated string from a source pointer to a destination pointer.
+- `copy_byte_array_2`: Copies a fixed number of bytes from a source pointer to a destination pointer.
+- `update_structure_graphics_and_attributes`: Iterates through a table of structure data to calculate or update visual properties, applying conditional attribute changes or graphics updates based on a calculated offset or state.
+- `update_ui_string_buffer_2`: Updates a global string buffer by calculating string offsets and lengths, and checks a table of identifiers to conditionally set or clear flags in a secondary data table.
+- `update_state_machine_parameters_10`: Updates a state-related memory block or table by writing specific constant values or pointers based on an input command and checking specific bits in a global variable.
+- `convert_nibble_to_ascii_15`: swaps nibbles and converts a nibble to an ASCII character.
+- `return_empty_routine_6`: the routine performs no operations and immediately returns to its caller.
+- `calculate_string_length_6`: iterates through a null-terminated string to calculate its length.
+- `update_max_value_2`: Calculates an offset into a table, writes a constant to a global address, and iterates through a secondary table to find and store the maximum byte value.
+- `calculate_absolute_difference_3`: Calculates the absolute difference between a provided value and a global variable, storing the result back into the provided parameter.
+- `search_table_for_byte_2`: Iterates through a table of certain-sized entries, comparing a provided byte against a specific offset in each entry and returning the loop index.
+- `update_ui_string_buffer`: Updates a global string buffer by calculating string offsets and lengths, then iterates through a table to accumulate or modify character-based values.
+- `execute_string_handlers`: Executes a series of function pointers and string-related operations, including updating a global string buffer and modifying a global state.
+- `traverse_string_structure`: checks a value in a table and, if non-zero, recursively calls itself using an offset derived from the lower byte of a loaded word, potentially following a secondary pointer if the upper byte is non-zero.
+- `clear_table_bits_3`: Iterates through a table of bytes and a table of unsigned shorts, clearing the least significant bit or a specific bitmask respectively.
+- `sync_state_context_2`: Compares a set of global variables against a computed value and synchronizes certain global variables if a mismatch is detected.
+- `update_flags_from_string`: Checks a bitmask or flagset in a table and uses a string-processing routine to update a global buffer or pointer.
+- `increment_and_add_to_table_2`: Increments a signed parameter if negative and then adds a bit-shifted version of that parameter to a global variable and a table element.
+- `calculate_table_difference`: Retrieves two short values from a table using an index and passes their difference as an argument to another routine.
+- `copy_string_with_limit_19`: Copies a null-terminated string from a source pointer to a destination pointer while ensuring the destination is null-terminated and preventing an overflow via a limit.
+- `update_graphics_properties`: calculates a new pointer for a structure or table, executes a sequence of four indirect function calls, updates a byte in a structure, and sets a bit in a structure byte.
+- `select_string_by_value`: Evaluates a numeric value against several thresholds to call a routine that selects and copies specific strings into a global buffer.
+- `propagate_table_decrements`: Recursively decrements counters in a global table and updates associated values or indices.
+- `compute_absolute_value_5`: Returns the absolute value of a signed integer.
+- `copy_string_with_attribute`: This routine calls a function that copies a string and a short value into a global buffer while performing recursive parameter increments and clamping a rectangle dimension.
+- `sanitize_string_newlines`: Iterates through a string to replace newline characters with null terminators, while tracking the position of the last newline to update an offset or pointer.
+- `update_display_state`: Sets a bitmask in a global variable based on a bit-shift and modifies a memory flag.
+- `update_grid_element_bitmasks_2`: Iterates through a table of grid-based or tile-based structures to check bitmasks and dispatch drawing or update calls to adjacent or related grid coordinates.
+- `update_display_state_parameters`: Assigns passed parameters to global variables and calculates a new value for a global variable using a mathematical formula before calling a library routine.
+- `find_maximum_value_10`: Compares two parameters and updates a parameter with the maximum of the provided values.
+- `copy_string_to_buffer_17`: Copies bytes from a source pointer to a destination pointer until a zero byte is encountered, including the terminator.
+- `update_engine_ui_details`: Validates engine metadata and updates a UI-related global table or structure with technical properties.
+- `update_ui_element_index`: Updates or resets a UI-related index or property in a global table, checking against certain boundary conditions and masking bits.
+- `toggle_buffer_length_value`: Sets a value in a global variable or structure, calls another routine, and then resets that same value to a different constant.
+- `write_bitmask_to_table_2`: Clears a segment of a global array and then writes bit-shifted or masked values into a table at a calculated offset.
+- `clip_rectangle_dimensions_7`: Calls a routine to clip a rectangular area using a fixed range and certain pointer or limit values.
+- `decrement_and_shift_table_2`: Decrements a byte in a table if it is positive and then copies a sequence of words from a source table to a destination table.
+- `transform_returned_value`: Modifies a value returned from another routine using a series of conditional checks and arithmetic operations before returning it.
+- `get_valid_pointer_6`: Checks if a value at a pointer-to-pointer location matches a specific constant and returns the pointer if valid, otherwise returns zero.
+- `clamp_rectangle_dimensions_5`: Clamps a range of values to a certain limit and updates a pointer in a structure before calling a function via a pointer.
+- `update_clamped_parameters_3`: Calls a routine that updates a global variable with a clamped or limited value.
+- `format_locomotive_stats_string`: Constructs a formatted string representing locomotive-specific technical data, such as speed and power, by calculating string offsets and appending formatted numeric values or labels to a buffer.
+- `update_button_state_11`: Checks if certain global variables are zero and, if not, copies data from a structure or table into several global variables.
+- `execute_looping_routine`: Repeats another routine until a global variable reaches zero, then restores that global variable to its previous value.
+- `update_global_and_table_element`: Decrements a global variable by a provided value and adds that same value to a specific element within a table.
+- `copy_string_with_limit_27`: Copies a null-terminated string from a source pointer to a destination pointer while ensuring the destination is null-terminated and does not exceed a certain length.
+- `initialize_and_populate_table_2`: Clears a range of a global array and then populates a table by extracting bit-masked values from another memory location and incrementing a global table index.
+- `validate_engine_metadata_table_2`: Iterates through a table of engine or locomotive data to validate property offsets and update a global buffer with calculated values.
+- `calculate_ui_layout_bounds_2`: Determines the minimum and maximum boundaries for UI elements by scanning tables of coordinate or size values.
+- `copy_string_to_buffer_47`: Copies a null-terminated string from a source pointer to a destination pointer.
+- `iterate_table_structures_2`: Iterates through a table of structures to call another routine, then decrements a global variable and potentially calls another routine based on a value check.
+- `update_engine_metadata_and_ui`: Iterates through a table of engine structures to validate or update engine properties, such as type or statistics, and updates the UI or global engine state based on the validated metadata.
+- `update_ui_menu_selection`: Updates a UI-related list or menu by checking or modifying an index, potentially removing an entry and shifting subsequent list elements.
+- `update_lookup_table_with_values`: This routine iterates through a global array to find valid entries and updates a table with new values or resets certain range segments to maximum possible values.
+- `process_graphics_and_string`: Updates graphics attributes and blitter registers, copies a string with a length limit, and executes a loop that conditionally modifies a global variable and calls other routines based on a memory-referenced value.
+- `read_global_value`: Reads and returns the contents of a global variable.
+- `set_buffer_offset_2`: Writes a constant or temporary value to a global variable and then resets it to a different value.
+- `update_bitmask_table_segment`: Clears a section of a global array and populates it by bit-shifting or masking bits from a source pointer and storing them at a calculated offset within the table.
+- `convert_nibble_to_ascii_25`: Swaps the high and low nibbles of a byte and converts the resulting nibble into its corresponding ASCII character.
+- `map_validated_value`: Calls another routine and returns either a certain constant or a value returned by another routine if the first call does not return zero.
+- `toggle_global_flag_state`: Sets a flag in a global structure to zero before calling another routine, then restores it to one before returning.
+- `validate_rectangle_bounds`: passes a fixed width and a range or limit or pointer to another routine to check or clip a rectangular area.
+- `pass_global_with_parameters`: Passes a global variable and two provided parameters to another routine.
+- `transform_returned_value_2`: Calculates a new value based on the result of another routine and a constant, applying conditional arithmetic and returning the result.
+- `validate_pointer_value_6`: dereferences a pointer within a structure and checks if the value at a specific offset equals a constant.
+- `clamp_rectangle_dimensions_6`: Adjusts a rectangle's coordinates or size to ensure they remain within a certain range and updates a pointer in a structure before calling another routine.
+- `clamp_and_store_parameter`: Clamps a provided value between a minimum and maximum limit and stores the result in a global variable.
+- `format_locomotive_statistics_string_3`: Constructs a formatted string containing locomotive specifications like speed, power, and price by calculating string offsets and appending characters or numbers to a buffer.
+- `update_global_and_table`: decrements a global variable by a value and adds that same value to a specific element in a table.
+- `process_table_elements`: Iterates through a block of memory and calls another routine with a calculated coordinate if the value in memory is not negative.
+- `copy_string_with_limit_28`: Copies a null-terminated string from a source pointer to a destination pointer while ensuring the destination does not exceed a certain length.
+- `search_string_for_char_3`: Searches a string for a specific character, updating a global status flag and a global index if the character is found.
+- `update_graphics_attributes_9`: Updates a pointer in a structure and modifies a bit or byte in a structure while calling several function pointers.
+- `populate_lookup_table`: Clears a range of a global array and then populates it by extracting bit-masked values from a calculated address, potentially incrementing values in a table.
+- `validate_engine_metadata_table_3`: Iterates through a table of engine or locomotive data, validating property offsets against a certain threshold and updating a global buffer with calculated or validated properties.
+- `setup_blitter_sprite_render`: Calculates and writes blitter source and destination coordinates, mask, and clip rectangles to a set of registers or a control block.
+- `compute_ui_element_margins`: Iterates through tables of UI element coordinate ranges to determine the minimum and maximum bounds.
+- `copy_null_terminated_string_14`: Copies bytes from a source pointer to a destination pointer until a zero byte is encountered.
+- `iterate_table_structures_3`: Iterates through a table of structures, performing a loop based on a value in a structure, and modifies a global or decrements a global or clears a certain value.
+- `validate_resource_attributes`: Checks a bitmask or flagset in a table-referenced value and executes a sequence of conditional calls or branches based on specific bit patterns.
+- `calculate_bounds`: Calculates and stores various boundary or size-related values into several global variables using pointer-referenced data.
+- `update_buffer_pointer_2`: Sets a pointer in a structure, updates another pointer in a structure, and copies a fixed number of bytes from a source to a destination.
+- `convert_nibble_to_ascii_12`: Calls a routine that swaps nibbles and converts a nibble to an ASCII_character.
+- `load_image_from_path_3`: Calls a routine to modify a string path, then executes a function pointer located at an offset from a global pointer.
+- `toggle_global_flag_6`: Sets a specific byte in a global structure to zero, calls another routine, and then sets that same byte to one.
+- `clip_rectangle_bounds_2`: Adjusts a rectangle's dimensions based on provided boundaries and updates structure pointers before calling a function with the new dimensions.
+- `copy_string_with_limit_43`: Copies a string from a source to a destination using an offset-based pointer if a specific condition is met.
+- `copy_string_with_limit_17`: Calculates the length of a source string and copies it to a destination buffer while ensuring a null terminator is present and a maximum length or limit is not exceeded.
+- `apply_graphics_attributes_9`: Updates a pointer in a structure to point to an element in a global array, executes several function pointers, and modifies a byte in a structure.
 - `clamp_coordinate_bounds`: Checks a pointer-referenced structure of coordinate or boundary values and adjusts the high and low or minimum and maximum bounds if they fall outside the allowed range.
 - `copy_string_to_buffer_15`: Copies bytes from a source pointer to a destination pointer until a null terminator is encountered, including the terminator in the copy.
 - `rebuild_string_table_and_flags`: Iterates through a table of structures to update string pointers and reset bitmask flags.

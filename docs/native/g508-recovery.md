@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1817040 top-level bytes in 17 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 35 raw-word lines |
-| Functions named and described | pass, 109 of 109 named (0 author symbols), 109 of 109 described (7 by rule, 3 by the local model) |
+| Functions named and described | pass, 115 of 115 named (0 author symbols), 115 of 115 described (13 by rule, 15 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1120 of 1120 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 7168 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2607 of 2607 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 7168 bytes, 6 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 2881 of 2881 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 4704 |
-| code | 9914 |
-| data | 1785933 |
-| padding | 105 |
+| code | 10906 |
+| data | 1784942 |
+| padding | 104 |
 | unused | 16384 |
 
 ## Code units
@@ -36,7 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 106 | 10 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 394 | 15 |
@@ -44,52 +44,51 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 135 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
-| Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf bytes 1536-8704 (code never loaded by a reference run) | 1 | 0 | 0 |
+| Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf bytes 1536-8704 (code never loaded by a reference run) | 1 | 272 | 6 |
 
 ## Cases handled
 
 - heroes of the lance v1.0 (1988)(ssi)(disk 1 of 2)/Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf: custom-format (non-DOS) disk, 1744 non-empty blocks: matched against track-loaded segments
 - heroes of the lance v1.0 (1988)(ssi)(disk 2 of 2)/Heroes of the Lance v1.0 (1988)(SSI)(Disk 2 of 2).adf: custom-format (non-DOS) disk, 1740 non-empty blocks: matched against track-loaded segments
-- reference crashes at an address (OSHLE RUNAWAY: PC reached an address after an address (op 4E75) A7=an address (A7)=an address, slid to exec.library -an address): 557 executed addresses of the slide through empty memory after it (an address) are not game code and are excluded from proof 4
 - heroes of the lance v1.0 (1988)(ssi)(disk 1 of 2)/Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf: the boot block reads 512 bytes from disk offset 1024 to an address (found statically); recovered as a unit
 - runtime segment an address: 449 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 106 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 16 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 16 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 340 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 20 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 20 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 64 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 64 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - heroes of the lance v1.0 (1988)(ssi)(disk 1 of 2)/Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf: bytes 1536-8704 look like code no run loaded: recovered position-independently (load address unknown)
-- self-modifying code at an address (58 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (45 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (58 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (31 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (60 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (60 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (46 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (62 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (62 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (62 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (62 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (46 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (58 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (58 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (60 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (60 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
 - heroes of the lance v1.0 (1988)(ssi)(disk 1 of 2)/Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf: 2 logged loads cover 7680 bytes of the image
 - heroes of the lance v1.0 (1988)(ssi)(disk 1 of 2)/Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf: 7 track-loaded blocks found in recovered runtime segments and classified through them
 - heroes of the lance v1.0 (1988)(ssi)(disk 1 of 2)/Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf: blocks 23-26 (bytes 11776-13824) outside the filesystem hold data, not code (opcode density 0.043, entropy 5.16)
@@ -118,7 +117,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - heroes of the lance v1.0 (1988)(ssi)(disk 2 of 2)/Heroes of the Lance v1.0 (1988)(SSI)(Disk 2 of 2).adf: blocks 1384-1400 (bytes 708608-717312) outside the filesystem hold data, not code (opcode density 0.001, entropy 2.36)
 - heroes of the lance v1.0 (1988)(ssi)(disk 2 of 2)/Heroes of the Lance v1.0 (1988)(SSI)(Disk 2 of 2).adf: blocks 1402-1403 (bytes 717824-718848) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.02)
 - heroes of the lance v1.0 (1988)(ssi)(disk 2 of 2)/Heroes of the Lance v1.0 (1988)(SSI)(Disk 2 of 2).adf: blocks 1405-1759 (bytes 719360-901120) outside the filesystem hold data, not code (opcode density 0.001, entropy 5.03)
-- 1 never-loaded region(s), 7168 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -205,7 +203,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `calculate_and_store_address`: Stores register d1 into a global variable, calculates a value by adding three offsets from a table in a5 to register d0, adds a constant to d0, stores the result in a global variable, calls another routine, and sets register a0, d2, and d1 to specific values.
+- `update_global_pointer`: Updates a global memory pointer with a calculated value derived from multiple sources and then calls another routine.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -213,7 +211,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `set_global_and_call_routines`: Stores the constant an address in a global variable, calls another routine, executes a software trap, and calls a final routine.
+- `set_and_call`: Sets a global variable to a specific constant value, calls another routine, and then executes a trap instruction.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -221,7 +219,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `update_global_with_offset`: Adds 1024 to a value in a register and stores it in a global variable, then calls another routine, performs a trap, calls another routine, and performs a trap.
+- `process_data_and_trap`: Processes data by adding a constant to an input register, stores the result in a global variable, and then executes a trap instruction.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -229,7 +227,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `call_subroutines_and_traps`: Calls another routine, performs a trap, calls another routine, and performs a trap.
+- `process_data_and_trap`: Processes data by adding a constant to an input register, stores the result in a global variable, and then executes a trap instruction.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -246,8 +244,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `compare_word_loop_until_greater`: Ors the byte in d1 with 252, then loops back to itself while the word in d0 is not greater than a 16-bit global variable, and returns once it is greater.
-- `store_ascii_and_trap`: Adds 48 to a byte from d0, stores the result in a global variable, and executes four traps.
+- `frag_ori_cmp_bgt_rts`: Short code fragment that merges 252 into d1, then compares d0 with a fixed memory address, then branches if the comparison was greater, then returns.
+- `update_display_char`: Converts a byte value to ASCII by adding 48 and stores it at a fixed memory location, then makes several system calls with different parameters.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -269,8 +267,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `restore_saved_registers_and_return`: ORs the low byte of d1 with the constant 206 (decimal), then pops the registers d0 through d7 and a0 through a6 from the stack and returns to the caller.
-- `update_global_byte_with_traps`: Compares a byte in a register to a global variable and, if they differ, updates the global variable and enters a loop that calls a trap and clears two bytes of the global variable until it matches itself.
+- `frag_ori_movem_rts`: Short code fragment that merges 206 into d1, then restores saved registers from the stack, then returns.
+- `check_and_process_input`: Compares an input byte with a global variable, updates the global variable if they differ, and performs conditional system calls based on the input value.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -279,11 +277,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `perform_bit_manipulation_and_traps`: Executes a nested loop to perform bitwise shifts and transfers data to a memory buffer, then performs a sequence of trap calls and writes values to a global variable before filling a memory range with the value thirty-two.
-- `clear_memory_block`: Runs a loop 19 times to clear 3-byte words starting at a memory address in a0, then writes a byte with value 255 to the first byte of that address and returns.
+- `rotate_and_copy_data`: Performs bit rotation operations on data from a table, copies the results to another location, and makes multiple system calls with various parameters.
+- `frag_move_movea_clr_dbra_rts`: Short code fragment that copies 19 to d0, then copies 85198 to a0, then clears the memory at a0 (advancing a0), then loops back while counting down d0, then copies 255 to a fixed memory address, then returns.
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
-- `load_word_and_trap_six`: Loads a 16-bit global variable into d2, sets d0 to 6, executes trap 3, and returns with 6 in d0.
+- `load_and_execute`: Loads a word value from memory into a register, sets another register to six, then executes a system call before returning.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `check_interrupt_and_jump`: Checks a bit in the interrupt mask and interrupt request registers and, if the fourth bit is set, calls a routine at a fixed address.
+- `frag_move_and_btst_beq_movea_jmp_rts`: Short code fragment that copies a fixed memory address to d1, then masks d1 with a fixed memory address, then tests bit 4 of d1, then branches if the last result was zero, then copies 42626 to a5, then jumps to the address in a5, then returns.
+
+### Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf bytes 1536-8704 (code never loaded by a reference run)
+
+- `tiny_move_rts`: Small routine of 2 instructions that copies a0 to d0, then returns.
+- `iterate_and_modify`: Performs nested iterations through multiple loops, modifies data at specific memory locations, and calls other routines during execution.
+- `frag_addq_movea_jmp`: Short code fragment that adds 8 to a0, then copies 4574 to a6, then copies an indexed entry from a6 to a6, then jumps to the address in a6.
+- `copy_structured_data_2`: Copies longword values from one memory location to another at specific offsets, advancing both pointers after each copy operation.
+- `loop_and_update`: Executes nested looping structures with conditional branches, modifies memory values at specific offsets, and calls other routines during execution.
+- `copy_pattern_data`: Copies 128 bytes from a source buffer to specific offsets in a destination buffer, advancing both pointers after each copy operation.

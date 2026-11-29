@@ -8,17 +8,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (904912 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 24 of 24 named (0 author symbols), 24 of 24 described (9 by rule, 15 by the local model) |
+| Functions named and described | pass, 26 of 26 named (0 author symbols), 26 of 26 described (10 by rule, 16 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 87 of 87 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 871 of 871 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 904 of 904 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| code | 3364 |
-| data | 730540 |
+| code | 3510 |
+| data | 730394 |
 | unused | 171008 |
 
 ## Code units
@@ -26,7 +26,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Foundation's Waste (1988)(Exocet Software).adf:bootblock | 1 | 145 | 8 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 69 | 5 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 102 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 657 | 11 |
 
 ## Cases handled
@@ -70,7 +70,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_bra`: Short code fragment that jumps to another point in the code.
+- `configure_audio_interrupts`: Reads interrupt status, configures audio channels based on bits 7-10 of the status, updates interrupt enable register, and modifies a global variable using bit 7 of the status.
 - `handle_interrupts`: Reads interrupt status registers and sets up interrupt enable and request flags based on conditions, calling another routine and updating hardware registers.
+- `frag_nop_move_bsr_bra`: Short code fragment that pauses for one no-operation step (2 times in a row), then copies 16432 to a fixed memory address (2 times in a row), then calls handle_interrupts, then calls update_global_counter, then copies 16432 to a fixed memory address, then copies 49168 to a fixed memory address, then jumps to another point in the code.
 - `update_global_counter`: Checks a global byte variable and updates a word counter based on its value, with conditional branching and subroutine calls.
 - `frag_lea_moveq_move_dbra_addq_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of the memory at an offset from a0 into a1, then loads 15 into d6, then loads 9 into d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d7, then adds 2 to a0, then adds 2 to a1, then loops back while counting down d6, then returns.
 - `character_render_loop`: Processes character data from a lookup table based on an index counter, copying 16 words to a destination buffer and handling special cases for space characters.

@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1802240 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 26 of 26 named (0 author symbols), 26 of 26 described (7 by rule, 13 by the local model) |
+| Functions named and described | pass, 27 of 27 named (0 author symbols), 27 of 27 described (7 by rule, 14 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 0 of 0 (0.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 156884 bytes, 15 functions |
+| Recovered without load address (counted in proof 1, flagged) | 156884 bytes, 16 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 600 of 600 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Gemstone Legend (1990)(Loriciel)[cr Angels](Disk 1 of 2).adf:bootblock | 1 | 6 | 1 |
 | Gemstone Legend (1990)(Loriciel)[cr Angels](Disk 2 of 2).adf:bootblock | 1 | 123 | 8 |
 | logged disk load from Gemstone Legend (1990)(Loriciel)[cr Angels](Disk 1 of 2).adf boot-block load | 1 | 92 | 2 |
-| Gemstone Legend (1990)(Loriciel)[cr Angels](Disk 2 of 2).adf:blocks 656-881 (bytes 335872-451584)#unpacked (raw code file, load address unknown) | 1 | 379 | 15 |
+| Gemstone Legend (1990)(Loriciel)[cr Angels](Disk 2 of 2).adf:blocks 656-881 (bytes 335872-451584)#unpacked (raw code file, load address unknown) | 1 | 484 | 16 |
 
 ## Cases handled
 
@@ -98,3 +98,4 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decode_pattern_data`: Decodes compressed pattern data using a bit-based decompression algorithm, writing decoded bytes to a destination buffer while managing bit reading and buffer refill operations.
 - `bk_refill_bit_buffer_3`: Depacker bit reader refill: fetches the previous longword of the packed stream, folds it into the checksum and shifts out its lowest bit with a marker bit entering at the top.
 - `bk_read_bits_3`: Depacker bit reader: collects the number of bits given in D1 from the bit buffer into D2, most significant first, refilling from the packed stream whenever the buffer runs empty.
+- `initialize_audio_channels`: Initializes audio channel registers by setting up control words and clearing status flags, then performs a loop to copy data from a source structure to audio registers at specific offsets.

@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 58 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 62 of 62 named (23 author symbols), 62 of 62 described (12 by rule, 13 by the local model) |
+| Functions named and described | pass, 115 of 115 named (23 author symbols), 115 of 115 described (35 by rule, 43 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 720 of 720 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 106865 bytes, 2 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1600 of 1981 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 106865 bytes, 55 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 1981 of 1981 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 287285 |
-| code | 7030 |
-| data | 473931 |
-| padding | 13578 |
+| code | 14120 |
+| data | 466839 |
+| padding | 13580 |
 | unused | 119296 |
 
 ## Code units
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Zany Golf (1988)(Electronic Arts)[a3].adf:bootblock | 1 | 10 | 1 |
 | QUICKSCORE.UNV (raw code file, load address unknown) | 1 | 0 | 0 |
 | SPRITES8.SPR (raw code file, load address unknown) | 1 | 0 | 0 |
-| FILE1 (raw code file, load address unknown) | 1 | 397 | 2 |
+| FILE1 (raw code file, load address unknown) | 1 | 2656 | 55 |
 | HOLE6.REG (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
@@ -56,7 +56,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - zany golf (1988)(electronic arts)[a3]/Zany Golf (1988)(Electronic Arts)[a3].adf:files/FILE1: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - zany golf (1988)(electronic arts)[a3]/Zany Golf (1988)(Electronic Arts)[a3].adf:files/HOLE6.REG: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - zany golf (1988)(electronic arts)[a3]/Zany Golf (1988)(Electronic Arts)[a3].adf: blocks 11-21 (bytes 5632-11264) outside the filesystem hold data, not code (opcode density 0.000, entropy 4.21)
-- 4 never-loaded region(s), 106865 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 3 never-loaded region(s), 41329 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -76,18 +76,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `verify_disk_and_enable_interrupts`: Displays a message requesting the original copy of the game, waits for a specific bit in the CIAA port A register to clear, and then calls a routine to handle disk signaling.
 - `chain_two_subroutine_calls`: Calls two other routines in sequence and returns.
 - `process_table_loop`: Performs a loop of 62 instructions that repeatedly loads a value from a table, processes it, and stores the result back through a pointer, using chained subroutine calls to helper routines and a data handler pointer.
-- `run_short_handler_entry`: A sixteen-instruction routine reached through a handler pointer in the data and from three unnamed callers, and executed in the reference run.
-- `call_two_library_functions`: Calls two functions through library offsets and is reached through a pointer in the first data hunk and from one unnamed routine.
+- `multiply_32bit_words`: Multiplies two 32-bit values taken from the data registers using 16-bit partial products, adding the two cross terms to the low-word product.
+- `forward_string_library_call`: On first use it sets a one-byte flag and makes an initialising library call.
 - `wait_interrupt_and_store_byte`: Waits for an interrupt by writing to the interrupt enable register, then reaches a handler through a handler pointer and runs a seventeen-instruction routine that reads from a table and stores a byte from a register through a pointer.
 - `load_handler_from_table_and_store_byte`: Reads a handler address from a table referenced by the text FILE1, then reaches that handler through a handler pointer and runs a seventeen-instruction routine that reads from a table and stores a byte from a register through a pointer.
-- `enable_interrupts_store_byte`: Enables interrupts, then performs a 34-instruction sequence that reads from a table and stores a byte from a register through a pointer, referencing the FILE1 text.
+- `poll_file_after_delay`: Clears pending interrupt requests, enables interrupts and busy-waits for about one million loop iterations.
 - `execute_eight_instruction_routine`: An eight-instruction routine called from one unnamed routine, with no further calls, library use or hardware access recorded.
 - `dispatch_handler_to_two_routines`: A seven-instruction routine reached through a handler pointer in the data and from one unnamed routine.
 - `DiskSig`: The 202-instruction routine named DiskSig, which calls memory allocation and freeing library functions and ten other routines.
-- `call_secbase_then_two_routines`: A 39-instruction routine called by DiskSig that calls a routine named SecBase and two other routines.
+- `scan_entries_until_flagged`: Steps through indexed entries, calling a lookup routine for each one until it reports a flag of 1.
 - `read_sectors_via_trackdisk`: Opens the trackdisk device, creates and deletes a standard I/O request, reads sectors and turns the motor off, with memory allocation and freeing calls.
-- `update_cia_port_b_bits`: A 42-instruction routine called by DiskSig that writes the port B register of the second CIA chip.
-- `forward_single_routine_call`: A 25-instruction routine called by DiskSig that calls one other routine.
+- `copy_block_and_set_flags`: Copies a fixed 19-byte block from a global variable into a buffer at the first argument, then writes a bit pattern derived from the second argument into the buffer and stores the third argument eight bytes later.
+- `set_interrupt_and_adkcon_bits`: Sets the interrupt enable bits from the high word of the first argument and the disk control bits from its low word, stores the third argument in a fixed low-memory location, then calls a routine with the second argument.
 - `poll_port_a_and_write`: A 40-instruction routine called by DiskSig and one unnamed routine that reads the port A register and writes the port B register of the second CIA chip.
 - `run_port_b_update_sequence`: A 78-instruction routine called by DiskSig and one unnamed routine that writes the port B register of the second CIA chip.
 - `set_port_b_output_bits`: A 19-instruction routine called from five unnamed routines that writes the port B register of the second CIA chip.
@@ -138,4 +138,57 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### FILE1 (raw code file, load address unknown)
 
 - `chain_two_unnamed_calls`: An eight-instruction entry in a raw code file, called from one unnamed routine, that calls two other routines.
+- `load_and_store_byte`: Loads a word from the stack into a register, uses it as an address pointer, reads multiple bytes from that address, and stores one of them through another pointer.
+- `frag_move_movea_jmp`: Short code fragment that copies d1 to d0, then copies d0 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_movea_jmp_2`: Short code fragment that copies d2 to d0, then copies d0 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_movea_jmp_3`: Short code fragment that copies d0 to d2, then copies d0 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_movea_jmp_4`: Short code fragment that copies d0 to d1, then copies d0 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_movea_jmp_5`: Short code fragment that copies d1 to d2, then copies d1 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_movea_jmp_6`: Short code fragment that copies d2 to d1, then copies d1 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_movea_jmp_7`: Short code fragment that copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then copies d2 to the memory at a0, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_movea_jmp_8`: Short code fragment that copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then copies d0 to the memory at a0, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_movea_jmp_9`: Short code fragment that copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then copies d1 to the memory at a0, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `copy_and_modify_bytes`: Copies two bytes from an address to another location with offset, then performs a memory access using a register and stores a byte value at that address.
+- `indexed_byte_access`: Loads data from the stack, uses it as an address pointer, stores a byte value, then performs multiple indexed reads from another address with complex addressing and jumps to different locations based on the results.
+- `frag_move_andi_movea_jmp`: Short code fragment that copies the memory at a5 (advancing a5) to d1, then masks d1 with 255, then copies d1 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_andi_movea_jmp_2`: Short code fragment that copies the memory at a5 (advancing a5) to d0, then masks d0 with 255, then copies d0 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_movea_jmp_10`: Short code fragment that copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then copies the memory at a0 to d2, then copies d2 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_movea_jmp_11`: Short code fragment that copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then copies the memory at a0 to d0, then copies d0 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_movea_jmp_12`: Short code fragment that copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then copies the memory at a0 to d1, then copies d1 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `read_and_store_byte_with_offset`: Loads a word from the stack into a register, uses it as an address pointer, copies two bytes from that address to another location with offset, then performs a memory access using a register and stores a byte value at that address.
+- `frag_move_movea_jmp_13`: Short code fragment that copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_add_movea_jmp`: Short code fragment that copies d2 to d5, then adds the memory at a5 (advancing a5) to d5, then copies d5 to a0, then copies the memory at a0 to d0, then copies d0 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_add_movea_jmp_2`: Short code fragment that copies d1 to d5, then adds the memory at a5 (advancing a5) to d5, then copies d5 to a0, then copies the memory at a0 to d2, then copies d2 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_add_movea_jmp_3`: Short code fragment that copies d1 to d5, then adds the memory at a5 (advancing a5) to d5, then copies d5 to a0, then copies the memory at a0 to d0, then copies d0 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_add_movea_jmp_4`: Short code fragment that copies d2 to d5, then adds the memory at a5 (advancing a5) to d5, then copies d5 to a0, then copies the memory at a0 to d1, then copies d1 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `process_and_setup_audio`: Processes a byte value by subtracting and rotating bits, then jumps to different locations based on conditions, and calls two other routines to set up audio channels and DMA.
 - `setup_audio_channels_and_dma`: A 389-instruction routine called by one unnamed routine that writes the four audio volume registers, the audio control register and the DMA control register.
+- `copy_tile_graphics`: Copies tile graphics data based on a global variable index into multiple destination buffers, then updates related structure fields with processed tile information.
+- `process_tile_graphics_data`: Processes tile graphics data based on joystick input, updates global variables with tile coordinates, and performs bit manipulation on graph.
+- `update_tile_graphics`: Processes tile graphics data based on joystick input, updates global variables with tile coordinates, and performs bit manipulation on graphic buffers at multiple offsets.
+- `keyboard_input_handler`: Reads from hardware registers related to keyboard input, performs bit operations on the values, stores results in memory locations, and handles keyboard state transitions based on input data.
+- `data_buffer_processor`: Loads word values from memory locations, rotates them, and returns; also clears a buffer area and processes data through multiple pointers with loop operations.
+- `load_and_store_words`: Calls another routine to get a long value, adds it to a global pointer, loads bytes from memory, rotates them right by eight bits, and stores the resulting words in a buffer area until it encounters a specific word value.
+- `update_input_state`: Updates input-related global variables based on joystick data and increments counters, then performs conditional calls to other routines depending on state flags.
+- `rotate_and_update_flags`: Processes tile data by rotating bytes right by eight bits, updating flags in memory based on bit tests, and managing pointer arithmetic through a loop that iterates fifteen times.
+- `process_and_copy_words`: Calls another routine to get a long value, adds it to a global pointer, loads bytes from memory, rotates them right by eight bits, and stores the resulting words in two buffer areas while copying data between locations.
+- `update_tile_flags`: Processes tile data by rotating bytes right by eight bits, updating flags in memory based on bit tests, and managing pointer arithmetic through global variables.
+- `audio_sequence_controller`: Manages audio sequence state by decrementing counters, reads from tables using indexed addressing, performs bit operations on values, and updates volume registers in hardware.
+- `frag_ror_swap_rts`: Short code fragment that rotates d0 right by 8, then swaps the halves of d0, then rotates d0 right by 8, then returns.
+- `memory_clear_and_initialize`: Clears word values in two memory areas with a loop, initializes a counter, sets up a memory location with specific values, and returns after performing these operations.
+- `process_game_data`: Processes game data structures using input values from global variables, performs bit manipulations and conditional updates on memory locations, then jumps to another routine based on computed values.
+- `manage_data_structures`: Initializes several global variables, processes data structures by checking conditions, manipulating pointers, updating counters, copying values between locations, and managing memory areas with specific operations on word values.
+- `data_structure_manager`: Processes data structures by checking conditions, manipulating pointers, updating counters, copying values between locations, and managing memory areas with various bit operations.
+- `process_golf_ball`: Updates the position and state of a golf ball based on velocity and collision data, then handles ball movement and interaction with game elements.
+- `update_position_value`: Loads a byte from a global structure, masks it with 63, shifts the result left by two bits, uses it as an address to read two words, rotates them right by eight bits, and compares the combined value with another value in memory.
+- `frag_bsr_move_asl_rts`: Short code fragment that calls another routine, then copies the memory at an offset from a4 to d0, then shifts d0 left by 1, then returns.
+- `update_golf_state`: Loads a byte from a global structure, performs bit masking and shifting operations, reads word values from calculated addresses, and stores a byte value to another global structure location before returning.
+- `calculate_and_store_value`: Reads two words from a structure, rotates them right by eight bits, subtracts a long value from the result, and if there's no carry, divides the difference by another word value.
+- `handle_byte_operations`: Loads two words from a structure into global variables, clears a counter, calculates an address using another byte value, calls another routine to process data, and based on conditions, updates global variables and stores bytes in memory locations.
+- `compare_and_clear_flag`: Loads a byte from a structure, uses it as an address to read a long value, shifts the long value right by one bit, adds one to the result, compares it with a byte value in another structure, and if they're not equal, it clears a flag byte in that structure.
+- `store_byte_value`: Loads a byte from a global structure, masks it with 64, and if the result is zero, it shifts a long value right by one bit, adds one to it, calculates an address using another byte value from the structure, and stores the shifted value at an offset in that structure.
+- `frag_move_ror_swap_add_movea_rts`: Short code fragment that copies d7 to the stack, then copies the memory at an offset from a4 to d7, then rotates d7 right by 8, then swaps the halves of d7, then rotates d7 right by 8, then adds a4 to d7, then copies d7 to a0, then copies the top of the stack to d7, then returns.
+- `frag_move_ror_swap_add_movea_rts_2`: Short code fragment that copies d7 to the stack, then copies the memory at an offset from a4 to d7, then rotates d7 right by 8, then swaps the halves of d7, then rotates d7 right by 8, then adds a4 to d7, then copies d7 to a0, then copies the top of the stack to d7, then returns.
+- `process_golf_data`: Processes golf-related data by reading values from a structure, updating global variables, and performing calculations on coordinates before calling itself recursively.
+- `process_memory_data`: Stores a long value in a global variable, loads a specific long value, calls another routine to process data, compares values from memory, and if they're not equal, it copies data between global variables and updates byte values with incrementing counters.
+- `process_data_structure`: Calls another routine to get a long value, compares it with a value at the start of a memory area, and if they're equal, it processes data by reading from memory locations, rotating values right by eight bits, and storing results in global variables.

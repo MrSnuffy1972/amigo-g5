@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901248 top-level bytes in 33 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 1066 raw-word lines |
-| Functions named and described | pass, 562 of 562 named (0 author symbols), 562 of 562 described (32 by rule, 526 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 4285 of 4286 (99.98%) |
+| Bytes classified (901312 top-level bytes in 34 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 1066 raw-word lines |
+| Functions named and described | pass, 560 of 560 named (0 author symbols), 560 of 560 described (33 by rule, 524 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 4309 of 4310 (99.98%) |
 | Recovered without load address (counted in proof 1, flagged) | 10624 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7701 of 7736 instructions identical in start and length, 2 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7705 of 7740 instructions identical in start and length, 2 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 494224 |
-| code | 35598 |
-| data | 163324 |
+| code | 35614 |
+| data | 163372 |
 | padding | 7910 |
 | unused | 200192 |
 
@@ -31,11 +31,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | endcli | 2 | 117 | 2 |
 | Bionic Commando (1987)(GO!).adf:tune4.dat | 1 | 26 | 5 |
 | Bionic Commando (1987)(GO!).adf:tune2.dat | 1 | 17 | 3 |
-| Bionic Commando (1987)(GO!).adf:bionic | 1 | 7486 | 539 |
+| Bionic Commando (1987)(GO!).adf:bionic | 1 | 7486 | 536 |
 | Bionic Commando (1987)(GO!).adf:tune5.dat | 1 | 14 | 2 |
 | Bionic Commando (1987)(GO!).adf:tune3.dat | 1 | 24 | 4 |
 | Bionic Commando (1987)(GO!).adf:tune1.dat | 1 | 22 | 2 |
 | Bionic Commando (1987)(GO!).adf:bootblock | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
 | Bionic Commando (1987)(GO!).adf:level1.spr (raw code file, load address unknown) | 1 | 0 | 0 |
@@ -43,6 +44,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - 5 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - bionic commando (1987)(go!)/Bionic Commando (1987)(GO!).adf:level1.spr: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
@@ -284,9 +286,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_structure_pointers`: Updates a structure with a byte value and pointers to a global variable based on which bits are set in that global variable.
 - `set_conditional_registers`: Checks various bits in a global variable and, depending on which bits are set, resets a counter or sets a register to a specific constant.
 - `set_register_constant`: Checks specific bits in a global variable and sets a register to a constant value if a specific bit is set.
-- `check_global_bits`: Checks specific bits in a global variable and either calls another routine or sets a register to a constant value.
-- `check_bit_and_set`: Sets a global variable to a specific value if a bit in a global variable is set.
-- `return_immediately_stub`: The routine consists of a single instruction that returns to the caller, performing no work.
 - `move_word_twice`: Loads a 16-bit word from an offset of 48 plus the value in d3 of the structure in a0 into register d0 twice.
 - `copy_data_table`: Copies data from one table to another using a loop that performs multi-byte transfers at specific intervals.
 - `copy_data_blocks_5`: Waits for a global variable to reach a specific character value before performing a multi-block memory copy from one table to another.
@@ -646,6 +645,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Bionic Commando (1987)(GO!).adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_beq_move_rts`: Short code fragment that branches if the last result was zero, then copies 65535 to a fixed memory address, then returns (2 times in a row).
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

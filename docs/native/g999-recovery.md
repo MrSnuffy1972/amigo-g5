@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (914352 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 15 raw-word lines |
-| Functions named and described | pass, 55 of 55 named (0 author symbols), 55 of 55 described (1 by rule, 38 by the local model) |
+| Bytes classified (914576 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 15 raw-word lines |
+| Functions named and described | pass, 61 of 61 named (0 author symbols), 61 of 61 described (5 by rule, 40 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1556 of 1556 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1839 of 1839 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1840 of 1840 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 4396 |
-| code | 7722 |
-| data | 753884 |
+| code | 7940 |
+| data | 753890 |
 | padding | 894 |
 | unused | 147456 |
 
@@ -29,8 +29,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Universal Warrior (1993)(Zeppelin)[cr QTX].adf:bootblock | 1 | 31 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 521 | 19 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 952 | 30 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 953 | 31 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 335 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 36 | 1 |
 
 ## Cases handled
 
@@ -62,6 +65,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - universal warrior (1993)(zeppelin)[cr qtx]/Universal Warrior (1993)(Zeppelin)[cr QTX].adf: blocks 1464-1479 (bytes 749568-757760) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.41)
 - universal warrior (1993)(zeppelin)[cr qtx]/Universal Warrior (1993)(Zeppelin)[cr QTX].adf: blocks 1488-1504 (bytes 761856-770560) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.56)
 - universal warrior (1993)(zeppelin)[cr qtx]/Universal Warrior (1993)(Zeppelin)[cr QTX].adf: blocks 1512-1528 (bytes 774144-782848) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.67)
+- RAMSCAN: 3 confirmed routine segment(s) from the run-end RAM image, 224 bytes, added as run-time units
 - 5 packed track region(s), 430080 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -71,6 +75,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Copy protection found
 
 - `modify_hardware_registers` (runtime segment an address): Sets a global variable and modifies a bit in a hardware register, specifically affecting interrupt and DMA control bits. Kind: hardware register modification/timing check. Pass path: the instruction immediately following the call (e.g., bsr.w an address or the subsequent clr.w/bsr.w sequence).
+- `frag_move_nop_rts` (runtime segment an address (routine scan, confirmed)): Short code fragment that copies 255 to a fixed memory address, then pauses for one no-operation step (2 times in a row), then copies 247 to a fixed memory address, then returns. Kind: disk hardware check. Pass path: CIAB_PRB read value matches expected hardware signature.
 
 ## Functions
 
@@ -107,6 +112,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `increment_table_values`: Iterates through a nested loop to increment nibble-based values within a table pointed to by a register.
 - `decrement_table_values`: Iterates through a nested loop to decrement nibble-based values within a table pointed to by a register.
 - `decrement_and_update_table`: Decrements nibble-based values in a specific table and updates several offsets in a structure based on a loop counter.
+- `update_nibble_table`: Performs a nested loop that checks a bit in a global variable and, if set, iterates through a table of 15 words to update their nibbles based on values from another table.
 - `manage_nibble_fade_sequences`: Iterates through nested loops to decrement nibble-based values in a table and performs sequences of fading and stepping values toward targets.
 - `execute_script_step`: Sets a global variable to a specific value, calls another routine, and then writes a value to a structure offset.
 - `write_structure_constants`: Writes several 16-bit and 32-bit constants, a function pointer, and a zero value into a structure at specific offsets.
@@ -141,3 +147,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_audio_channel_parameters`: Updates audio hardware registers by fetching period, volume, and frequency data from a lookup table based on a mode identifier.
 - `compare_period_to_target`: Masks a 12-bit period word and stores it in a second field, clearing a flag byte.
 - `update_timer_control_structure`: Updates a control structure based on a mode field, performing arithmetic operations such as decrementing a value, adding a value, or clamping it within a specific range.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_tst_move_rte`: Short code fragment that tests a fixed memory address (2 times in a row), then copies 16271 to a fixed memory address, then returns from the exception.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_and_add_or_rts`: Short code fragment that masks d3 with d5, then adds d2 to d2, then merges d3 into d2, then returns.
+- `frag_btst_beq_subi_bne_move_rts`: Short code fragment that tests bit 5 of a fixed memory address, then branches if the last result was zero, then subtracts 1 from d1, then branches if the last result was not zero, then copies 4 to a fixed memory address, then returns.
+- `frag_move_nop_rts`: Short code fragment that copies 255 to a fixed memory address, then pauses for one no-operation step (2 times in a row), then copies 247 to a fixed memory address, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `initialize_audio_channels`: Initializes audio channel volumes and clears multiple audio registers while setting a global control byte to 6.

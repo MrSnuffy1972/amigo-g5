@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2604995 top-level bytes in 34 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 24 of 24 units identical (bytes and relocations), 78 raw-word lines |
-| Functions named and described | pass, 368 of 368 named (0 author symbols), 368 of 368 described (91 by rule, 250 by the local model) |
+| Functions named and described | pass, 369 of 369 named (0 author symbols), 369 of 369 described (92 by rule, 250 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3273 of 3289 (99.51%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6343 of 6448 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6345 of 6450 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 21097 |
-| code | 23882 |
-| data | 2542094 |
+| code | 23890 |
+| data | 2542086 |
 | padding | 258 |
 | unused | 17664 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Agony.Slave | 1 | 672 | 28 |
+| Agony.Slave | 1 | 674 | 29 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1934 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 267 | 11 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
@@ -94,7 +94,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `patch_jump_instructions_into_code`: When a global matches a fixed constant, writes absolute jump and subroutine call instructions at a series of code locations so they redirect to another routine.
 - `write_jump_stub_at_pointer`: Makes a call and, if the result is nonzero, saves it in a global and makes a second call.
 - `store_word_field_then_return`: Stores the value 32 into a 16-bit field at offset 156 from A6 and returns the value passed on the stack.
-- `search_byte_sequence_in_buffer`: Slides a window across the first buffer up to the address in A1 and compares each position with the second buffer, counting consecutive matching bytes.
+- `compare_strings_until_mismatch`: The routine compares two byte strings byte by byte, advancing a counter for each matching byte and stopping early if the counter reaches the length in D0.
 - `poll_pot_port_button_latch`: Checks bit 6 of a global flag.
 - `replace_patterns_with_trap_instructions`: Scans a memory range forward in steps of two bytes.
 - `pass_through_d0`: Returns the value already in D0 without changing it and does no other work.
@@ -103,7 +103,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_fields_at_matching_record`: If the low byte of D0 equals the underscore character, it checks A5 against five fixed record addresses and, on a match, stores 20 in a 16-bit field and all ones in a byte field of that record.
 - `copy_global_block_low_memory`: Copies 240 bytes one at a time from the global data area to the fixed address 512, then returns.
 - `compare_shifted_code_with_global`: Shifts the low word of D0 right by one bit, XORs the low byte with 127 and compares it with a global byte.
-- `halt_in_endless_loop`: Enters an endless empty loop and never returns.
+- `execute_infinite_loop`: The routine executes an infinite loop.
 - `set_frame_word_all_ones`: Stores all ones into a 16-bit field at offset 68 from A6 and returns.
 - `install_fixed_address_jumps`: Writes absolute jump instructions with target addresses into several fixed locations, making one call between the writes.
 - `load_or_save_global_block`: When the low byte of D1 is nonzero, copies 48 bytes from the buffer at A0 into the global data area and makes one call.
@@ -112,6 +112,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_index_then_call_pointer`: Stores the character one plus a passed byte into a global, then calls through a function pointer at offset 76 from a stored base record.
 - `xor_longs_with_key`: XORs each 32-bit longword of the buffer at A0 with the value in D7, stepping four bytes at a time for the count in D1.
 - `stub_return_only_2`: Consists solely of a return instruction, performing no data manipulation or hardware access.
+- `frag_lea_rts`: Short code fragment that loads the address of a fixed memory address into a4, then returns.
 - `decompress_lz_stream_into_buffer`: Decodes a compressed stream into an output buffer.
 - `relay_single_call_unconfirmed`: The decompiler timed out, so the logic is unconfirmed.
 - `load_scores_block_from_file`: Sets the stored signature word to a fixed value, then calls through a pointer at offset 36 with a count of 48 and the global data area as the buffer.

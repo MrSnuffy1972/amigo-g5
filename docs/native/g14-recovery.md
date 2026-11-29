@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (940696 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 253 of 253 named (0 author symbols), 253 of 253 described (82 by rule, 65 by the local model) |
+| Functions named and described | pass, 254 of 254 named (0 author symbols), 254 of 254 described (82 by rule, 66 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2355 of 2355 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 256 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5294 of 5294 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6273 of 6273 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 362625 |
-| code | 28986 |
-| data | 547966 |
+| code | 29026 |
+| data | 547926 |
 | padding | 93 |
 | unused | 1026 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | game.slave | 1 | 163 | 11 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 4554 | 117 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1492 | 103 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1503 | 104 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 41 | 22 |
 | Disk.1 bytes 0-256 (code never loaded by a reference run) | 1 | 12 | 0 |
 
@@ -284,6 +284,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_bsr_dbra_rts`: Short code fragment that copies d0 to the stack, then calls another routine, then copies the top of the stack to d0, then loops back while counting down d0, then returns.
 - `frag_move_add_cmpi_bcs_subi_subq_bra`: Short code fragment that copies 1 to d0, then adds the memory at a0 to d0, then copies d0 to the memory at a0, then compares d0 with 104, then branches if the carry flag is set, then subtracts 10 from d0, then copies d0 to the memory at a0, then subtracts 1 from a0, then jumps to another point in the code.
 - `update_input_byte`: Reads a byte from a buffer through a pointer, stores it in a global variable, and processes input based on its value.
+- `copy_sprite_data`: Calculates an address offset using a global variable, reads multiple 32-bit values from that location, and copies them to another memory area with specific offsets.
 - `calculate_memory_offset`: Computes a memory address by performing arithmetic operations on a pointer, then uses that address to access another memory location through a table lookup.
 - `execute_blitter_operations`: Executes blitter operations by setting up memory addresses for source and destination pointers, performing conditional operations based on bit tests, and calling blitter setup routines with different parameters while managing register states.
 - `frag_movea_move_eori_rts`: Short code fragment that copies a3 to a1, then copies a2 to d1, then exclusive-ors 8 into d1, then copies d1 to a2, then returns.

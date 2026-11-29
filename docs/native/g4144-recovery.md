@@ -1,0 +1,1476 @@
+# Game 4144 (khalaan (1990)(rainbow arts)): code recovery summary
+
+Step 1 of the native-port process: every byte of the game recovered into named, explained, reassemblable source on Ryzen (/srv/fast/amigo/recovery/04144). Source, disassembly, data and assets stay on Ryzen; this page has numbers and names only.
+
+## Proofs
+
+| proof | result |
+|---|---|
+| Bytes classified (1802304 top-level bytes in 105 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 27 of 27 units identical (bytes and relocations), 7 raw-word lines |
+| Functions named and described | pass, 1346 of 1346 named (0 author symbols), 1346 of 1346 described (628 by rule, 646 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2690 of 2690 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 92124 bytes, 0 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 44621 of 44621 instructions identical in start and length, 0 mismatches |
+
+## Bytes by class (top level)
+
+| class | bytes |
+|---|---|
+| asset | 1054258 |
+| code | 156660 |
+| data | 299199 |
+| padding | 25435 |
+| unused | 266752 |
+
+## Code units
+
+| file | hunks | instructions | functions |
+|---|---|---|---|
+| Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:stack | 2 | 242 | 2 |
+| Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:main | 4 | 28815 | 704 |
+| Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:naval1.ovl | 4 | 2868 | 120 |
+| Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:armee.ovl | 4 | 1873 | 112 |
+| Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:city.ovl | 4 | 4225 | 141 |
+| Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:defend.ovl | 4 | 3932 | 121 |
+| Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:fort1.ovl | 4 | 2645 | 143 |
+| Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
+| Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:bootblock | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:OK.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:NON.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:SALAM.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:PIECE.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:GRAT2.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:TAM3.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:TAM1.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:kaal1.snd (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:FONDBATT.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:CRI1.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:CRI2.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:FEU.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:GAINE.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:LEVIS.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:FLECHES.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:CRI3.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+| Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:LEVIS2.SND (raw code file, load address unknown) | 1 | 0 | 0 |
+
+## Cases handled
+
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf: file p22.pc1 (header 38648 bytes, blocks hold 21960): its blocks are judged as raw blocks outside the filesystem
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:OK.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:NON.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:SALAM.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:PIECE.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:GRAT2.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:TAM3.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:TAM1.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:kaal1.snd: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 2 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:FONDBATT.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 2 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:CRI1.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 2 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:CRI2.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 2 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:FEU.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 2 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:GAINE.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 2 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:LEVIS.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 2 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:FLECHES.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 2 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:CRI3.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- khalaan (1990)(rainbow arts)(disk 2 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:LEVIS2.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate+address
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf: blocks 363-368 (bytes 185856-188928) outside the filesystem hold data, not code (opcode density 0.008, entropy 7.20)
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf: blocks 387-395 (bytes 198144-202752) outside the filesystem hold data, not code (opcode density 0.006, entropy 7.14)
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf: blocks 398-406 (bytes 203776-208384) outside the filesystem hold data, not code (opcode density 0.007, entropy 7.05)
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf: blocks 572-593 (bytes 292864-304128) outside the filesystem hold data, not code (opcode density 0.007, entropy 6.97)
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf: blocks 600-615 (bytes 307200-315392) outside the filesystem hold data, not code (opcode density 0.005, entropy 7.09)
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf: blocks 623-626 (bytes 318976-321024) outside the filesystem hold data, not code (opcode density 0.009, entropy 7.10)
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf: blocks 943-943 (bytes 482816-483328) outside the filesystem hold data, not code (opcode density 0.004, entropy 5.44)
+- khalaan (1990)(rainbow arts)(disk 1 of 2)/Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf: blocks 945-945 (bytes 483840-484352) outside the filesystem hold data, not code (opcode density 0.004, entropy 6.79)
+- 17 never-loaded region(s), 92124 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 1 packed track region(s), 6144 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
+
+## Cracktros (kept, not protection)
+
+- none
+
+## Copy protection found
+
+- none found
+
+## Functions
+
+
+### Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:stack
+
+- `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
+- `frag_move_bra`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+
+### Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:main
+
+- `frag_jmp`: Short code fragment that jumps to another point in the code.
+- `initialize_message_processing`: Initializes message processing by setting up stack pointers and global variables, then performs conditional operations based on task status before returning.
+- `process_message_queue`: Processes messages in a queue by calling various library functions, handling different message types, and performing cleanup operations on message structures.
+- `frag_lea_jsr_rts`: Short code fragment that loads the address of the memory at an offset from a4 into a0, then calls another routine, then loads the address of the memory at an offset from a4 into a0, then calls another routine, then returns.
+- `frag_lea_moveq_jsr_move_beq_rts`: Short code fragment that loads the address of a fixed memory address into a1, then loads 0 into d0, then calls another routine, then copies d0 to a fixed memory address, then branches if the last result was zero, then returns.
+- `empty_c_function`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_2`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_3`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `extract_bit_pattern`: Extracts a bit pattern from a byte value and performs bitwise operations to determine a conditional result.
+- `process_joystick_counter`: Increments a byte counter at a global address, masks it with 3, and branches to a label if the result is zero.
+- `update_object_property`: Calls a routine with a pointer from a global variable, sets a byte counter at another global address to zero, and calls another routine if the counter is not zero and less than 2.
+- `update_game_state`: Loads a value from a global variable, stores it in a local register, and conditionally calls another routine with an immediate value if the loaded value is greater than one.
+- `open_graphics_and_intuition`: Opens the graphics and intuition libraries by name through a library call and stores their base pointers in global variables.
+- `initialize_audio_system`: Initializes audio subsystem by opening required devices, allocating memory for I/O requests, and setting up DMA channels.
+- `run_setup_and_global_call`: Calls one routine with no arguments, then calls a second routine with the address of a global variable, and returns.
+- `frag_link_movea_move_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to a0, then copies the memory at an offset from a0 to the memory at an offset from a5, then copies the memory at an offset from a5 to a1, then copies the memory at an offset from a1 to a0, then copies a0 to d0, then removes the stack frame held in a5, then returns.
+- `copy_word_array`: Copies word values from one memory location to another while incrementing counters and updating control bytes during a loop iteration.
+- `execute_multiple_indirects`: Performs multiple indirect library function calls using parameters, global variables, and function offsets stored in data structures.
+- `frag_link_pea_jsr_addq_move_unlk_rts`: Short code fragment that creates a stack frame in a5, then pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then copies the memory at an offset from a5 to the stack, then calls another routine, then adds 4 to a7, then calls another routine, then removes the stack frame held in a5, then returns.
+- `initialize_data_structure`: Initializes fields within a data structure, performs memory operations, populates tables with calculated values from loops, and sets up various data elements.
+- `call_library_functions_with_data`: Calls several library functions with different data extracted from a structure passed in a register and uses multiplication operations for calculations.
+- `update_position_bounds`: Updates position coordinates with boundary checks and clamps values within predefined limits, storing results in a structure.
+- `configure_blitter_registers`: Sets up multiple blitter hardware registers with specific values based on input parameters and performs initialization and cleanup calls.
+- `update_sprite_render`: Updates sprite rendering parameters including position, size, and display list pointers, then configures hardware registers for bitmap transfer operations before and after rendering.
+- `accumulate_byte_values`: Accumulates byte values from a table indexed by a counter, adding each value to an accumulator and returning the final sum.
+- `update_sprite_parameters`: Sets sprite position and size parameters based on a control byte, calculates coordinates using arithmetic operations, and calls routines to update rendering parameters and handle display list updates.
+- `initialize_visual_effect`: Calls a routine with a global variable address and a fixed value, then calls another routine with the same global variable address and a different fixed value.
+- `frag_clr_pea_jsr_lea_rts`: Short code fragment that clears the stack, then pushes the address of a fixed memory address onto the stack (2 times in a row), then calls another routine, then loads the address of the memory at an offset from a7 into a7, then returns.
+- `frag_clr_pea_move_jsr_lea_rts`: Short code fragment that clears the stack, then pushes the address of a fixed memory address onto the stack, then copies a fixed memory address to the stack, then calls another routine, then loads the address of the memory at an offset from a7 into a7, then returns.
+- `convert_string_to_number`: Converts a string representation of a number into a numeric value using fixed-point arithmetic and character-by-character processing.
+- `process_input_values`: Reads a word value from offset 10 and a byte value from offset 15 of the structure, passes them to another routine, then stores the word result back to offset 4 of the structure.
+- `handle_movement_update`: Updates position coordinates in the structure based on movement parameters and calls a library function with calculated values, while also handling conditional state changes for movement direction.
+- `update_position_coordinates`: Reads position and movement data from a structure, extends signed words to longs, passes multiple values on the stack to another routine, updates a long value in the structure, and then calls a routine to handle movement updates.
+- `process_collision_data_2`: Processes collision-related data by reading from memory locations, performing arithmetic operations on coordinates, and calling a library function to handle the results.
+- `parse_string_parameters`: Processes a string input by skipping whitespace characters and parsing tokens until reaching a delimiter or end of string.
+- `process_string_input`: Calls a routine to parse string parameters, stores the result in memory, then calls another routine with the parsed values and the stored result.
+- `handle_movement_calculation`: Loads position data from a structure, calculates movement coordinates using arithmetic operations, and calls routines to update rendering parameters.
+- `load_and_process_position`: Loads a word value from offset 14 of the stack frame, calls a routine with this value, then loads a byte from offset 11 and passes both values to another routine.
+- `format_integer_to_string`: Formats an integer value into a string representation with proper digit handling and decimal point positioning.
+- `concatenate_strings`: Concatenates two strings by copying characters from the second string to the end of the first string until reaching a null terminator.
+- `initialize_game_state`: Initializes game state by clearing a global variable, calling multiple routines with various parameters including control bytes and position data, then restoring the global variable value.
+- `update_position_coordinates_3`: Calls a routine to process input values, performs arithmetic calculations on position data, and stores the results in global variables.
+- `update_collision_bounds`: Calculates adjusted coordinates by dividing a value by two and subtracting it from another value.
+- `frag_link_move_ext_jsr_addq_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to d0, then sign-extends d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then removes the stack frame held in a5, then returns.
+- `update_visual_effects`: Updates visual effect parameters in a loop by reading from memory, performing bitwise operations, and writing modified values back to memory locations while managing counters and state flags.
+- `decrease_effect_parameters`: Decreases effect parameter values in a loop by subtracting specific amounts from word values, then performs bitwise OR operations on the results before calling library functions to update display.
+- `call_library_function`: Calls a library function using an address calculated from a global variable and passes parameters through the stack.
+- `process_collision_data`: Processes collision-related data by loading coordinates and parameters from a structure, then calling two library functions with different parameter combinations to handle collision detection and response.
+- `call_library_function_2`: Calls a library function using a base address stored in a global variable, passing a calculated address and byte value from the structure as parameters.
+- `call_library_function_3`: Calls a library function using a base address stored in a global variable, passing a calculated address and byte value from the structure as parameters.
+- `conditional_library_call`: Performs a conditional check on a byte value in the structure, then calls a library function with either a value of 1 or 0 depending on whether the condition is met.
+- `configure_blitter`: Loads multiple memory locations from two structures and passes them as parameters to a library function that configures blitter hardware registers.
+- `update_display_buffers`: Copies data between memory locations using nested loops, performs bitwise operations on the copied values, and calls library functions to update display buffers with the modified data.
+- `draw_collision_rectangle`: Calculates and draws collision rectangles by loading coordinates from a structure, performing arithmetic operations on width and height values, then calling a library function with multiple parameters including calculated dimensions and coordinates.
+- `update_visual_effect`: Updates visual effect parameters based on a control byte, performs arithmetic operations on counters and coordinates, and calls routines to configure blitter hardware and draw collision rectangles.
+- `perform_collision_check`: Executes a complex collision detection algorithm by loading data from a table, performing multiplication and division operations on coordinate values, then comparing results to determine if a collision occurred.
+- `handle_collision_response`: Processes collision responses by loading data from a table, performing arithmetic operations on coordinates and dimensions, then calling a library function with calculated parameters when collision conditions are met.
+- `read_joystick_input`: Reads joystick input from a hardware register, checks specific bits for movement direction, and returns one of two constant values based on the bit states.
+- `compare_joystick_directions`: The routine compares bits within a global variable to determine if joystick directions have changed and returns a constant value based on the result.
+- `process_joystick_input`: Reads joystick input from hardware registers and processes movement directions.
+- `frag_link_movea_move_unlk_rts_2`: Short code fragment that creates a stack frame in a5, then copies a fixed memory address to a0, then copies the memory at an offset from a0 to d0, then removes the stack frame held in a5, then returns.
+- `frag_link_movea_move_unlk_rts_3`: Short code fragment that creates a stack frame in a5, then copies a fixed memory address to a0, then copies the memory at an offset from a0 to d0, then removes the stack frame held in a5, then returns.
+- `process_controller_input`: Reads controller input from a hardware register, performs bitwise operations to determine button states, and calls library functions with specific parameters based on the processed input.
+- `frag_moveq_move_jsr_addq_tst_beq_rts`: Short code fragment that loads 69 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then tests d0, then branches if the last result was zero, then loads 1 into d0, then returns, then loads 0 into d0, then returns.
+- `check_global_change`: Calls a library function and returns true if a global variable's value changed during the call by comparing the value before and after the function execution.
+- `frag_link_move_andi_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies a fixed memory address to d0, then masks d0 with 255, then removes the stack frame held in a5, then returns.
+- `frag_link_move_lsr_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies a fixed memory address to d0, then copies d0 to the memory at an offset from a5, then shifts d0 right by 8, then removes the stack frame held in a5, then returns.
+- `validate_coordinate_range_2`: Compares coordinate values against specific bounds and stores constant values in memory based on comparison results.
+- `validate_coordinate_bounds`: Compares coordinate values against bounds, stores a constant value in memory when conditions are met, and performs arithmetic operations to determine return values based on comparison results.
+- `validate_coordinate_range`: Validates coordinate values against range limits, performing arithmetic operations on input values and storing different results based on comparison outcomes to control conditional behavior.
+- `frag_move_ext_tst_bpl_neg_bra`: Short code fragment that copies the memory at an offset from a5 to d0, then sign-extends d0, then tests d0, then branches if the last result was not negative, then negates d0, then jumps to another point in the code.
+- `frag_move_ext_cmp_ble_unlk_rts`: Short code fragment that copies the memory at an offset from a5 to d0, then sign-extends d0, then copies the memory at an offset from a5 to d1, then sign-extends d1, then compares d0 with d1, then branches if the comparison was less or equal, then copies 65486 to the memory at an offset from a5, then copies the memory at an offset from a5 to d0, then removes the stack frame held in a5, then returns.
+- `check_controller_states`: Repeatedly reads controller input states and performs conditional jumps based on the returned values.
+- `frag_jsr_move_rts`: Short code fragment that calls another routine (2 times in a row), then copies 32 to a fixed memory address, then calls another routine, then returns.
+- `frag_jsr_move_rts_2`: Short code fragment that calls another routine (2 times in a row), then copies 32800 to a fixed memory address, then calls another routine, then returns.
+- `decrement_counter_loop`: Loads a byte value from offset 11 of a local structure, initializes a counter with this value, and enters a loop that decrements the counter while calling another routine.
+- `validate_position_bounds`: Reads multiple values from memory locations and compares them against coordinate parameters.
+- `format_numeric_string`: Initializes a large constant value and processes numeric data to build a string representation.
+- `update_numeric_string`: Updates a numeric string representation by incrementing a counter and storing digits, with conditional logic based on a flag byte.
+- `clear_table_entry`: The routine stores a zero byte into a memory location computed as the sum of an uninitialized pointer and an offset, effectively clearing a single table entry, then returns without further operations.
+- `manage_collision_objects`: Manages collision objects by checking a value in the structure, then either calling library functions with specific parameters or recursively calling itself with values 0 and 1 to handle different object states.
+- `manage_collision_sequence`: Manages collision object processing by handling different parameter values, copying data between structures, and calling library functions for each object type.
+- `check_condition_and_load`: Loads a byte from a table based on a parameter and tests it, returning immediately if the byte is zero or if the parameter is greater than or equal to two.
+- `initialize_object_properties`: Initializes object properties by calculating offsets, copying data between memory locations, and setting various structure fields including coordinates and flags.
+- `frag_link_movea_adda_clr_move_bsr_addq`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to a0, then adds 953 to a0, then clears the memory at a0, then copies the memory at an offset from a5 to the stack, then calls another routine, then adds 4 to a7, then removes the stack frame held in a5, then returns.
+- `update_object_properties`: Loads object data from a table using an index, increments a counter at the table entry, reads a word value from the loaded address, stores it in multiple locations within the routine's stack frame, and then calls another routine with several parameters including the read values and the index.
+- `initialize_object_data_2`: Copies data from a structure to a table entry using an index, reads word values from the source structure, stores them in multiple locations within the routine's stack frame, sets specific bytes in the structure to fixed values, and then calls another routine with several parameters including the read values and the index.
+- `process_and_clear_entry`: Processes an entry in a table by calling another routine with its contents, then clears the entry's value before returning.
+- `iterate_and_process_entries`: Iterates through entries in a table up to ten times, processing each non-zero entry and clearing it, then processes a global variable if it's non-zero.
+- `conditional_execute_loop`: Repeatedly calls another routine and tests its result, branching based on whether the result is zero or non-zero in a sequence of conditional checks.
+- `calculate_difference_product`: Calculates a difference product using multiplication and stores the result in a local variable, returning zero when a condition is met.
+- `update_game_visuals`: Updates game visuals by calling routines with sprite parameters, processing controller input, and managing timer values while updating global state variables.
+- `frag_movea_move_clr_jsr_addq_rts`: Short code fragment that copies a fixed memory address to a0, then copies 9 to the memory at an offset from a0, then copies a fixed memory address to a0, then clears the memory at an offset from a0, then copies a fixed memory address to the stack, then calls another routine, then adds 4 to a7, then returns.
+- `frag_movea_move_clr_jsr_addq_rts_2`: Short code fragment that copies a fixed memory address to a0, then copies 9 to the memory at an offset from a0, then copies a fixed memory address to a0, then clears the memory at an offset from a0, then copies a fixed memory address to the stack, then calls another routine, then adds 4 to a7, then returns.
+- `frag_link_movea_move_jsr_addq_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies a fixed memory address to a0, then copies 15 to the memory at an offset from a0, then copies a fixed memory address to the stack, then calls another routine, then adds 4 to a7, then copies a fixed memory address to a0, then copies the memory at an offset from a0 to d0, then removes the stack frame held in a5, then returns.
+- `frag_link_clr_cmpi_bge_jsr_addq_bra_unl`: Short code fragment that creates a stack frame in a5, then clears the memory at an offset from a5, then compares the memory at an offset from a5 with 250, then branches if the comparison was greater or equal, then calls another routine, then adds 1 to the memory at an offset from a5, then jumps to another point in the code, then removes the stack frame held in a5, then returns.
+- `frag_link_movea_move_jsr_addq_unlk_rts_2`: Short code fragment that creates a stack frame in a5, then copies a fixed memory address to a0, then copies 14 to the memory at an offset from a0, then copies a fixed memory address to the stack, then calls another routine, then adds 4 to a7, then copies a fixed memory address to a0, then copies the memory at an offset from a0 to d0, then removes the stack frame held in a5, then returns.
+- `set_value_and_get_long_alt`: Writes a different word to a table, calls a library function, and returns a long value from that table.
+- `set_value_and_get_long_alt_2`: Writes a different word to a table, calls a library function, and returns a long value from that table.
+- `initialize_game_state_3`: Sets up game state variables including counters and flags, then calls multiple library functions to initialize graphics and input handling while managing a loop counter.
+- `update_game_graphics`: Updates game visuals by calling initialization routines with specific parameters, processes input through multiple subroutines, and manages internal state through counter increments and conditional checks.
+- `check_and_update_value`: Reads a value from memory, compares it with another value, and updates a global variable when they differ.
+- `update_global_value`: Reads a value from memory, compares it with another value, and updates a global variable when they differ.
+- `set_value_and_get_long`: Writes a word value to a table entry, calls a library function with a global variable address, and returns a long value from that table.
+- `manage_game_loop`: Manages a game loop by initializing state variables, calling update routines, and controlling execution flow based on conditional checks of internal counters.
+- `process_input_sequence_2`: Processes input sequences by calling update routines with specific parameters, managing internal state through counter increments and conditional branches.
+- `open_and_manage_file`: Opens a file using a library stub, stores the result in a global variable, and sets a status byte based on whether the operation succeeded.
+- `initialize_and_check`: Initializes a global variable with the result of a library call, checks if the result is non-zero, and sets a status byte accordingly.
+- `read_and_increment_offset`: Reads data from a file using a library function, updates offset counters, and returns a byte from a buffer at an adjusted position.
+- `update_counter_and_read`: Updates a counter at offset 1618 and reads a byte from a buffer, storing it at offset 161C before returning.
+- `compare_string_segments`: Compares characters from two string pointers, incrementing both pointers until a null terminator is found, returning 1 if any characters differ.
+- `initialize_and_call_graphics`: Initializes graphics parameters and calls a library function twice with different parameter combinations based on a condition.
+- `handle_rendering_loop`: Handles a rendering loop by calling library functions with calculated parameters, updating position counters, and performing arithmetic operations on coordinates.
+- `update_effect_parameters`: Updates visual effect parameters in a loop by reading from memory, performing bitwise operations, and writing modified values back to memory.
+- `initialize_file_operation`: Initializes a file operation by calling another routine, checking its result, and setting a status byte to 1 if successful or clearing it if not.
+- `process_game_input`: Processes game input by clearing a local variable, checking conditions based on global variables and state flags, then calling library functions to update game objects and manage file operations.
+- `load_level_data`: Reads level configuration data from a file, processes object definitions, and writes parsed values into structured memory locations.
+- `process_game_data`: Processes game data by iterating through a table, calculating offsets, and copying byte sequences with bit manipulation.
+- `loop_and_call`: Loops four times, each time calling another routine with arguments derived from a global variable and an offset counter, then increments the counter.
+- `frag_link_move_subq_tst_beq_bsr_bra_unl`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to d0, then subtracts 1 from the memory at an offset from a5, then tests d0, then branches if the last result was zero, then calls another routine, then jumps to another point in the code, then removes the stack frame held in a5, then returns.
+- `process_data_chunks`: Processes data chunks based on control flags and parameters, updating counters and performing conditional operations on memory pointers.
+- `frag_link_tst_beq_clr_move_jsr_lea_unlk`: Short code fragment that creates a stack frame in a5, then tests the memory at an offset from a5, then branches if the last result was zero, then clears the stack, then copies the memory at an offset from a5 to the stack, then copies a fixed memory address to the stack, then calls another routine, then loads the address of the memory at an offset from a7 into a7, then removes the stack frame held in a5, then returns.
+- `process_image_data`: Processes image data chunks using control flags and parameters, updates counters, performs conditional operations on memory pointers, and handles bit manipulation for color component storage.
+- `decode_compressed_data`: Decodes compressed data by reading from a file handle, processing bytes through a bit manipulation loop, and storing the result in a global variable structure.
+- `process_text_buffer`: Processes a text buffer by reading from a file handle, modifying character values with a constant offset, and writing results to another memory location.
+- `initialize_game_state_2`: Initializes a game state variable to zero, calls a routine with specific parameters, and updates the state variable based on conditions determined by subsequent routine calls.
+- `initialize_game`: Initializes game state by clearing a global variable, calling multiple routines with various parameters including control bytes and position, and managing conditional execution flow based on status checks.
+- `manage_file_operations`: Manages file operations by calling initialization routines, checking conditions, and performing file I/O operations with various parameters based on game state checks.
+- `initialize_game_state_4`: Initializes game state variables by calling several library routines, setting up global flags, and performing basic setup operations before returning.
+- `frag_jsr_pea_moveq_move_addq_rts`: Short code fragment that calls another routine, then pushes the address of a fixed memory address onto the stack, then loads 5 into d0, then copies d0 to the stack, then calls another routine, then adds 8 to a7, then returns.
+- `frag_pea_moveq_move_jsr_addq_rts`: Short code fragment that pushes the address of a fixed memory address onto the stack, then loads 5 into d0, then copies d0 to the stack, then calls another routine, then adds 8 to a7, then calls another routine, then returns.
+- `update_memory_blocks`: Updates memory blocks by reading from a file handle, checking for null bytes, and writing modified values to memory locations based on an offset counter.
+- `update_and_render_graphics`: Updates graphics rendering parameters and calls library functions to configure hardware registers for blitting operations based on loop counters.
+- `handle_visual_effects`: Creates a stack frame, initializes several registers, performs multiple conditional checks on values from the frame, calls routines with stacked parameters based on these conditions, and updates state values in memory before returning.
+- `setup_visual_effects`: Sets up visual effects by calling multiple routines with different parameter combinations, initializing global variables, and performing conditional operations based on return values.
+- `configure_rendering`: Configures rendering parameters by calling several setup routines with specific values, initializing global variables, and performing basic initialization operations.
+- `update_grid_flags`: Iterates through a 5x12 grid structure, calling another routine with a fixed parameter and storing the result as either 0 or 1 in a global table based on comparison with 70.
+- `initialize_game_state_5`: Initializes multiple global variables and data structures with hardcoded values, including counters, flags, and array elements.
+- `update_game_state_16`: Updates game state variables based on input parameters, performs conditional arithmetic operations on global counters, and modifies values in multiple tables according to comparison results.
+- `update_counter_and_call`: Updates a global counter by adding a value from the stack, performs conditional checks on the result, and calls another routine when the counter exceeds a threshold.
+- `process_string_operations`: Performs multiple string processing operations including concatenation, conversion, and formatting by calling various library functions with different parameters, manages intermediate buffers for string operations, and handles conditional logic based on computed values to determine output formatting.
+- `increment_and_check_counter`: Loads a value from memory, increments it, compares it against a fixed threshold, and returns immediately if the comparison fails.
+- `initialize_game_state_6`: Sets up initial game parameters including sprite positions and visual effect configurations, then enters a loop to process input and update game state until a termination condition is met.
+- `update_graphics_rendering`: Sets up a stack frame, initializes registers, performs arithmetic operations on data from global variables, calls multiple routines with stacked parameters, handles conditional logic based on memory values, and updates rendering parameters before returning.
+- `setup_and_call`: Prepares a sequence of function calls by pushing multiple values onto the stack and invoking routines with specific parameters, then cleans up the stack frame before returning.
+- `normalize_value`: Reads a word value from a structure, adjusts it by adding 395 or subtracting 5 depending on whether it's less than 5, then stores the result in a global variable.
+- `update_position_coordinates_5`: Updates position coordinates by reading word values from the stack frame, processing them through a routine with specific parameters, and storing results back to registers.
+- `process_action_table`: Uses a jump table to call another routine with different parameters based on a value from the stack, performing various arithmetic operations and conditional logic before the call.
+- `process_input_and_render`: Initializes local variables from global data, processes input through multiple subroutines, and updates display values based on a counter that increments up to ten before resetting.
+- `handle_dual_input_update`: Loads two input values from memory locations, processes them through several routines, and updates both input structures with either zero or original values depending on loop iteration.
+- `handle_sprite_rendering_2`: Handles sprite rendering operations by setting up graphics parameters, calculating coordinates using arithmetic operations, and calling multiple routines to update display elements.
+- `update_game_state_3`: Updates game state variables including position and display parameters, processes input values, and handles collision detection logic based on sprite coordinates and thresholds.
+- `update_game_state_loop`: Maintains a counter that increments through five iterations, updates global variables with specific values, and branches to different code paths based on a global variable's value after processing input.
+- `update_graphics_state_2`: Updates graphics buffer state based on conditional checks of a global variable, writes new values to memory locations, and initializes a graphics buffer.
+- `initialize_graphics_buffer`: Initializes a graphics buffer by setting up predefined values, performing arithmetic operations, and writing data to memory locations based on indexed offsets.
+- `frag_moveq_move_bsr_addq_tst_beq_unlk_r`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a5 to d0, then copies d0 to the stack, then copies 140 to the stack, then calls another routine, then adds 8 to a7, then tests d0, then branches if the last result was zero, then removes the stack frame held in a5, then returns.
+- `update_graphics_state`: Updates the graphics state by moving data between registers and memory locations, then calling a graphics update routine with specific parameters.
+- `update_game_sequence`: Updates game state variables by writing specific word values to global memory locations, then calls another routine with parameters and checks its return value before proceeding with conditional logic.
+- `process_game_flow`: Processes game flow control by setting multiple word values in global memory, calling a routine with parameters, and handling different execution paths based on comparison results with specific constants.
+- `handle_state_transition`: Initializes a counter and updates global variables with incrementing values, calls a subroutine with specific parameters, and uses a jump table to execute different operations based on a global variable's value.
+- `frag_moveq_move_subi_blt_cmpi_bge_asl_j`: Short code fragment that loads 0 into d0, then copies a fixed memory address to d0, then subtracts 1 from d0, then branches if the comparison was less, then compares d0 with 4, then branches if the comparison was greater or equal, then shifts d0 left by 1, then jumps to another point in the code.
+- `frag_move_subq_bne_jsr_unlk_rts`: Short code fragment that copies a fixed memory address to d0, then subtracts 1 from d0, then branches if the last result was not zero, then calls frag_move_rts, then removes the stack frame held in a5, then returns.
+- `initialize_game_data`: Initializes game data structures based on global state flags, performs arithmetic operations on coordinates and counters, and updates multiple global variables with calculated values.
+- `initialize_and_process_loop`: Initializes a loop counter and writes sequential word values to memory locations calculated from the counter.
+- `update_coordinate_limits`: Processes coordinate values from memory, performs arithmetic operations including shifts and additions, updates a global variable with computed results, and enforces upper and lower bounds on the value.
+- `process_game_input_2`: Reads a word value from a global variable, passes it as a parameter to another routine, and updates the global variable based on comparison results.
+- `update_game_objects_2`: Updates game object states by clearing active flags in a table when their identifiers match a parameter, then calls another routine to finalize updates.
+- `initialize_game_state_10`: Initializes multiple global variables and data structures with hardcoded values, including counters, flags, and array elements.
+- `fetch_pixel_value`: Calculates an address by multiplying a word value by 400, adds another word value to get a final offset, then reads a byte from that location and returns it as a long integer.
+- `validate_coordinates`: Checks if two word values in a structure are both zero, or if one is 2 and the other is 8, returning 0 in either case, otherwise returning 1.
+- `process_coordinates`: Processes coordinate values by reading pixel data at calculated offsets, updating flags based on comparison results, and managing boundary conditions for four directional checks.
+- `evaluate_movement_conditions`: Processes coordinate values by calling a library function with calculated parameters, evaluates bit flags in memory, performs conditional comparisons based on bit states, and returns different values depending on the results of these evaluations.
+- `frag_link_moveq_movea_move_cmpi_bcc_asl`: Short code fragment that creates a stack frame in a5, then loads 0 into d0, then copies the memory at an offset from a5 to a0, then copies the memory at an offset from a0 to d0, then compares d0 with 4, then branches if the carry flag is clear, then shifts d0 left by 2, then jumps to another point in the code, then removes the stack frame held in a5, then returns.
+- `process_movement`: Updates movement coordinates based on boundary checks and flag conditions, then performs additional validation and status updates.
+- `process_object_actions`: Iterates through a table of object states, performing specific actions based on state values, including calling routines and modifying object properties, then increments a counter.
+- `calculate_offset`: Multiplies a word value by 16, adds 15 to get a temporary result, then either adds or subtracts another value from the result depending on a condition, and returns the final value.
+- `compute_adjusted_value`: Compares a word value with another global value, calculates an adjusted result based on their difference, then performs additional arithmetic operations before returning the final value.
+- `update_enemy_states`: Iterates through enemy entries to update their states and positions, handling collision detection and state transitions based on global coordinates and object properties.
+- `process_object_collisions`: Iterates through object pairs to detect and handle collisions, updating object states based on collision results and performing coordinate adjustments.
+- `process_pixel_data`: Processes pixel data by iterating through a grid of coordinates, checking pixel access permissions, and updating collision flags based on the results.
+- `process_collision_grid`: Generates a grid of collision coordinates based on input parameters and bitmasks, then determines valid positions within the grid by checking boundaries and calling validation routines.
+- `update_game_state_8`: Updates game state variables including counters and coordinates based on input parameters, performs arithmetic operations on values stored in memory, and manages conditional logic for different game phases.
+- `process_input_sequence_3`: Processes input data by loading word values from a global variable, calling a routine with those values, and then clearing a word at the returned address.
+- `update_game_entity`: Processes game entity states, updates coordinates and flags based on input conditions, and manages entity lifecycle by clearing or initializing entity data structures.
+- `process_game_entities`: Iterates through a table of game entities, checks conditions on each entity, updates their state based on comparisons with a global variable, and performs cleanup operations on matching entries.
+- `process_object_grid`: Iterates through a grid of object structures, checking conditions on each entry and updating counters based on those checks.
+- `process_collision_entries_2`: Iterates through a table of collision entries, updating counters and flags based on entry conditions, then initializes a new entry with default values and calls rendering routines.
+- `find_matching_range`: Iterates through a set of ranges, comparing values against boundaries and storing the index of the matching range in a global variable, incrementing a counter until reaching four iterations.
+- `update_pixel_values`: Updates pixel-related values by performing bit shifts on stored data, calling helper routines for arithmetic operations, and modifying structure fields based on conditional checks.
+- `handle_collision_data`: Handles collision data by calling a library function twice with different parameters to process coordinate information and update collision status.
+- `update_position_coordinates_4`: Reads position and movement data from a structure, extends signed words to longs, passes multiple values on the stack to another routine, and updates coordinates with adjustments.
+- `update_position_coordinates_2`: Processes movement parameters from a structure to update position coordinates, calling a library function twice with different parameter combinations while managing stack space and register values.
+- `update_position_with_input`: Reads movement input values from a structure, processes them to update position coordinates, and stores the results back into the structure.
+- `update_game_object_position`: Updates position coordinates and rendering parameters for a game object, including handling sprite display list updates and coordinate calculations based on movement data.
+- `update_game_object_position_2`: Reads position and size parameters from a structure, calculates updated coordinates and display list pointers, then stores the results back into the structure for rendering.
+- `calculate_sprite_parameters`: Calculates sprite rendering parameters including position and size by reading from a table, performs bit shifts and arithmetic operations, then passes these values to another routine for hardware configuration.
+- `render_sprite_with_adjustments`: Prepares sprite rendering parameters by calculating offsets and values from global data, calls a rendering routine with specific parameters, and performs additional coordinate calculations before calling the rendering routine again.
+- `update_game_object_state_2`: Updates game object state based on input parameters and global data, including position calculations, rendering updates, and conditional logic branching.
+- `accumulate_scaled_value`: Initializes a value to 10 if it's zero, otherwise multiplies it by 10 and performs several fixed-point arithmetic operations with table lookups before adding the result to itself.
+- `update_scaled_values`: Updates scaled values in a table by processing entries through arithmetic operations, modifying data at specific offsets based on conditional checks.
+- `update_display_element`: Updates a display element by comparing values with global variables, calling initialization routines when conditions are met, and updating state flags in the structure.
+- `reset_display_element`: Resets a display element by calling initialization routines with specific parameters, clearing state flags, and updating rendering states through multiple function calls.
+- `clear_display_element`: Clears a display element by calling initialization routines with specific parameters, clearing state flags, and updating rendering states through multiple function calls.
+- `validate_pixel_bounds`: Checks if pixel coordinates fall within specified bounds by comparing stored values against calculated results from fixed-point division operations, setting a flag when boundaries are exceeded.
+- `update_display_elements`: Iterates through display elements, performs conditional checks on their state values, and calls different routines based on the element type to update or reset them.
+- `manage_display_updates`: Manages display updates by comparing values from structure fields, calling helper routines for arithmetic operations, and modifying stored data based on comparison results.
+- `normalize_and_format_coordinates`: Normalizes fixed-point division of coordinate values by 100, then formats these values into strings using multiple calls to formatting routines with different parameters for various display purposes.
+- `update_game_state_9`: Processes game state updates including position coordinates, visual effects, and input handling, while managing counters and control flags in global variables.
+- `initialize_game_state_8`: Initializes game data structures by reading a word value from a global variable, clearing memory, and calling multiple routines with various parameters including addresses and constants.
+- `manage_audio_buffer`: Manages an audio buffer by copying word values from a global array, performing arithmetic operations on indices, and shifting elements within the array.
+- `update_game_objects_3`: Processes game object states by reading from a global table, performing arithmetic operations on coordinates, and updating values in multiple memory locations based on conditional checks and object properties.
+- `combine_table_values`: Reads a byte value, shifts it right by 4 bits to get an index, uses that index to fetch a word from one table, then uses the lower 4 bits as another index to fetch a second word, adds them together and returns half the sum.
+- `load_and_accumulate`: Loads a byte from a structure offset and uses it to calculate an address, then reads two words from that location and accumulates them into a result stored in the structure.
+- `character_mapping`: Maps input values through a series of conditional checks to determine output character values, storing the result in a local variable before returning it.
+- `check_pixel_access`: Checks pixel access permissions by reading pixel values, performing bit operations, and validating against stored collision data to determine access status.
+- `bit_field_update`: Updates bits in a memory location by shifting and ORing with a calculated value, incrementing counters and updating addresses in a loop until a condition is met.
+- `initialize_bit_fields`: Initializes bit fields by clearing memory locations, then calling a helper routine multiple times with different parameters to set specific bits in a memory region.
+- `check_pixel_access_flags`: Evaluates pixel access permissions in four directions around a coordinate by calling a helper routine and setting bit flags based on the results of those checks.
+- `conditional_execution`: Checks a condition based on a structure's field value and a table lookup, returning early if the condition is not met, otherwise calling another routine with a parameter.
+- `update_pixel_state`: Updates pixel-related state information including counters and flags based on conditional checks and arithmetic operations, then returns.
+- `update_sprite_position_2`: Processes sprite data using jump table dispatch, calculates position coordinates, performs arithmetic operations on input values, and calls rendering routines with calculated parameters.
+- `update_animation_frame`: Updates animation frame counters and coordinates for sprite rendering, processing movement parameters from a structure to update position coordinates and calling routines to configure hardware registers for bitmap transformation.
+- `update_sprite_animation`: Updates sprite animation parameters by processing position coordinates and calling rendering routines, then increments a frame counter and branches back to process the next animation frame.
+- `update_enemy_behavior`: Processes enemy animation and visual effects by loading coordinates and parameters from a structure, then calling routines to update position and frame counters based on game state and timing.
+- `state_validation`: Validates state conditions by checking specific fields in a structure, performing arithmetic operations on related values, and clearing flags based on zero results.
+- `update_enemy_positions`: Processes enemy sprite position data using a loop to update coordinates and handle movement logic based on control flags.
+- `find_empty_slot`: Scans through a table to find the first empty slot by checking if a word value is zero, storing the address of that slot when found.
+- `count_matches`: Counts occurrences of matching pairs of values in a table by comparing structure fields with input parameters and incrementing a counter for each match found.
+- `value_clamp_and_store`: Calculates a new value by adding two inputs, clamps it to a range between zero and 100, then stores the clamped result back into a table at an indexed location.
+- `render_and_update_graphics`: Calls multiple graphics rendering routines to update display parameters, processes input through several subroutines, and performs final graphics updates using specific coordinate values.
+- `copy_table_entries`: Copies word values from a source table to a destination table by iterating through entries and using an offset parameter to determine the destination address.
+- `transfer_table_entries`: Transfers word values from a destination table to a source table by iterating through entries and using an offset parameter to determine the source address.
+- `process_input_sequence`: Reads input states from a table, processes them through multiple conditional checks based on current and previous values, updates a global variable table with results, and performs iterative operations until a specific condition is met.
+- `process_input_data`: Processes input data by loading word values from stack offsets, pushing them onto the stack in sequence, and calling a routine with all parameters.
+- `process_input_with_flag`: Processes input data by loading word values from stack offsets, pushing them onto the stack in sequence, and calling a routine with all parameters including a flag value of one.
+- `count_matching_entries`: Counts entries in a data table that match specific criteria including a comparison with a parameter value and checks for certain bit conditions.
+- `populate_flag_table`: Initializes a flag table by clearing all entries, then iterates through a data structure to set flags based on conditions involving specific values and bit tests.
+- `initialize_game_entity`: Initializes game entity data by loading a word value from global memory, calling another routine with that value, storing the result in local memory, and performing conditional operations based on comparison results.
+- `initialize_sprite`: Initializes sprite data structure with default values including position, flags, and collision parameters.
+- `initialize_sprite_data`: Initializes sprite data structure with default values including position, flags, and collision parameters.
+- `frag_addq_bra`: Short code fragment that adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_movem_unlk_rts`: Short code fragment that copies 48 to a fixed memory address, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `check_condition_and_call_2`: Reads a word value from a global variable, passes it as a parameter to another routine along with the value 2, and checks the returned word.
+- `initialize_input_handler`: Calls a routine with specific parameters, clears a word at the returned address, and sets a global variable to 48.
+- `validate_entry_conditions`: Validates if an entry meets specific conditions including parameter matching, value checks, and bit testing, then sets a flag or clears the entry.
+- `frag_movea_clr_addi_addq_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then clears the memory at a0, then adds 62 to the memory at an offset from a5, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: puts the result in d0, removes the stack frame with unlk, then returns to the caller.
+- `initialize_and_validate`: Initializes a buffer, reads a word from a global variable, passes it to another routine with specific parameters, and performs conditional operations based on the result.
+- `validate_and_configure`: Reads a word from a global variable, passes it to another routine, and if the result is zero, it calls multiple routines with specific parameters.
+- `configure_graphics_structure`: Configures graphics structure values by setting word fields to zero, performing bitwise operations on a field, storing a value from a structure field, and calling update routines.
+- `check_collision_status`: Checks for collision between two points by iterating through possible positions and comparing coordinates with target values.
+- `frag_addq_bra_2`: Short code fragment that adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_addq_bra_3`: Short code fragment that adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `function_epilogue_2`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `frag_link_move_cmpi_beq_bra`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to d0, then compares d0 with 254, then branches if the last result was zero, then copies d0 to the memory at an offset from a5 (2 times in a row), then jumps to another point in the code.
+- `frag_move_cmpi_beq_bra`: Short code fragment that copies 5 to the memory at an offset from a5, then copies 1 to the memory at an offset from a5, then copies the memory at an offset from a5 to d0, then compares d0 with 254, then branches if the last result was zero, then copies d0 to the memory at an offset from a5 (2 times in a row), then jumps to another point in the code.
+- `handle_collision_detection`: Handles collision detection by comparing coordinates between structures, calling a collision check function, and updating flags based on the results of those comparisons.
+- `frag_tst_bne_movea_clr_addi_addq_bra`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was not zero, then copies the memory at an offset from a5 to a0, then clears the memory at a0, then adds 62 to the memory at an offset from a5, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `function_epilogue_3`: Function exit sequence shared or jumped to by a routine: removes the stack frame with unlk, then returns to the caller.
+- `process_coordinate_pairs`: Processes coordinate pairs by calling helper routines with different parameter arrangements to perform calculations and updates on coordinate data.
+- `process_data_entries`: Processes data entries by calling a function twice with different parameters, then iterates through a table to clear or update entries based on conditions.
+- `frag_move_addi_addq_bra`: Short code fragment that copies 1 to the memory at an offset from a5, then adds 62 to the memory at an offset from a5, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `function_epilogue_4`: Function exit sequence shared or jumped to by a routine: puts the result in d0, removes the stack frame with unlk, then returns to the caller.
+- `update_struct_values`: Updates values in a structure by performing bit operations and arithmetic calculations, then adds computed results to specific memory locations.
+- `update_sprite_positions`: Updates sprite position parameters using control bytes and calculates coordinates, then calls routines to set sprite properties and handle visual effects.
+- `adjust_and_store_values`: Adjusts values based on bit shifting operations and performs comparisons with input parameters before storing updated values in a structure.
+- `update_collision_data_3`: Processes collision detection between two game objects by comparing their properties and updating their position coordinates based on calculated values.
+- `update_battle_parameters`: Updates battle-related parameters based on input values and global state, including coordinate calculations and flag checks.
+- `update_game_object`: Updates game object state by copying data from a structure to local memory, performing arithmetic operations on coordinates, calling routines with parameters, and modifying structure values based on comparison results.
+- `update_game_state_15`: Updates game state variables including counters and flags, processes input data, and modifies structure values based on global conditions.
+- `update_coordinate_flags`: Compares scaled values from a structure with another value, sets a flag to 1 if they are equal, then calls two other routines and clears a global byte variable.
+- `process_graphics_update_3`: Processes graphics rendering by calling multiple routines to update display parameters and handle input processing.
+- `setup_and_execute`: Loads a word value from a global variable, calls a routine with multiple parameters including the loaded value, and performs conditional operations based on the routine's return value.
+- `setup_and_transfer_data`: Sets up data structures by calling routines with specific parameters, transfers word values between memory locations, and processes coordinate data through multiple subroutine calls.
+- `process_input_and_update`: Processes input data by reading a word value from a global variable, passing it to another routine along with a constant, and handling different execution paths based on the returned value.
+- `validate_and_update_graphics`: Validates graphics data by checking conditions in memory structures and performing updates based on those validations.
+- `validate_and_update_3`: Calls a routine to process data, stores the result in memory, and checks a condition in the returned structure before performing further operations.
+- `check_and_render`: Tests a condition in a structure and branches to another routine if the condition is not met.
+- `setup_battle_context`: Sets up battle context by writing specific word values to a structure, calling routines with multiple parameters, storing return values in local memory, and performing operations on those values before returning.
+- `process_and_update_state`: Initializes a buffer, reads a word from a global variable, passes it to another routine with specific parameters, and performs conditional updates to memory locations based on the result.
+- `process_and_update`: Reads a word from a global variable, passes it twice as parameters to another routine along with the value 2, and checks the returned word.
+- `initialize_graphics_system`: Initializes the graphics system by creating structures with specific parameters, clearing words at returned addresses, and calling multiple routines to process graphics updates.
+- `process_graphics_update_2`: Processes graphics updates by reading values from a structure, calling rendering routines with different parameters, and managing conditional execution based on parameter values.
+- `process_graphics_update`: Processes graphics update parameters by reading values from a structure, calling multiple rendering routines with different parameters based on conditional checks, and updating display list entries.
+- `frag_cmpi_bne_move_bra`: Short code fragment that compares the memory at an offset from a5 with 2, then branches if the last result was not zero, then copies 152 to the memory at an offset from a5, then jumps to another point in the code.
+- `initialize_graphics_data`: Sets up graphics-related data by initializing word values in a structure, performs several subroutine calls with various parameters, and stores results to specific memory locations.
+- `update_visual_parameters`: Calls multiple routines to update visual effect parameters and coordinates, then performs arithmetic operations on counters before returning.
+- `process_input_coordinates`: Processes coordinate values from a structure and passes them with fixed offsets to another routine, handling multiple coordinate pairs and offset calculations.
+- `process_input_strings`: Parses and processes string input parameters by calling another routine three times with different values derived from input data, then returns.
+- `update_sprite_parameters_2`: Calculates a sprite rendering parameter by adding a value from a global variable to a word-sized offset, then passes the result along with other parameters to another routine for configuring hardware registers.
+- `calculate_sprite_offset`: Calculates a sprite rendering offset by adding a fixed value to a data register word, then uses the result to index into a table and update sprite parameters including position and display list pointers.
+- `update_game_object_state`: Updates position and state parameters of a game object using global variables and indirect data references, then performs conditional rendering updates based on calculated coordinates and counters.
+- `update_enemy_position`: Updates enemy sprite coordinates and rendering parameters based on a control flag, then configures hardware registers for bitmap transparency effects.
+- `frag_clr_bsr_addq_rts`: Short code fragment that clears the stack, then calls another routine, then adds 4 to a7, then returns.
+- `frag_moveq_move_bsr_addq_rts`: Short code fragment that loads 1 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then returns.
+- `initialize_sprite_effects`: Initializes sprite parameters and visual effects by calling routines with various control values, sets a global counter to 1000, and calls another routine with fixed parameters.
+- `frag_moveq_move_clr_pea_jsr_lea_rts`: Short code fragment that loads 0 into d0, then copies a fixed memory address to d0, then clears the stack, then pushes the address of a fixed memory address onto the stack, then copies d0 to the stack, then calls another routine, then loads the address of the memory at an offset from a7 into a7, then copies 1 to a fixed memory address, then returns.
+- `process_game_objects`: Processes game object data by iterating through a table, checking conditions on object properties, and calling multiple routines to update object state and perform calculations.
+- `handle_input_processing`: Handles input processing by loading a word value from a global variable, calling a routine with that value, and then clearing a word at the returned address while setting a global variable to 16.
+- `check_flag_entries`: Checks flag entries in a table by iterating through possible indices, comparing against a global value, and setting a flag when conditions are met.
+- `update_game_state_5`: Initializes registers and calls multiple routines to update sprite rendering, process collision data, and handle visual effects.
+- `initialize_object_state`: Initializes an object's state by setting its type flag to 4, clearing several memory locations, then calls two routines with specific parameters before returning.
+- `process_input_state_machine`: Implements a simple state machine that reads controller input, tracks button states through conditional branches, and updates internal counters based on input conditions.
+- `update_object_position`: Updates object position data by adding values from one structure to another, calls multiple routines for processing, and returns 1 if a condition is met otherwise returns 0.
+- `update_game_state_3_2`: Updates game state variables including position and display parameters, processes input values, and handles collision detection logic based on calculated coordinates and counters.
+- `process_game_logic`: Iterates through game objects to check conditions and update states, then performs arithmetic operations on coordinates and calls routines with calculated values.
+- `render_display_list`: Sets up display list entries by calling a routine with various coordinate and parameter combinations, then configures hardware registers for bitmap transparency using a final call to another routine.
+- `setup_display_rendering`: Sets up display rendering by calling multiple graphics routines with coordinate and parameter combinations, performing arithmetic operations on data from global variables, and configuring hardware registers for bitmap transfers.
+- `find_matching_entry`: Searches for an entry in a data table that matches both a parameter value and a specific condition, returning a pointer to the matching entry or null.
+- `process_sprite_rendering`: Processes sprite rendering by calling multiple routines with different parameters, updates counters based on conditional branches, and returns a value after processing.
+- `frag_subq_jsr_move_movem_unlk_rts`: Short code fragment that subtracts 1 from the memory at an offset from a5, then calls another routine (2 times in a row), then copies the memory at an offset from a5 to d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `validate_and_update_2`: Calls a validation routine and checks its result.
+- `process_object_animation`: Updates object animation state by iterating through a list of objects, checking conditions on object properties, and modifying object position data based on global variables.
+- `process_object_collision_2`: Updates object position data by adding values from one structure to another, then checks collision conditions with global variables and sets a status flag based on the results.
+- `update_sprite_status`: Updates sprite status based on collision detection and frame counters, then initializes visual effects and sets a global counter to 1000 before calling multiple routines with specific parameters.
+- `update_position_and_collision`: Updates position coordinates based on velocity values and checks collision conditions, setting a status flag based on the results.
+- `check_collision_and_update`: Checks collision conditions using values from a structure and updates a global variable based on comparison results.
+- `frag_move_bra_2`: Short code fragment that copies 2 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_cmpi_ble_clr_b`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 80, then branches if the comparison was less or equal, then clears the memory at an offset from a5, then jumps to another point in the code.
+- `update_game_state_6`: Updates game state parameters by calling routines with specific control values and offsets, then sets a global variable to 24 before returning.
+- `update_game_state_4`: Updates multiple game state parameters by calling routines with specific control values and offsets, then sets a global variable to 24 before returning.
+- `initialize_and_update_counter`: Initializes a counter to zero, then increments it in a loop up to four times while storing sequential values plus 238 into a table.
+- `frag_moveq_move_jsr_addq_tst_beq_unlk_r`: Short code fragment that loads 5 into d0, then copies d0 to the stack, then copies 376 to the stack, then calls another routine, then adds 8 to a7, then tests d0, then branches if the last result was zero, then removes the stack frame held in a5, then returns.
+- `decrement_and_store_counter`: Loads a word value from a global table into a register, decrements it, stores the result in memory at offset -14 from a5, then loads the same value again and stores it at offset 0 from the stack pointer.
+- `update_object_parameters`: Loads a word value from a global table into a register, passes it to another routine, stores the result in memory, compares a structure field with a value from memory, and calls a graphics routine when the comparison fails.
+- `update_game_objects`: Processes game object updates by calling a routine with multiple parameter combinations, stores a byte value from a register to a memory location, and performs arithmetic operations on coordinates before returning.
+- `update_position_and_state`: Subtracts a value from a game object's position parameter, then performs fixed-point division with a constant divisor of 1000.
+- `frag_move_rts`: Short code fragment that copies 2 to a fixed memory address, then returns.
+- `update_sprite_coordinates`: Updates sprite coordinates using arithmetic operations, calls routines to process visual effects, and stores calculated values in memory before returning.
+- `set_and_decrement_values`: Sets specific values into a table at fixed offsets, then calls another routine with parameters.
+- `decrement_and_loop`: Decrements a 16-bit value in a global variable, stores the decremented value on the stack, and loops back if the value is not zero.
+- `function_epilogue_5`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `set_and_process_multiple_values`: Sets multiple sequential values into a table at fixed offsets, then calls another routine with parameters.
+- `update_counter`: Decrements a word value at a fixed memory location and stores the result in a local stack word, then performs a conditional jump based on whether the decremented value equals zero.
+- `function_epilogue_6`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `update_sprite_counter`: Updates a sprite counter at offset -122(a5) and checks conditions based on values from a table, then modifies a global variable based on the comparison results.
+- `frag_movea_clr_addi_addq_bra_2`: Short code fragment that copies the memory at an offset from a5 to a0, then clears the memory at a0, then adds 62 to the memory at an offset from a5, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `check_sprite_condition`: Tests a word value at an offset from a5, branches to a label if not zero, prepares parameters for a graphics routine call, then calls that routine and returns.
+- `handle_sprite_rendering_3`: Initializes sprite rendering parameters by setting specific values into memory locations, calls routines with various parameters, updates counters based on conditional branches, and modifies a global variable depending on input conditions.
+- `frag_move_movea_cmp_bls_jsr_addq_unlk_r`: Short code fragment that copies the memory at an offset from a5 to d0, then copies the memory at an offset from a5 to a0, then compares d0 with the memory at an offset from a0, then branches if the comparison was lower or same (unsigned), then copies 368 to the stack, then copies 367 to the stack, then calls another routine, then adds 8 to a7, then removes the stack frame held in a5, then returns.
+- `process_movement_state`: Subtracts a value from a structure field, calls another routine, stores a byte constant in a global table, compares a word value with 2, and branches to different labels based on the comparison result.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 10, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_clr_bra`: Short code fragment that clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_cmpi_bcc_clr_bra`: Short code fragment that compares the memory at an offset from a5 with 10000, then branches if the carry flag is clear, then clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_2`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 50, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_clr_bra_2`: Short code fragment that clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_3`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 90, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `initialize_game_loop_2`: Clears a word-sized memory location, sets a global variable to 48, checks if the cleared location is non-zero, and calls multiple routines with different parameters based on the conditional branch outcome.
+- `frag_moveq_movea_move_bsr_addq_unlk_rts`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a5 to a0, then copies the memory at an offset from a0 to d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then removes the stack frame held in a5, then returns.
+- `update_enemy_counter`: Updates a counter in a data table based on conditions involving a parameter value and entry properties, then increments another counter if certain comparisons are met.
+- `frag_movea_clr_addi_addq_bra_3`: Short code fragment that copies the memory at an offset from a5 to a0, then clears the memory at a0, then adds 62 to the memory at an offset from a5, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `validate_sprite_render`: Tests a word value at an offset from a5, branches to a label if not zero, prepares parameters for a graphics routine call, then calls that routine and returns.
+- `update_game_state_10`: Updates multiple game state variables based on conditional checks and calculations involving counters and flags, then sets a global variable to 48 before returning.
+- `check_condition_and_call`: Loads a long value from a global structure, compares it with another value from the same structure, and branches to a different routine if the first value is less than or equal to the second.
+- `frag_bsr_move_tst_bne_unlk_rts`: Short code fragment that calls another routine, then copies d0 to the memory at an offset from a5, then tests d0, then branches if the last result was not zero, then removes the stack frame held in a5, then returns.
+- `compare_coordinates`: Loads a structure field into a register, subtracts another value from it, compares the result with a value in memory, and calls a graphics routine when the comparison fails.
+- `update_game_state_11`: Updates a global variable based on conditions involving a counter and a structure's word value, then performs arithmetic operations on coordinates and calls another routine with specific parameters.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_4`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 70, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_clr_bra_3`: Short code fragment that clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_cmpi_bcc_clr_bra_2`: Short code fragment that compares the memory at an offset from a5 with 10000, then branches if the carry flag is clear, then clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_5`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 10, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_clr_bra_4`: Short code fragment that clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_6`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 30, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `initialize_and_process_2_2`: Clears a global variable, calls another routine with specific parameters, and updates a word value in a structure based on conditions.
+- `initialize_and_process_2`: Calls another routine, stores a word value at an offset in a structure, updates a global variable with that word value, clears a word entry in a table, performs arithmetic operations on values from global variables, and calls multiple routines with various parameters.
+- `update_collision_state_2`: Loads a word value from a global variable, calls a routine with that value, and updates collision-related data based on the routine's return value and conditional checks.
+- `frag_movea_clr_addi_addq_bra_4`: Short code fragment that copies the memory at an offset from a5 to a0, then clears the memory at a0, then adds 62 to the memory at an offset from a5, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `check_collision_flag`: Tests a word value at a fixed offset from a5, and if non-zero, calls another routine to update collision state.
+- `update_collision_state`: Updates a collision-related value in a table based on comparisons with another value, then sets a flag in the table depending on the result of the comparison.
+- `validate_object_collision`: Compares a value from memory with a structure field, branches to a label if the comparison fails, prepares parameters for a graphics routine call, then calls that routine and returns.
+- `update_game_state_12`: Updates a game state variable based on conditions involving a counter and flags, then calls routines to handle visual effects and updates.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_7`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 70, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_clr_bra_5`: Short code fragment that clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_cmpi_bcc_clr_bra_3`: Short code fragment that compares the memory at an offset from a5 with 10000, then branches if the carry flag is clear, then clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_8`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 10, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_clr_bra_6`: Short code fragment that clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_9`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 30, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `check_and_update_flag`: Clears a word variable at a fixed offset from the stack frame, then calls library functions to update a global variable and checks if the result is non-zero before returning.
+- `set_game_state_flag`: Calls routines to initialize game state and update object positions, then sets a global variable to a specific value before returning.
+- `update_entity_counter`: Updates a counter in a data structure based on conditions checked against a global value and entity properties, then increments another counter if certain criteria are met.
+- `frag_movea_clr_addi_addq_bra_5`: Short code fragment that copies the memory at an offset from a5 to a0, then clears the memory at a0, then adds 62 to the memory at an offset from a5, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `handle_entity_operations`: Tests conditions on entity data structures and calls different routines based on the results.
+- `update_game_state_17`: Updates multiple game state variables based on computed values and conditional checks, then performs further processing depending on those conditions.
+- `check_game_condition`: Compares a global variable with a value from a table and branches if the condition is not met.
+- `update_game_state_13`: Updates game state variables based on conditional checks involving a counter and flags, then performs arithmetic operations on coordinates and updates multiple global parameters before returning.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_10`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 70, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_clr_bra_7`: Short code fragment that clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_cmpi_bcc_clr_bra_4`: Short code fragment that compares the memory at an offset from a5 with 10000, then branches if the carry flag is clear, then clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_11`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 50, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_clr_bra_8`: Short code fragment that clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bls_b`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 30, then branches if the comparison was less or equal, then compares the memory at an offset from a5 with 100, then branches if the comparison was lower or same (unsigned), then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `update_position_and_render`: Updates position coordinates by adding calculated values from multiple sources, clears a counter in a global variable, and conditionally triggers a rendering routine based on the sum of the coordinates.
+- `update_and_render_2`: Performs arithmetic operations on coordinates from global variables, updates structure fields with calculated values, and manages a counter that controls object initialization.
+- `update_and_render`: Copies a word value from a global variable to another global variable, calls a routine, pushes several values onto the stack, calls another routine with those values, and updates a global variable with a constant.
+- `process_input_and_dispatch`: Processes input values by masking and shifting bits, stores results into a table, then dispatches to different code paths based on the shifted value.
+- `compare_and_handle`: Loads a byte value from a global variable into a register, loads a word value from another global variable into a register, compares them, and branches to a different routine if they are equal.
+- `frag_tst_beq_move_jsr_addq_unlk_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then copies 540 to the stack, then copies 539 to the stack, then calls another routine, then adds 8 to a7, then removes the stack frame held in a5, then returns.
+- `initialize_and_dispatch`: Initializes a global variable to zero, stores a word value from a register into memory at a fixed offset, and calls another routine.
+- `increment_and_store`: Increments a byte value in a global variable, uses that value as an index to calculate an address, and stores a parameter value at that location in memory.
+- `call_multiple_routines`: Calls a series of routines with various parameters including a global variable address, fixed values, and addresses from a data structure, then returns.
+- `frag_lea_move_rts`: Short code fragment that loads the address of a fixed memory address into a0, then copies a0 to d0, then returns.
+- `increment_counters_and_reset`: Increments several counters in global variables, sets a flag to zero, and calls initialization routines before returning.
+- `load_sound_data`: Loads sound data by copying values from memory locations to global variables, resets a flag, and calls multiple routines to process compressed data.
+- `set_defense_parameters`: Sets defense-related parameters in global variables, copies values from input registers, and calls initialization routines before returning.
+- `set_battle_parameters`: Sets battle-related parameters in global variables, copies values from input registers, and calls initialization routines before returning.
+- `load_audio_data`: Loads audio data by copying values from memory locations to global variables, resets a flag, and calls multiple routines to process compressed data.
+- `initialize_game_state_7`: Initializes game state by copying values from input registers to global variables, sets flags to one, and calls an initialization routine before returning.
+- `validate_collision`: Checks if two structures have specific word values below a threshold, calculates an address using those values as indices, tests if the word at the calculated address is zero, and returns one if it is zero or if either structure's value exceeds the threshold.
+- `calculate_direction`: Performs multiple comparisons between coordinates of two structures, calculates differences and distances using arithmetic operations, sets bits in a local word based on comparison results, and returns a combined value.
+- `compute_distance`: Calculates the absolute difference between coordinates of two structures, performs conditional negation and distance adjustments, and returns a combined result of computed values.
+- `validate_collision_data`: Compares coordinate values against stored collision boundaries using multiple comparison operations, returning a success flag when all bounds are satisfied or an error indicator otherwise.
+- `find_matching_collision_entry`: Searches through a data table to locate entries matching specific parameter conditions, performing arithmetic comparisons and returning a pointer to the first match found.
+- `find_closest_match`: Finds the closest match by comparing coordinates against a table of values, calculating distances, and returning a pointer to the entry with the minimum distance.
+- `find_target_entity`: Scans a table of entities to locate the closest matching target based on specific criteria, updates distance tracking, and returns a pointer to the selected entity or null if no valid match is found.
+- `update_direction_flags_3`: Updates direction flags and movement state based on coordinate comparisons and bit tests, then sets a new direction value in a structure.
+- `update_direction_flags`: Sets directional flags in a structure based on bit test results from coordinate calculations, modifying a value at offset 16 of the structure when specific conditions are met.
+- `update_collision_flags`: Processes pixel data by iterating through a grid of coordinates, checking pixel access permissions, and updating collision flags based on the results.
+- `update_enemy_status`: Processes enemy movement and collision data, updates status flags based on pixel access patterns, and modifies enemy position and state variables accordingly.
+- `process_enemy_collision`: Evaluates enemy collision states by calculating distances, checking conditions, and updating movement flags based on coordinate comparisons.
+- `process_entity_data`: Processes entity data by calling distance calculation and target finding routines, then performs conditional operations based on the results, updating coordinates and flags accordingly.
+- `validate_entity_target`: Checks multiple conditions on entity data structures to determine if a target is valid for processing.
+- `update_collision_data`: Updates position and velocity values of a structure based on another structure's data, then clears a flag word in the source structure.
+- `merge_entity_coordinates`: Merges coordinate values from two structures by adding corresponding fields, clears a flag in the second structure, and returns a word value after conditional checks.
+- `process_movement_data`: Processes coordinate values by calling a library function with calculated parameters, evaluates bit flags in memory, performs conditional code execution based on comparison results, and updates collision flags in a structure.
+- `update_movement_flags`: Processes coordinate values by calling a library function with calculated parameters, evaluates bit flags in memory, performs conditional comparisons, and modifies position values in a structure.
+- `handle_entity_collision`: Handles entity collision processing by calling target finding and movement routines, then performs conditional operations based on the results before returning.
+- `manage_entity_movement`: Manages entity movement by calling target finding and coordinate processing routines, then performs conditional operations based on the results before returning.
+- `validate_coordinate_distance`: Validates coordinate distances by comparing values between structures, calling a distance calculation routine, and returning zero if any distance is less than eight units.
+- `process_collision_entries`: Scans through a table of collision entries to find matching parameters, calculates distances, and updates entry coordinates when conditions are met.
+- `process_entity_data_2`: Updates entity-related data in a global table based on parameter input, including decrementing countdown values and managing entity states.
+- `iterate_and_process_entities`: Iterates through a table of entities, performing conditional operations based on entity properties.
+- `process_object_collisions_2`: Initializes loop counters, iterates through object pairs in memory, performs collision checks between structures, and calls routines to handle collision responses when conditions are met.
+- `manage_collision_objects_2`: Iterates through a data table to find matching entries based on specific criteria, performs collision detection between structures, and updates structure fields with accumulated values.
+- `validate_entry_limit`: Checks if a value from a table at offset 10 of the stack frame equals 100, and if not, performs several calculations involving multiplication, division, and clamping operations before storing results back to a global structure.
+- `frag_link_moveq_move_jsr_addq_cmpi_ble`: Short code fragment that creates a stack frame in a5, then loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 20, then branches if the comparison was less or equal, then removes the stack frame held in a5, then returns.
+- `frag_moveq_move_jsr_addq_tst_bne_unlk_r`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a5 to d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then copies d0 to the memory at an offset from a5, then tests d0, then branches if the last result was not zero, then removes the stack frame held in a5, then returns.
+- `update_health_counter`: Updates a health counter in a local structure, performs conditional checks based on the counter's value, and modifies the counter accordingly before returning.
+- `frag_move_ext_asl_movea_adda_tst_bne_un`: Short code fragment that copies the memory at an offset from a5 to d0, then sign-extends d0, then shifts d0 left by 1, then copies d0 to a0, then adds 4334 to a0, then tests the memory at a0, then branches if the last result was not zero, then removes the stack frame held in a5, then returns.
+- `initialize_counter_loop`: Calculates an address based on a parameter value, checks if a word at that address is zero, and if so, initializes a counter variable to 100 and stores a word value from another routine.
+- `initialize_counter`: Initializes a counter variable at offset -6 from a5 to 100 and stores a word value from another routine at offset -2 from a5.
+- `frag_move_movea_cmp_bls_unlk_rts`: Short code fragment that copies the memory at an offset from a5 to d0, then copies the memory at an offset from a5 to a0, then compares d0 with the memory at an offset from a0, then branches if the comparison was lower or same (unsigned), then removes the stack frame held in a5, then returns.
+- `update_status`: Updates a status value based on comparison results between a global variable and a local value.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_12`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 10, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_clr_bra_9`: Short code fragment that clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_cmpi_bcc_clr_bra_5`: Short code fragment that compares the memory at an offset from a5 with 10000, then branches if the carry flag is clear, then clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_13`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 50, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_clr_bra_10`: Short code fragment that clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_14`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 90, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_clr_tst_bne_move_movea_add_unlk_rt`: Short code fragment that clears the memory at an offset from a5, then tests the memory at an offset from a5, then branches if the last result was not zero, then copies the memory at an offset from a5 to d0, then copies the memory at an offset from a5 to a0, then adds d0 to the memory at an offset from a0, then removes the stack frame held in a5, then returns.
+- `frag_moveq_move_jsr_addq_unlk_rts`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a5 to d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then copies 1 to a fixed memory address, then calls another routine, then copies 200 to a fixed memory address, then removes the stack frame held in a5, then returns.
+- `validate_input_value`: Loads a constant value from memory, passes it to another routine, compares the result against a threshold, and returns immediately if the comparison fails.
+- `load_and_store_value`: Loads a word value from offset 10 of the stack frame, calls another routine with that value, and stores the result at offset -14 of the stack frame.
+- `frag_move_subq_bne_bra`: Short code fragment that copies a fixed memory address to d0, then subtracts 4 from d0, then branches if the last result was not zero, then copies 4 to the memory at an offset from a5, then jumps to another point in the code.
+- `validate_and_store_value`: Loads a word from a specific offset in the stack frame, compares it with a global variable, and stores the result in another stack offset.
+- `check_table_entry`: Loads a word from offset 10 of the stack frame, extends it to long, shifts left by one bit, adds a fixed address, and checks if the word at that calculated address is non-zero.
+- `update_timer_and_condition`: Decrements a timer value at offset -120 from a5, updates related values at offsets -6 and -2, and sets a condition flag at offset -7a based on comparison results.
+- `frag_move_movea_cmp_bls_movem_unlk_rts`: Short code fragment that copies the memory at an offset from a5 to d0, then copies the memory at an offset from a5 to a0, then compares d0 with the memory at an offset from a0, then branches if the comparison was lower or same (unsigned), then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `update_movement_state_2`: Updates movement state based on position and velocity components, adjusting flags and coordinates according to conditional logic involving thresholds and computed values.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_15`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 70, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_clr_bra_11`: Short code fragment that clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_cmpi_bcc_clr_bra_6`: Short code fragment that compares the memory at an offset from a5 with 10000, then branches if the carry flag is clear, then clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_16`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 50, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_clr_bra_12`: Short code fragment that clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_17`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then compares d0 with 30, then branches if the comparison was less or equal, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `update_position_components`: Updates position components by processing three 32-bit values, storing intermediate results in local memory, and performing conditional operations based on their sum.
+- `validate_and_execute_2_2`: Compares a word value from a global variable with a value at an offset in the stack frame, and if they match, calls multiple routines with specific parameters.
+- `validate_and_execute_2`: Copies a word value from a structure to a global variable, compares two word values from the same structure, and branches to a different routine if they are not equal.
+- `process_game_state`: Updates game state variables based on input parameters and conditions, including handling of counters, flags, and data table entries.
+- `validate_enemy_position`: Loads a word value from memory, passes it to another routine, stores the result in memory, loads a structure field into a register, and compares that field with 1000.
+- `update_enemy_position_2`: Adjusts an enemy's position parameter by subtracting 1000, then adds 1000 back after calling another routine, and stores a byte from the result in a global variable at offset -5.
+- `initialize_counter_2`: Sets up a stack frame and initializes a 32-bit counter to 100 before calling a subroutine, then checks the result against 5 and branches if it's less than or equal.
+- `frag_moveq_move_jsr_addq_tst_bne_movem`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a5 to d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then tests d0, then branches if the last result was not zero, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `frag_move_ext_asl_movea_adda_tst_bne_mo`: Short code fragment that copies a fixed memory address to d0, then sign-extends d0, then shifts d0 left by 1, then copies d0 to a0, then adds 4334 to a0, then tests the memory at a0, then branches if the last result was not zero, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `calculate_and_validate_position`: Calculates a sum from multiple memory locations and tests if the result is zero.
+- `clear_and_validate_position`: Clears a stack location, loads a word value from a specific offset, passes it to another routine for validation, then tests the result and branches based on its value.
+- `update_game_state_14`: Updates a global variable with the value 200, reads a byte from a structure, and passes multiple values to several routines including one that processes input coordinates.
+- `initialize_game_objects`: Calls three library routines to update game object states, loads a word value from a global variable, stores it on the stack, calculates address offsets using shift operations, and writes the same value 30 to two memory locations pointed to by calculated addresses.
+- `setup_and_compare_2`: Creates a stack frame with a fixed offset, saves registers to the stack, initializes a register with a constant value, and calls another routine.
+- `validate_and_call`: Reads a word value from memory at an offset in a5, pushes it onto the stack, and calls another routine.
+- `check_sprite_collision`: Checks for sprite collisions by reading a word value from a table using an index, performing address calculations based on that value, and testing if the result is non-zero.
+- `check_and_process_2`: Reads a word value from a table using an index from the stack frame, performs address calculations based on that value, and checks if the result is zero before branching to another routine.
+- `validate_and_continue`: Loads a word value from memory, passes it to another routine for validation, and stores the result.
+- `initialize_game_state_9`: Sets up global game state variables by writing a constant value to memory, calling multiple routines with various parameters, and performing arithmetic operations on data registers before returning.
+- `initialize_game_data_2`: Calls multiple routines with various parameters, loads a word value from a global table into a register, passes it to another routine, stores a byte constant in memory, and returns.
+- `setup_and_compare`: Creates a stack frame, initializes a 32-bit counter to 100, then calls another routine and compares its result against 5, branching if the comparison is less than or equal.
+- `frag_moveq_move_jsr_addq_tst_bne_movem_2`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a5 to d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then tests d0, then branches if the last result was not zero, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `frag_move_ext_asl_movea_adda_tst_bne_mo_2`: Short code fragment that copies a fixed memory address to d0, then sign-extends d0, then shifts d0 left by 1, then copies d0 to a0, then adds 4334 to a0, then tests the memory at a0, then branches if the last result was not zero, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `load_and_compare_2`: Loads a word value from a global structure, pushes it onto the stack along with another constant value, calls a routine, adjusts the stack pointer, and compares the loaded value with a constant.
+- `find_minimum_path`: Scans through a data structure to find the minimum value among specific entries, updates a global variable with the result, and performs conditional operations based on comparisons.
+- `find_minimum_value`: Scans through a data structure to find the minimum value among specific entries, updates a global variable with the result, and performs conditional operations based on the comparison.
+- `compare_and_update_value`: Loads two long values from offsets 16 and 22 of a4, divides them using a fixed-point method, stores the result as a word at offset -8 of the stack frame, and compares it with another value.
+- `frag_cmpa_bne_movem_unlk_rts`: Short code fragment that compares a3 with 0, then branches if the last result was not zero, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `update_and_process`: Clears a word value at a specific offset, initializes a counter to 100, then enters a loop that increments the counter and calls another routine while comparing against certain thresholds.
+- `frag_cmpi_bls_movem_unlk_rts`: Short code fragment that compares the memory at an offset from a5 with 4, then branches if the comparison was lower or same (unsigned), then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `validate_enemy_position_2`: Loads a word value from a specific offset, passes it along with a constant to another routine for validation, then tests the result and branches based on its value.
+- `update_game_object_state_3`: Updates game object state based on input parameters and global data, including position calculations, rendering updates, and conditional logic.
+- `process_collision_check`: Calls a library routine to find matching entries, loads a word value from a global variable, stores it on the stack, compares a value with another global variable, and either calls another routine or updates values in a structure based on the comparison result.
+- `frag_move_jsr_addq_movem_unlk_rts`: Short code fragment that copies 278 to the stack, then calls another routine, then adds 4 to a7, then calls another routine, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `initialize_and_compare_2`: Sets up a stack frame, saves registers, loads a constant value, stores it on the stack, calls a library routine with that value, and compares the returned value against a fixed constant.
+- `load_and_compare_value`: Loads a word value from a global variable, stores it on the stack, calls a library routine with that value, stores the returned value in another global variable, tests if the returned value is zero, and returns immediately if it is not zero.
+- `load_and_test`: Loads a word value from a global variable, extends it to a long, uses it as an address offset, adds another constant to that address, tests the value at the resulting location, and branches if it's not zero.
+- `load_and_compare`: Loads a word value from a global variable, passes it with the constant 5 to another routine, and branches based on the result of that routine's comparison.
+- `initialize_and_compare`: Initializes two word values in a structure to zero, increments a counter until it reaches 50, compares values from a table with a global variable, and updates a maximum value based on comparisons.
+- `load_and_compare_word`: Loads a word value from a stack location, compares it with another word value from a different stack location, and branches if the first is less than or equal to the second.
+- `frag_cmpa_bne_movem_unlk_rts_2`: Short code fragment that compares a3 with 0, then branches if the last result was not zero, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `manage_frame_counter`: Manages a frame counter by initializing it to zero, setting up a loop that increments the counter and compares it against values from memory, and calling library functions for timing operations.
+- `subtract_and_compare_2`: Tests a word value at offset -2 of the stack frame and branches if it's zero.
+- `subtract_and_compare`: Subtracts a constant value from a global variable, passes the result to another routine for validation, and compares the validated result with another global variable.
+- `validate_enemy_position_3`: Loads a word value from a specific offset, passes it along with a constant to another routine for validation, then tests the result and branches based on its value.
+- `update_game_object_position_3`: Updates game object position coordinates using values from a structure, performs arithmetic operations on counters and coordinates, and calls routines to process input and render the object.
+- `update_position_and_state_2`: Calls three library routines to update game object states, loads a word value from a global variable, stores it on the stack, adds values from global variables to structure fields, updates another structure field with a global variable value, and calls another routine.
+- `process_input_and_dispatch_2`: Checks conditions based on global variables and input values, performs arithmetic operations, stores results in memory locations, and dispatches to different code paths based on comparisons.
+- `iterate_and_process_entities_2`: Creates a stack frame, tests a byte value at a fixed memory location and branches if zero.
+- `process_collision_events`: Calls a collision processing routine four times with different parameters including coordinates, flags, and values, each call using a common data structure address.
+- `process_collision_events_2`: Sets up a stack frame, calls library routines multiple times with different parameters including coordinates, flags, and values, stores fixed values in local variables, loops through a range of values, reads from a global table, and calls another routine with calculated parameters.
+- `process_animation_frame`: Maintains an animation frame counter, clears a byte at a specific offset, checks conditions based on the counter, updates various coordinates and parameters, calls routines to handle sprite positioning and collision detection, and manages state transitions.
+- `initialize_game_loop`: Initializes game loop variables and resets counters in global memory, then enters a processing loop that updates state based on input conditions.
+- `frag_bls_cmpi_bcc_move_bra`: Short code fragment that branches if the comparison was lower or same (unsigned), then compares d0 with 4, then branches if the carry flag is clear, then copies 4 to the memory at an offset from a5, then jumps to another point in the code.
+- `update_state_machine`: Compares a word value at offset -12 of the stack frame with 1, updates it to 2 if equal, then compares the updated value with 3 and 6 to set it to 6 in certain cases.
+- `state_machine_update`: Updates a state variable based on comparison results with specific values, writes the updated value to a global address, then decrements and returns a word value from memory.
+- `manage_game_state`: Manages game state by comparing values, updating flags, and modifying counters while performing conditional operations based on comparison results.
+- `update_collision_data_2`: Initializes variables, performs arithmetic calculations using global data, accesses memory addresses through calculated offsets, and updates specific memory locations with fixed values.
+- `accumulate_values`: Initializes a loop counter and processes data from a table, accumulating values based on comparison results and adding a fixed amount when specific conditions are met.
+- `manage_game_objects`: Sets up a stack frame, calls library routines to update graphics rendering, initializes loop counters and variables, processes data from a table using shift operations, compares values and updates global variables, performs arithmetic operations on global variables, and calls multiple library routines with calculated parameters.
+- `setup_and_dispatch`: Initializes global variables, calls a routine with multiple parameters, stores the result in memory, and sequentially calls another routine with various parameters from structure offsets, handling conditional calls based on non-zero values.
+- `find_maximum`: Iterates through a table of words, compares results from another routine, and stores the index of the maximum value found in a global variable.
+- `function_epilogue_7`: Function exit sequence shared or jumped to by a routine: puts the result in d0, removes the stack frame with unlk, then returns to the caller.
+- `update_game_state_7`: Processes game state updates by reading controller inputs, handling sprite rendering parameters, and managing visual effects based on frame counters and configuration data.
+- `write_to_array`: Writes two 32-bit values to an array at calculated offsets, incrementing an index pointer after each write operation.
+- `write_configuration_data`: Writes configuration data to arrays at calculated offsets, calls library functions with various parameters, and manages file operations based on a control byte value.
+- `update_sprite_position`: Updates sprite position and size parameters based on control bytes and calculates coordinates using arithmetic operations.
+- `update_animation_state`: Updates animation state by incrementing a counter and checking conditions based on memory values, then sets a global flag when certain criteria are met.
+- `frag_jsr_move_tst_bne_moveq_movem_unlk`: Short code fragment that calls another routine (2 times in a row), then copies the memory at an offset from a5 to a fixed memory address, then tests the memory at an offset from a5, then branches if the last result was not zero, then loads 0 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `function_epilogue_8`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `update_projectile_counter`: Clears a 16-bit counter in a global variable, increments it up to four times, and stores the counter value into a table at an offset based on the counter's value.
+- `initialize_projectile`: Initializes projectile-related data by clearing a counter, setting a control flag, and calling initialization routines.
+- `update_game_phase`: Updates game phase state based on counter values and performs arithmetic operations on position parameters.
+- `update_game_state_2`: Updates internal game state variables including counters and position parameters based on conditional logic.
+- `update_sprite_parameters_3`: Updates sprite-related parameters in a global data structure, including counter values and coordinate data, then performs conditional operations based on those values.
+- `initialize_sprite_data_3`: Initializes sprite data by loading values from a table using an index from a global variable, then processes the loaded data.
+- `initialize_sprite_data_2`: Initializes sprite data by loading values from a table using an index from a global variable, then processes the loaded data.
+- `load_sprite_data`: Loads sprite data from a table using an index from a global variable, then calls a routine to process the loaded data.
+- `render_sprite_sequence`: Manages sprite rendering by updating position and display list pointers, processing image data chunks, and controlling animation sequences through frame-based conditional logic.
+- `update_sprite_data`: Updates sprite-related data by iterating through a counter, accessing table entries, and calling a rendering routine with calculated parameters.
+- `frag_move_jsr_addq_bra`: Short code fragment that copies the memory at an offset from a5 to the stack, then calls another routine, then adds 4 to a7, then calls another routine, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `validate_and_execute`: Compares a pointer with a global variable address and executes indirect library function calls when they differ, then returns a word value from memory.
+- `handle_collision_data_2`: Sets up a stack frame, loads fixed values into registers, calls library routines with coordinates and parameters, and makes three separate calls to another routine with different parameter combinations including coordinates and flags.
+- `process_collision_coordinates`: Decrements a word value at a global address by 16, checks if another global value is within range 48 to 318, and if so, calls a collision processing routine with coordinates and flags.
+- `validate_coordinates_and_call_collision`: Checks if a coordinate value is within specific bounds and updates another coordinate before calling a collision processing routine with multiple parameters.
+- `increment_and_compare`: Loads a word value from memory, increments it by 16, stores the result back, then compares it against 64 and branches if the comparison is greater than or equal.
+- `frag_cmpi_ble_movem_unlk_rts`: Short code fragment that compares the memory at an offset from a5 with 319, then branches if the comparison was less or equal, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `clamp_and_process_collision`: Clamps a value to minimum and maximum limits, then calculates a difference and calls a collision processing routine with calculated parameters.
+- `decrement_and_compare`: Loads a word value from memory, decrements it by 16, stores the result back, then compares it against 64 and branches if the comparison is greater than or equal.
+- `frag_cmpi_ble_movem_unlk_rts_2`: Short code fragment that compares a fixed memory address with 319, then branches if the comparison was less or equal, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `clamp_coordinates_and_call_collision`: Clamps coordinate values to minimum and maximum limits, calculates a difference, and calls a collision processing routine with computed parameters.
+- `handle_graphics_and_collision`: Loads coordinates from global variables, performs multiplication and addition operations, stores results in memory, and processes collision detection by comparing values in a lookup table.
+- `update_movement_flags_2`: Updates movement direction flags and position coordinates based on bit test conditions and calculated differences between structure coordinates.
+- `update_direction_flags_2`: Processes coordinate differences and updates direction flags based on comparison results from two separate calculations.
+- `update_position_and_collision_2`: Updates position coordinates based on movement flags and handles collision detection, while managing boundary wrapping for coordinate values.
+- `frag_movem_bsr_rts`: Short code fragment that saves registers on the stack, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_bsr_rts_2`: Short code fragment that saves registers on the stack, then calls another routine, then restores saved registers from the stack, then returns.
+- `audio_buffer_setup`: Sets up audio buffer pointers, processes data from a memory region, calculates addresses for audio registers, and clears audio volume registers before storing a byte value.
+- `mt_end`: Stops the ProTracker music replay by silencing all four audio channels and switching audio DMA off.
+- `manage_audio_channels`: Increments a global counter and manages audio DMA transfers for four channels by configuring control registers and enabling transfers.
+- `dispatch_by_command_value`: Reads a command byte, extracts its lower four bits, and branches to different handling routines based on the value.
+- `conditional_branch`: Compares a word value at a specific address against values 1 through 5, branching to different locations based on the comparison results.
+- `frag_clr_move_lsr_bra`: Short code fragment that clears d0, then copies the memory at an offset from a6 to d0, then shifts d0 right by 4, then jumps to another point in the code.
+- `frag_clr_move_andi_bra`: Short code fragment that clears d0, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then jumps to another point in the code.
+- `frag_move_bra_3`: Short code fragment that copies the memory at an offset from a6 to d2, then jumps to another point in the code.
+- `frag_lsl_clr_move_lea_cmp_beq_addq_bra`: Short code fragment that shifts d0 left by 1, then clears d1, then copies the memory at an offset from a6 to d1, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to d2, then compares d1 with the memory at a0, then branches if the last result was zero, then adds 2 to a0, then jumps to another point in the code.
+- `frag_move_rts_2`: Short code fragment that copies d2 to the memory at an offset from a5, then returns.
+- `increment_clamped_value`: Increments a value at a pointer by a small amount extracted from a byte, clamping the result to a maximum limit.
+- `decrement_clamped_value`: Decrements a value at a pointer by a small amount extracted from a byte, clamping the result to a minimum limit.
+- `frag_move_rts_3`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a5, then returns.
+- `set_flag_bit_from_command`: Sets bit value 2 of a global variable from bit zero of a command byte, leaving the other bits unchanged.
+- `store_masked_byte`: Extracts the lower four bits from a byte at a memory location and stores the result in a global variable.
+- `frag_cmpa_bne_lea_rts`: Short code fragment that compares a6 with 2436, then branches if the last result was not zero, then loads the address of a fixed memory address into a4, then returns.
+- `frag_cmpa_bne_lea_rts_2`: Short code fragment that compares a6 with 2460, then branches if the last result was not zero, then loads the address of a fixed memory address into a4, then returns.
+- `frag_cmpa_bne_lea_rts_3`: Short code fragment that compares a6 with 2484, then branches if the last result was not zero, then loads the address of a fixed memory address into a4, then returns.
+- `frag_lea_rts`: Short code fragment that loads the address of a fixed memory address into a4, then returns.
+- `manage_audio_dma`: Configures DMA registers for audio channels by updating control words and enabling DMA transfers.
+- `update_dma_and_registers_2`: Loads data from memory locations, performs calculations using lookup tables, and updates DMA control registers and memory values.
+- `update_dma_and_registers`: Updates DMA control registers and various memory locations with values from indexed arrays, performs conditional operations based on register states, and calls another routine before returning a word value.
+- `frag_link_lea_move_movea_tst_beq_addq_b`: Short code fragment that creates a stack frame in a5, then loads the address of the memory at an offset from a5 into a0, then copies a0 to the memory at an offset from a5, then copies the memory at an offset from a5 to a0, then tests the memory at a0, then branches if the last result was zero, then adds 4 to the memory at an offset from a5, then jumps to another point in the code.
+- `prepare_and_call_message_handler`: Sets up a message structure with data from memory locations, then calls another routine to process the message.
+- `initialize_message_structure`: Initializes a message structure with calculated size and configuration values, sets up linked list pointers and flags, then returns a pointer to the initialized structure.
+- `process_linked_list_entry`: Processes a linked list entry by checking conditions and calling other routines, then stores results in global variables before returning.
+- `handle_message_port_cleanup`: Handles cleanup of message ports by checking conditions, calling library functions, and managing memory blocks before returning a value.
+- `parse_command_string`: Parses a space, tab, or newline-delimited string into a table of pointers, supporting quoted segments by replacing the closing quote with a null terminator.
+- `frag_jmp_2`: Short code fragment that jumps to another point in the code.
+- `copy_string_segment`: Copies a sequence of characters from a source to a destination, ensuring the result is null-terminated.
+- `traverse_callback_list`: Iterates through a linked list of structures and calls another routine if specific bitmask conditions are met within the structure, then calls another routine with a parameter.
+- `manage_linked_list_node`: Checks if a global pointer is null, calls another routine to allocate memory, clears the global pointer, and manages a linked list by updating node pointers.
+- `frag_link_clr_bsr_addq_movea_subq_move`: Short code fragment that creates a stack frame in a5, then clears the stack, then calls another routine, then adds 4 to a7, then copies the memory at an offset from a5 to a0, then subtracts 4 from a0, then copies a0 to a fixed memory address, then loads 0 into d0, then removes the stack frame held in a5, then returns.
+- `update_linked_list_node`: Updates a linked list node by adjusting pointers and values, calls helper routines to manage memory allocation and list insertion, then returns a result value.
+- `initialize_intuition_system`: Initializes the intuition system by checking if it's already initialized, calling library functions, and setting up global variables.
+- `return_constant`: Returns the constant an address in d0 to the caller without any other effect.
+- `execute_callback_chain`: Iterates through a list of pointers and executes a routine for each non-zero entry that meets a specific bitmask condition, then calls another routine with two parameters.
+- `frag_jmp_3`: Short code fragment that jumps to another point in the code.
+- `copy_memory_block`: Copies a block of bytes from source to destination.
+- `frag_link_tst_beq_jsr_move_addq_moveq_u`: Short code fragment that creates a stack frame in a5, then tests a fixed memory address, then branches if the last result was zero, then calls another routine, then copies the memory at an offset from a5 to the stack, then calls another routine, then adds 4 to a7, then loads 0 into d0, then removes the stack frame held in a5, then returns.
+- `calculate_string_length`: Walks a null-terminated string to find its end and returns the number of characters before the terminator.
+- `copy_memory_with_offset`: Copies memory from one location to another with an offset, handling comparisons and loop iterations before returning.
+- `frag_move_subq_bne_rts`: Short code fragment that copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then subtracts 1 from d0, then branches if the last result was not zero, then copies the memory at an offset from a7 to d0, then returns.
+- `copy_cstring_to_buffer`: Copies a null-terminated byte string from a source pointer to a destination pointer, byte by byte, stopping when the terminating zero byte is written.
+- `frag_link_move_bsr_addq_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to the stack, then calls another routine, then adds 4 to a7, then removes the stack frame held in a5, then returns.
+- `allocate_memory_block`: Allocates a memory block of specified size by traversing a linked list, performing arithmetic operations, and updating list pointers.
+- `handle_io_error`: Checks a bitmask status and attempts to process a string buffer, potentially calling an error routine and updating a global variable if an error occurs.
+- `append_node_to_list`: Calls another routine, updates a link at an offset in the returned pointer, calls a library function, and updates a global variable if it is zero.
+- `frag_link_move_bsr_addq_tst_beq_unlk_rt`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to the stack, then calls another routine, then adds 4 to a7, then copies d0 to the memory at an offset from a5, then tests d0, then branches if the last result was zero, then removes the stack frame held in a5, then returns.
+- `frag_movea_move_unlk_rts`: Short code fragment that copies an address to a0, then copies a0 to d0, then removes the stack frame held in a5, then returns.
+- `initialize_global_variables`: Initializes multiple global variables to zero, then performs calculations and calls other routines to set up memory structures.
+- `frag_move_jsr_addq_moveq_movem_unlk_rts`: Short code fragment that copies d7 to the stack, then copies a4 to the stack, then calls another routine, then adds 8 to a7, then loads 0 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `traverse_and_clear_list`: Iterates through a linked list, calling another routine for each element, then clears the list head and returns.
+- `append_node_to_list_2`: Appends a node to the tail of a doubly linked list whose header holds the head and tail pointers, setting the node's forward link to empty and its back link to the old tail.
+- `multiply_32bit_words`: Multiplies two 32-bit values taken from the data registers using 16-bit partial products, adding the two cross terms to the low-word product.
+- `handle_signed_division`: Handles division of signed 32-bit integers by managing sign flags and calling a fixed-point division routine.
+- `normalize_fixed_point_divide`: The routine divides a 32-bit dividend in d0 by a 32-bit divisor in d1 using a normalized fixed-point method.
+- `frag_link_move_bsr_addq_unlk_rts_2`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to d0, then copies d0 to the stack, then copies the memory at an offset from a5 to the stack, then copies d0 to the memory at an offset from a5, then calls another routine, then adds 8 to a7, then removes the stack frame held in a5, then returns.
+- `insert_into_binary_tree`: Inserts a new node into a binary tree structure, updating a global counter and adjusting tree pointers or node values based on the comparison of the input value with existing nodes.
+- `check_bitmask_status`: Calls a library function with a value of 3072 and returns 0 if the result does not have bits 13 or 14 set.
+- `frag_bsr_rts`: Short code fragment that calls another routine, then returns.
+- `range_ran`: Advances the 32-bit RangeSeed linear feedback shift register once per bit of the requested range, stores the new seed, then returns a value scaled to that range in d0.
+- `frag_move_add_bhi_eori_rts`: Short code fragment that copies the memory at an offset from a7 to d0, then adds d0 to d0, then branches if the comparison was higher (unsigned), then exclusive-ors an address into d0, then returns.
+- `call_library_vector_30`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `frag_movea_move_addq_clr_rts`: Short code fragment that copies the memory at an offset from a7 to a0, then copies a0 to the memory at a0, then adds 4 to the memory at a0, then clears the memory at an offset from a0, then copies a0 to the memory at an offset from a0, then returns.
+- `allocate_and_init_message_node`: Allocates a node via the memory routines, fills its type, size, flags and data pointer fields from the arguments, links it into a list or queue, and returns the node pointer.
+- `delete_message_port`: Removes the port from the system list when it is named, marks the port as deleted, frees its signal bit and releases its memory block.
+- `frag_move_pea_jsr_addq_rts`: Short code fragment that copies d2 to the stack, then copies the memory at an offset from a7 to d2, then pushes the address of a fixed memory address onto the stack, then copies d2 to the stack, then calls another routine, then adds 8 to a7, then copies the top of the stack to d2, then returns.
+- `delete_std_io`: The routine receives a pointer argument and forwards it unchanged to another routine that deletes an extended I/O. It performs no other work and then returns.
+- `create_ext_io`: Allocates a cleared memory block of a given size for an I/O request, marks its type, stores its size and attaches it to a port.
+- `delete_io_request_block`: If the pointer is non-null, marks the request's type and two status fields as cleared, then frees the block using its stored size.
+- `call_open`: Library stub: loads its arguments and the dos library base, calls Open and returns its result to the caller.
+- `call_close`: Library stub: loads its arguments and the dos library base, calls Close and returns its result to the caller.
+- `call_read`: Library stub: loads its arguments and the dos library base, calls Read and returns its result to the caller.
+- `call_write`: Library stub: loads its arguments and the dos library base, calls Write and returns its result to the caller.
+- `call_input`: Library stub: loads its arguments and the dos library base, calls Input and returns its result to the caller.
+- `call_output`: Library stub: loads its arguments and the dos library base, calls Output and returns its result to the caller.
+- `call_seek`: Library stub: loads its arguments and the dos library base, calls Seek and returns its result to the caller.
+- `call_lock`: Library stub: loads its arguments and the dos library base, calls Lock and returns its result to the caller.
+- `call_un_lock`: Library stub: loads its arguments and the dos library base, calls UnLock and returns its result to the caller.
+- `call_info`: Library stub: loads its arguments and the dos library base, calls Info and returns its result to the caller.
+- `call_io_err`: Library stub: loads its arguments and the dos library base, calls IoErr and returns its result to the caller.
+- `call_create_proc`: Library stub: loads its arguments and the dos library base, calls CreateProc and returns its result to the caller.
+- `call_load_seg`: Library stub: loads its arguments and the dos library base, calls LoadSeg and returns its result to the caller.
+- `call_un_load_seg`: Library stub: loads its arguments and the dos library base, calls UnLoadSeg and returns its result to the caller.
+- `call_library_vector_132`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
+- `call_library_vector_138`: Library stub: loads a library base from a global variable and calls the library function at offset minus 138 of that base, returning its result to the caller.
+- `call_library_vector_168`: Library stub: loads a library base from a global variable and calls the library function at offset minus 168 of that base, returning its result to the caller.
+- `call_library_vector_174`: Library stub: loads a library base from a global variable and calls the library function at offset minus 174 of that base, returning its result to the caller.
+- `call_library_vector_198`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_216`: Library stub: loads a library base from a global variable and calls the library function at offset minus 216 of that base, returning its result to the caller.
+- `call_library_vector_222`: Library stub: loads a library base from a global variable and calls the library function at offset minus 222 of that base, returning its result to the caller.
+- `call_library_vector_228`: Library stub: loads a library base from a global variable and calls the library function at offset minus 228 of that base, returning its result to the caller.
+- `call_library_vector_246`: Library stub: loads a library base from a global variable and calls the library function at offset minus 246 of that base, returning its result to the caller.
+- `call_library_vector_294`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_library_vector_306`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
+- `call_library_vector_330`: Library stub: loads a library base from a global variable and calls the library function at offset minus 330 of that base, returning its result to the caller.
+- `call_library_vector_336`: Library stub: loads a library base from a global variable and calls the library function at offset minus 336 of that base, returning its result to the caller.
+- `call_library_vector_354`: Library stub: loads a library base from a global variable and calls the library function at offset minus 354 of that base, returning its result to the caller.
+- `call_library_vector_360`: Library stub: loads a library base from a global variable and calls the library function at offset minus 360 of that base, returning its result to the caller.
+- `call_library_vector_366`: Library stub: loads a library base from a global variable and calls the library function at offset minus 366 of that base, returning its result to the caller.
+- `call_library_vector_372`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
+- `call_library_vector_378`: Library stub: loads a library base from a global variable and calls the library function at offset minus 378 of that base, returning its result to the caller.
+- `call_library_vector_384`: Library stub: loads a library base from a global variable and calls the library function at offset minus 384 of that base, returning its result to the caller.
+- `call_library_vector_444`: Library stub: loads a library base from a global variable and calls the library function at offset minus 444 of that base, returning its result to the caller.
+- `call_library_vector_456`: Library stub: loads a library base from a global variable and calls the library function at offset minus 456 of that base, returning its result to the caller.
+- `call_library_vector_462`: Library stub: loads a library base from a global variable and calls the library function at offset minus 462 of that base, returning its result to the caller.
+- `call_library_vector_468`: Library stub: loads a library base from a global variable and calls the library function at offset minus 468 of that base, returning its result to the caller.
+- `call_library_vector_474`: Library stub: loads a library base from a global variable and calls the library function at offset minus 474 of that base, returning its result to the caller.
+- `call_library_vector_552`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
+- `frag_movem_movea_jsr_rts`: Short code fragment that saves registers on the stack, then copies a fixed memory address to a6, then copies the memory at an offset from a7 to a0, then copies several registers to or from memory, then copies the memory at an offset from a7 to a1, then copies several registers to or from memory, then calls another routine, then restores saved registers from the stack, then returns.
+- `call_library_vector_36`: Library stub: loads a library base from a global variable and calls the library function at offset minus 36 of that base, returning its result to the caller.
+- `call_library_vector_198_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_204`: Library stub: loads a library base from a global variable and calls the library function at offset minus 204 of that base, returning its result to the caller.
+- `call_library_vector_210_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_216_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 216 of that base, returning its result to the caller.
+- `call_library_vector_222_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 222 of that base, returning its result to the caller.
+- `call_library_vector_228_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 228 of that base, returning its result to the caller.
+- `call_library_vector_234`: Library stub: loads a library base from a global variable and calls the library function at offset minus 234 of that base, returning its result to the caller.
+- `call_library_vector_270`: Library stub: loads a library base from a global variable and calls the library function at offset minus 270 of that base, returning its result to the caller.
+- `call_library_vector_306_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
+- `call_library_vector_342`: Library stub: loads a library base from a global variable and calls the library function at offset minus 342 of that base, returning its result to the caller.
+- `call_library_vector_348`: Library stub: loads a library base from a global variable and calls the library function at offset minus 348 of that base, returning its result to the caller.
+- `call_library_vector_354_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 354 of that base, returning its result to the caller.
+- `call_library_vector_360_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 360 of that base, returning its result to the caller.
+- `call_library_vector_390`: Library stub: loads a library base from a global variable and calls the library function at offset minus 390 of that base, returning its result to the caller.
+- `call_library_vector_402`: Library stub: loads a library base from a global variable and calls the library function at offset minus 402 of that base, returning its result to the caller.
+- `call_library_vector_456_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 456 of that base, returning its result to the caller.
+- `call_library_vector_462_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 462 of that base, returning its result to the caller.
+- `call_library_vector_540`: Library stub: loads a library base from a global variable and calls the library function at offset minus 540 of that base, returning its result to the caller.
+- `call_library_vector_564`: Library stub: loads a library base from a global variable and calls the library function at offset minus 564 of that base, returning its result to the caller.
+- `call_library_vector_570`: Library stub: loads a library base from a global variable and calls the library function at offset minus 570 of that base, returning its result to the caller.
+- `call_library_vector_576`: Library stub: loads a library base from a global variable and calls the library function at offset minus 576 of that base, returning its result to the caller.
+- `call_library_vector_66`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
+- `call_library_vector_72`: Library stub: loads a library base from a global variable and calls the library function at offset minus 72 of that base, returning its result to the caller.
+- `call_library_vector_78`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
+- `call_library_vector_198_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_204_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 204 of that base, returning its result to the caller.
+- `call_library_vector_270_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 270 of that base, returning its result to the caller.
+- `call_library_vector_282`: Library stub: loads a library base from a global variable and calls the library function at offset minus 282 of that base, returning its result to the caller.
+- `call_indirect_table_entry`: Calls one function through a pointer read from a global variable at offset -348 and returns, with no other operations.
+- `call_library_vector_402_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 402 of that base, returning its result to the caller.
+
+### Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:naval1.ovl
+
+- `frag_jmp_4`: Short code fragment that jumps to another point in the code.
+- `process_directory_entry`: Processes a directory entry by reading file information, constructing a path string, and updating global variables with file handle and path data.
+- `process_message_and_cleanup`: Processes a message by calling callback functions, updates linked list pointers, and performs cleanup operations including message reply and system calls.
+- `frag_lea_jsr_rts_2`: Short code fragment that loads the address of the memory at an offset from a4 into a0, then calls another routine, then loads the address of the memory at an offset from a4 into a0, then calls another routine, then returns.
+- `frag_lea_moveq_jsr_move_beq_rts_2`: Short code fragment that loads the address of a fixed memory address into a1, then loads 0 into d0, then calls another routine, then copies d0 to a fixed memory address, then branches if the last result was zero, then returns.
+- `parse_digit_string`: Parses a string of digits, converting them to an integer value through repeated multiplication and addition operations.
+- `frag_link_move_ext_tst_bpl_neg_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to d0, then sign-extends d0, then tests d0, then branches if the last result was not negative, then negates d0, then copies d0 to the memory at an offset from a5, then copies the memory at an offset from a5 to d0, then removes the stack frame held in a5, then returns.
+- `store_vertex_data`: Stores vertex data into a preallocated array by calculating offsets, copying word values, and updating counters.
+- `process_object_collision`: Processes object collision detection by iterating through objects, calculating distances, and calling rendering routines with computed values.
+- `find_collision_range`: Finds a collision range by comparing values against predefined ranges and returns an index based on matching conditions.
+- `calculate_position_values`: Processes coordinate data from a structure, performs arithmetic operations on position values, and calls a calculation routine with multiple parameters including coordinates and offsets.
+- `normalize_coordinate_range`: Validates and normalizes coordinate values, performs multiplication and division operations, and calls a processing routine with calculated parameters while updating boundary conditions.
+- `process_boundary_conditions`: Handles boundary condition checks for coordinate values, performs arithmetic operations on input parameters, and calls a processing routine with updated boundary values.
+- `clamp_coordinate_value`: Clamps a coordinate value between half of another value and a maximum limit, updating the original value based on comparison results.
+- `update_movement_parameters`: Updates movement parameters in a structure based on conditional checks, performs arithmetic operations on coordinates, and selects different processing paths based on parameter values.
+- `copy_structure_data`: Copies data from one structure to another, sets specific flags and values in the destination structure, and transfers coordinate information between memory locations.
+- `validate_collision_conditions`: Compares coordinate differences between two structures, performs subtraction operations with sign extension, and returns a flag indicating whether collision conditions are met.
+- `initialize_naval_object`: Initializes naval object data including coordinate values, flags, and structure offsets.
+- `copy_object_data`: Copies object coordinate and status data from a source structure to global variables, then processes a linked list by calling another routine based on bitmask conditions.
+- `frag_movea_adda_jmp`: Short code fragment that copies a fixed memory address to a0, then adds a1 to a0, then copies the memory at a0 to a1, then jumps to the address in a1.
+- `frag_movea_jmp`: Short code fragment that copies 20 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_2`: Short code fragment that copies 24 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_3`: Short code fragment that copies 28 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_4`: Short code fragment that copies 32 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_5`: Short code fragment that copies 36 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_6`: Short code fragment that copies 40 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_7`: Short code fragment that copies 44 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_8`: Short code fragment that copies 48 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_9`: Short code fragment that copies 52 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_10`: Short code fragment that copies 56 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_11`: Short code fragment that copies 60 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_12`: Short code fragment that copies 64 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_13`: Short code fragment that copies 68 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_14`: Short code fragment that copies 72 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_15`: Short code fragment that copies 76 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_16`: Short code fragment that copies 80 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_17`: Short code fragment that copies 84 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_18`: Short code fragment that copies 88 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_19`: Short code fragment that copies 92 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_20`: Short code fragment that copies 96 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_21`: Short code fragment that copies 100 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_22`: Short code fragment that copies 104 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_23`: Short code fragment that copies 108 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_24`: Short code fragment that copies 112 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_25`: Short code fragment that copies 116 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_26`: Short code fragment that copies 120 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_27`: Short code fragment that copies 124 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_28`: Short code fragment that copies 128 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_29`: Short code fragment that copies 132 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_30`: Short code fragment that copies 136 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_31`: Short code fragment that copies 140 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_32`: Short code fragment that copies 144 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_33`: Short code fragment that copies 148 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_34`: Short code fragment that copies 152 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_35`: Short code fragment that copies 156 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_36`: Short code fragment that copies 160 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_37`: Short code fragment that copies 164 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_38`: Short code fragment that copies 168 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_39`: Short code fragment that copies 172 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_40`: Short code fragment that copies 176 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_41`: Short code fragment that copies 180 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_42`: Short code fragment that copies 184 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_43`: Short code fragment that copies 188 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_44`: Short code fragment that copies 192 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_45`: Short code fragment that copies 196 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_46`: Short code fragment that copies 200 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_47`: Short code fragment that copies 212 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_48`: Short code fragment that copies 244 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_49`: Short code fragment that copies 248 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_50`: Short code fragment that copies 252 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_51`: Short code fragment that copies 256 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_52`: Short code fragment that copies 260 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_53`: Short code fragment that copies 264 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_54`: Short code fragment that copies 268 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_55`: Short code fragment that copies 272 to a1, then jumps to another point in the code.
+- `parse_command_string_2`: Parses a space, tab, or newline-delimited string into a table of pointers, supporting quoted segments by replacing the closing quote with a null terminator.
+- `copy_string_segment_2`: Copies a sequence of characters from a source to a destination, ensuring the result is null-terminated.
+- `traverse_callback_list_2`: Iterates through a linked list of structures and calls another routine if specific bitmask conditions are met within the structure, then calls another routine with a parameter.
+- `initialize_system_resources`: Initializes system resources by loading a library, setting up global variables, and calling library functions to configure system parameters while handling initialization errors.
+- `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
+- `execute_callback_chain_2`: Iterates through a list of pointers and executes a routine for each non-zero entry that meets a specific bitmask condition, then calls another routine with two parameters.
+- `frag_link_tst_beq_jsr_move_addq_moveq_u_2`: Short code fragment that creates a stack frame in a5, then tests a fixed memory address, then branches if the last result was zero, then calls another routine, then copies the memory at an offset from a5 to the stack, then calls another routine, then adds 4 to a7, then loads 0 into d0, then removes the stack frame held in a5, then returns.
+- `calculate_string_length_2`: Walks a null-terminated string to find its end and returns the number of characters before the terminator.
+- `handle_io_error_2`: Checks a bitmask status and attempts to process a string buffer, potentially calling an error routine and updating a global variable if an error occurs.
+- `update_pointer_offset`: Updates a pointer offset value, calls a routine to process the updated value, and stores results back into memory locations while checking for valid return values.
+- `update_offset_pointer`: Retrieves a value from a pointer offset, adds a constant to another value at an offset, and stores the result back into a memory location.
+- `initialize_and_process`: Sets up a stack frame, copies a value from memory to the stack, calls another routine, adjusts the stack pointer, stores a result in memory, tests the result, and branches based on the test outcome before cleaning up the stack frame and returning.
+- `frag_movea_move_unlk_rts_2`: Short code fragment that copies an address to a0, then copies a0 to d0, then removes the stack frame held in a5, then returns.
+- `clear_and_calculate`: Initializes multiple memory locations to zero, performs arithmetic operations on values from specific memory locations, calls several routines with computed values, processes results through bit manipulation, and returns a value based on conditional checks.
+- `frag_move_jsr_addq_moveq_movem_unlk_rts_2`: Short code fragment that copies d7 to the stack, then copies a4 to the stack, then calls another routine, then adds 8 to a7, then loads 0 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `traverse_and_clear_list_2`: Iterates through a linked list, processes each element by calling another routine, updates pointers in the list structure, and clears the list head after processing all elements.
+- `append_node_to_list_3`: Appends a node to the tail of a doubly linked list whose header holds the head and tail pointers, setting the node's forward link to empty and its back link to the old tail.
+- `multiply_32bit_words_2`: Multiplies two 32-bit values taken from the data registers using 16-bit partial products, adding the two cross terms to the low-word product.
+- `frag_tst_bpl_neg_bsr_rts`: Short code fragment that tests d0, then branches if the last result was not negative, then negates d0, then tests d1, then branches if the last result was not negative, then negates d1, then calls another routine, then negates d1, then returns.
+- `frag_bsr_neg_rts`: Short code fragment that calls another routine, then negates d0, then negates d1, then returns.
+- `frag_tst_bpl_neg_bsr_rts_2`: Short code fragment that tests d1, then branches if the last result was not negative, then negates d1, then calls another routine, then negates d0, then returns.
+- `normalize_fixed_point_divide_2`: The routine divides a 32-bit dividend in d0 by a 32-bit divisor in d1 using a normalized fixed-point method.
+- `frag_link_move_bsr_addq_unlk_rts_3`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to d0, then copies d0 to the stack, then copies the memory at an offset from a5 to the stack, then copies d0 to the memory at an offset from a5, then calls another routine, then adds 8 to a7, then removes the stack frame held in a5, then returns.
+- `frag_link_movem_move_tst_bgt_moveq_unlk`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then copies the memory at an offset from a5 to d7, then tests d7, then branches if the comparison was greater, then loads 255 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `update_linked_list`: Validates an input value against a threshold, performs bit shifting operations on the validated value, updates a linked list structure by modifying pointers and values at specific offsets, and returns a status code based on comparison results.
+- `update_linked_list_node_2`: Updates a linked list node by adding the value from d7 to the word at offset 4 of the structure pointed to by a4, and if the pointer at a4 matches d6, updates the pointer at a4 with the value from offset 4 of the structure pointed to by d6.
+- `frag_cmpa_bcc_sub_moveq_movem_unlk_rts`: Short code fragment that compares a2 with the memory at an offset from a5, then branches if the carry flag is clear, then subtracts d7 from a fixed memory address, then loads 255 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `compare_and_update`: Compares two address values, branches if they don't match, tests a memory location for zero value, branches if the test passes, compares values from memory and a register, and updates a global variable before returning.
+- `update_linked_list_node_3`: Adds a value from a register to a 32-bit word at offset 4 of a structure, and if a pointer matches a specified value, updates the pointer with data from another structure.
+- `frag_movea_move_bra`: Short code fragment that copies a4 to a3, then copies the memory at an offset from a5 to the memory at an offset from a5, then copies the memory at a4 to a4, then jumps to another point in the code.
+- `frag_move_suba_movem_unlk_rts`: Short code fragment that copies a2 to the memory at a3, then subtracts a0 from a0, then copies a0 to the memory at a2, then copies d7 to the memory at an offset from a2, then copies a0 to d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `check_bitmask_status_2`: Calls a library function with a value of 3072 and returns 0 if the result does not have bits 13 or 14 set.
+- `frag_bsr_rts_2`: Short code fragment that calls another routine, then returns.
+- `call_open_2`: Library stub: loads its arguments and the dos library base, calls Open and returns its result to the caller.
+- `call_close_2`: Library stub: loads its arguments and the dos library base, calls Close and returns its result to the caller.
+- `call_write_2`: Library stub: loads its arguments and the dos library base, calls Write and returns its result to the caller.
+- `call_input_2`: Library stub: loads its arguments and the dos library base, calls Input and returns its result to the caller.
+- `call_output_2`: Library stub: loads its arguments and the dos library base, calls Output and returns its result to the caller.
+- `call_io_err_2`: Library stub: loads its arguments and the dos library base, calls IoErr and returns its result to the caller.
+- `call_library_vector_198_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_294_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_library_vector_306_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
+- `call_library_vector_552_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
+- `call_indirect_table_entry_2`: Calls one function through a pointer read from a global variable at offset -348 and returns, with no other operations.
+
+### Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:armee.ovl
+
+- `frag_jmp_5`: Short code fragment that jumps to another point in the code.
+- `process_message_data`: Processes message data by copying strings from input buffers, manipulating memory pointers, and preparing structured output data in global variables.
+- `process_message_queue_2`: Loads a function pointer from memory and calls it, executes multiple library routines with different parameters, processes message queue entries by calling library functions, handles conditional execution based on memory values, and returns a value after cleanup operations.
+- `frag_lea_jsr_rts_3`: Short code fragment that loads the address of the memory at an offset from a4 into a0, then calls another routine, then loads the address of the memory at an offset from a4 into a0, then calls another routine, then returns.
+- `frag_lea_moveq_jsr_move_beq_rts_3`: Short code fragment that loads the address of a fixed memory address into a1, then loads 0 into d0, then calls another routine, then copies d0 to a fixed memory address, then branches if the last result was zero, then returns.
+- `parse_decimal_string`: Reads characters from a string pointer, converts decimal digits to an integer value, and returns the accumulated result.
+- `process_collision_detection`: Processes collision detection by calculating distances between points, calling a geometry routine with coordinate data, and handling conditional logic based on list element existence.
+- `handle_sprite_rendering`: Handles sprite rendering by performing arithmetic operations on coordinates, calling a graphics routine with calculated values, and managing linked list traversal for multiple sprite elements.
+- `draw_line_segments`: Draws line segments by calling a graphics routine with various parameters, handling conditional logic based on input flags, and performing arithmetic operations to calculate coordinates.
+- `initialize_armee_data`: Initializes armee data structures by setting up coordinates and state variables, then performs iterative updates to position and orientation based on movement calculations and conditional logic.
+- `update_armee_data`: Sets up a stack frame, loads data from a structure into global variables, initializes a counter variable, loops through a table of values, updates global variables with data from the structure, and calls library routines to process data.
+- `frag_movea_adda_jmp_2`: Short code fragment that copies a fixed memory address to a0, then adds a1 to a0, then copies the memory at a0 to a1, then jumps to the address in a1.
+- `frag_movea_jmp_56`: Short code fragment that copies 20 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_57`: Short code fragment that copies 24 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_58`: Short code fragment that copies 28 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_59`: Short code fragment that copies 32 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_60`: Short code fragment that copies 36 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_61`: Short code fragment that copies 40 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_62`: Short code fragment that copies 44 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_63`: Short code fragment that copies 48 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_64`: Short code fragment that copies 52 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_65`: Short code fragment that copies 56 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_66`: Short code fragment that copies 60 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_67`: Short code fragment that copies 64 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_68`: Short code fragment that copies 68 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_69`: Short code fragment that copies 72 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_70`: Short code fragment that copies 76 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_71`: Short code fragment that copies 80 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_72`: Short code fragment that copies 84 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_73`: Short code fragment that copies 88 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_74`: Short code fragment that copies 92 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_75`: Short code fragment that copies 96 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_76`: Short code fragment that copies 100 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_77`: Short code fragment that copies 104 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_78`: Short code fragment that copies 108 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_79`: Short code fragment that copies 112 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_80`: Short code fragment that copies 116 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_81`: Short code fragment that copies 120 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_82`: Short code fragment that copies 124 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_83`: Short code fragment that copies 128 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_84`: Short code fragment that copies 132 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_85`: Short code fragment that copies 136 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_86`: Short code fragment that copies 140 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_87`: Short code fragment that copies 144 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_88`: Short code fragment that copies 148 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_89`: Short code fragment that copies 152 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_90`: Short code fragment that copies 156 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_91`: Short code fragment that copies 160 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_92`: Short code fragment that copies 164 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_93`: Short code fragment that copies 168 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_94`: Short code fragment that copies 172 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_95`: Short code fragment that copies 176 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_96`: Short code fragment that copies 180 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_97`: Short code fragment that copies 184 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_98`: Short code fragment that copies 188 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_99`: Short code fragment that copies 192 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_100`: Short code fragment that copies 208 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_101`: Short code fragment that copies 212 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_102`: Short code fragment that copies 244 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_103`: Short code fragment that copies 248 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_104`: Short code fragment that copies 252 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_105`: Short code fragment that copies 256 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_106`: Short code fragment that copies 260 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_107`: Short code fragment that copies 264 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_108`: Short code fragment that copies 268 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_109`: Short code fragment that copies 272 to a1, then jumps to another point in the code.
+- `parse_token_string`: Reads a string and splits it into tokens separated by spaces, tabs, or newlines, storing pointers to each token in a global table.
+- `copy_string_segment_3`: Copies characters from a source string to a destination buffer, ensuring null termination, and updates pointers while decrementing a counter until the specified length is reached or a null terminator is encountered.
+- `traverse_callback_list_3`: Iterates through a linked list of structures, checking bitmask conditions at offset 27 of each structure, and calls another routine with calculated parameters when conditions are met.
+- `check_and_set_flag`: Tests a global variable and branches if zero, otherwise clears a different global variable.
+- `return_constant_3`: Returns the constant an address in d0 to the caller without any other effect.
+- `process_bitmask_entries`: Iterates through a table of entries, skipping zero entries and those with bit 2 set, then calls another routine with data from each remaining entry.
+- `check_and_process`: Creates a stack frame, tests a fixed memory address for zero, branches if the result was zero, then calls another routine and copies data from a5 offset to the stack before returning zero.
+- `calculate_string_length_3`: Walks a null-terminated string to find its end and returns the number of characters before the terminator.
+- `handle_io_operation`: Checks a bitmask status and attempts to process a string buffer, potentially calling an error routine and updating a global variable if an error occurs, then returns the result.
+- `allocate_and_initialize_object`: Allocates memory for an object by calling a library function, stores the result in a global variable, and performs conditional initialization based on the allocation success.
+- `update_offset_pointer_2`: Retrieves a value from a pointer offset, adds a constant to another value at an offset, and stores the result back into a memory location.
+- `load_and_process_object`: Loads a value from a stack location, calls another routine with that value, stores the result back to the stack, and returns the loaded value if it's not zero, otherwise returns immediately.
+- `frag_movea_move_unlk_rts_3`: Short code fragment that copies an address to a0, then copies a0 to d0, then removes the stack frame held in a5, then returns.
+- `initialize_and_calculate`: Initializes multiple global variables to zero, then performs calculations involving global values and calls other routines with computed parameters, returning -1 if a condition is met or if a called routine returns zero.
+- `frag_move_jsr_addq_moveq_movem_unlk_rts_3`: Short code fragment that copies d7 to the stack, then copies a4 to the stack, then calls another routine, then adds 8 to a7, then loads 0 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `traverse_and_clear_list_3`: Iterates through a linked list, calling another routine for each element, and clears the list head by setting it to zero after processing all elements.
+- `append_node_to_list_4`: Appends a node to the tail of a doubly linked list, updating forward and backward links, and handles cases where the list was previously empty by making the new node both head and tail.
+- `multiply_32bit_words_3`: Multiplies two 32-bit values taken from the data registers using 16-bit partial products, adding the two cross terms to the low-word product.
+- `frag_tst_bpl_neg_bsr_rts_3`: Short code fragment that tests d0, then branches if the last result was not negative, then negates d0, then tests d1, then branches if the last result was not negative, then negates d1, then calls another routine, then negates d1, then returns.
+- `frag_bsr_neg_rts_2`: Short code fragment that calls another routine, then negates d0, then negates d1, then returns.
+- `frag_tst_bpl_neg_bsr_rts_4`: Short code fragment that tests d1, then branches if the last result was not negative, then negates d1, then calls another routine, then negates d0, then returns.
+- `compute_reciprocal`: Performs fixed-point arithmetic to calculate a reciprocal value, handling bit shifting and division operations with multiple conditional branches based on input values.
+- `calculate_reciprocal_fixed_point`: Performs a complex calculation involving bit-shifting and division to compute a reciprocal or a related fixed-point value based on input registers.
+- `copy_and_execute_2`: Creates a stack frame, copies memory from an offset in a5 to d0, then copies d0 to the stack and another memory location, then calls another routine with parameters.
+- `validate_and_update`: Creates a stack frame, saves registers, loads a value from a5 offset, tests it for positive value, branches if greater than zero, loads -1 into d0, restores registers, and returns.
+- `update_memory_pointer`: Validates a size parameter against a minimum value, aligns it to word boundaries, updates a global counter, and manages linked list nodes by updating pointers and values based on comparisons between memory addresses.
+- `update_pointer_value`: Compares a pointer with memory at an offset from another address, updates a target location with data from the first pointer if they match, and returns zero.
+- `frag_cmpa_bcc_sub_moveq_movem_unlk_rts_2`: Short code fragment that compares a2 with the memory at an offset from a5, then branches if the carry flag is clear, then subtracts d7 from a fixed memory address, then loads 255 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `validate_and_adjust`: Compares two memory addresses, returns immediately if they don't match, otherwise tests a value at a pointer location and returns early if the test fails or if a comparison with another value fails.
+- `adjust_linked_list_node`: Adds a value to a word at offset 4 of a structure pointed to by a4, then conditionally updates the pointer at a4 with data from another structure if pointers match.
+- `frag_movea_move_bra_2`: Short code fragment that copies a4 to a3, then copies the memory at an offset from a5 to the memory at an offset from a5, then copies the memory at a4 to a4, then jumps to another point in the code.
+- `frag_move_suba_movem_unlk_rts_2`: Short code fragment that copies a2 to the memory at a3, then subtracts a0 from a0, then copies a0 to the memory at a2, then copies d7 to the memory at an offset from a2, then copies a0 to d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `check_bitmask_status_3`: Calls a library function with a constant value of 3072, masks the result with 12288, stores it in a local stack location, returns zero if the masked result is zero, otherwise checks a global pointer and calls routines based on its value before returning the masked result.
+- `frag_bsr_rts_3`: Short code fragment that calls another routine, then returns.
+- `call_open_3`: Library stub: loads its arguments and the dos library base, calls Open and returns its result to the caller.
+- `call_close_3`: Library stub: loads its arguments and the dos library base, calls Close and returns its result to the caller.
+- `call_write_3`: Library stub: loads its arguments and the dos library base, calls Write and returns its result to the caller.
+- `call_input_3`: Library stub: loads its arguments and the dos library base, calls Input and returns its result to the caller.
+- `call_output_3`: Library stub: loads its arguments and the dos library base, calls Output and returns its result to the caller.
+- `call_io_err_3`: Library stub: loads its arguments and the dos library base, calls IoErr and returns its result to the caller.
+- `call_library_vector_198_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_294_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_library_vector_306_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
+- `call_library_vector_552_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
+- `call_library_function_4`: Saves registers, loads library base address from a global variable, passes parameters through the stack, calls a library function, and restores registers before returning.
+
+### Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:city.ovl
+
+- `frag_jmp_6`: Short code fragment that jumps to another point in the code.
+- `process_directory_entry_4`: Processes a directory entry by reading file data into a buffer and updating global variables with file information, then performs cleanup operations on message queues.
+- `process_message_list`: Calls multiple library functions to handle message processing, including Forbid and ReplyMsg operations, iterates through several global pointers calling library functions for each, and returns a value from the stack after restoring registers.
+- `invoke_two_functions`: Loads addresses of memory at an offset from a4 into a0, calls two different library functions using those addresses, then returns.
+- `frag_lea_moveq_jsr_move_beq_rts_4`: Short code fragment that loads the address of a fixed memory address into a1, then loads 0 into d0, then calls another routine, then copies d0 to a fixed memory address, then branches if the last result was zero, then returns.
+- `parse_decimal_string_2`: Parses characters from a string starting at a memory location, converts valid digit characters to numeric values, accumulates them into a result, and returns the final accumulated value when the end of string is reached.
+- `format_fixed_point_number`: Converts a fixed-point number into a decimal string representation by repeatedly dividing by powers of ten, stores digits in a buffer, and handles zero values and trailing zeros appropriately.
+- `process_frame_data`: Creates a stack frame, copies data from a structure to local storage, processes coordinates through multiple calculations including shifts and additions, and calls several library functions with computed parameters.
+- `calculate_coordinate_adjustment`: Calculates coordinate adjustments by calling a library function, updates values in the stack frame based on the result, and performs arithmetic operations on stored coordinates before calling another library function.
+- `compute_position_offset`: Computes position offsets by calling a library function, updates stored values in the stack frame, performs arithmetic operations on coordinates, and calls another library function with calculated parameters.
+- `compute_and_format_position`: Formats position coordinates into a string using another routine, then calls a routine to compute position offsets with the formatted string and coordinate values before returning.
+- `process_coordinate_data`: Processes multiple sets of coordinate parameters by calling a library function with varying values, updates stack frame data based on calculation results, and performs arithmetic operations on values from global variables before making additional calls.
+- `execute_three_calls`: Calls three different library functions with varying parameters, processes results from the first call, and returns after completing all three invocations.
+- `iterate_and_accumulate`: Initializes several values in a stack frame, performs iterative calculations involving multiplication and addition, calls a library function with accumulated parameters, and updates stored values based on the result.
+- `update_position_and_call`: Updates position coordinates by adding constants to x and y values, increments a counter at offset 18 of the structure in a5, performs bitwise operations on the counter value, and calls another routine with modified coordinate parameters.
+- `update_timer_and_position`: Increments a timer value stored at offset 0 of a global variable, updates position coordinates in a structure, and performs arithmetic operations on these coordinates before returning.
+- `process_city_data`: Processes city-related data by updating coordinates, managing timers, and handling position adjustments based on calculated values.
+- `process_city_coordinates`: Processes city-related coordinate data by calling multiple routines with various parameters including position values, timer data, and global variables, then updates position coordinates based on comparisons.
+- `handle_city_rendering`: Handles city rendering operations by processing coordinate data, calling routines with position parameters, and updating visual state based on conditional checks of structure flags.
+- `process_city_data_2`: Processes city-related coordinate data and updates position values in a local structure, including handling timer increments and coordinate adjustments based on multiple conditional checks.
+- `update_tile_flags`: Processes a grid of tiles to set flag bits based on neighboring tile states, storing the results back into the tile data structure.
+- `adjust_coordinate`: Adjusts coordinate values based on table lookups and performs arithmetic operations before calling another routine with the results.
+- `compute_movement_vector`: Calculates movement coordinates based on direction and grid position, then calls another routine with computed values.
+- `compute_alternate_vector`: Computes alternative movement coordinates using different directional calculations, then calls another routine with the results.
+- `process_city_grid_2`: Processes city grid coordinates by iterating through a 5x5 grid, adjusting position values based on table lookups, and calling another routine for each grid cell.
+- `frag_ori_andi_bra`: Short code fragment that merges 24576 into d0, then masks the memory just below a6 (moving a6 down) with 32, then jumps to another point in the code.
+- `update_city_coordinates_2`: Adjusts city grid coordinates based on global values, updates position data in a local structure, and processes grid elements through a loop.
+- `load_city_data`: Loads city grid coordinates from a global variable, adjusts them by two, and passes the adjusted value along with other parameters to another routine for processing.
+- `update_city_coordinates`: Updates city grid coordinates by iterating through a 5x5 grid, adjusting position values based on table lookups, and calling another routine with calculated parameters.
+- `process_city_grid`: Processes city grid coordinates by iterating through a 5x5 grid, adjusting position values based on table lookups, and calling another routine with computed coordinates.
+- `check_tile_collision`: Checks if a specific bit in a tile's data structure matches a given value and returns a boolean result.
+- `toggle_animation_flag`: Toggles a flag in a data structure and increments a counter, then checks if the counter reaches zero to trigger a conditional jump based on a lookup table.
+- `initialize_object_data`: Initializes object parameters including position, size, and timers, then searches for valid grid positions to place the object.
+- `initialize_grid_position`: Initializes grid-related parameters and searches for a valid cell location by calling a random number generator routine until an empty cell is found.
+- `update_movement_state`: Updates movement state based on collision checks and direction flags, storing results in a structure pointed to by a5.
+- `populate_object_grid`: Fills a grid structure with object data based on tile conditions, updating counters and storing position information.
+- `initialize_city_data`: Initializes city-related data structure fields including timers, flags, and coordinate values.
+- `initialize_city_data_2`: Initializes city-related data structure fields including timers, flags, and coordinate values.
+- `frag_movea_adda_jmp_3`: Short code fragment that copies a fixed memory address to a0, then adds a1 to a0, then copies the memory at a0 to a1, then jumps to the address in a1.
+- `frag_movea_jmp_110`: Short code fragment that copies 20 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_111`: Short code fragment that copies 24 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_112`: Short code fragment that copies 28 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_113`: Short code fragment that copies 32 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_114`: Short code fragment that copies 36 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_115`: Short code fragment that copies 40 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_116`: Short code fragment that copies 44 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_117`: Short code fragment that copies 48 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_118`: Short code fragment that copies 52 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_119`: Short code fragment that copies 56 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_120`: Short code fragment that copies 60 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_121`: Short code fragment that copies 64 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_122`: Short code fragment that copies 68 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_123`: Short code fragment that copies 72 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_124`: Short code fragment that copies 76 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_125`: Short code fragment that copies 80 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_126`: Short code fragment that copies 84 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_127`: Short code fragment that copies 88 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_128`: Short code fragment that copies 92 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_129`: Short code fragment that copies 96 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_130`: Short code fragment that copies 100 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_131`: Short code fragment that copies 104 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_132`: Short code fragment that copies 108 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_133`: Short code fragment that copies 112 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_134`: Short code fragment that copies 116 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_135`: Short code fragment that copies 120 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_136`: Short code fragment that copies 124 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_137`: Short code fragment that copies 128 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_138`: Short code fragment that copies 132 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_139`: Short code fragment that copies 136 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_140`: Short code fragment that copies 140 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_141`: Short code fragment that copies 144 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_142`: Short code fragment that copies 148 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_143`: Short code fragment that copies 152 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_144`: Short code fragment that copies 156 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_145`: Short code fragment that copies 160 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_146`: Short code fragment that copies 164 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_147`: Short code fragment that copies 168 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_148`: Short code fragment that copies 172 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_149`: Short code fragment that copies 176 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_150`: Short code fragment that copies 180 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_151`: Short code fragment that copies 184 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_152`: Short code fragment that copies 188 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_153`: Short code fragment that copies 192 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_154`: Short code fragment that copies 196 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_155`: Short code fragment that copies 200 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_156`: Short code fragment that copies 204 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_157`: Short code fragment that copies 208 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_158`: Short code fragment that copies 212 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_159`: Short code fragment that copies 244 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_160`: Short code fragment that copies 248 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_161`: Short code fragment that copies 252 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_162`: Short code fragment that copies 256 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_163`: Short code fragment that copies 260 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_164`: Short code fragment that copies 264 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_165`: Short code fragment that copies 268 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_166`: Short code fragment that copies 272 to a1, then jumps to another point in the code.
+- `parse_token_string_2`: Reads a string, splits it into tokens separated by spaces, tabs, or newlines, and stores pointers to each token in a global table.
+- `copy_string_segment_4`: Copies characters from a source buffer to a destination, ensuring null termination of the result string.
+- `process_callback_entry`: Checks conditions in a structure, calculates a difference, and calls another routine with the difference as a parameter when the conditions are met.
+- `initialize_global_variable`: Checks if a global variable is zero, calls another routine if so, then stores the result in the global variable and copies another global variable's value to a third global variable.
+- `return_constant_4`: Returns the constant an address in d0 to the caller without any other effect.
+- `execute_callback_chain_3`: Iterates through a list of pointers starting at a calculated address, tests each entry for zero and specific bit condition, calls another routine for qualifying entries, then calls a final routine with two parameters from the stack frame.
+- `frag_link_tst_beq_jsr_move_addq_moveq_u_3`: Creates a stack frame in a5, tests a fixed memory address, branches if the result was zero, calls another routine, copies memory from an offset of a5 to the stack, calls another routine, adds 4 to a7, loads zero into d0, removes the stack frame held in a5, and returns.
+- `frag_movea_cmpi_bne_subq_suba_move_rts`: Short code fragment that copies the memory at an offset from a7 to a0, then compares the memory at a0 (advancing a0) with 0, then branches if the last result was not zero, then subtracts 1 from a0, then subtracts the memory at an offset from a7 from a0, then copies a0 to d0, then returns.
+- `process_io_buffer`: Checks a global condition, clears a buffer pointer, calls an I/O routine with three arguments, and updates error state if the result equals -1.
+- `update_linked_list_tail_2`: Creates a new list node by adding a constant to a value at an offset, clears memory for the node, calls a library function to allocate memory, adds 8 to the stack pointer, stores the result in memory, tests the result, and branches if not zero.
+- `update_linked_list_tail`: Updates a linked list tail pointer by adding a constant to a value at an offset, appends a node to the list, and sets the list head if it was empty.
+- `update_linked_list_tail_3`: Creates a new list node by copying a value from the stack frame, calls another routine to process it, stores the result back to the stack frame, and returns the processed value.
+- `copy_negative_one`: Copies the value an address from memory to register a0, then copies a0 to register d0, removes the stack frame held in a5, and returns.
+- `initialize_global_variables_2`: Initializes multiple global variables to zero, performs arithmetic operations on values from memory, calls division routines, and handles list processing based on conditional checks before returning.
+- `frag_move_jsr_addq_moveq_movem_unlk_rts_4`: Short code fragment that copies d7 to the stack, then copies a4 to the stack, then calls another routine, then adds 8 to a7, then loads 0 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `traverse_and_clear_list_4`: Iterates through a linked list starting at a global variable, calling another routine for each element, then clears the list head pointers.
+- `append_node_to_list_5`: Appends a node to the tail of a doubly linked list, setting the node's forward link to empty and its back link to the old tail, and updates the list head if the list was empty.
+- `divide_32bit_with_remainder`: Performs 32-bit division using normalized 16-bit partial divisions and returns the quotient and remainder packed into a 64-bit result.
+- `frag_tst_bpl_neg_bsr_rts_5`: Short code fragment that tests d0, then branches if the last result was not negative, then negates d0, then tests d1, then branches if the last result was not negative, then negates d1, then calls another routine, then negates d1, then returns.
+- `frag_bsr_neg_rts_3`: Short code fragment that calls another routine, then negates d0, then negates d1, then returns.
+- `frag_tst_bpl_neg_bsr_rts_6`: Short code fragment that tests d1, then branches if the last result was not negative, then negates d1, then calls another routine, then negates d0, then returns.
+- `normalize_fixed_point_divide_3`: Divides a 32-bit dividend by a 32-bit divisor using a normalized fixed-point method, returning a 64-bit result with quotient in the high 32 bits and remainder in the low 32 bits.
+- `process_stack_parameters`: Copies values from the stack frame to registers, passes them as parameters to another routine, and returns the result of that routine call.
+- `check_and_return`: Loads a value from a global variable at offset 12 of a5, tests if it is greater than zero, and if so, branches to another routine; otherwise it loads -1 into d0 and returns.
+- `manage_memory_allocation`: Aligns a value to a 4-byte boundary, adds it to a global variable, traverses a linked list to find an appropriate position for insertion, and updates pointers accordingly.
+- `compare_and_copy_structure`: Compares a register with a memory location, copies data from one structure to another if they match, updates values based on register contents, and returns.
+- `frag_cmpa_bcc_sub_moveq_movem_unlk_rts_3`: Short code fragment that compares a2 with the memory at an offset from a5, then branches if the carry flag is clear, then subtracts d7 from a fixed memory address, then loads 255 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `validate_pointer_and_update`: Compares a register with a memory location, checks if a pointer is zero, compares values, and updates a global variable if conditions are met.
+- `update_linked_list_node_4`: Adds a value from a register to the word at offset 4 of a structure, and if a pointer matches a register value, updates the pointer with data from another structure.
+- `frag_movea_move_bra_3`: Short code fragment that copies a4 to a3, then copies the memory at an offset from a5 to the memory at an offset from a5, then copies the memory at a4 to a4, then jumps to another point in the code.
+- `frag_move_suba_movem_unlk_rts_3`: Short code fragment that copies a2 to the memory at a3, then subtracts a0 from a0, then copies a0 to the memory at a2, then copies d7 to the memory at an offset from a2, then copies a0 to d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `check_library_status`: Calls a library function with a specific value, checks if certain bits are set in the result, and if so, calls another routine and performs additional operations before returning.
+- `frag_bsr_rts_4`: Short code fragment that calls another routine, then returns.
+- `call_open_4`: Library stub: loads its arguments and the dos library base, calls Open and returns its result to the caller.
+- `call_close_4`: Library stub: loads its arguments and the dos library base, calls Close and returns its result to the caller.
+- `call_write_4`: Library stub: loads its arguments and the dos library base, calls Write and returns its result to the caller.
+- `call_input_4`: Library stub: loads its arguments and the dos library base, calls Input and returns its result to the caller.
+- `call_output_4`: Library stub: loads its arguments and the dos library base, calls Output and returns its result to the caller.
+- `call_io_err_4`: Library stub: loads its arguments and the dos library base, calls IoErr and returns its result to the caller.
+- `call_library_vector_198_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_294_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_library_vector_306_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
+- `call_library_vector_552_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
+- `call_global_library_function`: Saves registers on the stack, loads a library base from a global variable, calls a library function through that base, restores registers, and returns.
+
+### Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:defend.ovl
+
+- `frag_jmp_7`: Short code fragment that jumps to another point in the code.
+- `process_directory_entry_2`: Processes a directory entry by reading file data into a buffer, performing string operations, and setting up memory structures for further processing.
+- `clear_message_queues`: Traverses multiple linked lists, calls routines for each element, and performs system calls to clear message queues and release resources.
+- `load_and_call`: Loads a memory address at offset 92 from register a4 into a0, then calls a routine, loads the same address again into a0, then calls another routine before returning.
+- `frag_lea_moveq_jsr_move_beq_rts_5`: Short code fragment that loads the address of a fixed memory address into a1, then loads 0 into d0, then calls another routine, then copies d0 to a fixed memory address, then branches if the last result was zero, then returns.
+- `parse_decimal_string_3`: Parses a decimal string character by character, converts digits to numbers, accumulates the result, and returns the final accumulated value.
+- `store_structure_elements`: Reads a counter from memory, increments it, extends it to 32 bits, calculates an offset, loads a structure address, and stores four word-sized values from the stack frame into that structure.
+- `process_target_selection`: Selects the closest target from a table of objects based on distance criteria, updates target properties, and calls a processing routine with calculated coordinates.
+- `calculate_position_delta`: Calculates position differences between two structures and passes these values to another routine for further processing.
+- `compare_and_update_state`: Compares state values from two structures, performs conditional updates on their properties, and returns a status code based on the comparison results.
+- `compute_distance_vector`: Calculates distance components between two points using data from a table, then passes these values to another routine for processing.
+- `setup_sound_effect`: Configures parameters for a sound effect by setting up multiple values on the stack before calling a sound routine, then cleans up the stack and returns.
+- `frag_moveq_move_jsr_lea_rts`: Short code fragment that loads 63 into d0, then copies d0 to the stack, then loads 1 into d1, then copies d1 to the stack (2 times in a row), then copies 10000 to the stack, then copies d1 to the stack, then calls another routine, then loads the address of the memory at an offset from a7 into a7, then returns.
+- `push_sound_args`: Pushes several sound system parameters onto the stack before calling the audio routine, including a volume value, channel setting, and other configuration data.
+- `configure_audio_settings`: Sets up audio configuration parameters including volume, frequency, and channel settings, then calls the sound system to play a sound effect.
+- `render_visual_effects`: Renders visual effects by calling a graphics routine with specific parameters, handling both primary and secondary effect rendering based on input values.
+- `initialize_defense_system`: Sets up internal state variables for defense mechanics, initializes arrays of short values, and configures position tracking data based on input parameters.
+- `draw_screen_elements`: Draws screen elements using a graphics routine with specific parameters, handling both primary and secondary rendering operations based on input values.
+- `initialize_defense_system_2`: Sets up internal state variables for defensive operations, initializes arrays of structure elements, and configures sound effect parameters based on input coordinates.
+- `copy_structure_data_2`: Copies data from a source structure to global variables, updates counters in the structure, and calls a routine with calculated parameters when a condition is met.
+- `frag_movea_adda_jmp_4`: Short code fragment that copies a fixed memory address to a0, then adds a1 to a0, then copies the memory at a0 to a1, then jumps to the address in a1.
+- `frag_movea_jmp_167`: Short code fragment that copies 20 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_168`: Short code fragment that copies 24 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_169`: Short code fragment that copies 28 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_170`: Short code fragment that copies 32 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_171`: Short code fragment that copies 36 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_172`: Short code fragment that copies 40 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_173`: Short code fragment that copies 44 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_174`: Short code fragment that copies 48 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_175`: Short code fragment that copies 52 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_176`: Short code fragment that copies 56 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_177`: Short code fragment that copies 60 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_178`: Short code fragment that copies 64 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_179`: Short code fragment that copies 68 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_180`: Short code fragment that copies 72 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_181`: Short code fragment that copies 76 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_182`: Short code fragment that copies 80 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_183`: Short code fragment that copies 84 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_184`: Short code fragment that copies 88 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_185`: Short code fragment that copies 92 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_186`: Short code fragment that copies 96 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_187`: Short code fragment that copies 100 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_188`: Short code fragment that copies 104 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_189`: Short code fragment that copies 108 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_190`: Short code fragment that copies 112 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_191`: Short code fragment that copies 116 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_192`: Short code fragment that copies 120 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_193`: Short code fragment that copies 124 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_194`: Short code fragment that copies 128 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_195`: Short code fragment that copies 132 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_196`: Short code fragment that copies 136 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_197`: Short code fragment that copies 140 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_198`: Short code fragment that copies 144 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_199`: Short code fragment that copies 148 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_200`: Short code fragment that copies 152 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_201`: Short code fragment that copies 156 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_202`: Short code fragment that copies 160 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_203`: Short code fragment that copies 164 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_204`: Short code fragment that copies 168 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_205`: Short code fragment that copies 172 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_206`: Short code fragment that copies 176 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_207`: Short code fragment that copies 180 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_208`: Short code fragment that copies 184 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_209`: Short code fragment that copies 188 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_210`: Short code fragment that copies 192 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_211`: Short code fragment that copies 208 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_212`: Short code fragment that copies 212 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_213`: Short code fragment that copies 244 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_214`: Short code fragment that copies 248 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_215`: Short code fragment that copies 252 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_216`: Short code fragment that copies 256 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_217`: Short code fragment that copies 260 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_218`: Short code fragment that copies 264 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_219`: Short code fragment that copies 268 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_220`: Short code fragment that copies 272 to a1, then jumps to another point in the code.
+- `parse_token_string_3`: Reads a string from memory, splits it into tokens separated by spaces, tabs, or newlines, and stores pointers to each token in a global array.
+- `copy_string_segment_5`: Copies characters from a source buffer to a destination buffer, advancing both pointers until reaching a null terminator or specified count, then null-terminates the result.
+- `process_active_entries`: Iterates through a linked list of structures, tests specific bit conditions in each structure, and calls a routine with calculated parameters when conditions are met.
+- `initialize_global_variable_2`: Initializes a global variable to zero if it is not already set, then copies another global variable's value to a different global variable before calling a library function with several parameters and returning its result.
+- `return_constant_5`: Returns the constant an address in d0 to the caller without any other effect.
+- `execute_callback_chain_2_2`: Iterates through a second list of pointers starting at a calculated address, tests each entry for zero and specific bit condition, calls another routine for qualifying entries, then calls a final routine with two parameters from the stack frame.
+- `frag_link_tst_beq_jsr_move_addq_moveq_u_4`: Creates a stack frame in a5, tests a fixed memory address, branches if the result was zero, calls another routine, copies memory from an offset of a5 to the stack, calls another routine, adds 4 to a7, loads zero into d0, removes the stack frame held in a5, and returns.
+- `frag_movea_cmpi_bne_subq_suba_move_rts_2`: Short code fragment that copies the memory at an offset from a7 to a0, then compares the memory at a0 (advancing a0) with 0, then branches if the last result was not zero, then subtracts 1 from a0, then subtracts the memory at an offset from a7 from a0, then copies a0 to d0, then returns.
+- `process_io_operation`: Checks a global condition, calls an I/O routine with three parameters, clears a global variable if the call succeeds, and updates another global variable with the result of a second I/O call if the first call fails.
+- `update_list_node_2`: Creates a new list node by adding a constant to a value at an offset, clears memory for the node, calls a library function to allocate memory, adds 8 to the stack pointer, stores the result in memory, tests the result, and branches if not zero.
+- `update_list_node`: Updates a linked list node by adding a constant to a value at an offset, stores the result back into memory, appends the node to a list, and updates the list's head pointer if needed.
+- `update_list_node_3`: Copies a value from the stack frame, calls another routine to process it, stores the result back to the stack frame, and returns the processed value.
+- `copy_negative_one_2`: Copies the value an address to address register a0, then copies a0 to data register d0, removes the stack frame held in a5, and returns.
+- `clear_and_initialize`: Clears multiple global variables and performs arithmetic operations on values from a structure, then calls another routine with computed results.
+- `frag_move_jsr_addq_moveq_movem_unlk_rts_5`: Short code fragment that copies d7 to the stack, then copies a4 to the stack, then calls another routine, then adds 8 to a7, then loads 0 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `traverse_and_clear_list_5`: Traverses a linked list starting at a global variable, calls another routine for each element, and then clears both the head and tail pointers of the list.
+- `append_node_to_list_6`: Appends a data structure to the end of a linked list by updating forward and backward links, and adjusts the list header's tail pointer to reference the new node.
+- `divide_32bit_with_remainder_2`: Performs 32-bit division using normalized 16-bit partial divisions and returns the quotient and remainder packed into a 64-bit result.
+- `frag_tst_bpl_neg_bsr_rts_7`: Short code fragment that tests d0, then branches if the last result was not negative, then negates d0, then tests d1, then branches if the last result was not negative, then negates d1, then calls another routine, then negates d1, then returns.
+- `frag_bsr_neg_rts_4`: Short code fragment that calls another routine, then negates d0, then negates d1, then returns.
+- `frag_tst_bpl_neg_bsr_rts_8`: Short code fragment that tests d1, then branches if the last result was not negative, then negates d1, then calls another routine, then negates d0, then returns.
+- `normalize_and_divide`: Normalizes input values by shifting bits, performs division operations with intermediate results, and returns a normalized 64-bit quotient and remainder.
+- `calculate_reciprocal_fixed_point_2`: Performs a complex calculation involving bit-shifting and division to compute a reciprocal or a related fixed-point value based on input registers.
+- `copy_and_execute`: Creates a stack frame, copies data from one memory location to another, pushes values onto the stack, stores a value at an offset, calls another routine, and then cleans up the stack frame before returning.
+- `check_and_load_data`: Saves registers to the stack, loads a value from memory at offset 12 of the stack frame into d7, tests if d7 is positive, and branches to return with d0 set to -1 if it's not positive.
+- `update_structure_and_list`: Processes a value by aligning it to a 4-byte boundary, updates a global variable with the aligned value, traverses a linked list structure, and either updates or inserts nodes based on comparisons between values.
+- `update_structure_fields`: Compares a4 with d6, copies data from a4 to a2 if they match, adds values from a4 to d0, stores the result in a2, and sets d0 to zero before returning.
+- `frag_cmpa_bcc_sub_moveq_movem_unlk_rts_4`: Short code fragment that compares a2 with the memory at an offset from a5, then branches if the carry flag is clear, then subtracts d7 from a fixed memory address, then loads 255 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `compare_and_update_2`: Compares two pointers and performs conditional operations based on their equality, tests a value against another pointer's contents, and updates a global variable before returning.
+- `update_linked_list_node_5`: Adds a value from d7 to the word at offset 4 of the structure pointed to by a4, and if the pointer at a4 matches d6, updates the pointer at a4 with the value from offset 4 of the structure pointed to by d6.
+- `frag_movea_move_bra_4`: Short code fragment that copies a4 to a3, then copies the memory at an offset from a5 to the memory at an offset from a5, then copies the memory at a4 to a4, then jumps to another point in the code.
+- `frag_move_suba_movem_unlk_rts_4`: Short code fragment that copies a2 to the memory at a3, then subtracts a0 from a0, then copies a0 to the memory at a2, then copies d7 to the memory at an offset from a2, then copies a0 to d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `check_library_status_2`: Calls a library function with a specific value, checks if certain bits are set in the result, and returns zero if they are not set, otherwise calls additional functions based on global pointer values before returning a masked result.
+- `frag_bsr_rts_5`: Short code fragment that calls another routine, then returns.
+- `call_open_5`: Library stub: loads its arguments and the dos library base, calls Open and returns its result to the caller.
+- `call_close_5`: Library stub: loads its arguments and the dos library base, calls Close and returns its result to the caller.
+- `call_write_5`: Library stub: loads its arguments and the dos library base, calls Write and returns its result to the caller.
+- `call_input_5`: Library stub: loads its arguments and the dos library base, calls Input and returns its result to the caller.
+- `call_output_5`: Library stub: loads its arguments and the dos library base, calls Output and returns its result to the caller.
+- `call_io_err_5`: Library stub: loads its arguments and the dos library base, calls IoErr and returns its result to the caller.
+- `call_library_vector_198_7`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_294_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_library_vector_306_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
+- `call_library_vector_552_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
+- `call_global_library_function_2`: Saves registers to the stack, loads a library base from a global variable, loads arguments from the stack frame into registers, calls a library function at offset -348 of that base, and restores registers before returning.
+
+### Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:fort1.ovl
+
+- `frag_jmp_8`: Short code fragment that jumps to another point in the code.
+- `process_directory_entry_3`: Processes a directory entry by reading file data into a buffer, performing string operations on the filename, and setting up global variables for subsequent file handling.
+- `clear_linked_list`: Clears linked list nodes by calling library functions to forbid interrupts, reply messages, and perform various cleanup operations on multiple list elements before restoring the stack frame and returning.
+- `frag_lea_jsr_rts_4`: Loads the address of memory at offset 92 of register a4 into a0, calls a library function at offset -384 of the library base, loads the same address again into a0, and calls another library function at offset -372 of the library base.
+- `frag_lea_moveq_jsr_move_beq_rts_6`: Short code fragment that loads the address of a fixed memory address into a1, then loads 0 into d0, then calls another routine, then copies d0 to a fixed memory address, then branches if the last result was zero, then returns.
+- `parse_decimal_string_4`: Parses a decimal string character by character, converts each digit to its numeric value, accumulates the result in a 32-bit register, and returns the final accumulated value.
+- `update_table_entry`: Increments a counter in a global variable, calculates an address offset based on that counter, and stores four 16-bit values from the stack into a table at that address.
+- `process_object_list`: Iterates through a list of objects, finds the one with the highest value at a specific offset, and calls another routine with calculated parameters based on that object's data.
+- `frag_moveq_move_jsr_lea_rts_2`: Short code fragment that loads 63 into d0, then copies d0 to the stack, then loads 1 into d1, then copies d1 to the stack (2 times in a row), then copies 10000 to the stack, then copies d1 to the stack, then calls another routine, then loads the address of the memory at an offset from a7 into a7, then returns.
+- `initialize_render_task`: Prepares parameters for a rendering operation by pushing several values onto the stack and then calling a library function to perform the actual rendering.
+- `setup_render_task`: Sets up rendering parameters with different values than routine R3, pushes them onto the stack, and calls a library function to handle the rendering process.
+- `absolute_value`: Calculates the absolute value of a 16-bit signed integer by negating it if negative, then returns the result in the same register.
+- `draw_sprite_sequence`: Draws sprite elements using a series of library calls with different parameters, handling both horizontal and vertical positioning based on input values.
+- `initialize_fortress_data`: Sets up initial fortress-related data including position coordinates, flags, and counters using global variables and table offsets.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `frag_bra_3`: Short code fragment that jumps to another point in the code.
+- `frag_bra_4`: Short code fragment that jumps to another point in the code.
+- `frag_bra_5`: Short code fragment that jumps to another point in the code.
+- `frag_bra_6`: Short code fragment that jumps to another point in the code.
+- `frag_bra_7`: Short code fragment that jumps to another point in the code.
+- `frag_bra_8`: Short code fragment that jumps to another point in the code.
+- `frag_bra_9`: Short code fragment that jumps to another point in the code.
+- `frag_bra_10`: Short code fragment that jumps to another point in the code.
+- `decrement_fortress_counter`: Decrements a fortress counter at offset 14 of a structure, and if the counter reaches zero, updates the fortress data and sets a flag at offset 10 of another structure.
+- `update_fortress_state_2`: Updates position and state data for a fortress object, including decrementing counters and handling overflow conditions.
+- `update_fort_behavior`: Updates fort state and animation based on conditional checks with thresholds, modifying values at specific offsets within a structure.
+- `frag_move_moveq_jsr_addq_addi_bra`: Short code fragment that copies 8 to the memory at an offset from a4, then loads 50 into d0, then copies d0 to the stack, then calls frag_movea_jmp_246, then adds 4 to a7, then adds 10 to d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `update_fort_state`: Updates state values in a data structure based on comparisons with fixed thresholds, then performs conditional operations including incrementing counters and modifying coordinates.
+- `frag_move_ext_subi_jsr_addq_bra`: Short code fragment that copies 6 to the memory at an offset from a4, then copies the memory at an offset from a4 to d0, then sign-extends d0, then subtracts 42 from d0, then copies d0 to the stack, then calls frag_movea_jmp_246, then adds 4 to a7, then adds 2 to d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_18`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls frag_movea_jmp_246, then adds 4 to a7, then compares d0 with 50, then branches if the comparison was less or equal, then copies 4 to the memory at an offset from a4, then jumps to another point in the code.
+- `update_fort_state_2`: Loads a word value from a global variable, extends it to long, subtracts it from 69, pushes the result onto the stack, calls a routine with that value, increments the original value by two, and stores the incremented value back into the global variable.
+- `validate_and_process_input`: Validates input data by comparing values and performs conditional jumps, updates memory locations with specific values, and calls external routines for further processing.
+- `frag_move_ext_subi_jsr_addq_bra_2`: Short code fragment that copies 6 to the memory at an offset from a4, then copies the memory at an offset from a4 to d0, then sign-extends d0, then subtracts 42 from d0, then copies d0 to the stack, then calls frag_movea_jmp_246, then adds 4 to a7, then adds 2 to d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_cmpi_ble_bra_19`: Short code fragment that loads 100 into d0, then copies d0 to the stack, then calls frag_movea_jmp_246, then adds 4 to a7, then compares d0 with 50, then branches if the comparison was less or equal, then copies 4 to the memory at an offset from a4, then jumps to another point in the code.
+- `update_fort_animation`: Updates animation state and position variables for a fort structure based on conditional checks and increments, modifying values at specific offsets within the structure.
+- `update_animation_state_3`: Updates animation counters and state variables based on conditional checks, modifying values at specific offsets within a data structure.
+- `update_animation_state_2`: Updates animation counters and state variables based on conditional checks, modifying values at specific offsets within a data structure.
+- `decrement_fortress_counters`: Decrements multiple counters in a data structure and updates related values, with conditional logic based on counter states.
+- `update_fortress_counter`: Decrements a counter in a structure and resets it when it reaches zero, then updates related values in the same structure.
+- `update_fortress_state_3`: Updates the state of a fortress object by decrementing a counter and resetting it when it reaches zero, then stores the updated counter value back to memory.
+- `update_fortress_data`: Processes fortress object data, updates positions and states, and handles collision detection with player characters.
+- `update_fortress_state`: Updates fortress-related data by copying structure elements to global variables, decrements multiple counters in the structure, and calls routines with parameters based on counter values.
+- `frag_movea_adda_jmp_5`: Short code fragment that copies a fixed memory address to a0, then adds a1 to a0, then copies the memory at a0 to a1, then jumps to the address in a1.
+- `frag_movea_jmp_221`: Short code fragment that copies 20 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_222`: Short code fragment that copies 24 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_223`: Short code fragment that copies 28 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_224`: Short code fragment that copies 32 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_225`: Short code fragment that copies 36 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_226`: Short code fragment that copies 40 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_227`: Short code fragment that copies 44 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_228`: Short code fragment that copies 48 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_229`: Short code fragment that copies 52 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_230`: Short code fragment that copies 56 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_231`: Short code fragment that copies 60 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_232`: Short code fragment that copies 64 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_233`: Short code fragment that copies 68 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_234`: Short code fragment that copies 72 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_235`: Short code fragment that copies 76 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_236`: Short code fragment that copies 80 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_237`: Short code fragment that copies 84 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_238`: Short code fragment that copies 88 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_239`: Short code fragment that copies 92 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_240`: Short code fragment that copies 96 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_241`: Short code fragment that copies 100 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_242`: Short code fragment that copies 104 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_243`: Short code fragment that copies 108 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_244`: Short code fragment that copies 112 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_245`: Short code fragment that copies 116 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_246`: Short code fragment that copies 120 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_247`: Short code fragment that copies 124 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_248`: Short code fragment that copies 128 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_249`: Short code fragment that copies 132 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_250`: Short code fragment that copies 136 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_251`: Short code fragment that copies 140 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_252`: Short code fragment that copies 144 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_253`: Short code fragment that copies 148 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_254`: Short code fragment that copies 152 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_255`: Short code fragment that copies 156 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_256`: Short code fragment that copies 160 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_257`: Short code fragment that copies 164 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_258`: Short code fragment that copies 168 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_259`: Short code fragment that copies 172 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_260`: Short code fragment that copies 176 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_261`: Short code fragment that copies 180 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_262`: Short code fragment that copies 184 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_263`: Short code fragment that copies 188 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_264`: Short code fragment that copies 192 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_265`: Short code fragment that copies 208 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_266`: Short code fragment that copies 212 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_267`: Short code fragment that copies 244 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_268`: Short code fragment that copies 248 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_269`: Short code fragment that copies 252 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_270`: Short code fragment that copies 256 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_271`: Short code fragment that copies 260 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_272`: Short code fragment that copies 264 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_273`: Short code fragment that copies 268 to a1, then jumps to another point in the code.
+- `frag_movea_jmp_274`: Short code fragment that copies 272 to a1, then jumps to another point in the code.
+- `parse_token_string_4`: Extracts space, tab, or newline-delimited tokens from a string, handling quoted segments by null-terminating the quote, and populates a global array with token pointers.
+- `copy_string_segment_6`: Copies characters from a source buffer to a destination, stopping when it encounters a null terminator or reaches the specified length limit, then ensures the result is null-terminated.
+- `process_callback_list`: Iterates through a linked list of structures, tests specific bit conditions in each structure, and calls another routine with calculated parameters when conditions are met.
+- `initialize_global_variable_3`: Initializes a global variable to zero if it is currently zero, then sets another global variable to the value of a third global variable and returns a constant value of sixty.
+- `return_constant_6`: Returns the constant an address in d0 to the caller without any other effect.
+- `execute_callback_chain_3_2`: Iterates through a third list of pointers starting at a calculated address, tests each entry for zero and specific bit condition, calls another routine for qualifying entries, then calls a final routine with two parameters from the stack frame.
+- `test_and_call`: Tests a global variable at offset 30, branches if zero, then calls a routine, copies a value from offset 8 of the stack frame to the stack, then calls another routine, and returns zero.
+- `frag_movea_cmpi_bne_subq_suba_move_rts_3`: Short code fragment that copies the memory at an offset from a7 to a0, then compares the memory at a0 (advancing a0) with 0, then branches if the last result was not zero, then subtracts 1 from a0, then subtracts the memory at an offset from a7 from a0, then copies a0 to d0, then returns.
+- `process_io_operation_2`: Checks a global condition, clears another global variable, calls a routine with three arguments, and if the result equals -1, updates the second global variable and sets a third global variable to 5.
+- `update_linked_list_pointer_2`: Loads a value from memory at offset 8 of the stack frame, adds twelve to it, stores the result on the stack, calls another routine with this value, and stores the returned value at offset -4 of the stack frame.
+- `update_linked_list_pointer`: Updates a linked list node's data by adding a constant to a value at an offset, stores the result back into memory, and sets a global variable to point to the updated node.
+- `update_linked_list_pointer_3`: Copies a value from the stack frame, calls another routine to process it, stores the result back to the stack frame, and returns the processed value.
+- `load_max_value`: Loads the maximum 32-bit signed integer value into a register and returns it, effectively setting up a constant for use in subsequent operations.
+- `initialize_global_data`: Clears multiple global variables to zero, then performs conditional calculations and calls another routine with computed values if a condition is met.
+- `frag_move_jsr_addq_moveq_movem_unlk_rts_6`: Short code fragment that copies d7 to the stack, then copies a4 to the stack, then calls another routine, then adds 8 to a7, then loads 0 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `traverse_and_clear_list_6`: Iterates through a linked list, calling another routine for each element, then clears the list head pointers to reset the list structure.
+- `append_node_to_list_7`: Appends a node to a doubly-linked list by updating forward and backward pointers, setting the new node as either the head or tail depending on whether the list was empty.
+- `multiply_32bit_words_4`: Performs 32-bit multiplication using 16-bit partial products and returns a 64-bit result with quotient and remainder packed together.
+- `frag_tst_bpl_neg_bsr_rts_9`: Short code fragment that tests d0, then branches if the last result was not negative, then negates d0, then tests d1, then branches if the last result was not negative, then negates d1, then calls another routine, then negates d1, then returns.
+- `frag_bsr_neg_rts_5`: Short code fragment that calls another routine, then negates d0, then negates d1, then returns.
+- `frag_tst_bpl_neg_bsr_rts_10`: Short code fragment that tests d1, then branches if the last result was not negative, then negates d1, then calls another routine, then negates d0, then returns.
+- `normalize_fixed_point_divide_4`: Divides a 32-bit dividend by a 32-bit divisor using normalized fixed-point method and returns a 64-bit result with quotient in high 32 bits and remainder in low 32 bits.
+- `setup_stack_frame`: Creates a stack frame in a5, copies data from two offsets of the frame to registers, pushes those values onto the stack, then calls another routine with the stacked values before cleaning up the stack and returning.
+- `check_linked_list_node`: Loads a pointer from a global variable, tests if it's zero, and branches to the end if so.
+- `update_linked_list_node_7`: Processes a linked list node by comparing values, updating pointers based on comparisons, and performing arithmetic operations on linked list data before returning a result.
+- `update_linked_list_node_6`: Compares a register value with a memory pointer, updates a structure's data if they match, and performs arithmetic operations on linked list elements.
+- `frag_cmpa_bcc_sub_moveq_movem_unlk_rts_5`: Short code fragment that compares a2 with the memory at an offset from a5, then branches if the carry flag is clear, then subtracts d7 from a fixed memory address, then loads 255 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `compare_and_update_pointer`: Compares a pointer with a value from the stack, updates a global variable if they match, and performs conditional operations based on comparison results before returning.
+- `add_and_update_pointer`: Adds a value to a word at an offset in a structure, then conditionally updates the pointer at that location with data from another structure.
+- `frag_movea_move_bra_5`: Short code fragment that copies a4 to a3, then copies the memory at an offset from a5 to the memory at an offset from a5, then copies the memory at a4 to a4, then jumps to another point in the code.
+- `frag_move_suba_movem_unlk_rts_5`: Short code fragment that copies a2 to the memory at a3, then subtracts a0 from a0, then copies a0 to the memory at a2, then copies d7 to the memory at an offset from a2, then copies a0 to d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `check_library_result`: Calls a library function with a specific constant, checks if certain bits are set in the result, and conditionally executes additional library calls based on the outcome.
+- `frag_bsr_rts_6`: Short code fragment that calls another routine, then returns.
+- `call_open_6`: Library stub: loads its arguments and the dos library base, calls Open and returns its result to the caller.
+- `call_close_6`: Library stub: loads its arguments and the dos library base, calls Close and returns its result to the caller.
+- `call_write_6`: Library stub: loads its arguments and the dos library base, calls Write and returns its result to the caller.
+- `call_input_6`: Library stub: loads its arguments and the dos library base, calls Input and returns its result to the caller.
+- `call_output_6`: Library stub: loads its arguments and the dos library base, calls Output and returns its result to the caller.
+- `call_io_err_6`: Library stub: loads its arguments and the dos library base, calls IoErr and returns its result to the caller.
+- `call_library_vector_198_8`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210_7`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_294_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_library_vector_306_7`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
+- `call_library_vector_552_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
+- `call_library_function_5`: Saves register contents, loads a library base from a global variable, calls a specific library function through that base, and restores registers before returning.
+
+### Khalaan (1990)(Rainbow Arts)(Disk 1 of 2).adf:bootblock
+
+- `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### Khalaan (1990)(Rainbow Arts)(Disk 2 of 2).adf:bootblock
+
+- `boot_entry_2`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.

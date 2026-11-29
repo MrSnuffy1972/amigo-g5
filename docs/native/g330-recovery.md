@@ -11,7 +11,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 23 of 23 named (0 author symbols), 23 of 23 described (1 by rule, 20 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1010 of 1010 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1381 of 1381 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1457 of 1457 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -27,12 +27,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Savage (1988)(Firebird)[cr ACC][t +2 ACC].adf:bootblock | 1 | 38 | 1 |
+| Savage (1988)(Firebird)[cr ACC][t +2 ACC].adf:bootblock | 1 | 106 | 1 |
 | logged disk load from Savage (1988)(Firebird)[cr ACC][t +2 ACC].adf boot-block load | 1 | 76 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 73 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 83 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 975 | 14 |
-| Savage (1988)(Firebird)[cr ACC][t +2 ACC].adf:blocks 22-475 (bytes 11264-243712)+268#unpacked | 1 | 68 | 1 |
+| Savage (1988)(Firebird)[cr ACC][t +2 ACC].adf:blocks 22-475 (bytes 11264-243712)+268#unpacked | 1 | 76 | 1 |
 | Savage (1988)(Firebird)[cr ACC][t +2 ACC].adf:blocks 484-794 (bytes 247808-407040)+268#unpacked | 1 | 68 | 1 |
 
 ## Cases handled
@@ -42,7 +42,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 68 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpwide): 80 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpwide): 862 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 5 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 call target, 2 immediate, 1 immediate+address
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 6 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 3 call target, 2 immediate, 1 immediate+address
 - savage (1988)(firebird)[cr acc][t +2 acc]/Savage (1988)(Firebird)[cr ACC][t +2 ACC].adf: 1 logged loads cover 2560 bytes of the image
 - savage (1988)(firebird)[cr acc][t +2 acc]/Savage (1988)(Firebird)[cr ACC][t +2 ACC].adf:blocks 22-475 (bytes 11264-243712)+268#unpacked: hunk executable inside unpacked track data, recovered as unit u5 after the main pass
 - savage (1988)(firebird)[cr acc][t +2 acc]/Savage (1988)(Firebird)[cr ACC][t +2 ACC].adf: blocks 22-475 (bytes 11264-243712) hold 1 packed streams (BK: ByteKiller) found by scanning, 99% of the bytes
@@ -89,12 +89,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `configure_blt`: Waits for a DMA controller bit to clear, then sets several Blitter registers including mode, area, and size using values from registers and a table.
 - `copy_data_blocks`: Performs two nested loops to copy long words from two source tables into two destination tables using specific block sizes and offsets.
 - `setup_coprocessor`: Writes a long value to a coprocessor register, reads a word from another register, and writes a value to the DMA controller.
-- `update_audio_parameters`: Performs a loop to calculate and store values into a table based on a source pointer, clears several hardware registers and memory locations, and writes specific values to hardware registers and memory.
+- `initializes_audio_and_timer`: Fills a table of 14 longwords by accumulating a doubled 16-bit offset from a structure stride of 30 bytes, then silences the four audio volume registers, clears three global variables, and programs CIA B timer A from a value computed from a global byte, enabling its interrupt.
 - `reset_audio_and_dma`: Sets a bit in the interrupt control register, clears the four audio volume registers, sets the audio register at offset 96 to 15, and enables four DMA channels.
 - `set_global_constant`: Calls another routine, reads a byte from a hardware register, and writes a constant value into a hardware register.
 - `update_audio_volumes`: Increments a global variable and, if it reaches 6, calls another routine four times with different pointers in a6 and corresponding hardware register addresses in a5 to update audio volumes.
 - `manage_audio_channels_2`: Checks a byte at offset 2 of a structure in a6 to determine an action, which may involve updating a value in a4, writing a byte to offset 6 of a structure in a5, writing a byte to offset 8 of a structure in a5, updating a global variable, or modifying the CIAA_PRA register.
-- `manage_audio_channels`: Checks if a pointer in a6 matches specific addresses to return predefined values, otherwise it calculates an audio volume by reading a byte from a table, multiplying it by 1024, adding an offset, and calling another routine four times to update the four hardware audio channel registers.
+- `returns_on_matching_pointer`: Compares the pointer in a6 against a global variable's address three times and returns immediately on each match, otherwise it returns.
 - `update_structure`: Copies a long value from a table into a structure, performs calculations to update several fields within that structure, and calls another routine.
 
 ### Savage (1988)(Firebird)[cr ACC][t +2 ACC].adf:blocks 22-475 (bytes 11264-243712)+268#unpacked

@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (904608 top-level bytes in 30 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 39 raw-word lines |
-| Functions named and described | pass, 175 of 175 named (0 author symbols), 175 of 175 described (22 by rule, 49 by the local model) |
+| Functions named and described | pass, 182 of 182 named (0 author symbols), 182 of 182 described (24 by rule, 54 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1652 of 1653 (99.94%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 3492 of 3512 instructions identical in start and length, 1 mismatches |
@@ -18,9 +18,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 734823 |
-| code | 12998 |
-| data | 104287 |
-| padding | 4884 |
+| code | 13646 |
+| data | 103638 |
+| padding | 4885 |
 | unused | 47616 |
 
 ## Code units
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Birds of Prey (1991)(Electronic Arts)[cr Razor](Disk 1 of 2)(Intro).adf:ar | 2 | 1677 | 68 |
 | Birds of Prey (1991)(Electronic Arts)[cr Razor](Disk 1 of 2)(Intro).adf:add44k | 3 | 475 | 32 |
 | Birds of Prey (1991)(Electronic Arts)[cr Razor](Disk 1 of 2)(Intro).adf:execute | 2 | 117 | 2 |
-| Birds of Prey (1991)(Electronic Arts)[cr Razor](Disk 1 of 2)(Intro).adf:cd | 2 | 282 | 5 |
+| Birds of Prey (1991)(Electronic Arts)[cr Razor](Disk 1 of 2)(Intro).adf:cd | 2 | 494 | 12 |
 | Birds of Prey (1991)(Electronic Arts)[cr Razor](Disk 1 of 2)(Intro).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
 | logged disk load from Birds of Prey (1991)(Electronic Arts)[cr Razor](Disk 1 of 2)(Intro).adf | 1 | 16 | 1 |
@@ -131,7 +131,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `run_coded_command_stream`: Reads a byte-coded command stream and dispatches on each opcode to set timing, copy small tables, adjust counters or branch within the stream.
 - `wait_button_edge_with_flash`: Waits for a button bit in the pot port register to go low and then high, setting the background color to a fixed red value while it waits.
 - `blit_copy_fixed_region`: Waits for the blitter to be idle, then programs a straight copy of a 40-word wide, 125-row region from source to destination.
-- `blit_copy_fixed_region_reversed`: Performs the same fixed 40-word by 125-row blitter copy as its neighbour, but with the two pointer values swapped.
+- `blit_copy_fixed_region_2`: Waits for the blitter to be idle, then programs a straight copy of a 40-word wide, 125-row region from source to destination.
 - `blit_clear_fixed_region`: Waits for the blitter to be idle, then starts a blit that writes zeros to a fixed 40-word by 125-row destination region.
 - `fade_palette_colors_down`: Repeats fifteen steps in which it walks 32 colour words and decreases each 4-bit channel by one, stopping at zero, and waits on a flag between passes.
 - `allocate_split_buffer_pointers`: Requests an 80000-byte memory block through the exec allocation call and stores its start as two buffer pointers, the second 40000 bytes further on.
@@ -181,7 +181,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compute_vibrato_offset`: Computes a pitch offset from a waveform table or a square or ramp shape, scaled by a depth nibble, adds it to the base period and advances the phase.
 - `process_tracker_row_commands`: Handles the row command for one audio channel, covering effects such as sample offset and pattern position jump.
 - `store_channel_nibble_field`: Copies the low four bits of a parameter byte into a per-channel field and returns.
-- `advance_sample_pointer_and_negate`: Adds a table value to a channel counter and, when its sign bit is set, resets it and moves the sample pointer, then negates the byte at the new pointer.
+- `update_pointer_based_on_flag`: The routine checks a high bit in a structure field; if set, it clears the field, adjusts a pointer based on a table lookup and offset, and negates the byte at the new pointer location.
 
 ### Birds of Prey (1991)(Electronic Arts)[cr Razor](Disk 1 of 2)(Intro).adf:add44k
 
@@ -192,7 +192,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_move`: Small routine of 1 instruction that copies d0 to d0.
 - `close_stored_libraries_and_resources`: Runs a ten-step wait, closes each stored library base that is nonzero and releases a stored resource through its routine.
 - `append_string_bounded`: Appends a zero-terminated source string to the end of a destination string, copying at most about thirty-two thousand bytes and always terminating the result.
-- `append_string_with_limit`: Appends bytes from a source string to the end of a destination string, stopping at the source terminator or when the count passed in runs out, and then terminates the result.
+- `append_string_with_count`: Walks to the end of the destination string and appends bytes from the source, stopping at the source terminator or when the count argument runs out, then null-terminates the destination.
 - `copy_string_to_buffer`: Copies a zero-terminated string, including its terminator, into a destination buffer and returns the destination pointer.
 - `measure_string_length`: Walks a zero-terminated string to its terminator and returns the number of bytes before it.
 - `copy_string_padded_to_count`: Copies bytes from a source string up to a counted limit, stopping at its terminator, then pads the rest of the destination with zero bytes.
@@ -225,11 +225,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Birds of Prey (1991)(Electronic Arts)[cr Razor](Disk 1 of 2)(Intro).adf:cd
 
-- `build_context_block_with_handler`: Allocates a block sized by the largest value found in a list and fills it with a sequence of tagged values.
+- `find_max_and_prepare_buffer_2`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `copy_words_then_call`: Copies a fixed number of 32-bit words from a source table into a destination buffer when that buffer is non-null, then invokes a routine through a pointer.
 - `initialize_and_update_data_structures`: Calculates and stores several word-aligned offsets into a structure pointed to by a1, then performs a sequence of conditional calls to another routine using values from a structure in a2 and the newly calculated offsets.
 - `execute_sequence_of_calls_2`: Performs a series of calls to a routine via a pointer in a5 using different arguments and addresses, performs conditional checks on the results, and eventually performs an indirect jump.
 - `execute_sequence_of_calls`: Calls a routine via a pointer in a5 multiple times with varying arguments in d0 and a4, performs conditional logic based on the results, and finally jumps to a location in a6.
+- `decrement_and_compare`: Decrements a value at offset 8 of the structure in a1, compares it with zero, and branches to different routines based on whether the comparison result is true or false.
+- `load_and_store_byte_values`: Loads data from memory locations relative to a1 and a0 registers, performs bit shifts and arithmetic operations on the loaded values, and stores the results at specific offsets in the structure pointed to by a1.
+- `copy_and_process_data`: Copies data from memory locations relative to a1 and a2 registers, performs several arithmetic operations on the copied values, and stores results at specific offsets in the structure pointed to by a1.
+- `frag_move_moveq_movea_jsr_tst_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then loads 48 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `calculate_and_branch_condition`: Performs calculations involving memory values from a1 and a4 registers, compares the results with a constant, and branches to another routine based on the comparison outcome.
+- `update_and_compare_values`: Updates a counter value at offset 32 of the structure in a1, reads a byte from memory using calculated index, compares it with a constant value, and updates other values based on the comparison result.
+- `frag_move_lsl_moveq_add_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then loads 0 into d2, then copies an indexed entry from a0 to d2, then adds the memory at an offset from a1 to d2, then copies the memory at an offset from a1 to d3, then shifts d3 left by 2, then copies d2 to an indexed entry from a0, then loads 255 into d1, then jumps to the address in a6.
 
 ### Birds of Prey (1991)(Electronic Arts)[cr Razor](Disk 1 of 2)(Intro).adf:bootblock
 

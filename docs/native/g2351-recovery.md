@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901216 top-level bytes in 21 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 388 of 388 named (40 author symbols), 388 of 388 described (64 by rule, 123 by the local model) |
+| Functions named and described | pass, 437 of 437 named (40 author symbols), 437 of 437 described (74 by rule, 123 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 254 of 254 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5187 of 5187 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5438 of 5438 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 160354 |
-| code | 17164 |
-| data | 31749 |
+| code | 17912 |
+| data | 31001 |
 | padding | 5357 |
 | unused | 686592 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Hitchhiker's Guide to the Galaxy, The - Release 58 (1984)(Infocom)[serial 851002][WB].adf:Hitchhiker | 86 | 5163 | 383 |
+| Hitchhiker's Guide to the Galaxy, The - Release 58 (1984)(Infocom)[serial 851002][WB].adf:Hitchhiker | 86 | 5414 | 432 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 5 |
 
 ## Cases handled
@@ -43,6 +43,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Copy protection found
 
 - `validate_story_header_version` (Hitchhiker): Reads the story file header and reports a wrong version through the matching text when the check fails. Kind: version check. Pass path: The routine checks if the Z-machine version in the story header is compatible; a pass allows execution to continue, while a fail triggers the error 'Wrong Z-machine version'..
+- `call_emit_line_end_or_call_then_tiny` (Hitchhiker): Calls emit line end or call, then tiny moveq, and transfers control according to the final branch or return instruction. Kind: checksum trap. Pass path: the call to u0__emit_line_end_or_call() is bypassed and execution continues normally, indicating a successful check.
 - `call_routine_with_argument` (Hitchhiker): Pushes a word from d0 onto the stack, calls another routine, restores the word to d0 from the stack, loads a constant address into a0, and branches to another routine. Kind: version/integrity check. Pass path: The branch where in_D0w == 0 or the logic following the version comparison succeeds without triggering the error message..
 - `prompt_for_save_file_name` (Hitchhiker): Shows the save prompt that includes the default name and asks for a save disk, then clears the chosen name entry or passes zero to a routine. Kind: disk/file presence check. Pass path: the else branch (sVar1 != 0).
 
@@ -63,6 +64,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `trigger_conditional_beep`: Checks if a parameter equals a certain value, then triggers a beep using a value fetched from a table offset by a pointer.
 - `get_current_time`: Calls a library routine to retrieve the current time and returns a value from the stack.
 - `dispatch_io_by_type`: Checks a parameter and calls another routine with a pointer to a global variable for certain input values.
+- `branch_to_shared_output_7`: Branches directly to the shared output path for the 7 dispatch entry without changing registers or memory first.
+- `branch_to_shared_output_8`: Branches directly to the shared output path for the 8 dispatch entry without changing registers or memory first.
+- `branch_to_shared_output_9`: Branches directly to the shared output path for the 9 dispatch entry without changing registers or memory first.
+- `branch_to_shared_output_10`: Branches directly to the shared output path for the 10 dispatch entry without changing registers or memory first.
+- `branch_to_shared_output_11`: Branches directly to the shared output path for the 11 dispatch entry without changing registers or memory first.
+- `invoke_send_console_sequence_and_ech`: Invokes send console sequence and echo, then transfers control to the listed continuation.
+- `invoke_send_console_sequence_and_ech_2`: Invokes send console sequence and echo, then transfers control to the listed continuation for entry 13.
+- `invoke_send_console_sequence_and_ech_3`: Invokes send console sequence and echo, then transfers control to the listed continuation for entry 14.
+- `invoke_send_console_sequence_and_ech_4`: Invokes send console sequence and echo, releases the stack frame, then returns to the caller.
 - `reply_pending_message`: Gets a message from the port stored in the structure and, when one is returned, replies to it.
 - `compute_grid_cell_counts`: Computes how many columns and rows fit in a rectangle, after subtracting two margin values from each dimension and dividing by the cell sizes.
 - `query_console_window_size`: Sends two console cursor-position queries and parses each reply at its separator, then stores the two numbers minus one in global variables as the window size.
@@ -121,6 +131,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `advance_value_at_limit`: Compares the incoming 16-bit value with a limit stored in the frame, fetching a value through another routine on either side.
 - `call_routine_twice`: Calls two routines in sequence and returns.
 - `read_next_byte_from_buffer`: Reads the next byte from a buffer whose base address is stored in the frame, advances the buffer offset by one, and calls another routine when the offset passes 511.
+- `read_big_endian_word`: Calls the byte reader twice, shifts the first result left by eight bits, combines the second byte into d0, and returns the word.
 - `read_selected_word_value`: Returns a value chosen by its argument: a non-positive argument reads two bytes and joins them, the value one reads the next buffered byte, and other values read a word from one of two tables depending on whether they are below sixteen.
 - `read_word_from_selected_table`: Returns a word from a pointer when its argument is zero, from a first table for arguments below sixteen, and from a second table otherwise, with the table index taken from the argument.
 - `store_word_by_selector`: Stores its 16-bit value at a pointer when its selector is zero, in a first table for selectors below sixteen, and otherwise in a second table.
@@ -148,6 +159,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `test_bit_and_branch`: Inverts the word in d0, performs a bitwise AND between d0 and d1, and branches to one routine if the result is zero, otherwise it branches to another routine.
 - `or_buffer_values`: Performs a bitwise OR between D1 and D0 as a word and branches to another routine.
 - `not_buffer_value`: Performs a bitwise NOT on the word in D0 and branches to another routine.
+- `mask_d0_with_d1_then_dispatch`: Computes the bitwise AND of d0 and d1 in d0, then branches to the shared buffer-byte processing path.
+- `invoke_clear_and_branch_2`: Invokes clear and branch 2, then transfers control to the listed continuation.
+- `jump_to_decode_variable_length_integer`: Jump stub: passes control straight on to decode_variable_length_integer.
+- `call_clear_and_branch_2_then_decode_v`: Calls clear and branch 2, then decode variable length integer, and transfers control according to the final branch or return instruction.
 - `multiply_word_by_nine`: Returns its low word multiplied by nine.
 - `read_table_byte_doubled`: Reads a byte from a table at an index supplied by a helper routine and returns it doubled.
 - `increment_shifted_byte`: Loads a byte from the address in A0, shifts it right by 5 bits, increments the result, and adds this value to the address in A0 before returning.
@@ -170,6 +185,32 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `mask_byte_and_branch`: Calls another routine, loads a byte from a0 into d0, masks d0 with 31, and branches to another routine.
 - `mask_low_three_bits`: Returns the bitwise NOT of the 16-bit value passed in D0, masked to the low three bits.
 - `test_bit_in_buffer`: Calls another routine, moves the word in d1 to d0, calls another routine, tests a bit in d0 at the location pointed to by a0, and branches to one routine if the bit is set, otherwise it branches to another routine.
+- `set_indexed_bit_in_a0_byte`: Calls the multiply and mask operations, copies d1 into d0, sets the selected bit in the byte at a0, and returns.
+- `clear_indexed_bit_in_a0_byte`: Calls the multiply and mask operations, copies d1 into d0, clears the selected bit in the byte at a0, and returns.
+- `call_call_routine_twice_then_process`: Calls call routine twice, then process buffer byte, followed by shift word right nine, and transfers control according to the final branch or return instruction.
+- `call_advance_value_at_limit_then_fall`: Calls advance value at limit, then fall through entry, followed by shift word right nine, and transfers control according to the final branch or return instruction.
+- `invoke_store_word_big_endian`: Invokes store word big endian, then transfers control to the listed continuation.
+- `update_a0_byte_entry_25`: Updates a byte addressed through a0 using the listed data-register value, applies the shown arithmetic or comparison, and follows the selected branch for entry 25.
+- `call_multiply_word_by_nine_then_read`: Calls multiply word by nine, then read table byte doubled, and transfers control according to the final branch or return instruction.
+- `invoke_increment_shifted_byte`: Invokes increment shifted byte, then transfers control to the listed continuation.
+- `invoke_process_buffer_byte`: Invokes process buffer byte, then transfers control to the listed continuation.
+- `invoke_process_buffer_byte_2`: Invokes process buffer byte, then transfers control to the listed continuation for entry 29.
+- `jump_to_clear_d0_and_load_address`: Jump stub: passes control straight on to clear_d0_and_load_address.
+- `call_process_buffer_byte_then_read_wo`: Calls process buffer byte, then read word from selected table, and transfers control according to the final branch or return instruction.
+- `jump_to_store_word_by_selector`: Jump stub: passes control straight on to store_word_by_selector.
+- `push_d0_word_to_a4_stack`: Stores the low word of d0 by predecrementing a4, then returns without modifying any other listed register.
+- `pop_a4_word_to_d1_and_store`: Loads a word from a4 into d1 while advancing a4, then branches to the selector-based word storage path.
+- `call_read_word_from_selected_table_th`: Calls read word from selected table, then store word by selector, and transfers control according to the final branch or return instruction.
+- `call_read_word_from_selected_table_th_2`: Calls read word from selected table, then store word by selector, and transfers control according to the final branch or return instruction for entry 34.
+- `call_clear_and_branch_2_then_read_wor`: Calls clear and branch 2, then read word from selected table, followed by store word by selector, and transfers control according to the final branch or return instruction.
+- `call_decode_variable_length_integer_t`: Calls decode variable length integer, then store word by selector, and transfers control according to the final branch or return instruction.
+- `invoke_read_word_from_selected_table`: Invokes read word from selected table, then transfers control to the listed continuation.
+- `call_format_score_and_time_line_then`: Calls format score and time line, then read edited input line, followed by reset buffer pointer and flag, and transfers control according to the final branch or return instruction.
+- `execute_branch_entry_39`: Performs the listed register and control-flow operations for entry 39, without adding any calls, loops, or memory effects beyond those instructions.
+- `execute_branch_entry_40`: Performs the listed register and control-flow operations for entry 40, without adding any calls, loops, or memory effects beyond those instructions.
+- `call_emit_line_end_or_call_then_tiny`: Calls emit line end or call, then tiny moveq, and transfers control according to the final branch or return instruction.
+- `call_binary_search_sorted_table_then`: Calls binary search sorted table, then process character stream, followed by store word big endian, and transfers control according to the final branch or return instruction.
+- `update_a0_byte_entry_43`: Updates a byte addressed through a0 using the listed data-register value, applies the shown arithmetic or comparison, and follows the selected branch for entry 43.
 - `read_edited_input_line`: Reads characters until a carriage return, moving back one position on backspace and folding capitals to lower case when a flag is set.
 - `read_input_line_bounded`: Stores typed characters into a buffer up to a bound held in a register, handling backspace and folding capitals to lower case when a flag is set.
 - `finish_input_line_read`: Continues line reading: it stores characters, handles backspace and carriage return, and returns the number of characters stored.
@@ -200,6 +241,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_to_distant_routine_2`: Performs a short relative branch to a routine located at a fixed offset.
 - `branch_to_text_output_routine`: Performs a short relative branch to another routine.
 - `branch_to_address`: Performs a relative branch to a specific offset.
+- `jump_to_clear_d0_and_load_address_2`: Jump stub: passes control straight on to clear_d0_and_load_address.
+- `jump_to_clear_d0_and_load_address_3`: Jump stub: passes control straight on to clear_d0_and_load_address.
+- `jump_to_clear_d0_and_load_address_4`: Jump stub: passes control straight on to clear_d0_and_load_address.
+- `jump_to_clear_d0_and_load_address_5`: Jump stub: passes control straight on to clear_d0_and_load_address.
+- `jump_to_clear_d0_and_load_address_6`: Jump stub: passes control straight on to clear_d0_and_load_address.
+- `jump_to_clear_d0_and_load_address_7`: Jump stub: passes control straight on to clear_d0_and_load_address.
+- `jump_to_clear_d0_and_load_address_8`: Jump stub: passes control straight on to clear_d0_and_load_address.
+- `invoke_process_buffer_byte_3`: Invokes process buffer byte, then transfers control to the listed continuation for entry 44.
+- `call_read_next_byte_from_buffer_then`: Calls read next byte from buffer, then return high byte of word, followed by update scaled position state, and transfers control according to the final branch or return instruction.
 - `update_buffer_pointer`: Calculates a new address by adding a value from a global variable to a pointer stored at an offset in a6, updates three words at offsets -4a, -48, and -4e of the structure in a6, calls update_scaled_position_state, calls process_buffer_byte, and branches to another routine.
 - `set_constant_and_branch`: Sets d0 to 1 and branches to another routine.
 - `clear_and_branch`: Clears d0 and branches to another routine.

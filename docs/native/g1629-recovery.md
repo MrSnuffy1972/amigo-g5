@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (908016 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 10 raw-word lines |
-| Functions named and described | pass, 45 of 45 named (0 author symbols), 45 of 45 described (3 by rule, 3 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1080 of 1080 (100.00%) |
+| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 8 raw-word lines |
+| Functions named and described | pass, 53 of 53 named (0 author symbols), 53 of 53 described (4 by rule, 3 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1129 of 1129 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2053 of 3397 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3619 of 3619 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 49201 |
-| code | 10056 |
-| data | 733047 |
+| asset | 48454 |
+| code | 10924 |
+| data | 732926 |
 | unused | 115712 |
 
 ## Code units
@@ -28,9 +28,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf:bootblock | 1 | 28 | 2 |
 | logged disk load from James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf boot-block load | 1 | 1438 | 5 |
-| logged disk load from James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf boot-block load | 1 | 0 | 0 |
+| logged disk load from James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf boot-block load | 1 | 222 | 8 |
 | logged disk load from James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf boot-block load | 1 | 107 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1824 | 36 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1857 | 36 |
 
 ## Cases handled
 
@@ -38,7 +38,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - james pond 2 - codename robocod (1991)(millennium)[cr skr][t +3 pns]/James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf: the boot block reads 11264 bytes from disk offset 889856 to an address (found statically); recovered as a unit
 - james pond 2 - codename robocod (1991)(millennium)[cr skr][t +3 pns]/James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf: the boot block reads 1024 bytes from disk offset 1024 to an address (found statically); recovered as a unit
 - james pond 2 - codename robocod (1991)(millennium)[cr skr][t +3 pns]/James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf: the boot block reads 40960 bytes from disk offset 833536 to an address (found statically); recovered as a unit
-- runtime segment an address: 1080 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1129 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - james pond 2 - codename robocod (1991)(millennium)[cr skr][t +3 pns]/James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf: 3 logged loads cover 53248 bytes of the image
 - james pond 2 - codename robocod (1991)(millennium)[cr skr][t +3 pns]/James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf: blocks 4-1431 (bytes 2048-733184) outside the filesystem hold data, not code (opcode density 0.007, entropy 6.54)
 
@@ -48,7 +48,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Copy protection found
 
-- none found
+- `setup_and_execute_disk_read` (James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf boot-block load +an address to an address (1024 bytes)): Prepares for disk data processing by performing arithmetic operations on register values, storing a constant value to a memory location, calling another routine to process disk data, and manipulating hardware registers related to disk access. Kind: disk track check. Pass path: The routine initializes CIAB_PRB to load data from disk, and the subsequent calls to sub_0052 (which are likely part of a disk read or verification routine) suggest that the check passes if the disk data is valid. The 'bmi.b' instructions i.
+- `process_disk_data` (James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf boot-block load +an address to an address (1024 bytes)): Reads disk data blocks, performs bit manipulations and checksum calculations, then stores results in a table and copies data between memory locations. Kind: disk track sync check. Pass path: the routine successfully reads and decodes disk data without jumping to u2__sub_026A (error handler), indicating valid sync patterns were found and data was correctly loaded.
+- `update_hardware_register` (James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf boot-block load +an address to an address (1024 bytes)): Modifies bits in a hardware register through direct memory access. Kind: disk hardware check. Pass path: The routine reads from CIA registers and manipulates them in a way that suggests checking for specific hardware states or disk drive behavior. The loop involving `CIAA_PRA` and `u2__sub_02DE()`/`u2__sub_02E4()` implies a check against expec.
 
 ## Functions
 
@@ -64,7 +66,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `test_bit_register_no_effect`: Tests whether the shifted bit register is non-zero and returns on either branch, so it has no visible effect.
 - `tiny_subq`: Small routine of 1 instruction that subtracts 1 from d0.
 - `read_bits_from_word_stream`: Shifts bits out of a bit register one at a time for a count held in a data register, reading a new word from memory whenever the register runs out.
-- `copy_marker_bytes_then_call`: A 1360-instruction routine whose pseudo-code sets bit patterns in two registers, waits for a flag, and copies bytes selected by a marker-coded string into memory.
+- `initialize_audio_registers`: Initializes multiple audio hardware registers and memory locations with specific values, setting up audio channel configurations and enabling certain hardware features.
+
+### logged disk load from James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf boot-block load
+
+- `initialize_system_and_dma`: Initializes system memory locations by copying data from a table to a specific address, sets up hardware registers including DMA control and interrupt enable bits, and performs two consecutive disk DMA transfers.
+- `execute_sequential_disk_reads`: Sets specific memory addresses and performs two consecutive disk DMA transfers.
+- `initialize_library_data`: Clears a global variable, reads system memory limits, and initializes library data structures.
+- `setup_and_execute_disk_read`: Prepares for disk data processing by performing arithmetic operations on register values, storing a constant value to a memory location, calling another routine to process disk data, and manipulating hardware registers related to disk access.
+- `process_disk_data`: Reads disk data blocks, performs bit manipulations and checksum calculations, then stores results in a table and copies data between memory locations.
+- `update_hardware_register`: Modifies bits in a hardware register through direct memory access.
+- `frag_bset_bra`: Short code fragment that sets bit 1 of the memory at a1, then jumps to another point in the code.
+- `configure_hardware_registers`: Clears specific bits in a byte, sets another bit, writes constant values to multiple memory offsets, and waits for a bit to be set.
 
 ### logged disk load from James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf boot-block load
 
@@ -94,7 +107,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `transform_vertices_by_rotation`: Looks up sine and cosine style values from a table and builds a three-by-three rotation matrix in fixed-point.
 - `draw_line_segments_with_blitter`: Reads pairs of point indices from a table until a negative terminator, looks up each pair of endpoints and orders them by vertical position.
 - `compute_bounds_and_program_fill`: Scans forty-five pairs of projected coordinates for their extreme values, computes a start address and width, and programs the blitter with a fill control word after waiting for it to go idle.
-- `tiny_ori_ori`: Small routine of 2 instructions that merges 180 into d3, then merges 196 into -(a0).
+- `fall_through_entry`: Entry point part-way through straight-line code: runs two instructions (roxl.w, ori.b) and then falls through into the code that follows, with no return of its own.
 - `tiny_ori_ori_2`: Small routine of 2 instructions that merges 180 into d4, then merges 4 into -(a0).
 - `fade_colour_channels_toward_target`: Derives a brightness-like level from a cross product of coordinate differences and clamps it.
 - `clear_audio_dma`: The routine writes to the four audio volume registers and to the DMA control register, setting the audio channels off and clearing DMA enables.

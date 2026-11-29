@@ -5,6 +5,32 @@
 ### anim
 (continued)
 
+- `update_animation_frame_data_6`: Subtracts a value from two registers, performs a bitwise OR on those registers, compares a register to one of the results, and conditionally updates a register before loading a value from a memory location pointed to by a register.
+- `decrement_animation_frame_counters_2`: If a 16-bit value in a register is not greater than or equal to a value in another register, it subtracts that value from two different 16-bit counters, performs a bitwise OR on the results, and compares the result to a third 16-bit value before returning or branching to another routine.
+- `compare_and_reload_animation`: Subtracts a 16-bit value in d7 from d3, compares d1 to d3, and if d1 is not greater than d3, stores d7 in d6, loads two 16-bit values from offsets 932 and 936 of the structure in a6 into d1 and d3, then branches to another routine.
+- `update_and_reload_animation`: Subtracts d7 from d6 and d5, performs a bitwise OR on d5 and d6, compares d1 to d6, and if d1 is not greater than d6, stores d7 in d6, loads a 16-bit value from offset 4 of the structure in a6 into d1, loads a 16-bit value from offset 932 of the structure in a6 into d3, then branches to another routine.
+- `decrement_animation_frame_counters`: Compares two 16-bit values in registers, and if the first is smaller than the second, subtracts the first from both registers, performs a bitwise OR on the results, and compares the result to a third value before returning or branching to another routine.
+- `subtract_and_reload_animation`: Subtracts d7 from d6, compares d1 to d6, and if d1 is not greater than d6, stores d7 in d6, loads a 16-bit value from offset 4 of the structure in a6 into d1, loads a 16-bit value from offset 936 of the structure in a6 into d3, then branches to another routine.
+- `update_animation_frame_counters_2`: Compares two 16-bit values in registers and branches based on the result; if specific conditions are met, it subtracts one value from another, compares the result to a third value, and if the result is not greater than that value, it reloads two 16-bit values from offsets 12 and 940 of the structure in a6 into registers d1 and d3 before branching to another routine.
+- `compare_and_reload_values_2`: Subtracts d6 from d7, compares d1 to d7, and if d1 is not greater than d7, loads a 16-bit value from offset 936 of the structure in a6 into d1, loads a 16-bit value from offset 4 of the structure in a6 into d3, then branches to another routine.
+- `compare_and_increment_pointer_4`: Compares a 16-bit value in a register to a 16-bit value in another register; if the first is greater than the second, it branches to another routine, otherwise it increments a pointer in a6 by 8 and returns.
+- `subtract_and_compare_animation_values`: Subtracts a 16-bit value in d6 from d3 and branches if the result is zero; otherwise, it compares d1 to d3, loads two 16-bit values from offsets 932 and 12 in a6, compares them, and if d1 is greater than the value from offset 12, exchanges d1 and d3 before branching to another routine.
+- `clamp_and_update_animation_value`: Calls compare_and_increment_pointer to check a 16-bit value and then calls clamp_and_update_value to restrict a 16-bit value in d6 to a range defined by a structure in a3 before storing the result.
+- `clamp_and_update_value_3`: Clamps a 16-bit value in d6 to a range between 127 and 65457 using a value stored at offset 1476 of a structure in a3, then stores the result back to that same offset.
+- `compare_and_branch_pointer`: Compares a 16-bit value in a register to a 16-bit value in another register and branches to another routine if the first is greater than the second.
+- `read_word_from_a6`: loads a word from the address pointed to by a6 into d0.
+- `shift_and_jump_routine`: Shifts d0 right by two, loads words from offsets 12, 14, 1876, and 1878 of the structure in a6 into d1, d6, d2, and d3, loads words from offsets 908 and 910 into d4 and d5, then jumps to another routine.
+- `read_word_from_a6_2`: copies a word from the address pointed to by a6 into d0.
+- `double_and_jump_routine`: Multiplies d0 by four, loads words from offsets 4, 6, 908, 910, 1868, and 1870 of the structure in a6 into d1, d6, d2, d3, d4, and d5 respectively, then jumps to another routine.
+- `read_word_from_a6_3`: transfers a word from the address in a6 into d0.
+- `double_and_jump_routine_variant`: Multiplies d0 by four, loads words from offsets 4, 6, 932, 934, 1868, and 1870 of the structure in a6 into d1, d6, d2, d3, d4, and d5 respectively, then jumps to another routine.
+- `move_word_to_register`: Moves a 16-bit word from the location pointed to by a6 into d0.
+- `shift_and_jump_routine_variant`: Shifts d0 right by two, loads words from offsets 4, 6, 1876, and 1878 of the structure in a6 into d1, d6, d2, and d3, loads words from offsets 908 and 910 into d4 and d5, then jumps to another routine.
+- `double_and_jump_routine_variant_2`: Multiplies d0 by four, loads words from offsets 4, 6, 1876, 1878, 1868, and 1870 of the structure in a6 into d1, d6, d2, d3, d4, and d5 respectively, then jumps to another routine.
+- `load_word_from_a6_to_d0`: Loads a 16-bit word from the memory location pointed to by a6 into d0.
+- `double_and_jump_routine_variant_3`: Multiplies d0 by four, loads words from offsets 932, 934, 908, 910, 2772, and 2774 of the structure in a6 into d1, d6, d2, d3, d4, and d5 respectively, then jumps to another routine.
+- `update_sprite_y_coordinate`: Subtracts a value from a 16-bit integer stored at an offset in a structure pointed to by a6 and stores the result back to the same location.
+- `update_structure_values_2`: Adds d6 to itself, stores the result at offset -36 of a3, then performs two subtractions using d5 to calculate and store a negated value at offset -34 of a3 before returning.
 - `double_and_scale_deltas`: Doubles d5, stores it as a word at offset -36 of a3, subtracts d6 from d5 twice around a copy into d4, negates d5, and stores it as a word at offset -34 of a3, then returns.
 - `tiny_neg_2`: Small routine of 1 instruction that negates d0.
 - `fetch_shifted_word`: Adds d0 to itself, compares the result to 32, and if it is not below 32, shifts d0 left by 7 bits, loads a word from a table at offset 126 plus d0 into d0, and branches to another routine.
@@ -14,7 +40,7 @@
 - `set_d2_and_branch`: Loads the value 95 into register d2 and branches to another routine.
 - `calculate_a6_offset`: Clears d2, checks if d0 is positive, and if it is not, moves d0 to d5, sets d0 to d2, calculates d2 plus d0 plus 1, adds this to a6, and returns.
 - `update_animation_frame_index`: Increments a byte at an offset within a structure pointed to by a6 and calls another routine.
-- `compute_word_deltas_from_table`: Processes a block of 26 instructions that combines word values from the structure and register set, storing results back into memory before returning to the caller.
+- `compute_coordinate_values`: Performs a sequence of word arithmetic on registers and structure fields reached through a3, storing the results back into memory through pointers, and returns to its caller when finished.
 - `copy_structure_fields_2`: Copies four 16-bit words from offsets 1146, 1148, 1148, and 1150 of a3 into offsets 1170, 1172, 1174, and 1176 of a3, using d0 as a source for two of these writes.
 - `update_animation_structure`: Calls several routines to update sprite coordinates, increment animation frame indices, and perform arithmetic on structure values.
 - `update_structure_values_11`: Calls a routine that performs arithmetic in a loop and stores a word from d7 into a location pointed to by a1.
@@ -367,7 +393,7 @@
 - `updates_accumulators_decrements_counter`: Adds a word from the structure in a3 into d3, adds a longword from that structure into d1 and subtracts another longword from d6.
 - `decrement_word_counter_dispatch`: Decrements the word at offset -44 of the structure in a3 and, depending on the result, branches to another routine, with the 13 instructions adjusting a6 and a4 as they go.
 - `compare_and_call_animation_update_2`: Compares a longword at offset 1412 of a structure in a3 with a longword at offset 1132 of the same structure, and calls a routine if they are equal.
-- `process_pea_referenced_block`: Runs a 17-instruction sequence whose address is taken by a pc-relative push, which is the only reference to this block in the file.
+- `copy_table_entries_to_buffer`: Reads successive words from a table in a0, stores each one through the pointer in a1 with a stride of 2, and returns once the word count in d0 reaches zero.
 - `branch_to_copy_block`: Contains only a short branch forward to a nearby point, which is where the block copy begins.
 - `clear_long_then_jump_2`: Does a no-operation, clears the 32-bit long at the address held in a1, then jumps unconditionally to the code at the fixed address 54676 (decimal for hex d394), handing control to the table-pointer loading routine without returning here.
 - `copies_block_then_jumps`: Pushes a return address referencing a nearby block, saves registers d0, d2-d4, d7 and a0 on the stack, copies a long from the pointer in a1 into a fixed absolute location, clears the long at a1 and advances a1, copies the next long into that location, then saves registers d1, d5-d6, a2, a4 and a6 and jumps to a fixed absolute address.
@@ -587,7 +613,7 @@
 - `transfer_byte_to_memory`: Loads a byte from a memory location pointed to by a register into another register and then calls empty_stub_144 before returning.
 - `update_sprite_position_3`: Reads a 16-bit value from a memory location pointed to by a register, adds it to a 16-bit value stored at an offset within a structure in a6, and writes the result back to that structure.
 - `update_sprite_position_offset`: Reads a 16-bit value from a table using an index in d0, adds it to a 16-bit coordinate stored in a global variable, and writes the result back to that variable.
-- `update_sprite_position_table`: Reads a 16-bit coordinate from a table using an index in a register, adds a signed 16-bit offset to it, and stores the result back into the table.
+- `update_sprite_position_12`: Swaps bits of d1 and d6, fetches a 16-bit word from a table at offset 126 of a5 using an index derived from d5, performs multiplications and shifts involving d4 and d5, and adds a value from offset 904 of a structure in a3.
 - `compare_structure_word`: Compares a 16-bit word at offset 38 of the structure in a3 with d3 and d5, and calls another routine to handle the comparison results.
 - `adjust_conditional_value`: Negates d5, compares d4 to it, and if d4 is lower than the negated value, branches; otherwise it modifies d7 and d5 before branching.
 - `multiply_on_condition`: Compares d4 to d7, and if d4 is not lower than d7 and d4 is not 1 or higher, multiplies d7 by d5 and branches.
@@ -617,11 +643,11 @@
 - `conditionally_update_sprite_table`: Compares a structure word against a constant and, when the comparison matches, calls a helper and then the sprite position table update routines through the sprite position offset path.
 - `conditional_sprite_table_update`: Tests a structure word and, if the comparison matches, calls the sprite position update table handler after the unreached code helper.
 - `calculate_and_store_sum`: Subtracts two longwords from a structure in a3, loads a pointer from a structure in a6, and if a byte at offset negative 120 of that structure is not negative, adds two masked 7-bit values from d2 and d3 and stores the result in a byte at offset 48 of the structure in a3.
-- `execute_unreached_logic_2`: Calls execute_unreached_code_2, update_sprite_position_table, and compare_structure_word.
-- `execute_unreached_logic`: Performs a sequence of data manipulations and conditional branches and calls execute_unreached_code_2, update_sprite_position_table, and compare_structure_word.
-- `update_sprite_animation_state_2`: Calls update_sprite_position_offset, update_sprite_position_table, compare_structure_word, and update_sprite_coordinate_offset in sequence.
-- `update_sprite_data`: Calls update_sprite_position_offset, update_sprite_position_table, compare_structure_word, and update_sprite_coordinate_offset.
-- `update_sprite_coordinate_offset`: Reads a 16-bit coordinate from a table using an index in a register, adds a signed 16-bit offset to it, and stores the result back into the table, then calls update_sprite_position_table.
+- `execute_unreached_logic_2`: Calls execute_unreached_code_2, update_sprite_position_12, and compare_structure_word.
+- `execute_unreached_logic`: Performs a sequence of data manipulations and conditional branches and calls execute_unreached_code_2, update_sprite_position_12, and compare_structure_word.
+- `update_sprite_animation_state_2`: Calls update_sprite_position_offset, update_sprite_position_12, compare_structure_word, and update_sprite_coordinate_offset in sequence.
+- `update_sprite_data`: Calls update_sprite_position_offset, update_sprite_position_12, compare_structure_word, and update_sprite_coordinate_offset.
+- `update_sprite_coordinate_offset`: Reads a 16-bit coordinate from a table using an index in a register, adds a signed 16-bit offset to it, and stores the result back into the table, then calls update_sprite_position_12.
 - `accumulates_offsets_and_sets_flag`: Adds two longwords read from offsets 1174 and 1170 of a3 into d1 and d6, masks two data registers to 7 bits, and sets a byte at offset 48 of a3 to the sign of a comparison, branching past a conditional path when the byte at offset -3 of a6 is negative.
 - `refreshes_sprite_table_on_match`: Compares a structure word with a constant and, when equal, calls the unreached code helper and then the sprite position update table handler.
 - `check_and_refresh_sprite_table`: Compares a structure word with a constant and, when equal, calls the unreached code helper and then the sprite position update table handler.
@@ -698,7 +724,7 @@
 - `indirect_jump_stub_263`: Jump stub: passes control to an address held in or computed from register a2, so the target is only known at run time.
 - `apply_bitwise_and_loop`: Performs a bitwise AND of d0 with three consecutive 16-bit words at the current a0 location, increments a0 by 38, and loops using d5 as a counter until it returns.
 - `and_masks_across_bitplane_rows`: ANDs d0 into the word at a0 with post-increment and into words at offsets 7998 and 24000 from a0, ANDs d7 into the word at a0 and into words at offsets 8000 and 24002 from a0, advances a0 by 38 bytes, and repeats while the loop counter d5 is not exhausted.
-- `masks_three_bitplane_words`: Ands a mask in d0 into the word at a0 and into the words at offsets 7998 and 15998 from a0, then advances a0 by 2, and writes d1 in the same three places with the same offsets.
+- `masks_and_stores_column_bitplanes`: Applies AND masks from d0 and d7 and stores d1 into a block of words through a0 at offsets 0, 7998 and 15998 in the first six pairs of the loop, advancing a0 by 36 bytes per iteration.
 - `compare_word_branch_or_return`: Compares the low word of data register d1 with the signed constant -128; if it is greater than or equal to that value it branches to the following routine, otherwise it returns.
 - `increments_masks_and_branches_bytes`: Calls a routine that increments and clears a counter, applies a mask to a value from an absolute address and jumps with an OR, and stores bytes before branching, then calls one further routine.
 - `store_bytes_and_branch`: Stores the bytes from d4 and d2 into the memory location pointed to by a3, increments a3 by 2, and branches.
@@ -939,7 +965,7 @@
 - `calculate_and_set_bit`: Loads a word from an offset of 14 from a6, shifts it left by three, adds 16, calls another routine, moves a long word from a2 to d0, sets bit 31 of d0, and branches to another location.
 - `call_library_vector_30_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
 - `restore_processor_state`: Copies a value from a register to a stack offset, masks the stack pointer, and restores the processor status.
-- `call_indirect_via_table`: Calls another routine through a pointer stored in a global variable and returns the value produced by that indirect call.
+- `call_patch_hook_with_stack_scratch`: Saves registers, builds a scratch stack pointer below the current stack, loads a function pointer from the patch base plus offset and calls it with d0 set to twelve, then returns d1.
 - `execute_sequence_with_clear`: Performs several operations including a call to another routine that clears d0 and copies the stack pointer to a2, before continuing with further data movement and register updates.
 - `tiny_clr_movea_rts`: Small routine of 3 instructions that clears d0, then copies (a7)+ to a2, then returns.
 - `scan_for_marker`: Iterates through an array of words starting from an input pointer.

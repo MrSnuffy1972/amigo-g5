@@ -5,6 +5,34 @@
 ### anim
 (continued)
 
+- `update_animation_frame_attributes_17_alt`: Calls routines to fetch an animation frame pointer and interpolate structure attribute fields twice.
+- `fetch_animation_frame_pointer_41`: Calculates an index by doubling a value and masking it with 60, then loads a pointer from a table using that index and an offset of 126.
+- `update_animation_frame_attributes_21`: Calls routines to fetch an animation frame pointer, interpolate structure attribute fields twice, and calculate sprite attribute offsets.
+- `fetch_animation_pointer_8`: Multiplies d0 by four, masks it with 60, loads a pointer from a table at offset 126 of the structure in a2 into a2, swaps d0, and branches.
+- `process_animation_interpolation_4`: Calls routines to interpolate timing, geometry, and structure attributes, update sprite dimensions, and update animation frame attributes.
+- `process_animation_interpolation_2`: Exchanges d0 with d1 and d7 with d6, then interpolates timing values, geometry, and structure attributes while applying an inverted mask.
+- `exchange_animation_registers_2`: Swaps the contents of d0 with d1 and d7 with d6, then branches.
+- `process_animation_interpolation_3`: Exchanges registers, interpolates timing and geometry attributes, and applies an inverted mask to a word in a structure in a3.
+- `interpolate_animation_process`: Calls process_animation_interpolation_3, fetch_animation_frame_pointer_31, interpolate_structure_attribute_geometry, and calculate_sprite_attribute_offsets.
+- `fetch_animation_frame_pointer_31`: Calculates an index by doubling a value and masking it, then loads a pointer from a table using that index and an offset of 126.
+- `process_animation_attributes_5`: Calls routines to interpolate structure attributes, update sprite dimensions, and update animation frame attributes.
+- `process_animation_attributes_2`: Calls routines to exchange registers, apply an inverted mask to a word in a structure in a3, interpolate animation attribute fields, and update sprite dimension attributes.
+- `swap_registers_and_branch_22`: Exchanges the contents of long words in two pairs of registers and then performs a short branch to another routine.
+- `interpolate_structure_attributes_4`: Applies an inverted mask to a word in a structure in a3 and calculates interpolated values for a structure using table lookups.
+- `interpolate_structure_attributes_5`: Calls fetch_animation_pointer_9, interpolate_structure_attributes_4, update_sprite_dimension_attributes, and interpolate_structure_attribute_fields_2.
+- `fetch_animation_pointer_9`: Multiplies a value in d0 by four, masks it to a range of zero to sixty, and uses the result as an index to load a longword from a table into a2.
+- `clamp_value_using_table`: Loads a 16-bit word from the address in a6 into d0, shifts d0 right by two bits, and calls a routine to clamp the value using bounds from the stack.
+- `call_and_branch_offset_3`: Calls a routine, pushes a longword onto the stack, and branches to another routine.
+- `compare_and_call_conditional`: Compares a 16-bit word at offset 940 of the stack frame with a 16-bit word at offset 4 of the stack frame; if the first value is not greater than the second, it calls another routine, pushes a 32-bit address onto the stack, copies the stack pointer's top word into d0, and branches to another routine; otherwise, it returns.
+- `transfer_stack_word_to_d0`: Calls another routine, pushes a constant value onto the stack, copies a 16-bit word from the stack pointer to d0, and then branches to another routine.
+- `dispatch_animation_handler_clamp`: Compares a word in d0 to 16384 and, if not greater, masks a byte from the address in a6 with 60, loads a pointer into a0, and calls a routine using a table and the masked d0.
+- `swap_and_branch`: Swaps two longwords at offsets 964 and 1892 of the structure in a6, compares a word at offset 972 with a word at offset 4, branches if the comparison is not greater than, calls a routine, pushes a longword onto the stack, loads a word from the structure in a6 into d0, and branches to another routine.
+- `branch_to_offset`: Pushes a longword onto the stack and branches to a relative offset.
+- `manage_animation_bounds`: Executes a sequence of comparisons and calls to routines that handle animation structures, bounding box adjustments, and sprite data interpolation.
+- `calculate_interpolated_sprite_data`: Calls a routine to calculate sprite attribute offsets and another to interpolate structure attribute fields via table lookups.
+- `interpolate_geometry_attributes`: Fetches an animation frame pointer, interpolates structure geometry, and updates sprite dimension attributes.
+- `fetch_and_interpolate_geometry`: Calls a routine to fetch an animation frame pointer, interpolate structure attribute geometry, and calculate sprite attribute offsets.
+- `fetch_animation_frame_pointer_32`: Multiplies a value in d0 by four, masks it with 60, and uses the result as an index into a table to load a pointer into a2.
 - `execute_animation_interpolation`: Calls swap_and_load_address, compare_and_exchange_registers_3, interpolate_animation_data_fields, apply_inverted_mask_or, interpolate_animation_timing_values, and update_sprite_dimension_attributes.
 - `swap_and_load_address`: Loads a constant into a2, swaps d1 with d2, d6 with d3, d0 with d4, and d7 with d5, then branches.
 - `swap_registers_and_branch_25`: Loads a constant into register a2, exchanges the contents of registers d1 and d0, exchanges the contents of registers d6 and d7, and then performs a short branch to another routine.
@@ -591,9 +619,9 @@
 - `copy_and_set_status`: Calls a routine to modify registers and branch, a routine to copy eight long words, and a routine to store the byte value 1 at offset 1526 of a3.
 - `modify_registers_and_branch`: Subtracts d1 from d4, adds d3 to d2, and branches to another routine.
 - `set_status_byte`: Stores the byte value 1 into a memory location at offset 1526 relative to a3.
-- `copy_and_modify_data`: Calls modify_registers_and_branch, copy_eight_long_words, and set_status_byte.
+- `copy_and_modify_data`: Calls modify_registers_and_branch, copy_long_words_2, and set_status_byte.
 - `copy_long_words`: Copies eight 32-bit words from the source pointed to by a2 to eight destination locations relative to a0, incrementing both pointers during the process.
-- `copy_eight_long_words`: Copies eight 32-bit words from the source pointed to by a2 to eight destination locations relative to a0, incrementing both pointers during the process, and calls another routine.
+- `copy_long_words_2`: Copies eight 32-bit words from the source pointed to by a2 to eight destination locations relative to a0, incrementing both pointers during the process, and calls another routine.
 - `process_animation_frame_data`: Loads a value from a table into a register and calls execute_complex_routine_3, then returns.
 - `execute_complex_routine_3`: This routine contains 36 instructions but its specific logic is not provided in the instruction list.
 - `calculate_and_subtract_values`: Calls calculate_register_differences, compare_and_subtract_values, and perform_animation_logic.
@@ -601,7 +629,7 @@
 - `compare_and_subtract_values`: Adds d5 to d4, compares the result to 128, and if not greater than 128, subtracts a byte from offset 1 of a6 from a byte at offset 4 of a6, subtracts a byte from offset 1 of a6 from a byte at offset 121 of a6, and branches to another routine; otherwise it branches to another routine.
 - `perform_animation_logic`: The routine performs a series of operations involving data manipulation and conditional branching based on the provided code structure.
 - `update_status_values`: Copies a 16-bit word from an offset of 1048 in a table to two consecutive locations at offset 1032 and 1034 of another table, then negates the values in d3 and d4 before returning.
-- `copy_and_negate_status_word`: Copies a 16-bit word from a table at offset 1048 to two consecutive locations at offset 1032 and 1034 of another table, then negates the value in register d0 and calls update_status_values.
+- `update_status_values_3`: Copies a 16-bit word from a table at offset 1048 to two consecutive locations at offset 1032 and 1034 of another table, then negates the value in register t.
 - `update_status_values_2`: Copies a 16-bit word from an offset of 1048 in a table to two consecutive locations at offset 1032 and 1034 of another table, then negates t.
 - `initialize_pointers`: Loads two constant addresses into a3 and a5.
 - `update_animation_and_status`: Calls routines to write control bytes to a table, update status fields using bytes from a structure in a6, and update animation indices.
@@ -720,7 +748,7 @@
 - `copy_byte_to_memory`: Reads a byte from a memory location pointed to by a register and stores it into a memory location pointed to by another register, then calls empty_stub_144.
 - `update_sprite_position_3`: Reads a 16-bit value from a memory location pointed to by a register, adds it to a 16-bit value stored at an offset within a structure in a6, and writes the result back to that structure.
 - `update_sprite_position_offset`: Reads a 16-bit value from a table using an index in d0, adds it to a 16-bit coordinate stored in a global variable, and writes the result back to that variable.
-- `update_sprite_position_table`: Reads a 16-bit coordinate from a table using an index in a register, adds a signed 16-bit offset to it, and stores the result back into the table.
+- `update_sprite_position_7`: Swaps bits of d1 and d6, fetches a 16-bit word from a table at offset 126 of a5 using an index derived from d5, performs multiplications and shifts involving d4 and d5, and adds a value from offset 904 of a structure in a3.
 - `compare_structure_word_and_branch_2`: Compares a 16-bit word at offset 38 of the structure in a3 against the values in d3 and d5, then calls another routine if either comparison is less than or equal to zero.
 - `negate_and_compare_registers`: Negates d5, compares d4 to the new d5, and branches if d4 is lower; otherwise, it decrements d7, negates d5 again, and clears d5 if d7 is negative.
 - `multiply_and_branch`: Compares d4 with d7, and if d4 is not lower than d7, compares d4 with 1; if d4 is higher than 1, it multiplies d7 by d5 and branches.
@@ -753,7 +781,7 @@
 - `update_animation_state_8`: Increments a 16-bit global variable, updates a coordinate in a table using a signed 16-bit offset and a register index, and calls another routine.
 - `update_animation_state_6`: Increments a 16-bit global variable, updates a sprite coordinate in a table using a register index and a signed 16-bit offset, and calls another routine if a 16-bit word at offset 38 of a structure in a3 matches the values in d3 and d5.
 - `update_animation_sprite_coordinates`: Updates a sprite's coordinate using an offset from a table, modifies a coordinate in a table using a signed offset, and calls another routine if a 16-bit word at offset 38 of a structure matches specific values.
-- `update_animation_data_2`: Calls update_sprite_position_offset, update_sprite_position_table, compare_structure_word_and_branch_2, and process_animation_data_4.
+- `update_animation_data_2`: Calls update_sprite_position_offset, update_sprite_position_7, compare_structure_word_and_branch_2, and process_animation_data_4.
 - `process_animation_data_4`: Increments a 16-bit global variable, adds a signed 16-bit offset to a coordinate from a table using a register index, and calls another routine if a 16-bit word at offset 38 of a structure in a3 matches the values in d3 and d5.
 - `combine_offsets_branch_structure`: Adds a longword from offset 1176 of a3 into d1 and subtracts a longword from offset 1170 of a3 from d6, then advances a6 by 3.
 - `branch_structure_word_position_update`: Checks a word in the structure in a6 against a constant and calls the animation state and sprite position update routines, branching to the position update routine based on a word in the structure in a3.
@@ -1072,7 +1100,7 @@
 - `process_and_branch`: The routine loads a word from an offset of a4, shifts it left by three, adds 16, moves a4 to a1, calls another routine, loads a long word from a2, sets bit 31 of that word, and branches to another location.
 - `call_library_vector_30_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
 - `restore_processor_state`: Saves the address in register zero into a register, stores the contents of register one onto the stack at an offset of two, masks the stack pointer to a word alignment, and returns from an exception.
-- `call_indirect_via_table`: Calls another routine through a pointer stored in a global variable and returns the value produced by that indirect call.
+- `call_patch_hook_with_stack_scratch`: Saves registers, builds a scratch stack pointer below the current stack, loads a function pointer from the patch base plus offset and calls it with d0 set to twelve, then returns d1.
 - `execute_and_return`: Performs a series of operations and calls another routine.
 - `tiny_clr_movea_rts`: Small routine of 3 instructions that clears d0, then copies (a7)+ to a2, then returns.
 - `scan_for_marker`: Iterates through an array of words starting from an input pointer.
@@ -1131,7 +1159,7 @@
 
 ### MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a2].adf:if
 
-- `traverse_list_and_buffer_data`: Walks a linked list to find the maximum value in a specific field, then writes a header and fills a global buffer with sequential words.
+- `find_max_and_prepare_buffer_5`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `transfer_register_and_branch_2`: Moves the contents of register d1 into register d0 and then branches to another routine.
 - `tests_table_bit_and_processes_structures`: Loads a longword from the structure at a1, shifts it left by 2 and tests a longword from the table at a0 at that index, then reads and writes fields of the structures at a1 and a2 in a fixed sequence, calling another routine each time.
 - `branches_on_structure_field_2`: Loads a longword from the structure in a1, shifts it left by 2 and tests a longword from the table in a0 at that index.

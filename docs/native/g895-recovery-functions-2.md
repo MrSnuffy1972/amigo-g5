@@ -5,6 +5,31 @@
 ### anim
 (continued)
 
+- `execute_conditional_callback_a1`: Tests bit 0 of d4, and if set, updates a4 with a pointer at offset 336 of the structure in a4, decrements d5, and calls the routine at a1 if d5 is non-negative, before jumping to the address in a2.
+- `empty_stub_34`: Empty routine: returns to the caller immediately without doing anything.
+- `process_conditional_address_logic`: Compares d4 to d2 and branches to another routine if d4 is lower; otherwise it exchanges d2 and d4, compares a 16-bit value at a1 to 24570, and branches to another routine if they are not equal; it then compares a1 to a2, branches to another routine if a1 is lower, subtracts a1 from a2, loads a constant into a1, adds a1 to a2, and branches to another routine.
+- `load_address_and_branch_17`: Loads the constant value 17340 into a1 and branches to another routine.
+- `compare_and_branch_address_5`: Compares a1 to a2 and branches to another routine if a1 is higher, otherwise it loads 17336 into a1 and branches to another routine.
+- `update_animation_frame_and_pointer`: Calls a subroutine, then if a 16-bit value from the stack is non-zero, it either fetches a value from a table and writes a bit-shifted version to a location in a3, or performs a calculation involving a table and a multiplier to write to a3, then calls another routine and an indirect jump.
+- `update_animation_frame_and_call_handler_2`: Calculates an offset into a table based on two registers, stores a bit-shifted version of the retrieved 16-bit value into a memory location via a pointer, and calls a subroutine through a pointer if a 16-bit counter in a register is greater than one.
+- `conditionally_call_subroutine_via_pointer`: Tests bit 0 of a register and, if set, decrements a 16-bit value in d5 and calls a subroutine through a pointer in a1 if the result is non-negative, before performing an indirect jump through a pointer in a2.
+- `empty_stub_35`: Empty routine: returns to the caller immediately without doing anything.
+- `update_animation_frame_index_11`: Reads a 16-bit value from a pointer in a1, then uses the lower byte as an index to fetch a value from a table and store it at a location pointed to by a3.
+- `update_animation_frame_data_72`: Fetches a 16-bit value from a table using an index and an offset, then stores a bit-shifted version of that value into a memory location via a pointer.
+- `execute_conditional_function_call`: Checks bit 0 of a register, and if set, decrements a 16-bit value in d5 and calls a function pointer in a1 if the result is non-negative, before performing an indirect jump through a pointer in a2.
+- `empty_stub_36`: Empty routine: returns to the caller immediately without doing anything.
+- `update_animation_frame_dual_offsets`: Calls a subroutine via a pointer at offset 2 of a structure in a1.
+- `update_animation_frame_data_3`: Fetches a value from a table using an index calculated from two registers, shifts it, and writes the results to offsets 6 and 8 of a structure pointed to by a3.
+- `execute_conditional_callback_b1`: Tests bit 0 of d2, and if set, updates a4 with a pointer at offset 1344 of the structure in a4, decrements d5, and calls the routine at a1 if d5 is non-negative, before jumping to the address in a2.
+- `empty_stub_37`: Empty routine: returns to the caller immediately without doing anything.
+- `update_dual_offsets_3`: Calls a subroutine via a pointer, then if a value is between 1 and 16, fetches a 16-bit value from a table and writes shifted versions of its high byte to offsets 6 and 8 of a structure in a3; otherwise, it calculates a value using a multiplier and writes it to offset 6 of the structure.
+- `update_dual_offsets`: Fetches a 16-bit value from a table using a calculation based on d2 and d5, then writes shifted versions of its high byte to offsets 6 and 8 of a structure in a3.
+- `execute_conditional_subroutine_2`: Checks bit 0 of a word in d2; if set, it decrements a 16-bit value in d5 and, if the result is not negative, calls a subroutine via a pointer in a1 before returning via an indirect jump through a pointer in a2.
+- `empty_stub_38`: Empty routine: returns to the caller immediately without doing anything.
+- `interpolate_animation_attribute_fields`: Calculates interpolated 16-bit values by fetching coefficients from a table using indices derived from differences, then updates multiple attribute fields within a structure.
+- `update_animation_attribute_fields_2`: Calculates two 16-bit values by fetching coefficients from a table using indices and multiplying them by scaled differences, then stores these results into a structure in a3.
+- `update_animation_attribute_fields`: Calculates and updates multiple 16-bit attribute fields within a structure using values fetched from tables based on indices, performing bitwise shifts and comparisons before calling another routine or updating the structure with calculated results.
+- `adjust_stack_pointer`: Adds 2 to the stack pointer and returns.
 - `update_animation_frame_attributes_3`: Fetches 16-bit values from a table using calculated indices to update specific attribute fields in a structure, including shifting and storing values into offsets 0 and 3.
 - `set_address_and_branch`: Loads the constant value 43bc into a1 and branches to a different location.
 - `compare_and_branch_address`: Compares a1 with a2 and, if a1 is not higher than a2, loads 43a8 into a1 and branches to a different location.
@@ -1447,31 +1472,3 @@
 - `update_animation_frame_data_66`: Fetches an animation frame pointer from a data structure and calls update_animation_frame_attributes_17_2, update_animation_frame_attributes_21, apply_inverted_mask_or, calculate_sprite_attribute_offsets, and update_sprite_dimension_attributes.
 - `update_animation_frame_attributes_17_2`: Calls routines to update animation frame attributes and interpolate structure attribute fields using a pointer from a data structure.
 - `update_animation_frame_attributes_17`: Calls update_animation_frame_attributes_8 and interpolate_structure_attribute_fields_2 using a pointer retrieved from a data structure.
-- `update_animation_frame_attributes_17_alt`: Calls routines to fetch an animation frame pointer and interpolate structure attribute fields twice.
-- `fetch_animation_frame_pointer_41`: Calculates an index by doubling a value and masking it with 60, then loads a pointer from a table using that index and an offset of 126.
-- `update_animation_frame_attributes_21`: Calls routines to fetch an animation frame pointer, interpolate structure attribute fields twice, and calculate sprite attribute offsets.
-- `fetch_animation_pointer_8`: Multiplies d0 by four, masks it with 60, loads a pointer from a table at offset 126 of the structure in a2 into a2, swaps d0, and branches.
-- `process_animation_interpolation_4`: Calls routines to interpolate timing, geometry, and structure attributes, update sprite dimensions, and update animation frame attributes.
-- `process_animation_interpolation_2`: Exchanges d0 with d1 and d7 with d6, then interpolates timing values, geometry, and structure attributes while applying an inverted mask.
-- `exchange_animation_registers_2`: Swaps the contents of d0 with d1 and d7 with d6, then branches.
-- `process_animation_interpolation_3`: Exchanges registers, interpolates timing and geometry attributes, and applies an inverted mask to a word in a structure in a3.
-- `interpolate_animation_process`: Calls process_animation_interpolation_3, fetch_animation_frame_pointer_31, interpolate_structure_attribute_geometry, and calculate_sprite_attribute_offsets.
-- `fetch_animation_frame_pointer_31`: Calculates an index by doubling a value and masking it, then loads a pointer from a table using that index and an offset of 126.
-- `process_animation_attributes_5`: Calls routines to interpolate structure attributes, update sprite dimensions, and update animation frame attributes.
-- `process_animation_attributes_2`: Calls routines to exchange registers, apply an inverted mask to a word in a structure in a3, interpolate animation attribute fields, and update sprite dimension attributes.
-- `swap_registers_and_branch_22`: Exchanges the contents of long words in two pairs of registers and then performs a short branch to another routine.
-- `interpolate_structure_attributes_4`: Applies an inverted mask to a word in a structure in a3 and calculates interpolated values for a structure using table lookups.
-- `interpolate_structure_attributes_5`: Calls fetch_animation_pointer_9, interpolate_structure_attributes_4, update_sprite_dimension_attributes, and interpolate_structure_attribute_fields_2.
-- `fetch_animation_pointer_9`: Multiplies a value in d0 by four, masks it to a range of zero to sixty, and uses the result as an index to load a longword from a table into a2.
-- `clamp_value_using_table`: Loads a 16-bit word from the address in a6 into d0, shifts d0 right by two bits, and calls a routine to clamp the value using bounds from the stack.
-- `call_and_branch_offset_3`: Calls a routine, pushes a longword onto the stack, and branches to another routine.
-- `compare_and_call_conditional`: Compares a 16-bit word at offset 940 of the stack frame with a 16-bit word at offset 4 of the stack frame; if the first value is not greater than the second, it calls another routine, pushes a 32-bit address onto the stack, copies the stack pointer's top word into d0, and branches to another routine; otherwise, it returns.
-- `transfer_stack_word_to_d0`: Calls another routine, pushes a constant value onto the stack, copies a 16-bit word from the stack pointer to d0, and then branches to another routine.
-- `dispatch_animation_handler_clamp`: Compares a word in d0 to 16384 and, if not greater, masks a byte from the address in a6 with 60, loads a pointer into a0, and calls a routine using a table and the masked d0.
-- `swap_and_branch`: Swaps two longwords at offsets 964 and 1892 of the structure in a6, compares a word at offset 972 with a word at offset 4, branches if the comparison is not greater than, calls a routine, pushes a longword onto the stack, loads a word from the structure in a6 into d0, and branches to another routine.
-- `branch_to_offset`: Pushes a longword onto the stack and branches to a relative offset.
-- `manage_animation_bounds`: Executes a sequence of comparisons and calls to routines that handle animation structures, bounding box adjustments, and sprite data interpolation.
-- `calculate_interpolated_sprite_data`: Calls a routine to calculate sprite attribute offsets and another to interpolate structure attribute fields via table lookups.
-- `interpolate_geometry_attributes`: Fetches an animation frame pointer, interpolates structure geometry, and updates sprite dimension attributes.
-- `fetch_and_interpolate_geometry`: Calls a routine to fetch an animation frame pointer, interpolate structure attribute geometry, and calculate sprite attribute offsets.
-- `fetch_animation_frame_pointer_32`: Multiplies a value in d0 by four, masks it with 60, and uses the result as an index into a table to load a pointer into a2.

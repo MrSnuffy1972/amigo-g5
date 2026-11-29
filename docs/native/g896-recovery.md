@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2703360 top-level bytes in 121 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 19 of 19 units identical (bytes and relocations), 14 raw-word lines |
-| Functions named and described | pass, 4188 of 4188 named (0 author symbols), 4188 of 4188 described (580 by rule, 2906 by the local model) |
+| Functions named and described | pass, 4228 of 4228 named (0 author symbols), 4228 of 4228 described (618 by rule, 2907 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 270 of 270 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 3604 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 69601 of 69604 instructions identical in start and length, 0 mismatches |
@@ -18,24 +18,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 1958111 |
-| code | 213420 |
-| data | 455751 |
-| padding | 33070 |
+| code | 214784 |
+| data | 454380 |
+| padding | 33077 |
 | unused | 43008 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:run | 2 | 458 | 12 |
+| MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:run | 2 | 759 | 12 |
 | golf | 3 | 583 | 9 |
 | golfdh0 | 3 | 581 | 9 |
-| code | 5 | 20093 | 1009 |
+| code | 5 | 20133 | 1049 |
 | Install_Course | 1 | 42 | 1 |
 | anim | 4 | 44706 | 3011 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:binddrivers | 11 | 652 | 35 |
-| MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:type | 2 | 363 | 12 |
-| MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:setpatch | 24 | 831 | 43 |
+| MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:type | 2 | 434 | 12 |
+| MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:setpatch | 24 | 857 | 43 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:echo | 2 | 241 | 10 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:failat | 2 | 297 | 11 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:cls | 1 | 17 | 1 |
@@ -105,7 +105,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### golfdh0
 
 - `load_and_initialize_game_segments`: Opens and loads several files from a disk device, including an executable segment, music, and animation data.
-- `write_long_to_nested_structure`: Writes the contents of register d0 to a long word at an offset of 4 within a structure pointed to by a value found through multiple pointer dereferences starting from an offset of 4 in a5, then calls another routine.
+- `write_pointer_to_structure_2`: Writes the contents of register d0 to a long word at an offset of 4 within a structure pointed to by a value found through multiple pointer dereferences, then calls another routine.
 - `update_and_configure_graphics_2`: Compares two values at offsets 30 and 38 of a structure in a5, updates offset 30 with either offset 34 or 38 based on the comparison, writes the address of a global variable to a structure, and calls three other routines.
 - `call_wait_t_o_f_2`: Library stub: loads its arguments and the graphics library base, calls WaitTOF and returns its result to the caller.
 - `enqueue_exec_message`: Clears registers d2 and d3, loads two pointers from offsets 0 and 22 of a structure in a5, and calls a routine at an offset of minus 270 from a library base in a6.
@@ -117,7 +117,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### code
 
 - `branch_to_offset_8`: Performs a short branch to a relative offset within another routine.
-- `reset_state_and_recurse`: Sets a global variable to 255, clears a byte at offset 178 of a structure if it equals 69, and stores the address of the global variable at offset 116 of that structure.
+- `update_state_and_recurse`: Compares a byte at offset 178 of a structure in a1 to 69, clears that byte if they are equal, stores a pointer at offset 116 of the structure, calls a routine via a pointer at offset 76 of a structure in a0, modifies a byte at offset 444 of a structure in a5 using d0, and if a byte at offset 86 of a5 is non-zero, calls another routine before clearing a longword at offset 98 of a5.
 - `update_hardware_registers`: The routine decrements a global variable, updates a value in a structure, and if the global variable is not zero, writes several addresses to custom hardware registers.
 - `push_address_to_stack_2`: Clears the byte in a1, pushes the values in a3 and a0 onto the stack, and if the byte at offset 4 of a0 is 4, sets a3 to a0, otherwise it branches.
 - `pop_and_move_pointers`: Copies a longword from the address in a0 to the address in a3, moves the value from a0 into d0, sets a0 to d0, and if d0 is not zero, pops two longwords from the stack into d0 and a3 before returning.
@@ -169,7 +169,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `transfer_and_reset_device_data`: Calls a routine via a pointer in a global variable, and if the result is non-zero, copies two longwords from offsets 50 and 184 of a structure into a destination pointed to by a4, then sets those same offsets in the source structure to negative one.
 - `traverse_and_compare_linked_list`: Traverses a multi-level pointer structure by following linked lists until a non-zero value is found, then compares a sequence of bytes from a table against a target buffer using a loop, returning if a mismatch is detected or if the end of the sequence is reached.
 - `execute_recursive_io`: Calls a routine that performs input/output operations and, if the return value is greater than zero, calls itself recursively; otherwise it calls another routine and returns.
+- `frag_rts_bsr_ori`: Short code fragment that returns, then calls handle_system_errors, then merges 4 into the condition codes, then returns.
 - `process_recursive_io`: Performs a series of input/output operations using library calls and calls several subroutines, including a recursive routine and a routine that copies bytes with an inserted value.
+- `process_io_operations`: Reads a value from a table using an index from a global variable, performs several I/O operations including reading and writing data buffers, and stores the result of the final operation to another global variable before returning.
 - `execute_recursive_io_2`: Calls a routine via a pointer in a table, and if the result is zero, calls another routine via a pointer in the same table and then calls itself recursively; otherwise, it calls a third routine via a pointer in the table and returns.
 - `set_driver_parameters_one`: Stores the value 7 at offset 480 of a structure in a5, stores 75 at offset 414, stores 245 at offset 416, and calls another routine.
 - `update_state_and_dispatch_event`: Saves several registers into a memory location pointed to by an offset of a structure, updates several global variables, and performs a series of calls to other routines.
@@ -593,7 +595,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_range_bounds`: Checks if d1 is between 0 and 94 and if d2 is between 0 and 272, then modifies the carry flag based on these comparisons before returning.
 - `perform_unnamed_routine`: Performs an unnamed routine of 33 instructions.
 - `call_unnamed_routine`: Calls another routine and then returns.
-- `perform_operations_and_call`: Performs a series of operations and calls another routine before returning.
+- `execute_conditional_logic_5`: Calls a routine with d5 set to 127, calls another routine, and if the carry flag is set, calls a third routine; otherwise, it performs a loop that calls a routine and another routine up to 20 times, eventually returning d1, d2, and d0 from a structure in a5 or returning -1 in d0.
 - `call_and_store`: Calls another routine and then stores the longword 40000 into offset 330 of a5 before returning.
 - `store_zero_and_branch`: Stores zero in a long value at offset 330 of a5 and branches to another routine.
 - `compare_and_branch_4`: Calls another routine, compares d3 to d4, and branches to another routine if d4 is less than or equal to d3, otherwise it branches to another routine.
@@ -618,7 +620,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_wait_t_o_f_3`: Library stub: loads its arguments and the graphics library base, calls WaitTOF and returns its result to the caller.
 - `check_message_type`: Calls another routine, and if the result is not zero, compares a byte at offset 263 of a structure in a5 to 105 before returning.
 - `process_message_queue`: Retrieves a message using a library call, processes it, and returns the message to the system using another library call.
+- `frag_rts_movea_jsr_movem_ori`: Short code fragment that returns, then copies a fixed memory address to a6, then calls another routine, then restores saved registers from the stack, then merges 4 into the condition codes, then returns.
 - `wait_for_message`: Calls a routine to wait for a port, retrieves a message, and then replies to it.
+- `frag_rts_movea_jsr_bra`: Short code fragment that returns, then copies a fixed memory address to a6, then calls wait_for_message, then jumps to another point in the code.
 - `call_and_load_values`: Calls another routine, moves a word from offset 266 of a5 to d3, moves a word from offset 268 of a5 to d4, and returns.
 - `handle_system_messages`: Retrieves a message, waits for a port, and replies to the message using system library calls.
 - `process_message`: Retrieves a message and then replies to it.
@@ -705,7 +709,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_constants_and_branch`: Loads the word 241 into d1, the word 152 into d2, the byte 9 into d4, and branches to another routine.
 - `load_pointers`: Loads the value 9 into d4, sets a0 to a constant address, and loads a1 with an address relative to the program counter.
 - `call_subroutine_at_81c4`: Calls a subroutine at a fixed memory location and then continues execution into the next routine.
-- `update_pointer_and_increment`: Loads a 32-bit value from a memory location pointed to by a register into another register, increments that memory location by 4, and returns.
+- `perform_unspecified_task`: The routine performs a series of operations and returns.
 - `execute_complex_logic_3`: Performs a series of operations involving memory access and register manipulation based on address-taken data and calls a routine to update a coordinate in a structure pointed to by a6.
 - `update_ball_position`: Adds a 16-bit signed value from a global variable to a 16-bit coordinate stored at an offset in a structure pointed to by a6, then returns.
 - `update_state_and_pointer`: Loads a pointer from offset 330 of a structure in a5 into a1, calls another routine to process data structures, and calls another routine to modify memory.
@@ -838,7 +842,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_d0_to_d6`: Calls another routine that copies the contents of d0 to d6.
 - `tiny_move_rts_3`: Small routine of 2 instructions that copies d0 to d6, then returns.
 - `update_max_value_from_table`: Iterates through a table using a loop, compares a word from the table at an offset of 64 from a pointer in a2 to a value in d6, and updates d6 with the table value if it is larger than the current value.
-- `find_maximum_word_in_global`: Repeatedly reads a word at offset 64 of a global variable block, keeps the largest value in d6 and records the index in d0 while looping d7 times, then returns.
+- `scans_table_for_largest_word`: Loads the address of a global table into a2, then in a loop compares each word from offset 64 of that table against a running maximum in d6, storing the larger value and an index in d0 and d3, advancing a2 to a second table, and returns when the counter in d7 expires.
 - `calculate_conditional_offsets_3`: Performs a series of operations including dividing values in d1, d2, d3, and d4 by 72, clamping signed values, and updating an offset via masking and table data modification.
 - `divide_and_apply_offsets`: Calls divide_by_seventy_two to divide d1 and d2 by 72, calls divide_by_seventy_two_alt to divide d3 and d4 by 72, calls calculate_conditional_offsets_2 to process a byte from offset 443 of a structure in a5, and calls apply_masked_offset_to_byte to modify a byte at an address in d5.
 - `modify_table_data`: Fetches two 16-bit words from a table, performs arithmetic on d5, and modifies d1 based on a bit check in a structure in a5.
@@ -869,6 +873,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `test_word_threshold_then_update`: Reads a word from the address formed by a1 plus d2 and, when it exceeds 4, calls the position update routine, otherwise it returns.
 - `empty_stub_161`: Empty routine: returns to the caller immediately without doing anything.
 - `skip_then_position_check`: Performs a no-op and then branches to the shared position check, which reads a word at a1 plus d2 and calls the position update routine when it is greater than 8.
+- `jump_to_call_position_update_if_above_`: Jump stub: passes control straight on to call_position_update_if_above_eight.
+- `jump_to_load_table_pointer_and_branch`: Jump stub: passes control straight on to load_table_pointer_and_branch.
+- `jump_to_load_table_pointer_and_branch_2`: Jump stub: passes control straight on to load_table_pointer_and_branch.
 - `modify_structure_bits_multiple`: Calls bitwise_or_multiple_offsets to perform bitwise OR operations on d0 with words at offsets 0, 7936, 16000, and 24000 of a structure in a0, and calls modify_structure_bits.
 - `modify_structure_bits`: Inverts a value in register d0, performs bitwise OR operations with words at various offsets of a structure in a0, adds a 16-bit value, and calls mask_and_loop.
 - `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
@@ -883,6 +890,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_to_position_update`: Executes a no-op, then branches unconditionally to the position update routine, which the tail branch in this stub reaches whether or not the comparison in the decompiled body holds.
 - `empty_stub_164`: Empty routine: returns to the caller immediately without doing anything.
 - `skip_position_update_unless_above_eight`: Reads a 16-bit word from the address formed by a1 plus d2 and calls the position update routine only when that value is greater than 8; otherwise it returns.
+- `jump_to_call_position_update_if_above__2`: Jump stub: passes control straight on to call_position_update_if_above_eight.
+- `jump_to_load_table_pointer_and_branch_3`: Jump stub: passes control straight on to load_table_pointer_and_branch.
+- `jump_to_load_table_pointer_and_branch_4`: Jump stub: passes control straight on to load_table_pointer_and_branch.
 - `update_position_and_bits`: Performs a series of operations including inverting d0, bitwise ORing d0 with words at various offsets of a structure in a0, adding a 16-bit value from a global variable to a coordinate in a structure in a2, and calling another routine.
 - `update_position_with_mask`: Adds a 16-bit value from a global variable to a 16-bit coordinate at an offset in a structure in a2, calls another routine, and then performs a bitwise AND of d0 with a 16-bit word at offset 7936 of a structure in a0 and loops based on d3.
 - `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
@@ -897,6 +907,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tail_branch_position_update_b`: Executes a no-op followed by an unconditional branch to the position update routine.
 - `empty_stub_167`: Empty routine: returns to the caller immediately without doing anything.
 - `tests_word_and_updates_position`: Reads a word from a1 plus d2, compares it against 8, and calls a position update routine when the value is larger.
+- `jump_to_call_position_update_if_above__3`: Jump stub: passes control straight on to call_position_update_if_above_eight.
+- `jump_to_load_table_pointer_and_branch_5`: Jump stub: passes control straight on to load_table_pointer_and_branch.
+- `jump_to_load_table_pointer_and_branch_6`: Jump stub: passes control straight on to load_table_pointer_and_branch.
 - `update_ball_position_3`: Adds a 16-bit value from a global variable to a 16-bit coordinate stored at an offset in a structure in a2, then calls another routine.
 - `apply_bitwise_or_mask_sequence_2_2`: Inverts the value in register d0 and performs a bitwise OR operation between the result and 16-bit words located at offsets 0, 7936, 16000, and 24000 of the structure pointed to by register a0, then returns.
 - `apply_inverted_bitwise_or_mask`: Inverts d0 and performs bitwise OR operations between the result and 16-bit words at offsets 0, 7936, 16000, and 2400, then performs a bitwise AND of d0 with a 16-bit word at offset 7936 of a structure in a0 and loops based on d3.
@@ -912,6 +925,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_position_update_d`: Contains a no-op and a branch to the position update routine as its only real instruction.
 - `empty_stub_170`: Empty routine: returns to the caller immediately without doing anything.
 - `guards_position_update_by_word_value`: Loads a word from a1 plus d2 and invokes a position update routine only when the loaded value is above 8, otherwise returning.
+- `jump_to_call_position_update_if_above__4`: Jump stub: passes control straight on to call_position_update_if_above_eight.
+- `jump_to_load_table_pointer_and_branch_7`: Jump stub: passes control straight on to load_table_pointer_and_branch.
+- `jump_to_load_table_pointer_and_branch_8`: Jump stub: passes control straight on to load_table_pointer_and_branch.
 - `apply_bitwise_or_mask_sequence_2`: Inverts the value in register d0 and performs a bitwise OR operation between d0 and 16-bit words located at offsets 0, 7936, 16000, and 24000 of the structure pointed to by a0, looping through these offsets.
 - `apply_bitwise_or_mask_sequence`: Calls apply_bitwise_or_mask twice and then calls mask_and_loop.
 - `empty_stub_10`: Empty routine: returns to the caller immediately without doing anything.
@@ -926,6 +942,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `delegate_position_update_f`: Executes a no-op then branches to the position update routine.
 - `empty_stub_173`: Empty routine: returns to the caller immediately without doing anything.
 - `tests_indexed_word_for_position_call`: Compares the word at a1 plus d2 with 8 and, when it is larger, calls a routine that updates a position.
+- `jump_to_call_position_update_if_above__5`: Jump stub: passes control straight on to call_position_update_if_above_eight.
+- `jump_to_load_table_pointer_and_branch_9`: Jump stub: passes control straight on to load_table_pointer_and_branch.
+- `jump_to_load_table_pointer_and_branch_10`: Jump stub: passes control straight on to load_table_pointer_and_branch.
 - `apply_bitwise_or_mask`: Inverts d0, then calls bitwise_or_multiple_offsets, then calls update_position_with_mask_alt.
 - `update_position_with_mask_alt`: Adds a 16-bit value from a register to a 16-bit coordinate in a structure in a6, calls another routine, and then performs a bitwise AND of d0 with a 16-bit word at offset 7936 of a structure in a0 and loops based on d3.
 - `empty_stub_11`: Empty routine: returns to the caller immediately without doing anything.
@@ -940,6 +959,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `hand_off_position_update_h`: Contains a no-op and a branch to the position update routine.
 - `empty_stub_176`: Empty routine: returns to the caller immediately without doing anything.
 - `skip_then_check_word_threshold`: Performs a no-op, then branches to a shared tail that reads a word at a1 plus d2 and calls the position update routine only when it exceeds 8, otherwise it returns.
+- `jump_to_call_position_update_if_above__6`: Jump stub: passes control straight on to call_position_update_if_above_eight.
+- `jump_to_load_table_pointer_and_branch_11`: Jump stub: passes control straight on to load_table_pointer_and_branch.
+- `jump_to_load_table_pointer_and_branch_12`: Jump stub: passes control straight on to load_table_pointer_and_branch.
 - `update_ball_position_4`: Adds a 16-bit value from a register to a 16-bit coordinate stored in a structure in a6, then calls another routine.
 - `invert_and_or_mask_offsets`: Inverts the value in register d0 and calls bitwise_or_multiple_offsets to perform bitwise OR operations between the inverted value and 16-bit words located at offsets 0, 7936, 16000, and 24000 of the structure pointed to by a0.
 - `apply_alt_mask_offsets_2`: Calls bitwise_or_multiple_offsets to perform bitwise OR operations on an inverted d0 with words at offsets 0, 7936, 16000, and 24000 of a structure, then calls mask_and_loop.
@@ -955,6 +977,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `conditionally_tail_branch_position`: Executes a no-op, then reads a 16-bit word from the structure in a1 at the offset in d2 and branches to a shared routine when that value is greater than 4.
 - `empty_stub_179`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_branch_compare_offset_word`: Runs a no-op and then jumps to a shared tail that reads the word at a1 plus d2, calls the position update routine when it is above 8, otherwise it returns.
+- `jump_to_call_position_update_if_above__7`: Jump stub: passes control straight on to call_position_update_if_above_eight.
+- `jump_to_load_table_pointer_and_branch_13`: Jump stub: passes control straight on to load_table_pointer_and_branch.
+- `jump_to_load_table_pointer_and_branch_14`: Jump stub: passes control straight on to load_table_pointer_and_branch.
 - `apply_alt_mask_offsets`: Calls bitwise_or_multiple_offsets to perform bitwise OR operations on an inverted d0 with words at offsets 0, 7936, 16000, and 24000 of a structure in a0, and calls apply_bitwise_or_mask_alt_2.
 - `apply_bitwise_or_mask_alt_2`: Inverts the value in register d0 and calls bitwise_or_multiple_offsets, then calls update_position_with_mask_struct.
 - `empty_stub_13`: Empty routine: returns to the caller immediately without doing anything.
@@ -969,6 +994,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_to_position_update_2`: Does a no-operation, then branches unconditionally to the position update routine.
 - `empty_stub_182`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_jump_indexed_threshold_test`: Performs a no-op and then transfers to a shared tail that tests whether the word at a1 plus d2 is above 8 and calls the position update routine if so, otherwise it returns.
+- `jump_to_call_position_update_if_above__8`: Jump stub: passes control straight on to call_position_update_if_above_eight.
+- `jump_to_load_table_pointer_and_branch_15`: Jump stub: passes control straight on to load_table_pointer_and_branch.
+- `jump_to_load_table_pointer_and_branch_16`: Jump stub: passes control straight on to load_table_pointer_and_branch.
 - `apply_bitwise_or_mask_alt`: Inverts d0, then calls bitwise_or_multiple_offsets, then calls update_position_with_mask_struct.
 - `update_position_with_mask_struct`: Adds a 16-bit value from a register to a 16-bit coordinate in a structure pointed to by a register, calls another routine, and then performs a bitwise AND of d0 with a 16-bit word at offset 7936 of a structure in a0 and loops based on d3.
 - `empty_stub_14`: Empty routine: returns to the caller immediately without doing anything.
@@ -983,6 +1011,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_to_position_update_4`: Does nothing except pass control onward: it skips a no-operation and then branches unconditionally to the position update routine at the tail of this code.
 - `empty_stub_185`: Empty routine: returns to the caller immediately without doing anything.
 - `tests_word_then_calls_update`: Reads a signed 16-bit word from the address formed by a1 plus d2 and, when it is greater than 8, calls the position update routine; otherwise it returns.
+- `jump_to_call_position_update_if_above__9`: Jump stub: passes control straight on to call_position_update_if_above_eight.
+- `jump_to_load_table_pointer_and_branch_17`: Jump stub: passes control straight on to load_table_pointer_and_branch.
+- `jump_to_load_table_pointer_and_branch_18`: Jump stub: passes control straight on to load_table_pointer_and_branch.
 - `update_ball_position_5`: Adds a 16-bit value from a register to a 16-bit coordinate stored in a structure pointed to by a register, then calls another routine.
 - `apply_bitwise_or_to_multiple_offsets`: Inverts the value in register d0 and performs a bitwise OR operation between this value and 16-bit words located at offsets 0, 7936, 16000, and 24000 of the structure pointed to by a0, calling bitwise_or_multiple_offsets during the process.
 - `apply_bitwise_mask_to_structure`: Performs a bitwise OR operation between an inverted value in register d0 and a 16-bit word at offset 0 of the structure in a0, then calls apply_and_mask_logic.
@@ -998,6 +1029,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `skip_then_jump_position_update`: Does nothing in its first instruction, then branches unconditionally to the position update routine, which is the only call it makes; the decompiled comparison on a 16-bit value read from the structure pointed to by a1 is not executed in this block of two instructions.
 - `empty_stub_188`: Empty routine: returns to the caller immediately without doing anything.
 - `branches_to_threshold_check_offset`: Starts with a no-op and then branches to the shared tail, which compares the word at a1 plus d2 against 8 and conditionally calls the position update routine.
+- `jump_to_call_position_update_if_above__10`: Jump stub: passes control straight on to call_position_update_if_above_eight.
+- `jump_to_load_table_pointer_and_branch_19`: Jump stub: passes control straight on to load_table_pointer_and_branch.
+- `jump_to_load_table_pointer_and_branch_20`: Jump stub: passes control straight on to load_table_pointer_and_branch.
 - `apply_and_mask_logic`: Calls bitwise_or_multiple_offsets to perform bitwise OR operations on an inverted d0 with words at offsets 0, 7936, 16000, and 24000 of a structure in a0, and calls apply_bitwise_and_mask_2.
 - `apply_bitwise_and_mask_2`: Inverts the value in register d0, then calls bitwise_or_multiple_offsets and update_ball_position_6_2.
 - `empty_stub_16`: Empty routine: returns to the caller immediately without doing anything.
@@ -1012,6 +1046,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_to_position_update_5`: Executes a no-op, then unconditionally branches to a later routine, so the call chain continues in the position update routine rather than returning here.
 - `empty_stub_191`: Empty routine: returns to the caller immediately without doing anything.
 - `tests_word_then_calls_update_4`: Begins with a no-op, then branches to the shared tail, which loads a signed word from a1 plus d2 and calls the position update routine when it is greater than 8, otherwise returning.
+- `jump_to_call_position_update_if_above__11`: Jump stub: passes control straight on to call_position_update_if_above_eight.
+- `jump_to_load_table_pointer_and_branch_21`: Jump stub: passes control straight on to load_table_pointer_and_branch.
+- `jump_to_load_table_pointer_and_branch_22`: Jump stub: passes control straight on to load_table_pointer_and_branch.
 - `apply_bitwise_and_mask`: Inverts d0, then calls bitwise_or_multiple_offsets, then calls update_ball_position_6_2.
 - `update_ball_position_6_2`: Calls update_ball_position_6 twice and then performs a bitwise AND of d0 with a 16-bit word at offset 7936 of the structure in a0 before looping based on d3.
 - `empty_stub_17`: Empty routine: returns to the caller immediately without doing anything.
@@ -1026,6 +1063,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_conditionally_to_update`: Compares a 16-bit value read through a pointer register plus an index register against 4, and branches to the position update routine when it is greater; otherwise it returns.
 - `empty_stub_194`: Empty routine: returns to the caller immediately without doing anything.
 - `tests_word_then_calls_update_6`: Opens with a no-op and branches to the shared tail that compares the signed word at a1 plus d2 with 8, calling the position update routine when it is larger and returning otherwise.
+- `jump_to_call_position_update_if_above__12`: Jump stub: passes control straight on to call_position_update_if_above_eight.
+- `jump_to_load_table_pointer_and_branch_23`: Jump stub: passes control straight on to load_table_pointer_and_branch.
+- `jump_to_load_table_pointer_and_branch_24`: Jump stub: passes control straight on to load_table_pointer_and_branch.
 - `update_ball_position_6`: Adds a 16-bit value from a global variable to a 16-bit coordinate stored in a structure pointed to by a register, then calls another routine.
 - `perform_sequence_of_calls`: Loads a value from the stack into a2, calls another routine, calls another routine, stores 64516 into offset 14a of a5, calls another routine, loads a longword from offset 4 of a5 into a1, loads 64516 into a3, calls another routine, calls another routine, and calls another routine.
 - `fill_table_with_values`: Runs a loop 199 times, calculating a value by adding 40 to 65500 and storing it into a table pointed to by a1.
@@ -1124,7 +1164,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `test_and_update_flag`: Tests a byte at offset 329 of a structure in a5 and, if non-zero, tests bit 1 of a byte at a1; if that bit is also non-zero, it updates a byte at offset 331 of the structure in a5 and calls another routine.
 - `empty_stub_21`: Empty routine: returns to the caller immediately without doing anything.
 - `update_pointer_via_empty_stub`: Loads a value from a global variable into a register, calls empty_stub_21, and then stores that value into a different location in a global variable before returning.
-- `update_global_pointer_via_stub`: Loads a value from a global variable into a register, calls empty_stub_21, and then calls update_pointer_via_empty_stub to store that value into another global location.
+- `transform_and_xor_data_block`: Performs a bitwise rotation-based transformation on three consecutive 16-bit words in a memory block using a constant offset, then executes an XOR loop on eight bytes of data followed by a memory copy loop that shifts eight bytes of data to a new location.
 
 ### Install_Course
 
@@ -1712,38 +1752,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_conditional_callback_540_alt3`: Tests bit 0 of d2; if set, it sets a4 to the address at offset 1344 of the structure in a4, decrements d5 by 2, and calls a routine at the address in a1 if d5 is non-negative, then clears d5 and jumps to the address in a2.
 - `empty_stub_41`: Empty routine: returns to the caller immediately without doing anything.
 - `process_conditional_pointer_2`: Performs several branches and calls, including loading a constant into a1, comparing a1 with a2, and calling a routine via a pointer in a1 if bit 0 of d2 is set and d5 is decremented by 2.
-- `load_address_and_branch_9`: Loads the constant value 44380 into a1 and performs a short branch to an instruction located six bytes before the start of this routine.
-- `compare_address_and_branch`: Compares a1 with a2, and if a1 is higher, performs a short branch; otherwise, it loads 44360 into a1 and branches to another routine.
-- `execute_complex_conditional_callback_1344`: Merges d6 into d1 and returns, otherwise it tests bit 0 of d2 and, if set, modifies a4 by adding 1344, decrements d5 by 2, and calls a1 if d5 is non-negative.
-- `execute_conditional_callback_d2_2`: Checks bit 0 of d2; if set, it updates a4 with the address at offset 1344 of the structure in a4, decrements d5 by 2, and calls a routine at the address in a.
-- `execute_conditional_callback_d2`: Checks bit 0 of d2; if set, it updates a4 with the address at offset 1344 of the structure in a4, decrements d5 by 2, and calls the routine at a1 if d5 is non-negative, then clears d5 and jumps to the address in a2.
-- `empty_stub_42`: Empty routine: returns to the caller immediately without doing anything.
-- `execute_complex_conditional_callback`: Merges d6 into d1 and returns, otherwise it tests bit 0 of d2 and, if set, modifies a4 by adding 1344, decrements d5 by 2, and calls a1 if d5 is not negative before clearing d5.
-- `execute_conditional_callback_d2_alt_2`: Tests bit 0 of d2 and, if set, adds 1344 to a4, decrements d5 by 2, and calls a1 if d5 is not negative, otherwise it clears d5 before returning.
-- `execute_conditional_callback_d2_alt`: Tests bit 0 of d2 and, if true, modifies a4 by adding 1344, decrements d5 by 2, calls a1 if d5 is not negative, and finally clears d5 before jumping to a2.
-- `empty_stub_43`: Empty routine: returns to the caller immediately without doing anything.
-- `process_conditional_pointer`: Checks bit 0 of d4, and if set, updates a4 with the value found at offset 336 of the structure in a4, decrements d5 by 2, and calls another routine.
-- `execute_conditional_callback_d4_2`: Tests bit 0 of d4 and, if set, updates a4 with the value found at offset 336 of the structure pointed to by a4, decrements d5 by 2, and calls a routine.
-- `execute_conditional_callback_d4`: Checks bit 0 of d4; if set, it updates a4 with the address at offset 336 of the structure in a4, decrements d5 by 2, and calls the routine at a1 if d5 is non-negative, then clears d5 and jumps to the address in a2.
-- `empty_stub_44`: Empty routine: returns to the caller immediately without doing anything.
-- `decrement_counter_and_call_callback_3`: Tests bit 0 of register d4 and, if set, adds 336 to register a4 and decrements register d5 by 2; it calls another routine if d5 is not negative, otherwise it clears d5 before returning.
-- `execute_conditional_callback_d4_alt_2`: Tests bit 0 of d4 and, if set, adds 336 to a4, decrements d5 by 2, and calls a1 if d5 is not negative, otherwise it clears d5 before returning.
-- `execute_conditional_callback_d4_alt`: Tests bit 0 of d4 and, if true, modifies a4 by adding 336, decrements d5 by 2, calls a1 if d5 is not negative, and finally clears d5 before jumping to a2.
-- `empty_stub_45`: Empty routine: returns to the caller immediately without doing anything.
-- `process_animation_frame`: Compares d4 and d2, exchanges them if d4 is less than d2, checks if the word at a1 is 24826, and if not, decrements a 16-bit value at offset 12 of the structure in a3.
-- `load_address_and_branch_alt_2`: Loads the constant value 44380 into a1 and performs a short branch to an instruction located fourteen bytes after the start of this routine.
-- `select_animation_pointer`: Compares two pointers and, if the first is higher than the second, loads a specific address into a1; otherwise, it loads a different constant address into a1.
-- `execute_conditional_animation_task_d2`: Loads 255 into d0 and then, if bit 0 of d2 is set, decrements d5 and calls another routine via a pointer in a1 if d5 is non-negative.
-- `execute_conditional_animation_task_2_2`: Checks bit 0 of a byte in d2 and, if set, decrements a 16-bit counter in d5 and calls a routine via a pointer in a1 if the counter is not negative.
-- `execute_conditional_animation_task_2`: Checks bit zero of a byte in d2; if set, it decrements a 16-bit counter in d5 and calls a routine via a pointer in a1 if the counter is not negative, otherwise it clears the counter and returns via a pointer in a2.
-- `empty_stub_46`: Empty routine: returns to the caller immediately without doing anything.
-- `execute_conditional_animation_task_reg`: Checks bit 0 of a register and, if set, decrements d5 and calls another routine via a pointer in a1 if d5 is non-negative.
-- `execute_conditional_animation_task_3_2`: Checks bit 0 of a register and, if set, decrements a 16-bit counter in d5 and calls a routine via a pointer in a1 if the counter remains non-negative.
-- `execute_conditional_animation_task_3`: Checks bit 0 of a register and, if set, decrements a counter in d5 and calls a routine via a pointer in a1 if the counter remains non-negative.
-- `empty_stub_47`: Empty routine: returns to the caller immediately without doing anything.
-- `update_animation_state_3`: Checks bit 0 of d4, and if set, adds 336 to a4, decrements d5 by 2, and calls another routine.
-- `execute_conditional_subroutine_2_2`: Checks bit 0 of a byte in d4 and, if set, adds 336 to a4, decrements a 16-bit counter in d5, and calls a subroutine.
-- `execute_conditional_subroutine_2`: Checks bit 0 of a byte in d4; if set, it adjusts a pointer in a4 by an offset of 336, decrements a 16-bit counter in d5, and calls a subroutine through a pointer in a1 if the counter remains non-negative, otherwise it returns.
-- `empty_stub_48`: Empty routine: returns to the caller immediately without doing anything.
 
 The function list continues in: g896-recovery-functions-2.md, g896-recovery-functions-3.md.

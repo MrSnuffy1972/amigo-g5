@@ -5,6 +5,39 @@
 ### anim
 (continued)
 
+- `load_address_and_branch_9`: Loads the constant value 44380 into a1 and performs a short branch to an instruction located six bytes before the start of this routine.
+- `compare_address_and_branch`: Compares a1 with a2, and if a1 is higher, performs a short branch; otherwise, it loads 44360 into a1 and branches to another routine.
+- `execute_complex_conditional_callback_1344`: Merges d6 into d1 and returns, otherwise it tests bit 0 of d2 and, if set, modifies a4 by adding 1344, decrements d5 by 2, and calls a1 if d5 is non-negative.
+- `execute_conditional_callback_d2_2`: Checks bit 0 of d2; if set, it updates a4 with the address at offset 1344 of the structure in a4, decrements d5 by 2, and calls a routine at the address in a.
+- `execute_conditional_callback_d2`: Checks bit 0 of d2; if set, it updates a4 with the address at offset 1344 of the structure in a4, decrements d5 by 2, and calls the routine at a1 if d5 is non-negative, then clears d5 and jumps to the address in a2.
+- `empty_stub_42`: Empty routine: returns to the caller immediately without doing anything.
+- `execute_complex_conditional_callback`: Merges d6 into d1 and returns, otherwise it tests bit 0 of d2 and, if set, modifies a4 by adding 1344, decrements d5 by 2, and calls a1 if d5 is not negative before clearing d5.
+- `execute_conditional_callback_d2_alt_2`: Tests bit 0 of d2 and, if set, adds 1344 to a4, decrements d5 by 2, and calls a1 if d5 is not negative, otherwise it clears d5 before returning.
+- `execute_conditional_callback_d2_alt`: Tests bit 0 of d2 and, if true, modifies a4 by adding 1344, decrements d5 by 2, calls a1 if d5 is not negative, and finally clears d5 before jumping to a2.
+- `empty_stub_43`: Empty routine: returns to the caller immediately without doing anything.
+- `process_conditional_pointer`: Checks bit 0 of d4, and if set, updates a4 with the value found at offset 336 of the structure in a4, decrements d5 by 2, and calls another routine.
+- `execute_conditional_callback_d4_2`: Tests bit 0 of d4 and, if set, updates a4 with the value found at offset 336 of the structure pointed to by a4, decrements d5 by 2, and calls a routine.
+- `execute_conditional_callback_d4`: Checks bit 0 of d4; if set, it updates a4 with the address at offset 336 of the structure in a4, decrements d5 by 2, and calls the routine at a1 if d5 is non-negative, then clears d5 and jumps to the address in a2.
+- `empty_stub_44`: Empty routine: returns to the caller immediately without doing anything.
+- `decrement_counter_and_call_callback_3`: Tests bit 0 of register d4 and, if set, adds 336 to register a4 and decrements register d5 by 2; it calls another routine if d5 is not negative, otherwise it clears d5 before returning.
+- `execute_conditional_callback_d4_alt_2`: Tests bit 0 of d4 and, if set, adds 336 to a4, decrements d5 by 2, and calls a1 if d5 is not negative, otherwise it clears d5 before returning.
+- `execute_conditional_callback_d4_alt`: Tests bit 0 of d4 and, if true, modifies a4 by adding 336, decrements d5 by 2, calls a1 if d5 is not negative, and finally clears d5 before jumping to a2.
+- `empty_stub_45`: Empty routine: returns to the caller immediately without doing anything.
+- `process_animation_frame`: Compares d4 and d2, exchanges them if d4 is less than d2, checks if the word at a1 is 24826, and if not, decrements a 16-bit value at offset 12 of the structure in a3.
+- `load_address_and_branch_alt_2`: Loads the constant value 44380 into a1 and performs a short branch to an instruction located fourteen bytes after the start of this routine.
+- `select_animation_pointer`: Compares two pointers and, if the first is higher than the second, loads a specific address into a1; otherwise, it loads a different constant address into a1.
+- `execute_conditional_animation_task_d2`: Loads 255 into d0 and then, if bit 0 of d2 is set, decrements d5 and calls another routine via a pointer in a1 if d5 is non-negative.
+- `execute_conditional_animation_task_2_2`: Checks bit 0 of a byte in d2 and, if set, decrements a 16-bit counter in d5 and calls a routine via a pointer in a1 if the counter is not negative.
+- `execute_conditional_animation_task_2`: Checks bit zero of a byte in d2; if set, it decrements a 16-bit counter in d5 and calls a routine via a pointer in a1 if the counter is not negative, otherwise it clears the counter and returns via a pointer in a2.
+- `empty_stub_46`: Empty routine: returns to the caller immediately without doing anything.
+- `execute_conditional_animation_task_reg`: Checks bit 0 of a register and, if set, decrements d5 and calls another routine via a pointer in a1 if d5 is non-negative.
+- `execute_conditional_animation_task_3_2`: Checks bit 0 of a register and, if set, decrements a 16-bit counter in d5 and calls a routine via a pointer in a1 if the counter remains non-negative.
+- `execute_conditional_animation_task_3`: Checks bit 0 of a register and, if set, decrements a counter in d5 and calls a routine via a pointer in a1 if the counter remains non-negative.
+- `empty_stub_47`: Empty routine: returns to the caller immediately without doing anything.
+- `update_animation_state_3`: Checks bit 0 of d4, and if set, adds 336 to a4, decrements d5 by 2, and calls another routine.
+- `execute_conditional_subroutine_2_2`: Checks bit 0 of a byte in d4 and, if set, adds 336 to a4, decrements a 16-bit counter in d5, and calls a subroutine.
+- `execute_conditional_subroutine_2`: Checks bit 0 of a byte in d4; if set, it adjusts a pointer in a4 by an offset of 336, decrements a 16-bit counter in d5, and calls a subroutine through a pointer in a1 if the counter remains non-negative, otherwise it returns.
+- `empty_stub_48`: Empty routine: returns to the caller immediately without doing anything.
 - `update_animation_frame_counter_4`: Checks bit 0 of a register and, if set, decrements d5 and calls another routine via a pointer in a1 if d5 is non-negative, otherwise it decrements a 16-bit value at offset 4 of the structure in a1 and calls another routine via a pointer in a1 if the result is non-negative.
 - `update_animation_frame_counter`: Decrements a 16-bit value at an offset of 4 from a pointer in a1 and calls another routine via a pointer in a1 if the result is non-negative.
 - `execute_conditional_animation_task_4`: Checks bit 0 of a register and, if set, decrements a counter in d5 and calls a routine via a pointer in a1 if the counter remains non-negative.
@@ -1530,29 +1563,3 @@
 - `compare_and_update_animation_frame_2`: Subtracts a 16-bit value in d7 from d5 and compares d1 to the result; if d1 is greater than the result, it branches to another routine, otherwise it moves d7 into d6, loads two 16-bit values from offsets 12 and 932 of the structure in a6 into d1 and d3, and branches to another routine.
 - `compare_and_update_pointer`: Compares two 16-bit values in d7 and d6, and if d6 is not greater than or equal to d7, performs arithmetic operations on d3 and d7 before checking if the result in d7 is greater than d1; if it is not, it increments a pointer in a6 by 8 and returns.
 - `compare_and_increment_a6_2`: Subtracts d7 from d3, compares the result to d1, and if the result is not greater than d1, increments a6 by 8 before returning.
-- `update_animation_frame_data_6`: Subtracts a value from two registers, performs a bitwise OR on those registers, compares a register to one of the results, and conditionally updates a register before loading a value from a memory location pointed to by a register.
-- `decrement_animation_frame_counters_2`: If a 16-bit value in a register is not greater than or equal to a value in another register, it subtracts that value from two different 16-bit counters, performs a bitwise OR on the results, and compares the result to a third 16-bit value before returning or branching to another routine.
-- `compare_and_reload_animation`: Subtracts a 16-bit value in d7 from d3, compares d1 to d3, and if d1 is not greater than d3, stores d7 in d6, loads two 16-bit values from offsets 932 and 936 of the structure in a6 into d1 and d3, then branches to another routine.
-- `update_and_reload_animation`: Subtracts d7 from d6 and d5, performs a bitwise OR on d5 and d6, compares d1 to d6, and if d1 is not greater than d6, stores d7 in d6, loads a 16-bit value from offset 4 of the structure in a6 into d1, loads a 16-bit value from offset 932 of the structure in a6 into d3, then branches to another routine.
-- `decrement_animation_frame_counters`: Compares two 16-bit values in registers, and if the first is smaller than the second, subtracts the first from both registers, performs a bitwise OR on the results, and compares the result to a third value before returning or branching to another routine.
-- `subtract_and_reload_animation`: Subtracts d7 from d6, compares d1 to d6, and if d1 is not greater than d6, stores d7 in d6, loads a 16-bit value from offset 4 of the structure in a6 into d1, loads a 16-bit value from offset 936 of the structure in a6 into d3, then branches to another routine.
-- `update_animation_frame_counters_2`: Compares two 16-bit values in registers and branches based on the result; if specific conditions are met, it subtracts one value from another, compares the result to a third value, and if the result is not greater than that value, it reloads two 16-bit values from offsets 12 and 940 of the structure in a6 into registers d1 and d3 before branching to another routine.
-- `compare_and_reload_values_2`: Subtracts d6 from d7, compares d1 to d7, and if d1 is not greater than d7, loads a 16-bit value from offset 936 of the structure in a6 into d1, loads a 16-bit value from offset 4 of the structure in a6 into d3, then branches to another routine.
-- `compare_and_increment_pointer_4`: Compares a 16-bit value in a register to a 16-bit value in another register; if the first is greater than the second, it branches to another routine, otherwise it increments a pointer in a6 by 8 and returns.
-- `subtract_and_compare_animation_values`: Subtracts a 16-bit value in d6 from d3 and branches if the result is zero; otherwise, it compares d1 to d3, loads two 16-bit values from offsets 932 and 12 in a6, compares them, and if d1 is greater than the value from offset 12, exchanges d1 and d3 before branching to another routine.
-- `clamp_and_update_animation_value`: Calls compare_and_increment_pointer to check a 16-bit value and then calls clamp_and_update_value to restrict a 16-bit value in d6 to a range defined by a structure in a3 before storing the result.
-- `clamp_and_update_value_3`: Clamps a 16-bit value in d6 to a range between 127 and 65457 using a value stored at offset 1476 of a structure in a3, then stores the result back to that same offset.
-- `compare_and_branch_pointer`: Compares a 16-bit value in a register to a 16-bit value in another register and branches to another routine if the first is greater than the second.
-- `read_word_from_a6`: loads a word from the address pointed to by a6 into d0.
-- `shift_and_jump_routine`: Shifts d0 right by two, loads words from offsets 12, 14, 1876, and 1878 of the structure in a6 into d1, d6, d2, and d3, loads words from offsets 908 and 910 into d4 and d5, then jumps to another routine.
-- `read_word_from_a6_2`: copies a word from the address pointed to by a6 into d0.
-- `double_and_jump_routine`: Multiplies d0 by four, loads words from offsets 4, 6, 908, 910, 1868, and 1870 of the structure in a6 into d1, d6, d2, d3, d4, and d5 respectively, then jumps to another routine.
-- `read_word_from_a6_3`: transfers a word from the address in a6 into d0.
-- `double_and_jump_routine_variant`: Multiplies d0 by four, loads words from offsets 4, 6, 932, 934, 1868, and 1870 of the structure in a6 into d1, d6, d2, d3, d4, and d5 respectively, then jumps to another routine.
-- `move_word_to_register`: Moves a 16-bit word from the location pointed to by a6 into d0.
-- `shift_and_jump_routine_variant`: Shifts d0 right by two, loads words from offsets 4, 6, 1876, and 1878 of the structure in a6 into d1, d6, d2, and d3, loads words from offsets 908 and 910 into d4 and d5, then jumps to another routine.
-- `double_and_jump_routine_variant_2`: Multiplies d0 by four, loads words from offsets 4, 6, 1876, 1878, 1868, and 1870 of the structure in a6 into d1, d6, d2, d3, d4, and d5 respectively, then jumps to another routine.
-- `load_word_from_a6_to_d0`: Loads a 16-bit word from the memory location pointed to by a6 into d0.
-- `double_and_jump_routine_variant_3`: Multiplies d0 by four, loads words from offsets 932, 934, 908, 910, 2772, and 2774 of the structure in a6 into d1, d6, d2, d3, d4, and d5 respectively, then jumps to another routine.
-- `update_sprite_y_coordinate`: Subtracts a value from a 16-bit integer stored at an offset in a structure pointed to by a6 and stores the result back to the same location.
-- `update_structure_values_2`: Adds d6 to itself, stores the result at offset -36 of a3, then performs two subtractions using d5 to calculate and store a negated value at offset -34 of a3 before returning.

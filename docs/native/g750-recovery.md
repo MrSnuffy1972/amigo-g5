@@ -8,34 +8,34 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (906576 top-level bytes in 55 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 27 of 27 units identical (bytes and relocations), 41 raw-word lines |
-| Functions named and described | pass, 1445 of 1445 named (0 author symbols), 1445 of 1445 described (659 by rule, 535 by the local model) |
+| Functions named and described | pass, 1494 of 1494 named (0 author symbols), 1494 of 1494 described (674 by rule, 569 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 6047 of 6047 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 319264 bytes, 20 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 30757 of 30884 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 31016 of 31016 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 276684 |
-| code | 100800 |
-| data | 189505 |
-| padding | 12419 |
+| code | 108008 |
+| data | 182291 |
+| padding | 12425 |
 | unused | 327168 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Type | 2 | 363 | 12 |
+| Type | 2 | 434 | 12 |
 | Assign | 1 | 398 | 24 |
 | Port-Handler | 1 | 306 | 1 |
 | Pipe-Handler | 10 | 838 | 37 |
 | Disk-Validator | 1 | 386 | 1 |
 | Newcon-Handler | 1 | 2022 | 2 |
 | FastFileSystem | 1 | 3573 | 250 |
-| Shell-Seg | 1 | 802 | 1 |
-| Ram-Handler | 2 | 10 | 1 |
+| Shell-Seg | 1 | 995 | 12 |
+| Ram-Handler | 2 | 1805 | 26 |
 | Aux-Handler | 1 | 632 | 1 |
 | Speak-Handler | 22 | 905 | 42 |
 |             | 2 | 435 | 7 |
@@ -47,8 +47,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | mathieeedoubbas.library | 3 | 1476 | 132 |
 | version.library | 2 | 41 | 7 |
 | diskfont.library | 15 | 1040 | 76 |
-| mathieeedoubtrans.library | 2 | 3825 | 137 |
-| Space Chase v2.0 (19xx)(P. Hubert)[cr Piranhas].adf:SpaceChase | 28 | 6289 | 211 |
+| mathieeedoubtrans.library | 2 | 3879 | 140 |
+| Space Chase v2.0 (19xx)(P. Hubert)[cr Piranhas].adf:SpaceChase | 28 | 6421 | 221 |
 | Space Chase v2.0 (19xx)(P. Hubert)[cr Piranhas].adf:bootblock | 1 | 6 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 832 | 30 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
@@ -429,10 +429,46 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Shell-Seg
 
 - `initialize_game_data`: Sets up initial values for various game data structures and initializes pointers in a global structure.
+- `initialize_and_process_data`: Calculates an address from a register value, stores that address in a structure, initializes several counters and flags in the structure, loads data from memory into a register, performs a shift operation on the loaded data, and calls a routine with specific parameters.
+- `validate_and_branch`: Loads a value into a register, calls a routine to process data, stores the result in a structure, compares it with several constants, and performs conditional jumps based on those comparisons.
+- `loop_structure_update`: Calculates an address using a value from a structure, loads data from that address into a register, performs a shift operation on the address, calls a routine with specific parameters, updates the structure with loaded data, and continues looping if the updated value is zero.
+- `frag_clr_bra_2`: Short code fragment that clears the memory at an offset from a1 (2 times in a row), then jumps to another point in the code.
+- `check_and_update_counter`: Calls a routine to load a value into a register, stores that value in a structure, compares it with several constants, and updates the counter in the structure based on these comparisons.
+- `handle_condition_jumps`: Handles conditional jumps based on comparisons between memory values and constants, updating flags and performing different execution paths depending on the results.
+- `handle_structure_conditions`: Handles conditional structure updates by comparing memory values with constants and performing jumps based on those comparisons.
+- `handle_structure_entry`: Initializes a counter in a structure, calculates an address based on values from the structure, stores a byte at that address, increments the counter, and performs conditional jumps based on the counter value.
+- `frag_bra_31`: Short code fragment that jumps to another point in the code.
+- `process_memory_entry`: Loads a memory entry from a table using an offset, processes it with another table entry, and calls a handler routine before branching based on a condition.
+- `frag_move_lsl_tst_bne_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
 
 ### Ram-Handler
 
 - `frag_ori_movem_movea_move_jsr_suba_jmp`: Short code fragment that merges 12 into d0, then saves registers on the stack, then copies d1 to a0, then copies d2 to a1, then copies d3 to d0, then copies a fixed memory address to a6, then calls another routine, then restores saved registers from the stack, then subtracts a0 from a0, then jumps to the address in a6.
+- `update_position_fields`: Updates position-related fields in a structure by copying data from one table to another using calculated offsets and performing conditional updates.
+- `update_position_values`: Updates position-related values in a structure by adding and subtracting constants, then performs conditional updates based on comparisons and jumps to different locations.
+- `frag_move_lsl_cmp_bge_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d2, then compares d2 with the memory at an offset from a1, then branches if the comparison was greater or equal, then copies 219 to the memory at an offset from a2, then loads 255 into d1, then jumps to the address in a6.
+- `frag_tst_bne_move_lsl_moveq_jmp`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was not zero, then copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then tests an indexed entry from a0, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `frag_move_lsl_tst_bne_moveq_jmp_2`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then copies 219 to the memory at an offset from a2, then loads 255 into d1, then jumps to the address in a6.
+- `process_structure_data_2`: Processes structure data by calculating sums, comparing values, and updating fields based on comparison results with conditional branching.
+- `store_processed_data`: Processes data from a structure using offsets, stores results into another table at calculated addresses, and then jumps to an exit point.
+- `calculate_and_store_offsets`: Calculates offset values by shifting and adding memory addresses, stores these values in a structure, calls a handler routine, and branches based on a condition.
+- `frag_move_moveq_lea_jsr_tst_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then loads 124 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `update_structure_flags`: Loads multiple values from offsets of a structure into registers, calls a validation routine with specific parameters, stores the result back to the structure, and continues processing based on the result.
+- `validate_and_update_flags_2`: Validates and updates flags in a structure by performing comparisons between memory contents and register values, then calling another routine.
+- `validate_and_update_flags`: Compares values from a structure with memory contents, updates flags based on comparisons, performs bitwise operations, and branches to different sections based on conditions.
+- `frag_move_lsl_moveq_cmp_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then loads 253 into d2, then compares d2 with an indexed entry from a0, then branches if the last result was not zero, then copies 212 to the memory at an offset from a2, then loads 0 into d1, then jumps to the address in a6.
+- `frag_moveq_move_lea_jsr_tst_bne_jmp`: Short code fragment that loads 254 into d2, then copies the memory at an offset from a1 to d1, then loads 124 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `process_and_branch`: Loads a value from a structure, calls a routine with specific parameters, checks if the result is non-zero and branches if true, otherwise loads another value from the structure, calls another routine, and returns.
+- `validate_and_process`: Compares a value from a structure with another value, branches if they are not equal, otherwise calls a routine to process data using calculated addresses and performs conditional operations.
+- `initialize_and_process_structure_2`: Initializes and processes structure data by copying entries from one table to another using calculated addresses and performing conditional updates.
+- `initialize_and_process_structure`: Initializes various fields in a structure using memory values, calls handler routines with different parameters, and performs conditional processing based on comparisons.
+- `validate_and_store_byte_value`: Loads a byte from a table at an offset, stores it in a structure, checks if the value is within range, and branches to different sections based on comparison results.
+- `frag_moveq_movea_jsr_move_tst_bne_jmp`: Short code fragment that loads 12 into d1, then loads 36 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then copies 221 to the memory at an offset from a2, then loads 0 into d1, then jumps to the address in a6.
+- `process_structure_with_handler_calls`: Calls handler routines with various parameters, updates structure fields based on memory contents, performs comparisons and conditional jumps, and stores processed values in tables.
+- `store_and_call_handler`: Copies data from a table to a structure, calls a handler routine with parameters, stores results back in the structure, and branches based on a condition before returning.
+- `frag_move_lsl_clr_tst_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then clears the memory at an offset from a2, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `process_memory_entries`: Processes memory entries by loading values from a table, performing comparisons, and updating structure fields based on conditional logic.
+- `update_pointer_values`: Updates pointer values in a structure by shifting and adding register contents, then performs a library call with calculated parameters.
 
 ### Aux-Handler
 
@@ -1306,6 +1342,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_clr_lea_move_bsr_bgt_bra`: Short code fragment that clears the stack (2 times in a row), then loads the address of the memory at an offset from a5 into a0, then copies the memory at a0 (advancing a0) to d0, then copies the memory at a0 to d1, then calls another routine, then branches if the comparison was greater, then jumps to another point in the code.
 - `forward_math_call_four_args`: Forwards four arguments to a handler reached through a pointer and returns its double-precision result.
 - `tiny_clr_rts_6`: Small routine of 2 instructions that clears d0, then returns.
+- `convert_ieee_double_format`: Converts IEEE double-precision floating-point format by manipulating word registers, performing bit shifts, and handling special cases with conditional branches.
+- `validate_ieee_double_2`: Validates IEEE double-precision floating-point values by comparing against a threshold and setting flags based on the comparison result.
+- `convert_ieee_double_2`: Converts an IEEE double-precision floating-point value in a register to a different format and stores the result through a pointer, then returns.
 - `chain_double_math_calls`: Calls one two-argument routine on the two longword parameters, then passes the double-precision result through two single-argument routines in turn and returns the resulting double-precision value.
 - `forwards_double_arguments_to_helpers`: Calls a two-argument routine with four longword parameters and a routine address, storing the 64-bit result in a register pair and returning it.
 - `rebias_double_exponent_field_2`: Loads a word from a pointer, computes an adjusted exponent by shifting and subtracting 1023, compares it to -1021, and if the comparison is false, clears four longwords at the pointer.
@@ -1414,6 +1453,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_collision`: Checks for a collision flag in a structure, performs arithmetic operations on velocity components if the flag is set, and updates a value in another structure based on comparison results.
 - `update_collision_data_3`: Decrements a value at a specific offset and performs a conditional trap if the result is negative, then continues with collision-related updates.
 - `frag_jmp_22`: Short code fragment that jumps to another point in the code.
+- `jump_to_update_maximum_value`: Jump stub: passes control straight on to update_maximum_value.
 - `frag_jmp_23`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_24`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_25`: Short code fragment that jumps to another point in the code.
@@ -1432,6 +1472,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `handle_linked_list_element`: Loads a pointer to a structure from a global variable, calls another routine to find the next valid element in a linked list, and executes a function pointer if an element is found.
 - `frag_bra_23`: Short code fragment that jumps to another point in the code.
 - `set_structure_flags`: Sets specific byte flags and word values within a structure pointed to by a3, clears certain memory locations, and prepares data for subsequent operations.
+- `check_collision_and_execute`: Tests a collision flag and executes system calls based on the result, then calls a fragment routine and another routine before returning.
+- `validate_and_store_pointer`: Validates a word value against a range, performs bounds checking, and stores a pointer from a table at an offset in a global structure.
+- `frag_cmpi_bne_move_bra_2`: Short code fragment that compares the memory at an offset from a4 with 46, then branches if the last result was not zero, then copies the memory at an offset from a4 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_cmpi_bne_move_bra_3`: Short code fragment that compares the memory at an offset from a4 with 47, then branches if the last result was not zero, then copies the memory at an offset from a4 to the memory at an offset from a4, then jumps to another point in the code.
+- `setup_and_execute_trap`: Initializes several pointers from global data structures, executes a library call, and then calls a fragment routine followed by another routine.
+- `validate_and_initialize_structure`: Validates a long integer value against range limits, raises traps if out of bounds, stores the validated value in a structure, and initializes fields based on conditions.
+- `update_and_link_pointers`: Increments a pointer value, dereferences it to read data, writes that data to another location, and then sets up a linked list structure with a function pointer.
 - `handle_modula2_runtime_errors`: Processes Modula-2 runtime error conditions by checking for specific error types, allocating memory, and managing linked list operations with error handling and conditional jumps based on results.
 - `process_active_objects`: Iterates through a list of objects, checking for specific conditions and calling a function pointer if those conditions are met.
 - `execute_library_functions`: Checks a flag in a global structure, and if set, calls two library functions using fixed offsets from a base pointer, passing a value from the structure as an argument.
@@ -1530,11 +1577,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_jmp_67`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_68`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_69`: Short code fragment that jumps to another point in the code.
+- `frag_bra_30`: Short code fragment that jumps to another point in the code.
 - `bit_shift_and_compare_2`: Performs bit shifting operations on input data, compares results against thresholds, and returns modified values based on conditional logic.
 - `integer_power_of_two`: Calculates the power of two for an integer input by determining bit positions and performing bit manipulation operations to compute the result.
 - `fall_through_entry_6`: Entry point part-way through straight-line code: runs one instruction (bchg.b) and then falls through into the code that follows, with no return of its own.
 - `fixed_point_arithmetic`: Performs fixed-point arithmetic operations on two inputs, including bit shifting, addition, subtraction, and normalization with exponent adjustments.
 - `floating_point_multiply`: Multiplies two floating-point values using bit manipulation and scaling operations, handling sign bits and exponent adjustments to produce a normalized result.
+- `set_bit_and_call`: Sets a specific bit in a global variable and conditionally calls a library routine based on the previous value of that bit.
 
 ### Space Chase v2.0 (19xx)(P. Hubert)[cr Piranhas].adf:bootblock
 
@@ -1602,4 +1651,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_object_data`: Initializes object data structures by copying data from a table based on a lookup index, clearing certain flags and counters, and setting up pointers and values for rendering or simulation.
 - `store_channel_period_from_table_2`: Looks up a 16-bit value in a period table using a byte index and stores it in a field of the channel block.
 - `update_audio_channels`: Updates audio channel registers by loading data from tables and incrementing pointers, then returns.
-- `update_animation_frames_2`: Updates animation frame counters for multiple animation sequences and modifies data based on frame progress, including handling conditional resets and data copying operations.
+
+The function list continues in: g750-recovery-functions-2.md.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (906352 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 143 of 143 named (0 author symbols), 143 of 143 described (67 by rule, 75 by the local model) |
+| Functions named and described | pass, 151 of 151 named (0 author symbols), 151 of 151 described (71 by rule, 79 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1320 of 1320 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2715 of 2715 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2800 of 2800 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 348363 |
-| code | 11174 |
-| data | 58924 |
+| code | 11520 |
+| data | 58578 |
 | padding | 1491 |
 | unused | 486400 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Kastle Kumquat (1992)(Cybernetix).adf:Game | 8 | 1841 | 66 |
 | Kastle Kumquat (1992)(Cybernetix).adf:bootblock | 1 | 54 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 820 | 76 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 905 | 84 |
 
 ## Cases handled
 
@@ -153,6 +153,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_andi_cmp_bne_bra`: Short code fragment that copies d3 to d4, then masks d4 with 18, then compares d4 with 18, then branches if the last result was not zero, then copies 28140 to the memory at an offset from a1, then jumps to another point in the code.
 - `frag_move_andi_cmp_bne_bra_2`: Short code fragment that copies d3 to d4, then masks d4 with 12, then compares d4 with 12, then branches if the last result was not zero, then copies 28196 to the memory at an offset from a1, then jumps to another point in the code.
 - `update_object_state`: Processes object state changes based on bitwise operations, updates memory locations with computed values, and calls other routines to handle rendering.
+- `copy_init_data`: Copies a block of initialization data from a fixed source address to a destination address, including longwords and words from specific memory locations.
+- `restore_state_data`: Restores state data by reading values from a source location in reverse order and storing them into global variables, with specific byte and word sized moves.
 - `frag_addq_bne_btst_bra`: Short code fragment that adds 8 to d2, then branches if the last result was not zero, then tests bit 0 of d2, then branches if the last result was not zero, then jumps to another point in the code.
 - `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_tst_bne_clr_bra`: Short code fragment that tests d2, then branches if the last result was not zero, then clears the memory at an offset from a1, then jumps to another point in the code.
@@ -194,8 +196,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `adjust_object_position_2`: Adjusts object position by decrementing pointer values and storing updated coordinates in structure fields at specific offsets through a loop.
 - `frag_move_rts_3`: Short code fragment that copies a1 to the memory at an offset from a2, then returns.
 - `adjust_object_position`: Adjusts object position by decrementing pointer values and storing updated coordinates in structure fields at offsets 64, 66, 80, 84, 100, 102, 88 in a loop that iterates four times.
+- `frag_movem_bsr_move_sub_cmp_ble_rts_2`: Short code fragment that saves registers on the stack, then calls another routine, then copies d7 to d0, then calls another routine, then subtracts d0 from d7, then compares d7 with d2, then branches if the comparison was less or equal, then restores saved registers from the stack, then returns.
+- `read_cia_time`: Reads the current time-of-day values from CIA registers and returns immediately without performing any other operations.
+- `frag_move_subq_bne_rts_bsr_movea`: Short code fragment that copies the memory at a1 (advancing a1) to the memory at a2 (advancing a2), then subtracts 1 from d0, then branches if the last result was not zero, then returns, then calls frag_moveq_move_mulu_dbra_movea_jsr_rts_2, then calls another routine, then copies an address to a0, then returns.
+- `call_library_vector_42`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
+- `call_library_vector_30`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `call_library_vector_36`: Library stub: loads a library base from a global variable and calls the library function at offset minus 36 of that base, returning its result to the caller.
 - `frag_moveq_move_mulu_dbra_movea_jsr_rts_2`: Short code fragment that loads 79 into d1, then copies 3583 to d0, then multiplies d3 by d3 (unsigned) (2 times in a row), then loops back while counting down d0, then loops back while counting down d1, then copies a fixed memory address to a6, then calls another routine, then returns.
 - `call_permit_2`: Wrapper that calls the exec library function Permit and returns its result to the caller.
 - `frag_move_rts_4`: Short code fragment that copies 23336 to a fixed memory address, then copies 32784 to a fixed memory address, then returns.
 - `start_copper_list_2`: Points the copper at a new copper list by writing its address to COP1LC, then returns.
-- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `clear_memory_block`: Clears a large memory block of an address bytes starting at address 28704 by setting each byte to zero, using a loop with pre-decremented counter.

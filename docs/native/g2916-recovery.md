@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901360 top-level bytes in 48 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 1316 of 1316 named (93 author symbols), 1316 of 1316 described (620 by rule, 602 by the local model) |
+| Functions named and described | pass, 1363 of 1363 named (93 author symbols), 1363 of 1363 described (630 by rule, 622 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 767 of 767 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 19174 bytes, 15 functions |
+| Recovered without load address (counted in proof 1, flagged) | 19174 bytes, 19 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 26087 of 26089 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -27,14 +27,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| stack | 2 | 242 | 2 |
-| dir | 2 | 408 | 23 |
+| stack | 2 | 242 | 8 |
+| dir | 2 | 408 | 27 |
 | Disk-Validator | 1 | 332 | 1 |
-| Blitzkrieg - Battle at the Ardennes (1987)(CDS).adf:headr | 76 | 2867 | 141 |
+| Blitzkrieg - Battle at the Ardennes (1987)(CDS).adf:headr | 76 | 2867 | 174 |
 | Blitzkrieg - Battle at the Ardennes (1987)(CDS).adf:blitz | 178 | 22017 | 1132 |
 | Blitzkrieg - Battle at the Ardennes (1987)(CDS).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 40 | 1 |
-| dec 16 0800 germans (raw code file, load address unknown) | 1 | 173 | 15 |
+| dec 16 0800 germans (raw code file, load address unknown) | 1 | 173 | 19 |
 
 ## Cases handled
 
@@ -57,6 +57,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `frag_move_bra`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+- `initialize_stack_file_state`: Initializes local stack fields, performs multiple indirect operations to obtain and validate table entries and sizes, stores returned values at offsets 28 and 32, and branches according to allocation success.
+- `submit_stack_value_and_store_index`: Loads d1 from offset 32 of a1, performs an indirect operation, divides the longword at offset 28 by four, stores it at offset 588 of a2, and jumps through a6.
+- `parse_decimal_byte_string`: Clears an accumulator, obtains a byte count and iterates from index one, accepts ASCII digits, multiplies the accumulator by ten through an indirect call, adds each digit, and branches onward.
+- `return_zero_parse_failure`: Sets d1 to zero and jumps through a6 to return a failed decimal parse result.
+- `advance_decimal_parse_index`: Sets d1 to one, adds the current index stored at offset twelve of a1, and branches back to the decimal parsing comparison.
+- `return_decimal_accumulator`: Loads d1 from the accumulator longword at offset four of a1 and jumps through a6.
 
 ### dir
 
@@ -78,6 +84,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_moveq_lea_jsr_bra`: Short code fragment that copies the memory at an offset from a4 to d2, then copies the memory at an offset from a1 to d1, then loads 24 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then jumps to another point in the code.
 - `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `copy_and_loop`: Copies byte values between memory locations and continues looping until a zero value is encountered.
+- `append_counted_byte_string`: Reads source and destination string lengths, copies each source byte after the destination contents, updates the loop index, and branches until all bytes are copied.
+- `store_combined_string_length`: Adds the two stored string lengths, finds the destination header from its table index, writes the combined low byte there, and jumps through a6.
+- `transform_counted_string_bytes`: Copies one string length byte, reads the source count, calls an indirect character transformation for each source byte, stores transformed bytes into the destination, and branches until complete.
+- `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
 - `frag_bchg_bvs_bcc_bcs_bra`: Short code fragment that flips bit d3 of the memory just below a6 (moving a6 down), then branches if the overflow flag is set, then branches if the carry flag is clear, then branches if the carry flag is set, then jumps to another point in the code.
 - `update_position_data`: Loads memory values from offsets of a1 into registers, performs arithmetic operations on them, stores results back to memory, and calls a routine through a5 register before conditionally jumping to another routine.
 - `frag_move_moveq_lea_jsr_tst_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then loads 24 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
@@ -175,6 +185,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `_SetSignal`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
 - `parse_input_stream`: Parses characters from an input stream, updates counters based on character types, and handles different control sequences.
 - `frag_ori_andi_bra`: Short code fragment that merges 24576 into the memory just below a6 (moving a6 down), then masks the memory at an offset from a4 with 0, then jumps to another point in the code.
+- `enter_number_formatting_path`: Branches directly into the shared number-formatting implementation without changing registers.
+- `load_conditional_format_argument`: Tests a local flag, and when nonzero loads the next longword argument through the pointer at a6 plus 16, advances that argument pointer, stores the value locally, and branches onward.
+- `load_signed_format_argument`: Loads the next longword argument through the pointer at a6 plus 16, advances the argument pointer, stores the value locally, and records a negative flag when the value is below zero.
 - `frag_tst_beq_movea_addq_move_bra`: Short code fragment that tests the memory at an offset from a6, then branches if the last result was zero, then copies the memory at an offset from a6 to a1, then copies the memory at a1 to a0, then adds 4 to the memory at a1, then copies the memory at a0 to the memory at an offset from a6, then jumps to another point in the code.
 - `format_number_string_2`: Converts a number into a decimal string representation in reverse order, handling negative values by prepending a minus sign, and manages string buffer positioning and length tracking.
 - `check_and_copy_data`: Tests a global variable at offset -20 from a6 and branches to offset 26a if zero, otherwise loads pointers from a global structure and copies a long word from one location to another while incrementing a counter.
@@ -186,6 +199,30 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_moveq_move_bra`: Short code fragment that loads 2 into d0, then copies d0 to the memory at an offset from a6, then jumps to another point in the code.
 - `frag_clr_bra`: Short code fragment that clears the memory at an offset from a6, then jumps to another point in the code.
 - `frag_moveq_move_bra_movem_unlk_rts`: Short code fragment that loads 1 into d0, then copies d0 to the memory at an offset from a6, then jumps to another point in the code, then loads 0 into d0, then restores saved registers from the stack, then removes the stack frame held in a6, then returns.
+- `copy_and_decrement`: Copies bytes from a source buffer to a destination address while decrementing counters, and updates memory locations based on comparison results between counter values.
+- `decrement_and_store`: Decrements a counter at offset -36 of the stack frame, tests if it's negative, and stores a byte value at an address calculated from another counter.
+- `decrement_and_copy`: Decrements a counter in memory, tests if it's negative, calculates an address by adding an offset to another memory location, then copies a byte value from one location to another.
+- `copy_and_increment`: Decrements a counter at offset -12 of the stack frame, tests if it's negative, and copies a byte from one location to another while incrementing a second counter.
+- `frag_movea_move_addq_movem_unlk_rts`: Short code fragment that copies the memory at an offset from a6 to a0, then copies the memory at an offset from a6 to the memory at a0, then copies the memory at an offset from a6 to a0, then adds 1 to a0, then copies a0 to d0, then restores saved registers from the stack, then removes the stack frame held in a6, then returns.
+- `frag_cmpi_bne_moveq_move_blt_bra`: Short code fragment that compares the memory at an offset from a6 with an address, then branches if the last result was not zero, then loads 6 into d0, then copies d0 to the memory at an offset from a6, then compares the memory at an offset from a6 with 20, then branches if the comparison was less, then loads 19 into d0, then jumps to another point in the code.
+- `update_counter_and_process_4`: Updates a counter based on conditional logic involving multiple global variables and performs arithmetic operations on values stored at specific offsets.
+- `update_counter_3`: Updates a counter based on conditional logic involving multiple global variables and performs arithmetic operations on values stored at specific offsets from a6.
+- `frag_move_addq_add_tst_bpl_neg_bra`: Short code fragment that copies the memory at an offset from a6 to d0, then adds 6 to d0, then adds d0 to the memory at an offset from a6, then tests the memory at an offset from a6, then branches if the last result was not negative, then copies the memory at an offset from a6 to d0, then negates d0, then jumps to another point in the code.
+- `convert_decimal_value`: Converts a signed 32-bit integer into a decimal string representation, handling negative numbers and storing digits sequentially in memory.
+- `write_numeric_value`: Writes a numeric value as a sequence of digits to memory, managing carry propagation and sign handling during decimal conversion.
+- `copy_with_increment`: Decrements a counter in memory, tests if it's negative, calculates an address by adding an offset to another memory location, then copies a byte value from one location to another and increments both addresses.
+- `frag_movea_move_addq_bra`: Short code fragment that copies the memory at an offset from a6 to a0, then copies 48 to the memory at a0, then adds 1 to the memory at an offset from a6, then jumps to another point in the code.
+- `decrement_and_copy_2`: Decrements two counters stored at offsets -40 and -12 from the stack frame pointer, tests their values, and copies bytes between memory locations based on the counter states.
+- `frag_movea_move_addq_bra_2`: Short code fragment that copies the memory at an offset from a6 to a0, then copies 48 to the memory at a0, then adds 1 to the memory at an offset from a6, then jumps to another point in the code.
+- `manage_and_copy_sequence`: Tests a counter value, writes a character to memory if the counter is non-zero, decrements the counter, and copies bytes between memory locations while managing multiple counters and addresses.
+- `frag_movea_move_addq_bra_3`: Short code fragment that copies the memory at an offset from a6 to a0, then copies 48 to the memory at a0, then adds 1 to the memory at an offset from a6, then jumps to another point in the code.
+- `decrement_and_copy_char`: Loads a global counter at offset -12 from a6, decrements it, tests if the result is negative and branches to offset 73c if so, otherwise copies a byte from one pointer to another and increments both pointers.
+- `format_number_string_3`: Writes a formatted number string starting with 'E' followed by a sign character, then processes digit conversion and positioning based on global counters and buffer offsets.
+- `frag_movea_move_addq_bra_4`: Short code fragment that copies the memory at an offset from a6 to a0, then copies 48 to the memory at a0, then adds 1 to the memory at an offset from a6, then jumps to another point in the code.
+- `write_sign_and_digit`: Writes an 'E' character to a memory location pointed to by a6 offset 12, increments the pointer, and handles negative number formatting by writing a '-' sign when a counter at offset -40 is positive.
+- `format_number_string`: Writes decimal digits to a buffer at offset -72 of the stack frame while decrementing a counter at offset -12, then copies characters from the buffer to another location pointed to by a6.
+- `update_and_copy`: Updates counters based on comparisons, decrements a counter at offset -36 of the stack frame, calculates an address, and copies a byte value to that location.
+- `frag_movea_move_addq_movem_unlk_rts_2`: Short code fragment that copies the memory at an offset from a6 to a0, then copies the memory at an offset from a6 to the memory at a0, then copies the memory at an offset from a6 to a0, then adds 1 to a0, then copies a0 to d0, then restores saved registers from the stack, then removes the stack frame held in a6, then returns.
 - `validate_buffer_address`: Validates a memory address against a fixed value and updates a counter before returning.
 - `frag_movea_cmpa_bne_moveq_unlk_rts`: Short code fragment that copies the memory at an offset from a6 to a0, then compares a0 with 480, then branches if the last result was not zero, then loads 0 into d0, then removes the stack frame held in a6, then returns.
 - `frag_move_bsr_lea_unlk_rts`: Short code fragment that copies the memory at an offset from a6 to the stack (3 times in a row), then calls another routine, then loads the address of the memory at an offset from a7 into a7, then removes the stack frame held in a6, then returns.
@@ -209,6 +246,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_link_move_jsr_addq_unlk_rts`: Short code fragment that creates a stack frame in a6, then copies the memory at an offset from a6 to the stack (2 times in a row), then calls another routine, then adds 8 to a7, then removes the stack frame held in a6, then returns.
 - `parse_and_format_string`: Processes characters from an input string, handles special character sequences like '%', updates counters, and writes formatted output to a buffer while managing memory allocation.
 - `process_input_and_update`: Reads input data from a structure, processes it based on conditional checks, updates counters and status flags in another structure, and modifies memory locations accordingly before branching based on the processed value.
+- `update_counter_and_process_2`: Updates a counter in a structure and processes its value based on conditional checks, modifying memory locations and calling other routines.
+- `frag_bsr_addq_bra`: Short code fragment that calls another routine, then adds 1 to the memory at an offset from a1, then jumps to another point in the code.
+- `increment_and_multiply`: Adds a value from memory to register d2, then calls two routines with d2 as an argument, decrements a word at offset 6 of a1, and performs bit shifts on d0 and d1.
+- `check_and_process_value`: Clears register d6, tests if d0 or d1 is zero, calls a routine with d0 and d1 on the stack, and branches based on conditions involving register d6 and d2.
+- `update_digit_buffer`: Updates digit characters in a buffer based on values from another structure, incrementing counters and handling overflow conditions.
 - `frag_lsr_roxr_sub_bne_rts`: Short code fragment that shifts d0 right by 1, then rotates d1 right through the extend flag by 1, then subtracts 1 from d2, then branches if the last result was not zero, then returns.
 - `multiply_64bit_by_ten`: Multiplies a 64-bit value held in d0 and d1 by ten using shifts and adds with carry, producing the high word in d0 and the low word in d1.
 - `shift_bits_into_decimal_digits`: Runs a 64-iteration loop that shifts a 64-bit value in d0 and d1 left one bit at a time, moving each bit into a 16-bit accumulator in d6 and subtracting ten with a carry into d1 whenever the accumulator exceeds nine.
@@ -225,12 +267,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_beq_rts`: Short code fragment that copies the memory at an offset from a0 to d6, then branches if the last result was zero, then copies 0 to the memory at an offset from a0, then returns.
 - `execute_library_function`: Saves registers to stack, loads a pointer from memory, calls a function through that pointer, stores the result in a register, restores registers, writes the result to memory, and decrements a counter with conditional branch.
 - `frag_move_andi_beq_moveq_rts`: Short code fragment that copies the memory at an offset from a1 to the stack, then masks the top of the stack with 2048, then branches if the last result was zero, then loads 255 into d6, then returns.
+- `frag_link_move_unlk_rts`: Short code fragment that creates a stack frame in a6, then copies the memory at an offset from a6 to a fixed memory address, then removes the stack frame held in a6, then returns.
 - `frag_move_and_bne_moveq_bra`: Short code fragment that copies d0 to d2, then masks d0 with an address, then branches if the last result was not zero, then loads 0 into d0, then loads 0 into d1, then loads 0 into d2, then jumps to another point in the code.
+- `shift_sign_bits_to_result`: Shifts the value in D1 left ten times, moving the bit shifted out of D1 into D0 at each step, then returns D0 with its top bit set.
 - `normalize_float_bits`: Performs bit manipulation on three 32-bit values in registers d0, d1, and d3, shifting and rotating them based on a shift amount in d2 until certain conditions are met.
 - `bit_shift_and_combine`: Performs bit shifting operations on registers, tests specific bits, and combines values through logical operations to produce a final result.
 - `frag_move_jsr_moveq_bra`: Short code fragment that copies 1 to the stack, then calls another routine, then loads 0 into d0, then jumps to another point in the code.
 - `frag_move_jsr_swap_or_clr_lea_moveq_bra`: Short code fragment that copies 2 to the stack, then calls another routine, then copies 32752 to d0, then swaps the halves of d2, then merges d2 into d0, then swaps the halves of d0, then clears d0, then loads the address of the memory at an offset from a7 into a7, then loads 0 into d1, then jumps to another point in the code.
-- `frag_link_move_unlk_rts`: Short code fragment that creates a stack frame in a6, then copies the memory at an offset from a6 to a fixed memory address, then removes the stack frame held in a6, then returns.
 
 ### Blitzkrieg - Battle at the Ardennes (1987)(CDS).adf:blitz
 
@@ -1377,6 +1420,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### dec 16 0800 germans (raw code file, load address unknown)
 
+- `count_level_five_interrupt`: Saves d0 and a0, reads INTREQR, and when interrupt bit five is set writes 32 to INTREQ and increments a nearby counter word, then restores registers and returns from the exception.
 - `frag_bsr_bne_move_beq_rts`: Short code fragment that calls another routine, then branches if the last result was not zero, then calls another routine, then copies d0 to d1, then calls another routine (2 times in a row), then branches if the last result was zero, then calls another routine, then copies d1 to d0, then returns.
 - `frag_bset_rts`: Short code fragment that sets bit 2 of a fixed memory address (2 times in a row), then returns.
 - `frag_bset_bclr_rts`: Short code fragment that sets bit 2 of a fixed memory address, then clears bit 2 of a fixed memory address, then returns.
@@ -1391,4 +1435,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_lea_and_sub_mulu_adda_move_dbra_rt`: Short code fragment that loads the address of a location in the code into a1, then masks d0 with 255, then subtracts 32 from d0, then multiplies d0 by 8 (unsigned), then adds d0 to a1, then copies 7 to d7, then copies the memory at a1 (advancing a1) to the memory at a0, then adds 40 to a0, then loops back while counting down d7, then returns.
 - `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (lea.l) and then falls through into the code that follows, with no return of its own.
 - `calculate_memory_offset`: Calculates a memory address offset based on input values and performs a lookup operation, then continues processing with a loop that iterates until completion.
+- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 - `copy_byte_sequence`: Copies a sequence of bytes from one memory location to another using a loop that processes 8 bytes per iteration, updating the destination pointer after each copy.
+- `copy_terminated_row_bytes`: Computes a destination from row d6 and column d5, reads bytes from a3 until zero, calls a byte-copy operation for each nonzero byte, increments d5, and repeats.
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.

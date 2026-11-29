@@ -8,35 +8,35 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1807248 top-level bytes in 34 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 11 raw-word lines |
-| Functions named and described | pass, 941 of 941 named (0 author symbols), 941 of 941 described (74 by rule, 308 by the local model) |
+| Functions named and described | pass, 897 of 897 named (0 author symbols), 897 of 897 described (77 by rule, 307 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 881 of 882 (99.89%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 20365 of 20366 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 20869 of 20870 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1551425 |
-| code | 65764 |
-| data | 143318 |
-| padding | 7317 |
+| code | 71266 |
+| data | 137815 |
+| padding | 7318 |
 | unused | 39424 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Future Wars - Time Travellers (1989)(U. S. Gold)[cr BZ&A](Disk 1 of 2).adf:setpatch | 24 | 831 | 43 |
-| Future Wars - Time Travellers (1989)(U. S. Gold)[cr BZ&A](Disk 1 of 2).adf:endcli | 2 | 117 | 2 |
+| Future Wars - Time Travellers (1989)(U. S. Gold)[cr BZ&A](Disk 1 of 2).adf:setpatch | 24 | 857 | 43 |
+| Future Wars - Time Travellers (1989)(U. S. Gold)[cr BZ&A](Disk 1 of 2).adf:endcli | 2 | 208 | 2 |
 | Future Wars - Time Travellers (1989)(U. S. Gold)[cr BZ&A](Disk 1 of 2).adf:intro | 2 | 206 | 7 |
-| Future Wars - Time Travellers (1989)(U. S. Gold)[cr BZ&A](Disk 1 of 2).adf:delphine | 3 | 17105 | 784 |
-| Future Wars - Time Travellers (1989)(U. S. Gold)[cr BZ&A](Disk 1 of 2).adf:avenger | 2 | 1 | 1 |
+| Future Wars - Time Travellers (1989)(U. S. Gold)[cr BZ&A](Disk 1 of 2).adf:delphine | 3 | 18704 | 737 |
+| Future Wars - Time Travellers (1989)(U. S. Gold)[cr BZ&A](Disk 1 of 2).adf:avenger | 2 | 83 | 3 |
 | Future Wars - Time Travellers (1989)(U. S. Gold)[cr BZ&A](Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 37 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 92 | 4 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 920 | 27 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 922 | 28 |
 | Future Wars - Time Travellers (1989)(U. S. Gold)[cr BZ&A](Disk 1 of 2).adf:intro#unpacked | 1 | 1038 | 62 |
 
 ## Cases handled
@@ -137,7 +137,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_status_value_eight`: Stores the constant eight into a global variable and returns.
 - `set_interrupt_mask`: Writes the value 32810 to the INTENA register and returns.
 - `advance_random_state_divmod`: Advances a 32-bit shift-register state held in memory by doubling it and XORing in a fixed constant when the shift carries out or yields zero.
-- `tiny_neg_move_rts`: Small routine of 3 instructions that negates d1, then copies d1 to (a0), then returns.
 - `handle_keyboard_serial`: When a flag bit is set, it returns a byte made by inverting a global value and rotating it right by one bit, then waits a fixed delay loop and clears a second flag bit.
 - `translate_code_via_table`: Reads a code from the byte reader and, unless its top bit is set or it is zero, searches a 49-entry table of 16-bit codes for it.
 - `lookup_table_entry_in_place`: Searches a 49-entry table of 16-bit codes for the key in a state slot and stores the parallel table entry, or zero when no match is found, into a result slot.
@@ -148,7 +147,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_address_and_control_words`: Writes a control word, a 32-bit parameter as an address, a zero word and a second control word into a structure reached through a global pointer.
 - `read_global_pointer`: Returns the 32-bit value stored at a fixed offset from the global base.
 - `update_bitplane_pointers_if_set`: Stores the first parameter into a global slot unless it is minus one.
-- `wait_raster_then_write_pointers`: Waits for the display beam to reach a raster line, then writes the high and low halves of five address pointers into the buffer's slots.
 - `copy_word_table`: The routine copies sixteen words from a source buffer passed as a parameter into a fixed offset area of a structure pointed to by a global variable.
 - `configure_blitter_parameters`: Stores eleven parameters into fixed offsets of a structure reached through a global pointer, combining two of them into one size field with the second multiplied by 64.
 - `empty_c_function`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
@@ -177,12 +175,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `wait_raster_and_set_control`: Waits for the display beam to reach a raster line, then writes the fixed control value 24576 into a structure field.
 - `clear_table_entries_loop`: Walks 255 table entries of 26 bytes each.
 - `allocate_bitmap_slot`: Finds the first free entry in a 255-entry table of 26-byte slots and allocates a block sized by the product of two parameter words using a fixed memory flag.
-- `allocate_bitmap_at_slot`: Allocates a block sized by the product of two frame words and stores it, with its width, width divided by eight, a constant four and its height, into the table slot named in the frame.
-- `store_bitmap_entry_unchecked`: Allocates a block sized by the product of two frame words and stores it, with its width, width divided by eight, a constant four and its height, into the table slot named in the frame without checking the index.
 - `release_bitmap_slot`: Releases the block in a table slot when the slot is occupied, passing its pointer and the product of two stored words to a routine, then clears the slot and decrements the slot count.
-- `release_frame_bitmap_slot`: Releases the block in the table slot named in the frame, passing its pointer and the product of two stored words to a routine.
 - `initialize_stack_frame`: Sets up a stack frame using a5, saves d4 to the stack, and branches to another location after clearing d4.
-- `emit_words_from_a5_offsets_loop`: Loops d4 from zero while below the word at offset 10 of a5, passing the word at offset 8 plus d4 to a called routine, then restores d4 and returns.
 - `clear_two_global_words`: Stores zero into two 32-bit global locations and returns.
 - `process_linked_node_list`: Walks a singly linked list from a global head pointer, passing each node and the size 20 to a routine, then calls one more routine.
 - `forward_to_unnamed_routine`: Calls one unnamed routine and returns, doing nothing else.
@@ -194,7 +188,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_all_ones`: The routine returns a 32-bit value where all bits are set to one.
 - `clear_two_globals`: Stores zero into two consecutive 32-bit global locations and returns.
 - `process_second_node_list`: Walks the linked list headed by a second global pointer, passing each node and the size 20 to a routine, then calls one more routine.
-- `clear_two_globals_2`: Stores zero into two consecutive 32-bit global locations.
 - `append_node_with_table_fields`: Allocates a 20-byte node and appends it to the end of a list headed by a global pointer.
 - `prepend_node_to_list`: Allocates a 20-byte node and links it into a list referenced from the stack, using the global list head when the given neighbour is empty.
 - `clear_global_word_and_flag`: Stores zero into one 32-bit global location and stores the 16-bit all-ones value into another global location, then returns.
@@ -203,9 +196,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `append_record_node_from_table`: Allocates a 214-byte node and appends it to the list headed by a global pointer.
 - `prepend_record_node_from_table`: Allocates a 214-byte node and links it into a list referenced from the stack.
 - `mark_record_key_free`: Searches the list headed by a global pointer for a node whose 16-bit key matches the parameter.
-- `mark_frame_record_key_free`: Sets the key of the node in a frame slot to the all-ones value when it matches the frame parameter and returns zero.
-- `clear_matching_record_key`: Sets the key of the frame node to the all-ones value and returns zero when that key matches the frame parameter, otherwise minus one.
-- `return_all_ones_2`: Returns a 32-bit value containing all ones.
 - `purge_free_marked_nodes`: Walks the list headed by a global pointer, unlinking every node whose 16-bit key is the all-ones value and passing each unlinked node with size 214 to a routine.
 - `purge_frame_list_free_nodes`: Walks a list through frame slots, unlinking each node whose 16-bit key is the all-ones value and passing it with size 214 to a routine until the list ends.
 - `tiny_unlk_rts`: Small routine of 2 instructions that removes the stack frame held in a5, then returns.
@@ -215,9 +205,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `append_entry_from_slot_table`: Allocates a 214-byte node with a fixed flag and appends it to the list headed by a global pointer.
 - `prepend_entry_from_slot_table`: Allocates a 214-byte node and links it into a list referenced from the stack.
 - `search_linked_list_for_value`: Iterates through a linked list searching for a node containing a specific value, then potentially updates that node or returns a failure code.
-- `validate_pointer_and_set_max`: Checks if a pointer is null or if a value at an offset matches a certain value, optionally setting that value to a maximum.
-- `check_and_set_max_int`: Compares a value in a structure to a global variable and sets that memory location to a maximum value if they match.
-- `return_max_int`: This routine returns a value representing all bits set.
 - `traverse_linked_list`: Traverses a linked list and updates a pointer or a value in a table if a specific condition or terminator is met.
 - `unroll_linked_list`: This routine traverses a linked list and updates pointers, while checking a value in a table or returning if a pointer is null.
 - `do_nothing_routine_2`: the routine is empty and performs no operations.
@@ -380,9 +367,53 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `extract_script_parameters_and_call`: Reads five consecutive bytes from a source buffer, assembles them into five 16-bit values (where some are formed by combining two bytes), stores these values on the stack, and calls another routine before branching back to a script execution loop.
 - `parse_script_data_block`: Reads a series of bytes from a source buffer, reconstructs five 16-bit values by combining high and low bytes, pushes these values onto the stack, and calls append_typed_list_node before branching to another routine.
 - `parse_script_parameter_table`: Reads several 16-bit values from a data stream by combining two bytes for each, pushes these values onto the stack, calls another routine, and stores the result into a structure at offset 204.
-- `run_script_opcodes_from_buffer`: Repeatedly dispatches opcodes read from a buffer at a running offset, with each case calling a helper routine or storing 16-bit values in a record's variable table.
-- `run_script_opcodes_until_stop`: Loops over opcodes in a script buffer until a stop flag is set, dispatching each through a switch that calls helper routines or stores 16-bit values in a record's variable table.
-- `return_empty_routine_2`: the routine performs no operations and immediately returns without modifying any registers or memory.
+- `initialize_script_index_words`: Loops d5 from zero through fifteen, writes each value into consecutive words relative to a4, then branches to the script opcode continuation.
+- `store_immediate_word_in_table`: Consumes three script bytes using d4, combines the final two into a word, stores it in the a4 table indexed by the first byte, then continues script execution.
+- `copy_table_word_to_script_slot`: Consumes two script bytes, uses the first to select an a4 table word, writes it into the second indexed structure field, then continues script execution.
+- `update_linked_list_values_2`: Processes byte values from a buffer through a pointer, stores them as words in a structure at specific offsets, and performs division operations on linked list entries using values from the structure.
+- `update_linked_list_values`: Processes word fields from a buffer, performs arithmetic operations on them, and updates corresponding values in a linked list structure based on comparison results.
+- `insert_zero_class_node`: Consumes one script byte, pushes zero and the byte as arguments, calls the sorted insertion operation, restores four stack bytes, then continues script execution.
+- `insert_five_class_node`: Consumes one script byte, pushes five and the byte as arguments, calls the sorted insertion operation, restores four stack bytes, then continues script execution.
+- `store_script_byte_global_word`: Consumes one script byte through d4, stores its zero-extended value in an a5 local word and an a4 global word, then continues script execution.
+- `remove_zero_class_node`: Consumes one script byte, pushes zero and the byte as arguments, calls the matching-node removal operation, restores four stack bytes, then continues script execution.
+- `remove_five_class_node`: Consumes one script byte, pushes five and the byte as arguments, calls the matching-node removal operation, restores four stack bytes, then continues script execution.
+- `insert_one_class_node`: Consumes one script byte, pushes one and the byte as arguments, calls the sorted insertion operation, restores four stack bytes, then continues script execution.
+- `remove_one_class_node`: Consumes one script byte, pushes one and the byte as arguments, calls the matching-node removal operation, restores four stack bytes, then continues script execution.
+- `insert_four_class_node`: Consumes one script byte, pushes four and the byte as arguments, calls the sorted insertion operation, restores four stack bytes, then continues script execution.
+- `remove_four_class_node`: Consumes one script byte, pushes four and the byte as arguments, calls the matching-node removal operation, restores four stack bytes, then continues script execution.
+- `dispatch_script_slot_byte`: Consumes one script byte, pushes it as a word argument, calls the slot dispatch operation, restores two stack bytes, then continues script execution.
+- `blit_script_selected_entry`: Consumes one script byte, pushes it as a word argument, calls the blit-and-append operation, restores two stack bytes, then continues script execution.
+- `mark_script_selected_entry_unused`: Consumes one script byte, doubles it as an index from the base stored by a5, writes negative one to the selected entry field, then continues script execution.
+- `branch_on_flag_two_without_one`: Consumes an index byte, tests bits one and zero in a structure byte, conditionally replaces d4 with the selected entry word, then continues script execution.
+- `branch_on_flag_four_without_one`: Consumes an index byte, tests bits two and zero in a structure byte, conditionally replaces d4 with the selected entry word, then continues script execution.
+- `branch_unless_flag_four_clear`: Consumes an index byte, tests bits two and zero in a structure byte, conditionally loads d4 from the selected entry word, then continues script execution.
+- `decrement_counter_and_branch`: Consumes counter and target bytes, decrements the indexed word field, loads d4 from the target entry when the counter remains nonnegative, then continues script execution.
+- `append_script_selected_record`: Consumes one script byte, pushes it as a word argument, calls the record append operation, restores two stack bytes, then continues script execution.
+- `release_script_selected_record`: Consumes one script byte, pushes it as a word argument, calls the record release operation, restores two stack bytes, then continues script execution.
+- `decode_four_words_and_store_globals`: Consumes eight script bytes, combines them into four big-endian words, pushes those words, calls the global storage operation, restores eight stack bytes, then continues script execution.
+- `reset_script_runtime_state`: Calls two absolute operations around a relative operation that clears structure array entries, then branches directly to the script opcode continuation.
+- `execute_script_blit_step`: Calls the conditional blit operation once and then branches directly to the script opcode continuation without changing registers or stack arguments itself.
+- `skip_nonzero_script_bytes`: Consumes a script byte into d1 and an a5 local word, exits when it is zero, otherwise branches back and repeatedly advances d4.
+- `jump_to_run_script_opcodes_until_stop`: Jump stub: passes control straight on to run_script_opcodes_until_stop.
+- `set_script_runtime_flag_one`: Writes one to a word relative to a4 and then branches directly to the script opcode continuation without modifying any data register.
+- `save_script_position_and_stop`: Stores d4 in a structure word reached through a5, writes one to the local stop flag, then branches to the script opcode continuation.
+- `frag_move_bra`: Short code fragment that copies 1 to the memory at an offset from a4, then jumps to another point in the code.
+- `manage_record_linkage`: Clears a global variable and manages record linkage by either freeing a record key or searching a linked list for a specific value, then sets a flag in the structure.
+- `set_secondary_runtime_flag_one`: Writes one to a different word relative to a4 and then branches directly to the script opcode continuation without modifying any data register.
+- `process_word_table_data`: Calls a routine to process a word table, then reads byte values from a buffer and stores them as words at specific offsets before calling another routine to fill a word table range.
+- `advance_linked_nodes_from_script`: Calls the linked-node traversal operation once and then branches directly to the script opcode continuation without supplying explicit stack arguments.
+- `process_nodes_then_run_script`: Calls the second node-list operation, then branches directly into continued script opcode execution without returning here.
+- `read_script_byte_to_local_word`: Reads one byte from the a2 script using d4, increments d4, stores the zero-extended value through a5, then branches onward.
+- `copy_script_byte_to_global_word`: Reads one indexed script byte, advances d4, stores its zero-extended word through a5 and a4, then branches onward.
+- `copy_string_buffer`: Calls a library routine, reads byte values from a buffer through a pointer, stores them in a structure, and copies bytes into a string buffer until encountering a zero value.
+- `initialize_string_buffers`: Initializes a string buffer by clearing a byte at an offset, then copies two zero-terminated strings into the buffer and manages library resources.
+- `frag_jsr_move_bra`: Short code fragment that calls initialize_cia_resource, then copies 1 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_jsr_pea_addq_clr_bra`: Short code fragment that calls copy_zero_terminated_string, then pushes the address of a location in the code onto the stack, then pushes the address of the memory at an offset from a4 onto the stack, then calls set_global_flag_to_one, then adds 8 to a7, then clears the memory at an offset from a4, then jumps to another point in the code.
+- `frag_jsr_pea_addq_clr_bra_2`: Short code fragment that calls close_ciaa_resource_if_active, then calls conditional_free_memory, then pushes the address of a location in the code onto the stack, then pushes the address of the memory at an offset from a4 onto the stack, then calls copy_zero_terminated_string, then adds 8 to a7, then clears the memory at an offset from a4, then jumps to another point in the code.
+- `store_script_byte_values`: Reads byte values from a buffer and stores them as words at specific offsets in a structure, with one value processed through bit shifting before storage.
+- `decode_script_parameters`: Reads byte values from a buffer and stores them as words at specific offsets in a structure, with some values processed through bit shifting and addition operations before storage.
+- `decode_script_parameters_2`: Reads byte values from a buffer and stores them as words at specific offsets in a structure, with some values processed through bit shifting and addition operations before storage.
+- `process_script_data`: Reads byte values from a buffer and stores them as words at specific offsets in a structure, with some values processed through multiplication and bit shifting operations before storage.
 - `index_script_labels`: Fills a 50-entry table with the all-ones value, then walks a byte-coded script by each opcode's operand size until the script length is reached or a terminating opcode appears.
 - `parse_script_data_block_2`: Reads a sequence of bytes from a source buffer and parses them into a structured set of 16-bit values stored at negative offsets from a pointer in a5.
 - `extract_script_triplets`: Reads three consecutive bytes from a source buffer pointed to by a2 and stores each byte as a word into a structure at offsets -90, -92, and -94 relative to a5, then calls decode_script_until_end.
@@ -398,9 +429,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `parse_script_data_chunk_2`: Reads a byte from a source buffer and stores it as a word at a negative offset from a pointer in a5, then reads two subsequent bytes to form a 16-bit word and stores it at another negative offset from the same pointer before calling decode_script_until_end.
 - `transfer_byte_loop`: Loads a byte from a table using an index in d4, stores it at an offset of -90 in a structure in a5, increments the index, and loops if the byte was not zero.
 - `jump_to_decode_script_until_end`: Jump stub: passes control straight on to decode_script_until_end.
-- `decode_script_operands`: Decodes the operands of one script opcode from a buffer into temporary frame slots, using the same operand sizes as its neighbouring routines, then advances the buffer position.
-- `decode_script_until_end`: Loops over script opcodes in a buffer, decoding each opcode's operands into temporary frame slots, until the position passes an end value held in a record.
-- `nop_padding_routine`: This routine is empty and performs no operations.
+- `jump_to_decode_six_mixed_operands`: Jump stub: passes control straight on to decode_six_mixed_operands.
+- `frag_move_bra_2`: Short code fragment that copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `decode_script_operands`: Extracts and processes byte values from a buffer, assembling them into word values with bit manipulation and storing the results at a fixed offset in a structure.
+- `consume_four_script_words`: Builds four big-endian words from eight bytes addressed by a2, repeatedly overwrites one a5 local word, advances d4, then branches onward.
+- `decode_byte_and_word_operands`: Reads one byte and one big-endian word from the a2 stream into two a5 locals, advances d4 by three, then branches onward.
+- `decode_word_byte_word_operands`: Reads a big-endian word, a byte, and another big-endian word from the a2 stream into three a5 locals, then branches onward.
+- `decode_six_mixed_operands`: Reads two bytes, two big-endian words, another byte, and a final word from the a2 stream, storing a5 locals before branching onward.
 - `compare_word_fields`: Compares two 16-bit values from a structure in a5 and sets bits in a local byte based on whether the values are equal, or if one is less than or greater than the other.
 - `execute_looping_call`: Pushes a value from a global variable onto the stack, calls another routine, and enters a loop that repeats the call if the result in d0 is not zero.
 - `call_and_loop_on_nonzero`: Calls another routine and enters a loop that repeats the call if the result in d0 is not zero.
@@ -409,8 +444,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `blit_bitplane_row_masked`: Blends one row of four source bitplane words into four destination planes.
 - `function_epilogue_9`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 - `blit_shifted_bitplane_rect`: Copies a rectangle of bitplane words into four destination planes, clipping it to the screen bounds and shifting each row by the low nibble of the x position.
-- `blit_shifted_bitplane_row`: Processes the rows of a shifted bitplane copy, combining each source word across four planes with masks and shifts, and advancing the source and destination pointers row by row.
-- `function_epilogue_10`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 - `blit_single_plane_mask_rect`: Clips a rectangle to the same bounds and shifts a single source bitplane, applying its inverted, shifted bits as a mask across the four destination planes.
 - `blit_single_plane_mask_row`: Processes the rows of a single-plane mask copy, applying each inverted, shifted source word as a mask over four destination planes and advancing the pointers row by row.
 - `function_epilogue_11`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
@@ -430,11 +463,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `draw_text_glyphs_multiline`: Draws a string line by line with glyph lookups and word spacing, as the other text routines do.
 - `mask_glyph_rows_into_bitplanes`: For eight rows, reads words from the glyph source at a0, rotates by the low nibble of d0, inverts and ANDs them into the destination bitplane at a1.
 - `report_timed_out_decompile_2`: No pseudo-code could be produced because the decompiler timed out, so the behaviour cannot be read from the code.
-- `measure_text_line_break`: Scans characters from a text pointer and adds each glyph's width plus one from a width table, stopping at a space that would exceed the limit parameter or at a vertical bar or zero byte.
-- `measure_text_line_resume`: Continues a line-width scan from a character already loaded, adding glyph widths from a table and stopping at a space that would exceed the limit, a vertical bar or a zero byte.
-- `measure_text_packed_result`: Measures a line of text against a width limit using a glyph width table, stopping at a space that would overflow, a vertical bar or a zero byte.
-- `measure_text_with_backtrack`: Measures text against a width limit and, when a word overflows, restores the saved break position before continuing.
-- `store_text_break_state`: Writes three saved register values through the pointers held in the frame and returns.
 - `append_typed_list_node`: Allocates a 20-byte node, appends it to the end of one linked list and pushes it onto a second list.
 - `swap_linked_list_node`: The routine obtains a new node via another routine and stores it through a pointer derived from a stack variable.
 - `append_single_word_node`: Allocates a 20-byte node, appends it to the end of one linked list and pushes it onto a second list.
@@ -450,15 +478,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `draw_justified_text_tail_tagged`: Draws the remaining text of a string with glyph pieces at the base address and the 32000-byte offset, spreading spare width across spaces.
 - `draw_justified_text_panel_tail`: Draws wrapped justified text from a register-held string in nine-unit line steps, copying glyph pieces to the base address and the 32000-byte offset.
 - `draw_bar_separated_text_panel`: Measures the widest vertical-bar-separated line of a string and returns without drawing if it is empty.
-- `draw_bar_separated_text_frame`: Measures the widest vertical-bar-separated line of a string taken from the stack frame and draws nothing if it is empty.
-- `draw_bar_separated_text_register`: Measures the widest vertical-bar-separated line of a string held in a register and returns if it is empty.
-- `draw_measured_text_panel`: Measures the widest vertical-bar-separated line of a string and sizes a panel to it, capped at 300 and centred on a 320-wide screen.
-- `draw_premeasured_text_panel`: Draws a centred panel using a line width already measured into the frame, capped at 300 and placed on a 320-wide screen.
-- `draw_text_panel_raster_wait`: Sizes a centred panel from a width stored in the frame, capped at 300 and placed on a 320-wide screen, then draws its background and wrapped text lines.
-- `draw_wrapped_text_lines_loop`: Draws wrapped text lines from a string pointer in the frame, skipping leading spaces before each line, with glyph pieces on two planes.
-- `draw_text_lines_end_pointer`: Draws a string bounded by an end pointer, one line at a time in nine-unit steps, with glyph pieces at the base address and the 32000-byte offset and spare width spread across spaces.
-- `draw_text_lines_bounded_resume`: Continues bounded text drawing from a character already held in a register, placing glyph pieces at the base address and the 32000-byte offset.
-- `draw_text_lines_raster_wait`: Draws bounded wrapped text with glyph pieces on two planes and spare width spread across spaces.
 - `draw_menu_box_with_lines`: Clamps a box to a 320 by 200 screen, clears its background and draws each text line from a table with a 20-byte stride, spacing lines nine units apart.
 - `draw_text_box_raster_wait`: Clamps a box to the screen and draws its frame and background, then draws each line from a 20-byte-stride table on two planes.
 - `draw_table_text_lines_frame`: Draws a set of lines from a 20-byte-stride table, nine units apart, with glyph pieces on two planes and spaces advancing by five.
@@ -486,19 +505,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `wait_for_record_selection_result`: Returns minus two when the collected count is zero.
 - `poll_flag_set_then_clear`: Calls a helper once, then polls it until a flag sets and again until the flag clears.
 - `pack_clamped_nibble_fields`: Doubles three values, adds each to a 4-bit field and clamps the sums to the range zero to fifteen.
-- `pack_clamped_nibble_offsets`: Adds two frame offsets to two 4-bit fields, clamping each sum to the range zero to fifteen.
-- `pack_clamped_nibble_fields_frame`: Adds three frame offsets to three 4-bit fields, clamping each sum to the range zero to fifteen.
-- `pack_clamped_nibble_pair`: Adds two frame offsets to two 4-bit fields, clamping each sum to the range zero to fifteen.
-- `pack_clamped_nibble_with_mask`: Clamps a frame offset added to a 4-bit field to the range zero to fifteen.
-- `pack_nibble_fields_lower_clamp`: Clamps one field only at zero from below and another field to the range zero to fifteen.
-- `pack_clamped_nibble_high_field`: Clamps a frame offset added to a 4-bit field to the range zero to fifteen.
-- `pack_fixed_high_nibbles`: Packs a register value and a 4-bit field at bit position 4 and sets bits 8 to 11 of the result to one.
-- `pack_lower_clamped_nibble`: Clamps a frame offset added to a field at zero from below and packs that field at bit position 8.
-- `pack_two_nibble_fields`: Packs a register value and a 4-bit field at bit position 4 and returns the combined word.
 - `process_word_table_loop`: Runs sixteen rounds over a 16-word table in a global area, passing each word and minus one to a helper and storing the result back.
 - `process_word_table_reverse`: Runs sixteen rounds in descending order over a 16-word table in a global area, passing each word and a decreasing value to a helper and storing the result back.
 - `fill_word_table_range`: Fills table entries in a global area for each index from the first parameter up to the second by calling a helper with two values and storing its result.
-- `fill_word_table_from_frame`: Fills consecutive table entries in a global area from zero up to a limit taken from the stack frame, calling a helper with two frame values for each entry.
 - `process_conditional_word`: Compares a word at offset 12 of a structure in a5 with 1; if equal, it loads a word from offset 8 of a5 into d0, extends it to a longword, shifts it left by 1, uses it to index a word from a table at a negative offset from a4 into d5, and then loads a word from offset 8 of a5 into d4 before returning.
 - `decrement_word_table`: Decrements a word in d4, then enters a loop that copies words from a table at a negative offset from a4 to another location at the same offset, using a value from a global variable at offset 8 of a5 as a loop bound, and finally stores d5 at a specific offset in the table.
 - `branch_on_word_comparison`: Compares a word at an offset of 12 from a5 with 2, branches if not equal, otherwise loads a word from offset 8 of a5 into d0, extends it to a longword, shifts it left by 1, loads a word from a table at a negative offset from a4 using the result in d0 into d5, loads a word from offset 8 of a5 into d4, and branches to another location.
@@ -506,43 +515,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_word_and_branch`: Loads a word from offset 8 of a5 into d4 and branches to another location.
 - `copy_word_table_range`: Copies a variable number of words from one global area to another using a loop bound by a value from a second global structure, then calls copy_word_table.
 - `reset_record_table_and_load`: Zeroes 255 thirty-byte records, resets two globals and releases any previously loaded handle.
-- `report_database_open_failure`: Sets the handle to minus one and the status flag to one, then formats the text Couldn't open DATABASE with the parameter through a helper and passes the result to a second helper.
 - `clear_struct_array_entries`: The routine clears several fields in each of 255 entries of a table referenced through a global variable and then, if a global pointer is non-negative, calls another routine twice with arguments derived from that pointer and a global variable and finally writes a constant to the global pointer.
 - `deinterleave_four_word_planes`: Splits groups of four 16-bit words into four separate planes of a destination array, each plane offset by a count derived from the third parameter.
-- `scatter_four_word_streams`: Reads four consecutive 16-bit words from a source pointer and writes each to the next slot of four separate destination pointers, repeating for the count held in the stack frame.
 - `read_name_and_find_record`: Returns minus one if the stored handle is negative.
-- `read_name_find_record`: Reads a length-prefixed run of bytes into the buffer parameter, then searches up to 255 thirty-byte records for a match.
-- `read_bytes_and_find_record`: Reads bytes into the buffer until a helper reports the end of the run, then searches up to 255 thirty-byte records for a match.
-- `return_minus_one_if_full`: Returns minus one when the index has reached 255, which means no record was found, and otherwise returns the index unchanged.
-- `return_immediately_empty`: The body is a bare return with no work.
 - `apply_table_offsets_to_buffer`: Makes an initial helper call, then passes the stored handle with a word field and a constant from a selected 30-byte record.
 - `copy_bytes_advance_source`: Copies a given number of bytes from the source pointer in the first parameter into the destination buffer.
-- `copy_bytes_to_stored_pointer`: Copies bytes from a source pointer to a destination until a count from the stack frame is reached.
 - `fetch_and_unpack_asset_data_2`: Locates a record by name and retrieves asset metadata from a table.
-- `fetch_and_unpack_asset_data`: Calculates an offset into a data table using a multiplier, retrieves two values from that table, and calls a library function to load or unpack data if a specific threshold is not met.
-- `update_graphics_and_unpack_data`: If two values in a table match, it configures the blitter to perform a transfer, updates bitplane pointers, and waits for the raster.
-- `setup_record_and_calculate`: Calls a routine with a pointer from offset -12 of a5, copies a block of bytes from a table at a negative offset from a4 to a location at offset -16 of a5, and stores the product of two words from a table at a negative offset from a4 into offset -4 of a5.
-- `allocate_bitmap_and_terminate`: Calls a routine to allocate a bitmap slot; if the result is not negative one, it sets a byte in a global structure and calls a termination routine with several arguments, otherwise it calls another routine using pointers from a5.
-- `populate_bitmap_metadata_table`: Iterates through a loop to copy data, short words, and a zero-terminated string into a table using an index multiplied by 26.
 - `expand_nibble_mask`: The routine returns zero when the input is zero, otherwise it expands each nibble of the input into a three-bit pattern and packs the results back into a 16-bit value.
 - `select_and_flip_buffer_entry`: Looks up a record for the parameter and, when it is valid, updates it.
-- `update_buffer_flip_raster_wait`: Looks up a record for the parameter and, when the current buffer matches a stored pointer, swaps the two buffer pointers after clearing a 200-line area.
-- `initialise_display_tables_return_one`: Copies a two-word block and a thirty-two-byte block from a source into two global areas, sets a global pointer to a fixed 34-byte offset and clears a 200-line area.
 - `select_flip_buffer_header`: Looks up a record for the parameter and, when valid, swaps the two buffer pointers if the current buffer matches a stored one, after clearing a 200-line area.
-- `update_buffer_flip_wait_loop`: Swaps the two buffer pointers when the current buffer matches a stored one, after clearing a 200-line area, then loops over record fields calling helpers.
-- `parse_extension_and_copy_header`: Scans a string for a dot and, when one is followed by a character, copies either a 32-byte block alone or a 2-byte block followed by a 32-byte block, depending on whether that character is N. It sets a global pointer to a fixed offset of 128 or 34 bytes and returns one when a dot is found, otherwise zero.
-- `parse_extension_at_index`: Checks for a dot at a given index in a string and, if a character within the length follows it, copies either a 32-byte block alone or a 2-byte block followed by a 32-byte block.
-- `copy_header_and_set_offset`: Copies a 2-byte block and a 32-byte block into two buffers, sets a global pointer to a fixed 34-byte offset from the base, and returns one.
-- `return_zero_stub`: Returns zero and does nothing else.
 - `read_data_via_indirect_calls`: The routine obtains a handle via an indirect call, reads two short values from it using indirect calls, computes a size from them, performs an indirect read into a buffer using that size, and then performs a final indirect call on the handle.
 - `unpack_backward_depacker_stream`: Decodes a packed stream in a depacker by reading bits through helper calls.
-- `unpack_literal_run_entry`: Entry point of a depacker that reads a counted run of literal bytes bit by bit into the output, writing backwards from the end.
-- `unpack_copy_run_entry`: Entry point of a depacker that copies a run from earlier output at an offset read from the bit stream, then decodes further commands until the output start is reached.
-- `unpack_fixed_offset_run_entry`: Entry point of a depacker that advances a run count by two, copies that run from earlier output, and decodes further commands until the output start is reached.
-- `spin_delay_counter`: Counts a 32-bit value down to zero in a loop, which serves as a timing delay, and then returns.
 - `bk_refill_bit_buffer`: Depacker bit reader refill: fetches the previous longword of the packed stream, folds it into the checksum and shifts out its lowest bit with a marker bit entering at the top.
 - `bk_read_bits`: Depacker bit reader: collects the number of bits given in D1 from the bit buffer into D2, most significant first, refilling from the packed stream whenever the buffer runs empty.
-- `return_stack_value_stub`: Returns the 64-bit value found at the top of the stack without other work.
 - `reset_slot_table_and_reload`: Releases every non-zero handle in a table of 50 slots of 106 bytes each and clears the slot.
 - `load_slot_handles_from_table`: Reads a 2-byte value into each of a count of 106-byte slots, then for each non-zero value obtains a handle of size two and stores it in the slot with a helper call.
 - `obtain_slot_handles_for_count`: For each slot in a count of 106-byte slots whose first word is non-zero, obtains a handle of size two, stores it in the slot and makes two helper calls on the entry.
@@ -616,7 +601,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_list_entries_word_count`: Walks a linked list of nodes and, for each node whose table entry has a handle, calls a helper with the handle, a stored value and a word count equal to half the entry size.
 - `return_nothing_stub_2`: Returns without doing anything.
 - `prompt_for_disk_insertion`: Stores the parameter as the current volume when it is not minus one, then builds a message asking the user to insert a named disk into the drive.
-- `wait_for_disk_response`: Repeats a set of helper calls, including one that displays a message from a frame buffer, until a helper returns zero.
 - `loop_other_routine`: The routine repeatedly calls another routine until a stack word becomes zero, then calls the same routine twice in an infinite loop.
 - `setup_blitter_and_wait`: The routine calls several helpers to wait for a raster line, set raster wait values, configure blitter parameters and perform a single blit, using values read from a global structure.
 - `measure_text_panel_bounds`: Measures the widest vertical-bar-separated line of a string and computes panel bounds from it.
@@ -646,7 +630,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `read_word_from_base_offset`: Returns the 16-bit word stored at a fixed negative offset from the base register.
 - `find_trackdisk_device`: Calls the exec library to locate the trackdisk.device and extracts a value from a device structure, returning it combined with an input register.
 - `invoke_handle_if_found`: Calls a lookup routine and, when it returns a non-zero handle, passes that handle to a second routine and returns zero.
-- `pass_saved_value_to_routine`: Passes a longword read from a fixed negative offset from the base register to a routine and returns zero.
 - `poll_device_status_with_reissue`: Polls a status word through a routine until its bits show completion, counting polls and calling a routine with a fixed constant after every hundred unfinished polls.
 - `poll_status_until_completed`: Polls a routine for a status value and stores either its high word or one, depending on a status bit, repeating until the stored status is zero.
 - `poll_disk_status_with_prompt`: Polls a status word through routine calls until it clears, waiting on raster lines between polls and issuing a call with a fixed constant every hundred polls.
@@ -752,9 +735,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `convert_byte_to_uppercase`: Converts a lowercase ASCII letter in the low byte to uppercase by subtracting thirty-two.
 - `convert_byte_to_lowercase`: Converts an uppercase ASCII letter in the low byte to lowercase by adding thirty-two.
 - `compare_strings_bounded`: Compares two byte strings one byte at a time and returns minus one or one at the first difference, depending on which byte is smaller.
-- `compare_strings_with_length`: Compares up to the count given in the input register from two byte strings, returning minus one or one at the first differing byte by value.
-- `return_comparison_sign_from_flags`: Returns one or minus one based on the processor condition flags left by the caller, with no other input.
-- `tiny_moveq_rts`: Small routine of 2 instructions that loads 255 into d0, then returns.
 - `compare_and_return`: Saves registers a0 and a1 to the stack, loads a word from offset 12 of the stack into d0, compares a0 and a1, and branches if they are not equal; otherwise it returns.
 - `adjust_pointers_and_branch`: Branches if d0 is less than or equal to zero, otherwise it adds d0 to both a0 and a1 and branches to another location.
 - `copy_bytes_decrementing`: Copies bytes from the source pointed to by a0 to the destination pointed to by a1 while decrementing both pointers and a counter in d0 in a loop.
@@ -786,38 +766,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_byte_and_advance_pointer`: Writes the low byte of the parameter through the global pointer slot, advances that slot by one byte, and returns the byte.
 - `call_with_stack_argument_address`: Calls a routine with the parameter and the address of an argument slot on the stack, then returns.
 - `chain_two_calls_undecompiled`: The decompiler timed out, so no pseudo-code is available.
-- `format_signed_number_backwards`: Converts a signed number into characters by repeatedly taking digits from a character table and writing them backwards into a buffer.
-- `format_signed_word_backwards`: Converts a signed 16-bit value into characters by taking digits from a character table and writing them backwards into a buffer.
 - `format_string_with_arguments`: Walks a format string, passing ordinary characters to an output routine one at a time and parsing each percent specification.
-- `parse_format_digits_and_precision`: Reads decimal digits from the format string into a width value, then handles a dot-introduced precision that is either a literal count or taken from the argument list.
-- `resume_format_width_precision`: Resumes width and precision parsing partway through a specification, accumulating digits and checking a character-class table for the next character.
-- `parse_format_length_modifier`: Reads a width or precision value from the format string, then checks for the length modifiers 'l' and 'h' and sets the operand size accordingly.
-- `dispatch_format_conversion_letter`: Dispatches on the conversion letter after a percent specification, fetching a character argument for the 'c' letter and sending the other letters to number or string formatting.
-- `format_character_conversion`: Formats one argument for the character conversion by writing its low byte into the output buffer.
-- `format_octal_number`: Formats the next argument as a base-eight number into the output buffer, looping over its digits and applying the width and precision padding.
-- `format_unsigned_decimal`: Formats the next argument as an unsigned base-ten number into the output buffer, looping over its digits and applying the width and precision padding.
-- `format_hex_number`: Formats the next argument as a base-sixteen number into the output buffer, looping over its digits and applying the width and precision padding.
-- `format_signed_decimal`: Formats the next argument as a signed base-ten number into the output buffer, adding a sign character when needed and applying the width and precision padding.
-- `format_string_conversion`: Takes a string argument, measures its length by scanning to the terminator, and writes it into the output with width and precision padding.
-- `emit_padded_single_character`: Takes a word argument, stores its low byte in a one-byte buffer, and writes it through the padding routine.
-- `select_format_conversion_handler`: Selects the formatting path for the conversion letter in the input register, fetching a character argument for the character letter and choosing number or string formatting for the others.
-- `emit_padded_number_field`: Writes a formatted field into the output with width, sign and zero-fill rules: a leading sign or zero pad goes before the digits, and extra width is filled with spaces.
-- `write_padding_and_text`: Writes the remaining field width as padding characters through the output routine, then copies the text, stopping at its precision limit.
-- `emit_field_then_pad_text`: Writes one character through the output routine, then pads and copies the field text while honouring the precision limit.
-- `emit_padded_text_field`: Advances the field counter, pads the field to the requested width through the output routine, then copies the text while honouring the precision limit.
-- `copy_text_field_with_fill`: Copies characters of the text field through the output routine, counting them, and fills any remaining width with padding characters.
-- `pad_and_copy_text_field`: Advances the field width counter, then copies text characters through the output routine until the precision limit or the terminator is reached, adding padding for the remaining width.
-- `write_field_padding_loop`: Writes characters through the output routine in a loop, counting them and stopping when the count reaches the width or the text ends.
-- `copy_literal_text_until_percent`: Copies literal characters of the format string to the output until the terminator or a percent sign, counting the characters written and returning that count.
-- `write_format_text_segments`: Writes literal text from the format string through the output routine.
-- `reset_format_spec_defaults`: Copies format text until the terminator or a percent sign.
-- `return_format_character_count`: Returns the character count kept in the formatter's state slot.
 - `perform_signed_division`: Checks the signs of d0 and d1, calls another routine, and optionally negates the result before combining it with d1 into a 32-bit value.
 - `prepare_signed_values`: Sets d4 to zero, negates d0 if it is negative, negates d1 if it is negative, and calls another routine before branching.
 - `call_routine_pass_through_d1`: Calls a routine and returns a 64-bit value combining the register it leaves behind with the second input register.
 - `call_routine_then_return`: Calls a routine and returns to its caller without any other work.
 - `divide_unsigned_longwords`: Divides an unsigned 32-bit dividend by a divisor.
-- `swap_and_rotate_words`: Swaps the high and low words of a value, then repeatedly doubles a pair of words while propagating carry and performing conditional subtractions fifteen times.
 - `forward_routine_call_once`: Calls one routine and returns, adding no logic of its own.
 - `call_three_routines_undecompiled`: The decompiler timed out, so no pseudo-code is available.
 - `stub_immediate_return`: A single-instruction routine that returns immediately.
@@ -860,6 +814,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_optional_hook_then_finish`: Calls a stored function pointer when it is non-zero, then calls a second routine.
 - `release_hunk_table_entries`: Calls a routine for each entry of a table referenced from a global pointer, then passes the table and its size to a second routine.
 - `unload_hunk_table_entries`: Calls a routine for each entry of a table referenced from a global pointer, passes the table to a second routine, then calls a stored function pointer and a library vector stub.
+- `return_from_exception`: Returns from the current exception by restoring the processor state from the exception stack frame.
 - `release_loader_buffers`: Releases one of two memory regions depending on a stored flag word.
 - `release_buffer_and_return_frame`: Calls a routine, passes a stored pointer to a second routine, and returns the value stored in the frame.
 - `tiny_move_unlk_rts`: Small routine of 3 instructions that copies (a7)+ to d4, then removes the stack frame held in a5, then returns.
@@ -882,9 +837,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `invoke_library_offset_30_entry`: Calls a library function through a vector loaded from the global base at a fixed negative offset, with no arguments.
 - `call_library_vector_60`: Library stub: loads a library base from a global variable and calls the library function at offset minus 60 of that base, returning its result to the caller.
 - `invoke_library_offset_42`: Calls a library function through a vector loaded from the global base at a fixed negative offset, with no arguments.
-- `call_library_vector_42`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
 - `invoke_library_offset_66`: Calls a library function through a vector loaded from the global base at a fixed negative offset, with no arguments.
-- `call_library_vector_66`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
 - `invoke_library_offset_90`: Calls a library function through a vector loaded from the global base at a fixed negative offset, with no arguments.
 - `call_library_vector_90`: Library stub: loads a library base from a global variable and calls the library function at offset minus 90 of that base, returning its result to the caller.
 - `invoke_library_offset_48`: Calls a library function through a vector loaded from the global base at a fixed negative offset, with no arguments.
@@ -915,6 +868,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Future Wars - Time Travellers (1989)(U. S. Gold)[cr BZ&A](Disk 1 of 2).adf:avenger
 
 - `stub_bad_instruction_data`: Holds only a trap instruction followed by undecodable bytes, so the decompiler truncates the flow there.
+- `frag_move_eor_roxr_rts`: Short code fragment that copies the memory just below a0 (moving a0 down) to d0, then exclusive-ors d0 into d5, then copies 16 to the condition codes, then rotates d0 right through the extend flag by 1, then returns.
+- `rotate_and_compare`: Performs bit rotation operations on data values and compares them, using a loop counter to control execution flow before returning.
 
 ### Future Wars - Time Travellers (1989)(U. S. Gold)[cr BZ&A](Disk 1 of 2).adf:bootblock
 
@@ -956,6 +911,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `increment_global_loop`: Increments a global variable through a loop until it reaches a specific value, then stores the result into two consecutive memory locations.
 - `clear_global_variable`: Sets a global variable to zero and performs a decrementing loop.
 - `execute_infinite_loop`: Enters an infinite loop that prevents further execution of the program.
+- `select_mode_one_and_initialize`: Sets d0 to one and branches directly to the shared data-structure initialization path.
 - `copy_memory_block`: Stores two constant values into global variables and performs a loop to copy a block of memory from one location to another.
 - `store_stack_value`: Stores the contents of two registers into global variables and writes a value to the stack.
 - `store_stack_value_alt`: Stores the contents of two registers into global variables and writes a different value to the stack.

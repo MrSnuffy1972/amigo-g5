@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901120 top-level bytes in 15 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 203 of 203 named (0 author symbols), 203 of 203 described (15 by rule, 18 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 607 of 607 (100.00%) |
+| Bytes classified (908640 top-level bytes in 17 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 4 raw-word lines |
+| Functions named and described | pass, 286 of 286 named (0 author symbols), 286 of 286 described (63 by rule, 52 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1554 of 1554 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 16892 bytes, 89 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5315 of 5326 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6201 of 6205 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 34387 |
-| code | 18710 |
-| data | 448614 |
-| padding | 3121 |
+| asset | 34968 |
+| code | 21502 |
+| data | 452760 |
+| padding | 3122 |
 | unused | 396288 |
 
 ## Code units
@@ -28,8 +28,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:WALKTRO | 4 | 2483 | 51 |
-| startup | 1 | 882 | 62 |
+| startup | 1 | 901 | 63 |
 | Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:bootblock | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 861 | 81 |
 | code (raw code file, load address unknown) | 1 | 1949 | 89 |
 
 ## Cases handled
@@ -41,8 +43,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - walker (1993)(psygnosis)(disk 1 of 3)[cr scx]/Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:game/nwalkedd.ppp: high-entropy data file (7.96 bits/byte), classified as packed data
 - walker (1993)(psygnosis)(disk 1 of 3)[cr scx]/Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:game/nwlevdd.ppc: high-entropy data file (7.98 bits/byte), classified as packed data
 - walker (1993)(psygnosis)(disk 1 of 3)[cr scx]/Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:game/nwlevdd.ppp: high-entropy data file (7.96 bits/byte), classified as packed data
-- 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- 4 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 10 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - walker (1993)(psygnosis)(disk 1 of 3)[cr scx]/Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:s/code: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 10 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 10 immediate
 
 ## Cracktros (kept, not protection)
 
@@ -74,7 +79,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `refresh_entries_single_lookup`: Refreshes eight entries from the lookup table, storing address halves and copying three lookup words into each entry's trailing fields.
 - `wait_then_program_blitter`: Waits until the blitter-busy bit in the DMA status register is clear, then writes control and mask words and two address fields into the chip register block.
 - `program_blitter_and_copy_block`: Waits for the blitter-busy bit to clear, writes control and mask words, then copies a run of table values into a memory region at descending offsets.
-- `copy_table_block_unrolled`: A 314-instruction routine whose visible part copies a long run of 32-bit values from one table into another at descending offsets, and the listing reports a custom chip touch.
+- `store_registers_to_table_unrolled`: Saves the eight data and six address registers onto the stack, then stores the same sixteen register values into sixteen consecutive longwords of a table at descending offsets, repeating the store for a long run of values.
 - `transform_triplets_to_points`: Advances three ring-buffer indices, reads table entries at those indices and builds several fixed-point coefficients from pairs of them.
 - `compute_face_shade_entries`: Waits until the blitter-busy bit is clear, then sets fields in the chip register block.
 - `store_clamped_face_values`: Waits until the blitter-busy bit clears, sets the same chip register fields as its neighbouring routine, then walks the record list.
@@ -82,11 +87,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clip_and_setup_line_draw`: Orders two endpoints and clips the segment against two horizontal limits using interpolated intersections.
 - `clip_and_setup_line_unmasked`: Performs the same clipping and line-term calculation as its neighbouring routine, but takes the endpoint values without the low-bit masking.
 - `setup_unclipped_line_draw`: Orders two endpoints without any clipping, computes the octant and step terms of the line, and writes them to blitter-style chip registers.
-- `fill_words_from_helper`: Loops over a count held in a data register, calling a helper on each step and storing its word result at the address held in an address register, then returns.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (subq.b) and then falls through into the code that follows, with no return of its own.
 - `store_helper_words_in_loop`: Loops a count from a data register, calling a helper on each pass and storing its word result at the address held in an address register.
 - `copy_word_then_fill_loop`: Copies one word from the source address register to the destination, then loops a count, calling a helper on each pass and storing its word result at the destination.
 - `fill_word_pairs_from_helper`: Loops a count, calling a helper on each pass and writing its word result into two consecutive words at the address register.
-- `duplicate_word_pair_fill`: Has the same body as the neighbouring routine: loops a count, calling a helper and writing its word result into two consecutive words at the address register.
+- `process_packed_nibble_triples`: Reads a packed 12-bit value from the table pointed to by a0, splits it into three 4-bit fields, calls a helper to step each field one move toward its target, then stores the resulting word into two consecutive words at the address pointed to by a1 before looping until the counter in d7 is exhausted.
 - `step_three_nibbles_toward_target`: Splits a 12-bit value into three four-bit fields and moves each field one step toward its corresponding target value held in other registers.
 - `accumulate_pairs_and_set_bits`: On the first call with a zero flag it initialises a pair table.
 - `advance_offset_and_reload_stream`: Advances a stored offset by 368 and, when it passes its limit, resets it and reads a fresh byte stream.
@@ -143,14 +148,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_stack_value_callback`: Returns the value taken from the stack without changing it, so it has no effect.
 - `store_request_and_autorequest`: Saves a word from the caller's structure and a second argument into global slots, then calls the intuition library's AutoRequest through a vector in that structure.
 - `tiny_ori_ori_ori`: Small routine of 3 instructions that merges 0 into d1, then merges 13 into d6, then merges 0 into d0.
-- `call_autorequest_directly`: Calls the intuition library's AutoRequest through a vector in the caller's structure and returns its result.
+- `call_intuition_auto_request`: Saves the registers, copies the two incoming arguments into d2 and d3, zeroes d0 and d1, loads the intuition library base from a5, calls the AutoRequest routine at offset -348, copies the result into d1, restores the registers, and returns that result.
 - `conditionally_call_via_structure`: Checks a register value and, when nonzero, calls a routine looked up through a structure held in a register.
 - `validate_size_arguments`: Returns error code 21 when the second argument is zero or negative, zero when the first argument is below 42, and error code 22 otherwise.
+- `close_screen_resources`: Closes two screen resources by calling intuition library functions at specific offsets, clears their pointers in a structure, and returns.
 - `check_result_and_store`: Calls a routine through a global structure and inspects a field of its result.
 - `invoke_table_routine_conditionally`: Reads a pointer from a global table and calls the routine it references.
 - `poll_task_message_slot`: Calls exec's FindTask, and if a field of the returned task is zero it calls FindTask again and then GetMsg.
 - `open_three_libraries`: Opens three libraries through exec's OpenLibrary, storing each base in the caller's structure.
-- `close_three_libraries`: Calls exec's CloseLibrary on each of up to three stored library bases and clears each stored pointer.
+- `close_stored_libraries`: Closes each of up to three stored library bases through exec's CloseLibrary when its pointer is nonzero, clearing each stored pointer after closing.
 - `open_misc_resource_and_setup`: Opens the misc resource through exec's OpenResource, storing it and returning error 4 when that fails.
 - `allocate_misc_resources`: Claims two misc resources through the first entry of the misc resource vector, recording each claim in a flag byte.
 - `claim_misc_resource_pair`: Claims two misc resources through the first entry of the misc resource vector, recording each claim in a flag byte.
@@ -165,7 +171,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_ori_ori`: Small routine of 2 instructions that merges 0 into d0, then merges 0 into d0.
 - `store_result_or_return_value`: Checks a field of a structure and, when nonzero, calls a routine through a global structure and stores its result into another structure field.
 - `allocate_memory_then_continue`: Has the same body as the neighbouring allocation routine: allocates a memory block through exec's AllocMem when a size field is nonzero, returns error 32 on a null result, and otherwise passes control to a helper.
-- `setup_buffers_with_checks`: Calls helpers to fill pointer fields of the structure when its size fields are nonzero.
+- `allocate_blocks_with_checks`: Calls a helper to allocate memory for a block whose size field at offset 4 is nonzero, storing the returned pointer at offset 112, then does the same for the block whose size field at offset 16 is nonzero, storing its pointer at offset 116.
 - `find_region_with_free_size`: Walks the list of memory regions from a global root and returns the free size of the first region whose attribute flags match and that is large enough for the requested size.
 - `record_memory_stats_and_allocate`: Records four values from exec's AvailMem into the caller's structure, then allocates optional blocks through AllocMem.
 - `allocate_three_optional_blocks`: Allocates up to three optional blocks through AllocMem, storing each pointer and returning error 12, 13 or 14 for the first allocation that fails.
@@ -177,6 +183,94 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_moveq_movea_jsr_jmp`: Short code fragment that loads 0 into d2, then loads 0 into d3, then copies 5120 to a6, then calls another routine, then jumps to another point in the code.
+- `frag_move_lea_jsr_cmp_beq_tst_bne_rts`: Short code fragment that copies the memory at an offset from a4 to the memory at an offset from a5, then loads the address of a fixed memory address into a5, then calls another routine, then compares d0 with 31, then branches if the last result was zero, then tests d0, then branches if the last result was not zero, then calls another routine, then returns.
+- `frag_jsr_rts`: Short code fragment that calls another routine, then returns.
+- `copy_memory_and_jump`: Initializes d0 to zero, loads an address from pc plus a fixed offset into a0, copies data from a5 plus 108 to a5 plus 116, calls a routine with the value in a5 plus 108 as argument, stores the result in memory at offset 700 of pc, checks if the result is not zero, calls another routine, and then performs a loop copying bytes from one address to another before jumping to a5 plus 116.
+- `frag_movea_moveq_rts`: Short code fragment that copies an address to a0, then loads 0 into d0, then returns.
+- `clear_and_execute`: Clears 90 bytes starting at offset 40 of the structure in a5, then executes a series of routines until one returns a nonzero value.
+- `execute_helpers_when_flagged`: Calls three helper routines in sequence, then conditionally calls a routine through a vector when a flag bit at offset 36 of the structure in a5 is set.
+- `call_library_function`: Saves registers on the stack, copies data from a0 to d1 and sets d2 to 1005, then calls a library function at offset minus 30 of a base loaded from a5 plus 48, restoring registers before returning.
+- `handle_library_error`: Calls a library function, checks if the result is negative, and if so, calls another library function with the negative result, returning a specific constant value.
+- `call_library_vector_36`: Library stub: loads a library base from a global variable and calls the library function at offset minus 36 of that base, returning its result to the caller.
+- `frag_movem_move_cmp_beq_adda_bra`: Short code fragment that saves registers on the stack, then copies the memory at a0 (advancing a0) to d0, then compares d0 with 1011, then branches if the last result was zero, then adds d1 to a0, then jumps to another point in the code.
+- `frag_bsr_move_cmp_beq_bra`: Short code fragment that calls another routine, then copies the memory at a0 (advancing a0) to d0, then compares d0 with 1001, then branches if the last result was zero, then compares d0 with 1004, then branches if the last result was zero, then compares d0 with 1010, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_addq_rts`: Short code fragment that adds 4 to a0 (5 times in a row), then returns.
+- `frag_bsr_move_subq_bne_bra`: Short code fragment that calls another routine, then copies the memory at a0 (advancing a0) to d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then subtracts 1 from d7, then branches if the last result was not zero, then jumps to another point in the code.
+- `frag_move_addq_lsl_adda_bra`: Short code fragment that copies the memory at a0 (advancing a0) to d7, then adds 8 to a0, then shifts d7 left by 2, then adds d7 to a0, then jumps to another point in the code.
+- `accumulate_through_pointers_2`: Reads a marker value from memory and, when it matches a specific constant, adds a base register to a pointed-to value and stores the sum back through the same pointer, then loops a fixed number of times.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `function_epilogue_2`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `execute_helpers_sequentially`: Calls four helper routines in sequence, checking the result of each call and returning immediately with a nonzero value if any call fails.
+- `frag_jsr_movem_rts`: Short code fragment that calls another routine (2 times in a row), then restores saved registers from the stack, then returns.
+- `frag_movem_move_movea_jsr_rts`: Short code fragment that saves registers on the stack, then copies a5 to the stack, then copies the memory at an offset from a5 to a6, then calls another routine, then copies the top of the stack to a5, then copies a fixed memory address to a6, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_move_movea_jsr_rts_2`: Short code fragment that saves registers on the stack, then copies a5 to the stack, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a5, then copies the memory at an offset from a5 to a6, then calls another routine, then restores saved registers from the stack, then returns.
+- `call_disable_2`: Library stub: loads its arguments and the exec library base, calls Disable and returns its result to the caller.
+- `call_enable_2`: Library stub: loads its arguments and the exec library base, calls Enable and returns its result to the caller.
+- `initialize_hardware_and_jump`: Calls two library functions, restores a1 from the stack, sets up a6 and a7 with fixed addresses, copies a0 to a0, stores a0 in memory at offset 132 of a5, then executes a trap instruction.
+- `initialize_hardware_registers`: Initializes multiple hardware registers including CIA interrupt control registers, sets up system registers, clears memory areas, and jumps to an address stored in another register.
+- `frag_movem_movea_suba_jsr_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a5 to a6, then subtracts a0 from a0, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_movea_moveq_tst_beq_addq_bra`: Short code fragment that saves registers on the stack, then copies d2 to a0, then loads 0 into d3, then tests the memory at a0 (advancing a0), then branches if the last result was zero, then adds 1 to d3, then jumps to another point in the code.
+- `frag_tst_bne_moveq_bra`: Short code fragment that tests d3, then branches if the last result was not zero, then loads 15 into d0, then jumps to another point in the code.
+- `frag_move_movea_jsr_tst_bpl_moveq_bra`: Short code fragment that copies the memory at an offset from a5 to d1, then copies the memory at an offset from a5 to a6, then copies a5 to the stack, then calls another routine, then copies the top of the stack to a5, then tests d0, then branches if the last result was not negative, then loads 16 into d0, then jumps to another point in the code.
+- `frag_move_moveq_movea_jsr_tst_bpl_bra`: Short code fragment that copies an address to d2, then loads 1 into d3, then copies the memory at an offset from a5 to d1, then copies the memory at an offset from a5 to a6, then calls another routine, then tests d0, then branches if the last result was not negative, then loads 24 into d0, then jumps to another point in the code.
+- `function_epilogue_3`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `store_request_and_call`: Saves the library base from a5 and the caller's return address into global slots, sets up arguments, calls a vector in a structure, and returns the saved register value.
+- `invoke_library_function`: Calls a function through a pointer in a global structure and returns its result in d0.
+- `frag_movem_tst_beq_bpl_moveq_bra`: Short code fragment that saves registers on the stack, then tests d0, then branches if the last result was zero, then branches if the last result was not negative, then loads 25 into d0, then jumps to another point in the code.
+- `call_intuition_request`: Compares a value against a constant, performs calculations, calculates an address offset, and calls a library function with specific arguments.
+- `frag_movem_tst_beq_bpl_moveq_bra_2`: Short code fragment that saves registers on the stack, then tests d1, then branches if the last result was zero, then branches if the last result was not negative, then loads 21 into d0, then jumps to another point in the code.
+- `frag_cmpi_ble_moveq_bra`: Short code fragment that compares d0 with 41, then branches if the comparison was less or equal, then loads 22 into d0, then jumps to another point in the code.
+- `frag_subq_mulu_lea_moveq_movem_rts`: Short code fragment that subtracts 1 from d0, then multiplies d0 by 64 (unsigned), then loads the address of a location in the code into a0, then loads 0 into d0, then restores saved registers from the stack, then returns.
+- `poll_task_message_slot_2`: Saves a5, loads the task list base from a global variable, and calls FindTask; when the returned task has a zero field at offset 172 it calls FindTask again and then GetMsg, storing the resulting message pointer at offset 72 of the caller's structure, and always returns zero.
+- `frag_move_lea_moveq_movea_jsr_bne_rts`: Short code fragment that copies a5 to the stack, then loads the address of a fixed memory address into a1, then loads 33 into d0, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a5, then copies d0 to the memory at an offset from a5, then branches if the last result was not zero, then loads 1 into d0, then returns.
+- `frag_move_lea_moveq_movea_jsr_bne_rts_2`: Short code fragment that copies a5 to the stack, then loads the address of a fixed memory address into a1, then loads 33 into d0, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a5, then copies d0 to the memory at an offset from a5, then branches if the last result was not zero, then loads 2 into d0, then returns.
+- `frag_move_lea_moveq_movea_jsr_bne_rts_3`: Short code fragment that copies a5 to the stack, then loads the address of a fixed memory address into a1, then loads 33 into d0, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a5, then copies d0 to the memory at an offset from a5, then branches if the last result was not zero, then loads 3 into d0, then returns.
+- `frag_tst_bne_move_movea_jsr_moveq_rts`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was not zero, then copies a5 to the stack, then copies the memory at an offset from a5 to a6, then calls another routine, then copies the top of the stack to a5, then copies d0 to the memory at an offset from a5, then branches if the last result was not zero, then loads 4 into d0, then returns.
+- `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
+- `close_stored_libraries_2`: Closes each of up to three stored library bases through exec's CloseLibrary when its pointer is nonzero, clearing each stored pointer after closing.
+- `open_resource_and_store_result`: Loads a string address and calls a routine, saves a5 on the stack, loads another string address from a5 plus 4, calls exec's OpenResource with that string, restores a5 from the stack, stores the result in memory at offset 60 of a5, and returns if the result is zero.
+- `frag_bsr_rts`: Short code fragment that calls another routine (3 times in a row), then returns.
+- `set_flag_and_call_library`: Sets a byte at offset 121 of the structure in a5 to all ones, saves a5 on the stack, sets up arguments for a library call with d0 set to one and a1 pointing to a string, calls the library function, restores a5 from the stack, and returns if the result is zero.
+- `set_memory_and_call_library`: Sets a byte at an offset from a5 to all ones, clears another byte, stores a5 on the stack, sets up arguments for a library call, makes the call, restores a5, and branches based on the result.
+- `frag_st_rts`: Short code fragment that sets the memory at an offset from a5 to all ones, then returns.
+- `set_flag_and_call_library_2`: Sets a byte at offset 123 of the structure in a5 to all ones, saves a5 on the stack, sets up arguments for a library call with d0 set to three and a1 pointing to a string, calls the library function, restores a5 from the stack, and returns if the result is zero.
+- `set_flag_and_clear`: Sets a byte at offset 123 of the structure in a5 to one and clears a byte at offset 122 of the same structure, then returns.
+- `frag_st_rts_2`: Short code fragment that sets the memory at an offset from a5 to all ones, then returns.
+- `frag_move_lea_movea_jsr_bne_moveq_rts`: Short code fragment that copies a5 to the stack, then loads the address of a fixed memory address into a1, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a5, then copies d0 to the memory at an offset from a5, then branches if the last result was not zero, then loads 7 into d0, then returns.
+- `lock_and_check_resource`: Disables multitasking, calls a library function with a specific parameter, stores the result in a global variable, and returns the result if it equals 61441 or otherwise returns immediately.
+- `call_permit`: Library stub: loads its arguments and the exec library base, calls Permit and returns its result to the caller.
+- `frag_bsr_rts_2`: Short code fragment that calls another routine (3 times in a row), then returns.
+- `release_misc_resource_pair`: Checks two claim flag bytes at offsets 120 and 121 of a structure in a5, calls a release function for each set flag, and clears the corresponding flag.
+- `release_misc_resource_pair_2`: Checks two claim flag bytes at offsets 122 and 123 of a structure in a5, calls a release function for each set flag, and clears the corresponding flag.
+- `frag_tst_beq_sf_move_movea_jsr_rts`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was zero, then clears the memory at an offset from a5, then copies a5 to the stack, then copies the memory at an offset from a5 to d0, then copies the memory at an offset from a5 to a6, then calls another routine, then copies the top of the stack to a5, then clears the memory at an offset from a5, then returns.
+- `remove_named_device`: Disables multitasking, looks up a named node using exec's FindName, removes it with RemDevice when found, and then re-enables multitasking.
+- `add_interrupt_server_and_check`: Copies data from the structure in a5 to global variables, checks if a value at offset 24 of a5 is zero, calls exec's AddIntServer with d0 set to five and an interrupt handler address, sets a byte at offset 128 of a5 to one, copies more data from the structure to global variables, checks if a value at offset 28 of a5 is zero, calls a library function with d0 set to zero, and returns if the result is not zero.
+- `initialize_and_check`: Sets a byte at offset 129 of the structure in a5 to all ones, copies data from the structure to global variables, and returns immediately if the data is zero or otherwise continues.
+- `frag_st_moveq_rts`: Short code fragment that sets the memory at an offset from a5 to all ones, then loads 0 into d0, then returns.
+- `remove_interrupt_servers`: Removes an interrupt server when its flag is set, then calls exec's entry at offset minus 12 for two further flagged blocks and clears each flag after acting on it.
+- `allocate_memory_block`: Loads a value from the structure in a5 at offset 20, checks if it is zero, calls a library function with parameters, stores the result in a global variable, and returns immediately.
+- `frag_bsr_rts_3`: Short code fragment that calls another routine, then returns.
+- `frag_movem_move_beq_bsr_tst_moveq_bra`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a5 to d2, then branches if the last result was zero, then copies 2 to d1, then calls another routine, then tests d0, then branches if the last result was zero, then loads 35 into d0, then jumps to another point in the code.
+- `frag_move_beq_bsr_tst_bne_bra`: Short code fragment that copies a0 to the memory at an offset from a5, then copies the memory at an offset from a5 to d2, then branches if the last result was zero, then copies 4 to d1, then calls another routine, then tests d0, then branches if the last result was not zero, then copies a0 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_add_bsr_tst_beq_moveq_bra`: Short code fragment that copies the memory at an offset from a5 to d2, then adds the memory at an offset from a5 to d2, then copies 2 to d1, then calls another routine, then tests d0, then branches if the last result was zero, then loads 37 into d0, then jumps to another point in the code.
+- `frag_move_add_moveq_movem_rts`: Short code fragment that copies a0 to the memory at an offset from a5 (2 times in a row), then copies the memory at an offset from a5 to d1, then adds d1 to the memory at an offset from a5, then loads 31 into d0, then restores saved registers from the stack, then returns.
+- `find_memory_block`: Walks through memory list nodes, compares flags and sizes, and returns a calculated value or -1 if no suitable node is found.
+- `frag_movea_move_moveq_movem_rts`: Short code fragment that copies the memory at an offset from a6 to a0, then copies d3 to d1, then loads 0 into d0, then restores saved registers from the stack, then returns.
+- `query_memory_availability`: Calls the AvailMem library function four times with different parameters, storing the results at offsets 76, 80, 84 and 88 of the structure in a5, then checks for specific conditions and returns an error code if any allocation fails.
+- `allocate_memory_block_3`: Loads a value from the structure in a5 at offset 12, checks if it is zero, calls a library function with parameters, stores the result in a global variable, and returns immediately.
+- `allocate_memory_and_store_result`: Loads a value from the structure in a5 at offset 12, checks if it is zero, calls a library function with parameters, stores the result in memory at offset 100 of a5, and returns if the result is not zero.
+- `allocate_memory_block_2`: Loads a value from the structure in a5 at offset 16, checks if it is zero, calls a library function with parameters, stores the result in a global variable, and returns immediately.
+- `return_constant_3`: Returns the constant an address in d0 to the caller without any other effect.
+- `free_up_to_five_blocks`: Frees memory blocks pointed to by offsets 92, 96, 100, 104, and 108 of the structure in a5, using the corresponding sizes from offsets 4, 8, 12, 16, and 20 respectively, and clears each pointer after freeing.
+- `restore_runtime_context_return_minus_one`: Sets d0 to minus one, removes four stack bytes, stores a runtime pointer, restores d2 through d7 and a2 through a6, then returns.
 
 ### code (raw code file, load address unknown)
 
@@ -193,31 +287,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compare_and_update_column_entries`: Walks 64 three-word entries from one of two buffers and compares the low byte of each entry with a stored value.
 - `reset_flags_and_wait_counter`: Sets two state flags, calls a helper, then waits in a loop until a counter reaches 2048.
 - `service_interrupt_request_bits`: Checks two interrupt request bits in the custom chip registers.
-- `probe_numbered_disk_units`: Loops over disk unit numbers, writing a digit into a name template for each attempt and calling helpers to probe the unit.
+- `probe_disk_units`: Writes a digit character into a name template at offset 8 for each of a small number of attempts, calling a helper that probes a device and returns success in d0.
 - `read_joystick_axes_and_button`: Stores the previous two bytes read from a state structure and derives a change for each axis by halving the difference.
 - `shift_feedback_register_32_steps`: Runs 32 shift steps on a 32-bit global register.
-- `select_mode_and_build_pair`: Calls helpers to fetch a value and, depending on whether a mode value is zero or a small code, fetches further values and returns a 64-bit result built from a high and a low 32-bit part.
-- `unpack_word_and_byte_runs`: Copies data from a source table into a destination buffer in runs: whole 32-bit words first, then single bytes, with run lengths taken from control values in a structure.
-- `decrement_counter_or_invoke_helper`: If a counter in the structure is zero and a second field is non-zero, it calls a helper and returns that result.
+- `decode_message_header`: The routine calls another routine to obtain a value and, depending on a flag in a register, selects different code paths that call other routines and assemble a 64-bit result from two 32-bit parts.
+- `copy_segmented_data_blocks`: Performs a multi-level nested copy of data from a source table to a destination buffer.
+- `decrement_counter_and_call`: Checks a counter and a flag in a structure; if the counter is zero and the flag is set, it calls another routine and returns its result, otherwise it decrements the counter and returns zero.
 - `build_chunked_transfer_records`: Fills a buffer with records, each starting with a fixed tag, a running index and a payload length capped at 488 bytes, and copies the payload bytes from the source until the remaining total is used up.
 - `store_value_into_selected_slot`: When a flag global is zero, it writes a 32-bit value built from two globals into a table slot chosen by a stored offset.
 - `poll_until_counter_clears`: Calls a helper repeatedly while a 16-bit value is non-zero, then checks a field in the structure.
-- `set_bit_in_word_table`: Takes a 32-bit index from the input registers, subtracts 2 from its low part, and sets the bit at the matching position in a table of 32-bit words held in the structure.
+- `set_flag_in_bitfield`: The routine computes an index from the high and low parts of an input value, selects a 32-bit word from a table pointed to by A6, and sets a single bit within that word corresponding to the low bits of the index.
 - `decrement_and_poll_until_match`: Decrements a 16-bit register value once, then repeatedly passes the updated value to a helper and stops when the returned value equals the constant 1759.
-- `poll_until_value_matches`: Calls a helper once, then keeps calling it and storing its return value in a 16-bit register until that register equals the constant 1759.
+- `wait_for_specific_value`: Calls a routine once, then enters a loop that repeatedly calls another routine, checking if a short register value equals a specific constant until the condition is met.
 - `combine_registers_into_pair`: Returns its two 32-bit register inputs unchanged as one 64-bit value, with the first input as the high half and the second as the low half.
-- `clear_bit_in_word_table`: Takes a 32-bit index from the input, subtracts 2 from its low part, and clears the bit at that position in a table of 32-bit words held in the structure.
+- `clear_bit_from_table`: The routine clears a single bit in a 32-bit word table indexed from a 32-bit value in D0.
 - `forward_single_helper_result`: Calls one helper routine and returns the value it produces.
 - `copy_name_string_capped`: Copies a zero-terminated string into a fixed buffer inside the structure, stopping after 30 characters, and stores the number of bytes copied in a byte just before that buffer.
-- `scan_slots_and_copy_blocks`: Scans a table of 72 longword slots in the structure.
+- `copy_bytes_from_table`: Iterates over a table of pointers and copies a fixed-size block from a global table into a buffer via a pointer.
 - `clear_longword_table`: Writes zero into 1536 consecutive 32-bit slots of the structure, starting at a fixed offset.
 - `initialize_disk_transfer_block`: Writes a few fixed values into a request block, waits in a loop until a helper returns the constant 1759, and then stores two helper results into the block.
-- `find_matching_path_entry`: Searches a table of entries in the structure for one whose stored name matches the given path string, comparing characters one at a time.
-- `parse_drive_letter_digit`: Reads two characters from the input string through a helper.
+- `process_disk_path_segments`: Checks if a pointer is null and returns early if so.
+- `parse_drive_path`: It reads characters from another routine to detect a drive letter pattern, specifically checking for 'D' and 'F' followed by a digit and a colon.
 - `tiny_move`: Small routine of 1 instruction that copies (a0)+ to d0.
 - `empty_routine_2`: It performs no observable work, does not access memory, registers, or other routines, and simply returns.
-- `copy_segment_and_index`: Copies the leading characters of a string up to the first slash into a buffer and ends it with a zero byte.
-- `forward_helper_status`: Calls one helper and returns the value it produces.
+- `copy_path_segment_to_buffer`: It scans a null-terminated string from a base pointer, advancing until it reaches a null terminator or a slash character.
+- `check_extraout_flag`: Calls another routine and stores its result, then tests a flag and two fields of a pointer passed in a register.
 - `call_helper_with_status_check`: Calls a helper and, when the condition it leaves is set, calls it again and returns the fixed status 405 if that second condition is clear.
 - `return_status_if_flag_clear`: Calls a helper and returns its result, unless the condition left by that call is clear, in which case it returns the fixed status 405.
 - `sum_negate_longword_array`: Adds up 128 consecutive 32-bit values starting at the address register and returns the negated total in the high half of the result.
@@ -230,42 +324,42 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_one_routine_and_return`: Calls one routine and returns, with no other work of its own.
 - `forward_into_following_routine`: A single-instruction entry whose decompiled body repeats the code of the routine that follows it, so it adds no separate behaviour of its own.
 - `tiny_moveq_2`: Small routine of 1 instruction that loads 0 into d3.
-- `convert_block_position_into_groups`: Divides a 16-bit block number by 11 to obtain a group count and a remainder, doubling the group value when a mode bit is clear.
+- `calculate_buffer_offsets`: Saves several registers into a structure in a6, performs arithmetic involving division by eleven and multiplication by eleven on values derived from the stack and registers, and calls several other routines to update or verify memory offsets and pointers within the structure before returning.
 - `read_disk_sector_with_retries`: Tries up to four times to read a disk sector: it clears the buffer fields, checks a disk-ready bit in the CIA-A port register, and writes the standard MFM sync words into the target buffer before calling helpers that wait for and transfer the data.
-- `start_disk_dma_read`: Sets the disk controller mode bits, points the disk DMA address register at the buffer, writes the transfer length and enables the disk DMA channel.
-- `write_sync_pattern_for_sectors`: Writes a repeated MFM sync pattern into eleven sector slots of a buffer, spacing the slots 1040 bytes apart.
-- `verify_sector_header_with_retry`: Retries up to ten times to read a sector header through helpers.
+- `wait_cia_timer_flag`: Checks a bit in a hardware register and, if set, enters a loop that repeatedly calls three other routines to update custom chip registers and CIA timer settings until a counter expires or a condition is met.
+- `render_park_view`: The routine writes a constant to a memory location derived from a pointer, then repeatedly calls other routines to update a flag, toggle a flag, and compute a checksum using a decrementing counter.
+- `validate_input_with_retry`: Repeatedly calls helper functions to check a flag and decrement a counter, returning early if the flag is clear or the counter expires.
 - `verify_track_sectors_against_reference`: Checks each of the eleven sectors on a track in turn: it waits for data to be ready, compares a value read from the buffer with a stored reference, and returns zero when the sector matches.
 - `empty_stub_routine`: It performs no observable work, contains no references to memory, registers, or other routines, and simply returns.
 - `set_bit_and_increment_counter`: Sets one bit in a 16-bit word stored four bytes before the base pointer, using the low five bits of the input register as the bit index.
 - `clear_strided_longwords`: Writes zero into ten 32-bit slots spaced 272 bytes apart, starting from the address held in the A5 register.
-- `extract_low_word_top_byte`: Calls a helper for a 32-bit value and returns a result whose high 16 bits are the low 16 bits of that value and whose low 16 bits are its top byte.
+- `extract_high_byte_pair`: It calls another routine to obtain a 32-bit value and reassembles it so the low 16 bits come from the result and the high 8 bits come from the original high byte.
 - `interleave_alternating_bit_lanes`: Takes two consecutive 32-bit words from the address register and merges them by bit lanes: the masked lanes of the second word are kept, and the masked lanes of the first word are shifted up by one bit and combined with them.
 - `obtain_value_and_pass_on`: Obtains a 32-bit value from a helper and hands it to another routine, then returns.
 - `xor_fold_ten_words_masked`: XORs ten consecutive 32-bit words, starting eight bytes past the base pointer in the A5 register, and returns the result masked to every other bit.
 - `compute_masked_xor_checksum`: XORs a run of 32-bit words from the address register into an accumulator.
-- `fill_buffer_with_alternating_pattern`: Fills a buffer of 32-bit words with a fixed alternating-bit pattern, writing backwards from its end.
-- `interleave_two_word_blocks`: Combines two blocks of 128 32-bit words.
-- `repeat_helper_pairs_over_count`: Runs a loop whose count is the first input divided by four, calling two helpers on each pass, then calls two more helpers.
+- `fill_memory_pattern`: The routine clears a block of memory by writing a repeated 32-bit pattern to each word.
+- `interleave_word_bits`: It interleaves the low and high bits of two 32-bit word streams pointed to by two input pointers.
+- `loop_clear_flag_bitwise_mix`: Receives two arguments and loops a number of times derived from the first argument.
 - `update_top_bit_after_helpers`: Calls two helpers, then updates a byte at the address register using a flag bit from the byte before it.
 - `update_top_bit_from_flag`: Updates a byte at the address register using a flag bit from the byte before it.
 - `bitwise_mix_store_word`: The routine mixes the input word with a transformed mask derived from the low bits of the input, optionally clears the sign bit based on a flag byte before the output pointer, and stores the resulting word through the pointer.
-- `configure_disk_dma_transfer`: Enables the DMA and disk control bits, sets the disk sync word, points the disk address register at the buffer in the address register, and writes the transfer length derived from the input word with the enable bit set.
-- `check_disk_status_bit`: Checks bit two of a status byte in the structure.
+- `set_audio_dma_control`: The routine writes to a global variable, another global variable, a custom chip register, a custom chip register, a global variable, and a global variable.
+- `configure_cia_timer_loop`: Checks a global flag and input register, then writes constant values to CIA timer hardware registers in a loop until a specific bit condition is met.
 - `write_control_on_negative`: Writes a fixed control word.
 - `set_port_bit_from_index`: Computes a bit position from a 16-bit field in the structure plus 3, sets that bit in the byte passed in the data register, and writes the result to the CIA-B port register.
 - `poll_port_busy_bit`: Writes an all-ones value to the CIA-B port register, calls a helper, and then waits while bit 0 of that register is set.
-- `step_table_entry_toward_target`: Reads a 16-bit entry from a global table selected by a field in the structure.
-- `clear_entry_after_flag`: Polls bit four of a global input-status byte up to 86 times, calling a helper between polls.
+- `update_table_entry`: Reads a word from a global table using an index, conditionally calls another routine if the value is negative, computes the absolute difference against a register, and writes the result back to the table.
+- `wait_for_input_flag_clear`: Polls bit four of a global input-status byte up to 86 times, calling a helper between polls.
 - `set_port_bit_wait_ack`: Builds a control byte from a helper result, clearing bit 1 when the input byte is non-negative, and writes it to the CIA-B port register with bit 0 set.
 - `write_helper_value_to_port`: Calls a helper and writes the byte it returns to the CIA-B port register.
-- `compute_port_mask_byte`: Builds a control byte from a global value by clearing a bit whose position comes from a structure field plus three.
+- `mask_input_byte`: It builds a mask from a global variable and a byte taken from a structure, clears one bit in that mask based on a byte from the structure, and optionally clears another bit if a flag in a table indexed by the structure is set.
 - `poll_until_helper_returns_one`: Calls a helper repeatedly, waiting while bit 0 of a global port register is set between calls, and returns zero once the helper returns 1.
 - `write_timer_control_if_idle`: If bit 0 of a global control byte is clear and the input value is not 1, it writes three control values, 8, 204 and 2, in order to the same register.
 - `write_timer_control_sequence`: Writes three fixed control values, 8, 204 and 2, in order to the same register.
 - `unpack_rnc_compressed_block`: Checks a four-byte header against the ASCII signature RNC followed by version byte one.
-- `lookup_bit_entry_in_table`: Scans a table of 16-bit pairs until one matches the masked input value, then reads a count byte from that entry and extracts a single bit from the input.
+- `extract_flag_bit_from_table`: Scans a table of word pairs until a condition on a global mask is met, then reads a byte from a table entry and uses it as an index into a global mask to extract a bit, calling another routine if a borrow condition is detected.
 - `mask_word_or_call_helper`: ANDs two 16-bit inputs together.
-- `return_empty_routine`: It contains no instructions that modify memory or registers and immediately returns.
+- `refill_bit_buffer_from_a3_stream`: Adds d1 back into d7, shifts d6 right by d7, swaps d6, advances a3 by four and loads two bytes backwards into d6 with a byte swap, then resets d7 to sixteen minus d1.
 - `read_four_bytes_big_endian`: Reads four consecutive bytes from the address register and combines them into one 32-bit value, with the first byte in the top position, and returns it.
-- `build_canonical_code_table`: Reads a symbol count and then one code length per symbol.
+- `decode_and_fill_table`: The routine reads a count, fills a buffer from another routine, then iterates over a stack buffer and a table, writing bit masks and derived values into table entries based on matching bytes.

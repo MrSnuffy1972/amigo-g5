@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (249672 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 349 of 349 named (0 author symbols), 349 of 349 described (10 by rule, 102 by the local model) |
+| Functions named and described | pass, 427 of 427 named (0 author symbols), 427 of 427 described (31 by rule, 103 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4110 of 4110 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 215365 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6095 of 6095 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 215365 bytes, 4 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 6725 of 6725 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 12260 |
-| code | 18484 |
-| data | 218925 |
+| asset | 11990 |
+| code | 20408 |
+| data | 217271 |
 | padding | 3 |
 
 ## Code units
@@ -27,9 +27,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | HeadOverHeels.slave | 1 | 67 | 4 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6026 | 343 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
-| AMIGA (raw code file, load address unknown) | 1 | 0 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6449 | 404 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 28 | 15 |
+| AMIGA (raw code file, load address unknown) | 1 | 233 | 4 |
 
 ## Cases handled
 
@@ -37,6 +37,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 4048 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - HeadOverHeels_v1.0_1674/HeadOverHeels/AMIGA: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 3 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 3 immediate
 - 1 never-loaded region(s), 215365 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -73,17 +74,66 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_global_state_2`: Sets a global variable to a constant and performs a nibble table lookup.
 - `parse_audio_stream`: Checks a bit in a memory structure and returns a value from an audio data stream parsing routine or a constant.
 - `initialize_global_state`: If a global variable is zero, it sets that variable to a constant, writes two bytes to a memory location, and returns a value from an audio parsing routine.
+- `call_sequence_100`: In the runtime segment runtime segmentruntime segment file, this 4-instruction entry calls the listed subroutine entries, clears or sets specified storage, using the encoded operands, then follows its explicit return or branch.
+- `prepare_and_branch_101`: In the runtime segment runtime segmentruntime segment file, this 9-instruction entry branches to the selected continuation, moves values between registers and memory, performs the shown arithmetic updates, using d0, a4, d1, d2, then follows its explicit return or branch.
+- `prepare_and_branch_102`: In the runtime segment runtime segmentruntime segment file, this 2-instruction entry branches to the selected continuation, moves values between registers and memory, using d1, a4, then follows its explicit return or branch.
+- `call_then_branch_103`: In the runtime segment runtime segmentruntime segment file, this 6-instruction entry calls the listed subroutine entries, branches to the selected continuation, using the encoded operands, then follows its explicit return or branch.
+- `call_sequence_104`: In the runtime segment runtime segmentruntime segment file, this 11-instruction entry calls the listed subroutine entries, moves values between registers and memory, clears or sets specified storage, using d0, a4, a7, then follows its explicit return or branch.
+- `call_sequence_105`: In the runtime segment runtime segmentruntime segment file, this 2-instruction entry calls the listed subroutine entries, using the encoded operands, then follows its explicit return or branch.
+- `call_sequence_106`: In the runtime segment runtime segmentruntime segment file, this 20-instruction entry calls the listed subroutine entries, moves values between registers and memory, tests or modifies the indicated bits, using d0, a4, ccr, a7, then follows its explicit return or branch.
 - `update_global_from_input`: Tests a flag, adjusts an offset, and updates a global variable using a value from a record-loading routine.
 - `traverse_and_blit_sprite_list`: Recursively traverses a linked list of nodes to perform conditional bitmasking and horizontal span drawing, followed by a secondary pass that blits masked sprite rows if certain bit-level conditions or list-node presence are met.
 - `decrement_and_traverse_list`: Decrements a byte at a pointer offset and recursively traverses a linked list, performing bitwise masking and conditional sprite row blitting or horizontal span drawing if certain threshold conditions are met.
 - `modify_memory_and_traverse_list`: Decrements a byte at a pointer offset, traverses a linked list of integers, and performs bitwise operations or conditional drawing routines.
 - `toggle_attribute_bit`: Toggles a bit in a memory structure and executes a routine that processes a list of nodes and blits masked sprites.
 - `modify_memory_byte`: Reads a byte from a memory location, masks certain bits, and if certain conditions are met, performs an XOR operation on a byte at a different offset.
+- `prepare_and_branch_107`: In the runtime segment runtime segmentruntime segment file, this 2-instruction entry branches to the selected continuation, moves values between registers and memory, using d0, then follows its explicit return or branch.
+- `transfer_register_values_108`: In the runtime segment runtime segmentruntime segment file, this 3-instruction entry moves values between registers and memory, using d0, a4, then follows its explicit return or branch.
+- `prepare_and_branch_109`: In the runtime segment runtime segmentruntime segment file, this 4-instruction entry branches to the selected continuation, clears or sets specified storage, tests or modifies the indicated bits, using a4, then follows its explicit return or branch.
+- `prepare_and_branch_110`: In the runtime segment runtime segmentruntime segment file, this 2-instruction entry branches to the selected continuation, moves values between registers and memory, using d0, then follows its explicit return or branch.
+- `prepare_and_branch_110_2`: In the runtime segment runtime segmentruntime segment file, this 2-instruction entry branches to the selected continuation, moves values between registers and memory, using d0, then follows its explicit return or branch.
+- `frag_moveq_bra`: Short code fragment that loads 247 into d0, then jumps to another point in the code.
+- `clear_and_store_values_113`: In the runtime segment runtime segmentruntime segment file, this 3-instruction entry moves values between registers and memory, clears or sets specified storage, using d0, a4, then follows its explicit return or branch.
+- `prepare_and_branch_114`: In the runtime segment runtime segmentruntime segment file, this 3-instruction entry branches to the selected continuation, moves values between registers and memory, tests or modifies the indicated bits, using d0, then follows its explicit return or branch.
+- `frag_moveq_bra_2`: Short code fragment that loads 192 into d0, then jumps to another point in the code.
+- `call_then_branch_116`: In the runtime segment runtime segmentruntime segment file, this 18-instruction entry calls the listed subroutine entries, branches to the selected continuation, moves values between registers and memory, using a4, d0, a0, then follows its explicit return or branch.
+- `prepare_and_branch_117`: In the runtime segment runtime segmentruntime segment file, this 12-instruction entry branches to the selected continuation, moves values between registers and memory, tests or modifies the indicated bits, using a4, d2, d0, then follows its explicit return or branch.
+- `prepare_and_branch_118`: In the runtime segment runtime segmentruntime segment file, this 8-instruction entry branches to the selected continuation, moves values between registers and memory, clears or sets specified storage, using d0, a4, d2, then follows its explicit return or branch.
 - `process_nibble_table_lookup`: Performs a nibble-based table lookup and updates a global variable or audio stream value based on the result.
+- `traverse_set_true_then_tail_lookup`: Calls the entity traversal, sets d0 to all ones, pushes a continuation address, then tail branches to the table lookup path.
 - `set_global_bit_if_carry`: Checks the carry flag and sets the second bit of a global variable if it is set.
+- `load_bit2_callback_and_tail_branch`: Loads a PC relative callback address into a0, then branches directly to the shared path that can set global bit 2.
+- `load_add4_callback_and_tail_branch`: Loads the callback that adds 4 to the direction byte into a0, then branches to the shared callback execution path.
+- `load_sub2_callback_and_tail_branch`: Loads the callback that subtracts 2 from the direction byte into a0, then branches to the same shared execution path.
+- `load_add2_callback_and_tail_branch`: Loads the callback that adds 2 to the direction byte into a0, then transfers control to the common callback path.
+- `load_random7_callback_and_tail_branch`: Loads the callback that selects a differing value masked by 7 into a0, then branches to its common dispatcher.
+- `load_random7_callback_for_gate`: Loads the seven-value selection callback into a0, then branches to the gated dispatcher entry used by this gap-decoded path.
+- `load_even6_callback_for_gate`: Loads the callback that produces a differing even value masked by 6 into a0, then branches to the gated dispatcher.
+- `load_odd6_callback_for_gate`: Loads the callback that masks d1 by 6 and adds 1 into a0, then branches to the gated dispatcher.
+- `load_comparison_callback_and_dispatch`: Loads a PC relative comparison callback into a0, then branches to the dispatcher that invokes the selected callback.
+- `select_callback_from_global_nibble`: Loads one callback, forms d0 from 240 OR a global byte, increments it, conditionally selects another callback, then branches to dispatch.
 - `set_global_bit_2`: Sets the second bit of a global variable if the carry flag is set.
+- `save_callback_call_and_restore_carry`: Pushes a0, calls two routines, saves sr in d7, sets d0 to all ones, restores ccr, then branches when carry is set.
+- `lookup_restore_callback_and_jump`: Calls two routines, restores a0 from the stack, increments a global byte in d0, conditionally branches, otherwise pushes a continuation and jumps through a0.
+- `invoke_callback_then_tail_lookup`: Saves a0, calls the traversal, invokes the callback through a0, calls two more routines, pushes a continuation, then tail branches to lookup.
+- `advance_test_nibble_then_dispatch`: Saves a0, advances an accumulator, tests the low four bits of d1, and otherwise invokes a0 before two calls and a tail branch.
 - `keep_maximum_byte`: Raises a shared byte to the argument when the argument is larger, and otherwise leaves it unchanged.
+- `move_entity_down_after_collision_test`: Calls two setup routines, derives a threshold from direction byte offset 17, tests collision data, clears bit 4 at offset 15, and decrements offset 11.
+- `countdown_toggle_direction_bit3`: Tests a global countdown byte, initializes it to 2 when zero, decrements it, then XORs d2 with 8 and stores the result at offset 17.
+- `move_entity_up_after_list_test`: Masks d0 by 7, scales it by 6, compares the derived threshold with offset 11, tests the entity list, clears bit 5, and increments offset 11.
+- `choose_new_even_direction`: Repeatedly advances the accumulator until d1 masked by 6 differs from byte offset 23, then branches to the shared store path.
+- `choose_new_odd_direction`: Advances the accumulator until d1 masked by 6 plus 1 differs from byte offset 23, then transfers to the shared store path.
+- `choose_new_direction_mod8`: Repeatedly advances the accumulator until d1 masked by 7 differs from byte offset 23, then branches to store the new value.
+- `subtract2_from_direction_mod8`: Loads byte offset 23 from a4 into d0, subtracts 2, then branches to the shared masking and storage code.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (andi.b) and then falls through into the code that follows, with no return of its own.
 - `store_register_to_memory`: Stores a byte from a register into a memory location relative to a pointer.
+- `add4_to_direction_mod8`: Loads byte offset 23 from a4 into d0, adds 4, then branches to the shared masking and storage code.
+- `derive_direction_when_ranges_allow`: Calls traversal and comparison code, verifies 24 is not below d4 or d3, transforms d1, stores d0 at offset 23, then branches onward.
+- `push_continuation_then_update_flags`: Pushes the process continuation address onto the stack, then tail branches to the flag-update path without modifying any data register.
+- `encode_relative_axis_lookup_index`: Calls the axis comparison, chooses d4 or d3 and constants negative 13 or negative 4, conditionally flips four low bits, combines d1, then tail branches to lookup.
+- `invert_axis_code_low_nibble`: Calls the axis comparison routine, XORs d0 with 15, then branches into the shared code that combines and uses the result.
+- `encode_relative_entity_directions`: Calls an entry routine, compares coordinate bytes at offsets 9 and 10 between a0 and a4, rotates comparison bits through d1, and returns them in d0.
+- `rotate_direction_flags_left2`: Rotates the low byte of d1 left by 2 bits, copies that byte to d0, and returns to the branch caller.
 - `update_global_variable_gated`: Checks a bit in a global variable and, if not set, updates that global variable with a value from another routine and several registers before performing a tail branch.
 - `process_clamped_list_entry`: Updates a global variable with a clamped value and iterates through a linked list to perform masked sprite blitting.
 - `update_flag_on_carry`: Checks the carry flag and sets a bit in a global variable if the flag is set.
@@ -92,6 +142,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `lookup_and_update_table`: Performs a nibble table lookup and updates a global variable or audio stream value based on the result.
 - `select_audio_stream_value`: returns a constant or the result of an audio data stream parsing routine if a global variable is negative.
 - `traverse_entity_list`: Iterates through a linked list of entities while checking or updating flags and offsets in a memory structure.
+- `lookup_direction_byte_by_index`: Clears d0, loads the index byte at offset 23 from a4, uses it to fetch a PC relative table byte, and returns it in d0.
 - `update_record_flags`: Clears a bit in a memory location and conditionally sets or clears bits in other memory locations based on existing flag values.
 - `update_record_nibble_flag`: Updates the upper nibble flag of a record byte from a bit in the argument.
 - `toggle_and_scan_table_rows`: Toggles a high bit in a shared byte, then scans a table in nested loops, calling a helper for each matching entry.
@@ -316,11 +367,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decrement_bcd_byte_if_nonzero`: When the byte at the address register is nonzero, it decrements that byte using decimal-coded arithmetic and returns minus one.
 - `lookup_table_byte_unless_flagged`: Returns the table byte at the index given by the low byte of the input, or the constant 3 when the shared global byte is nonzero.
 - `store_input_and_return_global`: Calls a subroutine, stores the input byte in the shared global, calls another subroutine, and returns the global value.
+- `load_record_global_preserve_flags`: Calls the record global loader, pushes sr, loads a global byte into d0, then returns while restoring the saved condition codes.
 - `load_global_from_record`: Loads the shared global byte from the first word of the ten-byte record selected by the low byte of the input.
 - `find_entry_mask_flags`: Walks a linked list calling a handler for each entry until the handler reports a match.
 - `mask_record_flag_with_global`: ANDs the shared global byte into one of two record flag bytes, chosen by bit one of the record's flag byte.
 - `dispatch_object_state_variant`: Checks record flag bits and a shared value, then either scans a word table or sets record state and switches on a low nibble to run effect handlers that call subroutines and update shared globals.
 - `compute_status_code_from_flags`: Derives a small status code from two flag bits of its inputs and ORs it into the shared status byte.
+- `decrement_pair_after_zero_test`: Discards 8 stack bytes, tests selector 0 through a called routine, decrements bytes 1 and 3 of a5 on clear carry, tests selector 2, and stores zero globally.
+- `return_constant`: Returns the constant an address in d0 to the caller without any other effect.
+- `test_selector2_and_clear_global`: Stores 2 in a global byte and d0, calls the selector test, conditionally clears the global while preserving flags, and returns 2 when carry remains clear.
+- `increment_pair_after_four_test`: Discards 8 stack bytes, tests selector 4, increments bytes 1 and 3 of a5 when carry is clear, tests selector 2, and stores 4 globally.
+- `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
+- `retry_selector2_preserving_carry`: Sets d0 and the global selector byte to 2, calls the test, conditionally clears the global with ccr preserved, then returns 2 on clear carry.
+- `increment_pair_then_test_six`: Discards 8 stack bytes, tests selector 4, increments bytes 1 and 3 of a5, tests selector 6, and stores 4 globally if needed.
+- `return_constant_3`: Returns the constant an address in d0 to the caller without any other effect.
+- `test_selector6_and_clear_global`: Sets d0 and the global selector byte to 6, calls the selector test, clears the global while preserving ccr on carry, then returns 6 otherwise.
+- `decrement_pair_then_test_six`: Discards 8 stack bytes, tests selector 0, decrements bytes 1 and 3 of a5, tests selector 6, and stores zero globally if needed.
+- `return_constant_4`: Returns the constant an address in d0 to the caller without any other effect.
+- `test_six_then_check_record_bounds`: Stores 6 globally, calls the selector test and may clear that byte, then compares coordinate bytes between a0 and a5 and returns zero or negative 1.
 - `check_attribute_bounds`: Compares several values from a pointer-referenced memory location and returns a calculated difference or a constant if certain boundary conditions are met.
 - `validate_attribute_range`: Checks if a calculated difference between memory values matches a certain threshold and validates other memory-based bounds before returning a value.
 - `validate_attribute_bounds`: Compares differences between memory-based values against a threshold and returns a status code.
@@ -379,13 +443,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_entity_state_and_bitmask`: Iterates through a linked list of data structures to aggregate bitwise flags into a global variable.
 - `execute_complex_routine`: A routine consisting of 180 instructions that is called by another routine.
 - `dispatch_to_complex_routine`: Routine of 38 instructions with no decompiled body available, entered from outside the static control flow and executed in the reference run.
-- `execute_complex_routine_tail_short`: Performs a tail branch to another routine using two instructions.
 - `update_string_pointer_and_counter`: Decrements a counter or pointer-based length and updates a pointer or a secondary counter if the value reaches zero.
-- `execute_complex_routine_tail_minimal`: Performs a tail branch to another routine using four instructions.
 - `execute_complex_routine_tail_small`: Performs a tail branch to another routine using twelve instructions.
 - `branch_to_complex_routine`: Performs a tail branch to another routine using a single instruction.
 - `execute_tail_branch`: This routine performs a tail call to another routine.
-- `branch_to_complex_routine_2`: This routine performs a tail branch to another routine.
 - `execute_complex_routine_tail_seven`: Performs a tail branch to another routine using seven instructions.
 - `dispatch_complex_routine_tail`: This routine is entered from outside the static control flow during execution and is called by the complex-routine dispatcher and the string pointer/counter updater.
 - `increment_global_value`: Increments a global variable by a fixed amount and touches the interrupt request hardware register.
@@ -396,6 +457,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `parse_data_stream_2`: Traverses a data stream to identify specific magic constants and manages a local stack for processing the results.
 - `search_table_and_call`: Searches a table for a matching value and, if found within ten entries, executes a routine from a table using an indirect jump.
 - `calculate_offset_difference`: Subtracts a value derived from a pointer's contents from a provided integer.
+- `jump_to_search_table_and_call`: Jump stub: passes control straight on to search_table_and_call.
 - `calculate_offset_difference_2`: Subtracts a value derived from a pointer's contents and a small constant from a register.
 - `calculate_pointer_offset_difference`: Subtracts a value derived from a pointer's contents and a small constant from a register.
 - `calculate_offset_difference_3`: Subtracts a value derived from a memory pointer and a bitwise check from a register.
@@ -406,4 +468,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `return_immediately_3`: This routine performs no operations and returns immediately to its caller.
+- `nop_padding`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `perform_no_operation`: The routine is empty and performs no operations before returning.
+- `nop_padding_2`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_3`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_4`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_5`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_6`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_7`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_8`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_9`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_10`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_11`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_12`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_13`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+
+### AMIGA (raw code file, load address unknown)
+
+- `copy_data_blocks`: Copies data between memory locations using multiple loop iterations and conditional branches based on register values.
+- `check_condition`: Tests a byte value from a memory location using bitwise OR with a constant and checks if the result equals 255, returning early if not.
+- `fetch_table_entry`: Uses a word value as an index to access a table in memory and stores the resulting byte value into a global variable.
+- `dispatch_function`: Performs a lookup in a table using a word value, then calls the function pointer found at that location if the index is valid.

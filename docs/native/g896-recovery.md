@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 1958111 |
-| code | 214784 |
-| data | 454380 |
+| code | 214792 |
+| data | 454372 |
 | padding | 33077 |
 | unused | 43008 |
 
@@ -33,13 +33,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | code | 5 | 20133 | 1049 |
 | Install_Course | 1 | 42 | 1 |
 | anim | 4 | 44706 | 3011 |
-| MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:binddrivers | 11 | 652 | 35 |
+| MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:binddrivers | 11 | 653 | 35 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:type | 2 | 434 | 12 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:setpatch | 24 | 857 | 43 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:echo | 2 | 241 | 10 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:failat | 2 | 297 | 11 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:cls | 1 | 17 | 1 |
-| MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:FastMemFirst | 7 | 207 | 6 |
+| MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:FastMemFirst | 7 | 208 | 6 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:Install_to_SYS | 1 | 42 | 1 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:if | 2 | 413 | 15 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a].adf:Add21K | 2 | 26 | 1 |

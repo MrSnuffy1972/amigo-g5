@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 4228 of 4228 named (0 author symbols), 4228 of 4228 described (616 by rule, 2927 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 270 of 270 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 3604 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 69601 of 69604 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 70041 of 70044 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 398872 |
-| code | 214784 |
-| data | 272101 |
+| code | 214792 |
+| data | 272093 |
 | padding | 13315 |
 | unused | 2048 |
 
@@ -33,13 +33,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | code | 5 | 20133 | 1049 |
 | Install_Course | 1 | 42 | 1 |
 | anim | 4 | 44706 | 3011 |
-| MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a2].adf:binddrivers | 11 | 652 | 35 |
+| MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a2].adf:binddrivers | 11 | 653 | 35 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a2].adf:type | 2 | 434 | 12 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a2].adf:setpatch | 24 | 857 | 43 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a2].adf:echo | 2 | 241 | 10 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a2].adf:failat | 2 | 297 | 11 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a2].adf:cls | 1 | 17 | 1 |
-| MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a2].adf:FastMemFirst | 7 | 207 | 6 |
+| MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a2].adf:FastMemFirst | 7 | 208 | 6 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a2].adf:Install_to_SYS | 1 | 42 | 1 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a2].adf:if | 2 | 413 | 15 |
 | MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a2].adf:Add21K | 2 | 26 | 1 |

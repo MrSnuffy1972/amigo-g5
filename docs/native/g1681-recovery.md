@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (905664 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 13 raw-word lines |
-| Functions named and described | pass, 48 of 48 named (0 author symbols), 48 of 48 described (14 by rule, 10 by the local model) |
+| Functions named and described | pass, 54 of 54 named (0 author symbols), 54 of 54 described (18 by rule, 12 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 102 of 102 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 2048 bytes, 0 functions |
+| Recovered without load address (counted in proof 1, flagged) | 2048 bytes, 6 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1036 of 1036 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 2679 |
-| code | 4352 |
-| data | 892483 |
+| code | 4758 |
+| data | 892077 |
 | padding | 6 |
 | unused | 6144 |
 
@@ -31,8 +31,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf boot-block load | 1 | 469 | 16 |
 | logged disk load from Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf boot-block load | 1 | 147 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 374 | 25 |
-| Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf bytes 1024-2048 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf bytes 283136-284160 (code never loaded by a reference run) | 1 | 0 | 0 |
+| Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf bytes 1024-2048 (code never loaded by a reference run) | 1 | 129 | 6 |
+| Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf bytes 283136-284160 (code never loaded by a reference run) | 1 | 10 | 0 |
 
 ## Cases handled
 
@@ -52,7 +52,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - super hang on (1988)(activision)[cr defjam - ccs][t +2 band]/Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf: blocks 556-569 (bytes 284672-291840) outside the filesystem hold data, not code (opcode density 0.044, entropy 5.42)
 - super hang on (1988)(activision)[cr defjam - ccs][t +2 band]/Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf: blocks 571-640 (bytes 292352-328192) outside the filesystem hold data, not code (opcode density 0.048, entropy 6.31)
 - super hang on (1988)(activision)[cr defjam - ccs][t +2 band]/Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf: blocks 644-1759 (bytes 329728-901120) outside the filesystem hold data, not code (opcode density 0.002, entropy 4.74)
-- 2 never-loaded region(s), 2048 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 1 never-loaded region(s), 1024 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -128,3 +128,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_tst_bne_rts_2`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then returns.
 - `enter_debug_mode`: Checks a global variable and enters debug mode if the variable is zero, otherwise it returns immediately.
 - `empty_routine`: Contains only a return instruction and does nothing else.
+
+### Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf bytes 1024-2048 (code never loaded by a reference run)
+
+- `update_display_attributes`: Manages display attribute updates by writing data to video hardware registers at specific offsets, performs multiple subroutine calls for graphics operations, and handles conditional logic based on comparison results with immediate values.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (sub.w) and then falls through into the code that follows, with no return of its own.
+- `frag_move_addi_rts`: Short code fragment that copies d0 to the memory at a2 (advancing a2), then copies an address to the memory at a2 (advancing a2), then copies d1 to the memory at a2 (advancing a2), then adds 256 to d0, then returns.
+- `initialize_game_objects`: Sets up game object data structures by writing specific word values to memory locations pointed to by a2, then performs several library calls to initialize system components and handles joystick input status through CIAA_PRA register.
+- `frag_bsr_addi_suba`: Short code fragment that calls another routine, then adds 384 to d2, then subtracts d4 from a2.
+- `frag_movea_move_jsr_adda_rts`: Short code fragment that copies a3 to a1, then copies d2 to d0, then copies d3 to d1, then calls another routine, then copies a2 to a0, then copies d4 to d0, then calls another routine, then adds d4 to a2, then returns.

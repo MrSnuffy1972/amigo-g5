@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (998416 top-level bytes in 41 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 829 of 829 named (18 author symbols), 829 of 829 described (204 by rule, 67 by the local model) |
+| Functions named and described | pass, 830 of 830 named (18 author symbols), 830 of 830 described (204 by rule, 68 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 641 of 641 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 11288 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 28141 of 28141 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 28154 of 28154 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 608614 |
-| code | 126870 |
-| data | 240058 |
+| code | 126926 |
+| data | 240002 |
 | padding | 9050 |
 | unused | 13824 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Patrician, The (1992)(Ascon)(Disk 1 of 3)[a].adf:Patrician | 4 | 24940 | 567 |
+| Patrician, The (1992)(Ascon)(Disk 1 of 3)[a].adf:Patrician | 4 | 24953 | 568 |
 | Patrician, The (1992)(Ascon)(Disk 1 of 3)[a].adf:HD-INSTALL | 1 | 647 | 22 |
 | Port-Handler | 1 | 306 | 1 |
 | generic | 7 | 11 | 4 |
@@ -522,6 +522,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `handle_input_events`: Calls several routines and, depending on the value of d3, either returns immediately or performs a loop to write a character to a buffer at offset d2 of a table.
 - `count_non_ff_bytes`: Reads two consecutive bytes from a memory location and increments a counter if the bytes are not equal to 255.
 - `translate_character_byte`: Reads a byte from a memory location, uses it as an index into a table after subtracting 32 if it is not negative, and adds the resulting byte to a register.
+- `modify_memory_regions`: Modifies bytes at multiple memory locations using immediate values, including offsets of global variables and registers, then sets a word-sized value in register d0.
 - `initialize_intuition_resources`: Calls two subroutines via a jump table to initialize resources and stores the returned pointers in two global variables.
 - `release_intuition_resources`: Calls two subroutines via a jump table using pointers stored in global variables to release resources.
 - `execute_multiple_calls_2`: Calls another routine four times with different values in d0, including zero and thirty-one, and performs arithmetic on the results before returning.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901248 top-level bytes in 32 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 123 of 123 named (0 author symbols), 123 of 123 described (77 by rule, 45 by the local model) |
+| Functions named and described | pass, 129 of 129 named (0 author symbols), 129 of 129 described (82 by rule, 46 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2361 of 2361 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 77538 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3338 of 3338 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3366 of 3366 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 265803 |
-| code | 14544 |
-| data | 131350 |
+| code | 14850 |
+| data | 131044 |
 | padding | 7247 |
 | unused | 482304 |
 
@@ -27,8 +27,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Luxor (1988)(Software Horizons)[v Blizzard v1.0].adf:type | 2 | 117 | 2 |
-| Luxor (1988)(Software Horizons)[v Blizzard v1.0].adf:lx | 12 | 3180 | 118 |
+| Luxor (1988)(Software Horizons)[v Blizzard v1.0].adf:type | 2 | 188 | 2 |
+| Luxor (1988)(Software Horizons)[v Blizzard v1.0].adf:lx | 12 | 3208 | 124 |
 | Luxor (1988)(Software Horizons)[v Blizzard v1.0].adf:bootblock | 1 | 39 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
@@ -67,6 +67,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_cmpi_beq_subi_jsr_bclr_bra`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was zero, then compares a fixed memory address with 1, then branches if the last result was zero, then subtracts 1 from a fixed memory address, then calls another routine, then clears bit 8 of d0, then clears bit 0 of d0, then jumps to another point in the code, then calls another routine.
 - `update_game_state_2`: Processes input flags to update game state variables including position, animation frame, and mode settings, then calculates screen coordinates for rendering.
 - `update_game_objects`: Processes game object states and updates their properties based on conditional logic, including incrementing counters and modifying values in a global data structure.
+- `update_game_object_position`: Updates the position of a game object by modifying its horizontal coordinate and related state variables, then calls a bitplane update routine.
 - `initialize_audio_channel`: Initializes an audio channel by clearing a global counter, setting a status flag, and writing waveform parameters to audio register addresses.
 - `validate_and_update_position`: Validates position coordinates against boundary limits and updates them if valid.
 - `initialize_variables`: Initializes a series of word-sized values in a table starting at a specific address, then conditionally sets a global pointer to different addresses based on the value of another global variable.
@@ -92,6 +93,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_nop_dbra_rts`: Short code fragment that copies 7500 to d0, then pauses for one no-operation step (2 times in a row), then loops back while counting down d0, then returns.
 - `frag_nop_dbra_rts`: Short code fragment that pauses for one no-operation step (2 times in a row), then loops back while counting down d0, then returns.
 - `frag_move_rts_2`: Short code fragment that copies 0 to a fixed memory address, then returns.
+- `frag_jsr_jmp`: Short code fragment that calls configure_interrupts_and_copy, then jumps to another point in the code.
+- `frag_lea_addi_cmpi_bne_move_rts`: Short code fragment that loads the address of a fixed memory address into a3, then adds 1 to the memory at a3, then compares the memory at a3 with 3, then branches if the last result was not zero, then copies 0 to the memory at a3, then returns.
+- `frag_lea_addi_cmpi_bne_move_rts_2`: Short code fragment that loads the address of a fixed memory address into a3, then adds 1 to the memory at a3, then compares the memory at a3 with 8, then branches if the last result was not zero, then copies 0 to the memory at a3, then returns.
+- `frag_lea_addi_cmpi_bne_move_rts_3`: Short code fragment that loads the address of a fixed memory address into a3, then adds 1 to the memory at a3, then compares the memory at a3 with 2, then branches if the last result was not zero, then copies 0 to the memory at a3, then returns.
+- `frag_lea_addi_cmpi_bne_move_rts_4`: Short code fragment that loads the address of a fixed memory address into a3, then adds 1 to the memory at a3, then compares the memory at a3 with 4, then branches if the last result was not zero, then copies 0 to the memory at a3, then returns.
 - `frag_move_bra_2`: Short code fragment that copies 35000 to d0, then jumps to another point in the code.
 - `frag_move_bra_3`: Short code fragment that copies 13000 to d0, then jumps to another point in the code.
 - `perform_bcd_addition`: Performs multiple BCD (Binary Coded Decimal) addition operations on values from memory locations pointed to by a0 and a2, updating the destination values through successive addition and adjustment steps.

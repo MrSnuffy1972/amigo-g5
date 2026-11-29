@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (911648 top-level bytes in 96 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 50 of 50 units identical (bytes and relocations), 70 raw-word lines |
-| Functions named and described | pass, 131 of 131 named (0 author symbols), 131 of 131 described (9 by rule, 73 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1264 of 1264 (100.00%) |
+| Bytes classified (911668 top-level bytes in 97 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 51 of 51 units identical (bytes and relocations), 79 raw-word lines |
+| Functions named and described | pass, 135 of 135 named (0 author symbols), 135 of 135 described (11 by rule, 75 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1267 of 1267 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 81775 bytes, 4 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3575 of 3575 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3649 of 3649 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 129740 |
-| code | 9480 |
-| data | 739312 |
+| code | 9712 |
+| data | 739100 |
 | padding | 12636 |
 | unused | 20480 |
 
@@ -33,40 +33,40 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Ghouls 'N Ghosts (1989)(U. S. Gold)[cr Defjam - CCS][t +6 Topswap].adf:nydos | 1 | 129 | 12 |
 | Ghouls 'N Ghosts (1989)(U. S. Gold)[cr Defjam - CCS][t +6 Topswap].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 117 | 5 |
@@ -74,6 +74,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 622 | 9 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 306 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
 | Ghouls 'N Ghosts (1989)(U. S. Gold)[cr Defjam - CCS][t +6 Topswap].adf:boot#unpacked | 1 | 306 | 8 |
 | Ghouls 'N Ghosts (1989)(U. S. Gold)[cr Defjam - CCS][t +6 Topswap].adf:intro#unpacked | 3 | 786 | 22 |
 | Ghouls 'N Ghosts (1989)(U. S. Gold)[cr Defjam - CCS][t +6 Topswap].adf:ghouls.prg (raw code file, load address unknown) | 1 | 265 | 4 |
@@ -95,6 +96,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - ghouls 'n ghosts (1989)(u. s. gold)[cr defjam - ccs][t +6 topswap]/Ghouls 'N Ghosts (1989)(U. S. Gold)[cr Defjam - CCS][t +6 Topswap].adf:LEVEL4.T1: high-entropy data file (7.74 bits/byte), classified as packed data
 - ghouls 'n ghosts (1989)(u. s. gold)[cr defjam - ccs][t +6 topswap]/Ghouls 'N Ghosts (1989)(U. S. Gold)[cr Defjam - CCS][t +6 Topswap].adf:LEVEL5.T1: high-entropy data file (7.82 bits/byte), classified as packed data
 - ghouls 'n ghosts (1989)(u. s. gold)[cr defjam - ccs][t +6 topswap]/Ghouls 'N Ghosts (1989)(U. S. Gold)[cr Defjam - CCS][t +6 Topswap].adf:LEVEL102.IFF: high-entropy data file (7.72 bits/byte), classified as packed data
+- 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -137,6 +139,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address (play-rs-x25k): 442 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 123 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 3 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 0 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - ghouls 'n ghosts (1989)(u. s. gold)[cr defjam - ccs][t +6 topswap]/Ghouls 'N Ghosts (1989)(U. S. Gold)[cr Defjam - CCS][t +6 Topswap].adf:boot: crunched executable decrunched by XFDMaster (TNM Cruncher 1.1 (xfd), 20236 -> 37460 bytes), 18 of 18 windows confirmed in reference RAM: recovered as a hunk executable
 - ghouls 'n ghosts (1989)(u. s. gold)[cr defjam - ccs][t +6 topswap]/Ghouls 'N Ghosts (1989)(U. S. Gold)[cr Defjam - CCS][t +6 Topswap].adf:intro: crunched executable decrunched by XFDMaster (PowerPacker 2.3 (xfd), 67208 -> 114892 bytes), 38 of 38 windows confirmed in reference RAM: recovered as a hunk executable
 - ghouls 'n ghosts (1989)(u. s. gold)[cr defjam - ccs][t +6 topswap]/Ghouls 'N Ghosts (1989)(U. S. Gold)[cr Defjam - CCS][t +6 Topswap].adf:ghouls.prg: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
@@ -466,7 +469,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `execute_software_interrupt`: Triggers a software interrupt via a trap instruction.
+- `set_global_and_trap`: Stores a value into a global variable and executes a software interrupt.
+- `initialize_hardware_and_clear_memory`: Sets a global variable, modifies a value through a pointer, clears a memory range, and writes several values to a structure and other memory locations.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -491,15 +495,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `update_table_offsets`: Writes values to a table at specific offsets and calls another routine.
+- `enable_dma_channel`: Writes a value to a hardware register to enable a DMA channel and updates a global variable.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `split_and_store_word`: Splits a 32-bit value into two 16-bit parts and stores them in a table, then updates other table entries.
+- `store_table_values`: Stores several values into a table at specific offsets and calls another routine.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `modify_table_entries`: Writes a value to a table at a specific offset and performs bitwise OR operations on a pointer.
+- `enable_dma_channel`: Writes a value to a hardware register to enable a DMA channel and updates a global variable.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -523,23 +527,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `update_state_and_data`: Calls two other routines, stores a word into a location relative to a pointer, and copies a longword from a nested pointer structure into another location.
+- `nop_sequence_padding`: This routine consists entirely of no-operation instructions and performs no functional tasks.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `process_complex_state`: Performs multiple routine calls and loops based on bit checks in a structure, updates a value, and finally writes a word and a longword from a nested pointer structure into a pointer's offsets.
+- `complex_table_update`: Updates a table, calls several routines, waits for a bit to be set, and then copies a 32-bit value from a location pointed to by a global variable into a table.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `partial_update_data`: Calls a routine and then stores a word and a longword into specific offsets relative to a pointer.
+- `nop_sequence_padding`: This routine consists entirely of no-operation instructions and performs no functional tasks.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_byte_to_memory`: Copies a single byte from a source address to a destination address.
+- `complex_table_update`: Updates a table, calls several routines, waits for a bit to be set, and then copies a 32-bit value from a location pointed to by a global variable into a table.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `write_pointer_data`: Stores a word and a longword into offsets of a pointer, where the longword is sourced from a nested pointer structure.
+- `nop_sequence_padding`: This routine consists entirely of no-operation instructions and performs no functional tasks.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -551,19 +555,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `handle_structure_loops`: Uses loops to evaluate bit flags within a structure, modifies a value, and updates a global variable and a table with data from a nested pointer.
+- `update_and_clear_structure`: Executes nested loops to check bits in a structure, clears a value, performs a bitwise OR on a global variable, and copies a longword from a nested pointer structure into a table.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_indirect_pointer_value`: Fetches a value from a pointer located at an offset within a structure and stores it into a destination address calculated from a base pointer and a fixed offset.
+- `copy_longword_only`: Copies a longword from a nested pointer structure into a location relative to a pointer.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `modify_and_store_data`: Iterates through loops checking structure bits, clears a value, performs a bitwise OR on a global variable, and stores a longword from a nested pointer structure into a table.
+- `update_and_clear_structure`: Executes nested loops to check bits in a structure, clears a value, performs a bitwise OR on a global variable, and copies a longword from a nested pointer structure into a table.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_dword_offset`: Copies a four-byte value from an offset within one memory location to a fixed offset within another memory location.
+- `copy_longword_only`: Copies a longword from a nested pointer structure into a location relative to a pointer.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -572,13 +576,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `tiny_rte`: Small routine of 1 instruction that returns from the exception.
+- `initialize_data_table_and_copy_memory`: Populates a memory table with incrementing values and copies a block of data to a specific memory location.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `process_data_loop`: Polls bits in a memory structure, performs several subroutine calls, and writes specific values to various offsets within that structure.
+- `copy_memory_block`: Copies a block of data from a source address to a destination address using a register-based counter.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `tiny_rte`: Small routine of 1 instruction that returns from the exception.
 - `initialize_data_table_and_copy_memory`: Populates a memory table with incrementing values and copies a block of data to a specific memory location.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
@@ -599,7 +605,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_data_to_memory`: Updates a structure's fields and then copies a block of data from a source table to a destination address.
+- `copy_memory_and_initialize_data`: Copies a block of data from a source table to a destination memory address and performs a series of writes to initialize specific offsets within a data structure.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -622,8 +628,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_input_state`: Updates input state based on joystick/mouse fire button status and manages game control variables, then performs system trap execution with conditional data copying.
 - `execute_system_trap`: Copies the stack pointer to a register, executes a software interrupt, and performs a bitwise NOT operation on a word in a data register.
 - `copy_data_via_offsets`: Executes a triple-nested loop that reads from a source table and writes to a destination table using offsets derived from a byte value.
-- `update_state_and_parameters`: Decrements a global variable and, upon reaching zero, updates several fields in a structure and performs a lookup to set a value.
-- `unpack_run_length_literals`: Unpacks a run-length stream in which each control byte either copies the following literal bytes to the output or repeats the next byte.
+- `update_blt_parameters`: Decrements a global counter and, when it reaches zero, calculates a destination address and updates several hardware registers and a structure in a6.
+- `process_byte_stream`: Iterates through a source buffer, handling specific byte values by either skipping them, copying them, or performing arithmetic on them to determine how many bytes to move to a destination.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -644,13 +650,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_input_and_copy_data`: Reads a byte from a memory location and performs conditional arithmetic and bitwise operations on a global variable.
 - `trigger_software_interrupt`: Moves the stack pointer to a register, invokes a trap, and inverts the bits of a word in a data register.
 - `tiny_ori_3`: Small routine of 1 instruction that merges 0 into d0.
-- `copy_data_from_table`: Performs a nested loop to transfer data from a table to a memory location using offsets derived from a global variable.
+- `copy_structured_data`: Uses nested loops to copy bytes from a source table to a destination, calculating source offsets based on a value retrieved from a table.
 - `update_state_and_parameters_2`: Decrements a global variable and, upon reaching zero, updates multiple fields within a structure and performs a lookup to set a value.
-- `unpack_rl_encoded_stream`: Decodes a run-length encoded stream where a control byte determines whether to repeat a single byte a specified number of times or copy a sequence of literal bytes.
+- `process_byte_stream_2`: Iterates through a source buffer, handling specific byte values by either skipping them, copying them, or performing arithmetic on them to determine how many bytes to move to a destination.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_movem_rts`: Short code fragment that copies an address to a fixed memory address, then copies several registers to or from memory, then returns.
 
 ### Ghouls 'N Ghosts (1989)(U. S. Gold)[cr Defjam - CCS][t +6 Topswap].adf:boot#unpacked
 
@@ -659,9 +669,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_input_state_2`: Reads joystick input from a hardware register and updates global variables based on button states, then performs conditional operations on a table of data using indexed offsets.
 - `copy_stack_pointer_then_trap`: Copies the stack pointer a7 into address register a0, then raises trap 15 (the Amiga system call trap), and finally inverts all 16 bits of data register d6.
 - `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (ori.b) and then falls through into the code that follows, with no return of its own.
-- `copy_nested_table_to_memory`: Walks a nested loop over the bytes of a global variable buffer, indexing a table of 32-byte entries with each byte minus 32 and writing two words per entry into a memory block at 200-byte strides.
-- `advance_blitter_and_read_pointer`: Decrements a global counter and returns while it is nonzero; when it reaches zero it reloads blitter registers with fixed addresses and size, then reads the next character from a string pointer, returning if it is zero.
-- `expand_run_length_stream`: Reads a control byte from the input stream: a value of 128 is skipped, a positive value copies that many following bytes to the output pointer, and a negative value repeats the next byte the corresponding number of times.
+- `copy_structured_data_2`: Uses nested loops to copy bytes from a source table to a destination, calculating source offsets based on a value retrieved from a table.
+- `update_blt_parameters_2`: Decrements a global counter and, when it reaches zero, calculates a destination address and updates several hardware registers and a structure in a6.
+- `process_byte_stream_3`: Iterates through a source buffer, handling specific byte values by either skipping them, copying them, or performing arithmetic on them to determine how many bytes to move to a destination.
 
 ### Ghouls 'N Ghosts (1989)(U. S. Gold)[cr Defjam - CCS][t +6 Topswap].adf:intro#unpacked
 
@@ -669,7 +679,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_system_and_update_state`: Sets the status register, writes a longword and a byte to a global variable, calls three different routines, updates three offsets in a structure pointed to by a register, and finally updates a longword in that structure by dereferencing a pointer found within a table before returning from an interrupt.
 - `initialize_data_tables`: Populates several memory locations with specific values and copies data from a source table into a destination table using three separate loops.
 - `run_write_block_five_times`: Loads three buffer pointers and two constants, calls another routine once, then advances the first pointer by 640 bytes and the second by 20 bytes, repeating five times via a counter in d5.
-- `repeat_write_block_five_times`: Sets a counter to five and calls another routine in a loop that decrements the counter until it reaches minus one, then returns.
+- `execute_loop_five_times_3`: Performs a loop that executes another routine five times.
 - `write_structured_data`: Iterates through a buffer to write multiple multi-byte values into a structured memory block at fixed offsets.
 - `wait_and_reset_data`: Loops until a specific byte in a structure is no longer negative, calls another routine twice, writes 32 to an offset and 0 to another offset in a structure, and then loops while bit 6 of the CIAA_PRA register is set; once the loop exits, it writes 15 to the first offset and returns.
 - `increment_and_mask_counter`: Adds 1 to a 16-bit global variable, then keeps only its lowest bit by ANDing it with 1.
@@ -684,9 +694,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_memory_pointers`: If a global variable is zero, it sets it to one, enables a bit in the CIAA Port A Data Register, and calculates and stores several memory addresses into a table using various arithmetic operations and multiplications.
 - `update_audio_channel_registers`: If a global flag is nonzero, it turns off the four audio channel volumes and returns 0.
 - `frag_move_cmp_beq_rts`: Short code fragment that copies the memory at an offset from a6 to d6, then compares d6 with the memory at an offset from a6, then branches if the last result was zero, then returns.
-- `advance_channel_event_pointer`: Checks whether the channel's current event step has run out; when it has, it fetches the next event entry through a pointer, stores its flag, volume and table-derived parameters in the channel structure, and resets the step count to 12 bytes past the previous entry.
-- `process_music_command_stream`: Loops over a command byte stream held in the channel structure at a0 until its end flag is set, and for each command it updates the channel's sample pointer, length and volume fields and the DMA control word, or copies a byte into a per-channel field.
-- `initialize_four_audio_channels`: Writes DMA and interrupt control values to the custom chip, then loops over four channel structures in a global variable area, clearing their counters and flags and storing period and volume values read from a table.
+- `advance_channel_sequence_pointer_2`: Checks if a sound channel's current event or step counter has expired, and if so, loads a new event entry from a table, updating the channel's pointer, step count, and frequency-related parameters.
+- `interpret_music_channel_commands_2`: Iterates through a command stream to update a single audio channel's properties, such as pointer, period, and volume, or to switch instrument/sample data or check for a specific four-letter signature in a data block.
+- `initialize_four_sound_channels_2`: Disables the four audio channel interrupts, then initialises four channel structures from a table.
 
 ### Ghouls 'N Ghosts (1989)(U. S. Gold)[cr Defjam - CCS][t +6 Topswap].adf:ghouls.prg (raw code file, load address unknown)
 

@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (911568 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 30 of 30 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 126 of 126 named (0 author symbols), 126 of 126 described (12 by rule, 64 by the local model) |
+| Functions named and described | pass, 275 of 275 named (0 author symbols), 275 of 275 described (38 by rule, 187 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 309 of 309 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 109568 bytes, 16 functions |
+| Recovered without load address (counted in proof 1, flagged) | 109568 bytes, 164 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 3417 of 3477 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 3292 |
-| code | 18014 |
-| data | 632208 |
-| padding | 6 |
+| asset | 2352 |
+| code | 50064 |
+| data | 600723 |
+| padding | 381 |
 | unused | 258048 |
 
 ## Code units
@@ -30,32 +30,32 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf:bootblock | 1 | 195 | 10 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 410 | 22 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 71 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 855 | 75 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1118 | 76 |
 | Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 11264-16384 (code never loaded by a reference run) | 1 | 1125 | 7 |
 | Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 247808-252928 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 259072-264192 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 270336-275456 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 461824-466944 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 473088-478208 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 484352-489472 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 495616-500736 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 506880-510464 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 529408-534528 (code never loaded by a reference run) | 1 | 197 | 1 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 540672-545792 (code never loaded by a reference run) | 1 | 112 | 1 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 551936-555520 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 563200-568320 (code never loaded by a reference run) | 1 | 9 | 1 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 574464-577024 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 578560-579584 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 586240-586752 (code never loaded by a reference run) | 1 | 0 | 0 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 473088-478208 (code never loaded by a reference run) | 1 | 116 | 0 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 484352-489472 (code never loaded by a reference run) | 1 | 91 | 4 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 495616-500736 (code never loaded by a reference run) | 1 | 208 | 2 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 506880-510464 (code never loaded by a reference run) | 1 | 37 | 0 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 529408-534528 (code never loaded by a reference run) | 1 | 973 | 1 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 540672-545792 (code never loaded by a reference run) | 1 | 715 | 18 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 551936-555520 (code never loaded by a reference run) | 1 | 495 | 10 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 563200-568320 (code never loaded by a reference run) | 1 | 431 | 16 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 574464-577024 (code never loaded by a reference run) | 1 | 245 | 2 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 578560-579584 (code never loaded by a reference run) | 1 | 42 | 0 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 586240-586752 (code never loaded by a reference run) | 1 | 55 | 0 |
 | Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 589824-590336 (code never loaded by a reference run) | 1 | 5 | 0 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 597504-602112 (code never loaded by a reference run) | 1 | 1 | 0 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 608256-613376 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 619520-624640 (code never loaded by a reference run) | 1 | 19 | 1 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 642048-647168 (code never loaded by a reference run) | 1 | 58 | 1 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 657408-658432 (code never loaded by a reference run) | 1 | 63 | 1 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 687104-692224 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 709632-714752 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 720896-726016 (code never loaded by a reference run) | 1 | 357 | 3 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 597504-602112 (code never loaded by a reference run) | 1 | 289 | 12 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 608256-613376 (code never loaded by a reference run) | 1 | 492 | 10 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 619520-624640 (code never loaded by a reference run) | 1 | 911 | 12 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 642048-647168 (code never loaded by a reference run) | 1 | 763 | 3 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 657408-658432 (code never loaded by a reference run) | 1 | 172 | 1 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 687104-692224 (code never loaded by a reference run) | 1 | 878 | 35 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 709632-714752 (code never loaded by a reference run) | 1 | 1363 | 28 |
+| Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 720896-726016 (code never loaded by a reference run) | 1 | 464 | 3 |
 | Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 765952-771072 (code never loaded by a reference run) | 1 | 0 | 0 |
 
 ## Cases handled
@@ -199,7 +199,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - midwinter (1990)(microprose)(fr)[cr pdx]/Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf: blocks 1672-1673 (bytes 856064-857088) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.81)
 - midwinter (1990)(microprose)(fr)[cr pdx]/Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf: blocks 1675-1675 (bytes 857600-858112) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.11)
 - midwinter (1990)(microprose)(fr)[cr pdx]/Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf: blocks 1697-1697 (bytes 868864-869376) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.15)
-- 21 never-loaded region(s), 88064 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 7 never-loaded region(s), 29696 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 - 4 packed track region(s), 20480 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -300,7 +300,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decrement_and_branch_2`: Writes a word to a global address, saves registers to the stack, calls two other routines, and then enters a loop that decrements d1 to repeat the process.
 - `decrement_and_branch`: Restores a pointer from the stack to a0, restores two words to d0 and d1, decrements a global word at offset 38, and then branches based on the result.
 - `update_structure_fields`: Writes several words and a longword into various offsets of a structure, then enters a loop that decrements a register based on a value from the structure, and finally writes a word to offset 36 of the structure and returns.
-- `set_structure_word`: Stores the word 16384 at offset 36 of the structure in a6 and returns.
 - `process_masked_data_2`: Iterates through a table searching for a specific word, calls two other routines, and then uses a loop to copy data from a table into a destination using a value from a register.
 - `branch_with_mask`: Loads the value negative 1 into a register and branches to an earlier instruction.
 - `process_masked_data`: Saves registers to the stack, calls another routine, masks the high byte of a register, compares it to a constant, and if not equal, increments a pointer and the stack pointer before branching to an earlier instruction.
@@ -313,6 +312,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_state_and_call_routine`: Clears a global longword, stores the value 43 at offset 360 of the block in a6, and calls a routine before returning.
 - `update_global_pointers_2`: Compares a word from a global address to 28800; if it is not less than that value, it stores a longword and a word into two global addresses.
 - `update_global_pointers`: Compares a word from a global address to 28800; if it is not less than that value, it stores a longword and a word into two global addresses and returns.
+- `process_unreachable_data`: Processes data from memory locations using table lookups and arithmetic operations, handling multiple iterations with conditional branches and memory modifications.
+- `copy_structure_elements`: Copies specific data elements from one structure to another using indexed addressing and loop control, updating global variables with values from a lookup table.
 - `execute_conditional_routines`: Checks if a 16-bit word in a global variable is zero; if so, it sets a hardware register to 8200, executes a sequence of indirect calls and branch routines, otherwise it sets four consecutive words to zero and returns.
 - `init_audio_registers_self`: Writes the constant 12 to the second audio period register, sets bit 0 of the DMA control register, sets bit 0 of the blit control register, and stores the address of itself at offset 63784 of a global structure.
 - `setup_audio_channels_two_three`: Stores a routine address in a global variable, then copies channel, length, volume, and period data from a table into audio channels two and three and enables DMA channels two and three.
@@ -345,6 +346,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `write_joystick_test_sequence`: Stores one word constant eight times, then a small constant eight times, and finally zero, matching writes to the joystick test register.
 - `copy_sixteen_longs_from_table`: Copies sixteen consecutive 32-bit values from a fixed constant table into the buffer that the address register points to.
 
+### Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 484352-489472 (code never loaded by a reference run)
+
+- `frag_move_beq_bra`: Short code fragment that copies d0 to the stack, then copies the memory at a1 (advancing a1) to d0, then branches if the last result was zero, then copies d0 to the memory at a2 (advancing a2), then jumps to another point in the code.
+- `tiny_move_move_rts`: Small routine of 3 instructions that copies d0 to (a2), then copies (a7)+ to d0, then returns.
+- `load_and_process_data`: Loads a word value from a table using an index, then uses that value to access another table and performs a conditional operation based on the result.
+- `decrement_counter`: Decrements a counter located at offset -2 of a structure pointed to by a6, updates a global variable with -1, and then loops through a table using the counter as an index.
+
+### Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 495616-500736 (code never loaded by a reference run)
+
+- `calculate_weighted_sum`: Performs a series of multiplications and additions using data from multiple tables to compute a weighted sum value.
+- `update_object_properties`: Updates various properties of an object in memory by reading values from global variables and writing them to specific offsets.
+
 ### Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 529408-534528 (code never loaded by a reference run)
 
 - `blit_shifted_masked_bitplane_row`: Loops over source words, shifting each pair by a bit count and merging them with a mask into four bitplanes spaced evenly apart.
@@ -352,22 +365,182 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 540672-545792 (code never loaded by a reference run)
 
 - `advance_cycle_counter_modulo_three`: Sets a size field to a fixed value, copies two words from one structure offset to another, and calls an unnamed routine.
+- `process_vertex_data`: Processes vertex data by copying word values between memory locations and performing bit manipulation operations on the data.
+- `initialize_graphics_data`: Copies data from fixed memory locations to graphics registers, initializes multiple memory blocks, and sets up color and display parameters for hardware rendering.
+- `update_joystick_registers`: Updates multiple joystick-related registers with values from memory locations, clears a hardware status register, and performs bit manipulation on data.
+- `copy_structure_pointers`: Copies pointers from one memory location to multiple destinations, including a table of pointers and several global variables.
+- `transfer_memory_blocks`: Transfers 16-byte blocks of data between two memory regions by copying longword values sequentially.
+- `update_coordinates`: Updates coordinate values in three different memory locations by reading from a global variable and writing word values with swapped bytes.
+- `update_coordinate_values`: Updates coordinate values in three different memory locations by reading from another global variable and writing word values with swapped bytes.
+- `update_and_copy_data`: Updates data in a structure and copies it to multiple memory locations, including a hardware register, while performing register swapping operations.
+- `copy_and_swap_words`: Copies data from a source location to multiple destinations in memory while performing word swaps and updates pointers in a table structure.
+- `move_and_shift_words`: Moves data between memory locations with shifting operations, performs several word transfers between fixed addresses, and updates a sequence of memory locations.
+- `copy_memory_blocks`: Copies memory blocks in chunks of 40 bytes, processing 50 iterations with pointer arithmetic to move data between source and destination addresses.
+- `process_and_copy_data`: Copies data between memory locations using indexed addressing, processes the copied data through multiple arithmetic operations, and calls another routine to handle flags.
+- `update_and_process_data`: Updates a table entry with register contents, performs address calculations, copies data from one memory location to another, and calls another routine for further processing.
+- `process_and_clear_flags`: Clears a flag variable, compares it with a constant value, and if the comparison fails, processes data in a loop by modifying word values and updating a flag register.
+- `frag_clr_cmpi_bcs_bsr_subq_bpl_move_rts`: Short code fragment that clears a fixed memory address, then compares a fixed memory address with 2, then branches if the carry flag is set, then calls another routine, then subtracts 1 from a fixed memory address, then branches if the last result was not negative, then copies 7 to a fixed memory address, then returns.
+- `decode_and_store_words`: Decodes words from one memory location and stores modified values to another location, processing 16 iterations with bit manipulation operations and conditional branches.
+- `decode_and_store_words_2`: Decodes words from memory locations, performs bit manipulation operations on the decoded values, and stores modified results to specific memory addresses in a loop.
+
+### Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 551936-555520 (code never loaded by a reference run)
+
+- `process_lookup_table_entry`: Loads a lookup table entry based on an index, performs conditional checks on the value, and updates related data structures depending on whether the value is negative or zero.
+- `frag_subq_bmi_bne_addq_bra`: Short code fragment that subtracts 2 from d2, then branches if the last result was negative, then branches if the last result was not zero, then adds 1 to d5, then jumps to another point in the code.
+- `validate_and_update_coordinates_2`: Validates coordinate differences against thresholds, updates flags based on comparison results, and modifies table entries depending on validation outcomes.
+- `validate_and_update_coordinates`: Validates coordinate differences against a threshold, updates flags based on comparison results, and modifies table entries depending on the validation outcome.
+- `initialize_and_process_tiles_2`: Initializes tile data structures by clearing specific memory locations, processes tile information with bit operations, and calls a library routine to handle tile processing.
+- `initialize_and_process_tiles`: Initializes tile data structures by clearing specific memory locations, processes tile information with bit operations, and calls a library routine for further processing.
+- `transfer_data_block`: Copies data from one memory location to another using a loop, handles special cases for certain values, and calls external routines to process the transferred data.
+- `process_data_loop_2`: Processes a sequence of data words in a loop, handling special cases when encountering zero or maximum values, and calls external routines for further processing.
+- `process_data_loop`: Processes a sequence of data words in a loop, handling special cases when encountering zero or maximum values, and calls external routines for memory management.
+- `validate_and_update_table`: Validates data from a memory location against specific criteria, updates table entries based on comparison results, and performs loop iterations to process multiple data items.
 
 ### Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 563200-568320 (code never loaded by a reference run)
 
 - `store_wrapped_difference_minus_one`: Subtracts the high word of one input from the low word of another.
+- `frag_move_jsr_bset_rts`: Short code fragment that copies 81 to d0, then calls another routine, then sets bit 7 of the memory at a2, then copies 70 to d0, then calls another routine, then sets bit 7 of the memory at a2, then copies 60 to d0, then calls another routine, then sets bit 7 of the memory at a2, then returns.
+- `process_coordinates`: Processes coordinate values from a source structure, performs arithmetic operations including division and addition, and stores the results in a destination structure at offsets 34 and 38.
+- `frag_moveq_move_bsr_rts`: Short code fragment that loads 0 into d1, then copies the memory at an offset from a0 to d1, then copies d1 to the memory at an offset from a6, then calls another routine (6 times in a row), then returns.
+- `calculate_adjustment_2`: Performs arithmetic operations on byte values from memory, including multiplication, division, and comparison with a constant, then clears a specific bit in memory if the comparison succeeds.
+- `update_attribute_a`: Loads a byte from offset 17 of a structure through a0 into a register, stores it as a word at offset 280 of another structure, then loads a byte from offset 23 of the first structure into the same register and stores it as a word at offset 284 of the second structure.
+- `update_attribute_b`: Loads a byte from offset 18 of a structure through a0 into a register, stores it as a word at offset 280 of another structure, then loads a byte from offset 24 of the first structure into the same register and stores it as a word at offset 284 of the second structure.
+- `update_attribute_c`: Loads a byte from offset 19 of a structure through a0 into a register, stores it as a word at offset 280 of another structure, then loads a byte from offset 25 of the first structure into the same register and stores it as a word at offset 284 of the second structure.
+- `update_attribute_d`: Loads a byte from offset 20 of a structure through a0 into a register, stores it as a word at offset 280 of another structure, then loads a byte from offset 26 of the first structure into the same register and stores it as a word at offset 284 of the second structure.
+- `update_attribute_e`: Loads a byte from offset 21 of a structure through a0 into a register, stores it as a word at offset 280 of another structure, then loads a byte from offset 27 of the first structure into the same register and stores it as a word at offset 284 of the second structure.
+- `calculate_adjustment`: Performs a series of arithmetic operations on values from the stack frame, including multiplication, addition, division, and comparison.
+- `process_object_data_a`: Saves all registers to the stack, calls another routine, initializes a counter to 31, loads data from a fixed address into a0, reads word values from offsets 0 and 2 of that structure, clears a register, reads a byte from offset 6, then sets multiple global variables with fixed values before entering a loop that processes data from a fixed memory location.
+- `initialize_structure_loop`: Initializes a loop that processes 32 structure entries, loading word values from a table and setting global variables with fixed values.
+- `copy_structure_data`: Copies data from a source structure to a destination buffer at address a fixed address, handling conditional logic based on byte values and performing pointer arithmetic to navigate through the source structure.
+- `copy_structure_data_v2`: Copies data from a source structure to a destination buffer at address a fixed address, handling conditional logic based on byte values and performing pointer arithmetic to navigate through the source structure with different comparison conditions than routine R3.
+- `compute_value_ratio`: Computes a ratio value by performing multiplication, division, and addition operations on data from a structure, then stores the result back to the structure at specific offsets after applying conditional adjustments based on comparison results.
+
+### Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 574464-577024 (code never loaded by a reference run)
+
+- `clear_memory_block`: Saves registers d0 and a0 to the stack, loads a fixed value into a register, decrements it, clears bytes starting at address a0, then loops back to clear more bytes until the counter reaches zero, finally restores the saved registers and returns.
+- `update_vhposr_value`: Reads a word value from hardware register a fixed address, performs bit shifting and addition operations, and stores the final result in memory location 53842.
+
+### Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 597504-602112 (code never loaded by a reference run)
+
+- `initialize_position_data`: Initializes position data by reading values from hardware registers and memory locations, performs arithmetic operations including multiplication and subtraction, and stores the results in a structure at offset 34 and 38.
+- `frag_move_lea_mulu_adda_rts`: Short code fragment that copies a fixed memory address to d4, then loads the address of a fixed memory address into a0, then multiplies d4 by 74 (unsigned), then adds d4 to a0, then copies the memory at an offset from a0 to a fixed memory address, then returns.
+- `frag_move_rts_2`: Short code fragment that copies a fixed memory address to a fixed memory address (8 times in a row), then returns.
+- `initialize_game_state`: Loads values from global variables at offsets 65500, 65502, and 65504 into a structure at a6, then calls several routines to set up the game state.
+- `frag_lea_move_rts`: Short code fragment that loads the address of a fixed memory address into a6, then copies a fixed memory address to the memory at an offset from a6 (2 times in a row), then returns.
+- `update_game_state`: Reads a global word variable, stores it in another global location, then uses the value as an index to access a table and copy two words from the table entry to a structure.
+- `load_and_store_value`: Loads a word value from memory location a fixed address, clears another memory location, performs conditional logic based on the loaded value, and stores a computed result in memory location 65260.
+- `copy_video_data`: Saves registers d7, a0, and a1 to the stack, loads a fixed address into a0, sets up another address in a1, reads a word from a fixed location, copies that many words from a0 to a1, then calls another routine before restoring saved registers and returning.
+- `clear_video_registers`: Writes zero values to multiple video-related hardware registers and clears a global variable, then calls another routine through a function pointer before returning.
+- `frag_tst_bne_move_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then copies 1 to a fixed memory address (2 times in a row), then returns.
+- `frag_move_movea_jsr_rts`: Short code fragment that copies a0 to the stack, then copies a fixed memory address to a0, then calls the routine whose address is in a0, then copies the top of the stack to a0, then returns.
+- `calculate_division_result`: Performs unsigned division operations on word-sized values from memory locations and stores results to specific addresses, with conditional logic based on register values.
+
+### Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 608256-613376 (code never loaded by a reference run)
+
+- `initialize_grid_data`: Initializes grid data structures by setting up pointers and writing zero or negative one values to arrays of words and longs in a loop structure.
+- `process_grid_coordinates`: Processes grid coordinates by calculating offsets, performing arithmetic operations on word values, and storing results to memory locations with conditional branching based on register states.
+- `frag_tst_bpl_clr_rts_cmp_move`: Short code fragment that tests d0, then branches if the last result was not negative, then clears d0, then returns, then compares d0 with d1, then branches if the last result was not negative, then returns, then copies d1 to d0, then returns.
+- `frag_cmp_blt_move_bra_neg_bgt_rts`: Short code fragment that compares d0 with d1, then branches if the comparison was less, then copies d1 to d0, then jumps to another point in the code, then negates d1, then compares d0 with d1, then branches if the comparison was greater, then copies d1 to d0, then negates d1, then returns.
+- `frag_cmp_blt_move_bra`: Short code fragment that compares d0 with d1, then branches if the comparison was less, then copies d1 to d0, then jumps to another point in the code.
+- `frag_swap_cmp_bgt_move_rts`: Short code fragment that swaps the halves of d1, then compares d0 with d1, then branches if the comparison was greater, then copies d1 to d0, then returns.
+- `frag_move_rts_3`: Short code fragment that copies a fixed memory address to a fixed memory address (2 times in a row), then returns.
+- `frag_move_rts_4`: Short code fragment that copies a fixed memory address to a fixed memory address (2 times in a row), then returns.
+- `frag_move_rts_5`: Short code fragment that copies 0 to a fixed memory address, then copies 16384 to a fixed memory address, then returns.
+- `update_position_values`: Updates position-related values in memory by performing division operations on long integers from specific addresses and storing the results back to those same locations.
 
 ### Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 619520-624640 (code never loaded by a reference run)
 
 - `store_word_return_or_byte`: Stores a word argument into a state word and returns the low byte of its input with the high seven bits forced on.
+- `frag_movem_move_neg_asr_tst_bne_bra`: Short code fragment that saves registers on the stack, then copies a fixed memory address to d1, then negates d1, then shifts d1 right by 2, then copies d1 to a fixed memory address, then tests a fixed memory address, then branches if the last result was not zero, then copies 0 to d2, then jumps to another point in the code.
+- `adjust_coordinate_value`: Adjusts a coordinate value by subtracting a constant, adding another value, and applying conditional logic to ensure the result stays within valid bounds before storing it back.
+- `update_coordinate_system_2`: Updates coordinate system values by performing multiplication and addition operations on position components, then applies boundary checks to ensure results stay within specified limits.
+- `update_coordinate_system`: Initializes coordinate system parameters, performs division operations on position values, updates memory locations with calculated results, and manages hardware register states.
+- `compute_vector_operations`: Saves all registers to the stack, loads data from fixed memory locations into a6, reads word values from offsets 16e2a and 16e2c, shifts them right by 5 bits each, calls another routine with those values, then calls two more routines with addresses loaded from fixed memory locations before setting a global variable and calling another routine.
+- `compute_vector_determinant`: Computes vector determinants using multiplication and subtraction operations on word-sized values, with conditional logic that may return early or set flags based on sign comparisons.
+- `handle_collision_detection`: Handles collision detection by performing arithmetic operations on coordinates, checking bit states, and setting flags in memory locations while managing pointer offsets and conditional branches.
+- `frag_move_movea_rts`: Short code fragment that copies a0 to the stack, then copies a fixed memory address to a0, then copies 32 to the memory at a0 (advancing a0), then copies a0 to a fixed memory address, then copies the top of the stack to a0, then returns.
+- `frag_move_movea_rts_2`: Short code fragment that copies a0 to the stack, then copies a fixed memory address to a0, then copies 0 to the memory at a0, then copies an address to a fixed memory address, then copies the top of the stack to a0, then returns.
+- `process_coordinate_transform`: Processes coordinate transformations by performing multiplication and division operations on word values from memory, storing intermediate results to specific addresses with complex conditional logic.
+- `update_grid_state`: Updates grid state information by performing arithmetic operations on coordinates, checking bounds conditions, and managing pointer values while handling conditional branches based on register states.
 
 ### Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 642048-647168 (code never loaded by a reference run)
 
 - `project_point_with_clip_flags`: Divides the x and y offsets by depth to get screen coordinates, stores the point and its depth, and sets outcode bits against a bounds rectangle.
+- `perform_intersection_check_2`: Calculates differences between coordinates, performs division and multiplication operations on these values, and checks if the results fall within specific bounds before storing projected point coordinates and clip flags.
+- `perform_intersection_check`: Performs intersection checks between geometric objects by calculating differences, performing multiplication and division operations, and setting flags in memory locations with complex conditional logic.
 
 ### Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 657408-658432 (code never loaded by a reference run)
 
 - `copy_indexed_table_pair`: Masks the input word into an even index, then copies two 16-bit entries from two constant tables into fixed destination words.
+
+### Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 687104-692224 (code never loaded by a reference run)
+
+- `apply_coordinate_offsets`: Applies word offsets to pointer registers, stores byte values to memory locations, reads bytes from a buffer with specific offsets, performs bitwise operations on them, and conditionally calls other routines based on comparison results.
+- `process_byte_operations_2`: Increments two pointers, stores bytes from registers to memory locations, reads a byte from a buffer, performs bitwise operations on it, and conditionally calls other routines based on comparison results.
+- `process_byte_values`: Processes byte values from memory using bitwise operations, compares results against thresholds, and calls other routines based on condition.
+- `process_byte_operations`: Reads bytes from memory locations pointed to by a0 and a1, performs bitwise operations on them, and conditionally calls other routines based on comparison results.
+- `store_byte_values`: Stores byte values from registers to specific memory locations relative to a pointer, reads a byte from another buffer, performs bitwise operations on it, and conditionally calls other routines based on comparison results.
+- `handle_bit_operations_3`: Processes byte values from memory using bitwise operations, compares results against thresholds, and calls other routines based on conditional branches to handle different bit patterns.
+- `process_byte_values_2`: Reads bytes from a buffer using offsets, performs bitwise operations on them, and conditionally calls other routines based on comparison results.
+- `process_byte_data`: Increments two pointers, stores byte values from registers at specific memory locations, reads a byte from a pointer with offset, performs bit operations and comparisons to determine conditional execution paths.
+- `handle_bit_operations_2`: Processes byte values from memory using bitwise operations, compares results against thresholds, and calls other routines based on conditional checks to update state information.
+- `process_byte_data_2`: Processes byte values from memory using bitwise operations, compares results against thresholds, and calls other routines based on conditional branches to handle different data paths.
+- `handle_byte_data`: Increments two pointers, stores byte values from registers at specific memory locations, reads a byte from a pointer with offset, and performs bit operations with comparisons.
+- `handle_bit_operations`: Decrements two pointers, stores byte values from registers at specific memory locations, reads a byte from a pointer with offset, performs bit operations and comparisons to determine conditional execution paths.
+- `initialize_coordinate_loop`: Initializes pointers and word registers from global variables, clears a byte value at a specific memory location, and calls another routine while incrementing a counter.
+- `process_directional_bytes`: Reads byte values from a buffer, performs bitwise operations on them, and conditionally calls other routines based on comparison results.
+- `loop_coordinate_processing`: Clears a word register, processes byte values with bit operations, performs comparisons, and calls multiple routines while incrementing pointers in a loop until a threshold is reached.
+- `process_coordinate_processing`: Decrements two pointers, stores byte values from registers at specific memory locations, reads bytes from pointers with bit operations and comparisons to determine processing paths.
+- `process_direction_data_3`: Increments two pointers, stores byte values from registers at specific memory locations, reads a byte from a pointer, and performs bit operations with comparisons.
+- `handle_coordinate_validation`: Processes coordinate data by performing bitwise operations on byte values, compares results against thresholds, and calls other routines based on conditional branches to validate coordinate states.
+- `process_coordinate_data`: Adds word values to two pointers, stores byte values from registers at specific memory locations, reads bytes from pointers with bit operations and comparisons to determine conditional execution paths.
+- `process_coordinate_data_3`: Increments a pointer, stores byte values from registers at specific memory locations, reads a byte from a pointer, and performs bit operations with comparisons.
+- `handle_coordinate_processing`: Decrements two pointers, stores byte values from registers at specific memory locations, reads bytes from pointers with bit operations and comparisons to determine conditional execution paths.
+- `handle_direction_data`: Processes directional information by performing bit operations on byte values, compares results against thresholds, and calls other routines based on conditional branches to handle different direction states.
+- `update_coordinate_pointers`: Increments two pointers, stores byte values from registers at specific memory locations, and performs bit operations on byte values with comparisons.
+- `process_direction_data`: Decrements a pointer, stores byte values from registers at specific memory locations, reads a byte from a pointer with offset, performs bit operations and comparisons to determine conditional execution paths.
+- `process_directional_data`: Adds word values to a pointer, stores byte values from registers at specific memory locations, and performs bit operations on byte values with comparisons.
+- `process_coordinate_data_2`: Handles coordinate transformations by performing bit operations on byte values, compares results against specific thresholds, and calls other routines to process the transformed data.
+- `process_direction_data_2`: Processes directional information by performing bit operations on byte values, compares results against thresholds, and calls other routines to handle direction-specific calculations.
+- `frag_movem_lea_move_clr_dbra_rts`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies 4999 to d0, then clears d1, then copies d1 to the memory at a0 (advancing a0), then loops back while counting down d0, then restores saved registers from the stack, then returns.
+- `process_grid_data`: Handles grid-based coordinate processing by calculating offsets into memory tables, reading values from specific locations, and storing computed results with various data transformations.
+- `calculate_and_store_coordinates_3`: Calculates coordinate values using division and multiplication operations, applies bounds checking to results, and stores calculated values into memory locations with specific offsets.
+- `calculate_and_store_coordinates_2`: Performs coordinate transformations using division and multiplication operations, applies bounds checking to results, and stores calculated values in memory locations for later use.
+- `calculate_and_store_coordinates`: Loads data from global memory locations, performs division operations on coordinates, applies bounds checking, calculates scaled values using multiplication, adds offsets, and stores results in memory with incrementing counters.
+- `compute_offset_address`: Calculates a memory address by shifting and scaling input values, then adds the result to a global pointer and returns the final address.
+- `compute_table_index`: Computes an index value from two input parameters using bit shifts and arithmetic operations, then uses this index to access a table and updates another pointer.
+- `set_table_entry`: Uses input values to calculate an offset into a table, then stores a byte value at that location in the table.
+
+### Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 709632-714752 (code never loaded by a reference run)
+
+- `process_data_structure`: Processes data from multiple memory locations using bit manipulation and arithmetic operations, updating pointers and handling conditional logic based on comparison results.
+- `frag_movea_bra_bclr_move_bpl_rts`: Short code fragment that copies a fixed memory address to a5, then jumps to another point in the code, then clears bit 7 of an indexed entry from a0, then copies the memory at a5 (advancing a5) to d0, then branches if the last result was not negative, then returns.
+- `calculate_vector_components`: Performs vector calculations involving multiple arithmetic operations including multiplication, division, and subtraction to compute components for geometric processing.
+- `compute_coordinate_values`: Calculates coordinate values using arithmetic operations on input parameters, with conditional logic determining which results to store in output locations.
+- `adjust_vector_parameters`: Adjusts vector parameters through arithmetic operations and bit manipulation, then stores computed values based on comparison results.
+- `process_geometric_data`: Processes geometric data using multiplication, division, and subtraction operations to compute new coordinate values for geometric transformations.
+- `compute_vertex_attributes`: Computes vertex attributes by performing arithmetic operations on input parameters, with conditional logic determining which results to store based on comparisons.
+- `frag_movem_lea_move_bsr_dbra_rts`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies 29 to d0, then copies the memory at a0 (advancing a0) to a fixed memory address, then calls another routine, then loops back while counting down d0, then restores saved registers from the stack, then returns.
+- `update_mesh_data`: Updates mesh data structures by processing multiple arrays of values, performing arithmetic calculations, and handling loop iterations for data manipulation.
+- `frag_andi_move_cmp_beq_rts_ori`: Short code fragment that masks d2 with 65533, then masks d3 with 65533, then copies an indexed entry from a0 to d4, then compares d4 with an indexed entry from a0, then branches if the last result was zero, then compares d4 with an indexed entry from a0, then branches if the last result was zero, then returns, then merges 2 into d2, then returns.
+- `compute_vector_product`: Calculates a vector product using multiplication and addition operations, then performs sign checks and comparisons before returning.
+- `process_table_entries`: Saves a word value to stack, reads table entries with indexed addressing, performs conditional checks on values, updates data structures through pointer arithmetic, and calls other routines for further processing.
+- `update_maximum_value`: Updates a maximum value in memory by performing division operations and comparing results with existing values.
+- `fill_structure_data`: Copies data from a lookup table to a structure, setting specific offsets with values from the table and negating certain values.
+- `initialize_structure_fields`: Initializes various fields in a structure by copying values from a lookup table and setting some to zero or negative values.
+- `setup_structure_values`: Sets up specific fields in a structure with values from registers, negates one value, and initializes several other fields to zero.
+- `perform_matrix_multiplication`: Executes a series of multiplication and addition operations on data from three pointers, storing results in a fourth pointer.
+- `transform_vector_coordinates`: Transforms vector coordinates using multiplication and addition operations, then stores the results in memory with specific offsets.
+- `calculate_transformed_values`: Calculates transformed values by performing multiplication and subtraction operations on data from two pointers, storing results in a third pointer.
+- `compute_coordinate_transform`: Computes coordinate transformations using multiplication and addition/subtraction operations, storing results in memory with specific offsets.
+- `frag_movem_move_rts`: Short code fragment that saves registers on the stack, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1) (4 times in a row), then copies the memory at a1 (advancing a1) to the memory at a1 (advancing a1), then restores saved registers from the stack, then returns.
+- `transform_coordinate_data`: Saves register contents to stack, loads multiple values from global memory locations, negates specific values, performs multiplication operations with pointers, and calls other routines to compute transformed coordinates.
+- `compute_transformed_values`: Saves register contents to stack, calculates a masked index value from global memory locations, performs arithmetic operations on values, and calls other routines to compute coordinate transformations with negated inputs.
+- `update_pair_values`: Loads two 16-bit values from memory locations, combines them with another value from the stack, calls a transformation routine, and stores the results back to memory.
+- `lookup_and_transform_values`: Performs a lookup operation on a table using a masked index, then calculates transformed values using multiplication and subtraction operations.
+- `compute_scaled_product`: Computes a scaled product of two signed 16-bit values and stores the result in a 32-bit register, then performs bit manipulation operations on the result.
+- `calculate_vector_magnitude`: Computes the magnitude of a vector using coordinate differences and performs division operations to scale the result.
+- `calculate_vector_components_2`: Performs multiplication and addition operations on coordinate values, applies conditional logic based on comparison results, and handles vector calculations with scaling and bounds checking.
 
 ### Midwinter (1990)(MicroProse)(Fr)[cr PDX].adf bytes 720896-726016 (code never loaded by a reference run)
 

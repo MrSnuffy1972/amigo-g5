@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1828480 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 54 raw-word lines |
-| Functions named and described | pass, 139 of 139 named (0 author symbols), 139 of 139 described (61 by rule, 75 by the local model) |
+| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 55 raw-word lines |
+| Functions named and described | pass, 145 of 145 named (0 author symbols), 145 of 145 described (63 by rule, 79 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2504 of 2504 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 2560 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4307 of 4307 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 2560 bytes, 4 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 4457 of 4457 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 22032 |
-| code | 24082 |
-| data | 1695944 |
+| code | 25082 |
+| data | 1694944 |
 | padding | 918 |
 | unused | 85504 |
 
@@ -31,13 +31,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Inferior (1996)(Ego Software)[cr ZNT](Disk 1 of 2).adf boot-block load | 1 | 116 | 2 |
 | logged disk load from Inferior (1996)(Ego Software)[cr ZNT](Disk 1 of 2).adf boot-block load | 1 | 616 | 64 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 747 | 14 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 775 | 29 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 783 | 31 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 35 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1915 | 24 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 86 | 4 |
-| Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 762880-763392 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 764416-765440 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 772096-773120 (code never loaded by a reference run) | 1 | 0 | 0 |
+| Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 762880-763392 (code never loaded by a reference run) | 1 | 42 | 1 |
+| Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 764416-765440 (code never loaded by a reference run) | 1 | 37 | 3 |
+| Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 772096-773120 (code never loaded by a reference run) | 1 | 160 | 0 |
 
 ## Cases handled
 
@@ -72,7 +72,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - inferior (1996)(ego software)[cr znt](disk 2 of 2)/Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf: blocks 1705-1705 (bytes 872960-873472) outside the filesystem hold data, not code (opcode density 0.008, entropy 3.73)
 - inferior (1996)(ego software)[cr znt](disk 2 of 2)/Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf: blocks 1709-1715 (bytes 875008-878592) outside the filesystem hold data, not code (opcode density 0.045, entropy 6.55)
 - inferior (1996)(ego software)[cr znt](disk 2 of 2)/Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf: blocks 1718-1759 (bytes 879616-901120) outside the filesystem hold data, not code (opcode density 0.002, entropy 3.08)
-- 3 never-loaded region(s), 2560 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 - 4 packed track region(s), 1520640 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -191,6 +190,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_block_data`: Copies 5 words from one memory location to two different locations, advancing pointers after each copy operation, and repeats this process 4 times.
 - `process_encoded_data`: Processes encoded data by reading word values, performing conditional operations based on specific word values, and copying data from a lookup table to output locations.
 - `initialize_table_values`: Initializes a table of 32 short integers with multiplication results of a counter value and a global variable, incrementing the counter by 2 each iteration.
+- `frag_lea_movea_bsr_bra`: Short code fragment that loads the address of a fixed memory address into a6, then copies a location in the code to a0, then calls clear_large_buffer, then calls copy_and_modify_values, then calls initialize_globals, then jumps to another point in the code.
 - `initialize_globals`: Initializes multiple global variables to zero or specific values, copies data between memory locations, and sets up various hardware register configurations.
 - `clear_memory_block`: Clears a memory block by writing zero values to 10 consecutive long words pointed to by a register, repeating this process 10 times.
 - `wait_vertical_sync`: Waits for vertical blanking periods by polling a hardware register until specific bits indicate the start and end of vertical blanking intervals.
@@ -200,6 +200,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `calculate_and_store_values`: Calculates and stores integer values in a table by adding an offset to data from another location, then storing the results with specific offsets applied.
 - `copy_and_modify_values`: Copies integer values from one memory location to another, applying specific offset calculations and storing modified results in a table with fixed increments.
 - `process_and_update_flags`: Initializes a memory area with zeros, compares values from memory locations, and updates flags in a table based on comparison results.
+- `update_and_decode`: Processes data by comparing values, updating counters, and calling a decoding routine.
 - `decode_and_update_data`: Decodes data by reading word values, performing arithmetic operations with lookup table values, and updating memory locations based on conditional checks and bit rotation.
 - `configure_audio_dma`: Configures audio DMA parameters for a sound channel by writing various register values including length, period, and volume, and manages a global counter that controls which channel is configured next.
 - `setup_audio_dma`: Configures audio DMA parameters for a sound channel by writing various register values including length, period, and volume.
@@ -248,3 +249,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `fill_table_entries`: Writes word values to two memory locations in a loop, incrementing a counter and pointer addresses each iteration.
 - `update_status_flags`: Waits for a specific bit in memory to become clear, then writes multiple word and long values to fixed offsets within a structure pointed to by a register.
 - `initialize_coprocessor`: Sets up coprocessor registers and enters an infinite loop that manages memory allocation and interrupt handling while continuously updating video register values.
+
+### Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 762880-763392 (code never loaded by a reference run)
+
+- `clear_memory_block_2`: Writes zero values to a series of memory locations pointed to by a register, using a loop that decrements a counter until it reaches zero.
+
+### Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 764416-765440 (code never loaded by a reference run)
+
+- `setup_audio_channel`: Configures audio hardware registers for a sound channel, sets up volume and period values, and calls another routine to handle audio data movement.
+- `tiny_move_rts`: Small routine of 2 instructions that copies 0 to (a0), then returns.
+- `configure_interrupts`: Reads values from a global memory location, performs bit manipulation on one of them, and writes several computed values to specific hardware registers related to interrupts.

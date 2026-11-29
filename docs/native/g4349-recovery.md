@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 42 of 42 named (0 author symbols), 42 of 42 described (9 by rule, 22 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 167 of 167 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 512 bytes, 3 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 687 of 687 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 690 of 690 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 9316 |
-| code | 2632 |
-| data | 626673 |
+| code | 2638 |
+| data | 626667 |
 | padding | 19 |
 | unused | 268800 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Maze, The (1990)(Ensignia).adf:bootblock | 1 | 7 | 1 |
 | logged disk load from Maze, The (1990)(Ensignia).adf boot-block load | 1 | 47 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 129 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 132 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 407 | 33 |
 | Maze, The (1990)(Ensignia).adf bytes 12288-12800 (code never loaded by a reference run) | 1 | 97 | 3 |
 
@@ -149,7 +149,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `shift_and_store`: Performs bit shifting operations on a value in a register, stores results to memory locations, and manages control flow based on shift outcomes.
+- `decode_bit_pattern`: Processes bit patterns from a data stream, performing shifts, stores, and conditional operations based on bit values.
 - `rotate_and_store`: Loads a long word from memory, rotates it right through carry, stores the lower byte to a global variable, and returns the rotated value with the most significant bit set.
 - `recursive_bit_shift_loop`: Performs bit shifting operations in a loop that decrements a counter, calls another routine when the shift result is zero, and continues until the counter reaches zero.
 - `initialize_graphics_system`: Initializes graphics hardware by setting up DMA channels, configuring interrupt enables, and copying data structures to specific memory locations.

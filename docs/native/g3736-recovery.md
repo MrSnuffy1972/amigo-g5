@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (921568 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 18 of 18 named (0 author symbols), 18 of 18 described (3 by rule, 11 by the local model) |
+| Functions named and described | pass, 22 of 22 named (0 author symbols), 22 of 22 described (3 by rule, 14 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2195 of 2195 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 327674 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3427 of 3427 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 327674 bytes, 5 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 6065 of 6065 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 232 |
-| code | 20372 |
-| data | 94827 |
+| code | 20374 |
+| data | 94825 |
 | padding | 761 |
 | unused | 805376 |
 
@@ -29,10 +29,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Full Speed (1990)(Software Agency)[cr FSN][t +1 FSN].adf:load | 2 | 119 | 3 |
 | Full Speed (1990)(Software Agency)[cr FSN][t +1 FSN].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 45 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 46 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2650 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 272 | 7 |
-| Full Speed (1990)(Software Agency)[cr FSN][t +1 FSN].adf:load#unpacked | 1 | 331 | 1 |
+| Full Speed (1990)(Software Agency)[cr FSN][t +1 FSN].adf:load#unpacked | 1 | 2968 | 5 |
 
 ## Cases handled
 
@@ -42,7 +42,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - full speed (1990)(software agency)[cr fsn][t +1 fsn]/Full Speed (1990)(Software Agency)[cr FSN][t +1 FSN].adf:load: crunched executable unpacked with ancient scan (Mega Cruncher 1.0 (xfd), 85380 -> 327674 bytes), 73 of 73 windows confirmed in reference RAM, loaded at an address: recovered as u5
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 jump target, 1 immediate+address
 - full speed (1990)(software agency)[cr fsn][t +1 fsn]/Full Speed (1990)(Software Agency)[cr FSN][t +1 FSN].adf:load: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
-- 1 never-loaded region(s), 327674 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -90,3 +89,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Full Speed (1990)(Software Agency)[cr FSN][t +1 FSN].adf:load#unpacked
 
 - `setup_display`: Initializes display parameters by configuring hardware registers such as bitplane modes, window boundaries, and copper list addresses.
+- `manage_audio_dma`: Manages audio DMA operations by incrementing a counter, checking against a limit, and calling routines to process audio commands for multiple audio channels based on conditional checks.
+- `process_audio_commands`: Processes audio command data by calculating values from a table, calling another routine in a loop, then performing several conditional updates to a value in a4 and modifying the CIAA_PRA register.
+- `update_dma_channels`: Updates DMA channel registers for audio playback by loading object data from memory tables, performing arithmetic operations to update rendering parameters, and writing updated values to DMA control registers.
+- `update_dma_and_render_object_2`: Loads object data from memory tables, performs arithmetic operations to update rendering parameters, and writes updated values to DMA control registers while managing conditional rendering states through multiple branches.

@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1010596 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 73 of 73 named (0 author symbols), 73 of 73 described (47 by rule, 24 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 392 of 392 (100.00%) |
+| Functions named and described | pass, 70 of 70 named (0 author symbols), 70 of 70 described (44 by rule, 24 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 474 of 474 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 15104 bytes, 1 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 738 of 738 instructions identical in start and length, 0 mismatches |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | game.slave | 1 | 210 | 13 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 424 | 38 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 424 | 35 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 35 | 19 |
 | Disk.1 bytes 19456-34560 (code never loaded by a reference run) | 1 | 45 | 1 |
 
@@ -39,7 +39,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - BlackLamp_v1.0_0826/BlackLamp_v1.0_0826.hdf: hard-disk image (AmigaDOS OFS, 1088 blocks): its filesystem parses and all 8 files in it are byte-identical to the extracted tree BlackLamp_v1.0_0826_hdf, which is recovered file by file; no block outside the filesystem holds data
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 17 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 244 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 326 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - BlackLamp_v1.0_0826/BlackLamp_v1.0_0826_hdf/BlackLamp/Disk.1: bytes 19456-34560 look like code no run loaded: recovered position-independently (load address unknown)
 - BlackLamp_v1.0_0826/BlackLamp_v1.0_0826_hdf/BlackLamp/Disk.1: 1 logged loads cover 15104 bytes of the image
@@ -94,12 +94,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_and_process`: Sets up initial values, calls several routines with different parameters, and updates a global counter based on comparisons between memory values and the counter.
 - `conditional_render_setup`: Configures rendering parameters based on bit tests of a value, calls initialization routines, and branches to different code paths depending on the results of those bit tests.
 - `render_condition_check`: Performs bit testing operations on a value, calls initialization routines, and conditionally jumps to different code sections based on the results of those tests.
-- `frag_lea_moveq_bsr_bra`: Short code fragment that loads the address of a fixed memory address into a0, then loads 36 into d2, then calls another routine, then jumps to another point in the code.
 - `setup_and_render`: Configures rendering parameters, calls initialization routines, and performs conditional jumps based on bit testing of a value before continuing execution.
-- `frag_lea_moveq_bsr_bra_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads 24 into d2, then calls another routine, then jumps to another point in the code.
 - `process_render_sequence`: Executes a sequence of rendering setup operations, calls multiple initialization routines, and then branches to the end of the routine.
 - `setup_and_jump_condition`: Configures rendering parameters, calls initialization routines, performs bit testing on a value, and conditionally jumps to different code sections based on those tests.
-- `frag_lea_moveq_bsr_bra_3`: Short code fragment that loads the address of a fixed memory address into a0, then loads 24 into d2, then calls another routine, then jumps to another point in the code.
 - `execute_render_sequence`: Executes a sequence of rendering setup operations, calls multiple initialization routines, and then branches to the end of the routine.
 - `frag_move_rts`: Short code fragment that copies 2 to a fixed memory address, then returns.
 - `frag_clr_rts`: Short code fragment that clears a fixed memory address, then returns.

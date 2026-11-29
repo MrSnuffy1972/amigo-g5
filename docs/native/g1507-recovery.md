@@ -8,17 +8,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (905440 top-level bytes in 18 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 7 raw-word lines |
-| Functions named and described | pass, 95 of 95 named (0 author symbols), 95 of 95 described (6 by rule, 26 by the local model) |
+| Functions named and described | pass, 94 of 94 named (0 author symbols), 94 of 94 described (6 by rule, 26 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 569 of 569 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 845248 bytes, 69 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3678 of 3679 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3670 of 3671 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 29301 |
-| code | 3080 |
+| asset | 29333 |
+| code | 3048 |
 | data | 823513 |
 | padding | 906 |
 | unused | 48640 |
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex].adf:bootblock | 1 | 21 | 1 |
 | logged disk load from Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex].adf boot-block load | 1 | 90 | 3 |
-| logged disk load from Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex].adf boot-block load | 1 | 132 | 3 |
+| logged disk load from Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex].adf boot-block load | 1 | 124 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 590 | 19 |
 | Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex].adf:blocks 11-235 (bytes 5632-120832)#unpacked (raw code file, load address unknown) | 1 | 841 | 25 |
 | Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex].adf:blocks 242-289 (bytes 123904-148480)#unpacked (raw code file, load address unknown) | 1 | 53 | 1 |
@@ -97,7 +97,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `select_half_or_input_word`: Returns half of a second word when a flag equals one, otherwise returns the input word unchanged.
 - `lookup_table_word_masked`: Looks up a word in a fixed table, indexed by twice a register value, and returns it ANDed with a second word.
-- `copy_boot_words_and_jump_variant`: Initializes both stacks, transfers 118 words from a2 through a3, and enters the copied code using an address relative to the destination.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

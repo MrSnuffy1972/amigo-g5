@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (906912 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 40 of 40 named (0 author symbols), 40 of 40 described (20 by rule, 13 by the local model) |
+| Functions named and described | pass, 77 of 77 named (0 author symbols), 77 of 77 described (40 by rule, 30 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 332 of 332 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 73834 bytes, 0 functions |
+| Recovered without load address (counted in proof 1, flagged) | 73834 bytes, 32 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 915 of 915 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -18,21 +18,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 15226 |
-| code | 3468 |
-| data | 884634 |
+| code | 3578 |
+| data | 884524 |
 | unused | 3584 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Indy Heat.adf:bootblock | 1 | 21 | 1 |
+| Indy Heat.adf:bootblock | 1 | 106 | 3 |
 | logged disk load from Indy Heat.adf boot-block load | 1 | 94 | 2 |
 | logged disk load from Indy Heat.adf boot-block load | 1 | 0 | 0 |
 | logged disk load from Indy Heat.adf boot-block load | 1 | 0 | 0 |
-| logged disk load from Indy Heat.adf boot-block load | 1 | 53 | 5 |
+| logged disk load from Indy Heat.adf boot-block load | 1 | 106 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 747 | 32 |
-| Indy Heat.adf:blocks 22-92 (bytes 11264-47616)#unpacked (raw code file, load address unknown) | 1 | 0 | 0 |
+| Indy Heat.adf:blocks 22-92 (bytes 11264-47616)#unpacked (raw code file, load address unknown) | 1 | 730 | 32 |
 
 ## Cases handled
 
@@ -58,7 +58,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Copy protection found
 
-- none found
+- `manage_dma_operations` (blocks 22-92 (bytes 11264-47616)#unpacked (raw code file, load address unknown)): Manages DMA operations by testing bits in hardware registers, calling multiple routines for data processing, and performing various arithmetic and memory operations. Kind: disk hardware check. Pass path: branch taken when ADKCON, DSKLEN, and DSKPTH values match expected hardware configuration.
+- `setup_disk_dma_parameters` (blocks 22-92 (bytes 11264-47616)#unpacked (raw code file, load address unknown)): Loads a hardware register address into a1, writes various values to offsets 36, 150, 158, 126, 32, and 156 of the register space, shifts d0 right by one bit, sets bit 15, and writes the result twice to offset 36 before returning. Kind: disk hardware sync/check. Pass path: branch taken when DSKSYNC check passes (bne.b an address or bne.b an address).
+- `frag_move_tst_rts` (blocks 22-92 (bytes 11264-47616)#unpacked (raw code file, load address unknown)): Short code fragment that copies 2 to a fixed memory address, then copies 16384 to a fixed memory address, then tests d0, then returns. Kind: disk hardware check. Pass path: rts instruction is executed, followed by moveq #an address, d2 and clr.w -an address(a3).
+- `frag_move_tst_bpl_moveq` (blocks 22-92 (bytes 11264-47616)#unpacked (raw code file, load address unknown)): Short code fragment that copies 1024 to a fixed memory address, then tests the memory at an offset from a3, then branches if the last result was not negative, then loads 255 into d1. Kind: disk hardware check. Pass path: branch taken when ADKCON register check passes.
+- `frag_move_addq_bclr_bset_rts` (blocks 22-92 (bytes 11264-47616)#unpacked (raw code file, load address unknown)): Short code fragment that copies d1 to a fixed memory address, then copies the memory at an offset from a3 to d0, then adds 3 to d0, then clears bit d0 of d1, then copies d1 to a fixed memory address, then sets bit d0 of d1, then copies d1 to a fixed memory address, then returns. Kind: disk hardware check. Pass path: branch taken when CIAB_PRB reading confirms valid disk hardware.
+- `frag_moveq_move_bclr_bsr_rts` (blocks 22-92 (bytes 11264-47616)#unpacked (raw code file, load address unknown)): Short code fragment that loads 255 into d1, then copies d1 to a fixed memory address, then clears bit 7 of d1, then calls another routine, then copies 200 to d0, then calls another routine, then returns. Kind: disk hardware check. Pass path: CIAB_PRB read value matches expected hardware signature.
+- `modify_cia_port_bits` (blocks 22-92 (bytes 11264-47616)#unpacked (raw code file, load address unknown)): Modifies bits in a CIA port register by clearing specific bits, writing the modified value to a memory location, setting a bit, and writing again. Kind: disk hardware check. Pass path: The check passes when CIAB_PRB reads expected hardware values, typically following the dbra/d2 loop path in sub_B540 or the subq.w/d2 path in sub_B4EC, where the code continues to load data rather than jumping to a sabotage routine.
+- `frag_bsr_move_rts` (blocks 22-92 (bytes 11264-47616)#unpacked (raw code file, load address unknown)): Short code fragment that calls another routine, then copies d0 to a fixed memory address, then returns. Kind: disk hardware check. Pass path: The check passes when CIAB_PRB reads expected hardware state, typically branching to load data or continue execution. Based on the call sites and the use of CIAB_PRB (which is a hardware register for Amiga's CIAB chip), this appears to be c.
+- `update_cia_port_bits` (blocks 22-92 (bytes 11264-47616)#unpacked (raw code file, load address unknown)): Saves registers d1 and d2 to stack, reads a byte from memory at offset a fixed address, sets bits 0-6, adds 3 to register d0, clears bit d0 of the read value, subtracts 3 from d0, uses d0 as an index into a table, tests bit 0 of the table value, and clears bit 2 of the original byte before returning. Kind: disk hardware check. Pass path: tst.b d1; bmi.b an address; bclr.b #an address, d0.
 
 ## Functions
 
@@ -66,6 +74,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Indy Heat.adf:bootblock
 
 - `initialize_dma_transfer`: Configures DMA transfer parameters through a series of memory writes to specific offsets, then invokes a library routine to execute the transfer before proceeding with additional setup operations.
+- `frag_move_eor_roxr_rts`: Short code fragment that copies the memory just below a0 (moving a0 down) to d0, then exclusive-ors d0 into d5, then copies 16 to the condition codes, then rotates d0 right through the extend flag by 1, then returns.
+- `process_data_block`: Processes a data block by decrementing a counter in register d1, clearing register d2, shifting register d0 right by one bit, and looping back if the result is not zero.
 
 ### logged disk load from Indy Heat.adf boot-block load
 
@@ -79,6 +89,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_movem_bsr_addq_dbra_rts`: Short code fragment that copies the memory at a1 (advancing a1) to d1, then saves registers on the stack, then calls another routine, then restores saved registers from the stack, then adds 1 to d0, then loops back while counting down d7, then returns.
 - `call_os_function`: Performs a library call through a function pointer located at offset 12 of the structure in a6, with an offset of -288 from that pointer.
 - `copy_and_process_data`: Copies 2048 bytes from a source address to memory location 4096, then processes a series of data structures by updating their fields and calling a library routine.
+- `frag_moveq_bra_2`: Short code fragment that loads 4 into d4, then loads 3 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_3`: Short code fragment that loads 3 into d4, then loads 2 into d0, then jumps to another point in the code.
+- `initialize_processing_loop`: Initializes processing loop variables by setting register d4 to 2 and register d0 to 1, then branches to a label.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -114,3 +127,38 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_neg_move_bra`: Short code fragment that negates d1, then copies d1 to the memory at an offset from a0, then jumps to another point in the code.
 - `frag_move_bra_2`: Short code fragment that copies d1 to the memory at an offset from a0, then jumps to another point in the code, then copies d1 to the memory at an offset from a0, then jumps to another point in the code, then copies d1 to the memory at an offset from a0, then jumps to another point in the code.
 - `update_entity_state_and_counters`: Iterates through a table to find a valid entry, updates a pointer and a counter in a structure, and performs several arithmetic operations on various counters and values within the same structure, including bitwise inversion and clamping values to a maximum of twelve or fifteen.
+
+### Indy Heat.adf:blocks 22-92 (bytes 11264-47616)#unpacked (raw code file, load address unknown)
+
+- `calculate_and_store_byte`: Calculates a value by adding 48 to register d0, subtracts register d2 from register d1, and branches based on the carry flag.
+- `manage_dma_operations`: Manages DMA operations by testing bits in hardware registers, calling multiple routines for data processing, and performing various arithmetic and memory operations.
+- `initialize_dma_parameters`: Sets up DMA transfer parameters by loading a hardware register address into a1, writing various values to specific offsets of the register space, and shifting d0.
+- `process_game_object`: Processes a game object by calculating offsets, performing bit tests, and calling routines to update object state or handle collisions.
+- `frag_move_sub_mulu_rts`: Short code fragment that copies d3 to d1, then subtracts the memory at an offset from a3 from d1, then copies 512 to d0, then multiplies d1 by d0 (unsigned), then returns.
+- `frag_move_bset_addq_rts`: Short code fragment that copies the memory at an offset from a3 to d0, then sets bit d3 of d0, then copies d0 to the memory at an offset from a3, then adds 1 to the memory at an offset from a3, then returns.
+- `frag_movea_moveq_lea_move_dbra_rts`: Short code fragment that copies a5 to a0, then loads 10 into d1, then loads 0 into d0, then loads the address of the memory at an offset from a0 into a0, then copies d0 to the memory at a0, then loops back while counting down d1, then returns.
+- `load_and_process_word_values`: Loads a memory address from a5 plus 8 into a0, calls another routine, copies the result to d0 and processes it through multiple register operations including masking, shifting, swapping, and comparisons before returning.
+- `frag_move_and_add_or_rts`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then copies the memory at a0 (advancing a0) to d1, then masks d0 with a location in the code, then masks d1 with a location in the code, then adds d0 to d0, then merges d1 into d0, then returns.
+- `frag_bsr_move_lea_cmp_rts`: Short code fragment that calls another routine, then copies d0 to the stack, then loads the address of the memory at an offset from a5 into a0, then calls another routine, then compares d0 with the top of the stack, then returns.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs two instructions (lea.l, moveq) and then falls through into the code that follows, with no return of its own.
+- `perform_data_xor_operation`: Saves register d2 to stack, shifts register d1 right by 2 bits, decrements d1, initializes d0 to zero, reads long words from memory pointed to by a0 and XORs them with d0, loops back if d1 is not zero, restores d2 from stack, performs AND operation with a constant, and returns.
+- `configure_dma_transfer`: Saves a2 to stack, writes 32 to a hardware register at offset 154, tests bit 5 of another hardware register at offset 29, increments a value at offset 6338 in memory, calls another routine, updates memory locations with calculated addresses, sets various DMA parameters, and returns.
+- `update_dma_transfer`: Configures DMA transfer settings by manipulating interrupt enable registers, calling other routines to process data, and updating memory locations with calculated values.
+- `frag_lea_bsr_move_clr_rts`: Short code fragment that loads the address of a fixed memory address into a2, then calls another routine, then copies 32832 to the memory at an offset from a2, then copies an address to the memory at an offset from a2, then copies a location in the code to the memory at an offset from a2, then clears the memory at an offset from a2 (3 times in a row), then returns.
+- `frag_move_lsr_bsr`: Short code fragment that copies d0 to the stack, then shifts d0 right by 1, then calls another routine, then copies the top of the stack to d0, then calls another routine.
+- `frag_move_btst_bne_bset_bra_bclr_rts`: Short code fragment that copies the memory at a0 to d0, then tests bit 0 of the memory at an offset from a0, then branches if the last result was not zero, then tests bit 6 of d0, then branches if the last result was not zero, then sets bit 7 of d0, then jumps to another point in the code, then clears bit 7 of d0, then copies d0 to the memory at a0, then returns.
+- `modify_and_store_data`: Performs bitwise operations on register d0 including AND with a constant, XOR with a modified value, adds the modified value to itself, shifts right by one bit, sets bit 31, and combines results through AND and OR operations.
+- `setup_disk_dma_parameters`: Loads a hardware register address into a1, writes various values to offsets 36, 150, 158, 126, 32, and 156 of the register space, shifts d0 right by one bit, sets bit 15, and writes the result twice to offset 36 before returning.
+- `frag_lea_move_bsr_btst_bne_moveq_bra`: Short code fragment that loads the address of a fixed memory address into a1, then copies 6000 to d0, then calls another routine, then tests bit 1 of the memory at an offset from a1, then branches if the last result was not zero, then calls another routine, then branches if the last result was not zero, then loads 255 into d0, then jumps to another point in the code, then loads 0 into d0.
+- `frag_move_tst_rts`: Short code fragment that copies 2 to a fixed memory address, then copies 16384 to a fixed memory address, then tests d0, then returns.
+- `frag_move_tst_bpl_moveq`: Short code fragment that copies 1024 to a fixed memory address, then tests the memory at an offset from a3, then branches if the last result was not negative, then loads 255 into d1.
+- `frag_move_addq_bclr_bset_rts`: Short code fragment that copies d1 to a fixed memory address, then copies the memory at an offset from a3 to d0, then adds 3 to d0, then clears bit d0 of d1, then copies d1 to a fixed memory address, then sets bit d0 of d1, then copies d1 to a fixed memory address, then returns.
+- `frag_moveq_move_bclr_bsr_rts`: Short code fragment that loads 255 into d1, then copies d1 to a fixed memory address, then clears bit 7 of d1, then calls another routine, then copies 200 to d0, then calls another routine, then returns.
+- `update_game_state_2`: Updates game state by performing arithmetic operations, calling other routines to modify input handling, and updating memory locations with calculated values.
+- `handle_input_events`: Handles input events by testing bits in a CIA register, calling another routine multiple times, and clearing specific memory locations based on loop iterations.
+- `modify_cia_port_bits`: Modifies bits in a CIA port register by clearing specific bits, writing the modified value to a memory location, setting a bit, and writing again.
+- `frag_bsr_move_rts`: Short code fragment that calls another routine, then copies d0 to a fixed memory address, then returns.
+- `update_cia_port_bits`: Saves registers d1 and d2 to stack, reads a byte from memory at offset a fixed address, sets bits 0-6, adds 3 to register d0, clears bit d0 of the read value, subtracts 3 from d0, uses d0 as an index into a table, tests bit 0 of the table value, and clears bit 2 of the original byte before returning.
+- `frag_bsr_btst_bne_subq_rts`: Short code fragment that calls another routine, then tests bit 0 of a fixed memory address, then branches if the last result was not zero, then subtracts 1 from d0, then branches if the last result was not zero, then returns.
+- `frag_btst_bne_subq_beq`: Short code fragment that tests bit 0 of a fixed memory address, then branches if the last result was not zero, then subtracts 1 from d0, then branches if the last result was zero.
+- `calculate_and_process_values`: Writes specific values to CIA registers at various addresses, performs arithmetic operations on registers d0, d1, d2, and d3, tests bits in register d0, compares values with register d0, performs shifts and additions, accesses a table using register d2 as index, and returns.

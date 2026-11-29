@@ -6,42 +6,42 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1802412 top-level bytes in 68 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (1802480 top-level bytes in 68 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 404 of 404 named (0 author symbols), 404 of 404 described (12 by rule, 68 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1346 of 1346 (100.00%) |
+| Functions named and described | pass, 423 of 423 named (0 author symbols), 423 of 423 described (26 by rule, 75 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1458 of 1458 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 327390 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 15956 of 15956 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 16535 of 16535 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 990634 |
-| code | 49652 |
-| data | 504184 |
-| padding | 18838 |
+| code | 51286 |
+| data | 502566 |
+| padding | 18890 |
 | unused | 239104 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Panza Kick Boxing (1990)(Futura)(Disk 1 of 2).adf:kick | 26 | 15803 | 395 |
+| Panza Kick Boxing (1990)(Futura)(Disk 1 of 2).adf:kick | 26 | 16377 | 414 |
 | Panza Kick Boxing (1990)(Futura)(Disk 1 of 2).adf:paradox | 2 | 83 | 3 |
 | Panza Kick Boxing (1990)(Futura)(Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
 | Panza Kick Boxing (1990)(Futura)(Disk 2 of 2).adf:bootblock | 1 | 37 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
 | tout.bin (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
 - 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- 7 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 0 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
+- runtime segment an address (play-lgpc01): 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - panza kick boxing (1990)(futura)(disk 1 of 2)/Panza Kick Boxing (1990)(Futura)(Disk 1 of 2).adf:paradox: ByteKiller 1.3 (xfd) stream found by ancient scan (16936 -> 57344 bytes) but only 0 of 13 sampled windows are in reference RAM: not used
 - panza kick boxing (1990)(futura)(disk 1 of 2)/Panza Kick Boxing (1990)(Futura)(Disk 1 of 2).adf:GRAPH/tout.bin: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - panza kick boxing (1990)(futura)(disk 1 of 2)/Panza Kick Boxing (1990)(Futura)(Disk 1 of 2).adf: blocks 1737-1738 (bytes 889344-890368) outside the filesystem hold data, not code (opcode density 0.021, entropy 4.28)
@@ -63,18 +63,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Panza Kick Boxing (1990)(Futura)(Disk 1 of 2).adf:kick
 
 - `open_dos_and_init_game_state`: Saves registers, clears a block of game state, opens dos.library, reads the current directory and CLI, loads the game data file, then calls two setup routines and returns zero.
-- `shutdown_game_and_close_dos`: Calls an optional cleanup callback, frees game resources, closes the dos.library, replies pending messages, forbids and exits interrupts, then restores registers and returns.
+- `shutdown_close_library_and_exit_interrupt`: Calls an optional cleanup pointer, forbids and closes the dos library, replies any pending message, exits the interrupt handler, restores the saved stack frame and registers, and returns.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
-- `bounded_string_append`: Appends the second string to the end of the first string, copying at most the given maximum number of characters and null-terminating the result, returning the first string pointer.
-- `lookup_and_call_node_method`: Saves d4-d7/a3, looks up a node from the first argument, then calls a method with the node's field and two more arguments, returning minus one on lookup failure or when the global flag at offset 216 of a4 is set.
-- `walk_list_flush_pending_ranges`: Walks the linked list at offset 4 of a4, and for each node with bit 2 clear, bit 1 set and a nonzero size, calls the flush routine with its fields, then calls the final routine with the argument.
+- `append_bounded_string`: Appends up to a limit of characters from a source string to the end of a destination string, writes a terminating zero, and returns the destination.
+- `open_file_and_append_data`: Saves registers, opens the named file via a helper, then writes the given buffer and length through another helper, returning minus one on failure or if the global error flag at offset 216 of a4 is set.
+- `flush_pending_buffers_in_list`: Walks the linked list at offset 4 of a4, and for each node whose flags at offset 27 have bit 1 set but bit 2 clear and whose length differs from its position, writes the pending bytes, then flushes the passed buffer.
 - `write_buffer_via_dos_and_record_error`: Optionally calls a setup routine, clears the error slot at offset 216 of a4, writes the buffer through the dos library Write vector, and on failure stores IoErr and sets the status at offset 588 to 5.
 - `seek_file_with_mode_and_offset`: Saves d2-d7, reads three stack arguments, optionally calls a helper, clears offset 216(a4), then calls dos.Seek via library offset -66 with mode and offset, storing the result and error code.
 - `close_file_handle_and_return_zero`: Saves d7, loads the file handle from the stack, optionally calls a helper, then calls dos.Close through library offset -36 and returns zero in d0.
-- `multiply_32bit_unsigned_words`: Multiplies the 32-bit values in d0 and d1 using partial 16-bit products, combining high and low halves into a full 32-bit result in d0, preserving d2 and d3.
+- `compute_fixed_point_product`: The routine takes two 32-bit fixed-point values from registers and returns their product as a 32-bit fixed-point value.
 - `signed_32bit_divide_with_sign_fixup`: Takes signed 32-bit dividend in d0 and divisor in d1, negates operands to make them positive, calls the unsigned divide routine, then negates the quotient and remainder according to the original signs.
-- `unsigned_32bit_divide_quotient_remainder`: Divides unsigned 32-bit d0 by d1 using shift-and-subtract normalization, returns quotient in d0 and remainder in d1, saving and restoring d2 and d3 on the stack.
+- `normalize_fixed_point_divide`: The routine divides a 32-bit dividend in d0 by a 32-bit divisor in d1 using a normalized fixed-point method.
 - `lookup_indexed_entry_pointer`: Reads an index from the stack, clears the error field at offset 216 of a4, validates it against the count at a4 and the table at offset 268, returning the entry pointer in d0 or setting error 9 and returning zero.
 - `free_command_list_nodes`: Walks the linked list at offset 596 of the a4 base, freeing each node's payload via exec FreeMem, then clears the list head and the count at offset 600.
 - `lookup_and_run_command_entry`: Looks up a command record from the first argument, optionally sends a reset message, then invokes the record's handler with the other two arguments and returns its result or minus one.
@@ -82,14 +82,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_d0_to_d5`: Copies the longword in d0 into d5, then falls through into the following routine.
 - `jump_to_fixed_address`: Jumps unconditionally to the fixed absolute address, transferring execution to the code located there.
 - `call_library_offset_348`: Saves d2-d3 and a2-a3/a6, loads a6 and argument registers a0-a3 and d0-d3 from the stack, calls library offset -348, restores registers and returns.
-- `flush_active_entries_reverse`: Saves d5-d7, walks the active entry table at offset 268 of a4 backwards, calls the release routine for each flagged entry, then calls the final cleanup routine with the argument from the stack.
+- `release_objects_above_index`: Saves d5-d7, reads a start index from the stack, then walks object slots downward in the a4 table, calling the release routine for each live non-flagged entry, and finally calls the cleanup routine with the saved argument.
 - `clamp_d7_to_seventy_nine`: Builds a stack frame, saves registers, reads a byte from the pointer at offset 264 of a4 into d7, clamps it to at most 79, and sets a1 to a local buffer before branching on.
 - `copy_name_and_write_break_message`: Copies d0 bytes from a0 to a1, terminates the local buffer, finds the current task, and writes the break message and a newline to the dos output using the task's output stream.
 - `open_intuition_library_store_result`: Loads the exec library base into a6, opens intuition.library via jsr into exec, stores the handle at offset -102 in a5, and returns -1 if opening failed.
 - `setup_ports_and_call_three_arg_helper`: Stores a pointer to a5-relative buffer at a4 offset 144, pushes several arguments and the stored handle, calls the helper at 0774, then returns 0 on success or -1 otherwise.
 - `return_zero_restore_registers`: Sets d0 to zero as the return value, restores d2-d3, d6-d7 and a6 from the stack, releases the a5 frame and returns to the caller.
-- `poll_signal_and_clear_callback`: Saves d7, calls exec SetSignal with mask 12288, and if those signals are set and the callback pointer at offset 240 of a4 is non-null, calls it; on zero result clears that pointer and calls the cleanup routine with 20.
-- `call_poll_signal_and_clear_callback`: Call stub: calls poll_signal_and_clear_callback, then returns to its own caller.
+- `poll_signal_and_run_pending_callback`: Calls exec SetSignal for signal mask 12288, tests the returned bits and a callback pointer at offset 240 of a4, invokes it, clears it on success and calls a cleanup routine with argument 20.
+- `call_poll_signal_and_clear_callback`: Call stub: calls poll_signal_and_run_pending_callback, then returns to its own caller.
 - `return_1980_and_clear_306`: Executes nops, loads 6528 into d0 as the return value, clears the longword at absolute address 306 and returns to the caller.
 - `set_frame_delay`: Sets a word value to 1 in a global variable and then branches to another routine without returning.
 - `fill_buffer_and_read_position`: Writes a sequence of bytes with the value 255 to memory, saves registers, calls another routine to read a beam position, and stores the result in a global variable.
@@ -117,7 +117,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `track_joystick_direction_changes`: Reads both joystick direction ports, masks the direction bits, folds in the fire button from CIAA, and increments a change counter whenever the combined value differs from the stored previous value.
 - `reset_counter_if_below_threshold`: Loads the longword at offset 4 of the stack into d0, compares it with the global counter at address 3008, and clears that counter to zero if d0 is not greater.
 - `increment_counter_and_scan_keyboard`: Increments the longword at 3120, reads the complemented and rotated CIAA serial register into d0, and sets a byte in the table at 1312 indexed by d0, returning zero.
-- `clear_keyboard_table_entry`: Masks d0 with 127, clears the byte in the table pointed to by a0 at that index, sets d0 to zero and returns.
 - `test_byte_in_table_at_offset_d0`: Loads the address of a table into a0, sign-extends the low word of d0, tests the byte at that offset and returns the flags.
 - `dispatch_sound_command_with_retry`: Reads a command byte from the stack, stores it in globals, calls the sound setup, then loops calling the test and play routines until the byte is accepted.
 - `read_joystick_buttons_and_directions`: Reads CIA-A port A and joystick port data, builds a button and direction bitmask in d1, optionally merges it with the low byte of d0, and returns the result in d0.
@@ -125,6 +124,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `find_first_active_keyboard_entry`: Scans a keyboard state table and a character table from index one to seventy, returning the first non-space character whose state byte is set, or zero if none is found.
 - `load_animation_frame_sequence`: Stores the frame index in a global, reads a pointer table entry, writes 16 doubled words into a display buffer, then fills copper list entries with frame offsets until the total reaches 250, ending with a terminator and setting a flag.
 - `stop_animation_and_return_index`: Writes -1 to the word pointed to by the global at 607e, reads the current frame index from the global at bbc, sets that global to -1 and returns the old index in d0.
+- `frag_cmpi_bne_rts`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was not zero, then returns.
+- `frag_cmpi_bne_rts_2`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was not zero, then compares a fixed memory address with 0, then branches if the last result was not zero, then returns.
 - `dispatch_kick_frame_with_argument`: Loads the caller's first stack argument into d0, calls the routine at 9e4, then branches to the routine at a2c.
 - `wait_for_stable_vposr_beam_value`: Pushes d0-d2, polls the VPOSR beam counter 2000 times keeping the largest masked vertical position in d1, and if it stays below the threshold writes two words to memory before restoring registers and returning.
 - `disable_all_dma_channels`: Writes the value 15 to the DMACON register, clearing the bit 15 enable flag so all DMA channels are turned off, then returns.
@@ -171,18 +172,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `run_six_stage_frame_update`: Saves all registers on the stack, calls six unnamed subroutines in sequence, then restores all registers and returns to the caller.
 - `load_fighter_state_from_a1`: Reads flags and fields from the structure pointed to by a1, stores them into global state words, copies four longs to a buffer and sets a pointer, then returns.
 - `build_sprite_pointer_table`: When the flag word is set, adjusts d0 and d1 by screen offsets and fills a table of sprite pointers with stride and terminator values.
-- `expand_16_byte_tile_column_to_bitmap`: Reads sixteen bytes from (a5), maps each through the table at a4 to a byte, stores them backwards below a3, advances a5 by three, adds d7 to a3 and repeats for d2 and d4 counts.
+- `expand_16_bytes_through_lookup_table`: Reads 16 bytes from (a5), translates each through the table at a4, writes them backwards from a3, then advances a5 by three and a3 by d7, looping via d2 and d4.
 - `blit_two_playfield_bitmap_strips`: Computes a blit size from two globals, waits for the blitter, then programs blitter pointers, modulo, control and size registers to copy two bitmap strips from a0 into the display.
 - `clip_and_scroll_playfield_window`: Compares d0 and d1 against the playfield bounds, adjusts the scroll offsets and window sizes in globals, updates the fine scroll tables and returns early when the shift exceeds the visible width.
-- `compute_blit_offsets_and_pitch`: Reads two globals, combines them into a blit source offset stored to memory, then derives destination offset from d0 and d1 and returns a negative doubled pitch in d3.
+- `compute_tilemap_row_and_blit_offsets`: Builds a row offset from the playfield scroll values into memory, derives d0 and d1 from the input coordinates, and returns the computed blit modulo in d3.
 - `blit_playfield_with_copper_lists`: Reorders four source longs into a buffer based on a mode global, runs the blitter wait, programs blitter pointers, modulos, control and size registers, and loops four times writing copper list entries before restoring DMA.
 - `wait_blitter_busy_clear`: Executes two nops, then polls bit 6 of the DMACONR register until the blitter busy flag clears, with two more nops before returning.
 - `reset_ring_bounds_and_call_setup`: Saves all registers, calls the setup routine, then writes zero to two longword globals and sets two more globals to 319 and 199 before restoring registers and returning.
-- `fill_bit_reversed_byte_table`: Writes 256 bytes to a table, each byte being the bit-reversed value of its index, using shift and rotate instructions on d1 and d2, then returns.
+- `fill_bit_reverse_table`: Builds a 256-byte table at the data address in a0, storing the bit-reversed value of each byte index from zero through 255, then returns.
 - `store_caller_return_address_global`: Copies the longword return address at offset four from the stack pointer into the global at 1d52, then falls through to the following code.
 - `blit_sprite_frames_to_bitplanes`: Walks the sprite list, reads frame dimensions and pixel data, copies rows into the a5 buffer, sets up blitter registers and queues a blit for each visible sprite.
-- `expand_rle_byte_run_to_buffer`: Reads run-length encoded bytes from a4, writes zeros or repeated bytes to a5, decrements d3 per output byte and returns when the count is exhausted.
-- `decode_bitmask_rows_to_buffer`: Uses a bitmask byte from a4 to select source bytes from a6 or zeros, writing one byte per bit to a5 while decrementing d3 until the row count ends.
+- `rle_decode_sprite_rows`: Decodes run-length encoded bytes from a4 into a5 using d6 and d7 as repeat markers, writing zero pairs or literal bytes until d3 pixels are produced.
+- `unpack_bits_to_bytes_with_offset_table`: Reads a bit mask byte from (a4), and for each set bit copies a byte from a table at a4 plus the offset in d7 to (a5), otherwise writes zero, repeating d3+1 times.
 - `relocate_pointer_list_by_base`: Walks a null-terminated list of offsets, converts each entry to an absolute pointer by adding the base and 2048, then patches four following longwords with the same base offset.
 - `run_frame_update_sequence`: Saves all registers, calls eight subroutines in order, XORs two global longwords into a third, then calls two more subroutines before restoring registers and returning.
 - `call_forbid`: Library stub: loads its arguments and the exec library base, calls Forbid and returns its result to the caller.
@@ -221,7 +222,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `wait_fire_button_then_open_files`: Writes a color value to COLOR00, polls the CIAA fire button bit until released, then calls dos.Open twice and dos.Write using the caller's argument block.
 - `seed_random_from_vposr_and_advance`: If the stored seed is zero, builds it from two reads of the VPOSR hardware register, then mixes the seed with a constant via a called routine, increments it, stores it back and returns bits 8 to 31 in d0.
 - `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (moveq) and then falls through into the code that follows, with no return of its own.
-- `signed_32bit_multiply_via_16bit_parts`: Multiplies two signed long arguments from the stack by taking absolute values, combining 16-bit partial products with mulu, and negating the result in d0 when the signs differed.
+- `compute_fixed_point_product_2`: The routine takes two signed parameters, makes them positive and tracks sign, multiplies their low 16 bits, builds a 32-bit fixed-point result from the product and cross terms, and returns the value negated if the sign flag is set.
 - `install_vertical_blank_interrupt_server`: Loads exec base from address 4, fills the interrupt server node at the stored pointer with data pointer, priority 32, type 3 and code pointer, then calls AddIntServer with interrupt number 4.
 - `poll_two_joystick_ports_for_changes`: Reads JOY0DAT and JOY1DAT masked to bits 0-1 and 8-9, folds in fire button bits from CIAA_PRA, and increments change counters when either port value differs from its stored previous value.
 - `repeat_call_with_constant_37`: Saves d6 and d7, reads a word argument from the stack into d7, then calls the routine at the fixed address with argument 37 that many times before restoring registers and returning.
@@ -286,6 +287,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_handler_address_and_branch`: Loads the address 422 bytes past the program counter into a2 and branches unconditionally to the code at offset 908 from this routine.
 - `add_byte_to_d2_and_branch`: Reads a byte from the address in a3, increments a3, sign-extends it to a word and adds it to d2 before branching to another routine.
 - `set_screen_dimensions_and_call_init`: Loads two arguments from the stack, shifts the second left by three, saves all registers, stores both words to global memory, then calls the setup routine and restores registers.
+- `store_audio_byte_pair`: Writes a byte from the stack to a global memory location at offset 1280, then calls two routines that read and write byte pairs from tables, and finally stores the current stack frame pointer to a global variable at offset 2100.
 - `write_byte_to_audio_register_pair`: Loads a byte argument from the stack, saves all registers, points a3 at the audio register base, writes the byte to offset one and then to offset zero, calling a subroutine between the writes.
 - `write_two_bytes_to_audio_port`: Reads two longwords from the caller stack, saves all registers, then writes the low bytes of each to the audio hardware at offset 2048 and 2049 before branching onward.
 - `read_indexed_byte_pair_from_table`: Points a0 at the table base, reads the word count at 2114, and if nonzero decrements it, doubles it, and returns the two bytes at that index in d1 and d0.
@@ -344,7 +346,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `apply_fighter_style_and_moves`: Copies a fighter's style bytes and move list into its table entry, then sets the current move and merges bit flags into the fighter's state while calling update routines.
 - `fighter_select_menu_loop`: Runs the fighter selection screen: loads the menu picture, draws two fighter portraits, polls input to move the cursor and confirm, and dispatches the chosen fighter.
-- `set_byte_to_minus_six`: Loads an immediate byte value of 1 into a register and stores it at an address calculated by subtracting six from another register's value, then branches to a different location in the code.
+- `frag_moveq_move_clr_bsr_addq_bra`: Short code fragment that loads 0 into d0, then copies d4 to d0, then copies d0 to the stack, then clears the stack, then calls initialize_fighter_selection, then adds 8 to a7, then jumps to another point in the code.
+- `frag_moveq_move_pea_bsr_addq_bra`: Short code fragment that loads 0 into d0, then copies d4 to d0, then copies d0 to the stack, then pushes the address of a fixed memory address onto the stack, then calls initialize_fighter_selection, then adds 8 to a7, then jumps to another point in the code.
+- `frag_clr_bsr_addq_move_bra`: Short code fragment that clears the stack, then calls initialize_fighter_selection, then adds 4 to a7, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_pea_bsr_addq_move_bra`: Short code fragment that pushes the address of a fixed memory address onto the stack, then calls initialize_fighter_selection, then adds 4 to a7, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `initialize_fighter_display`: Initializes fighter display data and draws initial stats panels before starting the main loop.
+- `frag_moveq_move_clr_bsr_lea_bra`: Short code fragment that loads 1 into d0, then copies d0 to the stack (2 times in a row), then clears the stack, then calls initialize_fighter_selection, then loads the address of the memory at an offset from a7 into a7, then jumps to another point in the code.
+- `frag_bsr_move_bra`: Short code fragment that calls initialize_fighter_selection, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_moveq_move_bsr_lea_bra`: Short code fragment that loads 1 into d0, then copies d0 to the stack (3 times in a row), then calls initialize_fighter_selection, then loads the address of the memory at an offset from a7 into a7, then jumps to another point in the code.
+- `frag_moveq_move_bra`: Short code fragment that loads 1 into d0, then copies d0 to a fixed memory address, then copies d0 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_jsr_move_bra`: Short code fragment that calls init_two_player_input_and_rounds, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
 - `setup_and_dispatch_effect`: Calls a routine with a word offset, clears a long integer on the stack, makes a far jump to an address, adjusts the stack pointer by four, stores the value one into a byte at offset negative six of register a5, and then branches unconditionally to another location.
 - `calculate_and_store_difference`: Subtracts two values from global memory locations, stores the result in multiple registers, and performs conditional branching based on whether the result is greater than or equal to zero.
 - `initialize_fighter_selection`: Initializes fighter selection graphics and palette, then draws a letter at a grid position before polling for input.
@@ -388,7 +399,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_fighter_selection_2`: Updates a global counter based on input state and manages display columns, incrementing the counter and handling input processing.
 - `update_fighter_selection`: Updates fighter selection based on input state and manages display columns, incrementing a global counter and handling input processing.
 - `update_input_state`: Increments a counter in a global variable and processes input states based on the counter's value, updating display columns and handling input commands.
-- `clear_stack_and_call`: Clears a global variable, prepares two bytes for audio output, and calls a routine to process sound commands and update display columns.
+- `frag_moveq_bra`: Short code fragment that loads 1 into d6, then jumps to another point in the code.
+- `frag_moveq_move_bsr_pea_clr_lea_bra`: Short code fragment that loads 0 into d0, then copies d0 to the stack (3 times in a row), then calls draw_fighter_stats_panel, then pushes the address of a fixed memory address onto the stack, then clears the stack, then calls update_boxer_state, then loads the address of the memory at an offset from a7 into a7, then jumps to another point in the code.
+- `update_boxing_display_2`: Reads a value from a global variable, uses it as an index into a table, and writes four bytes from the table to specific memory locations.
+- `decrement_counter`: Decrements a byte value in a global variable when a specific bit in another variable is set, then performs boundary checks on the variable's value.
+- `update_boxing_display`: Reads a value from a global variable, uses it as an index into a table, and writes four bytes from the table to specific memory locations.
+- `clear_and_init`: Initializes a local variable to zero and sets up parameters for a subsequent call, then clears the stack frame before branching to another routine.
+- `update_boxer_state_3`: Updates a boxer state counter by decrementing or incrementing it based on sound command bits, then masks playfield columns using values from a table indexed by the counter.
+- `update_boxer_state_2`: Updates the boxer state by decrementing a counter, masking playfield columns, and handling sound commands based on global variable values.
+- `update_joystick_selection`: Updates joystick selection state based on sound handling results and performs grid editing with fixed-point arithmetic, while managing audio output and display updates.
 - `process_fighter_selection`: Processes fighter selection by reading a byte from a global offset, applying fighter style and moves, drawing stats panels, and updating display based on the selected fighter index.
 - `update_sound_and_display`: Processes sound commands and updates display columns based on a global index, handling input states and adjusting the index accordingly before returning.
 - `init_two_player_input_and_rounds`: Calls setup routines, checks two global flags, then loops twice over two player slots filling empty entries via a helper and adjusting per-player bytes before returning.
@@ -460,7 +479,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Panza Kick Boxing (1990)(Futura)(Disk 1 of 2).adf:paradox
 
-- `decompress_packed_graphics_to_chip_ram`: Reads a packed stream from a table in program memory, decodes it with bit and run-length codes into chip memory at the start of the custom chip area, flashes the colour register during the copy and jumps to the destination when finished.
+- `intro_bytekiller_depack`: Cracktro start: ByteKiller depacker that decodes the packed stream after it backwards into 50000 hex onwards, showing progress on COLOR00, checks the checksum and jumps to the unpacked cracktro at 50000 hex.
 - `fetch_next_packed_longword_bit`: Pops the previous longword from the source pointer, folds it into the running checksum in d5, shifts it right through the extend flag and returns the next packed bit in d0.
 - `extract_multiple_packed_bits`: Repeats the packed-bit fetch d1 times, shifting each bit into d2, refilling d0 from the source pointer whenever it empties, and returns the collected bits in d2.
 
@@ -475,12 +494,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_words_between_a0_and_a1`: Clears a global, calls several subroutines, then copies a count of words from the area pointed to by a0 into the area pointed to by a1, decrementing the count until it reaches minus one.
+- `copy_byte_array`: Copies a block of memory by iterating through arrays and writing values from one location to another, with a loop that continues until a counter reaches -1, and performs multiple function calls before the copy operation.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+- `copy_memory_block`: Copies a block of memory from the address in a0 to the address in a1 one longword at a time, using a dbra loop counter, and returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `check_interrupt_status`: Reads values from two hardware registers, performs a bitwise AND operation on them, checks if bit 4 is set, and if so, jumps to a routine located at address a fixed address.
+- `frag_move_and_btst_beq_movea_jmp_rts`: Short code fragment that copies a fixed memory address to d1, then masks d1 with a fixed memory address, then tests bit 4 of d1, then branches if the last result was zero, then copies an address to a5, then jumps to the address in a5, then returns.

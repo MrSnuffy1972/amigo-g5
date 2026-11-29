@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 232 |
-| code | 9376 |
-| data | 112803 |
+| code | 9570 |
+| data | 112609 |
 | padding | 3173 |
 | unused | 775680 |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | SetMap | 3 | 223 | 6 |
-| type | 2 | 117 | 2 |
+| type | 2 | 188 | 2 |
 | cls | 2 | 20 | 1 |
 | border | 3 | 1800 | 114 |
 | DISK-VALIDATOR | 1 | 386 | 1 |

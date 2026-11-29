@@ -8,26 +8,26 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 161 of 161 named (52 author symbols), 161 of 161 described (57 by rule, 85 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 888 of 888 (100.00%) |
+| Functions named and described | pass, 162 of 162 named (52 author symbols), 162 of 162 described (58 by rule, 85 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 916 of 916 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9689 of 9689 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9701 of 9701 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 9035 |
-| code | 29298 |
-| data | 46393 |
-| padding | 2314 |
+| code | 29504 |
+| data | 46185 |
+| padding | 2316 |
 | unused | 814080 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Circuit War (1989)(R. Reed).adf:CircuitWar | 2 | 9669 | 159 |
+| Circuit War (1989)(R. Reed).adf:CircuitWar | 2 | 9742 | 160 |
 | 8 | 1 | 2 | 1 |
 | Circuit War (1989)(R. Reed).adf:bootblock | 1 | 18 | 1 |
 
@@ -122,6 +122,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_indirect_table_entry`: Calls one function through a pointer read from a global variable at offset -348 and returns, with no other operations.
 - `validate_and_link_node`: Checks if a value is valid and within bounds, then links a node to a list when conditions are met, otherwise sets a global variable to 9.
 - `handle_object_collision`: Processes object collision detection by comparing coordinates, calculates differences, and calls another routine with computed values when conditions are met.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs two instructions (ori.l, moveq) and then falls through into the code that follows, with no return of its own.
 - `check_and_forward_call`: Calls a routine with the first argument, and if the result is non-zero calls a second routine using a field of that result with the other two arguments.
 - `allocate_memory_block`: Allocates a memory block of specified size plus twelve bytes, stores the block pointer in a global variable, and calls another routine with specific parameters.
 - `update_linked_list_entry`: Updates a linked list entry by setting its data pointer, calls another routine with specific parameters, and updates a global pointer if needed.

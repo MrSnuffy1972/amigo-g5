@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (912464 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 9 of 9 named (0 author symbols), 9 of 9 described (1 by rule, 8 by the local model) |
+| Functions named and described | pass, 34 of 34 named (0 author symbols), 34 of 34 described (14 by rule, 20 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2 of 2 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 286 of 286 instructions identical in start and length, 0 mismatches |
@@ -17,9 +17,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | class | bytes |
 |---|---|
-| asset | 7220 |
-| code | 882 |
-| data | 900778 |
+| asset | 5879 |
+| code | 2262 |
+| data | 900739 |
 | unused | 3584 |
 
 ## Code units
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf:bootblock | 1 | 32 | 1 |
 | logged disk load from Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf boot-block load | 1 | 124 | 2 |
-| logged disk load from Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf boot-block load | 1 | 126 | 5 |
+| logged disk load from Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf boot-block load | 1 | 543 | 30 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 
 ## Cases handled
@@ -47,7 +47,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Copy protection found
 
-- none found
+- `setup_dma_registers` (Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf boot-block load +an address to an address (5632 bytes)): Initializes several hardware registers related to DMA and disk operations with specific values, including enabling DMA channels and setting up disk transfer parameters. Kind: disk hardware check. Pass path: branch taken when bne.b an address is not taken (i.e., when the result of bsr.w an address is zero).
+- `check_disk_status` (Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf boot-block load +an address to an address (5632 bytes)): Tests a specific bit in a hardware register and performs conditional operations based on the result, updating status flags and returning different values accordingly. Kind: disk hardware check. Pass path: branch taken at an address (after bne.b).
+- `frag_move_tst_bpl_moveq` (Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf boot-block load +an address to an address (5632 bytes)): Short code fragment that copies 1024 to a fixed memory address, then tests the memory at an offset from a6, then branches if the last result was not negative, then loads 255 into d1. Kind: disk hardware check. Pass path: beq.b an address (branch taken when check passes).
+- `frag_move_addq_bclr_bset_rts` (Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf boot-block load +an address to an address (5632 bytes)): Short code fragment that copies d1 to a fixed memory address, then copies the memory at an offset from a6 to d0, then adds 3 to d0, then clears bit d0 of d1, then copies d1 to a fixed memory address, then sets bit d0 of d1, then copies d1 to a fixed memory address, then returns. Kind: disk hardware check. Pass path: The routine checks CIAB_PRB (disk hardware register) to verify specific hardware conditions, likely a manual/code-wheel or colour-card lookup check. When the check passes, execution continues normally through the bra.w an address instruction whic.
+- `frag_moveq_move_bclr_bsr_bra` (Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf boot-block load +an address to an address (5632 bytes)): Short code fragment that loads 255 into d1, then copies d1 to a fixed memory address, then clears bit 7 of d1, then calls another routine, then copies 200 to d0, then jumps to another point in the code. Kind: disk hardware check. Pass path: branch taken when CIAB_PRB reading confirms expected disk hardware signature.
+- `clear_input_bits` (Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf boot-block load +an address to an address (5632 bytes)): Clears specific bits in a memory location through a series of bit clearing operations, then sets certain bits before storing the final value back to memory. Kind: disk hardware check. Pass path: branch taken when CIAB_PRB reading confirms valid disk hardware.
+- `frag_bsr_move_rts` (Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf boot-block load +an address to an address (5632 bytes)): Short code fragment that calls another routine, then copies d0 to a fixed memory address, then returns. Kind: disk hardware check. Pass path: The routine checks CIAB_PRB (disk hardware register) to verify proper disk drive operation or hardware state. When the check passes, execution continues normally through the 'lea.l an address(pc), a0' instruction in the first call site, indicatin.
+- `update_input_flags` (Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf boot-block load +an address to an address (5632 bytes)): Modifies bits in a memory location based on calculated offsets and conditions, then performs additional bit testing and clearing operations before returning. Kind: disk hardware check. Pass path: tst.b d1; bmi.b an address; bclr.b #an address, d0 (branch taken when check passes).
 
 ## Functions
 
@@ -64,6 +71,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### logged disk load from Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf boot-block load
 
 - `initialize_hardware_and_copy_data`: Sets specific values in hardware registers for color and DMA, then copies a block of data from one memory location to another using a loop.
+- `calculate_position_offset`: Processes input parameters to compute position offsets and coordinate adjustments, performs division and comparison operations, updates memory locations with calculated values, and calls another routine to handle collision detection based on the computed results.
+- `initialize_dma_buffer`: Sets up a DMA buffer area by clearing multiple word-sized memory locations, loading specific values into the buffer, and performing several arithmetic operations on coordinates before calling other routines to process game state.
+- `process_game_loop`: Executes a loop that calls several other routines, performs comparisons between values, and updates counters in memory locations based on conditional branches.
+- `handle_collision_detection`: Performs collision detection calculations using multiple memory locations and registers, with conditional branches based on comparison results and bit testing operations.
+- `frag_move_sub_mulu_rts`: Short code fragment that copies d3 to d1, then subtracts the memory at an offset from a6 from d1, then copies 512 to d0, then multiplies d1 by d0 (unsigned), then returns.
+- `frag_move_bset_addq_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then sets bit d3 of d0, then copies d0 to the memory at an offset from a6, then adds 1 to the memory at an offset from a6, then returns.
+- `frag_movea_moveq_lea_move_dbra_rts`: Short code fragment that copies a5 to a0, then loads 10 into d1, then loads 0 into d0, then loads the address of the memory at an offset from a0 into a0, then copies d0 to the memory at a0, then loops back while counting down d1, then returns.
+- `unpack_word_bytes`: Extracts two bytes from a word value and stores them in separate registers, with the high byte shifted right by 8 bits and the low byte masked to 8 bits.
+- `frag_move_andi_add_or_rts`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then copies the memory at a0 (advancing a0) to d1, then masks d0 with an address, then masks d1 with an address, then adds d0 to d0, then merges d1 into d0, then returns.
+- `frag_bsr_move_lea_cmp_rts`: Short code fragment that calls another routine, then copies d0 to the stack, then loads the address of the memory at an offset from a5 into a0, then calls another routine, then compares d0 with the top of the stack, then returns.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs two instructions (lea.l, moveq) and then falls through into the code that follows, with no return of its own.
+- `frag_move_lsr_subq_moveq_eor_dbra_andi`: Short code fragment that copies d2 to the stack, then shifts d1 right by 2, then subtracts 1 from d1, then loads 0 into d0, then copies the memory at a0 (advancing a0) to d2, then exclusive-ors d2 into d0, then loops back while counting down d1, then copies the top of the stack to d2, then masks d0 with an address, then returns.
+- `merge_bit_pairs`: Processes pairs of 32-bit values from two memory locations, combines them using bitwise operations, and stores the result in a third location.
+- `setup_dma_registers`: Initializes several hardware registers related to DMA and disk operations with specific values, including enabling DMA channels and setting up disk transfer parameters.
+- `check_disk_status`: Tests a specific bit in a hardware register and performs conditional operations based on the result, updating status flags and returning different values accordingly.
+- `frag_move_tst_bpl_moveq`: Short code fragment that copies 1024 to a fixed memory address, then tests the memory at an offset from a6, then branches if the last result was not negative, then loads 255 into d1.
+- `frag_move_addq_bclr_bset_rts`: Short code fragment that copies d1 to a fixed memory address, then copies the memory at an offset from a6 to d0, then adds 3 to d0, then clears bit d0 of d1, then copies d1 to a fixed memory address, then sets bit d0 of d1, then copies d1 to a fixed memory address, then returns.
+- `frag_moveq_move_bclr_bsr_bra`: Short code fragment that loads 255 into d1, then copies d1 to a fixed memory address, then clears bit 7 of d1, then calls another routine, then copies 200 to d0, then jumps to another point in the code.
+- `update_position_and_direction`: Calculates position changes based on input values, performs bit operations to determine direction, and updates memory locations with calculated results before returning.
+- `initialize_joystick_input`: Tests a specific bit in a hardware register and performs conditional operations including calling another routine, with a loop that decrements a counter until zero.
+- `clear_input_bits`: Clears specific bits in a memory location through a series of bit clearing operations, then sets certain bits before storing the final value back to memory.
+- `frag_bsr_move_rts`: Short code fragment that calls another routine, then copies d0 to a fixed memory address, then returns.
+- `update_input_flags`: Modifies bits in a memory location based on calculated offsets and conditions, then performs additional bit testing and clearing operations before returning.
+- `frag_btst_bne_subq_beq`: Short code fragment that tests bit 0 of a fixed memory address, then branches if the last result was not zero, then subtracts 1 from d0, then branches if the last result was zero.
+- `frag_move_rts_bra`: Short code fragment that copies 8 to a fixed memory address, then copies 204 to a fixed memory address, then copies 2 to a fixed memory address, then returns, then copies 3855 to a fixed memory address, then jumps to another point in the code.
 - `setup_tables_and_copy_data`: Populates a table with memory addresses using a loop, calls another routine, and then performs a second loop to copy fifteen words from a source to a destination before writing three values to a structure in a6.
 - `copy_signed_bytes_loop`: Contains a loop that reads a byte, extends it to a word, and if the value is not negative, copies bytes from a source to a destination until a counter reaches zero.
 - `copy_bytes_with_decrement`: Contains a loop that reads a byte from a source, decrements it, and copies bytes from a second source to a destination until the byte reaches zero.

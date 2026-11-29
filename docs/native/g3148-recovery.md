@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 59 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 158 of 158 named (0 author symbols), 158 of 158 described (41 by rule, 112 by the local model) |
+| Functions named and described | pass, 160 of 160 named (0 author symbols), 160 of 160 described (43 by rule, 112 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 569 of 569 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9136 of 9136 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9141 of 9141 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 195751 |
-| code | 48708 |
-| data | 635848 |
+| code | 48718 |
+| data | 635838 |
 | padding | 16205 |
 | unused | 4608 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Classic Racer (2000)(Relay Soft)(De).adf:ClassicRacer | 5 | 9118 | 157 |
+| Classic Racer (2000)(Relay Soft)(De).adf:ClassicRacer | 5 | 9123 | 159 |
 | Classic Racer (2000)(Relay Soft)(De).adf:bootblock | 1 | 18 | 1 |
 
 ## Cases handled
@@ -214,6 +214,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `format_integer_string`: Formats integer values into string representations using multiple library calls, then processes the formatted output for display.
 - `process_string_formatting`: Handles string formatting operations by checking special character markers and processing input data through various library functions.
 - `configure_rendering_context`: Sets up rendering context parameters by copying data from various structures and calling graphics library functions with specific configuration values.
+- `tiny_subq_moveq_rts`: Small routine of 3 instructions that subtracts 1 from a0, then loads 0 into d1, then returns.
+- `tiny_moveq_rts`: Small routine of 2 instructions that loads 1 into d1, then returns.
 - `format_integer`: Converts a signed integer into a formatted string representation, handling negative numbers and removing leading zeros, storing the result in a global buffer.
 - `initialize_course_data`: Initializes course data by copying strings from a global buffer into a table, checking for specific file extensions, and updating a counter.
 - `load_and_store`: Loads a value from a global variable, calls library functions using that value, and stores another value from a global variable to a specific location in memory.

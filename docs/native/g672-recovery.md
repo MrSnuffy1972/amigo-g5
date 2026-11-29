@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (967840 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 391 raw-word lines |
-| Functions named and described | pass, 432 of 432 named (0 author symbols), 432 of 432 described (91 by rule, 332 by the local model) |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 477 raw-word lines |
+| Functions named and described | pass, 493 of 493 named (0 author symbols), 493 of 493 described (93 by rule, 331 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5245 of 5245 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 130388 bytes, 20 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 12780 of 12784 instructions identical in start and length, 2 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 13791 of 13795 instructions identical in start and length, 2 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 17980 |
-| code | 48036 |
-| data | 842880 |
+| asset | 15794 |
+| code | 52076 |
+| data | 841026 |
 | padding | 64 |
 | unused | 58880 |
 
@@ -30,11 +30,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Toki.adf:bootblock | 1 | 18 | 1 |
 | logged disk load from Toki.adf boot-block load | 1 | 163 | 2 |
 | logged disk load from Toki.adf boot-block load | 1 | 73 | 6 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 171 | 9 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 174 | 10 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 345 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5092 | 178 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4147 | 161 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2098 | 51 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5094 | 179 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4954 | 217 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2297 | 54 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
 | Toki.adf:blocks 22-133 (bytes 11264-68608)#unpacked (raw code file, load address unknown) | 1 | 654 | 20 |
 
@@ -92,6 +92,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `check_hardware_status`: Decrements two counters in a loop and checks bits 6 and 7 of a hardware register, potentially writing to a global variable and branching based on a comparison with a global word.
+- `poll_cia_disable_dma_then_wait`: Polls CIAA_PRA with d3 and d4 delays, disables interrupts and DMA, waits on VPOSR fifty-one times, then restores DMA.
 - `update_timer_logic`: Calls another routine and then modifies a global variable and a 16-bit counter based on conditional checks and comparisons.
 - `populate_address_table`: Calculates four 32-bit values by adding a constant to a value retrieved from a global variable and stores each 32-bit value into a global variable as two separate 16-bit words.
 - `update_circular_buffer`: Decrements a 16-bit counter in a global variable and, if it reaches zero, performs a series of word transfers between global variables and a table, then updates a pointer with a mask.
@@ -109,7 +110,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_and_process_data`: Copies a block of bytes from a source at a4 to a destination, then enters a loop that calls another routine to process values from a table, swaps the high and low words of a register, and copies bytes from a5 to a6.
+- `decompress_copy_blocks_restore_regs`: Calls two decoding stages, copies bytes from a4 to a4 minus 120, copies 120 reverse bytes, restores registers and returns.
+- `decode_match_and_reverse_copy`: Reads compressed bits, selects a table entry, compares decoded words, then copies bytes backward from a5 to a6 until a4 is reached.
 - `rotate_and_loop`: Performs a loop four times, rotating a byte from a stack-based pointer and returning.
 - `check_conditional_bits`: Returns immediately if the 31st bit of a 32-bit value in d7 is set or if the 0th bit of a 16-bit value in a5 is clear; otherwise it decrements a pointer in a5, loads a 32-bit value, adds it to d7, sets bit 0 of d7, and returns.
 - `rotate_and_copy_bytes`: Performs a loop that shifts a 32-bit value in d7 left by one bit each iteration, potentially fetching a new byte from a pointer in a5 based on bit 0, and calls another routine multiple times to copy bytes from a table into the stack.
@@ -336,6 +338,51 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_btst_addi_ori_andi`: Short code fragment that tests bit d2 of d5 (2 times in a row), then adds 6 to d6, then merges 1 into d1, then tests bit d0 of d2, then masks d2 with 0.
 - `update_index_from_table`: Sets a bit in a structure in a0 based on a value in d0, and if a byte at offset 1a is non-zero, reads a value from a table using an index at offset 9, increments that index, and clears a global variable.
 - `frag_move_addq_clr_rts`: Short code fragment that copies d0 to the memory at an offset from a0, then adds 1 to the memory at an offset from a0, then clears a fixed memory address, then returns.
+- `select_direction_frame_or_clear`: Tests bit 7 at offset 28, selects a table from offset 27, fetches a frame using offset 10, or clears offsets 10 and 26.
+- `store_frame_advance_and_spawn`: Stores d0 at offset 8, increments offset 10, and calls the next stage when that byte reaches 5.
+- `initialize_directional_object`: Initializes an object through a1, copies direction and coordinates from a0, then adjusts movement and position for the nonzero direction case.
+- `offset_object_right_and_up`: Adds 34 to the word at a1 offset 16, subtracts 4 from offset 18, and returns.
+- `test_motion_vector_and_deactivate`: Loads signed movement bytes into d0 and d1, calls a collision calculation, then clears activity and sets bit 0 when d3 is nonzero.
+- `advance_object_animation_and_facing`: Adds d0 and d1 to coordinates, advances animation counters, updates coordinates, toggles offset 26, and selects frame 2 or 4.
+- `select_zero_direction_frame`: Writes frame 1 at a0 offset 8, changing it to frame 3 when offset 26 is nonzero.
+- `finish_sequence_and_mark_six_objects`: Reads a frame table using offset 10; on its terminator clears offset 24 and sets bit 0 in six records spaced 30 bytes apart.
+- `store_sequence_frame_and_advance`: Writes d0 to a0 offset 8, increments the byte at offset 10, and returns from the first sequence caller.
+- `advance_multiphase_animation_state`: Checks activity and flag bits, fetches a frame through offset 10, advances a 32-step counter, and enables the next phase when it wraps.
+- `finish_direction_table_and_cycle_index`: When bit 7 is set, reads a frame table; on its terminator clears offset 26 and cycles offset 27 through eight entries.
+- `store_four_step_frame_and_trigger`: Stores d0 at offset 8, advances offset 10, and calls the following stage when the index becomes 4.
+- `spawn_three_related_objects`: Initializes three 30-byte records with shared graphics and coordinates, distinct words, adjusted source coordinates, and toggles byte 15 in a0.
+- `restart_frame_table_and_update_coords`: Reads a frame using offset 10, restarts at the first entry on zero, sets offset 29 to 8, clears flag bit 0, and updates coordinates.
+- `choose_signed_motion_frame_table`: Selects one of two frame tables from the sign of offset 12, restarts on zero, stores the frame at offset 8, and advances offset 10.
+- `decrement_phase_byte`: Subtracts 1 from the byte at a0 offset 26 and returns.
+- `store_secondary_frame_and_advance`: Stores d0 at offset 8 and increments offset 10 for the secondary animation entry before returning.
+- `store_frame_and_create_projectile`: Stores d0 and advances offset 10; at index 40 it initializes an a1 record from a0 coordinates with specific velocity bytes.
+- `frag_move_ext_add_eori_bne_addq_rts`: Short code fragment that copies 120 to the memory at an offset from a0, then copies the memory at an offset from a0 to d0, then sign-extends d0, then adds d0 to the memory at an offset from a0, then exclusive-ors 1 into the memory at an offset from a0, then branches if the last result was not zero, then adds 1 to the memory at an offset from a0, then returns.
+- `integrate_bouncing_object_motion`: When offset 24 is active, adds signed velocities to coordinates, clamps vertical position at 1200, changes velocity, toggles offset 13, and updates coordinates.
+- `toggle_velocity_then_update_coordinates`: Toggles byte 13, increments byte 11 when the result is zero, calls update_object_coordinates, and returns.
+- `dispatch_complex_enemy_animation`: Tests several object flags, distance and animation states, fetches table frames, adjusts coordinates and counters, and branches to phase-specific entries.
+- `advance_32_tick_attack_phase`: Increments offset 26 modulo 32; when it wraps, sets offset 25 to 255 and clears the frame index at offset 10.
+- `read_completion_table_or_disable`: Indexes a table with offset 10 and clears offset 24 when the selected byte is zero.
+- `store_attack_frame_and_advance`: Writes d0 at offset 8 and increments offset 10 for either attack animation caller.
+- `read_attack_table_and_clear_flags`: Indexes a table using offset 10; on zero it clears offsets 10 and 25, otherwise control continues to the frame writer.
+- `store_frame_and_spawn_three_shots`: Stores d0 and advances offset 10; at index 10 it initializes three a1 records with copied coordinates and distinct velocity bytes.
+- `start_falling_animation_table`: Sets offset 24 to 3, reads a frame table with offset 10, and on its terminator resets the index and sets offset 11 to 255.
+- `store_falling_frame_and_advance`: Stores d0 at offset 8 and increments offset 10 for the falling animation before returning.
+- `return_unless_activity_set`: Tests byte 24 at a0 and returns immediately when it is zero; otherwise execution branches to the next entry.
+- `read_active_frame_or_disable`: Indexes a frame table by offset 10 and clears offset 24 when the selected byte is zero.
+- `store_active_frame_and_advance`: Stores d0 at offset 8 and increments offset 10 for the active-state frame sequence.
+- `update_wave_height_and_companion`: Initializes a wave state, derives vertical position from a table and offset 14, advances its index, updates the companion frame, then calls two update entries.
+- `test_platform_overlap_and_scroll`: Compares a0 bounds against a2 coordinates, adjusts a2 horizontal position by a global scroll word on overlap, and branches onward.
+- `resolve_reverse_platform_overlap`: Tests horizontal overlap, subtracts the scroll word from a2 offset 16, then checks a 38-wide range and sets a global flag.
+- `store_frame_advance_and_update_first`: Writes d0 at offset 8, increments offset 10, calls update_object_coordinates, and returns for the first matching animation.
+- `decrement_word_timer`: Subtracts 1 from the word at a0 offset 12 and returns.
+- `store_frame_advance_and_update_second`: Writes d0 at offset 8, increments offset 10, calls update_object_coordinates, and returns for the second matching animation.
+- `move_eight_objects_and_test_collision`: Processes up to eight 30-byte objects, moves each active object left by 4, calls a calculation, tests player overlap, updates animation, and may deactivate it.
+- `test_player_box_and_animate_object`: Checks horizontal and vertical overlap against the player, sets a collision flag, cycles offset 8, updates coordinates, and advances to the next 30-byte record.
+- `test_flagged_object_player_overlap`: When bit 7 is set and a global byte is clear, compares a narrowed object box with the player, sets a global flag, and updates coordinates.
+- `accelerate_object_toward_target_y`: When enabled and below target offset 26, advances counters, raises speed up to 8, and adds that byte to vertical position.
+- `copy_target_y_then_continue`: Copies the word at offset 26 to offset 18 and branches into the shared bounds and overlap logic.
+- `verify_bounds_and_range_overlap`: Clears offset 9 when globally requested, calls coordinate bounds and range overlap checks, tests vertical spacing, and clears offset 9 on failure.
+- `land_object_and_reset_scroll_state`: If the collision flag is clear, aligns a5 vertical position to the object bottom, sets activity values, clears scroll globals, and updates an accumulated delta.
 - `handle_coordinate_update`: Checks a global variable and a byte at offset 9 of a0; if certain conditions involving a global variable and a range comparison are met, it updates several fields in the structure in a0 and a5, modifies global variables, and calls another routine.
 - `process_range_event`: Calls another routine, checks a global variable and a byte at offset 9 of a0, and if a range comparison succeeds, updates a5, modifies global variables, and stores a signed byte from offset 25 of a0 into a global variable.
 - `handle_range_event`: Checks a byte at offset 24 of a structure and a global variable, then calls two different routines.
@@ -450,6 +497,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_structure_list`: Loops three times to check a byte at offset 9 of a structure pointed to by a register; if it is zero, it updates several fields in that structure and a global variable, then returns.
 - `check_object_status`: Checks if a byte at offset 24 of a structure pointed to by a0 is non-zero and if a byte at offset 9 is non-zero, then checks bit 0 of a byte at offset 28 of the same structure; if bit 0 is set, it calls another routine and returns.
 - `update_object_properties`: Decrements a byte at offset 12 of a structure, and if it reaches zero, clears bytes at offset 9 and 18.
+- `dispatch_boss_animation_command`: Checks a global bit, decrements a delay, reads a command table by offset 9, resets its index on zero, and jumps through a scaled command table.
+- `disable_object_after_counter_limit`: Compares a1 offset 10 with 120; at or above the limit it clears a0 offset 24 and sets a global byte.
+- `reset_eight_objects_and_toggle_effect`: Sets frame 3 and vertical word 144, clears offset 24 in eight records, increments a1 offset 10, and conditionally calls an effect entry.
+- `select_animation_table_and_tail_branch`: Loads a2 with the local frame table and tail-branches to the common table reader.
+- `move_left_with_gravity_and_clamp`: Initializes frame 5 and signed velocity, adds velocity to vertical position, moves left by 4, clamps at 144, and advances offset 9.
+- `move_right_with_gravity_and_clamp`: Initializes frame 16 and signed velocity, adds velocity to vertical position, moves right by 4, clamps at 144, and advances offset 9.
+- `countdown_then_move_left`: Initializes flag 13, frame 3 and timer 22, decrements the timer, advances offset 9 on expiry, and subtracts 6 from horizontal position.
+- `countdown_then_move_right`: Initializes flag 13, frame 3 and timer 22, decrements the timer, advances offset 9 on expiry, and adds 6 to horizontal position.
+- `read_table_or_advance_phase`: Reads a2 using offset 10 into d1; on zero it clears offset 10 and increments phase byte 9.
+- `store_d1_frame_and_index`: Stores d1 at offset 8, increments d0, writes the new index to offset 10, and returns.
+- `build_multisprite_blt_sequence`: Transforms coordinates, selects a 13-byte command record, configures several graphics blocks and repeatedly calls configure_blt_graphics_parameters for optional sprites.
 - `copy_memory_block`: Calculates a value based on three consecutive memory locations and, if the result matches a constant, copies 44 words from one memory location to another using a loop.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
@@ -474,6 +532,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `increment_and_reset_counter`: Increments a 16-bit value at a global address and masks it with 31.
 - `reset_memory_conditional`: Checks a bit in a global variable and, if set, writes several values to memory, clears a word in a global variable, and calls search_dispatch_table_and_reset_memory if a comparison with 45 is not less than zero.
 - `frag_lea_movea_adda_moveq_bsr_move_dbra`: Short code fragment that loads the address of a fixed memory address into a0, then copies a fixed memory address to a1, then adds 2527 to a1, then loads 12 into d0, then calls another routine, then copies 100 to d0, then copies 32000 to d1, then loops back while counting down d1, then loops back while counting down d0, then returns.
+- `apply_four_entry_mask_table`: Loads a fixed table into a0, derives a1 from a base plus 2532, sets d0 to 3, and calls apply_bitmask_to_table.
 - `apply_bitmask_to_table`: Uses a byte from a table to perform bitwise AND and OR operations on various offsets of a structure in a1, repeating this process through nested loops.
 - `execute_jump_table_3`: Calculates a jump target by subtracting 1 from a word at a global address, multiplying the result by 4, and performs an indirect jump to that location.
 - `branch_to_offset_1866`: Performs a short branch to a location within another routine.
@@ -493,7 +552,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `search_dispatch_table_and_reset_memory`: Searches a table for a matching entry based on range checks, then either executes an indirect jump to a function from a jump table and clears a block of memory, or performs a large memory clear and copies a block of data from one location to another before returning.
 - `clear_memory_and_dispatch_jump_table`: Clears a block of memory starting at a specific address up to a second address using a loop, then performs an indirect jump to a location determined by a value loaded from a global variable.
 - `branch_to_offset_4`: Performs a short branch to another location.
-- `set_status_bytes`: Sets specific bytes at offsets 24, 26, and 36 of three different memory locations to 255 and their preceding bytes to 0.
+- `reset_level_object_flags`: Sets and clears activity fields across many fixed object records, applies selected flag bits, invokes one initializer, and conditionally clears two global state values.
 - `initialize_global_tables`: Sets a large number of global 16-bit and 32-bit values to specific constants, calls another routine, and then sets more global values.
 - `initialize_memory_blocks`: Sets various memory locations to either 255 or 0, sets specific bits in some locations, and calls a routine at address 3192a.
 - `initialize_memory_blocks_alternate`: Sets various memory locations to either 255 or 0, sets specific bits in some locations, and calls a routine at address 3192a using a different sequence of addresses.
@@ -505,6 +564,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_object_attribute_tables_2`: Populates several data structures with constant values and pointers, then uses nested loops to fill a table with repeated attribute data.
 - `initialize_attribute_tables`: Performs a division, populates register d2 with a series of bitwise OR operations, and then writes various constant values to several global variables and memory locations via pointers.
 - `initialize_object_attribute_tables`: Populates a series of data structures with constant values using nested loops, then copies a sequence of data from a source table into a destination table using a loop.
+- `initialize_game_data_2`: Performs a long sequence of bitwise OR operations on d2 with various constants, sets a byte at offset 8 of a structure in a0, and if a global byte is zero, initializes several global words and longwords before entering a loop that copies data from a source structure in a1 to a destination structure in a0.
+- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

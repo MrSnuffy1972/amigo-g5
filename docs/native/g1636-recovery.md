@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (908320 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 13 raw-word lines |
-| Functions named and described | pass, 87 of 87 named (0 author symbols), 87 of 87 described (18 by rule, 8 by the local model) |
+| Functions named and described | pass, 91 of 91 named (0 author symbols), 91 of 91 described (20 by rule, 9 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 721 of 721 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 512 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1326 of 1326 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1357 of 1357 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 1923 |
-| code | 5222 |
-| data | 542215 |
+| asset | 1536 |
+| code | 5392 |
+| data | 542432 |
 | padding | 48 |
 | unused | 358912 |
 
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 33 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 77 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 552 | 44 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 583 | 48 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 89 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 137 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
@@ -218,6 +218,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_clr_bra`: Short code fragment that clears a fixed memory address, then jumps to another point in the code.
 - `frag_moveq_move_rts`: Short code fragment that loads 0 into d0, then copies a fixed memory address to d0, then returns.
 - `extract_low_nibble`: Returns the low four bits of a 16-bit register value.
+- `frag_bsr_rts`: Short code fragment that calls another routine, then returns.
+- `build_four_segment_pointer_pairs`: Reads a base longword, writes its high and low words into four eight-byte records, increases the base by 8000 for each record, and returns.
+- `disable_interrupts_and_save_vectors`: Disables interrupts by clearing specific hardware registers, saves three existing interrupt vectors, installs new interrupt handlers including one for keyboard input, and then calls two setup routines before returning.
+- `start_copper_list`: Points the copper at a new copper list by writing its address to COP1LC, then returns.
 - `frag_bsr_movea_jmp`: Short code fragment that calls another routine, then copies a fixed memory address to a0, then copies a0 to a1, then jumps to another point in the code.
 - `configure_blit_from_pointer`: Writes fixed blitter masks, control and modulo values to hardware registers, sets up source and destination pointers from global variables, and configures a fixed size register value.
 - `process_data_blocks`: Processes 16-bit data values by performing bit manipulation operations on source data and writing results to destination locations, then copies additional data chunks with specific memory offsets.

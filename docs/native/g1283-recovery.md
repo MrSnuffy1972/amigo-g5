@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2728624 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 13 raw-word lines |
-| Functions named and described | pass, 139 of 139 named (0 author symbols), 139 of 139 described (2 by rule, 8 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1555 of 1555 (100.00%) |
+| Functions named and described | pass, 170 of 170 named (0 author symbols), 170 of 170 described (12 by rule, 25 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2695 of 2695 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6578 of 6606 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7258 of 7286 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 143707 |
-| code | 23360 |
-| data | 2535443 |
+| asset | 143405 |
+| code | 27328 |
+| data | 2531777 |
 | padding | 2 |
 | unused | 26112 |
 
@@ -27,9 +27,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Ruffian (1994)(Grandslam)(Disk 1 of 3).adf:bootblock | 1 | 81 | 5 |
-| logged disk load from Ruffian (1994)(Grandslam)(Disk 1 of 3).adf boot-block load | 1 | 1050 | 57 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5470 | 76 |
+| Ruffian (1994)(Grandslam)(Disk 1 of 3).adf:bootblock | 1 | 215 | 8 |
+| logged disk load from Ruffian (1994)(Grandslam)(Disk 1 of 3).adf boot-block load | 1 | 1128 | 59 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6418 | 102 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
 
 ## Cases handled
@@ -38,7 +38,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - ruffian (1994)(grandslam)(disk 2 of 3)/Ruffian (1994)(Grandslam)(Disk 2 of 3).adf: custom-format (non-DOS) disk, 1758 non-empty blocks: matched against track-loaded segments
 - ruffian (1994)(grandslam)(disk 3 of 3)/Ruffian (1994)(Grandslam)(Disk 3 of 3).adf: custom-format (non-DOS) disk, 1707 non-empty blocks: matched against track-loaded segments
 - ruffian (1994)(grandslam)(disk 1 of 3)/Ruffian (1994)(Grandslam)(Disk 1 of 3).adf: the boot block reads 153088 bytes from disk offset 1024 to an address (found statically); recovered as a unit
-- runtime segment an address: 1550 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2690 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - ruffian (1994)(grandslam)(disk 1 of 3)/Ruffian (1994)(Grandslam)(Disk 1 of 3).adf: 1 logged loads cover 153088 bytes of the image
 - ruffian (1994)(grandslam)(disk 1 of 3)/Ruffian (1994)(Grandslam)(Disk 1 of 3).adf: blocks 301-1759 (bytes 154112-901120) outside the filesystem hold data, not code (opcode density 0.007, entropy 7.01)
@@ -64,6 +64,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_global_block_to_memory`: Copies 256 longwords from a global area to a destination address, offset by the base register when the given value is in a low range.
 - `wait_for_blitter`: Waits until the blitter has finished its current operation by polling the blitter-busy bit of DMACONR in a loop, then returns.
 - `disable_all_interrupts_and_dma`: Writes the same value with every bit set except the enable bit to three hardware-register globals, which clears the enable bits for interrupts, DMA and requests.
+- `initialize_and_branch`: Initializes register values, performs conditional branching based on comparison results, and jumps to different code locations depending on execution path.
+- `process_counter_and_flags`: Processes a counter by decrementing it and performing bitwise operations on a register, with conditional branches that may loop back or exit based on comparison results.
+- `copy_byte_pairs`: Copies bytes from a source address to a destination address in pairs while decrementing a counter, and performs conditional operations based on comparison results.
 
 ### logged disk load from Ruffian (1994)(Grandslam)(Disk 1 of 3).adf boot-block load
 
@@ -72,22 +75,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `fill_palette_entries_bright`: Writes the maximum 12-bit colour value into 30 consecutive 16-bit entries in memory, spaced four bytes apart.
 - `repeat_two_calls_count`: Calls two routines in each pass of a counter loop that runs down to zero, then returns.
 - `find_highest_set_bit`: Scans the bits of a 16-bit value from the top down and returns as soon as it finds a set bit.
-- `draw_bit_pattern_into_rows`: Writes a bit pattern derived from the low three bits of the column into bytes of two rows, extending the fill into neighbouring bytes when the column offset is wide enough.
+- `write_bit_pattern`: Writes a bit pattern derived from column data into two memory rows, extending fill patterns into neighboring bytes when column offset is wide enough.
 - `halt_after_initial_call`: Calls a routine once and then enters an endless loop, so it never returns.
 - `copy_interleaved_plane_bytes`: Advances a frame counter stored in a global, then copies a block of bytes from the source into the destination, spreading each source group across four offsets 40 bytes apart.
 - `shift_longword_rows_forward`: Copies 256 longwords one place forward through several interleaved bit rows, shifting the data across those rows in a single pass.
 - `copy_offset_indexed_byte_pairs`: Repeatedly takes an offset from another routine and copies a byte pair from the table base to fixed destination locations, writing a fixed sequence of 16 pairs.
-- `compute_character_cell_index`: Maps a character code into a range using a fixed offset and a conditional adjustment, then combines the result with a row value scaled by 18 to produce a table index.
+- `compute_character_index`: Maps a character code into a range using a fixed offset and conditional adjustment, then combines the result with a row value scaled by 18 to produce a table index.
 - `fade_palette_down_to_targets`: Steps the red, green and blue components of 32 palette entries down by one whenever the matching target value is lower, repeating until no component changes.
 - `fade_palette_entries_to_black`: Repeatedly decrements each non-zero colour component of 32 palette entries, calling another routine between passes, until every entry is zero.
 - `wait_for_character_transitions`: Runs a counted loop in which it spins while a character byte at a fixed offset is a space, then spins while it is not a space, repeating for the count.
+- `check_and_set_flag`: Tests specific bits in a global variable and conditionally stores a value to a memory location while setting a word at another global address.
+- `initialize_hardware_registers`: Writes multiple 16-bit values to hardware register addresses spaced at 4-byte intervals starting from 18258, then writes a value to another register and calls another routine before setting a flag and updating a display buffer.
 - `clear_table_then_run_passes`: Calls another routine, fills 24 blocks of 200 bytes with all-ones values, then runs two counted loops of up to 80 and 50 passes, calling a set of routines in each pass.
 - `empty_infinite_loop`: This routine is empty and performs an infinite loop.
 - `copy_plane_byte_triples`: Copies byte triples from the source into three rows of the destination spaced 40 bytes apart, with 13 groups per row across 105 rows.
 - `iterate_with_bit_checks`: Scans for the highest set bit in a longword and draws a bit pattern before decrementing a counter in a loop.
 - `find_highest_set_bit_long`: Scans the bits of a 32-bit value from the top down and returns as soon as it finds a set bit.
 - `draw_bit_pattern_with_padding`: Writes a bit pattern for the given column into two rows, zeroing the bytes on either side and filling the bytes between with all-ones when the column offset is non-zero.
-- `clear_row_pair_bytes`: Writes zero to two bytes in the row above and the row below the current position, using a 200-byte row stride.
+- `clear_byte_pairs_above_below`: Zeroes two bytes one row above and two bytes one row below a position, using a row stride of 200 bytes.
 - `copy_clipped_plane_triplets`: Copies byte triples from the source into three planes of the destination, 14 positions per row over 24 rows.
 - `run_steps_every_third_call`: Increments a counter, and on every third call resets it and runs four routines in turn.
 - `restore_saved_colour_group`: If a saved-state flag is non-zero, copies five groups of three stored values from a source table into the destination, spreading each group across three positions 40 bytes apart and advancing 200 bytes per group.
@@ -128,7 +133,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `run_main_input_loop`: Repeats a main loop that waits for a timing signal, calls its update routines, and checks the right and middle mouse buttons through the port register.
-- `clear_flag_and_set_counter`: Clears bit six of a flag byte at a fixed offset and stores 8 into a counter word, then returns the value passed to it.
+- `handle_input_event`: Tests a bit in a CIA register, and if set, reads a byte from memory, sets a bit in another memory location, clears a byte in memory, stores the read byte to a buffer, calls a routine with a parameter, then clears the previously set bit.
 - `copy_state_and_process_object`: When a flag byte is set, copies several 32-bit state values into 16-bit globals in turn, then calls a series of other routines that process the object's state and returns a 64-bit result.
 - `approach_target_speed`: Steps a speed value toward a target derived from a position offset, using small clamped increments, and uses a different target when a secondary flag is set.
 - `compute_position_adjust_result`: Compares a masked position value with a fixed threshold and, when it lies above or below, nudges two coordinate fields by two units and returns plus or minus two.
@@ -161,6 +166,27 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_overlap_with_entry_type`: Tests whether the object overlaps an entry's rectangle.
 - `execute_indirect_call`: Calculates a target address by scaling a value from a global variable and adding an offset, then executes a call to that address.
 - `advance_and_wrap_counter`: Adds a per-entry increment to a counter and resets it to zero when it reaches the limit stored in the entry.
+- `frag_tst_beq_move_rts`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was zero, then copies 61440 to the memory at an offset from a4, then returns.
+- `validate_block_conditions_a`: Performs arithmetic operations on input values and compares results against thresholds, then if a condition is met, stores specific values to memory locations and sets flags.
+- `adjust_block_position`: Adjusts block position based on coordinate comparisons and threshold checks, updating a global variable with calculated values or clearing it when conditions are not met.
+- `validate_block_conditions_b`: Compares input values against thresholds using arithmetic operations, and if conditions are met, either sets flags or calls another routine before returning.
+- `validate_collision_flags`: Checks a word value at offset 12 of a4 and branches if it's less than or equal to zero, otherwise loads a word from offset 304 of a5 into d4 and compares it with the value 2 at offset 226 of a5, then branches if the comparison result is greater than or equal to zero.
+- `frag_move_beq_lea_cmpi_bge_bsr_bra`: Short code fragment that copies the memory at an offset from a5 to d4, then branches if the last result was zero, then loads the address of the memory at an offset from a5 into a2, then compares the memory at a2 with 2, then branches if the comparison was greater or equal, then loads the address of the memory at an offset from a5 into a1, then calls another routine, then jumps to another point in the code.
+- `validate_collision_flags_a`: Performs arithmetic operations on input values and compares results against thresholds, then if a condition is met, stores specific values to memory locations and sets bits in a memory location.
+- `frag_tst_ble_subq_bne_move_rts`: Short code fragment that tests the memory at an offset from a4, then branches if the comparison was less or equal, then subtracts 1 from the memory at an offset from a4, then branches if the last result was not zero, then subtracts 1 from the memory at an offset from a4, then copies 16 to the memory at an offset from a4, then returns.
+- `frag_move_rts_2`: Short code fragment that copies 32 to the memory at an offset from a4, then returns.
+- `frag_beq_tst_bne_rts`: Short code fragment that branches if the last result was zero, then tests the memory at an offset from a4, then branches if the last result was not zero, then returns.
+- `validate_position_bounds`: Checks position coordinates against threshold conditions and updates a value in memory based on the comparison results.
+- `check_position_thresholds`: Tests position coordinates against specific threshold conditions and updates a value in memory based on the comparison results, then stores a byte constant at an offset from a4.
+- `frag_tst_bne_move_rts`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was not zero, then copies 61440 to the memory at an offset from a4, then returns.
+- `frag_subq_rts`: Short code fragment that subtracts 1 from the memory at an offset from a4, then returns.
+- `update_counter_and_threshold`: Decrements a byte value at an offset from a4, compares it against a threshold, and based on the comparison results, either stores a constant value or performs arithmetic operations before storing the result.
+- `frag_move_add_cmp_blt_st_clr_rts`: Short code fragment that copies the memory at an offset from a4 to d4, then adds the memory at an offset from a0 to d4, then compares d4 with 6, then branches if the comparison was less, then sets the memory at an offset from a5 to all ones, then clears d4, then copies d4 to the memory at an offset from a4, then returns.
+- `frag_cmpi_blt_move_rts`: Short code fragment that compares the memory at an offset from a4 with 6, then branches if the comparison was less, then copies 6 to the memory at an offset from a4, then returns.
+- `frag_clr_rts`: Short code fragment that clears the memory at an offset from a4, then returns.
+- `frag_btst_beq_rts`: Short code fragment that tests bit 6 of the memory at an offset from a4, then branches if the last result was zero, then returns.
+- `adjust_vertical_position`: Calculates vertical position adjustments based on coordinate differences and boundary checks, updates collision state flags, and modifies vertical movement parameters.
+- `update_block_collision`: Calculates vertical block position adjustments based on coordinate differences and boundary checks, updates collision state flags, and modifies block movement parameters when specific conditions are met.
 - `compute_hitbox_for_entry`: Computes an entry's bounding area from the object's base position, applying offsets that depend on the entry's type and sub-state, then tests overlap and records the result.
 - `run_object_state_machine`: Runs a long state machine for the object: it reads a stored state index and, for several index values, sets state pointers, timers and direction flags and calls ten other routines.
 - `combine_status_flags_for_entry`: If a timer field is non-zero, sets a flag on the entry and returns the input value.
@@ -202,6 +228,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_routine_from_byte_table`: Uses the byte at the input pointer as an index into a jump table and calls the routine stored there.
 - `move_entry_with_tile_collision`: Moves one entry each frame by a step taken from the tile values sampled at its position.
 - `move_entry_toward_target_position`: Moves one entry by a per-frame amount and, while the reference flag is set, nudges it toward a target position when it is close enough.
+- `update_position_and_state`: Updates position and state variables based on comparisons with boundary values, modifies flags and counters, and handles conditional logic for movement and direction changes.
+- `frag_tst_bne_move_rts_2`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was not zero, then copies 61440 to the memory at an offset from a0, then returns.
+- `adjust_velocity_and_check_flags`: Adjusts velocity by negating a value and checks specific bit flags before decrementing a counter and returning.
+- `manage_movement_and_collision`: Manages movement state by setting flags, updating counters, performing arithmetic operations on position values, and handling collision detection logic.
+- `handle_object_state_transitions`: Handles object state transitions by checking conditions, updating timers, modifying positions, and managing directional flags based on boundary comparisons.
 - `advance_entry_animation_state`: Updates one entry's animation: it counts down a delay, sets a frame code, and steps the position, choosing a direction from nearby values and a timer.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)

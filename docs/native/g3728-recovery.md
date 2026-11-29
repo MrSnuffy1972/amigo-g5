@@ -6,35 +6,42 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (697972 top-level bytes in 21 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 163 of 163 named (0 author symbols), 163 of 163 described (79 by rule, 82 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 0 of 0 (0.00%) |
+| Bytes classified (708516 top-level bytes in 24 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 30 raw-word lines |
+| Functions named and described | pass, 252 of 252 named (0 author symbols), 252 of 252 described (113 by rule, 81 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1053 of 1054 (99.91%) |
 | Recovered without load address (counted in proof 1, flagged) | 2704 bytes, 12 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2763 of 2763 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3866 of 3866 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 269306 |
-| code | 12924 |
-| data | 414864 |
-| padding | 878 |
+| asset | 274662 |
+| code | 17792 |
+| data | 415187 |
+| padding | 875 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| game.slave | 1 | 8 | 3 |
-| .prg | 1 | 2611 | 148 |
+| game.slave | 1 | 140 | 11 |
+| .prg | 1 | 2611 | 147 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 595 | 23 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 323 | 30 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 53 | 29 |
 | sp (raw code file, load address unknown) | 1 | 144 | 12 |
 
 ## Cases handled
 
 - FrostByte_v0501.1_1529/FrostByte_v0501.1_1529.hdf: hard-disk image (AmigaDOS OFS, 768 blocks): its filesystem parses and all 19 files in it are byte-identical to the extracted tree FrostByte_v0501.1_1529_hdf, which is recovered file by file; no block outside the filesystem holds data
+- 12 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - FrostByte_v0501.1_1529/FrostByte_v0501.1_1529_hdf/FrostByte/data/sp: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 3 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 jump target, 1 immediate
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 4 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 immediate, 2 jump target
 
 ## Cracktros (kept, not protection)
 
@@ -50,8 +57,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### game.slave
 
 - `tiny_moveq_rts`: Small routine of 2 instructions that loads 255 into d0, then returns.
-- `frag_pea_bra`: Short code fragment that pushes the address of a fixed memory address onto the stack (2 times in a row), then jumps to another point in the code.
-- `frag_move_addq_rts`: Short code fragment that copies a location in the code to the stack, then adds 4 to the top of the stack, then returns.
+- `initialize_slave_stack_and_load_program`: Sets two stack locations, calls initialization, clears the status register, saves the new stack pointer, invokes host vectors at offsets 28, 80, and 100 around another call, then returns zero.
+- `apply_option_controlled_game_patches`: Saves all general registers, tests option bits in d0, conditionally writes patch bytes or no-operation instruction pairs at four game offsets, restores registers, and returns.
+- `service_serial_interrupt_and_acknowledge`: Saves registers, checks a CIA interrupt bit, reads and clears serial data, toggles the CIA control bit around repeated VHPOSR comparisons, calls game code, restores registers, acknowledges interrupt 8, and returns from exception.
+- `acknowledge_interrupt_level_five`: Writes 32 to INTREQ and returns from the exception.
+- `configure_dma_interrupts_and_chain`: Saves a6, disables interrupts, DMA, and pending requests, enables selected interrupt and DMA bits, restores a6, then places a return address and adjusted base pointer on the stack.
+- `wait_for_mouse_button_sequence`: Saves registers, tests an enable value, repeatedly calls a beam wait and checks CIAA_PRA plus POTGOR button bits through a press-release sequence, then branches to register restoration.
+- `wait_for_blitter_busy_transition`: Polls bit 0 at offset 5 of a0 until it becomes set, then continues polling until it clears, and returns.
+- `call_host_vector_with_d1_pointer`: Saves all general registers, copies d1 to a1, calls host vector offset 28 through a2, restores registers, clears d0, and returns.
+- `capture_host_base_and_validate_version`: Saves registers, stores a0 as the host base, calls vector offset 52, compares one version byte with 14 and another with zero, then restores registers and returns when accepted.
+- `prepare_failure_args_and_return_target`: Pushes zero, zero, and 5, branches over an alternate minus-one argument, then pushes the host base adjusted by 4 and returns through that constructed stack target.
 
 ### .prg
 
@@ -200,9 +215,99 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_lea_move_bsr_rts`: Short code fragment that loads the address of a fixed memory address into a0, then copies 22590 to d1, then copies 720 to d0, then calls another routine, then returns.
 - `decrement_channel_timers`: Decrements timers for audio channels and clears a global variable when timers reach zero, then calls another routine.
 - `frag_lea_moveq_ror_addi_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads 47 into d0, then rotates  right by the memory at a0, then adds 5248 to the memory at a0 (advancing a0), then loops back while counting down d0, then returns.
-- `process_audio_channel`: Updates audio channel parameters including volume and period settings by reading from tables and applying conditional modifications based on flags, then decrements a counter and resets the channel when it reaches zero.
 - `update_audio_parameters_2`: Modifies audio volume and period settings for a sound channel by reading values from global variables, performing bit shifts and masking operations, and writing results to memory locations.
 - `update_audio_parameters`: Modifies audio volume and period settings for a sound channel by reading values from global variables, performing bit shifts and masking operations, then writes results to hardware registers.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `initialize_display_and_game_state`: Fills memory with d0, calls initialization code, copies palette words to COLOR00 onward, clears numerous state variables, invokes multiple game functions, and enters the main game-control flow.
+- `trigger_matching_direction_action`: Checks one signed direction value and a second state value, returning unless the pair is minus one with 8 or one with 2, and otherwise calls the action function.
+- `delay_then_enter_game_initialization`: Sets bits in words derived from a0 and d0, counts d0 down from an address, calls several initialization functions, toggles a state bit, and enters the broader game setup flow.
+- `toggle_phase_and_adjust_counter`: Toggles a word with 1, and on every zero phase decrements or increments another word according to a direction flag, clearing a separate word when the counter passes its boundary.
+- `infinite_self_branch`: Branches to its own instruction forever without changing registers or memory.
+- `store_a5_in_two_globals`: Copies a5 into two separate global longwords and returns.
+- `store_d1_then_wait_on_word`: Clears a global word, stores d1 in a global longword, repeatedly compares the cleared word with minus one, then clears it again and returns after the comparison eventually matches.
+- `set_two_buffer_pointers_to_491520`: Writes decimal an address into two global longwords and returns.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `select_alternate_pointer_and_start_wait`: Scales and masks d0 to select a longword from a fixed table into d1, toggles selection bit 2, stores the alternate entry globally, calls the wait entry, and returns.
+- `fall_through_entry_5`: Entry point part-way through straight-line code: runs one instruction (or.b) and then falls through into the code that follows, with no return of its own.
+- `mark_wait_complete_and_decrement_gate`: Performs a zero-effect operation on d7, writes minus one to a global word, decrements another global word, and returns.
+- `load_active_object_render_fields`: Multiplies d0 by 10, rejects empty entries or values at least 200, otherwise loads table-derived pointers and words into a1, a2, d1, d2, d4, and d5 before returning.
+- `process_sixteen_active_objects`: Clears a global index, calls the object lookup and conditionally another function for each index, increments the index, and repeats until it reaches 16.
+- `build_planar_render_descriptor_list`: Selects one of two destination regions, scans 16 object records in steps of 10, derives image dimensions and pointers, copies four bitplane words per column and row, then appends minus one.
+- `copy_four_plane_rectangular_block`: For d3 plus one rows and d2 plus one columns, copies four words from a2 into destinations at a4 offsets 24000, 16000, 8000, and zero, advancing a3 by 40 bytes per row.
+- `replay_saved_render_descriptors`: Selects one of two descriptor lists, counts entries until minus one, then walks backward through each twelve-byte descriptor and calls the four-plane block copier.
+- `wait_for_negative_gate_then_reset`: Polls a global word until it becomes negative, writes 1 to that word, and returns.
+- `clear_object_table_and_dispatch_sequence`: Clears selected ten-byte object records except two slots, loads a sequence pointer from a table, processes words until minus one, dispatches normal entries through a call, and handles high-bit entries specially.
+- `expand_sequence_entry_into_object_state`: Uses d0 and d1 to select source and destination records, copies pointer and animation fields into a 32-byte state block, initializes a ten-byte object record, clears a high bit, and derives frame dimensions.
+- `update_sixteen_object_states`: Initializes d6, a0, and a1, calls the object-state updater for each value from 0 through 15, then returns.
+- `advance_object_animation_and_position`: Skips reserved or inactive slots, updates lifetimes and frame timers, advances animation sequences with wrap markers, compares target coordinates, and adjusts object coordinates using configured horizontal and vertical steps.
+- `compute_scaled_screen_offset_after_call`: Writes minus one to a global word, calls a nearby function, subtracts ten times a global row value from another word, multiplies the result by 40, and masks d0 to 16 bits.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `return_minus_one_in_d0`: Loads d0 with minus one as the result and returns.
+- `open_two_exec_libraries`: Attempts two OpenLibrary calls through Exec with version zero, storing each returned library base in a separate global longword when nonzero, then returns.
+- `clear_two_32000_byte_buffers`: Loads d0 with 7999 and clears one longword in each of two buffers per iteration, advancing both pointers until 8000 longwords have been cleared, then returns.
+- `install_vectors_and_disable_sprite_dma`: Saves two existing vector longwords, replaces them with local entry addresses, clears SPR0CTL, writes 160 to DMACON, and returns.
+- `read_pending_byte_and_clear_storage`: Clears d0, loads one global byte into its low byte, clears the associated global longword when the byte is nonzero, and returns the byte in d0.
+- `wait_for_nonzero_pending_byte`: Calls the pending-byte reader repeatedly while d0 is zero, then returns when a nonzero value is obtained.
+- `restore_registers_and_jump_external`: Restores d0 through d7 and a0 through a6 from the stack, then jumps to an external absolute destination.
+- `configure_bitplane_display_window`: Writes 16896 to BPLCON0, 11393 to DIWSTRT, 62657 to DIWSTOP, 56 to DDFSTRT, and 208 to DDFSTOP, stores an address globally, then returns.
+- `store_color_and_write_doubled_value`: Saves d0, d1, a0, and a6, masks d1 to four bits, stores d0 in a sixteen-word table, writes twice d0 to the selected custom register, restores registers, and returns.
+- `wait_until_blitter_not_busy`: Polls bit 6 of byte offset 2 from a6 until it clears, then returns.
+- `encode_joystick_and_fire_state`: Clears d1, reads CIAA_PRA and JOY1DAT, converts fire and directional bits into bits 7, 2, 3, 0, and 1 of d1, stores its low byte, and returns.
+- `decode_keyboard_scan_and_set_key`: Rotates and inverts the scan code in d0, stores its low byte, and if the high bit is clear marks the indexed key byte and stores its translated key value.
+- `clear_released_key_state`: Clears the pending key longword, masks bit 7 from d0, clears the corresponding byte indexed from a5, and returns.
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `save_draw_parameters_and_run_stages`: Stores a0, d1, and d0 in three globals, calls an initial stage, conditionally calls two more stages when d0 is nonzero, reloads a6, clears d0, and returns.
+- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+- `call_library_vector_30`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `call_library_vector_42`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
+- `call_library_vector_36`: Library stub: loads a library base from a global variable and calls the library function at offset minus 36 of that base, returning its result to the caller.
+- `prepare_blit_and_invoke_callback`: Stores d1 globally, pops d3, transforms d2 into width values, doubles d5, loads the custom base, waits for the blitter, calls through a3, and returns.
+- `configure_blitter_copy_a_to_b`: Waits for the blitter, adds 8000 to a0 and a1, writes source pointers to offsets 76, 84, and 72 of a6, sets offset 80 to an address, stores d3, and returns.
+- `configure_blitter_copy_b_to_a`: Waits for the blitter, adds 8000 to a0 and a1, writes a1 at offset 80, writes an address at offset 76, stores a0 at offsets 84 and 72, stores d3, and returns.
+- `load_blitter_register_block`: Copies saved words into offsets 68 and 70 of a6, installs a1 and a0 pointers plus constant an address, duplicates d1 across three words, clears two words, and combines shifted d3 with d2.
+- `configure_masked_blitter_operation`: Writes minus one to words 68 and 70 of a6, installs a0 and a2 pointers, copies d1 to words 100 and 102, clears word 66, writes 2544 to word 64, and combines d3 with d2.
+- `save_state_run_setup_and_repeat`: Saves all data and address registers twice around setup calls, conditionally runs another call, stores d0 and d3 through a6, then makes three final calls.
+- `configure_four_plane_buffer_layout`: Stores a1 and two successive 8000-byte offsets through a6, copies d1 fields, combines d2 with shifted d3, calls once, then revises control fields.
+- `test_display_status_after_setup`: Clears a global word, preserves all registers, establishes d7, d6 and a5 values, performs setup calls, then records whether bit 13 of the a6 status word is clear.
+- `populate_display_fields_and_triple_call`: Preserves registers around preliminary calls, fills pointer and word fields through a6, combines shifted d3 with d2, writes a control word, then calls the same target three times.
+- `load_display_setup_constants`: Loads decimal 3580 into d7, decimal 4094 into d6, sets a5 to the fixed buffer base, and stores all ones at offset 70 from a6.
+- `configure_plane_pointers_from_a0`: Writes a0, a5, and two successive 8000-byte offsets through a6, copies d1 fields, combines d2 with shifted d3, calls once, and replaces selected fields.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_2`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_3`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_4`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_5`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_6`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_7`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_8`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_9`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_10`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_11`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_12`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_13`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_14`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_9`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_15`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_16`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_17`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_18`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_19`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_20`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_21`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_22`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_23`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_24`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 
 ### sp (raw code file, load address unknown)
 

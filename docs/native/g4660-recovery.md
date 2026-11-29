@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (2703424 top-level bytes in 109 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 794 of 794 named (18 author symbols), 794 of 794 described (290 by rule, 461 by the local model) |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 5 raw-word lines |
+| Functions named and described | pass, 835 of 835 named (18 author symbols), 835 of 835 described (321 by rule, 459 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 117 of 117 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 11288 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 26496 of 26496 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 26573 of 26573 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2177019 |
-| code | 119020 |
-| data | 337033 |
+| code | 119342 |
+| data | 336711 |
 | padding | 25808 |
 | unused | 44544 |
 
@@ -31,8 +31,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | port-handler | 1 | 306 | 1 |
 | parallel.device | 3 | 1069 | 87 |
 | Patrizier, Der (1992)(Ascon)(De)[cr TRSi](Disk 1 of 3).adf:trsi.1 | 5 | 230 | 17 |
-| Patrizier, Der (1992)(Ascon)(De)[cr TRSi](Disk 1 of 3).adf:Patrizier | 1 | 23142 | 531 |
-| tfmx.obj | 1 | 1072 | 133 |
+| Patrizier, Der (1992)(Ascon)(De)[cr TRSi](Disk 1 of 3).adf:Patrizier | 1 | 23147 | 531 |
+| tfmx.obj | 1 | 1144 | 174 |
 | Patrizier, Der (1992)(Ascon)(De)[cr TRSi](Disk 1 of 3).adf:bootblock | 1 | 18 | 1 |
 | Patrizier, Der (1992)(Ascon)(De)[cr TRSi](Disk 3 of 3).adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
@@ -223,7 +223,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_table_entry_3`: Updates a word value in a table at an offset determined by a shifted register value, then stores another register value to a global variable.
 - `initialize_game_state`: Initializes a game state variable by reading from a table using an index, updating the variable in a loop until it matches the index minus one, then returns.
 - `update_game_state`: Updates game state variables based on input status, modifies a global flag array, and returns.
-- `fall_through_entry_5`: Entry point part-way through straight-line code: runs three instructions (btst.l, ori.l, ori.b) and then falls through into the code that follows, with no return of its own.
+- `embedded_operand_data_table`: Contains bytes decoded as OR and bit-test instructions that modify a1, a4, and a6 without a return; this sequence is data, not executable code.
 - `update_game_state_variables`: Updates game state variables through a loop that processes data from tables, performs arithmetic operations on values, and calls routines to handle different game conditions based on comparison results.
 - `initialize_game_state_7`: Initializes game state by setting up pointers, calling hardware initialization routines, and configuring blitter settings before proceeding to main game loop.
 - `copy_memory_block`: Copies data between memory locations by loading a source address, performing a loop that transfers 10,031 words from one location to another, and then calls routines to handle blitter operations.
@@ -410,7 +410,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_add_ext_sub_bra`: Short code fragment that copies a fixed memory address to d2, then adds d2 to the memory at a0, then copies a fixed memory address to d2, then sign-extends d2, then subtracts d2 from the memory at a1, then copies 0 to a fixed memory address, then jumps to another point in the code.
 - `update_game_state_8`: Updates game state by initializing hardware components, configuring blitter settings, and managing input status checks.
 - `initialize_game_state_11`: Initializes game state by setting up hardware registers and configuring blitter settings, then branches to different handlers based on a condition in register d2.
-- `setup_and_execute_file_io`: Sets up file I/O operations by preparing parameters and calling system routines, handles file operations including opening and closing files, and manages memory allocation for data processing.
+- `load_capture_data_and_update_state`: Opens and closes Capture.dat through DOS operations, invokes formatting, blitter, file, accumulation, and state-update paths, then tail-branches into game-state updating.
 - `process_audio_and_graphics`: Processes audio-related operations by setting up file handles and calling system routines, manages graphics rendering through multiple function calls, and performs arithmetic operations on memory values.
 - `frag_move_lsl_lea_btst_beq_bra`: Short code fragment that copies a fixed memory address to d2, then shifts d2 left by 1, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to d5, then tests bit 0 of d5, then branches if the last result was zero, then loads the address of a fixed memory address into a0, then jumps to another point in the code.
 - `process_graphics_operations`: Loads values from tables, performs bit tests and comparisons, updates global variables, and calls routines to process graphics data.
@@ -767,6 +767,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_23`: Short code fragment that jumps to another point in the code.
 - `frag_bra_24`: Short code fragment that jumps to another point in the code.
 - `frag_bra_25`: Short code fragment that jumps to another point in the code.
+- `jump_to_calculate_and_store_values`: Jump stub: passes control straight on to calculate_and_store_values.
+- `jump_to_frag_move_tst_bne_bsr_bra`: Jump stub: passes control straight on to frag_move_tst_bne_bsr_bra.
+- `jump_to_frag_addq_bra`: Jump stub: passes control straight on to frag_addq_bra.
+- `jump_to_frag_clr_st_rts`: Jump stub: passes control straight on to frag_clr_st_rts.
 - `frag_addq_bra`: Short code fragment that adds 1 to the memory at an offset from a0, then jumps to another point in the code.
 - `frag_st_move_cmp_bne_bra`: Short code fragment that sets the memory at an offset from a0 to all ones, then copies the memory at an offset from a5 to d0, then compares d0 with the memory at an offset from a5, then branches if the last result was not zero, then copies the memory at an offset from a5 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_addq_bsr_st_rts`: Short code fragment that adds 1 to the memory at an offset from a5, then calls another routine, then sets the memory at an offset from a6 to all ones, then returns.
@@ -811,6 +815,37 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_39`: Short code fragment that jumps to another point in the code.
 - `frag_bra_40`: Short code fragment that jumps to another point in the code.
 - `frag_bra_41`: Short code fragment that jumps to another point in the code.
+- `jump_to_initialize_and_conditionally_u`: Jump stub: passes control straight on to initialize_and_conditionally_update.
+- `branch_to_continuation_001`: Transfers control directly to another code location without changing registers, memory or hardware before the branch.
+- `jump_to_frag_move_add_addq_bra_2`: Jump stub: passes control straight on to frag_move_add_addq_bra_2.
+- `jump_to_frag_move_addq_bra_4`: Jump stub: passes control straight on to frag_move_addq_bra_4.
+- `branch_to_continuation_002`: Transfers control directly to another code location without changing registers, memory or hardware before the branch.
+- `jump_to_frag_tst_bne_addq_bra`: Jump stub: passes control straight on to frag_tst_bne_addq_bra.
+- `jump_to_frag_move_ext_add_bra`: Jump stub: passes control straight on to frag_move_ext_add_bra.
+- `jump_to_frag_move_add_addq_bra`: Jump stub: passes control straight on to frag_move_add_addq_bra.
+- `jump_to_frag_clr_addq_tst_bne_move_bra`: Jump stub: passes control straight on to frag_clr_addq_tst_bne_move_bra.
+- `branch_to_continuation_002_2`: Transfers control directly to another code location without changing registers, memory or hardware before the branch.
+- `branch_to_continuation_002_3`: Transfers control directly to another code location without changing registers, memory or hardware before the branch.
+- `jump_to_frag_move_bra_8`: Jump stub: passes control straight on to frag_move_bra_8.
+- `jump_to_frag_move_tst_bne_bra`: Jump stub: passes control straight on to frag_move_tst_bne_bra.
+- `jump_to_update_and_modify_values`: Jump stub: passes control straight on to update_and_modify_values.
+- `jump_to_frag_clr_move_addq_bra`: Jump stub: passes control straight on to frag_clr_move_addq_bra.
+- `jump_to_frag_st_addq_bra`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_tst_beq_cmpi_subq_bra_2`: Jump stub: passes control straight on to frag_tst_beq_cmpi_subq_bra_2.
+- `jump_to_frag_tst_beq_cmpi_subq_bra_2_2`: Jump stub: passes control straight on to frag_tst_beq_cmpi_subq_bra_2.
+- `jump_to_frag_tst_beq_cmpi_subq_bra_2_3`: Jump stub: passes control straight on to frag_tst_beq_cmpi_subq_bra_2.
+- `jump_to_frag_tst_beq_cmpi_subq_bra_2_4`: Jump stub: passes control straight on to frag_tst_beq_cmpi_subq_bra_2.
+- `frag_bra_42`: Short code fragment that jumps to another point in the code.
+- `jump_to_frag_st_addq_bra_2`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_move_lsl_or_bsr_bra`: Jump stub: passes control straight on to frag_move_lsl_or_bsr_bra.
+- `jump_to_frag_st_addq_bra_3`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_st_addq_bra_4`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_st_addq_bra_5`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_st_addq_bra_6`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_st_addq_bra_7`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_st_addq_bra_8`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_st_addq_bra_9`: Jump stub: passes control straight on to frag_st_addq_bra.
+- `jump_to_frag_st_addq_bra_10`: Jump stub: passes control straight on to frag_st_addq_bra.
 - `frag_tst_beq_addq_bra`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was zero, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_st_addq_bra`: Short code fragment that sets the memory at an offset from a5 to all ones, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_clr_addq_tst_bne_move_bra`: Short code fragment that clears the memory at an offset from a5 (3 times in a row), then adds 1 to the memory at an offset from a5, then tests the memory at an offset from a6, then branches if the last result was not zero, then copies the memory at an offset from a5 to a fixed memory address, then jumps to another point in the code.
@@ -829,12 +864,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_add_addq_bra_2`: Short code fragment that copies the memory at an offset from a5 to d0, then adds d0 to d0, then adds the memory at an offset from a5 to d0, then adds the memory at an offset from a6 to d0, then copies d0 to the memory at an offset from a5, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_move_addq_bra_4`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a5, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_move_lsl_or_bsr_bra`: Short code fragment that copies the memory at an offset from a5 to the memory at an offset from a6, then copies the memory at an offset from a5 to d0, then shifts d0 left by 4, then merges d0 into the memory at an offset from a6, then copies the memory at an offset from a6 to d0, then calls another routine, then jumps to another point in the code.
+- `copy_values_and_continue_006`: Copies or transforms the listed values using d2, a1, a5, updates the specified memory fields, and then branches or returns as shown.
 - `frag_moveq_lea_bra`: Short code fragment that loads 0 into d2, then loads the address of a location in the code into a1, then jumps to another point in the code.
 - `calculate_and_store_value`: Computes a value using data from multiple memory locations, performs arithmetic operations including multiplication and bit shifting, then stores the result at offset 40 of a structure in a5.
 - `frag_move_tst_bne_bra`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a5, then tests the memory at an offset from a5, then branches if the last result was not zero, then copies the memory at an offset from a6 to the memory at an offset from a5, then jumps to another point in the code.
 - `initialize_and_conditionally_update`: Copies a byte from offset 19 of a structure in a6 to offset 34 of a structure in a5, sets another byte at offset 35 of the same structure to one, and conditionally updates memory based on a test result.
+- `iterate_and_update_state_007`: Repeats the listed comparisons and state updates using the shown registers and memory fields, then exits through the final branch or return.
+- `copy_values_and_continue_008`: Copies or transforms the listed values using a5, a6, updates the specified memory fields, and then branches or returns as shown.
 - `frag_clr_bra_2`: Short code fragment that clears the memory at an offset from a5 (4 times in a row), then jumps to another point in the code.
-- `calculate_and_store_offset_2`: Calculates an offset using a byte value from memory, loads a long value from that location, adds it to another value, and stores the result in memory.
+- `frag_tst_beq_cmpi_subq_bra_3`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was zero, then tests the memory at an offset from a5, then branches if the last result was zero, then compares the memory at an offset from a5 with 255, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a5, then jumps to another point in the code.
+- `execute_state_transition_010`: Performs the listed register and memory operations exactly once, then follows the final control transfer without adding any implicit calls.
+- `copy_values_and_continue_011`: Copies or transforms the listed values using d0, a5, a6, updates the specified memory fields, and then branches or returns as shown.
+- `copy_values_and_continue_012`: Copies or transforms the listed values using d0, a0, a5, a6, updates the specified memory fields, and then branches or returns as shown.
 - `frag_move_bra_8`: Short code fragment that copies the memory at an offset from a5 to the memory at an offset from a5 (2 times in a row), then jumps to another point in the code.
 - `update_and_modify_values`: Updates memory locations with values from registers, performs bit shifts and arithmetic operations, and modifies stored values based on calculated results.
 - `frag_clr_move_addq_bra`: Short code fragment that clears the memory at an offset from a5, then copies the memory at an offset from a6 to the memory at an offset from a5, then copies the memory at an offset from a6 to the memory at a4, then copies 1 to the memory at an offset from a5, then copies 1 to the memory at an offset from a4, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.

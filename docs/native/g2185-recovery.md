@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (903820 top-level bytes in 19 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 287 of 287 named (0 author symbols), 287 of 287 described (38 by rule, 59 by the local model) |
+| Bytes classified (909932 top-level bytes in 20 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 0 raw-word lines |
+| Functions named and described | pass, 323 of 323 named (0 author symbols), 323 of 323 described (45 by rule, 59 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2811 of 2811 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6784 of 6784 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 8441 of 8441 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 419742 |
-| code | 26076 |
-| data | 136952 |
-| padding | 4122 |
+| code | 31074 |
+| data | 138050 |
+| padding | 4138 |
 | unused | 316928 |
 
 ## Code units
@@ -34,12 +34,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | MegaBall (1991)(E. Mackey)(SW)[m ALE].adf:SHOW | 2 | 206 | 7 |
 | MegaBall (1991)(E. Mackey)(SW)[m ALE].adf:MEGABALL | 3 | 3622 | 83 |
 | MegaBall (1991)(E. Mackey)(SW)[m ALE].adf:bootblock | 1 | 107 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 671 | 52 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 673 | 52 |
+| unit:u4#packproof-None#unpacked | 2 | 1655 | 36 |
 
 ## Cases handled
 
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - megaball (1991)(e. mackey)(sw)[m ale]/MegaBall (1991)(E. Mackey)(SW)[m ALE].adf:SHOW: PowerPacker 2.3 (xfd) stream found by ancient scan (5076 -> 6112 bytes) but only 0 of 3 sampled windows are in reference RAM: not used
+- u4#packproof-None: code lead from fmtread (6112 bytes, hunk exe), 0 of 3 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 jump target
 - megaball (1991)(e. mackey)(sw)[m ale]/MegaBall (1991)(E. Mackey)(SW)[m ALE].adf:SHOW: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 
@@ -49,17 +51,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Copy protection found
 
-- none found
+- `load_password_checked_file` (u4#packproof-None#unpacked): Opens a named file, reads its header, prompts for a password if required, and allocates memory to decrunch the data. Kind: password check. Pass path: The routine loads a password-protected file and checks it against user input. If the password is correct, execution continues normally; otherwise, it displays 'Incorrect password, loading aborted!' and exits. The call sites show branching a.
 
 ## Functions
 
 
 ### MegaBall (1991)(E. Mackey)(SW)[m ALE].adf:iff.library
 
-- `open_helper_library_and_return`: Entry code for the iff library that opens a second library through the exec library, calls two of its routines, closes it and returns the value five.
-- `initialize_empty_list_header`: Stores its argument in a structure, records the result of a library call in another field, and sets up an empty list header inside the structure.
+- `run_iff_library_entry_check`: Entry point of the iff library file: it opens the DOS library, calls two of its routines, closes it again and returns a fixed error code of five.
+- `open_dos_and_init_list_2`: Library code that stores its argument in a record, opens the DOS library through the exec library and saves the returned base, then sets up an empty list head at a fixed offset in the record.
 - `allocate_and_queue_task_record`: When a condition holds, looks up the current task, allocates a memory block, stores the task pointer in it and adds it to a list.
-- `remove_node_and_decrement_count`: Removes an item from its list and frees its memory when a condition holds, then decrements a counter.
+- `free_node_when_countdown_ends`: Calls two routines to tear down a node and decrements a countdown field.
 - `remove_close_library_when_idle`: When its counter is zero, removes an item from its list, closes a library, frees the memory and returns a stored value.
 - `remove_close_and_free_record`: Removes an item from its list, closes a library and frees its memory, then returns a value read from the record.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
@@ -71,24 +73,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_fields_and_close_file`: Stores three values into a record, then closes the file through the dos library and returns.
 - `forward_to_iff_helper`: Calls one routine and returns, adding no other work.
 - `free_block_if_present`: Frees a memory block when one is passed in, using the exec library's free-memory routine, then calls another routine and returns.
-- `find_chunk_record_by_id`: Walks a list of records stored in a block, comparing each record's first field with a given value, and returns the first matching record or zero when it reaches the end.
+- `find_list_entry_by_key`: Walks a list of variable-length entries, each with a length field, and returns the entry whose first longword equals the search key.
 - `add_eight_to_routine_result`: Calls another routine and returns its result plus eight.
-- `pack_byte_groups_into_words`: Combines each group of three source bytes into one 16-bit word using shifts and ORs, writes the words to the destination in order and returns the number of groups.
-- `load_ilbm_bitmap_chunks`: Checks that a chunk is an ILBM form, then copies the bitmap header fields.
+- `unpack_triplet_bytes_to_words_3`: Library code that converts consecutive three-byte groups into 16-bit words, placing the first byte in the high bits and the upper nibble of the third byte in the low bits.
+- `decode_ilbm_picture_body`: Library code that checks the ILBM form tag, copies the bitmap header fields, and calls its decoding subroutines to fill the picture planes in the output buffer.
 - `tiny_move`: Small routine of 1 instruction that copies (a0)+ to (a1)+.
 - `copy_byte_block`: Copies a block of bytes from a source address to a destination address, using a count held in a register.
-- `unpack_packbits_run_data`: Decompresses run-length data: a negative count repeats the following byte that many times, and a non-negative count copies that many literal bytes, until the output count is used up.
+- `unpack_packbits_run_stream_2`: Library code that decodes a PackBits-style run-length stream: a negative control byte repeats the next byte, while a non-negative control byte copies that many following bytes literally, until the output count is used up.
 - `forward_to_iff_decoder`: Calls another routine and returns without other work, forwarding the caller's request to it.
 - `write_ilbm_file_with_header`: Writes an IFF ILBM file header, then for each image word expands it into three bytes and writes them to the file, closing the file when done.
 - `finish_iff_chunk_and_close`: Pads the written chunk to a four-byte boundary when needed, seeks back to the chunk size field, writes the final size and closes the file.
 - `close_file_if_open`: Closes the file through the dos library when a flag is set, then calls another routine and returns.
-- `write_bitplane_rows_with_offsets`: Computes row offsets for each bitplane from the image width and depth, then writes each plane's rows to the file one at a time, adding the offset of each row.
-- `write_compressed_plane_rows`: Computes row offsets for each bitplane, encodes each row with the run-length routine, adds the encoded size to a running total and writes the encoded row to the file.
+- `emit_weighted_row_sums_3`: Library code that computes eight weighted sums from a 16-bit header record and a multiplier, then writes each value with repeated DOS write calls and stops early if a call returns an error.
+- `emit_weighted_sums_and_total_3`: Library code that computes eight weighted sums like its neighbour, but also accumulates a running total from a subroutine call and writes the values through the DOS library, stopping on the first error.
 - `pack_bytes_run_length_encode`: Compresses a block with the PackBits run-length method: a run of at least three equal bytes becomes a negative count and the byte, and other bytes become literal runs with a positive count.
 - `pack_bytes_run_length_alternate`: Second entry of the same run-length encoder.
 - `write_packbits_literal_run`: Part of the run-length encoder that writes a block of literal bytes with a positive count, then checks for the next repeated run, and returns the output size so far.
-- `count_repeated_bytes_to_limit`: Counts how many following bytes repeat the first byte, stopping at the end of the data or after 128 bytes, and leaves the count in a register.
-- `find_current_task_record`: Looks up the current task, then walks a list of records and returns the first record whose task field matches it, or zero if none does.
+- `count_matching_byte_run_3`: Counts how many consecutive bytes equal the first byte, stopping at the end of the buffer or at a run length of 128, to decide whether a run should be packed.
+- `find_node_for_current_task`: Finds the current exec task and walks a linked list of nodes, returning the node whose stored task field matches it, or null when none matches.
 - `clear_record_field_when_flagged`: Calls another routine, then clears a field in the record when a condition does not hold, and returns one.
 - `store_nonzero_value_in_record`: Calls another routine, then stores the register value in a record field when that value is non-zero, and returns zero.
 - `take_record_value_or_fail`: Calls another routine.
@@ -103,11 +105,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### iff.library
 
-- `check_iff_library_entry`: Library code that opens the DOS library, calls two of its routines, closes the library, and returns a fixed error code.
+- `run_iff_library_entry_check_2`: Entry point of the iff library file: it opens the DOS library, calls two of its routines, closes it again and returns a fixed error code of five.
 - `open_dos_and_init_list`: Library code that stores an argument in a record, opens the DOS library, and initializes an empty list head at a fixed offset in the record.
 - `update_task_record_fields`: Library code that finds the current task's record and updates specific fields within it.
 - `return_stack_argument`: Returns the first argument pushed on the stack, unchanged.
-- `decrement_and_release_iff_node`: Library code that decrements a countdown field in a node and, when it reaches zero with a pending bit set, frees the memory and removes it from its list.
+- `free_node_when_countdown_ends_2`: Calls two routines to tear down a node and decrements a countdown field.
 - `manage_record_lifecycle`: Library code that either sets a pending bit on a record if the countdown is non-zero, or removes the record and closes the associated library if the countdown is zero.
 - `close_and_free_record`: Library code that closes a library, frees memory, and returns a value stored in a record.
 - `return_void`: This routine is an empty function that performs no operations and immediately returns to its caller.
@@ -165,8 +167,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_flag_and_increment_use`: Clears the pending-release bit in a flag byte of the object and increments its use count.
 - `decrement_use_count_checking_pending`: Decrements the object's use count.
 - `return_constant`: Returns the constant an address in d0 to the caller without any other effect.
-- `score_font_descriptor_match`: Compares two font descriptors by scoring the difference in their size and the style bits set differently between them, using a table of seven weights.
-- `load_named_font_file`: Copies a font name into a local buffer, then searches the FONTS directory for a matching font file using lock, examine and read library calls.
+- `compute_font_offset`: Calculates a signed offset value based on the difference between two 16-bit values and a bitwise comparison of two byte arrays.
+- `process_font_character_table`: Iterates through a table of font character structures to find the entry with the highest metric value.
 - `call_open_font`: Library stub: loads its arguments and the graphics library base, calls OpenFont and returns its result to the caller.
 - `call_close_font`: Library stub: loads its arguments and the graphics library base, calls CloseFont and returns its result to the caller.
 - `call_add_font`: Library stub: loads its arguments and the graphics library base, calls AddFont and returns its result to the caller.
@@ -195,8 +197,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `find_char_in_string`: Scans a zero-terminated string for a given byte and returns its address, or zero if the terminating zero byte is reached first.
 - `find_char_after_current_position`: Advances past the current position in a zero-terminated string and returns the address of the next byte matching the search byte, or zero if the terminating zero byte is reached first.
 - `tiny_moveq_rts_2`: Small routine of 2 instructions that loads 0 into d0, then returns.
-- `find_last_char_in_string`: Measures a zero-terminated string, then scans it backward from the end for a given byte, returning the address of the last match or zero if there is none.
-- `find_path_name_start`: Locates the last slash or colon in a path string and returns the address just after it, where the file name begins.
+- `find_char_backward`: This library routine calculates the length of a string and then scans it backwards from the end to locate the first occurrence of a specified character.
+- `validate_font_handle`: This library routine checks the validity of a font handle by attempting two specific operations.
 - `build_available_fonts_list`: Walks a list of font entries and writes a header and an array of records, each holding a name and style fields, into a caller's buffer.
 - `append_loaded_font_records`: Walks the list of loaded font entries, copying each name and style fields into the next record of the caller's array and counting the records.
 - `scan_font_directory_buffer`: Copies characters from a read buffer into a name buffer, and when a name is complete records its entry in the caller's array.
@@ -214,14 +216,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_executable_hunk_table`: Program entry code for the loader that allocates memory for each executable hunk, records the block addresses in a table, and checks each hunk against AmigaDOS hunk type codes.
 - `return_without_work`: Empty stub that returns to the caller without doing any work.
 - `busy_wait_loop`: Counts a register down to zero in a loop, using time without any other effect, and returns.
-- `decode_back_reference_stream`: Decodes a compressed data stream into a buffer, where a control value selects between repeating a byte and copying earlier output.
+- `decode_packed_byte_stream`: Reads control codes from an input stream and writes decoded bytes to an output buffer, either copying a run of bytes or repeating a value.
 - `tiny_moveq`: Small routine of 1 instruction that loads 1 into d0.
 - `decrement_loop_with_space_wrap`: Decrements a byte held in a data register once for each step of a count, and replaces it with a space character when it wraps to zero.
 - `stub_bad_instruction_data`: Decoder artefact: the bytes at this address do not decode as valid code, so no behaviour can be recovered from them.
 
 ### MegaBall (1991)(E. Mackey)(SW)[m ALE].adf:MEGABALL
 
-- `wait_startup_message_and_reply`: Program entry code that finds its own task and, when the task has no process data, waits for a startup message on its port and takes it.
+- `service_task_message_port`: Program entry that finds the current task, takes the system lock briefly, waits for and retrieves a message from the task's port, then releases the lock and calls its cleanup routines before returning zero.
 - `call_wait_t_o_f`: Wrapper that calls the graphics library function WaitTOF and returns its result to the caller.
 - `wait_for_frames`: Waits for the given number of display frames, calling the graphics library's vertical-blank wait once per frame.
 - `run_main_program_setup`: Main program routine that opens the diskfont, graphics and device resources, sets up the display and an interrupt server, shows a prompt telling the user to press 2 for two or SHIFT-Q to exit, and then runs its main loop.
@@ -256,16 +258,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_grid_cell_at_position`: Converts a position into a grid cell index and reads the cell value there.
 - `clear_grid_cell_and_blit`: Converts a position into a grid cell.
 - `format_decimal_digits`: Writes the digits of an unsigned number as decimal characters into a buffer, starting from the ten-thousands place and ending after the last digit, without a terminator.
-- `write_decimal_digits_from_divisor`: Writes the digits of an unsigned number as decimal characters into a buffer, using a divisor held in a register that starts at ten thousand and is reduced by ten on each step.
+- `format_decimal_with_divisor`: Writes a value into a character buffer as decimal ASCII digits, using a divisor register that starts at a caller-supplied value and is divided by ten on each pass.
 - `check_level_end_show_score`: Draws a row of marks with the blitter, and when the computed value reaches the target it writes the score and board label text, then displays them and returns.
 - `show_score_when_target_reached`: Updates a counter from a stored value on each pass, and when that value reaches the target it writes the score and board label text and displays it.
-- `blit_cell_if_occupied`: Converts a position into a grid cell and blits that cell's image only when the cell holds a non-zero value.
+- `draw_grid_cell_when_occupied`: Converts a position to a grid cell and, when the position sits on a cell boundary inside the grid and the cell is non-zero, calls a routine.
 - `forward_bitmap_blit_call`: Forwards a single argument-free call into the graphics library through its jump vector and returns the two result registers the library leaves behind.
 - `blit_sprite_table_entries`: Walks a table of sprite records, clamping each record's horizontal position against a limit and passing its position, size and bitmap fields to the graphics library.
 - `fade_palette_in_steps`: Builds thirteen palette levels by scaling each 4-bit red, green and blue value of a source palette by a rising factor and adding a fixed offset.
 - `fade_palette_out_steps`: Steps a palette from full strength down to zero across thirteen levels by scaling each colour channel, loading each level and running two routines per step.
 - `ramp_palette_brightness_steps`: Ramps a palette from black to full brightness across sixteen levels by scaling each 4-bit colour channel and loading each level.
-- `fade_palette_from_full_brightness`: Fades a palette from full brightness down to black over sixteen levels, loading each level into the display and waiting for the frame before the next step.
+- `fade_palette_out_framed`: Steps brightness from fifteen down to zero, scaling each four-bit colour component of a palette table and loading each step through the graphics library colour call.
 - `abort_io_until_cleared`: Repeatedly calls the exec library's abort-I/O entry on a stored request block until it returns zero, cancelling any outstanding transfers before the routine returns.
 - `wait_io_until_complete`: Repeatedly calls the exec library's wait-for-I/O entry on a stored request block until it returns zero, so the routine blocks until the transfer finishes.
 - `handle_board_file_selection`: Ignores input while a flag is set; otherwise it either clears the record table or selects one record by index, sets its state fields and calls library routines.
@@ -290,19 +292,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `open_intuition_window`: Opens an intuition window and stores its handle in a global slot for later drawing calls.
 - `open_main_window_checked`: Opens the main intuition window, storing the handle and redirecting a data slot to a fixed area when the open fails.
 - `call_close_window`: Wrapper that calls the intuition library function CloseWindow and returns its result to the caller.
-- `generate_random_quotient_remainder`: Advances a 16-bit pseudo-random state by multiplying and mixing it with fixed constants and a call counter, then returns the scrambled value split into a quotient and remainder for a divisor.
+- `generate_pseudo_random_number`: Mixes several global words with exclusive-or and multiplication, advances a state word, and returns a value reduced modulo the requested range plus one.
 - `call_routines_when_flagged`: Calls two routines only when a flag is set, and otherwise returns without doing anything.
 - `check_flag_and_call`: Checks a global flag and calls another routine if the flag is non-zero.
 - `call_routine_return_zero`: Calls a single routine and returns zero.
 - `forward_call_and_return_result`: Calls one routine and passes through the two result registers that routine leaves.
 - `initialise_sequence_playback`: Scans the sequence order table for the next entry, builds pattern pointer records for that sequence, clears the playback counters and marks playback as active.
-- `reset_channels_and_start_sequence`: Clears the four channel levels, scans the sequence order table to build pattern records, and sets the playback flags.
+- `init_audio_channels_and_index`: Clears four words and builds a pointer index table, then sets state flags.
 - `silence_audio_channels_when_flagged`: When a playback flag is set, it clears the flag and silences the four audio channels by zeroing their volumes and clearing the audio DMA bits.
 - `advance_playback_and_reload_audio`: Steps the playback position through the order table with wrap-around at 128, jumping back to the loop start at the end marker.
 - `decode_pattern_cell_effects`: Decodes one four-byte pattern cell, storing the sample pointer, length and period for its channel, then applies a volume, speed or effect command from the cell's low nibble.
 - `copy_record_word_to_target`: Copies a 16-bit field from a state record into a target location passed by pointer.
-- `scale_channel_volume_by_master`: Multiplies a channel's sample volume by the master volume and stores the scaled result in the channel record.
-- `update_countdown_channel_flag`: Masks a 12-bit field of a state record and compares it with a stored target, clearing the counter on equality and setting a flag when the value is below the target.
+- `scale_channel_volume`: Multiplies a stored 16-bit value by a global scale factor, shifts the product right by four bits, and writes the result as the channel volume.
+- `compare_low_bits_to_limit`: Takes the low twelve bits of a stored word into a second field and clears a flag when they equal a limit field.
 - `lookup_table_value_by_threshold`: Selects one of three fields by a global counter taken modulo three, then scans a table of 36 entries for the first value not below the record's threshold and stores the match in the record.
 
 ### MegaBall (1991)(E. Mackey)(SW)[m ALE].adf:bootblock
@@ -319,19 +321,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `setup_task_node_and_loop`: The decompiled body is only an endless loop, but the library calls it makes show that the entry finds the current task, allocates memory and adds a node to a list before looping.
 - `initialize_node_structure`: Sets up a node structure with initial values and calls a library function to allocate memory, storing the result at offset 40 of the structure.
-- `decrement_and_release_resources`: Decrements a countdown field in a record and, when the field reaches zero with a pending bit set, runs the release routine again.
+- `free_node_when_countdown_ends_3`: Calls two routines to tear down a node and decrements a countdown field.
 - `release_node_or_mark_pending`: Releases the node through the exec library and returns its stored result when the countdown field is zero.
-- `free_node_and_return_result`: Removes a node from its list, closes its associated library, frees its memory through the exec library, and returns the result stored in the record.
+- `close_library_and_free_node`: Calls routines that close a library and free a node's memory, then returns a stored result word from the node.
 - `parse_iff_header`: Reads and validates an IFF file header, allocates memory for the file structure, and sets up the file record with specific identifiers when the format is correct.
-- `open_file_and_check_format`: Attempts to open a file using a DOS library call and checks if the operation succeeded, setting a flag to indicate success or failure.
+- `open_iff_form_file`: Library code that opens an IFF file through the DOS library, reads its first chunk tag and verifies that it is a FORM, allocating and filling a record for it.
 - `read_iff_form_chunk_header`: Library code that reads a chunk header from the open IFF file through the DOS library.
 - `allocate_iff_chunk_record_3`: Library code that allocates a record for a chunk, stores the supplied tag and sizes in it, and returns a numbered error code if the allocation fails.
 - `write_chunk_tag_and_params`: Part of the IFF library: stores a tag value at the start of a buffer and writes it out through the file write call.
 - `store_fields_and_close_file_2`: Stores three values into a record at the address held in an address register, then closes the open file through a DOS call.
 - `forward_to_helper_and_return_2`: Calls a subroutine to reset a field and then returns without performing any additional operations.
 - `free_iff_record_if_present_2`: Frees memory allocated for an IFF record through the exec library when a pointer is provided, then calls a subroutine to reset a field.
-- `find_chunk_by_tag`: Walks a list of length-prefixed chunks that follow a header, comparing each chunk's tag with the requested value.
-- `return_call_result_plus_eight`: Calls a subroutine and returns its result with eight added to it.
+- `find_list_entry_by_key_2`: Walks a list of variable-length entries, each with a length field, and returns the entry whose first longword equals the search key.
+- `add_eight_to_call_result`: Calls a routine and adds eight to the value it returns.
 - `copy_block_bytes_by_count`: Copies bytes one at a time from the source to the destination until the count held in the data register expires.
 - `copy_block_bytes_checked_first`: Copies bytes from the source to the destination, testing the count before each byte, until the counter wraps past zero.
 - `unpack_packbits_run_stream`: Decodes a PackBits-style run-length stream: a negative control byte repeats the next byte, while a non-negative control byte copies that many following bytes literally, until the output count is used up.
@@ -346,7 +348,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `pack_literal_bytes_packbits`: Writes a literal run of bytes into a PackBits-style output, emitting a count byte and copying the bytes until a repeat is detected or the limit is reached.
 - `emit_packbits_runs`: Walks the source and writes either a repeated-byte run or a literal run into the output with the matching control byte, returning the total count after each run.
 - `count_matching_byte_run`: Counts how many consecutive bytes equal the first byte, stopping at the end of the buffer or at a run length of 128.
-- `find_node_by_task_id`: Fetches the current task identifier through the exec library and walks a linked list of records, returning the first record whose stored identifier matches, or null if none does.
+- `find_node_for_current_task_2`: Finds the current exec task and walks a linked list of nodes, returning the node whose stored task field matches it, or null when none matches.
 - `reset_field_and_return_one`: Clears a field in the target record when the test flag is not set, then returns one.
 - `store_nonzero_field_value`: Stores the incoming value in a field of the target record when that value is nonzero, then returns zero.
 - `get_and_clear_field`: This library code calls another routine to find a record, then either returns a longword from that record and clears it, or returns a failure value.
@@ -357,10 +359,49 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_ilbm_bitmap_header`: Checks the form tag for an ILBM picture and, when the bitmap header matches the expected depth, copies the header fields into a local record and passes them to the decoder.
 - `unpack_triplet_bytes_to_words`: Converts consecutive three-byte groups into 16-bit words, placing the first byte in the high bits and the upper nibble of the third byte in the low bits.
 - `return_call_result_plus_eight_2`: Calls a subroutine and returns its result with eight added to it.
-- `jump_to_find_chunk_by_tag`: Jump stub: passes control straight on to find_chunk_by_tag.
+- `jump_to_find_chunk_by_tag`: Jump stub: passes control straight on to find_list_entry_by_key_2.
 - `jump_to_unknown_location`: Jumps to a fixed memory address without any other operations, likely acting as a placeholder or redirect.
 - `jump_to_alternate_parse_routine`: Jumps to another fixed memory address, likely serving as an alternate code path for parsing IFF headers.
-- `jump_to_free_node_and_return_result`: Jump stub: passes control straight on to free_node_and_return_result.
+- `jump_to_free_node_and_return_result`: Jump stub: passes control straight on to close_library_and_free_node.
 - `jump_to_release_node_or_mark_pending`: Jump stub: passes control straight on to release_node_or_mark_pending.
-- `jump_to_decrement_and_release_resource`: Jump stub: passes control straight on to decrement_and_release_resources.
+- `jump_to_decrement_and_release_resource`: Jump stub: passes control straight on to free_node_when_countdown_ends_3.
 - `allocate_task_record_node`: When the lock flag is set and memory is allocated, it stores the current task identifier in the new node, clears its counter and links it into a list.
+
+### unit:u4#packproof-None#unpacked
+
+- `initialize_game`: Allocates memory, initializes data structures, sets up system signals, and opens the Exec library.
+- `release_resources_and_reply`: Runs an optional exit handler, closes the library, frees allocated memory, replies to a message, and returns a saved result value.
+- `parse_command_line`: Parses a command line string to identify and process specific flags and arguments, handling quoted strings and skipping whitespace, while branching to different subroutines based on detected command switches.
+- `load_password_checked_file`: Opens a named file, reads its header, prompts for a password if required, and allocates memory to decrunch the data.
+- `set_window_pointer_shape`: Sets the mouse pointer shape on a stored window using intuition.library with predefined pointer parameters.
+- `translate_image_load_result`: Runs the image reader and checks its result: a specific failure code prints a bad or non-IFF ILBM file message, and any other non-zero result is returned adjusted by four.
+- `shutdown_display_and_console`: Writes its message to the console window, closes the window and screen, frees the allocated memory and closes the libraries, then delays briefly.
+- `frag_link_movea_adda_moveq_jsr_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a4 to a0, then adds 44 to a0, then copies the memory at an offset from a5 to a1, then loads 32 into d0, then copies the memory at an offset from a4 to a6, then calls another routine, then removes the stack frame held in a5, then returns.
+- `frag_link_movem_movea_moveq_move_lea_br`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then copies a1 to a3, then loads 0 into d7, then copies a4 to a0, then copies a0 to d6, then copies a3 to d0, then copies d0 to a4, then loads the address of the memory at an offset from a4 into a3, then jumps to another point in the code.
+- `update_ball_positions`: Processes ball position data by reading coordinates from a structure, updating counters, and performing conditional memory operations based on bit flags and boundary checks before returning.
+- `update_frame_pointer`: Updates a frame pointer by incrementing a counter, copying data from one location to another, and managing a loop that continues until a comparison condition is met.
+- `frag_move_moveq_add_lea_adda_movea_bra`: Short code fragment that copies the memory at a2 to d0, then loads 0 into d5, then copies the memory at an offset from a7 to d5, then copies d5 to d1, then adds d1 to d1, then loads the address of the memory at an offset from a4 into a0, then adds d1 to a0, then copies a0 to a3, then copies d0 to the memory at an offset from a7, then jumps to another point in the code.
+- `update_frame_counter`: Updates a frame counter by decrementing it, copying data from one location to another, and managing a loop that continues until the counter reaches zero.
+- `register_interrupt_server`: Copies a 32-byte table, initializes an interrupt server structure with handler address, priority, and type, then registers it through exec.library.
+- `call_rem_int_server`: Library stub: loads its arguments and the exec library base, calls RemIntServer and returns its result to the caller.
+- `show_retry_error_window`: Opens an intuition window for an error prompt with the text 'Error, retry !', sets its titles and draws its border.
+- `send_print_request_to_printer`: Opens the printer device through its port, builds an I/O request from the given dimensions and settings, sends it synchronously, then closes the port and device.
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `parse_image_header`: Checks for specific magic identifiers in a data block and iterates through a table to update a value at an offset or call a function pointer.
+- `unpack_bitplane_rows`: Decodes byte-run compressed bitmap rows into bitplanes using the row size and plane count from the header.
+- `frag_tst_bne_subq`: Short code fragment that tests the memory at a0 (advancing a0), then branches if the last result was not zero, then subtracts 1 from a0.
+- `frag_move_bne_rts`: Short code fragment that copies the memory at a1 (advancing a1) to the memory at a0 (advancing a0), then branches if the last result was not zero, then returns.
+- `frag_movem_movea_bsr_rts`: Short code fragment that saves registers on the stack, then copies a1 to a3, then calls another routine, then restores saved registers from the stack, then returns.
+- `process_bit_data`: Processes bit data by performing bit shifts, conditional operations, and copying bytes between memory locations based on calculated offsets.
+- `frag_move_roxr_rts`: Short code fragment that copies the memory just below a0 (moving a0 down) to d5, then copies 16 to the condition codes, then rotates d5 right through the extend flag by 1, then returns.
+- `frag_lsr_bne_bsr_rts`: Short code fragment that shifts d5 right by 1, then branches if the last result was not zero, then calls another routine, then returns.
+- `process_color_data`: Processes color data by shifting bits, performing conditional operations, and calling other routines based on the results of those operations.
+- `frag_moveq_move_beq_ror_add_bra`: Short code fragment that loads 0 into d0, then loads 0 into d1, then copies the memory at a0 (advancing a0) to d1, then branches if the last result was zero, then rotates d0 right by d1, then adds d1 to d0, then jumps to another point in the code.
+- `frag_moveq_move_beq_rol_add_swap_bra_rt`: Short code fragment that loads 0 into d0, then loads 0 into d1, then copies the memory at a0 (advancing a0) to d1, then branches if the last result was zero, then rotates d0 left by 1, then adds d1 to d0, then swaps the halves of d0, then jumps to another point in the code, then returns.
+- `frag_move_addq_lsr_subq_eor_dbra_rts`: Short code fragment that copies d2 to the stack, then adds 3 to d1, then shifts d1 right by 2, then subtracts 1 from d1, then copies the memory at a0 to d2, then exclusive-ors d0 into d2, then copies d2 to the memory at a0 (advancing a0), then loops back while counting down d1, then copies the top of the stack to d2, then returns.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+- `free_msgport_signal_and_memory`: Removes the message port from the exec list if its name is set, marks it invalid, frees its signal bit and releases its thirty-four byte memory block.
+- `allocate_and_initialize_structure`: The routine allocates memory for a structure, populates its fields with provided arguments and system values, and inserts it into a linked list.
+- `free_memory_block_by_size_field`: Marks the structure invalid, sets two longword fields to minus one, then frees the memory block using the word size stored at offset eighteen.
+- `set_message_type_and_target`: If a non-zero parameter is provided, it calls another routine via a global table and populates the returned structure with a message type, a zero byte, the original parameter, and a 16-bit value.

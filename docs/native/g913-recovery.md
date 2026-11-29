@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901212 top-level bytes in 44 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 58 raw-word lines |
-| Functions named and described | pass, 275 of 275 named (0 author symbols), 275 of 275 described (91 by rule, 173 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 5299 of 5299 (100.00%) |
+| Bytes classified (1034582 top-level bytes in 46 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 58 raw-word lines |
+| Functions named and described | pass, 310 of 310 named (0 author symbols), 310 of 310 described (99 by rule, 174 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 5428 of 5428 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8429 of 8429 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 8941 of 8941 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 483202 |
-| code | 30020 |
-| data | 123697 |
-| padding | 10853 |
+| code | 32402 |
+| data | 254683 |
+| padding | 10855 |
 | unused | 253440 |
 
 ## Code units
@@ -28,18 +28,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | mem | 2 | 117 | 2 |
-| Tron 5000 (1988)(Softgang).adf:   | 3 | 6983 | 202 |
+| Tron 5000 (1988)(Softgang).adf:   | 3 | 7025 | 203 |
 | Tron 5000 (1988)(Softgang).adf:  | 3 | 421 | 9 |
 | 8 | 1 | 62 | 2 |
 | diskfont.library | 13 | 830 | 53 |
 | Tron 5000 (1988)(Softgang).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 6 |
+| unit:u2#packproof-None#unpacked | 2 | 466 | 33 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 
 ## Cases handled
 
+- 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - tron 5000 (1988)(softgang)/Tron 5000 (1988)(Softgang).adf: : HQC Cruncher 2.0 (xfd) stream found by ancient scan (59604 -> 133348 bytes) but only 0 of 38 sampled windows are in reference RAM: not used
+- u2#packproof-None: code lead from fmtread (133348 bytes, hunk exe), 0 of 38 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 22 bytes, added as run-time units
 - tron 5000 (1988)(softgang)/Tron 5000 (1988)(Softgang).adf: : a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 
 ## Cracktros (kept, not protection)
@@ -64,7 +69,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_stub_with_fixed_argument`: Calls a library stub with a base-relative address and the constant two, then returns.
 - `initialize_graphics_and_load_assets`: Loads an ILBM image and validates its resolution and bitplane depth, then proceeds to open the diskfont library and a specific font.
 - `update_counters_and_call_routine`: This routine increments two counters, sets a flag word, adjusts two values by fixed offsets, and passes them with constant arguments to another routine.
-- `update_counters_and_call_routine_alt`: This routine increments a counter from a stored value, sets a flag word, increments a second counter, passes two offset values with constant arguments to another routine, then calls it with a constant.
+- `update_counters_and_call_routine_2`: This routine increments a counter from a stored value, sets a flag word, increments a second counter, passes two offset values with constant arguments to another routine, then calls it with a constant.
 - `process_conditional_parameters`: Checks a value at an offset from a pointer; if it is two, it calls a library stub with a specific address and returns; otherwise, it performs different sequences of library calls and arithmetic based on the value at another offset from the pointer.
 - `advance_positions_five_steps`: Runs a five-step loop that adds velocity values to two stored positions, clears a flag word when a position leaves a fixed range, and calls library stubs to test and update the position each step.
 - `update_position_with_bounds_check`: Runs a loop that adds velocity to two stored positions and calls library stubs to test them, but if a position leaves a specific range, it clears a flag and returns.
@@ -118,6 +123,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `fill_slot_values_from_stub`: Loops over a count of four-byte slots, fetching a value through a routine and a library stub for each, storing it at a fixed offset in the slot and calling a further routine when the value is zero.
 - `release_nonzero_slot_handles`: Walks a slot array whose length is given by a count byte, releasing each non-zero pointer through another routine and clearing it to zero.
 - `initialize_sound_file_resources`: Checks if a sound file pointer exists in a table, then attempts to open the file and allocate memory for it.
+- `process_resource_tables`: Iterates through two resource tables, calling handlers for non-null entries, and increments counters until reaching a limit of five entries per table.
 - `initialize_audio_slots_and_records`: Fills two arrays of five four-byte slots with values returned by other routines, then opens the audio device and reports an error through the text system if it fails.
 - `configure_channel_slot`: If the channel's flag is set, writes fixed field values and the channel's stored parameters into a slot structure and calls another routine.
 - `configure_channel_slot_pair`: If the channel and a shared flag are clear, writes field values into a slot structure, passes it to another routine, then writes a second configuration with position fields when a computed threshold is met.
@@ -348,3 +354,43 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_3`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_4`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+
+### unit:u2#packproof-None#unpacked
+
+- `initialize_system_resources`: Calls two routines, disables interrupts, opens the graphics library, and initializes multiple data tables by copying values from memory and filling them with repeating patterns.
+- `frag_addi_cmpi_bne_move_btst_rts`: Short code fragment that adds 1 to a fixed memory address, then compares a fixed memory address with 15, then branches if the last result was not zero, then copies 0 to a fixed memory address, then copies a fixed memory address to d1, then tests bit 9 of d1, then branches if the last result was not zero, then tests bit 1 of d1, then branches if the last result was not zero, then returns.
+- `frag_cmpi_beq_addi_rts`: Short code fragment that compares a fixed memory address with 2, then branches if the last result was zero, then adds 1 to a fixed memory address, then returns.
+- `frag_cmpi_beq_subi_rts`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was zero, then subtracts 1 from a fixed memory address, then returns.
+- `frag_movem_bsr_jsr_movea_jmp`: Short code fragment that saves registers on the stack, then calls another routine (5 times in a row), then restores saved registers from the stack, then copies a fixed memory address to a0, then jumps to the address in a0.
+- `frag_cmpi_beq_rts`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was zero, then compares a fixed memory address with 1, then branches if the last result was zero, then compares a fixed memory address with 2, then branches if the last result was zero, then returns.
+- `frag_jsr_rts`: Short code fragment that calls another routine, then returns.
+- `frag_jsr_rts_2`: Short code fragment that calls another routine (2 times in a row), then returns.
+- `program`: Calls an initialization routine, a main routine, and an exit routine before returning.
+- `update_global_counter`: Decrements a global byte counter and clears a long variable when the counter reaches zero.
+- `process_bit_streams`: Calculates an index from a byte, copies a block of 48 words from a source table to a destination, and performs a bit-shifting loop that processes 16 words by shifting bits based on a carry and a status register bit.
+- `frag_lea_move_addi_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then copies 59913 to d1, then copies 120 to d0, then copies d1 to the memory at a0 (advancing a0), then copies 65534 to the memory at a0 (advancing a0), then copies 388 to the memory at a0 (advancing a0), then copies 0 to the memory at a0 (advancing a0), then adds 310 to d1, then loops back while counting down d0, then returns.
+- `populate_structured_table`: Fills a table with a repeating pattern of a starting word, negative two, a constant, and values copied from another table using a loop.
+- `copy_and_rearrange_data`: Copies a block of data from one location to another, then performs a second pass that copies data from the source to a destination while skipping every three words.
+- `apply_offset_to_tables`: Iterates through two different tables, adding a value derived from a source table to the contents of the destination tables at specific intervals.
+- `set_pointer_array`: Stores a series of longwords into a table of pointers, then iterates through that table to clear the memory pointed to by each entry before storing a single byte from a table into a final global variable.
+- `reset_audio_volumes`: The routine writes zero to four global variables and then writes zero to the four audio channel volume registers AUD0VOL through AUD3VOL, effectively silencing all audio channels.
+- `disable_dma_and_audio`: Clears a global word, sets four audio volume registers to zero, and writes a value to the DMA control register to enable specific channels.
+- `frag_movem_cmpi_beq_addq_bne_clr_bra`: Short code fragment that saves registers on the stack, then compares a fixed memory address with 0, then branches if the last result was zero, then adds 1 to a fixed memory address, then compares a fixed memory address with 6, then branches if the last result was not zero, then clears a fixed memory address, then jumps to another point in the code.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `process_hardware_registers`: Iterates through four structures, checking if a byte at offset 3 is non-zero, and if so, calls another routine with a specific hardware register address in a5.
+- `frag_move_andi_cmpi_beq_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then masks d0 with 15, then compares d0 with 1, then branches if the last result was zero, then compares d0 with 2, then branches if the last result was zero, then returns.
+- `select_and_branch`: Compares a word value at a fixed offset with constants one through five, and branches to different locations based on the comparison result.
+- `frag_clr_move_lsr_bra`: Short code fragment that clears d0, then copies the memory at an offset from a6 to d0, then shifts d0 right by 4, then jumps to another point in the code.
+- `frag_clr_move_andi_bra`: Short code fragment that clears d0, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then jumps to another point in the code.
+- `frag_move_bra`: Short code fragment that copies the memory at an offset from a6 to d2, then jumps to another point in the code.
+- `frag_lsl_clr_move_lea_cmp_beq_addq_bra`: Short code fragment that shifts d0 left by 1, then clears d1, then copies the memory at an offset from a6 to d1, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to d2, then compares d1 with the memory at a0, then branches if the last result was zero, then adds 2 to a0, then jumps to another point in the code.
+- `frag_move_rts`: Short code fragment that copies d2 to the memory at an offset from a5, then returns.
+- `frag_clr_move_lsr_cmpi_beq_add_rts`: Short code fragment that clears d0, then copies the memory at an offset from a6 to d0, then shifts d0 right by 4, then compares d0 with 0, then branches if the last result was zero, then adds d0 to the memory at a6, then copies the memory at a6 to the memory at an offset from a5, then returns.
+- `frag_clr_move_andi_cmpi_beq_sub_rts`: Short code fragment that clears d0, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then compares d0 with 0, then branches if the last result was zero, then subtracts d0 from the memory at a6, then copies the memory at a6 to the memory at an offset from a5, then returns.
+- `manage_audio_dma`: Calls another routine four times to update audio channel parameters, waits for a delay loop, enables DMA channels by setting bit 15 of DMACON, and updates audio registers based on flags in global variables.
+- `update_dma_structure`: Updates a structure with values from tables based on a byte index, calculates a value using multiplication and addition, and stores results in the structure.
+- `update_dma_and_structure`: Calculates a value from a structure in a6 and a register, stores it in a structure in a5, and if a value in a6 is non-zero, updates DMACON, a structure in a5, and a global variable.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_tst_move_rte`: Short code fragment that tests a fixed memory address (2 times in a row), then copies 16271 to a fixed memory address, then returns from the exception.

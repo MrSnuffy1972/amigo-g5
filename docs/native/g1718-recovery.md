@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (930928 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 137 raw-word lines |
-| Functions named and described | pass, 145 of 145 named (0 author symbols), 145 of 145 described (4 by rule, 112 by the local model) |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 138 raw-word lines |
+| Functions named and described | pass, 150 of 150 named (0 author symbols), 150 of 150 described (7 by rule, 113 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2254 of 2254 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 2560 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5899 of 5899 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6086 of 6086 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 1588 |
-| code | 26636 |
-| data | 901166 |
+| asset | 1432 |
+| code | 27722 |
+| data | 900236 |
 | padding | 2 |
 | unused | 1536 |
 
@@ -28,8 +28,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Venus the Flytrap (1990)(Gremlin)[cr QTX][t +6 Inner-City].adf:bootblock | 1 | 265 | 28 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3531 | 61 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1737 | 38 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3564 | 64 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1911 | 40 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 189 | 13 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 177 | 5 |
 | Venus the Flytrap (1990)(Gremlin)[cr QTX][t +6 Inner-City].adf bytes 1024-3584 (code never loaded by a reference run) | 1 | 0 | 0 |
@@ -119,13 +119,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `calculate_address_from_table`: Performs a series of checks on a table and calculates a new value for a global variable based on certain byte patterns.
 - `update_event_list_counters`: Decrements a global counter and, if it reaches zero, iterates through a list of event records to update their internal offsets and counters.
 - `call_other_routine`: Calls another routine and returns.
+- `frag_ori_move_dbra_subq_bne_rts`: Short code fragment that merges 0 into the memory at a0, then copies d0 to a fixed memory address, then loops back while counting down d0, then subtracts 1 from d1, then branches if the last result was not zero, then returns.
+- `tiny_ori_clr_rts`: Small routine of 3 instructions that merges 4 into (a6), then clears d0, then returns.
+- `tiny_moveq_rts_2`: Small routine of 2 instructions that loads 255 into d0, then returns.
 - `spin_forever`: Enters an endless loop that never returns.
-- `loop_repeated_calls`: Repeatedly calls another routine a fixed number of times in a loop.
+- `loop_spin_forever_2`: Repeatedly calls a routine a fixed number of times, where each iteration calls another routine multiple times.
 - `decrement_table_values`: Iterates through a table of words, decrementing certain bitfields or bytes within each word and storing the result back.
 - `set_hardware_parameters`: Sets several global variables to fixed values and enters a loop that updates a pointer and a global variable with fixed offsets and values.
 - `process_data_structure`: Checks a global variable and a pointer against specific values before searching a table to initialize a data structure.
 - `check_bitmask`: Checks the status of specific bits in a global variable and updates that variable based on the results.
-- `update_global_bitmask`: Checks specific bits of a global variable and updates a global variable with a new value based on those checks.
+- `update_input_state`: Reads input flags from multiple global variables, combines them with joystick status, stores the result in a buffer, and updates several global variables based on the buffer contents.
 - `copy_structured_data_blocks`: Copies eight blocks of data from a source table to a destination, with the byte order of the source elements depending on a global variable.
 - `populate_table_entries`: Checks a global variable and, through a series of calls to another routine, writes specific values to offsets of a pointer if certain conditions are met.
 - `initialize_table_entry`: Searches a table for an empty entry and populates it with specific values based on a global variable.
@@ -170,12 +173,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `validate_and_initialize_entry`: Checks if a pointer-based range falls within specific boundaries and, if certain conditions are met, initializes a table entry with a pointer to a data table and a constant value.
 - `initialize_table_entry_2`: Iterates through a table of entries until a zero sentinel is found, then initializes that entry with specific constant values and data from another source.
 - `increment_short_value`: Adds sixteen to a sixteen-bit value stored at an offset from a pointer.
+- `check_and_update_counter`: Performs conditional updates to a global counter variable based on comparisons with fixed values, and calls other routines to modify global state.
+- `increment_global_variable`: Checks a global variable and, if it does not equal a certain constant, increments it by one.
+- `update_global_variables`: Updates multiple global variables conditionally based on comparison results, performs bit operations on a variable, and executes recursive counter increments.
 - `update_global_with_table_lookup`: Calculates an offset using a global variable and a table, then checks if a value from that table or another offset is less than the current global variable to potentially update a global flag.
 - `validate_table_index`: Calculates an index using a global variable and a table, then checks if values retrieved from the resulting address are within specific bounds.
 - `execute_recursive_counter_increment`: Executes a recursive routine that increments a global variable by a fixed amount if it is non-zero, or resets it to zero, or executes a sequence of recursive calls with conditional increments.
 - `lookup_table_entry`: Performs complex arithmetic on a global variable to calculate a pointer into a table and retrieves a masked value from it.
 - `conditionally_update_globals`: Compares a global word to 1 and branches to another routine if equal; otherwise, it clears a byte at a global address, calls another routine with a value in d5, and if a byte at a global address is non-zero, increments a global byte by 4, then repeats this with a different d5 value and a different increment.
-- `execute_sequential_updates`: Clears a byte at a global address, calls another routine with a value in d5, and if a byte at a global address is non-zero, increments a global byte by 4; it then repeats this process with a different value in d5 and a different increment value.
 - `calculate_table_index`: Clears a byte at a global address, performs arithmetic using values from several global variables and a table, and if certain conditions are met, sets bytes at two different global addresses and calls another routine via a tail branch.
 - `execute_nested_loops`: Runs a nested loop structure that increments a global variable through several iterations.
 - `check_conditional_table_entry`: Uses a pointer to check if a value within a specific range exists in a table, potentially triggering a recursive call.
@@ -194,7 +199,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `perform_swapped_data_copy`: Copies data between two locations while swapping the order of specific byte offsets based on a global variable.
 - `copy_swapped_data_blocks_3`: Copies data from a source table to a destination buffer using a specific byte selection pattern that toggles based on a global variable.
 - `perform_swapped_data_copy_variant`: Performs a data copy or swap between a source and destination pointer, where the source or destination or certain offsets are selected based on a global variable.
-- `copy_swapped_data_blocks`: Iterates through a source buffer to copy data into a destination buffer, where the specific byte selection from the source is toggled based on the state of a global variable.
+- `perform_swapped_data_copy_variant_2`: Performs a data copy or swap between a source and destination pointer, where the source or destination or certain offsets are selected based on a global variable.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

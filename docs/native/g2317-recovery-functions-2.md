@@ -5,6 +5,7 @@
 ### King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:prog
 (continued)
 
+- `branch_to_offset_6_one`: The routine pushes a word and a long value from the stack, calls another routine, and then branches to another routine.
 - `search_array_and_call_handler`: Checks a 16-bit value at offset 20 of a structure; if non-zero, it calculates an index into an array using a 16-bit value from offset -8, pushes a word from offset 6 of the resulting array element and a longword from offset 0 of that element onto the stack, and calls another routine.
 - `branch_to_offset_6_two`: The routine pushes a word and a long value from the stack, calls another routine, and then branches to another routine.
 - `branch_on_d0_decrement`: Tests d0 and branches if it is zero, otherwise decrements d0 by one and branches if it is zero, otherwise performs an unconditional branch.
@@ -1102,6 +1103,7 @@
 - `save_context_and_jump`: Pops a pointer from the stack into a1, pops another pointer into a0, saves registers d3 through d7 and a1 through a7 to the location in a0, and jumps to the address in a1.
 - `jump_if_not_zero`: Loads a pointer from offset 4 of the stack into a0 and a word from offset 8 into d0; if d0 is not zero, it jumps to another routine, otherwise it saves registers d3 through d7 and a1 through a7 to the location in a0 and jumps to the address in a1.
 - `clear_zero_table_and_dispatch`: The routine clears a block of memory to zero, stores a pointer to a library base, copies a global variable into a local slot and checks a flag in that variable.
+- `initialize_dos_library`: Loads a string address from a fixed location into register a1, calls a library function using vector -408(a6), stores the returned value to memory location -23350(a4), and branches based on whether the result is zero.
 - `load_address_to_a4`: Loads the constant address 7ffe into register a4 and returns.
 - `initiate_game_state`: The routine initializes a game state structure pointed to by a global variable, sets several flags in the structure, writes a magic constant into a table entry and then dispatches to other routines to load resources and start execution.
 - `move_d0_to_d5`: Copies the contents of register d0 into register d5.
@@ -1176,6 +1178,7 @@
 - `clear_and_branch_on_index_zero`: Clears register d0 and branches to another routine, which is called by call_scaled_function if the table entry being validated is zero.
 - `recursive_handler_check`: Checks a global variable for a non-zero value and, if set, calls the routine stored there.
 - `process_event_queue`: The routine checks a set of flags stored via a base pointer and, when set, invokes another routine with arguments derived from those flags and a table of function pointers.
+- `process_input_events`: Tests two long values at offsets -23336(a4) and -23324(a4) in a global structure, performs conditional operations on word values from the structure, calls library functions with parameters from the structure, and manages stack space before returning.
 - `tiny_move_unlk_rts_2`: Small routine of 3 instructions that copies (a7)+ to d4, then removes the stack frame held in a5, then returns.
 - `jump_to_close_handler`: Performs an indirect jump to a routine located at an offset from a pointer stored in a structure.
 - `call_close`: Wrapper that calls the dos library function Close and returns its result to the caller.
@@ -1443,10 +1446,7 @@
 - `close_file_if_flag_set`: Checks if bit 8 and 10 are set in a word at an offset of a structure, and if so, calls another routine and stores a constant in a global variable.
 - `update_structure_data`: Writes a 32-bit value and a 16-bit value into a structure at an offset calculated from d4, then conditionally calls another routine if a bit is set in a byte at offset 12 of a structure.
 - `copy_memory_range`: Compares two pointers and a count; if the pointers are not equal, it copies a block of memory byte-by-byte, handling forward or backward movement based on the pointer order, and uses a loop controlled by a signed counter.
+- `initialize_game_state_4_2`: Loads a string address from memory location 3174 into register a1, calls a library function using vector -408(a6), stores the returned value to memory location -32496(a4), and branches based on whether the result is zero.
 - `load_address_constant`: Loads the constant value seven million nine hundred ninety-nine thousand nine hundred ninety-nine into register a4 and returns.
 - `parse_string_into_tokens_2`: Parses a string by identifying whitespace-separated tokens or quoted substrings, then stores these tokens into a newly allocated array of pointers.
 - `set_short_and_branch`: Moves the value in register d0 to register d0, sets register d0 to thirty-two thousand seven hundred sixty-seven, and branches to another routine.
-- `copy_string_with_limit`: Copies bytes from a source pointer to a destination pointer, stopping at a null terminator or when a counter reaches negative one, and ensures a null terminator is written at the next destination byte if the counter expires first.
-- `copy_string_pad_zeros`: Copies bytes from a source to a destination up to a specified count or until a null terminator is found, then fills any remaining bytes in the count with zeros.
-- `process_window_icon`: Calls several routines to manipulate a window structure, including updating an icon, setting values at specific offsets in a structure pointed to by a2, and performing a final call using a value from a global variable.
-- `move_long_register_alt`: Copies a 32-bit value from register d0 to register d5.

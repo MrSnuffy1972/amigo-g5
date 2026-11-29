@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901584 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 17 of 17 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 2977 of 2977 named (139 author symbols), 2977 of 2977 described (269 by rule, 2602 by the local model) |
+| Functions named and described | pass, 2983 of 2983 named (139 author symbols), 2983 of 2983 described (269 by rule, 2608 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 393 of 393 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 48300 of 48301 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 48306 of 48307 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 253168 |
-| code | 163692 |
-| data | 374597 |
+| code | 163704 |
+| data | 374585 |
 | padding | 6191 |
 | unused | 103936 |
 
@@ -27,16 +27,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:Install | 3 | 5285 | 159 |
+| King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:Install | 3 | 5287 | 161 |
 | stack | 2 | 117 | 2 |
 | SkidRow | 2 | 233 | 8 |
 | endcli | 2 | 182 | 3 |
 | click | 1 | 3 | 1 |
 | King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:amiga3v.drv | 3 | 889 | 66 |
 | King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:mt32.drv | 3 | 564 | 45 |
-| King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:prog | 3 | 35935 | 2390 |
+| King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:prog | 3 | 35937 | 2392 |
 | King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:amigasnd.drv | 3 | 3107 | 166 |
-| King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:kq1 | 3 | 1809 | 120 |
+| King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:kq1 | 3 | 1811 | 122 |
 | King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:bootblock | 1 | 113 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 2 |
@@ -127,6 +127,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `_creat`: Pushes two values onto the stack and calls another routine.
 - `_open`: Iterates through a table to find an available entry, potentially locking, deleting, or opening files and libraries, and updates the table with the resulting file pointer and flags.
 - `_read`: Calculates a buffer address and size, checks if a pointer or range is valid, and if so, calls __Read to fill the buffer, while calling _Chk_Abort, __IoErr, __main, and _geta4 or otherwise returning a status or error code.
+- `initialize_installation`: Loads a string address from a fixed location into register a1, calls a library function with a constant, stores the result in a global variable, and branches based on whether the result is zero.
 - `_geta4`: Loads the constant value seven thousand one hundred sixty-six into register a4 and returns.
 - `__main`: Allocates a block of memory and initializes fields in a global structure, then obtains the current task and either processes a Workbench message or parses command-line arguments.
 - `tiny_move`: Small routine of 1 instruction that copies d0 to d5.
@@ -168,6 +169,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `__abort`: Passes the result of a function call to a write wrapper followed by an output wrapper.
 - `_exit`: Checks a global variable and, if non-zero, calls the routine stored there as a cleanup handler, then calls the standard exit routine.
 - `__exit`: Releases resources allocated during installation and then terminates the installer by closing open file handles, freeing memory blocks, unlocking a lock, closing up to four libraries, optionally performing a supervisor-mode stack switch, freeing additional memory if present, and finally either replies to a message or forbids further interrupts before returning.
+- `free_memory_blocks`: Frees two memory blocks using values from a global structure and then calls Forbid.
 - `tiny_move_unlk_rts`: Small routine of 3 instructions that copies (a7)+ to d4, then removes the stack frame held in a5, then returns.
 - `_close`: Validates a file descriptor, checks a bit in a structure at offset 4, and if the bit is not set, calls a routine to close the file and clears the pointer at that location.
 - `_Close`: Jump stub: passes control straight on to __Close.
@@ -1524,6 +1526,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_table_entries_and_update_state`: Iterates through a table of 8-byte entries using an index, calling two different subroutines based on the result of the first call, and then updates several fields in a structure using values from another table.
 - `iterate_table_entries`: Iterates through a table of 8-byte entries using an index stored at offset -8 of a structure in a5.
 - `iterate_and_test_collision_table`: Iterates through a table of entries using an index stored at offset negative 8 of a structure, calling a routine to check for intersections with a specified area.
-- `branch_to_offset_6_one`: The routine pushes a word and a long value from the stack, calls another routine, and then branches to another routine.
 
 The function list continues in: g2317-recovery-functions-2.md, g2317-recovery-functions-3.md.

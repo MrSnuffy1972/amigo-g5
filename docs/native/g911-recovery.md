@@ -8,26 +8,26 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901280 top-level bytes in 18 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 141 of 141 named (0 author symbols), 141 of 141 described (4 by rule, 129 by the local model) |
+| Functions named and described | pass, 143 of 143 named (0 author symbols), 143 of 143 described (4 by rule, 131 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2673 of 2673 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4163 of 4163 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4208 of 4208 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 785720 |
-| code | 18658 |
-| data | 92827 |
-| padding | 3563 |
+| code | 18968 |
+| data | 92515 |
+| padding | 3565 |
 | unused | 512 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Tornado Ground Attack (1991)(Energize)[cr FLT].adf:game.prg | 4 | 3867 | 133 |
+| Tornado Ground Attack (1991)(Energize)[cr FLT].adf:game.prg | 4 | 3918 | 135 |
 | Tornado Ground Attack (1991)(Energize)[cr FLT].adf:echo | 2 | 117 | 2 |
 | Tornado Ground Attack (1991)(Energize)[cr FLT].adf:FLT | 1 | 155 | 3 |
 | Tornado Ground Attack (1991)(Energize)[cr FLT].adf:bootblock | 1 | 10 | 1 |
@@ -90,7 +90,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `poll_long_word`: Loops until a long word at a specific memory location is non-zero.
 - `initialize_device_handler`: Calls two routines to store their return values in global variables, then if the second value is non-zero, calls a routine via a pointer from a global variable and performs further operations on a structure.
 - `manage_message_ports`: If a pointer in a global variable is non-zero and its offset 20 is non-zero, it sets a field at offset 40 to a constant, sets a field at offset 40 to 10, and calls two functions; it then calls a third routine and jumps to a fourth routine using a pointer from offset 2 of the original structure.
-- `update_status_byte`: Checks a byte at offset 4 of a structure in a0; if it is 1, it verifies a signed word at offset 6 is non-negative, checks bit 4 of a word at offset 8, and if bit 2 of a byte at offset 9 is clear, it clears that bit and potentially updates a global word with the value from offset 6.
+- `update_state_from_pointer`: checks specific bytes within a structure pointed to by a register and updates global variables based on those values.
 - `allocate_and_initialize_structure`: Calls several functions to allocate memory and signals, then populates a structure with data from a global variable and other sources.
 - `free_message_port`: Validates a pointer, invokes cleanup routines, sets specific bytes to zero or maximum values, and frees associated memory and signals.
 - `set_handler_data`: The routine checks a pointer argument and, if non-zero, calls a function obtained from a global variable table.
@@ -107,6 +107,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `find_empty_table_entry`: Calls a routine, then iterates through a table starting at a global address for up to 39 entries to find a word that is zero, and if found, initializes that entry with several constant values and specific register contents.
 - `populate_data_structure`: Checks a global word against a limit and returns if it is lower, otherwise it searches a table for a zero entry and populates it with data copied from a source or with specific calculated values.
 - `update_counter_values`: Modifies two different global counters based on the state of a bitmask in a third global variable, applying increments or decrements within specific bounds.
+- `update_frame_counter`: Increments a global frame counter and masks it to four bits, then checks if the counter reaches twenty-five five times consecutively, otherwise it returns.
 - `process_data_blocks`: Iterates through a series of data blocks, passing parameters to another routine to perform operations on memory locations derived from a global pointer.
 - `process_data_blocks_2`: Decrements bytes in a table based on a count in a global variable, and if a byte reaches zero, sets it to 9 and decrements the value at the previous position; it also conditionally updates a global pointer and calls another routine.
 - `process_structure_list`: Iterates through a list of structures, updating a pointer and performing a routine call if a specific field in the structure is non-zero.
@@ -185,6 +186,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `mask_and_compare_word`: The routine reads a word from a pointer, masks it to twelve bits, stores the masked value into an offset of the same structure and clears a byte at another offset.
 - `update_structure_value`: Reads a 16-bit value from a structure, masks the lower 12 bits, and uses the lower 4 bits of a byte at offset 2 to determine whether to add, subtract, or clamp a value at offset 16 or 18, while updating a result field at offset 6 of another structure.
 - `stores_address_to_vector`: Stores the address of the next instruction into a global variable at offset 112.
+- `handle_interrupts`: Reads interrupt status bits from a hardware register, checks specific bits, and sets values in multiple DMA control registers based on the results.
 - `execute_recursive_audio_updates`: Compares a global word to zero and, if non-zero, calls itself twice and then calls routines to update audio channel parameters and hardware configuration.
 - `update_audio_channel_parameters`: Selects an audio channel based on a table index and, if not already active, updates the hardware audio registers with a new frequency, period, and volume derived from a data structure.
 - `update_hardware_configuration`: Checks four word-sized values in a table; if any equal one, it writes specific values to the interrupt enable and DMA control registers, then clears all four values in the table before returning.

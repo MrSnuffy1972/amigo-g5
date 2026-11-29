@@ -5,6 +5,10 @@
 ### King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:kq1
 (continued)
 
+- `copy_string_with_limit`: Copies bytes from a source pointer to a destination pointer, stopping at a null terminator or when a counter reaches negative one, and ensures a null terminator is written at the next destination byte if the counter expires first.
+- `copy_string_pad_zeros`: Copies bytes from a source to a destination up to a specified count or until a null terminator is found, then fills any remaining bytes in the count with zeros.
+- `process_window_icon`: Calls several routines to manipulate a window structure, including updating an icon, setting values at specific offsets in a structure pointed to by a2, and performing a final call using a value from a global variable.
+- `move_long_register_alt`: Copies a 32-bit value from register d0 to register d5.
 - `store_param_and_clear_flag`: Stores the first parameter into a global variable, calls another routine twice with the stored value and the second parameter, then clears the global variable by writing zero to it and returns the result of the inner call.
 - `increment_and_store_byte`: Reads a byte pointer from a global variable, increments that global variable, stores the low byte of a parameter through the pointer, and returns the byte.
 - `load_structure_pointer`: Sets up a stack frame, saves registers, loads an address from an offset in a5 into a2, compares a word at offset 18 of the structure in a5 with 4, and if they are not equal, branches to another routine; otherwise it loads a long value from the address in a0 into d4 and branches to another routine.
@@ -49,6 +53,7 @@
 - `chain_result_to_output`: Passes the result of a function call to a write wrapper followed by an output wrapper.
 - `invoke_pointer_and_process_event`: Checks a 32-bit value at offset -32514 of a4 and, if non-zero, calls the routine pointed to by that value, then pushes a 16-bit value from offset 8 of a5 and calls another routine.
 - `process_scripted_event`: The routine checks a set of flags stored in a structure pointed to by a4 and conditionally calls other routines with values taken from that structure, updates a pointer field from the structure, and optionally invokes a supervisor-mode callback and a global function pointer.
+- `process_scripted_event_2`: Tests two long values at offsets -32512(a4) and -32490(a4) in a global structure, performs conditional operations on word values from the structure, calls library functions with parameters from the structure, and manages stack space before returning.
 - `restore_stack_and_return`: Moves a 32-bit value from the stack into register d4, unlinks the stack frame, and returns.
 - `process_table_entry`: Calculates an offset into a table based on a value from the stack, checks bounds, and if valid, calls another routine through a pointer at that table entry before clearing the entry and returning zero; otherwise it sets a global variable to two and returns negative one.
 - `call_close_2`: Wrapper that calls the dos library function Close and returns its result to the caller.

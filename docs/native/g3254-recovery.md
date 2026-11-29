@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901200 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 202 of 202 named (0 author symbols), 202 of 202 described (55 by rule, 127 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 393 of 393 (100.00%) |
+| Bytes classified (901264 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 0 raw-word lines |
+| Functions named and described | pass, 204 of 204 named (0 author symbols), 204 of 204 described (57 by rule, 127 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 494 of 494 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4336 of 4336 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4344 of 4344 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 733159 |
-| code | 17422 |
-| data | 79094 |
+| code | 17444 |
+| data | 79136 |
 | padding | 2917 |
 | unused | 68608 |
 
@@ -29,11 +29,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Croins (1997)(L. Carminati).adf:1 | 8 | 4309 | 200 |
 | Croins (1997)(L. Carminati).adf:bootblock | 1 | 18 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 
 ## Cases handled
 
 - 3 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 
 ## Cracktros (kept, not protection)
@@ -253,6 +255,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Croins (1997)(L. Carminati).adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `call_free_mem_2`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

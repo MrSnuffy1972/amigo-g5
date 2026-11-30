@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 22 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 6 raw-word lines |
-| Functions named and described | pass, 737 of 737 named (0 author symbols), 737 of 737 described (44 by rule, 158 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1031 of 1031 (100.00%) |
+| Functions named and described | pass, 821 of 821 named (0 author symbols), 821 of 821 described (89 by rule, 194 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2191 of 2191 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 22945 of 22945 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 24408 of 24408 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 554231 |
-| code | 87762 |
-| data | 94991 |
-| padding | 4392 |
+| code | 93092 |
+| data | 89663 |
+| padding | 4390 |
 | unused | 159744 |
 
 ## Code units
@@ -28,8 +28,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Football Manager - World Cup Edition (1990)(Addictive)[cr Defjam - CCS].adf:DEFJAM | 2 | 1283 | 37 |
-| Football Manager - World Cup Edition (1990)(Addictive)[cr Defjam - CCS].adf:wcfm | 3 | 21652 | 699 |
+| Football Manager - World Cup Edition (1990)(Addictive)[cr Defjam - CCS].adf:wcfm | 3 | 23116 | 783 |
 | Football Manager - World Cup Edition (1990)(Addictive)[cr Defjam - CCS].adf:bootblock | 1 | 10 | 1 |
+
+## Cases handled
+
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 11 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 6 displacement, 4 immediate, 1 jump target
 
 ## Cracktros (kept, not protection)
 
@@ -76,10 +80,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `relay_single_helper_call`: Calls one helper routine and returns the two data register values unchanged as a 64-bit pair.
 - `relay_helper_call_with_pair`: Calls one helper routine and returns the data register pair it leaves behind as a 64-bit result.
 - `reset_audio_channel_state`: Clears an audio state word, then writes zero and a mask value to the audio period and DMA control registers while leaving one control bit cleared.
-- `initialize_display_and_pointers`: Sets a running flag, copies constant entries into pointer tables and derives row sizes from a divisor, then writes display and interrupt related custom registers.
-- `service_audio_channel_tick`: Runs once per tick while a playing flag is set, reloading four audio channel pointers and lengths from helper results and counting down per-channel durations that reset their period values when they expire.
-- `advance_channel_sequence_step`: Reads the next event byte from a per-channel pattern, moves the pattern pointer forward when a block ends, and updates the channel's volume and playback fields from the bytes that follow.
-- `interpret_music_command_bytes`: Reads a byte-coded command stream in a loop, where a marker byte ends the step, another jumps to a new position, and a third sets a channel bit mask and data pointer from the following byte.
+- `initialize_audio_channels`: Sets up audio channel records by clearing their fields and populating sample offsets, lengths, and volumes from a source table, while configuring DMA and interrupt registers for audio playback.
+- `initialize_render_data`: Initializes rendering data structures by setting up parameters for multiple data entries using a global variable as a base, updating offsets in referenced structures.
+- `update_channel_sequence`: Reads the next event byte from a per-channel pattern, moves the pattern pointer forward when a block ends, and updates the channel's volume and playback fields from the bytes that follow.
+- `parse_command_stream`: Reads a byte stream to update internal state, manipulate a global bitmask, and control pointers based on encoded commands.
 - `shift_sixteen_bit_word_chain`: Counts down a delay, then shifts a chain of sixteen-bit words left by one bit, carrying each word's top bit into the next word in the chain.
 - `parse_command_text_script`: Parses a text script of command letters, storing single digit values from the following characters and setting a table entry to 384, while other characters are packed as nibbles into a buffer.
 
@@ -88,6 +92,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `start_program_and_dispatch`: Program entry point: calls a startup helper, optionally calls a library entry when a flag bit is set, then calls a library routine and dispatches to a second routine depending on whether that result is zero.
 - `invoke_positioning_helpers_fixed_args`: Calls a helper routine several times with constant coordinate-like argument pairs, passing a value received by the routine on the last call, and then returns.
 - `start_title_screen_loop`: Runs the startup sequence, which waits on timing counters and loads the TITLE.DAT data file, then enters an endless loop calling update helpers.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: removes the stack frame with unlk, then returns to the caller.
 - `spin_forever_after_setup`: Calls two helpers, one with a fixed argument, then spins in an empty endless loop and never returns.
 - `tiny_unlk_rts`: Small routine of 2 instructions that removes the stack frame held in a5, then returns.
 - `show_disk_check_message`: Calls a helper with a fixed argument and a message address for the text 'Check disc is ready', then returns.
@@ -184,13 +189,40 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `layout_rows_with_fixed_offset`: Loops over text rows like the layout pass, measuring each string and centering it, while the second placement uses one fixed constant argument.
 - `place_next_fixed_offset_row`: Advances the row counter and vertical position, then places each string at a fixed horizontal argument until the row count is exceeded.
 - `forward_to_helper_once`: Calls a single helper routine and returns without doing anything else.
+- `process_dispatch_calls`: Calls a dispatch routine multiple times with different calculated parameters based on global variables and arithmetic operations involving offsets from a5 register.
+- `iterate_and_dispatch`: Iterates through a counter value, performs arithmetic operations on global variables, and calls a dispatch routine with varying parameters during each iteration.
+- `frag_addq_cmpi_ble_unlk_rts`: Short code fragment that adds 1 to the memory at an offset from a5, then compares the memory at an offset from a5 with 7, then branches if the comparison was less or equal, then removes the stack frame held in a5, then returns.
 - `call_five_helpers_undecompiled`: The decompiler timed out, so only the structure is known: about 140 instructions that call five helper routines and are reached from four callers.
 - `set_direction_and_dispatch`: Computes two derived offsets from stored position values, then picks one of two helper routines and a direction value of minus one or one from a four-way case value.
+- `calculate_coordinates`: Calculates coordinate values using multiplication, subtraction, and division operations on global variables, then validates and adjusts the results before branching to a direction dispatch routine.
+- `compute_position_values`: Computes position values by adding constants to global variables, performing division operations, and calculating differences between coordinates before branching to a direction dispatch routine.
+- `adjust_and_dispatch_coordinates`: Calculates adjusted coordinate values using arithmetic operations on global variables, validates the results against boundary conditions, and then branches to a direction dispatch routine.
 - `dispatch_direction_by_case`: Picks one of two helper routines and a direction value of minus one or one from a four-way case value, without recomputing any offsets.
+- `frag_move_jsr_bra`: Short code fragment that copies 65535 to a fixed memory address, then calls empty_routine, then jumps to another point in the code.
+- `frag_move_jsr_bra_2`: Short code fragment that copies 65535 to a fixed memory address, then calls empty_routine, then jumps to another point in the code.
+- `frag_move_jsr_bra_3`: Short code fragment that copies 1 to a fixed memory address, then calls empty_routine, then jumps to another point in the code.
+- `frag_move_jsr_bra_4`: Short code fragment that copies 1 to a fixed memory address, then calls empty_routine, then jumps to another point in the code.
 - `return_without_work`: Contains only a return instruction, so calling it does nothing.
 - `dispatch_direction_from_register`: Picks one of two helper routines and a direction value of minus one or one from a four-way case value passed in a data register.
 - `empty_routine`: the routine is empty and performs no operations before returning.
 - `chain_helper_calls_in_sequence`: Passes each helper result into the next helper call in a long fixed sequence, repeating the chain and emitting values through a final helper at each step.
+- `setup_text_state_2`: Loads parameter values from a structure at offset 8 of the frame pointer, pushes several words onto the stack, calls a lookup table function, and then calls another routine to prepare text rendering parameters.
+- `setup_text_state`: Sets up text state by loading values from memory locations, performing conditional operations based on input parameters, and calling functions to configure text display properties.
+- `frag_move_bra`: Short code fragment that copies 48 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_bra_2`: Short code fragment that copies 48 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_bra_3`: Short code fragment that copies 84 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_bra_4`: Short code fragment that copies 48 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_bra_5`: Short code fragment that copies 71 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_bra_6`: Short code fragment that copies 111 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_cmp_bcc_asl_move_jmp`: Short code fragment that compares d0 with 6, then branches if the carry flag is clear, then shifts d0 left by 1, then copies a location in the code to d0, then jumps to another point in the code.
+- `calculate_and_position_text`: Calls functions to set text state and cursor position using values from local registers and memory locations, then performs arithmetic operations on these values before calling additional positioning routines.
+- `frag_link_move_movea_ext_bra`: Short code fragment that creates a stack frame in a5, then copies a2 to the stack, then copies the memory at an offset from a5 to a2, then copies the memory at an offset from a2 to d0, then sign-extends d0, then jumps to another point in the code.
+- `frag_lea_move_bra`: Short code fragment that loads the address of a fixed memory address into a0, then copies a0 to the memory at an offset from a2, then jumps to another point in the code.
+- `frag_lea_move_bra_2`: Short code fragment that loads the address of a fixed memory address into a0, then copies a0 to the memory at an offset from a2, then jumps to another point in the code.
+- `frag_lea_move_bra_3`: Short code fragment that loads the address of a fixed memory address into a0, then copies a0 to the memory at an offset from a2, then jumps to another point in the code.
+- `frag_sub_beq_subq_bra`: Short code fragment that subtracts an address from d0, then branches if the last result was zero, then subtracts 2 from d0, then branches if the last result was zero, then jumps to another point in the code.
+- `initialize_rectangle_parameters`: Initializes rectangle parameters by clearing memory locations, calling scaling functions to set dimensions, setting fixed values in memory, and then calling a processing routine with the updated structure.
+- `frag_link_move_jsr_addq_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies 9 to the stack, then calls set_state_low_four_bits, then adds 2 to a7, then removes the stack frame held in a5, then returns.
 - `idle_in_endless_loop`: Loops forever without any work, so calling it never returns.
 - `compute_offset_and_parity_pair`: Calls a helper and returns a pair: the remainder of its result divided by two, and 160 minus half of that result.
 - `place_item_with_scaled_offset`: Computes a scaled offset from a helper result, places an item at the combined position, and forwards the remaining arguments to a second placement routine.
@@ -244,6 +276,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_position_fields_between_records`: Copies two position fields from one record into another record at a fixed offset.
 - `compute_position_from_helper_offset`: Sets two position fields of a record, one from a helper result scaled by seven plus an offset, and the other from an existing field plus a second offset.
 - `copy_position_with_scaled_offset`: Stores a combination of two fields scaled by 84 into one record, clears a third field, and copies two position fields across records.
+- `validate_position_data`: Reads position values from memory locations, performs arithmetic operations and comparisons, and either updates follower position data or calculates new coordinates based on validation results.
+- `validate_and_update_position`: Validates position data against comparison values, updates memory locations with calculated differences, performs multiplication operations on signed values, and calls functions to update follower positions.
+- `frag_move_addq_ext_asl_lea_movea_bra`: Short code fragment that copies d5 to d0, then adds 1 to d0, then sign-extends d0, then shifts d0 left by 1, then loads the address of a fixed memory address into a0, then copies d0 to d1, then copies an indexed entry from a0 to d0, then copies a fixed memory address to a0, then copies d0 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_move_addq_ext_asl_lea_cmp_ble_bra`: Short code fragment that copies d5 to d0, then adds 1 to d0, then sign-extends d0, then shifts d0 left by 1, then loads the address of a fixed memory address into a0, then compares d6 with an indexed entry from a0, then branches if the comparison was less or equal, then copies d6 to d0, then jumps to another point in the code.
+- `load_and_update_follower`: Loads a value from memory, performs arithmetic operations including addition, sign extension, and left shift, then uses the result as an index to load another value before updating a follower position.
+- `frag_jsr_bra`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_jsr_movem_unlk_rts`: Short code fragment that calls update_follower_position_by_table, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
 - `select_matching_neighbor_position`: Chooses a branch by comparing a helper value with two thresholds, then looks up a neighboring record in a table and copies its position when the record types match.
 - `copy_neighbor_position_if_matching`: Looks up a neighboring record in a table using an index derived from two fields, and copies its position fields when its type matches.
 - `copy_neighbor_position_on_threshold`: Checks a helper value against a threshold, then looks up a neighboring record and copies its position when the type matches.
@@ -257,14 +296,25 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_follower_position_by_table`: Takes a position from a table entry when the record type matches the reference record, otherwise computes a scaled offset from an index and adjusts it with a helper.
 - `dispatch_record_state_handler`: Sets a flag by comparing a helper value with a table entry, then dispatches on a record state from zero to five to different helpers, with a default path.
 - `reset_ball_movement_state`: Clears a movement field on the ball record, calls a helper with its stored position, and returns, with the text moveob_kickball referenced.
+- `frag_jsr_bra_2`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_jsr_bra_3`: Short code fragment that calls check_zero_then_branch_threshold, then jumps to another point in the code.
+- `frag_jsr_bra_4`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `set_targets_and_play_audio`: Calls a routine to set targets, then stores position data and starts audio channel zero.
 - `dispatch_state_helper_by_index`: Selects one of several helper routines from a state field with values one to four, and calls a default helper for any other value.
 - `relay_helper_then_return`: Calls one helper routine and returns.
+- `frag_jsr_bra_5`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_jsr_bra_6`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `validate_and_dispatch_position`: Validates a position value against a limit, shifts the result left by one bit, uses it as an index into a table, and jumps to an address calculated from the table entry.
 - `dispatch_by_state_and_match`: Calls a helper when the state field is one, calls another when the grid index matches the saved reference record, and otherwise calls a third helper.
 - `check_zero_then_branch_threshold`: Calls a helper, and when its result is zero calls a second helper and then one of two helpers depending on whether that value is below 30.
 - `dispatch_on_value_below_30`: Calls one unnamed routine to obtain a value, then calls one of two other unnamed routines depending on whether that value is below 30.
 - `forward_to_one_routine`: Contains only a single call to one unnamed routine followed by a return, so it simply forwards control.
 - `validate_slot_range`: checks if a word loaded from a global memory location certain distance from a direction-related pointer falls within a specific numerical range.
 - `check_entry_and_copy_position`: Computes the absolute difference between a stored word and a value from an unnamed routine and stops early unless it is below 170.
+- `frag_link_bsr_tst_beq_bra`: Short code fragment that creates a stack frame in a5, then calls compute_scaled_offset_within_range, then tests d0, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_move_jsr_addq_cmp_bge_moveq_bra`: Short code fragment that copies 100 to the stack, then calls draw_random_below_limit, then adds 2 to a7, then compares d0 with 30, then branches if the comparison was greater or equal, then loads 1 into d0, then jumps to another point in the code.
+- `frag_moveq_beq_jsr_bra`: Short code fragment that loads 0 into d0, then branches if the last result was zero, then calls select_matching_neighbor_position, then jumps to another point in the code.
+- `frag_jsr_unlk_rts`: Short code fragment that calls copy_position_with_scaled_offset, then removes the stack frame held in a5, then returns.
 - `compute_scaled_offset_within_range`: Takes the absolute difference between a stored word and a value from an unnamed routine and, if it is under a second routine's result plus 85, writes a position into the record equal to a base word plus a scaled offset divided by a span.
 - `store_shootkick_offset_within_limit`: References the text shootkick and passes a global address to an unnamed routine before computing an absolute difference from a stored word.
 - `update_record_within_range_limit`: Compares a stored word minus an unnamed routine's value against 85 plus a second routine's result.
@@ -278,10 +328,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `pick_entry_or_fallback_routine`: Calls an unnamed routine with the reference word and, when its result is zero or equals the reference record, calls a second unnamed routine and returns its result.
 - `update_record_position_data`: If a candidate record is found and certain conditions are met, this routine copies or moves position-related words between a target record and a reference record, while clearing a third field in the target record.
 - `copy_entry_position_to_records`: Copies two words from a supplied entry into the record, clears a third word, and copies two words of the reference record into its own target fields.
+- `frag_link_jsr_tst_beq_bra`: Short code fragment that creates a stack frame in a5, then calls compute_scaled_offset_within_range, then tests d0, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_jsr_tst_beq_bra`: Short code fragment that calls compute_scaled_offset_within_range, then tests d0, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_jsr_unlk_rts_2`: Short code fragment that calls select_matching_neighbor_position, then removes the stack frame held in a5, then returns.
+- `calculate_coordinate_offset_2`: Loads a word value from memory, negates it, shifts the result left by three bits, adds another value from memory, compares the sum against a limit, and stores the result in a global variable.
+- `calculate_coordinate_offset`: Loads a word value from memory, negates it, shifts the result left by 3 bits, adds another value from memory, and compares the sum against a fixed threshold to determine if it should be clamped.
+- `update_record_coordinates`: Calculates new coordinates based on record data and updates a record's position field.
+- `frag_move_movea_bra`: Short code fragment that copies the memory at an offset from a2 to d0, then copies a fixed memory address to a0, then copies d0 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_movea_move_cmp_bge_bra`: Short code fragment that copies a fixed memory address to a0, then copies the memory at an offset from a0 to d0, then compares d0 with the memory at an offset from a2, then branches if the comparison was greater or equal, then copies a fixed memory address to a0, then copies the memory at an offset from a0 to d0, then jumps to another point in the code.
+- `copy_position_data`: Copies a word value from one memory location to another, then copies a word from a fixed offset to a different location.
 - `execute_conditional_calls`: Executes a sequence of routine calls based on the return value of a previous routine call.
 - `recursive_random_check`: Recursively calls itself based on a value returned from another routine.
 - `empty_recursive_routine`: The routine is empty and contains a recursive call to itself.
 - `validate_adjacent_slot_range`: checks if a value or a pointer-derived address falls within a specific range and verifies its proximity to a stored direction value.
+- `update_team_coordinates`: Updates team coordinates by reading from a lookup table and storing the result in a structure field.
 - `dispatch_on_field_below_four`: Reads a word from a fixed global record and calls one of two unnamed routines depending on whether it is below 4.
 - `clamp_scaled_position_to_bounds`: Copies a reference word into a second record, then computes a field value plus a counter from an unnamed routine times 7, with the counter treated as at least 1.
 - `clamp_scaled_position_upper_bound`: Computes a record field plus a stored counter times 7 and caps the result at 1017.
@@ -356,6 +416,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_loop_stop_flag_one`: Sets a global loop stop word to 1 and returns.
 - `emit_ko_text_call_sequence`: Makes two initial calls, then a paired call passing fixed constants 8 and 258 with a fixed address, and a final call with a fixed argument.
 - `loop_forever_after_text`: Makes two initial calls and a call with the constant 80 and a fixed address, then calls an unnamed routine in an endless loop with no exit.
+- `function_epilogue_2`: Function exit sequence shared or jumped to by a routine: removes the stack frame with unlk, then returns to the caller.
 - `loop_paired_calls_until_flag`: Clears two global words and repeats a block of calls until a stop word becomes non-zero.
 - `return_from_subroutine`: The routine is empty and performs no operations before returning.
 - `tiny_move_move`: Small routine of 2 instructions that copies -(a0) to d5, then copies d0 to d0.
@@ -368,11 +429,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `scale_offset_to_cell_pair`: Multiplies a stored scale word by the argument word minus 224 and returns a pair whose high word is the remainder modulo a stored size word and whose low word is a stored origin word plus the quotient.
 - `scale_offset_second_cell_pair`: Multiplies a second stored scale word by the argument word minus 224 and returns a pair whose high word is the remainder modulo a second stored size word and whose low word is a second stored origin word plus the quotient.
 - `multiply_and_divide_first_axis`: Multiplies a stored scale word by the argument word and returns the high word of the product paired with the quotient of its low word divided by a stored size word.
+- `scale_and_divide_coordinates`: Multiplies a value by a global constant, extends it to long, then divides by another global constant and returns the result as a word.
 - `clip_point_pair_to_rectangle`: Tests two point coordinates against stored rectangle bounds and, when a point lies inside on both axes, calls an unnamed routine with a fixed address and its offset from the rectangle origin.
 - `make_three_unnamed_calls`: The decompiler produced no pseudo-code, so this entry is known only from its 36 instructions and three calls to unnamed routines.
 - `emit_points_within_bounds`: Loops over a stored count of entries and, for each one whose offsets fall inside stored bounds on both axes, calls an unnamed routine with the offset.
 - `collect_scaled_points_within_bounds`: Walks a stored list in steps of six entries, scaling each point's two coordinates by factors divided by 100 and recording the pair whenever it differs from the previous one.
 - `clear_status_flag_word`: Sets a global status flag word to zero and returns.
+- `process_collision_coordinates`: Loads multiple word values from the stack frame, performs arithmetic operations on coordinates, compares results with boundary values, and calls functions to handle state masking and collision processing.
+- `process_collision_data`: Processes collision data by comparing coordinates against boundaries, calling a dispatch routine when conditions are met, and incrementing an index until a limit is reached.
+- `handle_lookup_table_entries`: Handles lookup table entries by calculating values, storing them in arrays, and calling dispatch routines based on coordinate comparisons.
+- `frag_clr_movem_unlk_rts`: Short code fragment that clears a fixed memory address, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
 - `emit_offset_if_inside_bounds`: Checks whether the point pair lies inside the stored rectangle bounds on both axes and, if so, calls an unnamed routine with its vertical offset from the rectangle origin.
 - `configure_and_fill_table`: Validates a range for a parameter, updates two global bytes, calls a routine to set grid parameters, and then loops to fill a table with return values from another routine.
 - `set_global_byte_if_in_range`: Updates a global byte with a value from a parameter if that value falls within a certain range.
@@ -476,6 +542,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `step_six_word_slots`: Runs a counted loop over six consecutive word slots of a global table.
 - `copy_table_entry_by_mode`: Advances a table index and copies the entry at that index into two word slots, choosing the slot pair by the current mode value.
 - `copy_next_fixture_entry`: Copies the table entry at the current index into two word slots, the pair chosen by the current selector.
+- `update_fixture_entry_data`: Reads index values from memory locations, uses them to calculate offsets into lookup tables, performs arithmetic operations on these indices, and stores results at specific memory locations using calculated offsets.
+- `update_fixture_entry`: Reads a value from a table using an index from a global variable, then stores that value at two different offsets in another table based on calculations involving a second global variable and the read value.
+- `copy_fixture_data`: Reads values from two lookup tables using an index from a global variable, then writes those values to specific offsets in another table based on calculations involving two other global variables.
+- `update_fixture_entries`: Updates fixture entry data by copying values from lookup tables and storing them at specific offsets in memory.
 - `update_pair_scores_by_comparison`: Finds the positions in a list of two entries by matching their stored values, then compares the two paired counters in a three-way branch.
 - `write_fixed_then_slot_entries`: Writes a header entry, then six entries at fixed offsets, then one entry for each of 24 slots whose value is non-negative.
 - `tiny_movea_ori`: Small routine of 2 instructions that copies d1 to a0, then merges 0 into -(a0).
@@ -580,6 +650,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_text_cursor_position`: Clamps the two position arguments so they are not negative, stores them as the current text position, and then calls another routine with the values.
 - `emit_four_tagged_values`: Calls another routine four times, passing a fixed tag value with pairs taken from the two arguments and a state word.
 - `fill_table_range_with_value`: Fills the global table from the first index up to the second with a value supplied by another routine.
+- `process_state_transitions`: Processes state transitions by comparing values in lookup tables, calling dispatch routines when conditions are met, and updating coordinate limits.
+- `function_epilogue_3`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 - `reset_buffer_with_zero_digit`: Clears a text buffer through another routine and, when the argument is zero, writes the digit zero followed by a terminator.
 - `decode_unrecovered_routine`: The decompiler gave no pseudo-code for this 371-instruction routine.
 - `test_char_letter_or_space`: Returns 1 when the character is a letter or a space, and 0 otherwise.
@@ -606,7 +678,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_state_flag`: Sets one global state variable to one and returns.
 - `lookup_wrapped_table_entry`: Wraps the argument into a fixed period by repeated subtraction, then returns the table value for the band the wrapped value falls in.
 - `lookup_table_entry_with_offset`: Adds an offset of 900 to the argument, wraps the result into the same period, and returns the table value for the matching band.
-- `call_table_operator_repeatedly`: Loops over a count and calls the routine selected from a table by the low four bits of a register, twice on each pass.
+- `invoke_handler_from_table_repeatedly`: Selects a handler from a table using the low four bits of a value, then calls it twice per pass for a count taken from the stack, repeating until the count runs out.
 - `dispatch_operator_by_index_range`: Selects a table routine by the low four bits of a register and calls it in a loop over a range, with the bounds checked against a limit of 200.
 - `dispatch_operator_with_clamped_width`: Clamps the requested width to 320 and calls a table-selected routine across the resulting span.
 - `run_operator_until_bound`: Calls the table-selected routine repeatedly while an address stays below a bound.
@@ -670,11 +742,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_bits_in_three_values_3`: Calculates a mask using a bitwise combination of a fourth, a third, and a first value and applies it to clear certain bits in the first, a third, and a fourth value.
 - `clear_bits_in_three_values_4`: Calculates a mask using a bitwise combination of a fourth, a third, and a second value and applies it to clear certain bits in a second, a third, and a fourth value.
 - `clear_bits_all_planes_set`: Clears bits in all four plane words wherever all four planes have the bit set.
+- `execute_data_operations`: Executes data operations by reading values from memory locations and calling other routines with those values.
+- `frag_rol_bsr_rts`: Short code fragment that rotates d0 left by 8, then calls another routine, then rotates d0 left by 8, then calls another routine, then rotates d0 left by 8, then calls another routine, then rotates d0 left by 8, then calls another routine (2 times in a row), then returns.
+- `frag_rol_bsr_rts_2`: Short code fragment that rotates d0 left by 8, then calls another routine, then rotates d0 left by 8, then calls another routine (2 times in a row), then returns.
+- `decode_hex_pairs`: Processes a word value by extracting its high and low nibbles, using each as an index into a lookup table, then makes two system calls with the results.
+- `system_calls_with_constants`: Makes two system calls with predefined constant values, clearing the stack after each call.
 - `invoke_callback_pointer`: Calls the routine whose address is passed in as the argument and then returns.
 - `clamp_coordinates_to_screen`: Clamps two values to limits: the second is kept between 1 and 199, and the first is capped at 319.
 - `do_nothing_2`: The routine returns without performing any operations.
 - `dispatch_handler_by_nibble`: Takes a parameter word, uses its low four bits to index a table of routine pointers, and calls the selected routine.
 - `compute_indexed_block_address`: Adds a base pointer from the parameter block to a shifted 16-bit field and to the product of two further 16-bit fields.
+- `fill_pattern_data`: Calculates and fills pattern data structures by processing indexed values, performing bit operations and storing results in memory locations.
 - `copy_four_plane_block_table`: Copies 500 groups of 32 source words into four planes spaced 8000 bytes apart, writing 8 words per plane and stepping the destination 16 bytes each time.
 - `copy_four_plane_strip_fixed`: Copies 144 groups of 16 words from a source area into four planes at a fixed absolute destination, stepping the source 80 words and the destination 20 words per group.
 - `copy_four_plane_wide_strip`: Copies 168 groups of 64 words from a source area into four planes at a fixed absolute destination, stepping the source 80 words and the destination 20 words per group.
@@ -698,12 +776,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `double_and_offset_words`: Loops 16 times, reading each source word, doubling it, adding 273, and storing the result into a buffer.
 - `transform_buffer_data`: iterates through a sequence of sixteen words, doubling each value, adding a constant, and storing the result into a destination buffer.
 - `transform_buffer_data_2`: Iterates through a sequence of sixteen words, doubling each value and adding a constant before storing the result in a destination buffer.
-- `store_pointer_call_clear_byte`: Saves the pointer parameter in a global, calls another routine with the second parameter and a stack argument, then writes a zero byte through the saved pointer.
+- `frag_link_movem_movea_move_bsr_unlk_rts`: Short code fragment that creates a stack frame in a6, then saves registers on the stack, then copies the memory at an offset from a6 to a0, then copies the memory at an offset from a6 to d0, then calls another routine, then restores saved registers from the stack, then removes the stack frame held in a6, then returns.
+- `clear_and_decode`: Clears three longword locations in memory, then performs four decoding operations using a lookup table with rotated input values.
+- `swap_and_decode`: Swaps bytes of a value loaded from memory, calls a decoding routine twice with rotated input values, then restores registers and returns.
+- `frag_move_and_rts`: Short code fragment that copies d0 to the stack, then masks d0 with 15, then copies an indexed entry from a1 to d0, then copies d0 to the memory at a0 (advancing a0), then copies the top of the stack to d0, then returns.
+- `format_into_buffer_with_result`: Formats its arguments through a formatter routine into the buffer given as its first argument, writes a terminating zero after the output, and returns the formatter's result.
 - `store_byte_advance_pointer`: Writes the low byte of its parameter at the address held in a global pointer, advances that pointer by one byte, and returns the byte written.
 - `call_two_helpers_only`: Decompiler output was unavailable for this routine.
-- `write_signed_digits_backward`: Reads a number from the parameter structure and fills a buffer from the end toward the start, using a translation table for each character and looping until another routine reports completion.
-- `write_radix16_digits_backward`: Converts a number from the parameter structure into characters written backward into a buffer, indexing a sixteen-symbol digit table.
 - `format_printf_style_string`: Walks a format string, copying literal characters through a callback and expanding percent conversions with optional flags, width, precision and length modifiers.
+- `frag_move_bra_7`: Short code fragment that copies 8 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_bra_8`: Short code fragment that copies 10 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_bra_9`: Short code fragment that copies 16 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_sub_cmpi_bne_moveq_bra`: Short code fragment that copies d4 to d0, then subtracts 101 from d0, then copies d0 to the stack, then compares the memory at an offset from a5 with 10000, then branches if the last result was not zero, then loads 6 into d0, then jumps to another point in the code.
+- `format_float_value`: Processes a floating-point value using a format string, calculates the resulting string length, and updates global formatting parameters including width, alignment, and padding settings.
+- `parse_format_string`: Processes a format string to extract formatting parameters like width and alignment, updating internal counters and flags based on the parsed directives.
 - `format_floating_value_text`: Formats a floating-point value into text: writes a minus sign for negative values, emits digits with an optional decimal point, and appends an exponent with sign and digits when exponent form is requested.
 - `normalise_and_emit_float_digits`: Scales a value by repeated comparison and counts an exponent, then writes its digits, a decimal point and an exponent suffix into a text buffer.
 - `emit_float_digits_for_mode`: Adjusts the digit count according to a mode word and then writes digits, a decimal point and an exponent suffix into a text buffer.
@@ -714,7 +800,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `emit_digits_flag_then_exponent`: Sets a flag word, writes a run of digits with a decimal point at the computed position, then appends an exponent suffix and a zero byte.
 - `emit_digit_run_and_exponent`: Writes digits, filling with zeros once the digit limit of sixteen is reached, then appends an exponent suffix and a zero byte.
 - `write_exponent_suffix`: Writes an exponent marker followed by a sign and one to three digits of the exponent value, then terminates the buffer with a zero byte.
-- `format_plus_prefixed_number`: Writes a plus sign followed by the decimal digits of a 16-bit value.
+- `convert_integer_to_string`: Converts a 16-bit integer value into a null-terminated ASCII string representation.
 - `call_library_entry_lazy_open`: Opens the library base into a global on first use when that global is still empty, then calls the library entry whose offset is taken from the frame.
 - `lazy_load_math_library`: Checks a global flag to lazily load a math library and then calls a routine using an offset or index.
 - `initialize_math_library_wrapper`: checks if a math library function pointer is null and, if so, resolves or loads the library address, then executes the resolved function using an offset or a table-based lookup.
@@ -738,25 +824,27 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `open_dos_file_into_slot`: Finds a free entry in a file-slot table and opens the named file through DOS, falling back to a create path when the create flag is set.
 - `perform_data_file_operations`: A routine that executes forty-two instructions and calls library functions to check flags, handle I/O errors, and read from a file.
 - `open_dos_library_or_alert`: Saves a library base and a return value in globals, then calls the exec library to open dos.library.
+- `initialize_dos_library`: Initializes a DOS library object using a string reference and stores its result in a global variable at offset 104.
 - `return_immediately`: Does nothing and returns at once.
-- `allocate_and_tag_entry_block`: Allocates a zeroed block sized from an entry count and stores its pointer in a global, returning early if the allocation fails.
+- `initialize_manx_object`: Allocates a block sized by a count times six bytes and, on success, writes the four-character marker MANX into its header and sets its initial state fields.
 - `tiny_move_3`: Small routine of 1 instruction that copies d0 to d5.
 - `split_command_line_into_arguments`: Copies a command string into a buffer while splitting it into words, honouring double-quoted spans and doubled quotes.
 - `append_string_bounded`: Walks to the end of the destination string, then copies the source string after it for at most 32767 characters.
 - `append_string_with_limit_2`: Appends a source string to the end of a destination string while ensuring the destination string does not exceed a certain length.
-- `append_string_with_limit`: Appends a source string to the end of a destination string, stopping once the count in its third argument runs out.
+- `copy_string_with_limit`: Copies bytes from a source pointer to a destination pointer, stopping at a null terminator or when a counter reaches negative one, and ensures a null terminator is written at the next destination byte if the counter expires first.
 - `copy_string_pad_zeros`: Copies a source string into a destination field up to a given count, stopping at the terminator, then fills the rest of the count with zero bytes.
-- `multiply_low_32_bits`: Computes the low 32 bits of the product of two 32-bit register values from their 16-bit halves.
+- `multiply_32_bit_values`: Computes the full 64-bit product of two 32-bit values using the cross terms of their 16-bit halves.
 - `open_window_from_icon_library`: Opens the library named in a global, uses it to look up a window-related entry, and stores the results in the parameter block.
 - `correct_sign_wrapper_fragment`: The listed facts show a single instruction.
-- `apply_operand_sign_to_result`: Computes a sign flag from the signs of two register inputs, calls one other routine, and negates the other routine's result when that flag is set.
+- `perform_signed_division`: Checks the signs of d0 and d1, calls another routine, and optionally negates the result before combining it with d1 into a 32-bit value.
 - `negate_result_if_negative_input`: Calls one other routine, then negates the value in the second register when the first input register is negative.
 - `call_and_return_concatenated`: Calls one other routine and returns a 64-bit value built from the original second register and the value the call leaves in that register.
 - `recursive_call`: The routine calls another routine, and the called routine is the same as the caller, so the routine recurses without performing any other operation.
-- `divide_32_bit_quotient_remainder`: Divides a 32-bit dividend by a 32-bit divisor, using a shift-and-subtract loop for large divisors and 16-bit division otherwise.
+- `perform_32bit_division`: Calculates the quotient and remainder of a 32-bit integer division using inputs in registers d0 and d1, returning the result in a concatenated 64-bit value.
 - `test_library_flag_bit`: Calls a library entry with zero and the value 4096, then tests the flag bit of that result.
 - `call_optional_hook_then_helper`: Calls a global function pointer when it is set, then calls one other routine with no arguments.
 - `process_global_state_updates`: Runs another routine over a global table, invokes an optional hook pointer, and updates several globals under flag checks.
+- `process_global_state_updates_2`: Processes global state updates by checking several conditions and calling library functions with parameters loaded from specific memory locations.
 - `tiny_move_unlk_rts`: Small routine of 3 instructions that copies (a7)+ to d4, then removes the stack frame held in a5, then returns.
 - `close_file_slot`: Checks a file-slot index against the table size and whether the entry is in use.
 - `call_close`: Wrapper that calls the dos library function Close and returns its result to the caller.

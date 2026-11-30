@@ -9,9 +9,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (921664 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
 | Functions named and described | pass, 161 of 161 named (0 author symbols), 161 of 161 described (4 by rule, 155 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2553 of 2553 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 2679 of 2679 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8517 of 8517 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 8519 of 8519 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -38,8 +38,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - tetris pro (1993)(logic systems)/Tetris Pro (1993)(Logic Systems).adf:data tetris: Grants Computing (GC!2) Data (xfd)-packed, unpacked with ancient (109924 -> 201236 bytes)
 - tetris pro (1993)(logic systems)/Tetris Pro (1993)(Logic Systems).adf:data tetris2: Grants Computing (GC!2) Data (xfd)-packed, unpacked with ancient (85346 -> 185728 bytes)
 - tetris pro (1993)(logic systems)/Tetris Pro (1993)(Logic Systems).adf:data tetris3: Grants Computing (GC!2) Data (xfd)-packed, unpacked with ancient (54590 -> 135296 bytes)
-- runtime segment an address: 429 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 1920 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 486 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1989 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - tetris pro (1993)(logic systems)/Tetris Pro (1993)(Logic Systems).adf:tetris: crunched executable decrunched by XFDMaster (CrunchMania Normal (xfd), 57816 -> 235300 bytes), 52 of 57 windows confirmed in reference RAM: recovered as a hunk executable
 - tetris pro (1993)(logic systems)/Tetris Pro (1993)(Logic Systems).adf:tetris: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 

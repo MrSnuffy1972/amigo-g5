@@ -11,16 +11,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 211 of 211 named (0 author symbols), 211 of 211 described (57 by rule, 128 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2267 of 2267 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 268288 bytes, 48 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6571 of 6575 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6679 of 6683 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 5778 |
-| code | 33656 |
-| data | 600458 |
-| padding | 71 |
+| code | 33674 |
+| data | 600439 |
+| padding | 72 |
 
 ## Code units
 
@@ -28,11 +28,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | game.slave | 1 | 462 | 45 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 151 | 8 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 152 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2941 | 70 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 67 | 36 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| Super-Twintris (raw code file, load address unknown) | 1 | 3042 | 48 |
+| Super-Twintris (raw code file, load address unknown) | 1 | 3046 | 48 |
 
 ## Cases handled
 

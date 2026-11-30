@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (905664 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 10 raw-word lines |
-| Functions named and described | pass, 47 of 47 named (0 author symbols), 47 of 47 described (12 by rule, 19 by the local model) |
+| Functions named and described | pass, 49 of 49 named (0 author symbols), 49 of 49 described (12 by rule, 19 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 102 of 102 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1013 of 1013 instructions identical in start and length, 0 mismatches |
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Super Hang On (1988)(Activision)[cr Defjam - CCS].adf:bootblock | 1 | 40 | 2 |
-| logged disk load from Super Hang On (1988)(Activision)[cr Defjam - CCS].adf boot-block load | 1 | 129 | 6 |
+| logged disk load from Super Hang On (1988)(Activision)[cr Defjam - CCS].adf boot-block load | 1 | 129 | 8 |
 | logged disk load from Super Hang On (1988)(Activision)[cr Defjam - CCS].adf boot-block load | 1 | 469 | 16 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 375 | 23 |
 
@@ -71,6 +71,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (sub.w) and then falls through into the code that follows, with no return of its own.
 - `append_copper_color_wait_entry`: Writes d0, a copper wait longword, and d1 through a2, advances the pointer, adds 256 to d0, and returns.
 - `append_color_register_pair_primary`: Calls the wait-entry writer, appends two colour-register words paired with d3, subtracts 273 from d3, adds 512 to d0, and returns.
+- `allocate_bitmaps_and_start_color_build`: Prepares two memory areas, calls three operating-system library vectors, then reads table bytes and repeatedly branches to the copper-entry builder.
+- `run_display_cycle_until_button_primary`: Clears four bytes, periodically builds display entries, calls a graphics vector, updates spaced bytes, polls CIAA_PRA, then restores saved state and returns.
 - `call_builder_adjust_d2_a2_primary`: Calls the following builder, adds 384 to d2, subtracts d4 from a2, and continues directly into subsequent code.
 - `invoke_two_os_operations_primary`: Copies a3, d2 and d3 into call registers, invokes one library vector, invokes another using a2 and d4, advances a2, and returns.
 

@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 399 of 399 named (0 author symbols), 399 of 399 described (65 by rule, 321 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4477 of 4477 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10877 of 12192 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10886 of 12201 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 402501 |
-| code | 49276 |
-| data | 1577258 |
+| code | 49224 |
+| data | 1577310 |
 | padding | 73 |
 
 ## Code units
@@ -31,9 +31,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 boot-block load | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 11927 | 371 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 27 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 29 | 16 |
 
 ## Cases handled

@@ -764,6 +764,9 @@
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `initialize_libraries`: Calls another routine multiple times and, if the return value is zero, calls two other routines to handle errors.
+- `mark_tile_visited`: Marks a specific tile location as visited in two different memory regions using coordinates from the stack frame, calculating offsets based on multiplication and addition operations.
+- `update_tile_data_1`: Updates tile data at specific memory locations with 16-bit values from the stack, calculating addresses through coordinate-based offset calculations and array indexing.
+- `update_tile_data_2`: Updates tile data at different memory locations with 16-bit values from the stack, performing similar coordinate-based address calculations as the previous routine but targeting a different memory region.
 - `clamp_value_range`: Calculates a clamped value based on division and addition operations, then performs boundary checks to ensure the result stays within specified minimum and maximum limits.
 - `copy_multiple_tables`: Calls another routine several times to allocate memory, then performs four loops to copy various sequences of words from fixed source locations to the newly allocated memory.
 - `initialize_memory_pointers`: Initializes multiple memory pointers by calling a library function with constant parameters and storing the returned values to global variables in sequence.

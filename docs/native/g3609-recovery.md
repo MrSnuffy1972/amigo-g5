@@ -6,35 +6,37 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (647297 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 140 of 140 named (0 author symbols), 140 of 140 described (65 by rule, 73 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1013 of 1013 (100.00%) |
+| Bytes classified (647361 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 2 raw-word lines |
+| Functions named and described | pass, 125 of 125 named (0 author symbols), 125 of 125 described (54 by rule, 69 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3365 of 3365 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4205 of 4205 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4209 of 4209 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2744 |
-| code | 15390 |
-| data | 629157 |
+| code | 15410 |
+| data | 629201 |
 | padding | 6 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| FM1 | 1 | 4078 | 103 |
+| FM1 | 1 | 4078 | 87 |
 | game.slave | 1 | 68 | 6 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 59 | 31 |
 
 ## Cases handled
 
 - FatalMission_v1.0/FatalMission_v1.0.hdf: hard-disk image (AmigaDOS OFS, 704 blocks): its filesystem parses and all 5 files in it are byte-identical to the extracted tree FatalMission_v1.0_hdf, which is recovered file by file; no block outside the filesystem holds data
-- 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 4 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 
 ## Cracktros (kept, not protection)
 
@@ -57,11 +59,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_character_data`: Initializes character position and graphics parameters in a data structure, updates a global counter, and conditionally processes input from two control sources.
 - `calculate_and_store_coordinates`: Performs bit shifts and multiplications on input values to calculate an address offset, stores the result in a global structure, and sets several other values in that structure.
 - `update_character_position`: Updates character position based on joystick input, clamps values to valid ranges, and handles boundary conditions for movement controls.
-- `frag_clr_rts`: Short code fragment that clears the memory at an offset from a5, then returns.
-- `frag_lea_moveq_move_subq_mulu_adda_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads 0 into d0, then copies the memory at an offset from a5 to d0, then subtracts 1 from d0, then multiplies d0 by 8 (unsigned), then adds d0 to a0, then copies the memory at an offset from a5 to the memory at a0, then returns.
 - `decrement_and_clamp_character`: Decrements a counter in a global variable, then adjusts a character value at an offset from a pointer based on input from two hardware registers, clamping the result between ASCII 32 and ASCII 90.
-- `frag_clr_rts_2`: Short code fragment that clears the memory at an offset from a5, then returns.
-- `copy_data_to_table_entry`: Calculates an index into a table using a byte value from a structure, multiplies that index by eight, and copies a long word from another structure to the calculated table location.
 - `initialize_game_data`: Initializes multiple structure fields with hardcoded values based on conditional flags, clears several global variables, and sets up game state variables.
 - `update_position_and_velocity`: Updates position and velocity values in a structure based on input data and conditional logic, then stores several calculated values in the same structure.
 - `format_score_display`: Formats score display data by converting numbers to strings and rendering them at specific screen coordinates with proper spacing.
@@ -103,29 +101,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_collision_entries`: Clears entries from a collision detection table based on comparison with stored values, iterating through 15 entries.
 - `update_position_data_2`: Updates position coordinates in a data structure based on bit test conditions and stores results in memory locations.
 - `process_graphics_loop`: Processes graphics data by loading word values from memory, performing bit shifts, and calling another routine in a loop.
-- `frag_bsr_lea_btst_bne_bra`: Short code fragment that calls another routine, then loads the address of the memory at an offset from a5 into a0, then calls another routine, then loads the address of the memory at an offset from a5 into a0, then tests bit 4 of the memory at an offset from a5, then branches if the last result was not zero, then calls another routine, then jumps to another point in the code.
-- `process_multiple_flags`: Processes multiple bit flag conditions by calling a subroutine with different parameters based on which flags are set, then stores a byte from a register through a pointer.
 - `handle_bit_flags`: Processes multiple bit flag conditions and calls a subroutine with different parameters based on which flags are set.
 - `frag_tst_bne_addq_bra`: Short code fragment that tests the memory at a0, then branches if the last result was not zero, then adds 4 to a0, then jumps to another point in the code.
-- `frag_add_sub_tst_bne_addq_bra`: Short code fragment that adds d7 to the memory at a0 (advancing a0), then subtracts d6 from the memory at a0 (advancing a0), then tests the memory at a0, then branches if the last result was not zero, then adds 4 to a0, then jumps to another point in the code.
-- `frag_add_addq_tst_bne_bra`: Short code fragment that adds d7 to the memory at a0 (advancing a0), then adds 2 to a0, then tests the memory at a0, then branches if the last result was not zero, then adds 4 to a0, then jumps to another point in the code.
-- `tiny_add_add_rts`: Small routine of 3 instructions that adds d7 to (a0)+, then adds d6 to (a0)+, then returns.
 - `frag_tst_bne_addq_bra_2`: Short code fragment that tests the memory at a0, then branches if the last result was not zero, then adds 4 to a0, then jumps to another point in the code.
-- `frag_sub_tst_bne_addq_bra`: Short code fragment that subtracts d7 from the memory at a0 (advancing a0), then subtracts d6 from the memory at a0 (advancing a0), then tests the memory at a0, then branches if the last result was not zero, then adds 4 to a0, then jumps to another point in the code.
-- `frag_sub_addq_tst_bne_bra`: Short code fragment that subtracts d7 from the memory at a0 (advancing a0), then adds 2 to a0, then tests the memory at a0, then branches if the last result was not zero, then adds 4 to a0, then jumps to another point in the code.
-- `tiny_sub_add_rts`: Small routine of 3 instructions that subtracts d7 from (a0)+, then adds d6 to (a0)+, then returns.
 - `initialize_memory_blocks`: Initializes memory blocks by copying values from a source location, performing arithmetic operations, and storing results in various data locations.
 - `copy_structure_data`: Copies data from a source structure to a target structure using multiple memory moves and calculates offsets for specific entries.
 - `frag_btst_beq_bsr_rte`: Short code fragment that tests bit 5 of the memory at an offset from a6, then branches if the last result was zero, then calls another routine (2 times in a row), then returns from the exception.
 - `update_game_state_2`: Updates game state variables by comparing values, setting flags, and copying data between memory locations based on comparison results, then returns.
-- `update_game_state`: Updates game state variables by comparing values, setting flags, and copying data between memory locations based on comparison results.
-- `frag_move_bra`: Short code fragment that copies 850 to d0, then jumps to another point in the code.
 - `process_render_data`: Processes rendering data by copying values from a source location to a target structure and incrementing a counter.
 - `frag_bsr_move_rts`: Short code fragment that calls another routine (3 times in a row), then copies 32 to the memory at an offset from a6, then returns.
 - `swap_and_update_data`: Swaps data between two memory locations, updates various counters and flags, and performs bit operations on specific data entries.
 - `frag_movea_moveq_move_bpl_lea_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then loads 0 into d0, then copies the memory at a0 (advancing a0) to d0, then branches if the last result was not negative, then loads the address of a location in the code into a0, then copies a0 to the memory at an offset from a5, then jumps to another point in the code.
-- `frag_lsl_lea_btst_beq_bra`: Short code fragment that shifts d0 left by 3, then loads the address of the memory at an offset from a5 into a0, then tests bit 3 of the memory at an offset from a5, then branches if the last result was zero, then loads the address of the memory at an offset from a5 into a0, then jumps to another point in the code.
-- `clear_and_copy_data`: Clears two word-sized values at specific offsets in a data structure, then copies longword values from a buffer to two locations in the same structure while incrementing a counter.
 - `frag_tst_bne_clr_rts`: Short code fragment that tests d0, then branches if the last result was not zero, then tests d1, then branches if the last result was not zero, then clears the memory at an offset from a0, then returns.
 - `process_and_store_coordinates`: Processes coordinate values by applying bit shifts, masks, and arithmetic operations before storing the results as word values in memory.
 - `calculate_and_store_coordinates_2`: Calculates coordinate values by applying bit shifts, masks, and arithmetic operations before storing the results as word values in memory, then returns.
@@ -161,6 +147,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_add_btst_beq`: Short code fragment that copies a location in the code to d0, then adds an address to d0, then tests bit 1 of d1, then branches if the last result was zero.
 - `return_constant`: Returns the constant 1024 in d0 to the caller without any other effect.
 - `frag_move_movem_lea_movea_adda_moveq_js`: Short code fragment that copies 32767 to the memory at an offset from a6, then saves registers on the stack, then loads the address of a location in the code into a0, then copies a location in the code to a1, then adds an address to a1, then copies a location in the code to a2, then loads 112 into d0, then calls another routine, then restores saved registers from the stack, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_bsr_jsr_move_bra`: Short code fragment that calls another routine (2 times in a row), then copies 256 to the memory at an offset from a6, then jumps to another point in the code.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

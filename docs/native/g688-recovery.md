@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (979296 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 5 raw-word lines |
 | Functions named and described | pass, 31 of 31 named (0 author symbols), 31 of 31 described (0 by rule, 29 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 21812 of 21812 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 22986 of 22986 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 23513 of 23513 instructions identical in start and length, 0 mismatches |
 
@@ -35,8 +35,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - Archer Maclean's Pool/Archer Maclean's Pool.adf: the boot block reads 5632 bytes from disk offset 5632 to an address (found statically); recovered as a unit
-- runtime segment an address: 164 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 21648 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 282 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 22704 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Archer Maclean's Pool/Archer Maclean's Pool.adf: 1 logged loads cover 5632 bytes of the image
 
 ## Cracktros (kept, not protection)
@@ -68,27 +68,27 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `propagate_bitmask_fields`: The routine copies bits from a four-byte source pointed to by a pointer, using a set of bit indices derived from registers, into three output bytes pointed to by a base address plus an offset.
+- `expand_bitmask_to_structure`: Reads a bitmask from a buffer in a0 and, for every set bit, sets a corresponding bit in a multi-byte structure pointed to by a1 at offsets 8, 9, and 10.
 - `propagate_collision_bits`: The routine reads a small bitfield from a source byte pointer and, using a set of bit indices supplied in registers, sets corresponding bits in two bytes located at offsets eight and nine from a base pointer, and continues the same pattern into further bytes.
-- `propagate_bitmask_bytes`: The routine reads a four-byte source block via a pointer and tests individual bits selected by several registers.
-- `copy_collision_bitmap`: The routine copies bits from a source bitfield in a0 to target bytes at a1+7, a1+8 and a1+9 by testing individual bits selected by d0-d7 and setting corresponding bits in the destination bytes.
+- `map_bitwise_adjacency_expansion`: Reads bits from a source buffer in a0 and, based on their position, sets corresponding bits in a destination structure pointed to by a1 at offsets 7, 8, and 9.
+- `expand_bitmask_to_adjacency_matrix`: Reads a multi-byte bitmask from a buffer in a0 and, for every set bit, updates a corresponding bit in a target structure pointed to by a1 at offsets 7, 8, and 9 based on a predefined mapping of bit positions.
 - `propagate_collision_bits_2`: The routine reads a small bitfield from a byte pointer and, using a set of bit indices supplied in registers, conditionally sets bits in two bytes located at offsets seven and eight from a base pointer, and continues the same pattern into further bytes.
 - `propagate_bitmask_bytes_2`: The routine reads bits from three consecutive bytes pointed to by a pointer and, using several input bit positions, sets corresponding bits in three bytes located at offsets six, seven and eight from a base pointer.
 - `copy_bitfield_to_bytes`: The routine tests individual bits in four consecutive bytes pointed to by a pointer and sets corresponding bits in three bytes at offsets six, seven and eight from a base pointer.
 - `propagate_bitmask_bytes_3`: The routine copies bits from three bytes pointed to by a pointer using a set of bit indices supplied in registers, and ORs the corresponding bits into three consecutive bytes pointed to by another pointer.
-- `map_bitfield_to_bytes`: The routine reads bits from four consecutive bytes pointed to by a pointer and, depending on the values of several registers, sets corresponding bits in three bytes located at offsets five, six and seven from a base pointer.
+- `map_bits_to_bitmask`: Reads a bitstream from a buffer in a0 and, based on the value of each bit, sets specific bits in a three-byte bitmask located at offsets 5, 6, and 7 of a structure pointed to by a1.
 - `propagate_bitmask_flags`: The routine reads a four-byte bitmask from a pointer and, using several input registers as bit selectors, sets corresponding bits in three bytes located at offsets five, six and seven from a base pointer.
 - `copy_bitfield_to_bytes_2`: The routine copies bits selected by eight bit indices from four consecutive bytes pointed to by a pointer into three consecutive bytes pointed to by an integer offset.
 - `map_bitfield_to_bytes_2`: The routine copies bits from four source bytes pointed to by a pointer, using bit positions derived from registers, into three destination bytes pointed to by an integer offset.
 - `map_collision_bits`: The routine reads a source byte stream through a pointer and, based on a set of bit tests driven by several registers, sets individual bits in three consecutive bytes pointed to by another pointer.
 - `propagate_bitmask_to_bytes`: The routine copies bits from four bytes pointed to by a pointer into three bytes at an offset from a pointer.
 - `propagate_bitmask_bytes_4`: The routine copies bits from three bytes pointed to by a pointer using a set of bit indices supplied in registers, and ORs the corresponding bits into three destination bytes located at offsets 3, 4, 5 and 6 from a base pointer.
-- `copy_bits_to_bytes`: The routine copies bits from four consecutive bytes pointed to by a pointer using bit positions derived from registers, and sets corresponding bits in three consecutive bytes pointed to by another pointer.
+- `expand_bitmask_to_structure_2`: Reads a bitmask from a source buffer pointed to by a0 and, based on the status of specific bits, sets corresponding bits in a destination structure pointed to by a1 at offsets 3, 4, and 5.
 - `propagate_bitmask_to_bytes_2`: The routine reads bits from four consecutive bytes pointed to by a pointer and, using several input bit positions, conditionally sets bits in four consecutive bytes pointed to by an integer base.
 - `copy_bits_to_output_bytes`: The routine copies bits from four input bytes pointed to by a pointer, using bit positions supplied in registers, into four output bytes pointed to by an integer pointer.
 - `copy_bitfield_to_bytes_3`: The routine copies bits selected by a set of bit indices from four consecutive bytes pointed to by a pointer into three consecutive bytes pointed to by an integer pointer, setting destination bits according to the source bits.
-- `propagate_input_bitmask`: The routine copies bits from four consecutive bytes pointed to by a pointer using offsets derived from several registers, setting corresponding bits in four consecutive bytes pointed to by an index.
+- `map_bits_to_bitmask_2`: Reads bits from a source buffer pointed to by a0 and, based on the bit position, sets corresponding bits in a destination buffer pointed to by a1.
 - `copy_bitplane_mask`: The routine copies bits from a four-byte source pointed to by a pointer, using bit positions supplied in registers, into four consecutive bytes pointed to by an integer pointer by setting individual bits with OR operations.
 - `propagate_bitmask_bytes_5`: The routine reads a source byte stream via a pointer and, using a set of bit positions supplied in registers, conditionally sets bits in three destination bytes pointed to by an offset.
-- `map_bitfield_to_bitfield`: The routine copies bits from a 32-bit source area pointed to by a pointer into a 32-bit destination area pointed to by another pointer, using two input bit indices and six additional bit indices as a permutation.
+- `map_bit_permutation`: Reads bits from a source buffer pointed to by a0 and, based on a bit-mapping pattern defined by registers d0 through d7, sets corresponding bits in a destination buffer pointed to by a1.
 - `map_bitfield_to_bytes_3`: The routine maps bits from four input bytes pointed to by a0 into four output bytes pointed to by a1 using a fixed permutation defined by d0, d1 and d2-d7.

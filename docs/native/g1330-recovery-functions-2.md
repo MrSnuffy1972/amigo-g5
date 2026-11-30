@@ -5,24 +5,6 @@
 ### icon.library
 (continued)
 
-- `restore_registers_and_return_6`: This library routine restores registers d2 and d3 from the stack and returns.
-- `incremental_offset_recurse`: Calls another routine with the same first argument and the second argument increased by a fixed offset, then returns.
-- `execute_conditional_logic`: Library code that calls a function pointer, then performs a series of conditional calls using values from a structure, and finally updates a field in a structure with a value from another routine.
-- `call_subroutine_with_stack_args`: As library code, it pushes several registers and a pointer from a2 onto the stack, calls another routine, and then either moves a2 into d0 or returns based on the result in d0.
-- `return_zero_minimal_stub`: This library routine returns zero.
-- `update_table_entry`: Decrements a 16-bit counter through a pointer and, if the counter is not zero, stores two 32-bit values into a table at an offset determined by the counter.
-- `decrement_counter_and_store_pair`: The routine decrements a short counter through a pointer, computes an address from a table base and the counter, and stores two 32-bit values from registers and the stack into consecutive slots of that table.
-- `process_icon_chain`: As library code, it calls a routine with specific constants, and if the result is non-zero, it performs a series of conditional calls to other routines, including a function pointer and a library function, before returning a value.
-- `move_and_branch_2`: Moves the contents of register d6 into d0 and then performs a short branch.
-- `call_lib_func_and_return_zero`: Invokes a function pointer retrieved from a global variable associated with library index -210.
-- `incremental_offset_recurse_2`: Calls another routine with the same first argument and the second argument increased by a constant, then returns.
-- `traverse_pointer_list`: This library code iterates through a list of pointers, calling another routine for each element, and returns a pointer to a specific character in a buffer if a termination condition is met.
-- `restore_registers_and_return_7`: The library code clears register d0 and restores registers d2, d3, a2, and a3 from the stack before returning.
-- `process_indexed_values_2`: Library code that executes a loop to fetch values via another routine, updates a register based on a conditional check, and returns.
-- `process_indexed_values`: This library code executes a loop that calls another routine to fetch values, updates a register based on a conditional check, and returns either zero or one.
-- `branch_on_d4_value`: Tests the value of a 32-bit register and either branches to another routine or sets a 32-bit register to the value of that register incremented by one and branches elsewhere.
-- `clear_and_branch`: Sets register d2 to zero and then performs a short branch.
-- `restore_registers_and_return_8`: The library code clears register d0 and restores registers d2, d3, d4, d5, d6 from the stack before returning.
 - `accumulate_and_copy_data`: Library code that clears a byte at offset 30 of a structure, performs a loop to accumulate a value by multiplying a register by ten and adding bytes from a pointer, and calls other routines to copy data and update the structure.
 - `process_stack_and_branch`: Library code that increments a value in a2, pushes two pointers onto the stack, calls another routine, and then branches based on the result in d0.
 - `clear_d5_and_branch`: Clears register d5 and branches to another location.
@@ -779,6 +761,9 @@
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `initialize_libraries`: Calls another routine multiple times and, if the return value is zero, calls two other routines to handle errors.
+- `mark_grid_cell_active`: Calculates a memory offset using coordinates and a multiplication factor, then sets a byte value to 1 at that calculated address in a grid structure.
+- `update_grid_row_values`: Updates specific word values in a data structure at calculated offsets based on input parameters, writing values with an offset of 162 bytes from a base address.
+- `update_grid_row_values_2`: Updates specific word values in a data structure at calculated offsets based on input parameters, writing values with an offset of 324 bytes from a base address.
 - `clamp_value_range`: Performs division and addition operations on input values, clamps the result between minimum and maximum bounds, then returns the clamped value along with remainder.
 - `copy_multiple_tables`: Calls another routine several times to allocate memory, then performs four loops to copy various sequences of words from fixed source locations to the newly allocated memory.
 - `initialize_memory_pointers`: Calls a library function multiple times with fixed parameters to initialize various memory pointers and stores the results in global variables.

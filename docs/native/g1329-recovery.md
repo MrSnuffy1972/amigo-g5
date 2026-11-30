@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (916938 top-level bytes in 76 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 51 of 51 units identical (bytes and relocations), 55 raw-word lines |
-| Functions named and described | pass, 2370 of 2370 named (278 author symbols), 2370 of 2370 described (486 by rule, 1766 by the local model) |
+| Functions named and described | pass, 2373 of 2373 named (278 author symbols), 2373 of 2373 described (486 by rule, 1769 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3708 of 3708 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 193177 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 41057 of 41066 instructions identical in start and length, 5 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 41221 of 41230 instructions identical in start and length, 5 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 45697 |
-| code | 137046 |
-| data | 675073 |
+| code | 137616 |
+| data | 674503 |
 | padding | 17650 |
 | unused | 41472 |
 
@@ -70,7 +70,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Balance of Power - The 1990 Edition (1990)(Mindscape)[a].adf:bop | 3 | 5067 | 306 |
 | Balance of Power - The 1990 Edition (1990)(Mindscape)[a].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 6 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2869 | 46 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3033 | 49 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 150 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 2 |

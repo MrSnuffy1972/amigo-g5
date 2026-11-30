@@ -6,38 +6,39 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (902064 top-level bytes in 58 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 35 raw-word lines |
-| Functions named and described | pass, 1448 of 1448 named (609 author symbols), 1448 of 1448 described (180 by rule, 1138 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3357 of 3357 (100.00%) |
+| Bytes classified (902608 top-level bytes in 59 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 19 of 19 units identical (bytes and relocations), 35 raw-word lines |
+| Functions named and described | pass, 1504 of 1504 named (609 author symbols), 1504 of 1504 described (208 by rule, 1159 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 7117 of 7117 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 327001 bytes, 14 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 32656 of 32862 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 33611 of 33611 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 172026 |
-| code | 121548 |
-| data | 470841 |
-| padding | 17841 |
+| code | 124178 |
+| data | 468749 |
+| padding | 17847 |
 | unused | 119808 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| PGA Tour Golf (1991)(Electronic Arts)[cr AGL][a](Disk 1 of 2)(Program).adf:Golf | 3 | 28047 | 1206 |
-| endcli | 2 | 117 | 2 |
-| echo | 2 | 117 | 2 |
+| PGA Tour Golf (1991)(Electronic Arts)[cr AGL][a](Disk 1 of 2)(Program).adf:Golf | 3 | 28406 | 1245 |
+| endcli | 2 | 182 | 3 |
+| echo | 2 | 241 | 10 |
 | loadwb | 12 | 536 | 30 |
 | Disk-Validator | 1 | 386 | 1 |
 | 8 | 1 | 2 | 1 |
-| icon.library | 10 | 1375 | 109 |
+| icon.library | 10 | 1424 | 113 |
 | diskfont.library | 15 | 1040 | 75 |
 | PGA Tour Golf (1991)(Electronic Arts)[cr AGL][a](Disk 1 of 2)(Program).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 234 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 244 | 6 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 126 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | PGA Tour Golf (1991)(Electronic Arts)[cr AGL][a](Disk 1 of 2)(Program).adf:FXLARGE (raw code file, load address unknown) | 1 | 261 | 3 |
 | PGA Tour Golf (1991)(Electronic Arts)[cr AGL][a](Disk 1 of 2)(Program).adf:FLYMUS (raw code file, load address unknown) | 1 | 246 | 4 |
@@ -49,7 +50,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 172 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 183 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 19 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - pga tour golf (1991)(electronic arts)[cr agl][a](disk 1 of 2)(program)/PGA Tour Golf (1991)(Electronic Arts)[cr AGL][a](Disk 1 of 2)(Program).adf:FXLARGE: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - pga tour golf (1991)(electronic arts)[cr agl][a](disk 1 of 2)(program)/PGA Tour Golf (1991)(Electronic Arts)[cr AGL][a](Disk 1 of 2)(Program).adf:FLYMUS: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
@@ -57,6 +59,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - pga tour golf (1991)(electronic arts)[cr agl][a](disk 1 of 2)(program)/PGA Tour Golf (1991)(Electronic Arts)[cr AGL][a](Disk 1 of 2)(Program).adf:GMUSIC: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - pga tour golf (1991)(electronic arts)[cr agl][a](disk 1 of 2)(program)/PGA Tour Golf (1991)(Electronic Arts)[cr AGL][a](Disk 1 of 2)(Program).adf:GR2.EGA: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - pga tour golf (1991)(electronic arts)[cr agl][a](disk 1 of 2)(program)/PGA Tour Golf (1991)(Electronic Arts)[cr AGL][a](Disk 1 of 2)(Program).adf:FXSMALL: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 branch displacement
 - 6 never-loaded region(s), 327001 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -88,6 +91,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `_set_player_name`: Calculates the length of a string and, if it is less than 12, centers the string and updates a global pointer to a new text buffer; otherwise, it updates the global pointer with the original string address.
 - `copy_player_name_pointer`: Copies a 32-bit value from a location offset by 8 from the stack frame into a global variable.
 - `_set_pro_menu_items`: Clears menu item states and sets specific flags based on a global variable to enable or disable options in the pro shop menu.
+- `frag_move_jsr_addq_bra`: Short code fragment that copies 1 to the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
+- `frag_clr_jsr_addq_bra`: Short code fragment that clears the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
+- `frag_move_jsr_addq_bra_2`: Short code fragment that copies 3 to the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
+- `updates_status_word_bits`: Calls another routine first, then sets or clears bit 8 of several 16-bit words in global variables according to the values of several other global variables, and sets bit 8 of one word when a count is at least 2 and the first state is not zero.
 - `_set_game_menu_items`: Checks a word at a global address, and if it is 0, calls another routine, clears bit 8 of a longword at offset 408, sets bit 0 of a longword at offset 172, and branches.
 - `modify_bitmask_and_branch`: Calls another routine, sets bit 0 of a longword at offset 172, clears bit 8 of a longword at offset 408, and if a word at offset 15296 is less than 0, clears bit 8 of a longword at offset 430 before branching.
 - `set_global_bits`: Sets bit 0 of a long word at offset 1ae, compares a word at offset 3e7e to 10 and 636, and sets bit 0 of a long word at offset 1a8 based on those comparisons.
@@ -362,6 +369,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_to_message_handler_offset`: Pushes a pointer to a global variable onto the stack, calls another routine, and then branches to another routine.
 - `_new_hole`: Updates a global pointer with a new data structure, clears several global values, and iterates through a list of data entries to calculate minimum and maximum values for specific fields.
 - `load_hole_data_parameters`: Reads two 16-bit values from a table pointed to by a register into global variables and then calls jump_to__new_hole.
+- `frag_movea_addq_move_bra`: Short code fragment that copies a2 to a0, then adds 2 to a2, then copies the memory at a0 to a fixed memory address, then copies a2 to a0, then adds 2 to a2, then copies the memory at a0 to a fixed memory address, then jumps to another point in the code.
+- `process_hole_data`: Reads hole configuration data from a table and processes different hole types based on comparison results, updating global structures and counters accordingly.
+- `load_hole_data_2`: Loads hole configuration data from a table into global structures, updates counters, and processes various hole types based on data values.
+- `frag_movea_addq_move_bra_2`: Short code fragment that copies a2 to a0, then adds 2 to a2, then copies the memory at a0 to a fixed memory address, then copies a2 to a0, then adds 2 to a2, then copies the memory at a0 to a fixed memory address, then jumps to another point in the code.
+- `frag_move_movea_addq_adda_bra`: Short code fragment that copies the memory at an offset from a5 to the memory at an offset from a3, then copies a2 to a0, then adds 2 to a2, then copies the memory at a0 to the memory at an offset from a3, then copies a2 to a0, then adds 2 to a2, then copies the memory at a0 to the memory at an offset from a3, then adds 102 to a3, then adds 1 to a fixed memory address, then jumps to another point in the code.
+- `initialize_bounds`: Initializes boundary values in a data structure with maximum and minimum signed 16-bit integers, then updates these boundaries by processing pairs of values from a buffer until a counter reaches a specified limit.
+- `update_bounds`: Updates boundary values in a data structure based on comparisons with values from a buffer, then continues processing through a loop until certain conditions are met.
 - `parse_hole_data_structure`: Calculates an offset from a value stored at a negative offset of a5, then enters a loop that iterates through a data structure to extract various attributes.
 - `branch_on_d0_value`: Compares a long value in d0 to 36, branches if it is less than 36, otherwise shifts d0 left by one, loads a word from a table using d0 as an index, and jumps to the resulting address.
 - `jump_to__new_hole`: Jump stub: passes control straight on to _new_hole.
@@ -433,14 +447,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `select_color_index_from_table`: Calls another routine, then compares the result in register d6 against a sequence of four bytes in a global table.
 - `compare_color_flags`: Calls another routine, then compares a byte from a global variable with d6, and if they are equal, loads a byte from a global variable into d6 before branching to another routine; otherwise it returns.
 - `validate_and_update_color_byte_2`: Calls a routine to extract bit flags, then compares a byte in register d6 against a global variable; if they match, it updates d6 with a new byte from a subsequent global variable and branches to another routine, otherwise it returns.
-- `combine_bit_flags`: Extracts the lowest bit from four bytes pointed to by a0 through a3 and combines them into a single byte in d6.
-- `combine_bit_flags_shifted`: Extracts the second bit from four bytes pointed to by a0 through a3 and combines them into a single byte in d6.
-- `combine_bit_flags_shifted_two`: Extracts the third bit from four bytes pointed to by a0 through a3 and combines them into a single byte in d6.
-- `combine_bit_flags_shifted_three`: Extracts the fourth bit from four bytes pointed to by a0 through a3 and combines them into a single byte in d6.
-- `combine_bit_flags_shifted_four`: Extracts the fifth bit from four bytes pointed to by a0 through a3 and combines them into a single byte in d6.
-- `combine_bit_flags_shifted_five`: Extracts the sixth bit from four bytes pointed to by a0 through a3 and combines them into a single byte in d6.
-- `combine_bit_flags_shifted_six`: Extracts the seventh bit from four bytes pointed to by a0 through a3 and combines them into a single byte in d6.
-- `combine_bit_flags_shifted_seven`: Extracts the eighth bit from four bytes pointed to by a0 through a3 and combines them into a single byte in d6.
+- `combine_bit_zero`: Extracts the lowest bit from four memory locations pointed to by a0, a1, a2, and a3, shifts them to unique positions, and combines them into a single byte in d6.
+- `combine_bit_one`: Extracts the second bit from four memory locations pointed to by a0, a1, a2, and a3, and combines them into a single byte in d6.
+- `combine_bit_two`: Extracts the third bit from four memory locations pointed to by a0, a1, a2, and a3, and combines them into a single byte in d6.
+- `combine_bit_three`: Extracts the fourth bit from four memory locations pointed to by a0, a1, a2, and a3, and combines them into a single byte in d6.
+- `combine_bit_four`: Extracts the fifth bit from four memory locations pointed to by a0, a1, a2, and a3, and combines them into a single byte in d6.
+- `combine_bit_five`: Extracts the sixth bit from four memory locations pointed to by a0, a1, a2, and a3, and combines them into a single byte in d6.
+- `combine_bit_six`: Extracts the seventh bit from four memory locations pointed to by a0, a1, a2, and a3, and combines them into a single byte in d6.
+- `combine_bit_seven`: Extracts the eighth bit from four memory locations pointed to by a0, a1, a2, and a3, and combines them into a single byte in d6.
 - `set_pointer_low_bits`: Loads four bytes from a table indexed by a register value and ORs them into the least significant bit of four pointer targets while preserving the upper seven bits.
 - `set_control_flags`: Reads a global register value to index into a table and updates four memory locations by combining table entries with existing values using bitwise OR and AND operations.
 - `set_color_palette_bits`: Loads four bytes from a table indexed by a register value and ORs them with memory locations pointed to by address registers, masking out the lower two bits of the destination bytes before the operation.
@@ -595,7 +609,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_move`: Small routine of 1 instruction that copies d0 to d1.
 - `move_d0_to_d1`: Copies the contents of register d0 into register d1.
 - `_print_hole_title`: Sets a font and color, fetches a word from a table using a global index multiplied by six, and branches based on a byte in a structure.
-- `format_hole_info_text`: Fetches hole data from a table using a global index, formats a string containing the hole number, yardage, and par, and displays this string centered before changing the color and displaying another centered string.
+- `format_and_display_hole_info`: Calculates an offset into a table using a global variable, retrieves a value, and calls a formatting routine to format a string with two values from a global variable.
 - `_init_round`: Initializes a table of structures by clearing specific offsets and using a random number generator to assign a value between zero and three to a field in each entry.
 - `scan_and_update_flag_status`: Iterates through a table to find a sequence of entries matching a specific value, clears a status byte in the table for each entry found, and updates a structure with the count of modified entries.
 - `update_flag_status_and_draw_ui`: Iterates through a table to clear specific bytes and update a flag based on a comparison with 60, then enters a loop to update a structure and eventually calls routines to draw a boxed interface with text and formatted strings.
@@ -722,6 +736,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `_do_instant_replay`: Sets a flag, frees backgrounds, and copies a block of 72 words from one table to another.
 - `process_shot_and_load_hole`: Executes a shot routine and waits for input if a specific global flag is cleared.
 - `_special_shots`: Sets up a stack frame, compares a global word to 1 and branches if greater, otherwise it moves a word from a global variable to the stack and loads a value into d0 from a global variable before branching.
+- `frag_move_jsr_addq_tst_bne_clr_bra`: Short code fragment that copies 19 to the stack, then calls another routine, then adds 2 to a7, then tests d0, then branches if the last result was not zero, then clears a fixed memory address, then jumps to another point in the code.
+- `frag_move_jsr_addq_tst_bne_bra`: Short code fragment that copies 17 to the stack, then calls another routine, then adds 2 to a7, then tests d0, then branches if the last result was not zero, then copies 1 to a fixed memory address, then jumps to another point in the code.
+- `frag_move_jsr_addq_tst_bne_bra_2`: Short code fragment that copies 16 to the stack, then calls another routine, then adds 2 to a7, then tests d0, then branches if the last result was not zero, then copies 2 to a fixed memory address, then jumps to another point in the code.
+- `frag_move_jsr_addq_tst_bne_bra_3`: Short code fragment that copies 18 to the stack, then calls another routine, then adds 2 to a7, then tests d0, then branches if the last result was not zero, then copies 3 to a fixed memory address, then jumps to another point in the code.
 - `dispatch_scene_change`: Subtracts 16 from d0, compares d0 to 4, and if d0 is less than 4, it shifts d0 left, uses it to index a table to load a new value into d0, and jumps to an address from that table.
 - `check_scene_change_condition`: Compares a global value with a word stored at an offset from a base pointer in a5.
 - `_set_clip`: Stores the two input parameters into two consecutive global variables.
@@ -837,6 +855,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_club_display_value`: Adds a negative one to a 16-bit value in a global variable, compares it to one hundred twenty, and if it is less than or equal to that value, sets it to five; otherwise, it sets it to one hundred twenty and branches.
 - `compare_and_set_register`: Compares a 16-bit word at a global memory location to 76; if they are not equal, it branches to another routine, otherwise it sets a register to 255 and branches to another routine.
 - `increment_and_update_club_display`: Increments a 16-bit value in a global variable, wrapping it between zero and fifteen, and if the value reaches sixteen, resets it to fifteen.
+- `update_cursor_and_input`: Updates cursor drawing state and processes input events while managing a loop counter, then performs page copy and event flushing before branching to play hole routine.
+- `update_cursor_position`: Updates cursor coordinates based on global variables, clears and redraws the cursor, then checks for input before proceeding to the next hole.
+- `frag_move_jsr_addq_tst_bne_bra_4`: Short code fragment that copies 6 to the stack, then calls another routine, then adds 2 to a7, then tests d0, then branches if the last result was not zero, then calls another routine, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_jsr_addq_tst_bne_bra_5`: Short code fragment that copies 4 to the stack, then calls another routine, then adds 2 to a7, then tests d0, then branches if the last result was not zero, then calls another routine, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_jsr_bra`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_jsr_move_bra`: Short code fragment that calls another routine, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_jsr_move_bra_2`: Short code fragment that calls another routine, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_jsr_addq_tst_bne_bra_6`: Short code fragment that copies 10 to the stack, then calls another routine, then adds 2 to a7, then tests d0, then branches if the last result was not zero, then calls another routine, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `check_hole_completion`: Tests a condition based on a global variable and branches if the condition is met.
+- `check_special_shot`: Tests a condition and invokes a special shot routine if the condition is met, then updates a global variable based on the result.
+- `check_special_shot_2`: Checks if a specific condition is met and triggers special shot handling, otherwise it returns.
 - `clear_structure_field`: Clears a 16-bit word at offset negative 18 from the address in a5 and branches to the next instruction.
 - `branch_via_lookup_table`: Subtracts 76 from d0, compares it to 14, and if it is less than 14, shifts d0 left by 1 and uses the result to load a word from a table before jumping to an address from that same table.
 - `jump_to_jump_to__play_hole`: Jump stub: passes control straight on to jump_to__play_hole.
@@ -1029,7 +1058,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `_get_menu_option`: Initializes several global variables and a local structure, then enters a loop that calls an event handler and a menu word routine to process user input.
 - `compare_structure_values`: Loads a 16-bit word from offset minus 2 of a structure in a5 into d0, compares it to a 16-bit word at offset minus 6 of the same structure, and if they are equal, writes the value 2 to a global variable before branching to another location.
 - `update_menu_selection_visuals`: If a global variable equals 2, it calls _erase_down_menu and _draw_down_menu, then updates a 16-bit value at offset -6 of a structure using a value from offset -2 of that same structure.
+- `frag_move_jsr_addq_bra_3`: Short code fragment that copies the memory at an offset from a5 to the stack, then calls another routine, then adds 2 to a7, then copies 3 to a fixed memory address, then jumps to another point in the code.
+- `update_menu_selection_3`: Updates a global variable based on menu option values and handles menu navigation logic, including restoring and inverting text options.
 - `update_menu_selection`: Calls a routine to restore option text, then updates a global pointer using an index stored at offset -6 of a structure, and finally sets a global variable to 2 before branching.
+- `update_option_value`: Updates a global variable with a value from a table using an index from the stack, then performs bounds checking and updates another global variable based on comparison results.
+- `frag_move_jsr_addq_bra_4`: Short code fragment that copies the memory at an offset from a5 to the stack, then calls another routine, then adds 2 to a7, then copies the memory at an offset from a5 to the stack, then calls another routine, then adds 2 to a7, then copies 3 to a fixed memory address, then jumps to another point in the code.
+- `update_menu_selection_2`: Updates a global variable based on menu option values and handles menu navigation logic, including restoring and inverting text options.
 - `_draw_menu`: Saves the video state and hides the mouse cursor.
 - `_erase_menu`: Calls three different routines to hide the mouse, restore video mode two, and restore video before returning.
 - `_newmenu`: Retrieves a menu option, handles specific selection values by restoring video or disabling choices, and manages a sub-menu by drawing a down menu and waiting for keyboard input.
@@ -1046,6 +1080,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `_box_exit`: Compares two values from the stack and checks a third value to return one or zero.
 - `_mouse_press`: Clears a global variable, waits for a vertical blank, and retrieves an event.
 - `execute_jump_table`: Writes a value to a global variable and then performs a jump based on a value retrieved from a table using a register as an index.
+- `frag_move_bra`: Short code fragment that copies 2 to a fixed memory address, then jumps to another point in the code.
+- `frag_move_bra_2`: Short code fragment that copies 3 to a fixed memory address, then jumps to another point in the code.
+- `update_score`: Updates a score value in a global variable by subtracting forty-eight, then compares it with four.
 - `_hilite_box`: The routine computes an index from the first field of the argument structure and uses it to address a table of short values in a global variable.
 - `_restore_box`: Computes an index from the argument structure to access a table, checks a value at an offset, and if it is not four, calls a text box routine with parameters derived from the table and global variables; otherwise it returns.
 - `_get_box_states`: Clears a 16-bit value on the stack and branches to another location.
@@ -1095,9 +1132,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_char_increment_ptr`: Stores a byte from the input parameter into the memory location pointed to by a global pointer variable.
 - `_printf`: Pushes a frame offset and a value from offset 8 of the frame onto the stack, then calls another routine via a PC-relative address, cleans up the stack, restores the frame and returns.
 - `check_table_index`: Saves registers, loads a pointer from an offset of a5 into a2, compares a value at an offset of a5 to four, and if they are not equal, branches to another routine; otherwise it loads a long value from the address in a0 into d4 and branches to another routine.
-- `copy_modulo_data`: Compares a 16-bit value at an offset from a5 and, if it is not less than or equal to zero, loads a word from a pointer in a0 into d0 and then into d4.
-- `copy_signed_modulo_table`: The routine copies bytes from a table addressed by a global variable using the remainder of a division, repeating until the quotient is zero, and optionally prefixes a minus sign byte when a sign flag is set.
 - `_format`: Parses a format string to convert various data types into characters, writing the resulting string to a buffer and calling another routine to output each character.
+- `frag_move_bra_3`: Short code fragment that copies 8 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_bra_4`: Short code fragment that copies 10 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_bra_5`: Short code fragment that copies 16 to the memory at an offset from a5, then jumps to another point in the code.
+- `update_format_counters`: Loads a word value from a global variable at offset -18 into a register, stores it as a word to another global variable at offset -22, then loads a word from a global variable at offset -16 and stores it as a long to a global variable at offset -4.
+- `process_string_pointer`: Loads a long value from a global variable at offset -4 into an address register, increments the pointer in that global variable by four, loads another long value from the address in that register, and stores it to a global variable at offset -22.
+- `frag_move_sub_cmpi_bne_moveq_bra`: Short code fragment that copies d4 to d0, then subtracts 101 from d0, then copies d0 to the stack, then compares the memory at an offset from a5 with 10000, then branches if the last result was not zero, then loads 6 into d0, then jumps to another point in the code.
+- `format_float_string`: Converts a floating-point value to a string representation, processes the string to determine its length, and updates global variables with formatting parameters including width, alignment, and padding settings.
 - `_ftoa`: Converts a floating-point number into a null-terminated ASCII string, handling sign, decimal precision, and scientific notation based on a structure passed in a5.
 - `update_precision_data`: Compares a word at offset 22 of a structure in a5 to 2; if it is not 2, it moves a word from offset 20 to offset 14 of the structure, calls two other routines, and then enters a loop that updates a value at offset 22 of the structure and repeats.
 - `update_precision_value`: Compares a word at offset 22 of a structure in a5 to 2; if it is not 2, it moves a word from offset 20 of the structure to offset 14 of the structure, then checks if a word at offset 14 of the structure is less than -4; if it is, it clears a word at offset 22 of the structure.
@@ -1285,11 +1327,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `move_d1_to_d0`: Copies the long value from register d1 to register d0 and then branches to another routine.
+- `update_graphics_data`: Updates graphics-related data structures by performing various arithmetic operations, calling system functions with calculated parameters, and manipulating memory locations based on computed offsets.
 
 ### echo
 
-- `process_max_value_and_sync_buffer`: Walks a linked list to find the maximum value in a field, then writes a header and a sequence of words into a buffer.
+- `find_max_and_prepare_buffer_2`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `move_and_branch`: moves the contents of d1 to d0 and then branches to another location.
+- `update_golf_counters`: Processes golf-related data by reading values from tables, updating counters based on comparisons, and storing results at specific offsets.
+- `update_golf_data`: Processes golf-related data by reading values from tables, updating counters based on comparisons, and storing results at specific offsets in a structure.
+- `frag_move_bra_6`: Short code fragment that copies the memory at an offset from a1 to d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `update_counter`: Updates a counter value based on comparisons between memory locations and stores the result at an offset from a1, then performs a series of operations based on the updated value.
+- `frag_move_bra_7`: Short code fragment that copies the memory at an offset from a1 to d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `process_graphics_entry`: Processes graphics data by copying values between memory locations, performing comparisons, calculating indexed addresses, and calling system functions with computed parameters based on the graphics data.
+- `frag_move_lsl_tst_bne_moveq_movea_jsr_b`: Short code fragment that copies the memory at a1 to d1, then shifts d1 left by 2, then tests an indexed entry from a0, then branches if the last result was not zero, then loads 10 into d1, then copies 352 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to another point in the code.
+- `handle_audio_operations`: Handles audio operations by checking a global flag, calling system functions with specific parameters, and performing conditional operations based on the results of previous function calls.
 
 ### loadwb
 
@@ -1419,6 +1470,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `divide_long_integer`: As part of library code, this routine compares d2 to a constant, and if d2 is not greater than that constant, it performs a series of divisions and swaps using d1, d0, and a1 before returning.
 - `rotate_32bit_value`: The library code rotates a 32-bit value left by one bit per iteration for sixteen iterations, using a carry flag to move bits between the high and low halves.
 - `multiply_32_bit_integers`: The library code computes the 32-bit product of two 32-bit registers using 16-bit partial products.
+- `frag_move_bsr_rts`: Short code fragment that copies d2 to the stack, then copies d1 to d2, then copies d0 to d1, then calls another routine, then copies the top of the stack to d2, then returns.
+- `frag_move_bsr_rts_2`: Short code fragment that copies d2 to the stack, then copies d1 to d2, then copies d0 to d1, then calls another routine, then copies d1 to d0, then copies the top of the stack to d2, then returns.
+- `negate_result_on_flag`: Calls a helper for a value and negates that value when the flag the helper leaves in an address register is nonzero.
+- `call_and_negate_on_flag`: Calls a helper, then returns its first result, or the negation of that result when the second result left in an address register is nonzero.
 - `invoke_table_entry`: The library code invokes a function pointer retrieved from an offset within a global variable.
 - `store_byte_and_return`: As part of library code, this routine stores a byte from d0 into the address pointed to by a3 and then returns.
 - `compute_string_checksum`: The library code iterates through a null-terminated byte string, updating a 32-bit accumulator with a decrementing 1s-complement-style pattern for each character.
@@ -1535,8 +1590,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `branch_forward`: Performs a short branch to a later instruction.
 - `initialize_tables_structures`: Stores a byte from a stack argument into a global variable and calls another routine.
+- `frag_bra_lea_move_rts`: Short code fragment that jumps to another point in the code (3 times in a row), then loads the address of a location in the code into a0, then copies a fixed memory address to the memory at a0, then returns, then loads the address of a location in the code into a0, then copies the memory at a0 to a fixed memory address, then returns.
+- `initialize_dma_table`: Initializes a table of DMA channel entries by computing source and destination addresses, transfer counts, and configuring channel control fields.
 - `tiny_rte`: Small routine of 1 instruction that returns from the exception.
 - `set_global_values`: Sets two global variables to 15 and 255 respectively.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `update_dma_bytecode_state`: Iterates through a table of bytecode instructions to configure DMA controller registers and update internal state pointers.
+- `frag_movem_lea_lsl_adda_movea_jsr_rts`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a4, then loads the address of a location in the code into a0, then shifts d0 left by 2, then adds d0 to a0, then copies the memory at a0 to a0, then adds a4 to a0, then calls the routine whose address is in a0, then restores saved registers from the stack, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (3607120 top-level bytes in 311 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 22 of 22 units identical (bytes and relocations), 7 raw-word lines |
-| Functions named and described | pass, 2775 of 2775 named (0 author symbols), 2775 of 2775 described (189 by rule, 2535 by the local model) |
+| Functions named and described | pass, 2837 of 2837 named (0 author symbols), 2837 of 2837 described (195 by rule, 2489 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 404 of 404 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 552 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 96871 of 96872 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 97958 of 97959 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 852102 |
-| code | 314990 |
-| data | 1517451 |
+| asset | 851642 |
+| code | 325330 |
+| data | 1507571 |
 | padding | 75729 |
 | unused | 846848 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | more | 3 | 1091 | 41 |
 | binddrivers | 11 | 659 | 39 |
 | path | 2 | 354 | 11 |
-| Ram-Handler | 2 | 10 | 1 |
+| Ram-Handler | 2 | 1805 | 26 |
 | ramdrive.device | 3 | 436 | 37 |
 | 1 | 1 | 2 | 1 |
 | 2 | 1 | 2 | 1 |
@@ -42,11 +42,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | 8 | 1 | 2 | 1 |
 | 9 | 1 | 2 | 1 |
 | diskfont.library | 13 | 830 | 67 |
-| Civilization v855.01 (1992)(MicroProse)(De)[a](Disk 1 of 4).adf:game | 116 | 89131 | 2404 |
+| Civilization v855.01 (1992)(MicroProse)(De)[a](Disk 1 of 4).adf:game | 116 | 90231 | 2432 |
 | Civilization v855.01 (1992)(MicroProse)(De)[a](Disk 1 of 4).adf:rinstall | 3 | 3877 | 111 |
 | Civilization v855.01 (1992)(MicroProse)(De)[a](Disk 1 of 4).adf:bootblock | 1 | 10 | 1 |
 | Civilization v855.01 (1992)(MicroProse)(De)[a](Disk 4 of 4).adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 446 | 53 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 735 | 62 |
 | Civilization v855.01 (1992)(MicroProse)(De)[a](Disk 1 of 4).adf:fame.dta (raw code file, load address unknown) | 1 | 0 | 0 |
 | Civilization v855.01 (1992)(MicroProse)(De)[a](Disk 4 of 4).adf:fame.dta (raw code file, load address unknown) | 1 | 0 | 0 |
 
@@ -278,6 +278,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Ram-Handler
 
 - `call_function_via_pointer_2`: Calls a function through a pointer stored in a global variable, passing the value in d1 as the argument, then jumps through a vector in the same global variable.
+- `copy_and_compare_values`: Copies memory values from one structure to another, performs arithmetic operations on them, and compares the results with specific values.
+- `update_and_compare_memory`: Copies memory values between different locations, performs arithmetic operations on them, and compares results.
+- `frag_move_lsl_cmp_bge_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d2, then compares d2 with the memory at an offset from a1, then branches if the comparison was greater or equal, then copies 219 to the memory at an offset from a2, then loads 255 into d1, then jumps to the address in a6.
+- `frag_tst_bne_move_lsl_moveq_jmp`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was not zero, then copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then tests an indexed entry from a0, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `frag_move_lsl_tst_bne_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then copies 219 to the memory at an offset from a2, then loads 255 into d1, then jumps to the address in a6.
+- `update_and_validate`: Updates a structure field with computed values, performs comparisons between values, and conditionally updates other fields based on comparison results.
+- `copy_and_update_structure`: Copies data from one structure to another, performs arithmetic operations on the copied values, and updates memory locations with new computed values.
+- `calculate_and_store_offsets`: Calculates memory offsets by shifting and adding values, stores these calculated offsets in structure fields, and makes a function call with specific parameters.
+- `frag_move_moveq_lea_jsr_tst_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then loads 124 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `execute_and_conditionally_call`: Updates structure fields with computed values, then calls another routine conditionally based on the result of a comparison operation.
+- `validate_and_update_fields`: Copies data from a global variable to a structure field, then calls a function with specific parameters and handles conditional execution based on the function result.
+- `validate_and_update_flags`: Compares memory values, performs bitwise operations on flags, and updates structure fields based on comparison results.
+- `frag_move_lsl_moveq_cmp_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then loads 253 into d2, then compares d2 with an indexed entry from a0, then branches if the last result was not zero, then copies 212 to the memory at an offset from a2, then loads 0 into d1, then jumps to the address in a6.
+- `frag_moveq_move_lea_jsr_tst_bne_jmp`: Short code fragment that loads 254 into d2, then copies the memory at an offset from a1 to d1, then loads 124 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `conditional_memory_operation`: Loads a 32-bit value from a structure at offset 10, sets up a register with a constant, adjusts a pointer, calls another routine, and checks if the loaded value is non-zero.
+- `load_and_compare`: Loads a 32-bit value from a structure at offset 5c of a pointer, compares it with another 32-bit value at offset 64 of the same structure, and branches to a different routine if they are not equal.
+- `process_memory_data`: Copies memory values between structures, calculates offsets, performs bit operations, and updates multiple fields in a structure based on comparison results.
+- `process_memory_operations`: Performs multiple memory operations including copying data between structures, calculating offsets, and calling functions with various parameters.
+- `validate_and_compare_values`: Copies values from one location to another, performs bit shifting operations, and compares results against specific thresholds.
+- `frag_moveq_movea_jsr_move_tst_bne_jmp`: Short code fragment that loads 12 into d1, then loads 36 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then copies 221 to the memory at an offset from a2, then loads 0 into d1, then jumps to the address in a6.
+- `update_and_process_structure_data`: Updates structure fields with calculated values, performs multiple memory operations including copying data between arrays, and handles conditional logic based on comparison results.
+- `copy_and_shift_memory`: Copies a 32-bit value from a memory location to another register, shifts the value left by two bits, then copies an indexed entry from one address to another location.
+- `frag_move_lsl_clr_tst_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then clears the memory at an offset from a2, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `process_structure_operations`: Performs multiple memory operations including copying data between structures, calculating offsets, and updating values based on comparisons and arithmetic operations.
+- `update_and_execute`: Updates a global variable with a computed value, then calls a function through a jump vector with specific parameters.
 
 ### ramdrive.device
 
@@ -678,6 +703,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `empty_c_function_9`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `empty_c_function_24`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `initialize_new_game_session`: Clears several global variables and a status byte, then repeatedly calls a routine until it returns a value of -1.
+- `configure_custom_world_parameters`: Waits for disk handling, prepares a display structure, dispatches custom data, blits the screen, prompts for landmass input and stores the accepted selection.
+- `prompt_for_world_temperature`: Sets the selection flag, copies the temperature prompt, scans font input until accepted, optionally calls the rejection display, stores the selection and branches onward.
+- `prompt_for_world_climate`: Sets the selection flag, copies the climate prompt, scans font input until accepted, optionally calls the rejection display, stores the selection and branches onward.
+- `prompt_for_world_age`: Sets the selection flag, copies the age prompt, scans font input until accepted, optionally calls the rejection display, stores the selection and branches to the next stage.
+- `load_palette_and_restart_world_setup`: Decrements the control counter, optionally invokes a routine with four zero arguments, stores display structure dimensions, dispatches palette data and branches to world initialization.
+- `initialize_preview_and_wait_for_disk`: Decrements a control counter, sets a global word, initializes world data, clears display state, draws the preview, waits for disk insertion and branches onward.
+- `convert_disk_choice_or_restart_session`: Pushes minus one, calls the disk-digit converter, increments d0, writes minus one to absolute memory if conversion failed, otherwise branches to session initialization.
+- `clear_display_structure_and_continue`: Decrements the control counter, pushes zero coordinates and dimensions with the display pointer, calls the structure storage routine, restores the stack and branches onward.
+- `show_statistics_then_initialize_graphics`: Runs initialization and statistics calls, sets a global selection to minus one, then initializes graphics, conditionally changes mode, stores display data and returns after cleanup.
 - `load_diffs_picture`: Checks global flags and calls helper routines to load the diffs picture resource.
 - `empty_c_function_25`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `copy_display_mode_data_2`: Multiplies a short parameter by 40 to compute an offset into a global variable, stores the resulting pointer into a field at offset 4 of two different global structures, then copies 39 bytes from that source into a destination starting at offset 184 of a global structure.
@@ -829,7 +863,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_max_value`: Doubles a passed value and, when a flag bit is set, adjusts it for sign, then stores the value and a second register into a global maximum only when it exceeds the stored maximum.
 - `update_global_state_via_list`: Clears a global location, stores two parameters into consecutive global offsets, pushes a return address and two values, then calls a routine that traverses a handler list before restoring registers and returning.
 - `setup_and_dispatch_on_value`: Sets up the stack frame and copies two stack words into registers, then compares a global word against five and branches to a dispatch table when the condition holds.
-- `restore_stack_and_return`: Restores the previous stack pointer and returns.
+- `add_settler_attribute_word_26`: Indexes a map cell using d6 and d7, selects a 36-byte record from its type byte, adds word 26 to the global accumulator, then branches onward.
+- `add_settler_attribute_word_24`: Indexes a map cell using d6 and d7, selects a 36-byte record from its type byte, adds word 24 to the global accumulator, then branches onward.
+- `increment_global_count_and_branch`: Adds one to the global word at absolute offset 6 and branches directly to the shared continuation without calling another routine.
+- `add_settler_attribute_word_22`: Indexes a map cell using d6 and d7, selects a 36-byte record from its type byte, adds word 22 to the global accumulator, then branches onward.
+- `count_matching_settler_category`: Checks d6 against a global limit, indexes the cell type record, increments the global count when word 32 equals 2, restores d6 and d7, and returns.
 - `count_matches_via_list`: Initializes global counters and uses a linked list traversal to increment a counter when specific data matches a constant.
 - `increment_counter_on_match`: Computes an index into a table from two 16-bit values passed on the stack, reads a byte at offset 3, and compares it to a global word; if they match it increments the global counter at offset 34.
 - `count_matches_via_list_2`: Initializes global counters and uses a linked list traversal to increment a counter when specific data matches a constant.
@@ -849,6 +887,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_pixel_data`: It loops through a table of 28-byte structures indexed by a counter, comparing byte values at offsets 4 and 5 against computed values to find a matching entry.
 - `scan_for_match`: Loops through a list of stack values, calling routines on each entry and continuing while the result equals negative one or matches the first parameter, and returns one when a non-matching entry is found.
 - `resolve_settlement_difference`: Indexes a global table using two 16-bit values from a structure, checks a flag byte, then reads two byte pairs and calls a routine to compute a clamped difference.
+- `handle_advanced_unit_notification`: Calculates a pixel classification from coordinates, displays a message, optionally draws text, creates an entity for selected classifications and refreshes clipping for the current player.
+- `find_available_alphabet_advance`: Checks global limits, displays the scrolls message, chooses a starting index, tests three bit flags for candidates and sets a diplomatic flag when requirements are satisfied.
+- `advance_candidate_index_with_limit`: Increments the local candidate index modulo 72, increments the attempt counter, branches out at 999 attempts or minus one, otherwise returns to candidate testing.
+- `copy_reward_text_and_add_50`: Copies a referenced message into the shared buffer, optionally draws it for the selected player, adds 50 to the word indexed by d7, then branches onward.
+- `check_horde_text_and_set_d4`: Checks a stack word and a d7-indexed status word, copies and optionally draws horde text, sets d4 to one, then branches onward.
 - `process_scaled_values`: Processes scaled values by loading data from tables, performing arithmetic operations, and calling multiple routines based on conditional checks, ultimately returning a computed value.
 - `update_status_and_minimum`: Calls another routine, modifies a byte in a table using a bitwise OR operation, calls another routine if a value matches a global variable, calls another routine to find a minimum value, and performs a comparison before branching.
 - `handle_string_display`: Copies a string to a buffer, compares a value with a global variable, and if they match, runs a font blit sequence.
@@ -1084,12 +1127,28 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_fields_and_branch`: Stores a byte and a pointer into fields of a structure, then compares a word in another structure and branches to a different routine when the value is not negative two.
 - `initialize_structure_fields`: Stores a pointer to a global variable at offset 66 of the structure in a5, indexes a table by a doubled parameter, and clears several fields before calling another routine.
 - `decrement_counters_and_store_scaled_byte`: Decrements the byte counter at offset 42 of the structure in a5 and, if it is not already zero, copies the byte at offset 56 back into it, then decrements the counter at offset 48.
-- `index_and_scale_byte_2`: Reads a byte from a table indexed by a value one greater than the low byte of d0, scales it by a 16-bit value in a structure, and stores the high byte at offset 9 of a3.
+- `scale_indexed_byte_into_a3`: Increments the low byte of d0 twice, reads an indexed byte into d1, stores it at a5 offset 64, scales it, and writes a byte through a3.
 - `index_and_scale_byte`: Reads a byte from a table indexed by the low nibble of a register, multiplies it by a 16-bit value in a structure, and stores the high byte of the product into another field of that structure.
-- `decrement_and_update_structure_counter`: Decrements a byte counter at offset 43 of the structure in a5 and, if it is not already zero, copies a byte from offset 57 back into it, then adds a 16-bit counter at offset 38 to the value at offset 58 and stores the clamped result (capped at 113) into a global variable at offset 6 of a3.
-- `index_buffer_and_copy`: Increments a byte register, indexes a table with the adjusted value, and copies a pointer and a word into fields of a structure before jumping to another routine.
+- `load_next_indexed_byte_to_d0`: Loads into d0 the byte at a0 offset 22 indexed by d0, then branches into the shared decoder path.
+- `store_indexed_byte_at_a5_56`: Copies the byte at a0 offset 22 indexed by d0 to a5 offset 56, then branches into the shared decoder path.
+- `store_indexed_byte_at_a5_48`: Copies an indexed byte from a0 offset 22 to a5 offset 48, increments the low byte of d0, then branches onward.
+- `store_indexed_byte_at_a5_54`: Copies the byte at a0 offset 22 indexed by d0 to a5 offset 54, then branches into the common decoding path.
+- `negate_indexed_byte_at_a5_54`: Reads an indexed byte from a0 offset 22 into d1, negates it, stores it at a5 offset 54, then branches onward.
+- `set_delay_byte_and_clear_counter`: Stores an indexed byte from a0 offset 22 at a5 offset 47, clears the byte at a5 offset 49, then branches onward.
+- `advance_animation_counters`: Decrements d0 and several a5 counters, copies a byte, updates position words with a minimum of 113, conditionally decrements another counter, then branches onward.
+- `select_pointer_from_byte_table`: Advances d0 twice, reads an indexed byte into d1, scales it by four, loads a pointer through a0, and stores pointer and preceding word through a3.
 - `dispatch_buffer_operation`: Reads a byte from a buffer pointed to by a0, indexes a jump table with its low nibble, and copies the resulting value into fields of a structure in a5.
-- `update_structure_values`: Stores the byte in d0 at offset 46 of the structure in a5, then reads a 16-bit counter at offset 38 and, if nonzero, indexes a byte table via a0 to add a value from offset 55 and store the result at offsets 18 and 6 of the structures in a5 and a3.
+- `load_command_byte_to_d0`: Loads d0 from the byte at a0 minus 8 indexed by d0, then branches into the shared command decoding path.
+- `mark_and_skip_command_bytes`: Stores d0 into two a5 words, advances d0 across nonnegative command bytes, then branches into the common command decoding path.
+- `store_command_byte_at_a5_57`: Copies the byte at a0 minus 8 indexed by d0 to a5 offset 57, then branches into the shared command path.
+- `store_command_byte_at_a5_49`: Stores an indexed command byte at a5 offset 49, increments the low byte of d0, then branches to the common exit path.
+- `store_command_byte_at_a5_63`: Copies the byte at a0 minus 8 indexed by d0 to a5 offset 63, then branches into the shared command path.
+- `store_incremented_command_byte`: Copies an indexed command byte to a5 offset 51, increments that stored byte by one, then branches into the shared command path.
+- `zero_extend_command_byte_to_word`: Clears d1, loads an indexed command byte into its low byte, stores the resulting word at a5 offset 52, then branches onward.
+- `negate_and_extend_command_byte`: Loads an indexed byte from a0 minus 8 into d1, negates its low byte, sign extends it to a word, then branches onward.
+- `reset_offset_and_copy_base_word`: Clears the word at a5 offset 58, copies the word at a5 offset 18 to a3 offset 6, then branches onward.
+- `set_step_byte_and_clear_mode`: Stores an indexed command byte at a5 offset 45, clears the byte at a5 offset 48, then branches into the shared command path.
+- `update_indexed_position_and_phase`: Updates a5 command indices, obtains a position from an indexed word table, applies optional phase scaling, writes the result through a3, restores a3, and returns.
 - `wait_beam_position`: Saves d0 on the stack, sets d0 to one, then compares the vertical beam position register against d1 and loops back on the comparison while they are equal.
 - `conditional_pointer_copy`: Loads a pointer from a1 and shifts d0 right by one bit, then, if the input bit was set and the pointer at offset 18 of the structure is nonzero, it copies that pointer and the 16-bit value at offset 1c into the destination.
 - `enable_dma_and_wait`: Reads a hardware register, sets its high bit, writes it back to enable DMA channels, then calls a beam-position wait routine and a helper routine several times before jumping to another routine.
@@ -1107,7 +1166,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_dma_counter_2`: Loads a word value from a global variable, compares it with a byte constant, branches if greater or equal, subtracts another value from the loaded word, then branches unconditionally to another routine.
 - `compare_and_modify_structure_values`: Loads a 16-bit word from offset 30 of a structure in a5 into d0 and branches if it is zero.
 - `update_dma_counter_3`: Reads a 16-bit value from a global structure, clears it, stores it to another field in the same structure, and passes it to another routine for further processing.
-- `branch_to_dma_wait`: Branches to a DMA wait routine when a counter reaches a threshold value, updating a structure with register values before the conditional jump.
+- `select_state_byte_when_d3_is_one`: Compares the low byte of d3 with one and, when equal, loads d1 from the byte at a5 offset 2 before branching onward.
 - `update_event_structure_and_trigger_dma_4`: If a byte in d4 is non-zero, it stores that byte at offset 33 of a structure in a5, calculates a new 16-bit value using a table lookup and arithmetic, and updates offset 18 of the structure.
 - `check_dma_conditions_2`: Compares a byte value in register d4 with decimal 241 and branches if they are not equal.
 - `check_dma_conditions`: Compares a byte value with decimal 242, branches if not equal, compares another byte value with decimal 3, branches if not equal, and then branches unconditionally.
@@ -1309,6 +1368,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_data_table`: It initializes a stack frame, loads a global address, then fills a table with ones and performs a block copy of parameters into a global table.
 - `process_fame_data_flags`: Initializes a global variable by clearing its 128-byte and 778-byte regions, then calls a routine with the source pointer at offset 276 of the structure in a6 and the destination pointer at offset 260, and finally calls a routine with the 24th and 26th words of the incoming parameters.
 - `render_civilization_statistics`: Iterates over the first six entries of a table, reading a 16-bit value at each slot and appending a numeric value plus era-specific text labels to a display buffer, using string and number formatting routines to build the output.
+- `append_chieftain_title_text`: Pushes the chieftain title source and destination pointers, calls the text copy target, removes eight stack bytes, then branches onward.
+- `append_warlord_title_text`: Pushes the warlord title source and destination pointers, calls the text copy target, removes eight stack bytes, then branches onward.
+- `append_prince_title_text`: Pushes the prince title source and destination pointers, calls the text copy target, removes eight stack bytes, then branches onward.
+- `append_king_title_text`: Pushes the king title source and destination pointers, calls the text copy target, removes eight stack bytes, then branches onward.
+- `render_civilization_points_dialog`: Builds civilization points and rank text, calculates and formats a score, conditionally draws a marker, displays an input panel, and returns one for accepted input or zero.
 - `process_data_table`: Iterates through a table of structures spaced 46 bytes apart, performing memory copies, summing entries, and updating various fields based on conditional logic and comparisons.
 - `calculate_and_render_fame_rating`: Computes a scaled fame rating from a value in a global variable and a table index, clamps it to a maximum of 19, then draws a series of rectangles and sprites and copies a formatted text string to the screen.
 - `rank_top_cities`: Iterates through a list of city records to find the five with the highest population, storing their identifiers and scores in a local table, then displays them in a window titled 'Die fünf größten Städte der Welt'.
@@ -1414,7 +1478,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_string_including_terminator_2`: It copies bytes from the source pointer to the destination pointer, writing each byte and advancing both pointers, until a zero byte is copied, then returns the destination pointer.
 - `match_buildable_structure_2`: Reads the structure type at offset 16 of the structure in a6 and iterates over the twelve buildable structure entries, calling a routine for each one and storing the result.
 - `initialize_and_process_input_table`: Initializes a global table by writing 65535 to its first 128 entries and populating entries 1 through 7 with values derived from a flag table, then processes queued input records by decoding two-byte fields and dispatching to a handler routine.
-- `parse_text_and_input`: Reads character data from a global buffer, processes text strings based on state variables, and manages input handling and display updates.
+- `decode_city_found_message_fields`: Reads four bytes while advancing a local input index, selects and copies civilization and city text, stores three parameters when required, then branches onward.
 - `process_text_and_input`: Processes text strings and handles input state transitions based on global variables, updating internal tables and managing display operations.
 - `process_input_and_update_state_2`: Processes input based on a global variable's value, updates internal tables, and manages state transitions.
 - `decode_text_entry`: Reads a text entry from a table using a global variable as an index, processes the entry's components, and prepares strings for further handling.
@@ -1426,6 +1490,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_city_data`: Reads city-related data from a global table using an index, copies formatted strings to a buffer, and processes input based on the data read.
 - `process_event_log_strings`: Iterates through a list of four entries, checking high and low nibbles of a byte from a structure to conditionally call a secondary routine and copy strings from a table.
 - `process_input_and_update_state`: Processes input based on a global variable's value, updates internal tables, and manages state transitions.
+- `announce_destroyed_civilization`: Reads civilization identifiers, composes destruction text, conditionally updates a sprite and toggles a status bit, processes input, copies player words, and restores saved registers before returning.
 - `process_recursive_state`: Checks global values and performs a series of calls to routines that draw rectangles, manipulate strings, and modify characters at specific offsets.
 - `transform_input_value`: Applies a piecewise linear mapping to a short integer input, selecting one of five transformations based on specific input ranges to calculate a new value.
 - `store_params_in_free_slot`: Scans a table of 16-bit slots, each two bytes apart, until it finds one holding the value negative one or until the index reaches 127, then stores the two 16-bit parameters into consecutive slots at that index and stores the original index into a third table.
@@ -1604,6 +1669,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_state_table`: Reads two words from the stack frame, doubles the first as an index into a global table, then selects a state value through a chain of comparisons against the index and stored table values, storing the result into the table and a byte at offset 81 of the entry before returning it.
 - `calculate_complex_offset`: Reads several parameters from the stack, indexes two tables using scaled and offset addresses, computes a combined value, and calls a routine with four arguments before restoring the registers.
 - `resolve_sprite_animation_frames`: Iterates over the set bits of a 16-bit mask and, for each active index, calls a routine to load a table of values, then reads each entry and stores a computed frame identifier into a global array.
+- `allocate_type_52_unit_entry`: Adds one to a local row value, pushes type 52 and fixed allocation parameters, stores the allocator result through a3, then branches onward.
+- `allocate_type_24_offset_53`: Adds 53 to one local word and one to another, pushes them with type 24 allocation parameters, stores the returned word through a3, then branches onward.
+- `allocate_type_24_offset_78`: Adds 78 to one local word and one to another, pushes them with type 24 allocation parameters, stores the returned word through a3, then branches onward.
+- `choose_type_28_unit_allocation`: Tests d6 and a d5-indexed word to choose another path or allocates type 28 using local coordinates offset by 103, storing the returned word through a3.
+- `allocate_fixed_type_35_entry`: Pushes fixed values 99, 35, 101, 160, and one, calls the allocator, stores its returned word through a3, then branches onward.
+- `choose_type_27_unit_allocation`: Tests d6 and a d5-indexed word to choose another path or allocates type 27 using local coordinates offset by 132, storing the returned word through a3.
+- `allocate_fixed_entry_and_advance`: Allocates an entry with fixed values, stores its word through a3, conditionally records it globally, advances local indices and pointers, restores saved registers, and returns after bounds checks.
 - `copy_display_mode_data_5`: Computes a pointer by scaling the parameter by 40, stores it in a field of a global structure and in a field of a structure pointed to by an affine register, copies 39 bytes from the computed structure into another, and then invokes two routines through a jump table before returning.
 - `dispatch_indexed_action`: Reads a word from the stack and, when a global flag bit is set and the value is below 46, branches on that value to invoke different code paths, otherwise it returns.
 - `jump_absolutely`: Transfers control to another routine via an absolute jump and does not return.
@@ -1693,75 +1765,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_string_with_limit_23`: Finds the end of the null-terminated string in the first parameter, then copies bytes from the second parameter into that string while decrementing a counter, stopping on the null terminator or after 32767 bytes, and finally writes a null terminator.
 - `increment_and_check_flag_15`: Increments a global counter variable, then calls another routine when a global flag is nonzero and the counter equals one.
 - `toggle_state_flag`: Calls a routine with the passed value, writes zero to a word at offset 10 of a global variable, calls the routine again, then writes one to that same word.
-- `configure_and_draw_rect_12`: Stores a pointer computed by scaling the first parameter by 40 into a field of a global structure, invokes two routines through a jump table, writes a byte into a field at offset 27, sets bit 3 of the byte at offset 33, and then invokes two more routines before returning.
-- `empty_routine_returns`: It is an empty routine that sets up a stack frame and returns without doing any work.
-- `jump_dispatch_event`: Jumps unconditionally to the dispatch_event_logic_8 routine and never falls through.
-- `process_input_queue_loop_4`: Sets up a stack frame, calls two routines once, then repeatedly calls a routine while a global word at offset 6906 is zero, stopping when it returns nonzero.
-- `wait_for_disk_insertion_prompt`: Reads the disk number from a disk routine and, while that read fails, repeatedly shows a prompt asking the user to insert the disk, toggling the displayed disk digit between 1 and 4, then waits for a keypress before returning.
-- `empty_stack_frame`: Sets up a stack frame with link and removes it with unlk, then returns without doing any work.
-- `manage_recursive_state_3`: A complex routine that performs recursive calls, manipulates values in a table using offsets, and updates global variables based on conditional logic.
-- `update_entity_state_and_tables`: Decrements values in a global table based on calculated offsets and updates specific bytes to a constant.
-- `execute_state_sequence`: Performs a sequence of calls including a state counter check, a clipped bit block transfer using the coordinates 200 and 208, and a recursive increment, then restores a register and returns.
-- `execute_state_sequence_3`: Performs a sequence of calls including state counter decrements, clipped bit block transfers, and recursive increments.
-- `execute_state_sequences`: A routine that performs a series of calls to execute state sequences and manage state counters.
-- `update_production_string_table`: Iterates through a table of pointers to strings, checking for specific substrings and updating a global string or UI parameter, while also performing arithmetic-based lookups in a table and updating a counter or flag if certain bit-flags or string checksums match.
-- `calculate_turn_values_2`: Calculates values related to turns by performing arithmetic on data from a table and calling routines to format and copy strings.
-- `evaluate_technology_discovery`: Iterates through a table of technology entries to find the highest-valued available discovery, then updates the civilization's technology progress and triggers a news display event with associated text and graphics.
-- `update_string_metadata_and_state`: Updates a bitfield in a global table by setting a bit based on a calculated index and writes a byte to a global array, then recursively calls other routines to update string metadata, check bitflags, and potentially reset or modify global state variables or UI parameters.
-- `check_bit_flag`: Returns 1 if the first parameter is -1, returns 0 if it is 71 or greater or its second field is zero, otherwise tests a bit selected by the first parameter within a bitfield word from a table and returns whether that bit is set.
-- `calculate_scaled_value`: Multiplies a byte from a table by a word from another table and adds a byte from a third table, using two 16-bit stack values to compute the respective table indices, then returns the 32-bit result.
-- `dispatch_event_logic_3`: Reads a word from the stack and compares it against a global flag and the value 46, then branches to a shared exit when the conditions are not met.
-- `jump_to_font_scanner`: Jumps to the start of the code, which is the routine scan_and_copy_font_names, and never returns.
-- `jump_to_king_text`: A single unconditional jump to another routine; the routine contains no instructions of its own and does nothing before control transfers.
-- `store_draw_offset`: Computes a table address by scaling a stack parameter by 40 and storing it in a global pointer, then sign-extends the second parameter, stores another table address, calls two other routines, and returns.
-- `call_clipped_blit`: Transfers control to the clipped blit routine, passing the rectangle coordinates and dimensions from the arguments, then returns.
-- `draw_inverted_nibble`: Reads a value from a routine, adds 100 to the high word of the argument, and calls the drawing routine with the adjusted value and the inverted low nibble, then repeats the process with the low word.
-- `append_bytes_to_list_2`: Checks a global index against a limit, then appends up to four bytes derived from the input parameters into a global array, incrementing the index for each stored byte, otherwise returns.
-- `dispatch_by_stack_value_2`: Compares a word from the stack against the values 10, 2 and 16, and for the first two cases writes a byte to the buffer in a0 before returning.
-- `process_intelligence_table`: Iterates over eight entries in a table, and for each entry whose flag bit is set it calls the intelligence report routine and then writes formatted data into a destination buffer using pointer arithmetic and offset constants.
-- `call_indexed_routine_3`: Loads a word and a pointer from the stack, pushes a global variable and the pointer, then calls a routine.
-- `count_string_bytes_2`: Increments a counter while the current character is not the null terminator, advancing the pointer by one byte each time, then returns the total number of bytes counted.
-- `decrement_color_components_2`: Fills a local array of thirty-six words from a graphics library routine, then repeatedly decrements the high, middle, and low nibbles of each of sixty-four two-byte slots until no nibble changes, invoking another routine and a library call after each pass.
-- `shift_fixed_point_right_2`: Computes a fixed-point product via another routine, shifts the 32-bit result right by 15 bits, and returns the upper value.
-- `jump_to_other_routine_11`: Jumps to the routine at the referenced address and never returns, so the code simply transfers control away.
-- `check_flag_decrement_counter_4`: Checks a global flag at offset 690e and a global counter at offset 6910, calls another routine only when the flag is nonzero and the counter equals one, then decrements the counter by one and returns.
-- `jump_to_routine_3`: Does nothing on its own, since the single instruction is a jump to another routine.
-- `jmp_compute_index`: Jumps to another routine that computes a table index from two 16-bit parameters, reads a byte from offset 3 of the resulting entry, and returns without any branch.
-- `compute_index_and_jump`: Computes a table index from two 16-bit values stored at offsets 8 and 10 of the structure in a5, then jumps to the routine at the address in the instruction list.
-- `clamp_and_call_blit`: Clamps the second parameter against 199 when their sum exceeds that value, adjusts it for negative results, then calls the blit routine with the first parameter, the clamped value, and the third parameter minus half the adjusted value.
-- `process_diplomatic_state`: Sets a global flag and, if the input is not -1, calls another routine with the input minus 8, then repeatedly processes a structure using a table lookup and a global variable until a status value is not -2, otherwise it returns.
-- `scan_news_tribune_table`: Scans a table of 128 seven-byte entries, recording the index of the first entry whose sixth byte is not 255, whose eleventh byte matches a global value, and whose low bit is set or whose input is negative, then returns that index.
-- `reset_state_variables_helper`: Calls another routine, sets a 16-bit value at offset 16 of a table to one, calls another routine, then clears three global variables (setting the one at offset 2 of d63 to 65535 and the two in d64 to zero) and returns.
-- `clip_and_blit_area_4`: Clamps two rectangles against each other and against screen boundaries, then computes source and destination table addresses by scaling stack parameters, calls another routine with the clipped values, and returns.
-- `jump_to_routine_23`: Jumps to another routine and returns through it without executing any of its own instructions.
-- `search_bitfield_table_3`: Loops from index one to seven calling a routine and stopping when it returns nonzero, then checks a table entry for a matching byte and returns one when found or zero otherwise.
-- `pack_nibbles_into_array`: Calls a routine to validate a compressed data stream, then walks the resulting bytes three at a time while packing three nibbles from each triple into a local array of thirty-two words.
-- `scan_table_entries`: Loops through a table of 28-byte entries, returning early when the index exceeds 127, matching a byte field and skipping entries marked invalid, otherwise advancing the index and continuing the loop.
-- `clamp_value_range`: Adds 80 to a signed 16-bit value when it is negative and subtracts 80 when it exceeds 79, otherwise leaves it unchanged, then returns the clamped value.
-- `find_byte_index_2`: Searches through a global table for a specific byte value, returning its index, or returns minus one if the value is not found within 73 entries.
-- `find_nearest_matching_structure`: Reads the byte at offset 10 of the structure indexed by its parameter; if it is not -1 it clears a byte in a global variable, zeroes a 5 by 5 table, loads the coordinates and status from the structure, then scans the other structures to find the nearest matching one and records the result.
-- `format_global_string_2`: Walks a global string replacing caret characters with a space and newline, converts spaces after a length limit into newlines, then trims trailing characters and calls the string routine when a newline was produced.
-- `jump_manage_graphics_state`: Jumps to another routine that saves several registers, reads a pointer and two words from the stack, then invokes a blit routine with a fixed source rectangle and a destination.
-- `process_recursive_drawing_2`: Recursively calls another routine based on the sign and magnitude of a parameter, then compares two global variables and calls another routine when they are equal.
-- `store_and_invoke_match_counter_2`: Stores the first 16-bit stack value into a global variable at offset 12, clears the global variable at offset 14, jumps to a routine that pushes a handler address and invokes a match counter, then returns the value now held at offset 14.
-- `copy_string_with_limit_8`: Finds the end of a null-terminated source string, copies up to a limited number of bytes from a source pointer while preserving the null terminator, then returns the destination pointer.
-- `increment_and_check_flag_4`: Increments a global counter at offset 6910, then calls another routine when the flag at offset 690e is nonzero and the counter equals one before returning.
-- `store_byte_and_set_flag`: Stores the byte from the second parameter through the pointer at offset 4 of the structure in a6, sets bit 3 of the byte at offset 27 of that structure, and returns.
-- `conditionally_draw_rectangles_helper`: Sets a global flag to zero and, when that flag was set and a global value is negative, performs a series of calls to another routine that draws rectangles, passing it pointers and small constants, and writes the values 2 and 1 to a field at offset 16 of the structure in a7, then returns.
-- `empty_c_function_13_2`: Sets up a stack frame with link, removes it with unlk, and returns without doing any work.
-- `call_blit_area_globals`: Pushes zero coordinates and dimensions onto the stack, loads two global table addresses, and calls the clipped blit routine, then returns.
-- `compute_screen_offset_3`: Reads two 16-bit values from the structure in a5, adds 50 to the second value, and calls the pixel-offset routine with the adjusted value and the first parameter, then returns.
-- `compute_checksum_and_parse_string`: Computes a weighted checksum of a null-terminated string by summing each character's value multiplied by its position, masks the result to a byte, then calls a string parser routine with the checksum and a second string.
-- `setup_city_info_dispatch`: Initializes a global variable from the first argument and sets up a dispatch table, then branches to one of several setup routines based on the second argument's value.
-- `draw_clipped_font_blit_pair`: Performs a font-unpacking call followed by a clipped bit block transfer, then repeats the same two operations with the source and destination arguments swapped, returning the value produced by the first transfer.
-- `process_input_queue_loop_2`: Enters a loop that repeatedly calls another routine while a global word at offset 6906 is zero, then performs a couple of conditional calls depending on that value before returning.
-- `search_and_store_match_2`: Retrieves a value via another routine, then scans a table of 12-byte structures for an entry matching two byte values, storing the index in two global variables and returning the position, otherwise it calls another routine and returns the not-found marker.
-- `replace_substrings_table`: Loops over four entries of a table of string pointers, replaces each occurrence found in a global string with replacement text copied into a stack buffer, and repeats until no more matches remain.
-- `wait_for_correct_disk`: Reads the current disk number and, if it is not the expected one, repeatedly prompts the user to insert the correct disk while toggling a display indicator, then returns the disk number or -1 if the caller requested cancellation.
-- `return_immediately_empty`: It is an empty routine that only sets up and removes its stack frame before returning without doing any work.
-- `load_string_offset_2`: Reads a byte from a table indexed by the parameter, calls a routine to get a value, then calls another routine with a computed index and the retrieved value.
-- `store_scaled_table_offset`: Reads a word parameter, scales it by 40 to compute an offset into a global table, stores the resulting address at offset 8 of a structure, and returns the value from the called routine.
-- `return_lowest_byte`: Compares the low bytes of the two parameters, keeping the smallest of the first pair in the first parameter, then replaces it with the second parameter's low byte when that is smaller, and returns the resulting value.
-- `find_minimum_difference_4`: Loops over 128 two-word entries in a table, skipping any whose offset-6 field is negative one, and keeps the smallest absolute difference returned by another routine over each pair of values.
 
 The function list continues in: g1792-recovery-functions-2.md.

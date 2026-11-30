@@ -8,10 +8,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901376 top-level bytes in 23 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 140 of 140 named (0 author symbols), 140 of 140 described (48 by rule, 68 by the local model) |
+| Functions named and described | pass, 145 of 145 named (0 author symbols), 145 of 145 described (50 by rule, 70 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 175 of 175 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 330760 bytes, 101 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5875 of 5875 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 330760 bytes, 106 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 6010 of 6010 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -33,14 +33,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Final Day, The (1990)(Computec Verlag)[cr EP].adf:bootblock | 1 | 311 | 28 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
-| Final Day, The (1990)(Computec Verlag)[cr EP].adf:0d#unpacked | 1 | 4352 | 51 |
+| Final Day, The (1990)(Computec Verlag)[cr EP].adf:0d#unpacked | 1 | 4352 | 56 |
 | Final Day, The (1990)(Computec Verlag)[cr EP].adf:04 (raw code file, load address unknown) | 1 | 961 | 50 |
 | Final Day, The (1990)(Computec Verlag)[cr EP].adf:7b (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
-- runtime segment an address (play-rs-m1500): 17 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 17 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - final day, the (1990)(computec verlag)[cr ep]/Final Day, The (1990)(Computec Verlag)[cr EP].adf:00: TetraPack 2.2 (xfd) stream found by ancient scan (18476 -> 73728 bytes) but only 0 of 18 sampled windows are in reference RAM: not used
 - final day, the (1990)(computec verlag)[cr ep]/Final Day, The (1990)(Computec Verlag)[cr EP].adf:01: TetraPack 2.2 (xfd) stream found by ancient scan (51504 -> 196608 bytes) but only 0 of 35 sampled windows are in reference RAM: not used
 - final day, the (1990)(computec verlag)[cr ep]/Final Day, The (1990)(Computec Verlag)[cr EP].adf:0d: crunched executable unpacked with ancient scan (DefJam Cruncher 3.2 (xfd), 113104 -> 274432 bytes), 88 of 88 windows confirmed in reference RAM, loaded at an address: recovered as u6
@@ -120,7 +120,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `setup_hardware_interrupts`: Clears a global variable, enables DMA channels and interrupts by writing to DMACON and INTENA registers, clears interrupt requests, calls another routine, sets a bit in a global variable, calls another routine, and configures DMA settings.
+- `disable_dma_and_interrupts`: Clears a global variable, disables DMA channels by writing to the DMACON register with bit 15 cleared, and clears the same global variable multiple times.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -175,10 +175,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_movea_move_clr_adda_dbra_rts`: Short code fragment that copies a fixed memory address to a0, then copies 190 to d0, then clears the memory at an offset from a0, then adds 8 to a0, then loops back while counting down d0, then returns.
 - `update_animation_frame`: Updates animation frame data by copying values from a table to a target location while incrementing an index counter.
 - `initialize_audio_dma`: Initializes audio DMA parameters by setting up volume registers, clearing audio channels, and configuring various hardware registers for sound output.
+- `frag_clr_move_rts`: Short code fragment that clears a fixed memory address (4 times in a row), then copies 15 to a fixed memory address, then returns.
 - `frag_move_dbra_rts`: Short code fragment that copies 64 to d0, then copies d0 to a fixed memory address (4 times in a row), then copies 4095 to d1, then loops back while counting down d1, then loops back while counting down d0, then returns.
 - `manage_audio_dma`: Manages audio DMA channel setup by calculating memory addresses for sound data, processing multiple display entries through another routine, and updating frame counters for audio playback.
 - `process_display_entry`: Processes a display list entry by reading graphics data from a table, updating position and color information, and writing the results to a display buffer structure.
+- `update_dma_parameters_3`: Loads values from memory locations relative to a3 and d4 register into a6 structure, performs arithmetic operations on these values, updates fields in the structure based on comparison results, writes a value to the DMACON register, calls another routine, and stores several values from the structure to memory locations pointed by a4 and a5 before returning.
 - `update_dma_parameters_2`: Configures DMA display list entries for audio and video channels using data from memory tables, then enables the DMA channels by setting bit 15 of the DMACON register.
+- `frag_cmpa_bne_lea_rts`: Short code fragment that compares a6 with 54556, then branches if the last result was not zero, then loads the address of a location in the code into a4, then returns.
+- `frag_cmpa_bne_lea_rts_2`: Short code fragment that compares a6 with 54580, then branches if the last result was not zero, then loads the address of a location in the code into a4, then returns.
+- `initialize_display_dma`: Performs extensive initialization of DMA parameters including setting up various hardware registers like DMACON, CIAA_PRA, and JOY1DAT, loads data from memory locations into registers, performs multiple arithmetic operations and comparisons, handles conditional branches based on register values, calls other routines through jsr and bsr instructions, and manages data movement between memory locations.
 
 ### Final Day, The (1990)(Computec Verlag)[cr EP].adf:04 (raw code file, load address unknown)
 

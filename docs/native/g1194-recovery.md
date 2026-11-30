@@ -7,34 +7,34 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (906128 top-level bytes in 36 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 20 of 20 units identical (bytes and relocations), 156 raw-word lines |
-| Functions named and described | pass, 3430 of 3430 named (15 author symbols), 3430 of 3430 described (372 by rule, 2794 by the local model) |
+| Byte-identical reassembly with vasm | pass, 20 of 20 units identical (bytes and relocations), 308 raw-word lines |
+| Functions named and described | pass, 3438 of 3438 named (15 author symbols), 3438 of 3438 described (371 by rule, 2804 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 841 of 841 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 196608 bytes, 24 functions |
+| Recovered without load address (counted in proof 1, flagged) | 196608 bytes, 28 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 77411 of 77429 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 427299 |
-| code | 276674 |
-| data | 189863 |
-| padding | 8708 |
+| asset | 426659 |
+| code | 279148 |
+| data | 188026 |
+| padding | 8711 |
 | unused | 3584 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| run | 2 | 457 | 12 |
-| stack | 2 | 117 | 2 |
+| run | 2 | 762 | 12 |
+| stack | 2 | 154 | 2 |
 | more | 71 | 2097 | 110 |
 | setpatch | 20 | 749 | 42 |
 | assign | 2 | 435 | 7 |
-| endcli | 2 | 182 | 3 |
+| endcli | 2 | 208 | 3 |
 | execute | 2 | 117 | 2 |
-| cd | 2 | 282 | 5 |
+| cd | 2 | 494 | 12 |
 | fastmemfirst | 7 | 207 | 6 |
 | loadwb | 12 | 535 | 30 |
 | disk-validator | 1 | 386 | 1 |
@@ -42,11 +42,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | icon.library | 10 | 1421 | 110 |
 | diskfont.library | 15 | 1040 | 76 |
 | Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2)[a].adf:NOMAD | 1 | 99 | 3 |
-| Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2)[a].adf:HOM | 3 | 67640 | 2957 |
+| Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2)[a].adf:HOM | 3 | 67656 | 2953 |
 | Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2)[a].adf:bootblock | 1 | 194 | 8 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 454 | 24 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 614 | 25 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 383 | 7 |
-| Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2)[a].adf:NOMAD#unpacked | 1 | 632 | 24 |
+| Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2)[a].adf:NOMAD#unpacked | 1 | 1023 | 28 |
 
 ## Cases handled
 
@@ -272,6 +272,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_conditional_structure_values`: Calculates and stores word-aligned offsets into a structure, clears specific fields, and calls another routine multiple times to fetch and validate values from a table based on conditional checks.
 - `update_conditional_structure_values`: Calls another routine twice to initialize values, then checks a value in a table; if non-zero, it calls another routine to fetch a value, stores it in a structure at offset 608, and if that value is zero, calls another routine twice, otherwise it calls another routine, checks a condition in a table, and updates a structure at offset 600 and offset 440.
 - `execute_conditional_updates`: Calls another routine multiple times to update values in a structure based on conditions, updates a global variable with a value from another global variable, and performs an indirect jump.
+- `update_and_check_counters`: Updates counter values in memory by decrementing and comparing with zero.
+- `initialize_and_process_object`: Initializes object data by copying memory locations and performing shift operations.
+- `copy_and_process_data_block`: Copies data from one memory location to another, performs several arithmetic operations including shifts and additions, then calls a function through a jump table with specific parameters.
+- `frag_move_moveq_movea_jsr_tst_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then loads 48 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `compare_and_update_values`: Compares values from two memory locations and performs arithmetic operations based on the comparison results.
+- `update_tile_and_collision`: Updates tile indices in a data structure by shifting and adding values, then reads from memory at calculated offsets.
+- `frag_move_lsl_moveq_add_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then loads 0 into d2, then copies an indexed entry from a0 to d2, then adds the memory at an offset from a1 to d2, then copies the memory at an offset from a1 to d3, then shifts d3 left by 2, then copies d2 to an indexed entry from a0, then loads 255 into d1, then jumps to the address in a6.
 
 ### fastmemfirst
 
@@ -1557,12 +1564,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_status_and_call`: Clears bit 5 and sets bit 5 of a 16-bit word at an offset from a pointer in a5, then calls two routines using values from a5.
 - `update_ui_text_and_dimensions`: Updates UI string pointers and dimensions, then enters a loop that checks a state flag in a structure; if the flag matches certain values, it calls routines to update text or resize the UI, and if certain global string pointers or state values change, it calls routines to update string pointers or clear certain UI elements before returning.
 - `push_and_call_routine_3`: Pushes a word from a memory location, a constant, and two values from a structure onto the stack, calls another routine, adjusts the stack pointer, and branches to another routine.
-- `update_ui_state_and_strings`: Checks a state flag in a structure and, if certain conditions are met, updates string pointers and calls routines to update text or resize UI elements using strings like 'Resizing' and 'Please be patient'. Otherwise, it enters a loop that checks or updates the state flag and calls a routine to update a structure or handle state transitions.
-- `call_pointer_from_stack`: Pushes a 32-bit value from a location relative to a5 onto the stack, calls a routine using a pointer from a4, restores the stack pointer, unlinks a5, and returns.
-- `clear_and_set_value`: Clears a 16-bit value at a pointer in a0, then writes 149 to a pointer in a0, and unlinks a5 before returning.
-- `check_and_call_subroutine`: Checks if a value in a structure is within a certain range, clears two words on the stack, pushes two constants, calls another routine, adjusts the stack pointer, and returns.
-- `execute_subroutine_chain_5`: Calls a routine using a pointer from a structure, then clears two words at certain offsets in a structure, and calls several other routines while manipulating the stack and a global table pointer.
-- `apply_new_icon_2`: Checks if a word at offset 8 of a structure in a5 is between 0 and 150, and if so, calls another routine with two arguments pushed onto the stack, otherwise it returns.
-- `update_structure_with_loop_2_2`: Calculates a value using a global multiplier and a structure member, then enters a loop that updates a structure value, checks a condition, and calls other routines or updates a counter.
 
 The function list continues in: g1194-recovery-functions-2.md, g1194-recovery-functions-3.md.

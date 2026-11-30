@@ -5,6 +5,13 @@
 ### Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2)[a].adf:HOM
 (continued)
 
+- `update_ui_state_and_strings`: Checks a state flag in a structure and, if certain conditions are met, updates string pointers and calls routines to update text or resize UI elements using strings like 'Resizing' and 'Please be patient'. Otherwise, it enters a loop that checks or updates the state flag and calls a routine to update a structure or handle state transitions.
+- `call_pointer_from_stack`: Pushes a 32-bit value from a location relative to a5 onto the stack, calls a routine using a pointer from a4, restores the stack pointer, unlinks a5, and returns.
+- `clear_and_set_value`: Clears a 16-bit value at a pointer in a0, then writes 149 to a pointer in a0, and unlinks a5 before returning.
+- `check_and_call_subroutine`: Checks if a value in a structure is within a certain range, clears two words on the stack, pushes two constants, calls another routine, adjusts the stack pointer, and returns.
+- `execute_subroutine_chain_5`: Calls a routine using a pointer from a structure, then clears two words at certain offsets in a structure, and calls several other routines while manipulating the stack and a global table pointer.
+- `apply_new_icon_2`: Checks if a word at offset 8 of a structure in a5 is between 0 and 150, and if so, calls another routine with two arguments pushed onto the stack, otherwise it returns.
+- `update_structure_with_loop_2_2`: Calculates a value using a global multiplier and a structure member, then enters a loop that updates a structure value, checks a condition, and calls other routines or updates a counter.
 - `update_structure_value`: Loads a word from a global address, decrements it by two, and stores the result back into a structure at a negative offset from a5, then branches to another location.
 - `update_structure_with_loop_2`: Performs a calculation involving a global multiplier and a structure, then enters a loop that updates a structure value, checks a condition against a table, and calls other routines or branches back to the start of the loop.
 - `update_table_indices_3_2`: Updates a value in a table using a pointer and an offset, then checks if certain values equal 5; if so, it executes a sequence of subroutines and a nested loop that scans a 2D-array-like structure to modify bits in a table and calls other routines recursively or otherwise.
@@ -1317,9 +1324,3 @@
 - `frag_movea_move_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 15 to the memory at an offset from a1, then jumps to another point in the code.
 - `frag_movea_move_bra_2`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 13009 to the memory at an offset from a1, then jumps to another point in the code.
 - `frag_movea_move_bra_3`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 21797 to the memory at an offset from a1, then jumps to another point in the code.
-- `frag_movea_move_bra_4`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 6787 to the memory at an offset from a1, then jumps to another point in the code.
-- `frag_movea_move_bra_5`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 15684 to the memory at an offset from a1, then jumps to another point in the code.
-- `frag_movea_move_bra_6`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 21354 to the memory at an offset from a1, then jumps to another point in the code.
-- `frag_movea_move_bra_7`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 22955 to the memory at an offset from a1, then jumps to another point in the code.
-- `frag_movea_move_bra_8`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 30433 to the memory at an offset from a1, then jumps to another point in the code.
-- `frag_movea_move_bra_9`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 27911 to the memory at an offset from a1, then jumps to another point in the code.

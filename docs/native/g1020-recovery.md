@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (909072 top-level bytes in 22 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 146 of 146 named (0 author symbols), 146 of 146 described (24 by rule, 103 by the local model) |
+| Functions named and described | pass, 169 of 169 named (0 author symbols), 169 of 169 described (34 by rule, 116 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 967 of 967 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 375578 bytes, 88 functions |
+| Recovered without load address (counted in proof 1, flagged) | 375578 bytes, 111 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 6068 of 6080 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -30,8 +30,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | 1000cc Turbo (1990)(Simulmondo)[cr CSL].adf:Crystal | 2 | 85 | 3 |
 | 1000cc Turbo (1990)(Simulmondo)[cr CSL].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1384 | 54 |
-| 1000cc Turbo (1990)(Simulmondo)[cr CSL].adf:Crystal#unpacked | 1 | 1114 | 29 |
-| 1000cc Turbo (1990)(Simulmondo)[cr CSL].adf:1000cc#unpacked (raw code file, load address unknown) | 1 | 3487 | 59 |
+| 1000cc Turbo (1990)(Simulmondo)[cr CSL].adf:Crystal#unpacked | 1 | 1356 | 30 |
+| 1000cc Turbo (1990)(Simulmondo)[cr CSL].adf:1000cc#unpacked (raw code file, load address unknown) | 1 | 4159 | 81 |
 
 ## Cases handled
 
@@ -53,6 +53,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_hardware_and_data` (Crystal#unpacked): Sets several hardware registers and global pointers, clears multiple memory locations, and calls another routine and three instances of a routine that copies data from one location to another. Kind: loader-based disk protection. Pass path: the instruction immediately following the call (assuming the decompile failure is due to a control-flow obfuscation or a jump-table used to hide the valid execution path).
 - `initialize_and_process_input_buffer` (Crystal#unpacked): Clears a memory block of 544 words, configures custom hardware registers, and processes a buffer of input data by applying a multiplier and bitmask to each byte before storing the results. Kind: disk track/data integrity check. Pass path: the branch following the successful comparison of the buffer against the expected sequence (u3__l0_0714).
 - `frag_lea_bset_rts` (Crystal#unpacked): Short code fragment that loads the address of a fixed memory address into a6, then sets bit 2 of the memory at a6, then returns. Kind: bitmask flag setter (likely status/state update). Pass path: the instruction following the call (the code continues execution normally).
+- `set_flag_and_process` (1000cc#unpacked (raw code file, load address unknown)): Sets a specific bit in memory and performs conditional operations based on bit tests. Kind: disk hardware check. Pass path: branch taken when CIAB_PRB check passes (likely the bsr.b an address call in sub_55910 leads to success path).
 
 ## Functions
 
@@ -155,6 +156,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_bitfield_from_tables_2`: Updates a global variable by XORing it with a constant, then enters a loop that reads values from four tables to set bits in a bitfield at a memory location pointed to by a2.
 - `initialize_audio_and_sample_data_2`: Sets audio hardware registers to specific period and volume values, configures a DMA-driven structure with sample pointers and metadata, and calls another routine four times to process individual sample data entries.
 - `initialize_structure_fields_2`: Clears multiple fields in a structure pointed to by a0, sets a byte at offset 29 to 63, and populates several other fields using values from a table indexed by a calculated offset.
+- `initialize_structure_fields_3`: Initializes various fields in a structure including counters, pointers, and flags while performing boundary checks and arithmetic operations on coordinates.
 
 ### 1000cc Turbo (1990)(Simulmondo)[cr CSL].adf:1000cc#unpacked (raw code file, load address unknown)
 
@@ -170,6 +172,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `wait_for_register_change`: Enters a loop that waits for the value at a specific hardware register to change.
 - `frag_move_jsr_clr_rts`: Short code fragment that copies 16383 to a fixed memory address (2 times in a row), then calls another routine, then copies 5874 to a fixed memory address, then copies 32784 to a fixed memory address, then clears a fixed memory address, then returns.
 - `reset_audio_and_interrupts`: Calls another routine, sets the volume of both audio channels to maximum, and enables all interrupts by writing to the interrupt enable and interrupt request registers.
+- `initialize_audio_channels`: Initializes audio channel registers by loading data pointers and calling a subroutine to configure each audio channel with specific parameters.
+- `handle_audio_data`: Processes audio data by copying values from input buffers, performing bitwise operations, and updating various fields in a structure before calling other routines.
+- `adjust_movement_speed`: Adjusts movement speed values in a structure based on comparison with target values, updating counters and calling another routine when conditions are met.
+- `calculate_coordinate_offset_3`: Computes a coordinate offset value by processing input bytes through lookup tables and multiplication, then applies conditional addition or subtraction based on sign bit.
+- `process_input_events`: Processes input events by checking button states, updating counters, and calling subroutines to handle different input types while modifying hardware registers.
 - `update_raster_pointers`: Checks if a global variable is non-zero and decrements it; if it reaches zero, it sets the variable to 8, reads several longwords from a table at a0 and a0 plus an offset, and writes them to various memory locations.
 - `copy_structured_tables`: Calls another routine four times with different source and destination address pairs to copy data from tables.
 - `copy_structured_table_data`: Performs a nested loop where it calculates a table address by multiplying a value from a0 by 35 and adding a constant, then copies a byte and four specific offsets from that table to a destination buffer at a1 with fixed increments.
@@ -217,3 +224,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_object_parameters_and_state`: Decrements a global counter and returns if it is non-zero; otherwise, it calculates a new value based on several global pointers and offsets, updates hardware registers, and then iterates through a table to load specific data structures into memory based on a state byte.
 - `update_game_state_and_load_object`: Decrements a global counter and returns if it is non-zero, otherwise it calculates a value based on several global pointers and offsets to update hardware registers and a global variable.
 - `update_blitter_chain`: Iterates through a table of structures to update Blitter hardware registers with address, mode, and size parameters, performing multiple Blitter transfers per entry by incrementing pointers.
+- `update_blitter_data`: Processes blitter-related data by performing bitwise operations on memory locations, clearing registers, and updating a counter before returning.
+- `frag_bsr_beq_tst_bne_moveq_rts`: Short code fragment that calls another routine, then branches if the last result was zero, then tests d1, then branches if the last result was not zero, then calls another routine (2 times in a row), then branches if the last result was not zero, then loads 0 into d1, then returns.
+- `frag_lea_subq_bpl_moveq_rts_2`: Short code fragment that loads the address of a location in the code into a2, then subtracts 1 from the memory at a2, then branches if the last result was not negative, then loads 0 into d1, then returns.
+- `process_blitter_chain`: Processes a blitter chain by calling multiple subroutines, performing conditional operations, and storing results in memory locations while maintaining loop iterations.
+- `frag_lea_moveq_move_divu_swap_rts`: Short code fragment that loads the address of a location in the code into a6, then loads 5 into d7, then copies d7 to the memory at a6, then copies d0 to d7, then divides d7 by 11 (unsigned), then copies d7 to d0, then swaps the halves of d7, then returns.
+- `frag_bsr_btst_beq_bra_rts_2`: Short code fragment that calls another routine, then tests bit 4 of the memory at an offset from a6, then branches if the last result was zero, then calls another routine, then jumps to another point in the code, then returns.
+- `fall_through_entry_3`: Entry point part-way through straight-line code: runs one instruction (moveq) and then falls through into the code that follows, with no return of its own.
+- `frag_bsr_st_move_2`: Short code fragment that calls another routine, then sets the memory at a6 to all ones, then copies d1 to the memory at a6.
+- `set_flag_and_process`: Sets a specific bit in memory and performs conditional operations based on bit tests.
+- `frag_bclr_bra_2`: Short code fragment that clears bit 1 of the memory at a6, then jumps to another point in the code.
+- `update_dma_control_flags`: Updates DMA control flags by setting and clearing specific bits in memory locations, performs conditional operations based on comparison results, and calls other routines.
+- `configure_blitter_parameters`: Configures blitter parameters by setting DMA control registers, performing bit operations on memory addresses, and calling subroutines to process data blocks.
+- `frag_lea_bsr_movea_tst_rts_2`: Short code fragment that loads the address of the memory at an offset from a4 into a6, then calls another routine, then copies a6 to a4, then tests d1, then returns.
+- `manage_game_state_variables`: Manages game state variables by updating memory locations with fixed values, performing comparisons, and branching based on condition flags before returning.
+- `frag_move_rts`: Short code fragment that copies 2 to a fixed memory address, then returns.
+- `frag_move_bra_5`: Short code fragment that copies 2 to a fixed memory address, then jumps to another point in the code, then copies 10 to a fixed memory address, then jumps to another point in the code.
+- `update_game_state`: Processes game state variables by performing arithmetic operations on data from memory locations, updating counters and handling conditional branches based on comparison results.

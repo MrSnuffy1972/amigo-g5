@@ -5,6 +5,12 @@
 ### Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2)[a].adf:HOM
 (continued)
 
+- `frag_movea_move_bra_4`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 6787 to the memory at an offset from a1, then jumps to another point in the code.
+- `frag_movea_move_bra_5`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 15684 to the memory at an offset from a1, then jumps to another point in the code.
+- `frag_movea_move_bra_6`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 21354 to the memory at an offset from a1, then jumps to another point in the code.
+- `frag_movea_move_bra_7`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 22955 to the memory at an offset from a1, then jumps to another point in the code.
+- `frag_movea_move_bra_8`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 30433 to the memory at an offset from a1, then jumps to another point in the code.
+- `frag_movea_move_bra_9`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 27911 to the memory at an offset from a1, then jumps to another point in the code.
 - `frag_movea_move_bra_10`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 12924 to the memory at an offset from a1, then jumps to another point in the code.
 - `frag_movea_move_bra_11`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at a0 to a1, then copies 13009 to the memory at an offset from a1, then jumps to another point in the code.
 - `clear_pointer_target_word`: Loads a pointer from a global variable, follows it to a second pointer, and clears a word at an offset of 10 in that target location, then jumps to another routine.
@@ -584,11 +590,7 @@
 - `pushes_structure_members_to_stack`: Pushes four 16-bit values from a structure pointed to by a5 onto the stack, calls another routine, and then cleans up the stack before branching to another routine.
 - `update_and_call_subroutine`: Pushes a value from a table onto the stack using a calculated index, calls a routine, then calculates a second pointer using a sign-extended value and a global table, and if a certain condition is met, pushes two values from that pointer onto the stack and calls another routine.
 - `pushes_struct_members_and_calls`: Pushes two 16-bit values from a structure pointed to by a5 onto the stack, calls another routine, and then cleans up the stack before branching to another routine.
-- `process_list_entries`: Iterates through a list of entries, and for each non-zero entry, calculates a destination address based on a table and writes a sequence of values including a constant and a pointer into a destination buffer.
-- `function_epilogue_5`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `open_library_and_traverse_list`: Opens a library, calls a routine, and if successful, uses a pointer from a4 to traverse a linked list of structures, eventually storing a long value into a location found by following the list.
-- `frag_move_movem_rts`: Short code fragment that copies d0 to the memory at a0, then restores saved registers from the stack, then returns.
-- `call_alert`: Wrapper that calls the exec library function Alert and returns its result to the caller.
 - `jump_to_function`: Performs an indirect jump to a routine pointer.
 - `call_library_vector_624_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 624 of that base, returning its result to the caller.
 - `call_library_vector_300`: Library stub: loads a library base from a global variable and calls the library function at offset minus 300 of that base, returning its result to the caller.
@@ -631,6 +633,7 @@
 - `wait_for_bit_clear`: Loops until bit 7 of a byte at offset 2 of a structure in a5 is cleared, then returns.
 - `parse_data_stream_sequence`: Iterates through a data stream to identify specific control bytes, calling another routine when a specific byte is encountered and updating a structure with new pointers and values when a sequence marker is found.
 - `configure_structure_fields`: Calls a routine, then writes several constant values and register contents to specific offsets of a structure in a5, then calls another routine and returns.
+- `initialize_data_table`: Performs a series of or operations with immediate bytes into d4 and d5, and writes several 16-bit values to a table at an offset from a6.
 - `update_structure_pointers_5`: Loads a 32-bit value from a global variable, performs four additions of 14880 to the value, and stores the resulting 16-bit halves into a structure at offsets 4512, 4516, 4520, 4524, 4528, 4532, 4536, 4540, 4544, and 4548.
 - `interpolate_table_values`: Loops four times to calculate interpolated values using a multiplier and a divisor, then copies four 16-bit words from one table to another.
 - `fill_data_table`: Fills a table starting at offset 41464 with a pattern of 16-bit values including 8001, 8101, and 0, then performs a nested loop to copy values from a global variable into the table.
@@ -678,3 +681,7 @@
 - `fill_table_with_results`: Runs a loop 16383 times, calling another routine and storing the returned 16-bit value into a table starting at a specific address.
 - `calculate_scaled_product`: Takes a 16-bit value from d0, clears bit 4, multiplies the lower 15 bits by the bitwise complement of the lower 15 bits, and performs several shifts and a division to return a result.
 - `clear_table_entries_4`: Loops 16 times to write zero to every second word starting at offset 411fc.
+- `setup_audio_and_dma_channels`: Configures audio DMA channels by writing to custom hardware registers including AUD0LCH, AUD0LEN, and DMACON. Sets up multiple DMA channel configurations with specific values and performs bit manipulation on control registers.
+- `update_position_and_velocity`: Updates position and velocity values based on input parameters and performs boundary checks.
+- `handle_movement_commands`: Processes movement commands based on input byte values using conditional branches.
+- `update_input_state`: Updates input state variables based on joystick data and writes to CIAA_PRA register.

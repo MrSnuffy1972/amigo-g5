@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 2260 of 2260 named (0 author symbols), 2260 of 2260 described (161 by rule, 1096 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 6092 of 6092 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 46704 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 54849 of 54849 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 57070 of 57072 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 236541 |
-| code | 80820 |
-| data | 642421 |
+| code | 84092 |
+| data | 639149 |
 | padding | 9260 |
 | unused | 6144 |
 
@@ -29,13 +29,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Secret of Monkey Island, The (1990)(LucasFilm Games)(Disk 1 of 4)[cr SKR][a].adf:LoadSeq | 1 | 20 | 2 |
 | Run | 2 | 759 | 12 |
-| Delete | 2 | 643 | 42 |
-| Assign | 2 | 435 | 7 |
+| Delete | 2 | 897 | 42 |
+| Assign | 2 | 613 | 7 |
 | Echo | 2 | 241 | 10 |
 | Lab | 1 | 2 | 1 |
-| Skip | 2 | 117 | 2 |
+| Skip | 2 | 220 | 2 |
 | Execute | 2 | 117 | 2 |
-| Copy | 2 | 1277 | 51 |
+| Copy | 2 | 1384 | 51 |
 | Makedir | 2 | 211 | 4 |
 | CD | 2 | 494 | 12 |
 | EndIf | 1 | 2 | 1 |
@@ -48,11 +48,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Secret of Monkey Island, The (1990)(LucasFilm Games)(Disk 1 of 4)[cr SKR][a].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 32 | 5 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10485 | 467 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10530 | 467 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 970 | 48 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6836 | 301 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7159 | 301 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| Secret of Monkey Island, The (1990)(LucasFilm Games)(Disk 1 of 4)[cr SKR][a].adf:Main#unpacked | 3 | 29876 | 1107 |
+| Secret of Monkey Island, The (1990)(LucasFilm Games)(Disk 1 of 4)[cr SKR][a].adf:Main#unpacked | 3 | 29892 | 1107 |
 | SkidRow#unpacked | 2 | 24 | 4 |
 | music.dat (raw code file, load address unknown) | 1 | 0 | 0 |
 

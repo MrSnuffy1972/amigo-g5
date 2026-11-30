@@ -2,35 +2,9 @@
 
 ## Functions (part 2 of 2)
 
-### mathtrans.library
+### icon.library
 (continued)
 
-- `invoke_callback_and_return_concat`: Library code that invokes another routine via a pointer stored in a global variable and then returns the concatenation of the two input values.
-- `call_indirect_with_offset`: Library code that calls a routine at an address calculated by adding an offset in A0 to a pointer stored in a global variable, then returns the value in D0.
-- `normalize_fixed_point_value`: Treats the 32-bit value in d6 as a signed fixed-point number, recording its sign, then swaps its high and low words when the magnitude fits, and finally left-shifts the value while decrementing a counter, returning early if the value overflows.
-
-### icon.library
-
-- `return_constant_61`: Returns the constant an address in d0 to the caller without any other effect.
-- `increment_counter_clear_bit`: Library code that increments a 16-bit value at a specific offset from a base pointer and clears a single bit in a byte at another offset from the same pointer.
-- `decrement_library_refcount`: The library code decrements a reference counter in a global structure.
-- `link_structure_if_offset_zero`: If the word at offset 8 of the structure in a6 is zero, it reads a pointer from offset 42 and calls the routine at the address stored at offset 34, then links the value from offset 0 into a list by storing it at that pointer and writing the pointer back at offset 4 of the pointed-to location.
-- `set_flag_in_structure`: Sets bit 3 of the byte at offset 14 in the structure pointed to by a6 and returns zero.
-- `return_constant_62`: Returns the constant an address in d0 to the caller without any other effect.
-- `call_function_and_store_result`: Stores a pointer in a global variable and calls the function pointer at offset 34 of the structure in a6, saving its result at offset 38.
-- `copy_two_pointers_from_table`: Library code that copies two 32-bit values from an address derived from a register into two global variables.
-- `tiny_ori`: Small routine of 1 instruction that merges 0 into d0.
-- `empty_routine_placeholder`: This routine is empty, consisting of a single zero word that other code refers to by address.
-- `manage_icon_chain`: This library routine calls another routine to manage an icon chain.
-- `call_icon_data_copy`: This library routine unconditionally calls a helper routine to copy icon data to the stack and then returns.
-- `invoke_icon_structure_update`: This library routine calls a function to update various fields within an icon structure or its associated linked lists.
-- `call_icon_data_copy_2`: This library routine unconditionally calls a helper routine to copy icon data to the stack and then returns.
-- `manage_icon_chain_2`: This library routine calls another routine to manage an icon chain.
-- `manage_icon_chain_3`: Pushes registers a0 and a6 onto the stack, calls the library dispatch vector at offset 698, restores the stack, and returns.
-- `call_library_helper`: Library code that calls another routine to allocate memory and initialize a structure, then returns.
-- `invoke_icon_structure_update_2`: This library routine calls a function to update various fields within an icon structure or its associated linked lists.
-- `return_allocated_buffer`: Saves registers a0 and a6 on the stack, calls a routine at address 1922, restores the saved registers, and returns the buffer pointer in a0.
-- `manage_icon_chain_offset_832`: Pushes registers a0 and a6 onto the stack, calls the library dispatch vector at offset 832, restores the stack, and returns.
 - `call_other_routine`: This library code calls another routine and then returns.
 - `call_two_regs_then_return`: Saves registers a0 and a1 on the stack, calls another routine, restores the two registers, and returns.
 - `call_and_return_registers`: Saves registers a0 and a1 on the stack, calls another routine, restores the registers, and returns.
@@ -821,11 +795,15 @@
 - `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `frag_bset_jmp`: Short code fragment that sets bit d0 of d6, then jumps to another point in the code.
 - `call_segload_set_flag`: Calls a routine that loads a segment, stores the returned long in d6, sets the word at offset 9 of the array indexed by that value in a0, pushes the value onto the stack in a3, then sets bit 7 of the byte pushed onto the stack in a6 and returns.
+- `jump_vector_entry_6`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `initialize_libraries`: Calls a routine to open a library three times, and after each call that returns zero it invokes two other routines to report the failure, then returns.
+- `mark_tile_visited`: Marks a specific tile location as visited in two different memory regions using coordinates from the stack frame, calculating offsets based on multiplication and addition operations.
+- `update_tile_data_1`: Updates tile data at specific memory locations with 16-bit values from the stack, calculating addresses through coordinate-based offset calculations and array indexing.
+- `update_tile_data_2`: Updates tile data at different memory locations with 16-bit values from the stack, performing similar coordinate-based address calculations as the previous routine but targeting a different memory region.
 - `clamp_value_range`: Calculates a clamped value based on division and addition operations, then performs boundary checks to ensure the result stays within specified minimum and maximum limits.
 - `copy_multiple_tables`: Calls a memory allocation routine several times, then runs four loops to copy various sequences of words from fixed source locations into the newly allocated memory.
 - `initialize_memory_pointers`: Initializes multiple memory pointers by calling a library function with constant parameters and storing the returned values to global variables in sequence.
@@ -878,6 +856,7 @@
 - `store_and_loop_call`: Stores the second parameter at offset 4 of the structure pointed to by the first parameter, then loops over the count in the third parameter calling a routine twice per iteration, storing each returned longword at offset 8 plus four times the loop index and passing a shifted count to another routine.
 - `loop_and_store_allocation`: Loops while a value at offset -2 of a structure is less than the value at offset 16, each iteration allocating memory, storing the pointer at a calculated offset, calling a routine with a computed value, and incrementing the counter.
 - `initialize_memory_blocks`: Calculates a size and count from a table, calls a routine to initialize a structure, and then loops to call a memory allocation routine, stores the result at offset 8 of the structure plus an incrementing offset, checks if the result is zero to call an error handler, and then loops to call another routine and store its result at the beginning of the allocated block.
+- `frag_move_jsr_addq`: Short code fragment that copies 1 to the stack, then calls another routine, then adds 2 to a7.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

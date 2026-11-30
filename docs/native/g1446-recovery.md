@@ -7,20 +7,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (916938 top-level bytes in 77 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 55 of 55 units identical (bytes and relocations), 63 raw-word lines |
-| Functions named and described | pass, 2386 of 2386 named (278 author symbols), 2386 of 2386 described (475 by rule, 1714 by the local model) |
+| Byte-identical reassembly with vasm | pass, 55 of 55 units identical (bytes and relocations), 66 raw-word lines |
+| Functions named and described | pass, 2377 of 2377 named (278 author symbols), 2377 of 2377 described (477 by rule, 1700 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3708 of 3708 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 220825 bytes, 3 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 41794 of 41803 instructions identical in start and length, 5 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 41798 of 41807 instructions identical in start and length, 5 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 45669 |
-| code | 137606 |
-| data | 714950 |
-| padding | 17689 |
+| code | 139676 |
+| data | 712872 |
+| padding | 17697 |
 | unused | 1024 |
 
 ## Code units
@@ -38,21 +38,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | clipboard.device | 10 | 1433 | 128 |
 | printer.device | 19 | 3381 | 221 |
 | narrator.device | 3 | 3782 | 268 |
-| Qume_LetterPro_20 | 10 | 251 | 23 |
-| CBM_MPS1000 | 11 | 591 | 28 |
-| Diablo_630 | 10 | 229 | 23 |
-| ImagewriterII | 12 | 1034 | 44 |
-| Diablo_C-150 | 12 | 785 | 23 |
+| Qume_LetterPro_20 | 10 | 253 | 22 |
+| CBM_MPS1000 | 11 | 596 | 27 |
+| Diablo_630 | 10 | 234 | 22 |
+| ImagewriterII | 12 | 1039 | 43 |
+| Diablo_C-150 | 12 | 790 | 22 |
 | generic | 7 | 11 | 4 |
-| Brother_HR-15XL | 10 | 232 | 23 |
-| HP_LaserJet | 14 | 918 | 50 |
-| Okidata_292 | 11 | 746 | 30 |
-| Okimate_20 | 12 | 1042 | 35 |
-| Diablo_Advantage_D25 | 10 | 210 | 21 |
-| Alphacom_Alphapro_101 | 10 | 330 | 24 |
-| Epson_JX-80 | 11 | 757 | 31 |
-| Epson | 11 | 589 | 28 |
-| HP_LaserJet_PLUS | 14 | 923 | 50 |
+| Brother_HR-15XL | 10 | 237 | 22 |
+| HP_LaserJet | 14 | 923 | 49 |
+| Okidata_292 | 11 | 751 | 29 |
+| Okimate_20 | 12 | 1047 | 34 |
+| Diablo_Advantage_D25 | 10 | 215 | 20 |
+| Alphacom_Alphapro_101 | 10 | 335 | 23 |
+| Epson_JX-80 | 11 | 762 | 30 |
+| Epson | 11 | 594 | 27 |
+| HP_LaserJet_PLUS | 14 | 928 | 49 |
 | 12 | 1 | 115 | 2 |
 | 15 | 1 | 2 | 1 |
 | 8 | 1 | 115 | 2 |
@@ -69,16 +69,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | diskfont.library | 13 | 830 | 53 |
 | Balance of Power - The 1990 Edition (1989)(Mindscape)[a2].adf:bop | 3 | 5067 | 306 |
 | Balance of Power - The 1990 Edition (1989)(Mindscape)[a2].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 6 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2869 | 46 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 150 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 7 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3033 | 49 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 153 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
 | Balance of Power - The 1990 Edition (1989)(Mindscape)[a2].adf bytes 470528-471040 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Balance of Power - The 1990 Edition (1989)(Mindscape)[a2].adf bytes 603136-603648 (code never loaded by a reference run) | 1 | 28 | 1 |
-| Balance of Power - The 1990 Edition (1989)(Mindscape)[a2].adf bytes 684544-709632 (code never loaded by a reference run) | 1 | 157 | 1 |
+| Balance of Power - The 1990 Edition (1989)(Mindscape)[a2].adf bytes 603136-603648 (code never loaded by a reference run) | 1 | 88 | 1 |
+| Balance of Power - The 1990 Edition (1989)(Mindscape)[a2].adf bytes 684544-709632 (code never loaded by a reference run) | 1 | 446 | 1 |
 | Balance of Power - The 1990 Edition (1989)(Mindscape)[a2].adf bytes 714240-715264 (code never loaded by a reference run) | 1 | 127 | 1 |
 | Balance of Power - The 1990 Edition (1989)(Mindscape)[a2].adf bytes 867840-868864 (code never loaded by a reference run) | 1 | 0 | 0 |
 | SavedGame (raw code file, load address unknown) | 1 | 0 | 0 |
@@ -106,7 +106,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - balance of power - the 1990 edition (1989)(mindscape)[a2]/Balance of Power - The 1990 Edition (1989)(Mindscape)[a2].adf: blocks 1309-1312 (bytes 670208-672256) hold ASCII text
 - balance of power - the 1990 edition (1989)(mindscape)[a2]/Balance of Power - The 1990 Edition (1989)(Mindscape)[a2].adf: blocks 1314-1322 (bytes 672768-677376) hold ASCII text
 - balance of power - the 1990 edition (1989)(mindscape)[a2]/Balance of Power - The 1990 Edition (1989)(Mindscape)[a2].adf: blocks 1325-1332 (bytes 678400-682496) hold ASCII text
-- 4 never-loaded region(s), 219289 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 3 never-loaded region(s), 194201 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -1121,7 +1121,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_constant_8`: Returns the constant an address in d0 to the caller without any other effect.
 - `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `call_routine_and_check`: Stores the incoming parameter into a global variable, then calls a routine at offset 228 of that variable.
-- `call_routine_twice`: Calls the routine at offset 42 twice and then returns the decimal 255.
 - `call_table_routine_three_times`: Calls a routine from a table three times, passing a value on the second and third calls, and returns zero.
 - `return_constant_9`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_10`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1146,7 +1145,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_12`: Returns the constant an address in d0 to the caller without any other effect.
 - `invoke_handler_with_param`: Loads a global variable into a register, stores the incoming parameter and related values into a global structure, then calls a routine at a negative offset from that structure and branches to another routine when the result is nonzero.
-- `save_registers_and_call`: Loads the long at offset 16 into a1, saves a6 on the stack, loads the long at offset 8 into a6, calls the routine at offset 418, restores a6, loads the long at offset 12 into a1, saves a6 again, loads the long at offset 8 into a6, calls the routine at offset 418, restores a6, loads the decimal 255 into d0, and branches to the routine at offset 174.
 - `call_handler_via_base`: Invokes the routine stored at offset -414 of the global base in d1 three times, passing the a6 register on the second and third calls, then returns zero.
 - `return_constant_13`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_14`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1177,7 +1175,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_15`: Returns the constant an address in d0 to the caller without any other effect.
 - `check_and_call_structure_routines`: Stores the incoming parameter into a global variable, then calls a routine at offset 228 of that variable and compares its result to zero.
-- `save_regs_call_twice_branch`: Loads a global pointer into a1, saves a6 on the stack, sets a6 from another global, calls a routine through a6, restores a6, reloads a1 and a6, calls the same routine again, restores a6, and finally loads 255 into a register before branching away.
 - `invoke_d1_pointer_routine`: Invokes the routine referenced by the pointer stored at offset -622 in the D1 data hunk, passing the value in a6 as an argument on the second and third calls, then returns zero.
 - `return_constant_16`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_17`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1203,7 +1200,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_19`: Returns the constant an address in d0 to the caller without any other effect.
 - `invoke_and_check_pointer`: Reads a pointer from a global variable, invokes the routine it points to, and if that returns nonzero calls the same routine again and then the routine at offset 254 of the structure, otherwise it returns.
-- `invoke_library_twice`: Loads the base address of a library from two different global variables into a6 and invokes the same routine at a fixed offset in each, then loads a byte value of 255 into d0 and returns.
 - `invoke_printer_library`: Invokes the printer library routine at offset -414 three times, passing the value in a6 on the second and third calls, then returns zero.
 - `return_constant_20`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_21`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1250,7 +1246,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_22`: Returns the constant an address in d0 to the caller without any other effect.
 - `call_offset_routine_check_result`: Reads a global variable, stores the parameter and a pointer to that variable into it, then calls a routine at a negative offset of the global variable and returns zero when that call is nonzero.
-- `invoke_printer_handler`: Saves the a6 register, loads the library base pointer, invokes the handler at offset -414 with the pointer from offset 16, restores a6, then repeats the same save, handler invocation with the pointer from offset 12, and restore before placing -1 into the result register and returning.
 - `call_library_routine`: It invokes a routine from a library with no arguments, then invokes it twice more passing a register value, and finally returns zero.
 - `return_constant_23`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_24`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1283,7 +1278,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_28`: Returns the constant an address in d0 to the caller without any other effect.
 - `invoke_handler_twice_2`: Saves the parameter in a global variable and stores a pointer to that global variable, then calls a routine at offset 552 of a structure.
-- `invoke_handler_twice`: Saves the current context, calls a routine at offset 414 of a global structure twice using two different base pointers, then loads 255 into the return register and branches back into the calling routine.
 - `invoke_routine_three_times`: Invokes a routine from a global library base once with no argument and twice with a shared argument, then returns zero.
 - `return_constant_29`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_30`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1309,7 +1303,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_32`: Returns the constant an address in d0 to the caller without any other effect.
 - `invoke_printer_routines`: Stores the incoming parameter into a global variable, then reads a pointer from offset -552 of that variable and calls the routine it points to.
-- `store_printer_offsets`: Loads the value at offset 16 of the structure in a1 into a global variable, then loads the value at offset 12 of that structure into the same global variable.
 - `call_routine_three_times`: Calls the routine referenced by the pointer at offset -414 of the global variable in d1 three times in a row, passing the value in a6 on the second and third calls, then returns.
 - `return_constant_33`: Returns the constant an address in d0 to the caller without any other effect.
 - `dispatch_pending_entry_3`: Calls a routine at offset 104 of a global structure and, if it returns zero, stores the value 9 at offset 300, saves the two passed parameters at offsets 304 and 308, clears the byte at offset 302, then invokes four routines through a base address read at offset 292.
@@ -1362,7 +1355,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_34`: Returns the constant an address in d0 to the caller without any other effect.
 - `invoke_and_check_result`: Saves the passed parameter into a global variable, then calls a routine located at offset 228 of that global variable and stores its result.
-- `copy_printer_pointer`: Copies the value from the global variable at offset 16 into the pointer at offset 16 of the structure in a1, then loads the value from offset 12 of that global variable into a1 and returns.
 - `invoke_routine_three_times_2`: Invokes the routine at offset -414 of a global base three times, the first with no arguments and the next two with a single argument, then returns zero.
 - `return_constant_35`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_36`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1395,7 +1387,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_37`: Returns the constant an address in d0 to the caller without any other effect.
 - `call_and_check_result`: Reads a global variable, stores several values into a structure, and calls a routine at a computed offset, returning early with zero when a nested result is nonzero.
-- `call_library_twice`: Loads two global addresses into a register, sets up the library base, calls a routine at a fixed offset, restores the base, and repeats this sequence for a second address before loading a value into a register and jumping away.
 - `init_printer_status`: Invokes a printer library function three times with the same argument, then stores a routine address into a global variable depending on a status field, and returns zero.
 - `store_pointer_on_match`: Loads a pointer from a global variable into a0, compares the word at offset 166 of that pointer with 2 and jumps to a routine when they are equal; otherwise it loads a fixed address into a0, stores that address into a global variable, and jumps to a routine.
 - `set_function_pointer`: Computes its own address, stores it into a global variable at offset 54, and returns zero.
@@ -1433,7 +1424,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_39`: Returns the constant an address in d0 to the caller without any other effect.
 - `init_and_call_twice`: Copies the incoming parameter into a global variable, stores the address of that variable in another global, then calls the routine at offset 552 of the structure.
-- `call_printer_twice`: Restores the context pointer from the stack, then calls the printer library routine twice using the pointers in the global variables, loads 255 into the return register, and jumps to the shared return code.
 - `call_library_routine_2`: Calls a library routine three times with no argument, then with a register value, and finally with the same register value again before returning.
 - `return_constant_40`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_41`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1457,7 +1447,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_43`: Returns the constant an address in d0 to the caller without any other effect.
 - `init_printer_context`: Reads a pointer from a global variable, stores a parameter and a pointer to that variable into a structure at offsets 34, 38 and 42, then calls a routine at offset 200 of the structure it just filled.
-- `call_twice_with_saved_a6`: Saves the current value of a6, loads a pointer from a global variable into a6, calls the routine at a fixed offset from a6, restores a6, then repeats the same load, call, and restore a second time before returning a value of -1 in d0.
 - `invoke_printer_routine`: Dereferences a routine pointer stored in a global variable and invokes it three times, passing the value in a6 to the second and third calls, then returns.
 - `return_constant_44`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_45`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1484,7 +1473,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_47`: Returns the constant an address in d0 to the caller without any other effect.
 - `init_printer_struct`: Stores the argument in a global variable, calls a routine at offset 200 of the structure in that variable, and if it returns nonzero calls another routine at offset 418 of the same structure, then calls a routine at offset 414 twice, returning zero if the second call returns nonzero.
-- `call_library_twice_2`: Loads a global variable into a1, sets up the stack frame, and calls a library routine, then repeats the same setup and call with a1 pointing to a different global address.
 - `call_table_routine_thrice`: Invokes a routine from a table at a negative offset of a global base with no arguments, then calls the same routine twice more passing the value in a6, and finally returns.
 - `return_constant_48`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_49`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1518,7 +1506,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_50`: Returns the constant an address in d0 to the caller without any other effect.
 - `call_twice_and_check`: Stores the incoming argument into a global variable, reads a routine pointer from that variable, and calls it twice, returning zero only when both calls succeed.
-- `call_twice_store_byte`: Saves the current value of a6, loads a routine pointer from a global variable and calls it, then repeats the same save, load and call a second time, and finally stores a byte with all bits set into the structure pointed to by a1.
 - `call_routine_via_table`: Reads a routine entry from a table of function pointers and calls it once without arguments, then calls the same entry two more times passing the value in a6, and finally returns zero.
 - `return_constant_51`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_52`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1549,7 +1536,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_53`: Returns the constant an address in d0 to the caller without any other effect.
 - `invoke_handler_twice_3`: Loads a global variable into a register, stores the argument and the address of that global variable into consecutive fields of a structure, then calls a routine at offset 552 of the structure twice using two different base pointers and branches to a routine at offset 414 when the first call returns zero.
-- `call_library_twice_3`: Loads the base address of a library from offset 16 and calls a routine at offset 228 of that library, then loads the base address from offset 20 and calls the same routine at offset 228, and finally returns a value of 255 in the result register.
 - `call_routine_via_global_pointer`: Calls another routine three times through a pointer stored in a global variable, passing the value in a6 on the second and third calls, then returns.
 - `return_constant_54`: Returns the constant an address in d0 to the caller without any other effect.
 - `dispatch_pending_entry_5`: Calls a routine referenced from a global base and, if that routine returns zero, stores the value 9 at offset 300, saves the two parameters at offsets 304 and 308, clears a byte at offset 302, then invokes several routines through a second global base using a value read at offset 292.
@@ -1752,5 +1738,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_pointer_and_jump`: Loads the address stored at the global variable at offset -50 into register a0 and jumps to the routine located at offset 372.
 - `load_global_and_branch_2`: Loads the address of a global variable into a0 and branches into another routine without executing any further instructions of its own.
 - `load_and_jump_callback`: Loads the address stored at offset -78 of the library's global data into a0 and jumps to the routine at that address.
+- `invoke_callback_and_return_concat`: Library code that invokes another routine via a pointer stored in a global variable and then returns the concatenation of the two input values.
+- `call_indirect_with_offset`: Library code that calls a routine at an address calculated by adding an offset in A0 to a pointer stored in a global variable, then returns the value in D0.
+- `normalize_fixed_point_value`: Treats the 32-bit value in d6 as a signed fixed-point number, recording its sign, then swaps its high and low words when the magnitude fits, and finally left-shifts the value while decrementing a counter, returning early if the value overflows.
+
+### icon.library
+
+- `return_constant_61`: Returns the constant an address in d0 to the caller without any other effect.
+- `increment_counter_clear_bit`: Library code that increments a 16-bit value at a specific offset from a base pointer and clears a single bit in a byte at another offset from the same pointer.
+- `decrement_library_refcount`: The library code decrements a reference counter in a global structure.
+- `link_structure_if_offset_zero`: If the word at offset 8 of the structure in a6 is zero, it reads a pointer from offset 42 and calls the routine at the address stored at offset 34, then links the value from offset 0 into a list by storing it at that pointer and writing the pointer back at offset 4 of the pointed-to location.
+- `set_flag_in_structure`: Sets bit 3 of the byte at offset 14 in the structure pointed to by a6 and returns zero.
+- `return_constant_62`: Returns the constant an address in d0 to the caller without any other effect.
+- `call_function_and_store_result`: Stores a pointer in a global variable and calls the function pointer at offset 34 of the structure in a6, saving its result at offset 38.
+- `copy_two_pointers_from_table`: Library code that copies two 32-bit values from an address derived from a register into two global variables.
+- `tiny_ori`: Small routine of 1 instruction that merges 0 into d0.
+- `empty_routine_placeholder`: This routine is empty, consisting of a single zero word that other code refers to by address.
+- `manage_icon_chain`: This library routine calls another routine to manage an icon chain.
+- `call_icon_data_copy`: This library routine unconditionally calls a helper routine to copy icon data to the stack and then returns.
+- `invoke_icon_structure_update`: This library routine calls a function to update various fields within an icon structure or its associated linked lists.
+- `call_icon_data_copy_2`: This library routine unconditionally calls a helper routine to copy icon data to the stack and then returns.
+- `manage_icon_chain_2`: This library routine calls another routine to manage an icon chain.
+- `manage_icon_chain_3`: Pushes registers a0 and a6 onto the stack, calls the library dispatch vector at offset 698, restores the stack, and returns.
+- `call_library_helper`: Library code that calls another routine to allocate memory and initialize a structure, then returns.
+- `invoke_icon_structure_update_2`: This library routine calls a function to update various fields within an icon structure or its associated linked lists.
+- `return_allocated_buffer`: Saves registers a0 and a6 on the stack, calls a routine at address 1922, restores the saved registers, and returns the buffer pointer in a0.
+- `manage_icon_chain_offset_832`: Pushes registers a0 and a6 onto the stack, calls the library dispatch vector at offset 832, restores the stack, and returns.
 
 The function list continues in: g1446-recovery-functions-2.md.

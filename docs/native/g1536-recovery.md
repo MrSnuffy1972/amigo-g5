@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (911668 top-level bytes in 97 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 51 of 51 units identical (bytes and relocations), 79 raw-word lines |
-| Functions named and described | pass, 138 of 138 named (0 author symbols), 138 of 138 described (14 by rule, 75 by the local model) |
+| Functions named and described | pass, 135 of 135 named (0 author symbols), 135 of 135 described (11 by rule, 75 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1267 of 1267 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 81775 bytes, 4 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3649 of 3649 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3667 of 3667 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 129740 |
-| code | 9804 |
-| data | 739008 |
+| code | 9882 |
+| data | 738930 |
 | padding | 12636 |
 | unused | 20480 |
 
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Ghouls 'N Ghosts (1989)(U. S. Gold)[cr Defjam - CCS][t +6 Topswap].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
@@ -42,9 +42,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
@@ -53,21 +53,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 118 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 179 | 5 |
@@ -474,7 +474,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `clear_memory_and_set_parameters`: Fills a memory range with zeros and writes specific values to a structure and several other memory locations.
+- `configure_display_registers`: Initializes display hardware by setting up color registers, clearing memory, and configuring bitplane data pointers for the graphics system.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -507,15 +507,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `store_word_and_wait`: Stores a 32-bit value into a table as two 16-bit words, calls several routines, and waits for a specific bit to be set in a byte.
+- `initialize_game_state`: Sets multiple global variables and hardware registers to specific values, then waits for a condition in a structure to become true before performing two bit operations on a global variable.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_from_pointer`: Writes a value to a table, calls other routines, and then copies a 32-bit value from a location pointed to by a global variable into a table.
+- `setup_video_parameters`: Configures video-related settings by writing several values to memory locations, calls two routines with specific parameters, and copies data from a table to another location in memory before returning.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `wait_for_bit_set`: Sets values in a table, calls several routines, and waits for a specific bit to be set in a byte.
+- `update_display_buffer`: Writes the upper word of a register value to a memory address, sets several hardware registers to fixed values, calls three routines, and then enters a loop that continues until a specific bit in a structure becomes set.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -552,7 +552,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `copy_longword_only`: Copies a longword from a nested pointer structure into a location relative to a pointer.
-- `frag_move_swap_addi_addq_dbra_lea`: Short code fragment that copies d0 to the memory at an offset from a0, then swaps the halves of d0, then copies d0 to the memory at an offset from a0, then swaps the halves of d0, then adds 4280 to d0, then adds 8 to a0, then loops back while counting down d5, then loads the address of a fixed memory address into a0.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -561,7 +560,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `copy_longword_only`: Copies a longword from a nested pointer structure into a location relative to a pointer.
-- `frag_move_swap_addi_addq_dbra_lea`: Short code fragment that copies d0 to the memory at an offset from a0, then swaps the halves of d0, then copies d0 to the memory at an offset from a0, then swaps the halves of d0, then adds 4280 to d0, then adds 8 to a0, then loops back while counting down d5, then loads the address of a fixed memory address into a0.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -570,7 +568,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `copy_longword_only`: Copies a longword from a nested pointer structure into a location relative to a pointer.
-- `frag_move_swap_addi_addq_dbra_lea`: Short code fragment that copies d0 to the memory at an offset from a0, then swaps the halves of d0, then copies d0 to the memory at an offset from a0, then swaps the halves of d0, then adds 4280 to d0, then adds 8 to a0, then loops back while counting down d5, then loads the address of a fixed memory address into a0.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -596,7 +593,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_data_and_initialize_structures`: This routine performs a series of memory copy operations, populating specific memory locations from tables and transferring a block of data to a high memory address.
+- `setup_dma_and_interrupts`: Clears a large block of memory starting at address a fixed address, sets up DMA and interrupt registers with specific values, and configures coprocessor registers.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `initialize_game_state_2`: Sets up initial game parameters including screen and memory configurations, initializes data tables, and configures global variables before starting gameplay.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `setup_dma_and_interrupts`: Clears a large block of memory starting at address a fixed address, sets up DMA and interrupt registers with specific values, and configures coprocessor registers.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -604,15 +609,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_data_and_initialize_structures`: This routine performs a series of memory copy operations, populating specific memory locations from tables and transferring a block of data to a high memory address.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `copy_memory_and_initialize_data`: Copies a block of data from a source table to a destination memory address and performs a series of writes to initialize specific offsets within a data structure.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `copy_data_and_initialize_structures`: This routine performs a series of memory copy operations, populating specific memory locations from tables and transferring a block of data to a high memory address.
+- `setup_dma_and_interrupts`: Clears a large block of memory starting at address a fixed address, sets up DMA and interrupt registers with specific values, and configures coprocessor registers.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

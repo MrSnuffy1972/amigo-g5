@@ -8,10 +8,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1931442 top-level bytes in 16 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 162 raw-word lines |
-| Functions named and described | pass, 193 of 193 named (0 author symbols), 193 of 193 described (27 by rule, 133 by the local model) |
+| Functions named and described | pass, 200 of 200 named (0 author symbols), 200 of 200 described (28 by rule, 138 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4491 of 4498 (99.84%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6996 of 6996 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7157 of 7157 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | game.slave | 1 | 275 | 20 |
 | logged disk load from disk.1 | 1 | 161 | 14 |
-| logged disk load from disk.1 | 1 | 0 | 0 |
+| logged disk load from disk.1 | 1 | 161 | 7 |
 | logged disk load from disk.2 | 1 | 0 | 0 |
 | logged disk load from disk.2 | 1 | 0 | 0 |
 | logged disk load from disk.2 | 1 | 0 | 0 |
@@ -113,6 +113,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `shift_bit_buffer_by_count`: Shifts a bit buffer left by a counted number of positions, and when the buffer empties it reloads a word from the input pointer while keeping the carry bit between reloads.
 - `decode_packed_match_chunk`: Main unpacking loop: it decodes a match length and distance from the bit reader, copies that run of earlier output bytes backward, optionally copies a second run from the input, and returns once the output pointer reaches its limit.
 - `resume_packed_decode_loop`: Alternate entry into the packed-data decoder that reads a length value and copies a run, then loops back into the same copy routine until the output limit is reached.
+
+### logged disk load from disk.1
+
+- `initialize_display`: Clears color registers, sets up DMA and interrupt controls, copies data to a memory region, and configures blitter parameters.
+- `frag_move_lea_subq_bne_bsr_jmp`: Short code fragment that copies 10250 to d7, then loads the address of a fixed memory address into a0, then loads the address of the memory at a0 into a1, then copies the memory at a2 (advancing a2) to the memory at a1 (advancing a1) (2 times in a row), then subtracts 1 from d7, then branches if the last result was not zero, then calls another routine, then jumps to another point in the code.
+- `copy_and_process_data`: Copies data between memory locations using a counter and shifts, then performs byte-wise operations on a global variable and another memory region.
+- `process_data_blocks_2`: Reads values from tables, performs arithmetic operations, and copies bytes between memory locations based on conditional checks.
+- `rotate_bytes`: Rotates bytes from a memory location through a loop using a counter and shifts the data in d7.
+- `check_conditional_bits_2`: Returns immediately if the 31st bit of a 32-bit value is set or if the 0th bit of a 16-bit value is clear; otherwise it returns.
+- `process_data_blocks`: Processes data blocks by reading values from tables, performing arithmetic operations, and copying bytes between memory locations based on conditional checks and loop counters.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

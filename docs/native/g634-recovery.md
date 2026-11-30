@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (916908 top-level bytes in 76 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 54 of 54 units identical (bytes and relocations), 59 raw-word lines |
-| Functions named and described | pass, 2261 of 2261 named (278 author symbols), 2261 of 2261 described (427 by rule, 1707 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3299 of 3299 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 220825 bytes, 2 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 35057 of 35286 instructions identical in start and length, 4 mismatches |
+| Bytes classified (916938 top-level bytes in 77 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 55 of 55 units identical (bytes and relocations), 66 raw-word lines |
+| Functions named and described | pass, 2377 of 2377 named (278 author symbols), 2377 of 2377 described (477 by rule, 1696 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3708 of 3708 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 220825 bytes, 3 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 41816 of 41825 instructions identical in start and length, 5 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 48775 |
-| code | 118042 |
-| data | 731401 |
-| padding | 17666 |
+| asset | 45669 |
+| code | 139748 |
+| data | 712799 |
+| padding | 17698 |
 | unused | 1024 |
 
 ## Code units
@@ -28,31 +28,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Balance of Power - The 1990 Edition (1990)(Mindscape).adf:stack | 2 | 117 | 2 |
-| Format | 30 | 1919 | 78 |
-| DiskCopy | 30 | 2723 | 99 |
+| Format | 30 | 1997 | 82 |
+| DiskCopy | 30 | 2756 | 110 |
 | Port-Handler | 1 | 306 | 1 |
 | Disk-Validator | 1 | 386 | 1 |
-| Ram-Handler | 2 | 10 | 1 |
-| serial.device | 4 | 976 | 83 |
-| parallel.device | 3 | 268 | 25 |
+| Ram-Handler | 2 | 493 | 33 |
+| serial.device | 4 | 1098 | 87 |
+| parallel.device | 3 | 406 | 31 |
 | clipboard.device | 10 | 1433 | 128 |
-| printer.device | 19 | 3249 | 216 |
+| printer.device | 19 | 3381 | 221 |
 | narrator.device | 3 | 3782 | 268 |
-| Qume_LetterPro_20 | 10 | 251 | 23 |
-| CBM_MPS1000 | 11 | 352 | 28 |
-| Diablo_630 | 10 | 229 | 23 |
-| ImagewriterII | 12 | 733 | 44 |
-| Diablo_C-150 | 12 | 358 | 20 |
+| Qume_LetterPro_20 | 10 | 253 | 22 |
+| CBM_MPS1000 | 11 | 596 | 27 |
+| Diablo_630 | 10 | 234 | 22 |
+| ImagewriterII | 12 | 1039 | 43 |
+| Diablo_C-150 | 12 | 790 | 22 |
 | generic | 7 | 11 | 4 |
-| Brother_HR-15XL | 10 | 232 | 23 |
-| HP_LaserJet | 14 | 609 | 47 |
-| Okidata_292 | 11 | 385 | 30 |
-| Okimate_20 | 12 | 429 | 32 |
-| Diablo_Advantage_D25 | 10 | 210 | 21 |
-| Alphacom_Alphapro_101 | 10 | 330 | 24 |
-| Epson_JX-80 | 11 | 396 | 31 |
-| Epson | 11 | 350 | 28 |
-| HP_LaserJet_PLUS | 14 | 609 | 47 |
+| Brother_HR-15XL | 10 | 237 | 22 |
+| HP_LaserJet | 14 | 923 | 49 |
+| Okidata_292 | 11 | 751 | 29 |
+| Okimate_20 | 12 | 1047 | 34 |
+| Diablo_Advantage_D25 | 10 | 215 | 20 |
+| Alphacom_Alphapro_101 | 10 | 335 | 23 |
+| Epson_JX-80 | 11 | 762 | 30 |
+| Epson | 11 | 594 | 27 |
+| HP_LaserJet_PLUS | 14 | 928 | 49 |
 | 12 | 1 | 115 | 2 |
 | 15 | 1 | 2 | 1 |
 | 8 | 1 | 115 | 2 |
@@ -60,42 +60,45 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | 20 | 1 | 115 | 2 |
 | 11 | 1 | 2 | 1 |
 | Balance of Power - The 1990 Edition (1990)(Mindscape).adf:CLI | 9 | 362 | 18 |
-| mathtrans.library | 17 | 830 | 97 |
-| icon.library | 15 | 1414 | 108 |
+| mathtrans.library | 17 | 848 | 106 |
+| icon.library | 15 | 1463 | 112 |
 | translator.library | 2 | 490 | 50 |
-| info.library | 25 | 2476 | 170 |
-| mathieeedoubbas.library | 3 | 632 | 60 |
+| info.library | 25 | 2845 | 181 |
+| mathieeedoubbas.library | 3 | 643 | 71 |
 | version.library | 2 | 41 | 7 |
 | diskfont.library | 13 | 830 | 53 |
-| Balance of Power - The 1990 Edition (1990)(Mindscape).adf:bop | 3 | 5064 | 305 |
+| Balance of Power - The 1990 Edition (1990)(Mindscape).adf:bop | 3 | 5067 | 306 |
 | Balance of Power - The 1990 Edition (1990)(Mindscape).adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 5 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1700 | 37 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 150 | 4 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 7 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3033 | 49 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 153 | 5 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
 | Balance of Power - The 1990 Edition (1990)(Mindscape).adf bytes 470528-471040 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Balance of Power - The 1990 Edition (1990)(Mindscape).adf bytes 603136-603648 (code never loaded by a reference run) | 1 | 28 | 1 |
-| Balance of Power - The 1990 Edition (1990)(Mindscape).adf bytes 684544-709632 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Balance of Power - The 1990 Edition (1990)(Mindscape).adf bytes 714240-715264 (code never loaded by a reference run) | 1 | 122 | 1 |
+| Balance of Power - The 1990 Edition (1990)(Mindscape).adf bytes 603136-603648 (code never loaded by a reference run) | 1 | 88 | 1 |
+| Balance of Power - The 1990 Edition (1990)(Mindscape).adf bytes 684544-709632 (code never loaded by a reference run) | 1 | 464 | 1 |
+| Balance of Power - The 1990 Edition (1990)(Mindscape).adf bytes 714240-715264 (code never loaded by a reference run) | 1 | 127 | 1 |
 | Balance of Power - The 1990 Edition (1990)(Mindscape).adf bytes 867840-868864 (code never loaded by a reference run) | 1 | 0 | 0 |
 | SavedGame (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: file devs/printers/Okidata_92 (header 5476 bytes, blocks hold 4880): its blocks are judged as raw blocks outside the filesystem
+- extended reference run ignored: it does not re-execute 409 of the 3186 PCs the canonical run logged (3234 PCs logged; the harness no longer reproduces the game), so its PCs and RAM are not used
 - runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1478 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 93 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- 3 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 2 first-run image unit(s) in 1 version group(s); 20 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
+- 5 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 3 first-run image unit(s) in 1 version group(s); 38 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: bytes 470528-471040 look like code no run loaded: recovered position-independently (load address unknown)
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: bytes 603136-603648 look like code no run loaded: recovered position-independently (load address unknown)
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: bytes 684544-709632 look like code no run loaded: recovered position-independently (load address unknown)
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: bytes 714240-715264 look like code no run loaded: recovered position-independently (load address unknown)
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: bytes 867840-868864 look like code no run loaded: recovered position-independently (load address unknown)
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf:asave/SavedGame: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 6 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 4 immediate, 1 branch displacement, 1 displacement
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: 5 logged loads cover 28160 bytes of the image
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: blocks 112-120 (bytes 57344-61952) outside the filesystem hold data, not code (opcode density 0.025, entropy 4.98)
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: blocks 1013-1013 (bytes 518656-519168) hold ASCII text
@@ -103,7 +106,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: blocks 1309-1312 (bytes 670208-672256) hold ASCII text
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: blocks 1314-1322 (bytes 672768-677376) hold ASCII text
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: blocks 1325-1332 (bytes 678400-682496) hold ASCII text
-- 4 never-loaded region(s), 219289 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 3 never-loaded region(s), 194201 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -184,6 +187,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `rotate_32bit_value_3`: If a value in a register is greater than 65535, it performs sixteen iterations of a loop that rotates a 32-bit value left by one bit and subtracts a value from the high word if it exceeds a threshold; otherwise, it performs modulo and division operations on the high and low words using a value from a register.
 - `rotate_32bit_value`: The library code rotates a 32-bit value left by one bit per iteration for sixteen iterations, using a carry flag to move bits between the high and low halves.
 - `multiply_32_bit_integers`: The library code computes the 32-bit product of two 32-bit registers using 16-bit partial products.
+- `frag_move_bsr_rts`: Short code fragment that copies d2 to the stack, then copies d1 to d2, then copies d0 to d1, then calls another routine, then copies the top of the stack to d2, then returns.
+- `call_helper_return_register_value_2`: Calls a helper and returns the value the helper leaves in a data register.
+- `negate_result_on_flag_5`: Calls a helper for a value and negates that value when the flag the helper leaves in an address register is nonzero.
+- `call_and_negate_on_flag_2_2`: Calls modular_inverse_32bit and returns its first result, or the negation of that result if the second result in an address register is nonzero.
 - `invoke_table_entry`: The library code invokes a function pointer retrieved from an offset within a global variable.
 - `store_byte_and_increment`: Stores a byte from register d0 into the memory location pointed to by a3 and increments a3.
 - `format_disk_and_verify`: Calculates disk geometry and allocates a memory buffer to write a pattern containing a signature and sector identifiers to the media.
@@ -236,6 +243,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_disk_copy_params`: Populates a stack-based structure with several constants and then calls two library functions using a global base.
 - `report_disk_errors_2`: Sets a pointer to a global variable and calls another routine with a global value, a parameter, and a stack address, then repeats this with different parameters and calls another routine to handle error reporting.
 - `report_disk_errors`: Sets a pointer to a global variable and calls another routine with a global value, a parameter, and a stack address, then repeats this with a different constant and calls another routine with a single constant before returning.
+- `frag_move_bra`: Short code fragment that copies 794 to the memory at a2, then jumps to another point in the code.
+- `frag_move_bra_2`: Short code fragment that copies 816 to the memory at a2, then jumps to another point in the code.
+- `frag_move_bra_3`: Short code fragment that copies 838 to the memory at a2, then jumps to another point in the code.
+- `frag_move_bra_4`: Short code fragment that copies 860 to the memory at a2, then jumps to another point in the code.
+- `frag_move_bra_5`: Short code fragment that copies 882 to the memory at a2, then jumps to another point in the code.
+- `frag_move_bra_6`: Short code fragment that copies 904 to the memory at a2, then jumps to another point in the code.
+- `frag_move_bra_7`: Short code fragment that copies 926 to the memory at a2, then jumps to another point in the code.
+- `frag_move_bra_8`: Short code fragment that copies 948 to the memory at a2, then jumps to another point in the code.
+- `report_disk_errors_3`: Updates error status flags and calls different error reporting routines based on a condition, then performs a delay before returning.
 - `process_io_and_status`: Calls a routine and checks the result; if the result is zero, it calls another routine with a pointer from a structure and a value from a table.
 - `check_signal_status`: Calls another routine with two parameters, checks if the 12th bit of the result is set, and if so, calls another routine with a global variable; otherwise, it returns the bit status.
 - `process_message_queue`: Checks a global variable and either enters a loop to process messages or extracts data from a structure pointed to by a global variable, then returns a value based on the contents of that structure.
@@ -247,8 +263,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `perform_io_operation`: Calls another routine with four parameters, then calls another routine and returns whether its result is zero.
 - `compare_and_io`: Performs an I/O operation, calls another routine to update a structure, and returns whether a parameter matches a value stored in a global variable.
 - `allocate_message_entry_2`: Attempts to find a specific task and allocate a signal message buffer; if successful, it populates the buffer with a provided integer, a byte, a constant value of 4, a zero, and a task identifier, then stores a value from another routine at offset 16 of the buffer before dispatching the message.
-- `delete_port_structure`: If a value at offset 10 of the passed structure is non-zero, it calls itself recursively; otherwise, it sets a byte at offset 8 to 255, sets a 32-bit integer at offset 20 to negative one, calls a routine to free a signal, and calls a routine to free the memory block.
-- `create_ext_io_request`: If the first argument is non-zero, it calls a routine to allocate memory with a specific constant, then populates the resulting structure by storing the first argument at offset 14, the second argument at offset 18, the second argument as a 16-bit value at offset 18, and the constant 5 at offset 8.
+- `delete_port_2`: Removes the port from a global list if a specific field is non-zero, sets status fields to indicate deletion, frees the associated signal bit, and releases the memory block.
+- `create_ext_io_2`: The routine allocates memory for an I/O request structure when the first argument is non-zero, initializes specific fields with constants and arguments, and returns the pointer to the block or zero.
 - `delete_ext_io_2`: If the provided pointer is not zero, it sets the byte at offset 8 to 255, sets the 32-bit words at offsets 20 and 24 to an address, and calls a routine to free the memory block using the 16-bit size stored at offset 18.
 - `call_alert`: Library stub: loads its arguments and the exec library base, calls Alert and returns its result to the caller.
 - `call_alloc_mem_2`: Library stub: loads its arguments and the exec library base, calls AllocMem and returns its result to the caller.
@@ -278,7 +294,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `convert_char_to_uppercase`: Returns the character with lowercase ASCII letters converted to uppercase by subtracting 32.
 - `compare_strings_case_insensitive_2`: Compares two null-terminated strings by converting characters to uppercase and returns 1 if they match, otherwise it returns 0.
 - `terminate_colon_string`: Searches for the end of a null-terminated string and, if the last non-null character is a colon, replaces it with a null terminator.
-- `invoke_and_checksum_stack_buffer`: Invokes a function pointer stored in a global variable and computes a rolling checksum over a stack buffer until a null terminator is found.
+- `frag_movea_bra`: Short code fragment that copies the memory at an offset from a7 to a0, then jumps to another point in the code.
+- `scan_and_modify_string`: Scans a string for a colon character, adds one at the current position if not found, and null-terminates the string.
+- `call_global_and_checksum_buffer_2`: Invokes a function pointer stored in a global variable, then computes a rolling checksum over a stack buffer until a null terminator is found.
 - `store_byte_and_increment_2`: Stores a byte from register d0 to the memory location pointed to by a3 and increments a3.
 - `modular_inverse_32bit`: Performs a 32-bit modular reduction or a 16-bit modulo operation depending on the size of an input value, using repeated doubling and subtraction, and returns a combined 32-bit result.
 - `multiply_32_bit_integers_2`: The library code computes the 32-bit product of two 32-bit registers using 16-bit partial products.
@@ -295,8 +313,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_library_vector_204_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 204 of that base, returning its result to the caller.
 - `call_library_vector_240_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 240 of that base, returning its result to the caller.
 - `call_library_vector_276`: Library stub: loads a library base from a global variable and calls the library function at offset minus 276 of that base, returning its result to the caller.
-- `call_global_library_function_via_offset`: Calls a function through a pointer located at an offset of 348 from a library base address stored in a global variable and returns.
-- `read_byte_or_fail`: Calls a routine through a global pointer requesting one byte into a 4-byte stack buffer; if the call returns 1, it returns the buffer's first byte sign-extended to an int, otherwise it returns -1.
+- `call_global_library_function_2`: Calls one library function through a library base read from a global variable at a fixed offset, passing no arguments, and returns.
+- `execute_with_status_check_2`: Calls a routine via a global pointer and returns either a byte from a stack-allocated buffer or a negative error code if the call fails or returns a non-success status.
 - `call_library_vector_108`: Library stub: loads a library base from a global variable and calls the library function at offset minus 108 of that base, returning its result to the caller.
 - `setup_pointer_chain_2`: Stores the address of its pointer argument into the memory location pointed to by the argument, adds four to that stored value, clears the next word in the pointed-to block, and stores the original pointer value into the following word.
 - `call_library_vector_60_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 60 of that base, returning its result to the caller.
@@ -315,11 +333,47 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Ram-Handler
 
 - `execute_jump_table`: Sets d0 to 12, saves registers, calls a routine using a pointer from a6 at a negative offset, restores registers, and performs an indirect jump using a6.
+- `initialize_memory_table`: Initializes memory table entries by clearing data blocks and setting specific values at calculated offsets, then performs conditional operations based on indexed table lookups before returning.
+- `update_memory_table_2`: Reads a value from a table using an index from a structure, then performs conditional operations based on that value before updating another table.
+- `update_memory_table`: Reads a value from a table using an index from a structure, then performs conditional operations based on that value before updating another.
+- `update_global_variable`: Reads a value from a structure, uses it as an index to access a table, and updates a global variable with the result.
+- `update_global_variable_2`: Reads a value from a structure, uses it as an index to access a table, updates a global variable with the result, and performs conditional operations based on the table entry.
+- `frag_moveq_move_movea_jsr_bra`: Short code fragment that loads 0 into d3, then copies the memory at an offset from a1 to d2, then copies the memory at an offset from a1 to d1, then copies 216 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to another point in the code.
+- `update_global_variable_3`: Reads a value from a table using an index from a structure, updates a global variable with that value, and performs conditional operations based on the read value.
+- `update_global_variable_4`: Reads a value from a structure, uses it as an index to access a table, and performs conditional operations based on the table entry before updating a global variable.
+- `load_and_process_data`: Loads data from a table using an index from a structure, processes the data based on its value, and performs conditional operations including calls to another routine and updates to global variables.
+- `load_and_process_data_2`: Loads data from a table using an index from a structure, processes the loaded value based on its range, and stores the result back to the structure.
+- `frag_move_moveq_movea_jsr_bra`: Short code fragment that copies the memory at an offset from a2 to d3, then loads 0 into d2, then copies the memory at an offset from a1 to d1, then copies 220 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to another point in the code.
+- `update_global_variable_5`: Reads a value from a structure, uses it as an index to determine actions, updates a global variable with a computed value, and performs conditional subroutine calls based on the index.
+- `process_unit_action`: Reads a unit type value from a structure, uses it as an index to dispatch through a table of actions, and performs corresponding operations based on the unit type.
+- `update_unit_state`: Reads a unit type value from a structure, uses it as an index to access a table of function pointers, and calls the corresponding routine based on the unit type.
+- `load_and_process_data_3`: Loads data from a table using an index from a structure, processes the data based on its value through a series of conditional jumps, and updates values in the structure before branching to another routine.
+- `load_and_process_data_4`: Loads data from a table using an index from a structure, processes the loaded value through a global function pointer, and updates multiple fields in the structure based on the processed value.
+- `update_unit_state_2`: Reads a unit type value from a structure, uses it as an index to access a table of function pointers, and calls the corresponding routine based on the unit type.
+- `update_global_variable_6`: Reads a value from a table using a shifted index from a structure, updates a global variable with that value, and performs conditional operations based on the read value before jumping to another routine.
+- `load_and_process`: Loads a value from a global variable, uses it as an index to access a table, stores the result in another global variable, and then branches based on whether the loaded value is zero.
+- `load_global_data`: Loads data from a global structure into registers and performs conditional operations based on the loaded value, updating other global variables accordingly.
+- `update_game_state`: Reads a value from a table using an index from a structure, then performs conditional operations based on that value before updating another structure field.
+- `initialize_ram`: Initializes RAM locations based on a lookup table value, performing different operations depending on the value read from memory.
+- `update_global_variable_7`: Reads a value from a table using an index from a global structure, writes the value to another global variable, and then calls a routine based on the read value.
+- `process_unit_action_2`: Reads a unit type from a structure, performs conditional operations based on the type, and calls a handler routine multiple times depending on the value.
+- `frag_move_lea_jsr_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then copies 216 to d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then jumps to another point in the code.
+- `frag_moveq_move_movea_jsr_bra_2`: Short code fragment that loads 0 into d3, then loads 255 into d2, then copies the memory at an offset from a1 to d1, then copies 216 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to another point in the code.
+- `frag_move_moveq_movea_jsr_bra_2`: Short code fragment that copies 209 to d3, then loads 0 into d2, then copies the memory at an offset from a1 to d1, then copies 216 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to another point in the code.
+- `process_memory_operations`: Reads a value from a table using an index from a structure, then performs conditional operations based on that value before updating another global variable.
+- `process_value_branch`: Reads a value from a structure, compares it against constants 17 through 23, and branches to different handlers based on the comparison results.
+- `process_unit_type`: Reads a unit type value from a structure and dispatches execution to different handlers based on the type.
+- `process_unit_actions`: Reads a unit type value from a structure, uses it as an index to dispatch through a table of actions, and performs corresponding operations.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
 
 ### serial.device
 
 - `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `initialize_serial_hardware_3`: Configures serial hardware registers including interrupt control and port directions, updates global counters and status bytes, and sets up the serial communication interface.
+- `initialize_serial_hardware_2`: Configures serial hardware registers including interrupt control and port directions, updates global counters and status bytes, and sets up serial communication parameters.
 - `reinit_serial_buffer_fields`: Calls a routine via a pointer in a6 if a1 is non-zero, then updates several fields in a structure at a6 with a value from d2, including setting half-size and quarter-size values.
+- `initialize_serial_hardware`: Clears three longwords in a structure, sets the interrupt enable register, modifies CIA port bits, calls two library vectors, calls another routine, clears a bit in a structure, calls another routine, and calls a library function if a bit is set in a structure.
+- `initialize_serial_state`: Sets a byte to 5 at offset 8 of a structure, updates a word at offset 28 of the same structure, clears a byte at offset 31, and then jumps to a function pointer based on the word value.
 - `check_flag_and_call_handler`: The routine tests a byte at an offset from a pointer in A1 against a mask and, if the test passes, calls a handler routine obtained from a table via A6.
 - `set_flag_and_branch`: Stores the byte 253 at offset 31 of a structure in a1 and branches to another location.
 - `toggle_interrupt_enable_2`: Writes 2049 to the INTENA register, calls another routine, and then writes 22401 to the INTENA register.
@@ -330,7 +384,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `unlink_second_queue_request`: If a bit is set in a byte at offset 30 of a structure in a1, it unlinks that structure from a list, decrements a counter in a6, and calls a routine via a pointer in a6 if a bit is not set.
 - `call_library_vector_480`: Library stub: loads a library base from a global variable and calls the library function at offset minus 480 of that base, returning its result to the caller.
 - `set_status_bit_3`: Clears register d0, checks a word at offset 32 of a structure in a6, and if non-zero, sets bit 6 of a byte at offset 472 of the structure in a6 before returning; otherwise it returns.
-- `invoke_library_vectors_then_unlink`: Calls several routines via pointers in a6 and a structure in a6, copies a longword from a structure in a6, and unlinks a block from a list by updating pointers.
+- `invoke_vectors_then_unlink`: Calls several routines via pointers in a6 and a structure, copies a longword from a field at offset 426 of a6 as the return value, then unlinks a block from a doubly linked list by updating the surrounding pointers.
 - `insert_node_into_linked_list`: Inserts a new structure into a doubly linked list by updating pointers and increments a counter in a structure, then calls a handler routine.
 - `update_serial_buffer_status`: Iterates through a linked list of data structures to process bytes, updating counters and status flags within a structure pointed to by a6, and calls process_serial_data_buffer_loop.
 - `process_serial_data_buffer_loop`: Iterates through a linked list of data structures to process bytes, updating counters and status flags within a structure pointed to by a6.
@@ -412,6 +466,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_move`: Small routine of 1 instruction that copies 144 to d0.
 - `call_library_vector_18`: Library stub: loads a library base from a global variable and calls the library function at offset minus 18 of that base, returning its result to the caller.
 - `process_status_byte`: Writes the byte 253 to offset 31 of a structure in a1 and then calls another routine if a specific bit pattern is not met in a byte at offset 30 of the structure in a1; it also modifies a global variable and a byte at offset 76 of a structure in a6 based on the values in a1 and a6.
+- `frag_move_bsr_cmpa_bne_clr_bra`: Short code fragment that copies 16 to d0, then calls call_library_vector_18, then compares a1 with the memory at an offset from a6, then branches if the last result was not zero, then clears the memory at an offset from a6, then jumps to another point in the code.
+- `remove_request_from_list_and_signal`: Unlinks the request at a1 from its list, decrements the port counter, updates status bits, calls the library abort vector and a cleanup subroutine, then returns.
+- `frag_move_tst_beq_bset_rts`: Short code fragment that copies 0 to d0, then tests the memory at an offset from a6, then branches if the last result was zero, then sets bit 0 of the memory at an offset from a6, then returns.
+- `unlink_and_cleanup_request`: Calls three library routines to perform cleanup operations, unlinks a structure from a list by updating pointers, and returns a value from the structure.
 - `check_long_word`: Tests a long word at offset 36 of a structure in a1; if it is non-zero, it branches to another routine, otherwise it clears a long word at offset 32 of the structure in a1 and branches to another routine.
 - `update_device_status_2`: Clears bit 1 of a byte at offset 30 of a structure in a1, then checks a bit in a global variable to either insert a structure into a linked list and increment a counter at offset 70 of a6, or modify bits in a byte at offset 30 of a1 and update several fields in a6 based on values in a1.
 - `update_device_status`: Sets several fields in a structure, modifies a global variable, and performs bitwise operations on memory values.
@@ -429,6 +487,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_global_and_field`: Manipulates bits within a global variable and updates a byte in a structure using a library function call.
 - `set_status_byte_2`: Tests bit 2 of a byte at offset 76 of a structure in a6; if it is clear, it sets a byte at offset 31 of a structure in a1 to 1 and branches to another routine.
 - `copy_structure_fields`: Copies a byte from one structure to another and, if a specific bit is set, copies two long words as well.
+- `setup_parallel_device`: Initializes parallel device structures by setting up pointers and calling several library functions, then configures callback handlers and device queue processing routines before returning.
+- `frag_clr_bra`: Short code fragment that clears d0, then jumps to another point in the code.
 
 ### clipboard.device
 
@@ -570,6 +630,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_printer_buffers`: Calls a library function three times, and if all return non-zero, calls another library function, fills a buffer starting at offset 406 of a structure in d0 with the value 45019 in a loop, and then calls two more library functions and sets a global variable to zero.
 - `call_library_functions_repeatedly`: Calls a function pointer retrieved from a global variable three times, then calls another function pointer from a global variable once.
 - `execute_status_updates`: Calls three different routines in sequence and then returns.
+- `process_printer_callback`: Checks a word value at offset 32 of a structure, executes a callback if the value is zero, and performs several library calls to set up printer device operations before returning.
+- `frag_bset_moveq_rts`: Short code fragment that sets bit 7 of the memory at an offset from a6, then loads 0 into d0, then returns.
+- `initialize_printer`: Initializes printer device by incrementing a counter at offset 32 of a structure, and if the counter reaches one, it processes string table data and updates a global variable at offset 24 of the structure.
+- `copy_and_process_data`: Copies 40 words from one location to another within a structure, then calls a library function to process the data, and clears bit 7 of a byte at offset 2486 if successful.
+- `frag_lea_move_movea_jsr_bra`: Short code fragment that loads the address of the memory at an offset from a6 into a1, then copies a6 to the stack, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a6, then jumps to another point in the code.
+- `frag_move_movea_jsr_moveq_subq_bra`: Short code fragment that copies a6 to the stack, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a6, then loads 255 into d0, then copies d0 to the memory at an offset from a3, then subtracts 1 from the memory at an offset from a6, then jumps to another point in the code.
 - `execute_short_branch_alternative`: Loads the value 253 into d0 and calls another routine before returning.
 - `set_status_bit_2`: Sets bit 0 of a byte at offset 61 of a structure in a6.
 - `clear_status_bit`: Clears bit 0 of a byte at offset 61 of a structure in a6.
@@ -668,7 +734,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_and_set_d1`: Compares the byte in register d1 to 255; if it is not 255, it branches to another routine, otherwise it sets register d1 to 255 and branches to another routine.
 - `copy_string_data`: Copies bytes from a source pointer to a destination pointer in a loop, checking for a null terminator or a specific byte value, and handles special character cases by writing a byte from a pointer to the destination.
 - `execute_jump_table_2`: Saves d2 to the stack, loads a 32-bit value into d2, compares d2 to 7, and if d2 is 7 or greater, adds d2 to d1 and jumps to an address from a table using d1 as an index.
-- `tiny_move_move_rts`: Small routine of 3 instructions that copies d2 to d0, then copies (a7)+ to d2, then returns.
 - `validate_and_prepare_print_buffer`: Extracts dimensions and pointer data from a structure, calculates buffer width and height by subtracting bounds, and validates that the requested print area fits within the available buffer.
 - `calculate_clamped_buffer_dimensions`: Calculates the width and height of a buffer by subtracting minimum bounds from maximum bounds stored in a structure, then validates these dimensions against a set of required minimums and clamps the resulting values.
 - `calculate_and_clamp_buffer_dimensions`: Calculates the width and height of a buffer from a structure, validates these dimensions against minimum required bounds, and clamps the resulting values using minimums retrieved from another structure.
@@ -752,16 +817,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compare_table_or_value`: If a global variable is zero, it compares a byte from a table using indices derived from two parameters; otherwise, it compares a signed byte with a value derived from subtracting a global variable from 15.
 - `compare_table_value`: Performs a comparison between a byte retrieved from a table using bitwise-derived indices and a provided byte.
 - `negate_boolean_results`: Calls two different routines and returns the negation of the first return value based on the status of a second return value.
-- `process_large_value_with_rotation`: If a parameter is greater than 65535, it performs a loop that rotates bits and subtracts the parameter from a 32-bit value, otherwise it performs a division-based calculation.
-- `rotate_32bit_value_2`: The library code rotates a 32-bit value left by one bit per iteration for sixteen iterations, using a carry flag to move bits between the high and low halves.
-- `multiply_32_bit_integers_7`: Computes the 32-bit product of two 32-bit values using 16-bit partial products and returns the result.
-- `forward_call_to_helper_2`: Calls one helper and returns, with no other work.
-- `call_helper_and_return_d1`: Moves the value from register d0 to d1, calls a helper routine, and returns the resulting value from d1.
-- `negate_result_on_flag_4`: Calls process_large_value_with_rotation and negates the returned value if the helper leaves a non-zero result in an address register.
-- `call_and_negate_on_flag_3`: Calls a routine and returns its first result, or the negation of that result if the second result in an address register is nonzero.
-- `call_read_pixel`: Library stub: loads its arguments and the graphics library base, calls ReadPixel and returns its result to the caller.
-- `call_get_r_g_b4`: Library stub: loads its arguments and the graphics library base, calls GetRGB4 and returns its result to the caller.
-- `call_get_prefs`: Library stub: loads its arguments and the intuition library base, calls GetPrefs and returns its result to the caller.
 - `process_pointer_chain`: Calls setup_pointer_chain with a pointer argument, then calls fetch_table_entry_and_branch and branch_to_offset_3.
 - `fetch_table_entry_and_branch`: Shifts the value in d0 left by two bits, loads a pointer from a table at offset 14 using the result in a2, and then moves that pointer to d4 before branching.
 - `branch_to_offset_3`: Performs a short branch to a location within another routine.
@@ -772,6 +827,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_callback_and_recurse`: Checks a global value, calls a function pointer from a table, and then calls itself with a value from a pointer.
 - `compare_case_insensitive_chars`: Adjusts two input bytes by subtracting 32 if they fall within a specific range and returns whether they are equal.
 - `return_constant_5`: Returns the constant an address in d0 to the caller without any other effect.
+- `process_large_value_with_rotation`: If a parameter is greater than 65535, it performs a loop that rotates bits and subtracts the parameter from a 32-bit value, otherwise it performs a division-based calculation.
+- `rotate_32bit_value_2`: The library code rotates a 32-bit value left by one bit per iteration for sixteen iterations, using a carry flag to move bits between the high and low halves.
+- `multiply_32_bit_integers_7`: Computes the 32-bit product of two 32-bit values using 16-bit partial products and returns the result.
+- `forward_call_to_helper_2`: Calls one helper and returns, with no other work.
+- `call_helper_and_return_d1`: Moves the value from register d0 to d1, calls a helper routine, and returns the resulting value from d1.
+- `negate_result_on_flag_4`: Calls process_large_value_with_rotation and negates the returned value if the helper leaves a non-zero result in an address register.
+- `call_and_negate_on_flag_3`: Calls a routine and returns its first result, or the negation of that result if the second result in an address register is nonzero.
+- `call_read_pixel`: Library stub: loads its arguments and the graphics library base, calls ReadPixel and returns its result to the caller.
+- `call_get_r_g_b4`: Library stub: loads its arguments and the graphics library base, calls GetRGB4 and returns its result to the caller.
+- `call_get_prefs`: Library stub: loads its arguments and the intuition library base, calls GetPrefs and returns its result to the caller.
 - `call_lock`: Library stub: loads its arguments and the dos library base, calls Lock and returns its result to the caller.
 - `call_un_lock_3`: Library stub: loads its arguments and the dos library base, calls UnLock and returns its result to the caller.
 - `call_current_dir`: Library stub: loads its arguments and the dos library base, calls CurrentDir and returns its result to the caller.
@@ -833,7 +898,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_speech_data`: Sets several fields in a structure, calls two routines via pointers, and if a table lookup returns a non-zero value, enters a nested loop to copy words from a table into a buffer.
 - `call_library_with_calculated_value`: Calculates a value by multiplying a doubled byte from offset 68 of a structure in a2 by 68, then calls a library function using a pointer at offset minus 198 of a6 with a constant in d1, and if the result is zero, sets d0 to negative 2 before branching to another routine.
 - `copy_word_table_to_buffer`: The routine stores a pointer in a global variable and copies 34 words from a table in a global variable to a buffer pointed to by an argument, writing each word twice per iteration, repeating for a count derived from a byte in a global variable.
-- `perform_bit_tests`: The routine performs several bitwise operations and bit tests on registers.
+- `frag_btst_andi`: Short code fragment that tests bit d0 of d2 (2 times in a row), then masks d3 with 2, then masks d3 with 3, then tests bit d1 of d4.
 - `handle_io_and_free_resources`: Writes a byte and a word to a global variable, calls a routine via a global variable, conditionally calls two other routines via the same global variable, clears a word in the global variable and returns a combined value.
 - `test_and_return`: Tests a 16-bit word at an offset of 78 from a5, and if it is not greater than zero, sets d3 to zero and returns.
 - `parse_narrator_command_string`: Iterates through a string in a0 to decode command characters by looking up values in a table, updating several buffers at offsets 232, 744, and 1256 of a structure pointed to by a5, and managing a local index and counter.
@@ -994,7 +1059,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `scale_audio_samples`: Adds 64 to a 16-bit value in d2, performs an arithmetic shift right by 7, and then adds and subtracts this result from bytes at offsets d0 in structures pointed to by a6 and a3 respectively, looping until d0 reaches zero.
 - `branch_to_next_routine`: Performs a short branch to another location.
 - `copy_and_adjust_bytes_with_feedback`: Copies bytes between buffers, updates a feedback value by multiplying it with a table entry and shifting, subtracts the feedback from a byte, and writes adjusted bytes to two output areas.
-- `check_narrator_flag_and_dispatch`: Calls another routine eleven times and then checks if a byte at an offset of 219 from a pointer in a5 is non-zero; if it is, it calls another routine before returning.
+- `execute_multiple_subroutines_2`: Clears all eight data registers, then performs a series of calls to other routines using pointers derived from an offset of 40 in a structure in a5 and an offset of 40 in a6, finally calling another routine if a byte at offset 219 of the structure in a5 is non-zero.
 - `call_subroutines_with_offsets`: Loads a pointer from an offset of 40 in a structure, then calls another routine three times using offsets of 3, 4, and 5 added to that pointer.
 - `interpolate_and_store_bytes`: Reads two bytes from a buffer, computes a scaled difference based on an index, accumulates the result, and stores successive byte results into the buffer at regular intervals.
 - `check_byte_sentinel`: Increments d1 by 8, loads a byte from the table at a0 plus the new d1 offset into d6, and returns if d6 is 255; otherwise it branches to another location.
@@ -1056,7 +1121,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_constant_8`: Returns the constant an address in d0 to the caller without any other effect.
 - `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `call_function_triplet`: Loads a parameter into a global variable and attempts to call three consecutive function pointers from a table starting at that global variable, returning 0 if all calls succeed or a failure code otherwise.
-- `call_routine_thrice`: Calls another routine three times and returns.
 - `call_library_function_thrice`: Calls a function from a library three times using a pointer and an argument.
 - `return_constant_9`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_10`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1081,11 +1145,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_12`: Returns the constant an address in d0 to the caller without any other effect.
 - `execute_dual_calls_2`: Calls a routine using a pointer from a global variable, and if that returns non-zero, calls another routine using a pointer from a different global variable, then potentially calls a third routine using a pointer from the first global variable, and finally calls a routine at an offset of -414 from the first global variable if certain conditions are met.
-- `execute_dual_calls`: Saves a6 to the stack, calls another routine using a pointer from a table, restores a6, and repeats this process with a different pointer from a table before branching to an earlier instruction.
 - `execute_handler_triple`: Calls a routine at an offset from a pointer in a global variable three times, passing the value from a6 to the second and third calls.
 - `return_constant_13`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_14`: Returns the constant an address in d0 to the caller without any other effect.
 - `dispatch_pending_entry`: Checks a condition via a routine call, and if met, populates a structure with two parameters and executes several routines through a global base.
+- `call_library_vector_198_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 - `manage_buffer_state_machine`: Dispatches logic based on a parameter to perform various buffer operations including clearing memory, writing specific byte sequences, bitwise ORing data into a buffer, or updating global state variables.
 - `clear_d0_and_return`: Sets d0 to zero and returns.
 - `initialize_printer_state`: Saves registers to the stack, loads pointers from the stack into a2, a3, and a4, clears d4, d5, and d1, sets d3 to 3, and branches to another routine if the word at the address in a2 is 1.
@@ -1105,14 +1170,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_to_previous_instruction`: This routine performs a short relative branch to an earlier instruction in the calling code.
 - `update_status_values`: Compares a word at a pointer in a2 against several constants to write specific bytes to a stack location or a structure, or calls write_status_byte if the word is zero.
 - `write_status_byte`: Checks if a word at the address in a2 is zero, and if so, writes the byte 253 to offset 680 of a structure pointed to by the value in d1.
-- `call_library_vector_198_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_210_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 
 ### Diablo_630
 
 - `return_constant_15`: Returns the constant an address in d0 to the caller without any other effect.
 - `validate_and_release_library_handles`: Attempts to call three consecutive functions via offsets from a pointer stored in a global variable, and if any call returns a non-zero value, it executes a cleanup routine using an offset from that same global variable to release the handles.
-- `execute_dual_calls_4`: Calls a routine using a pointer from a global variable, restores a6 from the stack, calls a second routine using a different pointer from a global variable, restores a6, and returns with d0 set to 255.
 - `execute_indirect_function_calls`: Fetches a function pointer from a global variable using an offset and calls that function three times, passing the value from register a6 as an argument to the second and third calls.
 - `return_constant_16`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_17`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1138,7 +1200,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_19`: Returns the constant an address in d0 to the caller without any other effect.
 - `execute_sequential_function_pointers`: Attempts to call three consecutive function pointers located at specific offsets within a structure pointed to by a global variable.
-- `execute_dual_function_pointers_2`: Loads two function pointers from a table and calls each sequentially, using the return value of the first to determine if the second is executed, then returns with negative one in the data register.
 - `execute_indirect_function_calls_2`: Fetches a function pointer from a global variable using an offset and calls that function three times in succession.
 - `return_constant_20`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_21`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1150,6 +1211,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `uldivt`: Moves the contents of register d0 into d1 and d1 into d2, calls POSDIV, and returns the value left in register d1 in register d0.
 - `lmodt`: Calls a routine to perform a division and returns the result, negating the value if the helper leaves a non-zero value in an address register.
 - `ldivt`: Calls POSDIV and returns the quotient in d1, or the negation of the quotient if the remainder in a0 is nonzero.
+- `_AllocMem`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `_FreeMem`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 - `dispatch_via_table`: Saves registers to the stack, retrieves a byte from the stack, compares it to 4, and if it is greater than 4, performs a calculation and jumps to an address from a table using the result.
 - `clear_d0_and_restore_registers_alt`: Clears register d0 and restores d2 through d5 and a2 through a4 from the stack before returning.
 - `initialize_printer_command_buffer`: Loads a pointer from the stack into a1, retrieves a destination address from the stack into d2, and sets a pointer in a4 to zero.
@@ -1178,22 +1241,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_and_update_byte`: Checks if a word at a pointer in a1 is 12; if so, it examines a byte at a pointer from the stack to determine whether to write 30, 37, or 21 to that location, otherwise it branches to another routine.
 - `store_three_bytes`: Stores three bytes into a memory location starting at an address formed by the sum of two registers.
 - `clear_d0_and_restore_registers`: Clears register d0 and restores d2 through d4 and a2 through a4 from the stack before returning.
-- `_AllocMem`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `_FreeMem`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 
 ### Diablo_C-150
 
 - `return_constant_22`: Returns the constant an address in d0 to the caller without any other effect.
 - `execute_triple_pointer_calls`: Saves a6 to the stack, calls a routine using a pointer from a global variable at an offset, and if the result is nonzero, repeats this with two more calls using the same global variable and offset, finally calling another routine at an offset from the global variable if certain conditions are met.
-- `execute_dual_function_pointers_3`: Loads two function pointers from a table and calls them sequentially, using the return value of the first call to determine whether to execute the second, then returns with negative one in d0.
 - `call_indirect_triple`: Calls a function through a pointer located at a specific offset from a global variable three times consecutively.
 - `return_constant_23`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_24`: Returns the constant an address in d0 to the caller without any other effect.
 - `dispatch_pending_entry_3`: Checks a condition via a routine call; if the result is zero, it populates a structure with two parameters and a byte, then executes three routines through a global base and one routine through a pointer stored within that structure.
 - `divide_32_bit_integers`: Performs a 32-bit division of a value in d1 by a value in d2, returning the quotient and remainder.
-- `rotate_32bit_value_with_threshold`: Rotates a 32-bit value left by one bit for sixteen iterations using the carry flag to transfer bits between the high and low halves, subtracting a threshold from the high half if the value meets or exceeds it.
+- `rotate_32bit_value_6`: The library code rotates a 32-bit value left by one bit per iteration for sixteen iterations, using a carry flag to move bits between the high and low halves.
 - `multiply_32_bit_integers_3`: Computes the 32-bit product of two 32-bit integers by summing the products of their 16-bit components and returns the result.
+- `forward_call_to_helper_4`: Calls one helper and returns, with no other work.
+- `call_helper_return_register_value_3`: Calls a helper and returns the value the helper leaves in a data register.
+- `negate_result_on_flag_6`: Normalizes signs of two input values, calls a division routine, and negates the result if the returned value in the address register is non-zero before returning.
 - `call_and_negate_on_flag`: Calls a helper, then returns its first result, or the negation of that result when the second result left in an address register is nonzero.
+- `call_library_vector_198_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 - `dispatch_via_table_2`: Saves registers to the stack, loads three values from the stack, and uses a byte from the stack as an index into a jump table to perform a jump to another routine.
 - `clear_d0_and_restore_registers_2`: Sets register d0 to zero and restores several data and address registers from the stack before returning.
 - `handle_printer_command`: Processes commands based on a value in a pointer; it can initialize a structure, convert a numeric value to ASCII characters in a buffer, or write escape sequences and characters to a destination buffer based on a state value.
@@ -1201,8 +1266,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_memory_from_stack`: If a word at a pointer in a3 is twelve, it performs calculations using a byte from the stack and a global variable to write three bytes to a memory location, then calls another routine to write a fourth byte from a table; otherwise, if the word is zero, it writes the byte 253 to offset 688 of a structure in a4.
 - `update_stack_and_memory`: Calculates a value using a byte from the stack and a global variable, writes three bytes to a memory location starting at the sum of d3 and d4, calls another routine, and writes a byte from a global table to the next memory location.
 - `write_byte_to_offset`: Tests a 16-bit value at a pointer in a3; if it is zero, it writes the byte 253 to offset 2720 of a structure pointed to by a4.
-- `call_library_vector_198_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_210_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 
 ### generic
 
@@ -1215,7 +1278,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_28`: Returns the constant an address in d0 to the caller without any other effect.
 - `execute_dual_calls_5_2`: Calls another routine and, if the result is non-zero, calls it again twice more, potentially calling a third routine if those calls return non-zero.
-- `execute_dual_calls_5`: Loads a pointer from a global variable into a1, calls a routine using a pointer from a table, loads another pointer into a1, and calls a second routine using a pointer from the same table, then sets d0 to negative 1 and branches.
 - `execute_triple_library_call`: Calls a library function at a specific offset from a global base three times, passing the value from a6 to the second and third calls.
 - `return_constant_29`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_30`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1241,7 +1303,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_32`: Returns the constant an address in d0 to the caller without any other effect.
 - `validate_and_execute_callback_chain`: Attempts to call three consecutive function pointers located at specific offsets within a structure pointed to by a global variable, returning a failure code if any call returns zero, otherwise it calls a cleanup routine at a different offset within the same structure before returning.
-- `execute_dual_function_pointers_4`: Loads a pointer from a global variable into a1, then performs two consecutive calls to routines located at offsets from pointers retrieved from a table.
 - `execute_indirect_function_pointer`: Fetches a function pointer from a global variable using an offset and calls that function three times consecutively.
 - `return_constant_33`: Returns the constant an address in d0 to the caller without any other effect.
 - `dispatch_pending_entry_4`: Checks a condition via a routine call; if the result is zero, it populates a structure with two parameters and a byte value, then executes three routines through a global base and one routine through a pointer stored within that structure.
@@ -1268,14 +1329,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `convert_value_to_ascii`: Converts a numeric value into a sequence of ASCII characters and writes them to a destination pointed to by the sum of a2 and a3.
 - `modify_byte_and_pointer`: Compares a byte in d0 to 99; if it is greater than 99, it writes 49 to a byte at a location calculated from a2 and d4, decrements d3, and branches.
 - `convert_to_ascii_sequence`: Writes the byte 48 to a memory location, checks if a byte in d0 is less than 10; if so, it writes 48 to the next memory location, otherwise it writes the result of dividing d0 by 10 plus 48 to the next memory location, calls another routine, and writes the returned byte plus 48 to the following memory location.
-- `convert_to_ascii`: Writes the byte 48 to a memory location, calls another routine, and then writes the returned byte incremented by 48 to the next memory location.
+- `convert_digit_to_ascii_2`: Writes the character zero to a memory location pointed to by two registers, calls another routine, and then writes the returned byte incremented by 48 to the subsequent memory location.
 - `call_two_subroutines`: Calls a routine at an offset in a global variable with two parameters, then calls another routine at a different offset in the same global variable.
 - `perform_32bit_division_and_modulo`: Performs division and modulo operations on a 32-bit value using a 16-bit divisor, returning the quotient and remainder as a 32-bit result.
-- `rotate_and_threshold_32bit`: Rotates a 32-bit value left by one bit for sixteen iterations using the carry flag to transfer bits between the high and low halves.
-- `multiply_two_32bit_integers`: Computes the 32-bit product of two 32-bit integers by summing the partial products of their 16-bit components and returns the result.
+- `rotate_32bit_value_7`: The library code rotates a 32-bit value left by one bit per iteration for sixteen iterations, using a carry flag to move bits between the high and low halves.
+- `multiply_32_bit_integers_8`: The library code computes the 32-bit product of two 32-bit registers using 16-bit partial products.
+- `frag_move_bsr_rts_2`: Short code fragment that copies d2 to the stack, then copies d1 to d2, then copies d0 to d1, then calls another routine, then copies the top of the stack to d2, then returns.
+- `frag_move_bsr_rts_3`: Short code fragment that copies d2 to the stack, then copies d1 to d2, then copies d0 to d1, then calls another routine, then copies d1 to d0, then copies the top of the stack to d2, then returns.
 - `negate_result_on_flag`: Calls another routine and negates the returned integer if the low word of the returned value is nonzero.
-- `dispatch_via_table_from_stack`: Restores registers from the stack, reads three values from the stack, and performs a jump to an address retrieved from a table using a value from the stack as an index.
-- `clear_registers_and_return`: Clears d0 and restores registers d2 through d4 from the stack before returning.
+- `call_and_negate_on_flag_4`: Calls a helper, then returns its first result, or the negation of that result when the second result left in an address register is nonzero.
 - `call_library_vector_198_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
 - `call_library_vector_210_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 - `save_registers_and_compare_word`: Saves registers a2 and a3 to the stack, loads a word from the stack into d0, and compares it to 768, branching based on whether it is less than or greater than 768.
@@ -1286,16 +1348,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_structure_values_and_constant`: Writes the values 800, 1060, 100, and 49 to various offsets within a structure pointed to by a1 and a0, then branches to another routine.
 - `set_structure_values_and_byte`: Writes the values 1168, 1590, 150, and 49 to various offsets within a structure pointed to by a1 and a0, writes the byte 53 to the address in a2, and branches to another routine.
 - `initialize_structure_values`: Writes several 16-bit and 32-bit values into a structure pointed to by a1, sets a global variable to 33, and writes 30 to two memory locations.
+- `dispatch_via_table_from_stack`: Restores registers from the stack, reads three values from the stack, and performs a jump to an address retrieved from a table using a value from the stack as an index.
+- `clear_registers_and_return`: Clears d0 and restores registers d2 through d4 from the stack before returning.
 
 ### Okidata_292
 
 - `return_constant_34`: Returns the constant an address in d0 to the caller without any other effect.
 - `validate_and_execute_library_calls`: Attempts to call three consecutive functions via offsets from a pointer stored in a global variable, returning a failure code if any call returns zero, otherwise it calls a cleanup routine using an offset from the global variable and returns.
-- `execute_dual_function_pointers_5`: Loads a pointer from a global variable into a1, then calls a routine located at an offset from a second global variable.
 - `call_routine_three_times`: Calls a routine at an offset in a global variable three times, passing the value from a6 as a parameter to the second and third calls.
 - `return_constant_35`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_36`: Returns the constant an address in d0 to the caller without any other effect.
-- `check_then_queue_request`: Calls a function through a global base pointer to test a condition; if the test returns zero, it stores a code of 9 and two 32-bit parameters into the global state block, clears a flag byte, and then invokes several library-style routines on a loaded object pointer.
+- `dispatch_pending_entry_8`: Calls a routine through a pointer at offset 104 of a global base and, if it returns nonzero, stores the two parameters at offsets 304 and 308 of that base, clears the byte at offset 302, then invokes several routines through pointers in the global library base and returns the initial result.
+- `call_library_vector_198_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 - `manage_printer_buffer_data`: Implements a state machine to manage a printer buffer by calculating offsets, clearing memory, and writing formatted escape sequences and data bytes to a buffer pointed to by a global structure.
 - `restore_registers_and_return`: Clears register d0 and restores several data and address registers from the stack before returning.
 - `setup_command_buffer`: Saves registers to the stack, loads pointers from the stack into a2 and a3, clears d3 and d6, sets d1 to 0 and d5 to 3, and branches to another routine if the word at the address in a2 is 1.
@@ -1317,14 +1382,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_and_modify_stack_values`: Checks if the word at a2 is 12, then compares values at an address retrieved from the stack to modify them or branch.
 - `write_three_bytes`: Writes the bytes 27 and 114 to two consecutive memory locations and then writes a byte from a global table to a third location.
 - `write_status_byte_2`: If the word at the address in a2 is zero, it writes the byte 253 to offset 2720 of the structure pointed to by the address in d1.
-- `call_library_vector_198_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_210_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 
 ### Okimate_20
 
 - `return_constant_37`: Returns the constant an address in d0 to the caller without any other effect.
 - `execute_dual_calls_3`: Saves a6 to the stack, calls another routine using a pointer from a table, restores a6, and repeats this process with a different pointer from the table.
-- `execute_dual_calls_6`: Calls a routine using a pointer from a global variable, and if that returns non-zero, calls another routine using a pointer from a different global variable.
 - `update_handler_pointer`: Calls a routine via a pointer in a global structure three times and then updates a global variable with its own address.
 - `set_global_function_pointer`: Compares a word at an offset of 100 from a pointer in a0 to 2; if it is 2, it branches, otherwise it loads the address of a label into a0 and writes it to a global variable at offset 54, then branches.
 - `set_function_pointer`: Stores the address of this routine into a global variable at offset 54 and returns zero.
@@ -1333,10 +1395,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_zero_and_restore`: Clears d0 and restores registers from the stack before returning.
 - `manage_printer_buffer_state_2`: Acts as a state machine that handles buffer allocation, byte-wise bitwise OR operations into a memory location, and zeroing out a memory range.
 - `clear_d0_and_restore_registers_3`: Sets register d0 to zero and restores several data and address registers from the stack before returning immediately.
+- `call_library_vector_198_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 - `divide_32_bit_integers_2`: Performs 32-bit integer division using a loop of sixteen iterations that rotates bits and subtracts a threshold, or performs a direct division if a condition is met, and calls a library function.
 - `rotate_32bit_value_4`: Rotates a 32-bit value left by one bit per iteration for sixteen iterations, using a carry flag to move bits between the high and low halves, and subtracts a threshold from the high half if the rotated value meets or exceeds it.
 - `multiply_32_bit_integers_4`: Computes the 32-bit product of two 32-bit registers using 16-bit partial products and combines the results.
 - `forward_call_to_helper_3`: Calls another routine and returns, with no other work.
+- `frag_move_bsr_rts_4`: Short code fragment that copies d2 to the stack, then copies d1 to d2, then copies d0 to d1, then calls another routine, then copies d1 to d0, then copies the top of the stack to d2, then returns.
+- `negate_result_on_flag_7`: Normalizes signs of two input values, calls a division routine, and negates the result if the returned value in the address register is non-zero before returning.
+- `call_and_negate_on_flag_6`: Calls a division routine and returns its first result, or the negation of that result when the second result left in an address register is nonzero.
 - `initialize_stack_and_compare`: Saves registers to the stack, loads values from the stack into a0, a3, and a2, clears d2, d5, and a4, sets d3 to 26 and d4 to 16, and compares a word at the address in a0 to 1, branching to another routine if not equal or otherwise branching to another location.
 - `populate_data_buffer_2`: Copies 15 bytes from a global table into a destination buffer using a loop, writes zero to two specific offsets in that buffer, and performs several conditional writes to the buffer based on values read from a structure.
 - `populate_data_buffer`: Writes a sequence of bytes to a buffer based on three conditional checks involving values at specific offsets of a structure, and includes a loop that writes the byte 13 multiple times.
@@ -1352,14 +1419,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `map_command_values_3`: Tests a byte at the address in a2; if it is not less than or equal to zero, it clears that byte and writes 28 to the address in a0 before branching to another routine.
 - `branch_to_routine`: Performs an unconditional branch to another routine.
 - `map_command_values`: Compares a byte at a pointer against several constants and writes specific byte or word values to a destination based on the match.
-- `call_library_vector_198_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_210_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 
 ### Diablo_Advantage_D25
 
 - `return_constant_39`: Returns the constant an address in d0 to the caller without any other effect.
 - `execute_triple_library_call_2`: Sets several values using a parameter and a global variable, then calls three routines at specific offsets from two different pointers, potentially calling a fourth routine if the previous calls return non-zero.
-- `execute_double_library_call`: Loads two pointers from a table, calls a routine at an offset from the first pointer, then calls a routine at an offset from the second pointer, and finally sets d0 to 255 before branching.
 - `call_library_function_thrice_2`: Calls a library function at a specific offset from a global base three times, passing a value from a6 to the second and third calls.
 - `return_constant_40`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_41`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1383,7 +1447,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_43`: Returns the constant an address in d0 to the caller without any other effect.
 - `verify_library_function_availability`: Attempts to call three specific functions at an offset of 552 from two different library base pointers stored in a global variable and a passed parameter.
-- `execute_triple_library_call_3`: Sets several values using a parameter and a global variable, then calls three routines at specific offsets from two different pointers.
 - `execute_indirect_function_calls_3`: Retrieves a function pointer from a global variable using a negative offset and calls it three times, passing the value from register a6 as an argument to the second and third calls.
 - `return_constant_44`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_45`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1410,11 +1473,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `return_constant_47`: Returns the constant an address in d0 to the caller without any other effect.
 - `execute_sequential_function_pointers_2`: Attempts to call three consecutive function pointers located at specific offsets within a structure pointed to by a global variable.
-- `execute_dual_pointers`: Saves a6 to the stack, loads a pointer from a global variable, calls a routine at an offset from that pointer, restores a6, loads a second pointer from a different global variable, calls a routine at an offset from that pointer, restores a6, and sets d0 to 255.
 - `execute_triple_callback`: Calls a routine at an offset from a pointer in a global variable, then calls that same routine twice more using the value in a6 as an argument.
 - `return_constant_48`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_49`: Returns the constant an address in d0 to the caller without any other effect.
-- `check_and_queue_print_job`: Calls a condition-check routine through a global base pointer and, if the check returns zero, stores a state code and two caller-supplied parameters into the global structure, clears a flag byte, and invokes several routines on a stored sub-object before returning the zero status.
+- `dispatch_pending_entry_9`: Calls a routine through a pointer at offset 104 of a global base and, if it returns nonzero, stores the two parameters at offsets 304 and 308 of that base, clears the byte at offset 302, then invokes several routines through pointers in the global library base and returns the initial result.
+- `call_library_vector_198_7`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210_7`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 - `format_epson_jx_80_print_buffer`: Constructs a print buffer by calculating offsets and writing escape sequences and data into a memory region.
 - `return_zero_and_restore_registers`: Clears the d0 register and restores d2 through d4 and a2 through a4 from the stack before returning.
 - `setup_and_compare_buffer`: Saves registers to the stack, loads values from the stack into a2, d1, and a3, clears d3, d6, and d2, sets d4 to 6 and d5 to 3, and compares a word at the address in a2 to 1, branching to another routine if not equal or otherwise branching to another location.
@@ -1437,18 +1501,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compare_and_modify_byte`: Compares a 16-bit word at a2 to 12, and if equal, checks a byte at a pointer stored at offset 60 of the stack; if that byte is 39, it writes 30 to that location, and if it is 37 and not less than or equal to 0, it branches to another routine.
 - `write_three_bytes_to_memory`: Writes the byte 27 to the address at in_D1 plus unaff_D3, the byte 114 to the next address, and a word from a global table to the following address.
 - `write_status_byte_if_zero_3`: Checks if a 16-bit word at the address in a2 is zero; if so, it writes the byte 253 to offset 2720 of the structure pointed to by d2.
-- `call_library_vector_198_7`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_210_7`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 
 ### Epson
 
 - `return_constant_50`: Returns the constant an address in d0 to the caller without any other effect.
 - `execute_library_calls_3`: Calls a routine through a pointer at an offset from a global variable up to three times, and if any call returns a non-zero value, it calls another routine with the global variable as an argument before returning.
-- `execute_sequential_library_calls`: Loads a pointer from a global variable into a1, then performs two consecutive calls to functions retrieved from a table using offsets from a6.
 - `execute_indirect_function_calls_4`: Fetches a function pointer from an offset within a structure pointed to by a global variable and calls that function three times in succession.
 - `return_constant_51`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_52`: Returns the constant an address in d0 to the caller without any other effect.
 - `dispatch_pending_entry_5`: Checks a condition via a routine call; if the result is zero, it populates a structure with two parameters and a byte at specific offsets, then executes three routines through a global base and one routine through a pointer stored within that structure.
+- `call_library_vector_198_8`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210_8`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 - `manage_printer_buffer_state_3`: Implements a state machine to manage a print buffer by handling memory allocation, clearing data, appending bitwise-masked bytes, and inserting escape sequences.
 - `restore_registers_and_return_2`: Clears register d0 and restores several registers from the stack before returning.
 - `setup_and_compare_pointer`: Saves registers to the stack, loads values from the stack into a1, a4, and a3, clears d3 and d5, sets d1 to 0, d2 to 6, and d4 to 3, and compares a word at the address in a1 to 1, branching to another routine if not equal or otherwise branching to another location.
@@ -1468,14 +1531,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_to_another_routine`: Performs a short branch to another routine.
 - `modify_structured_data_simple`: Checks the word at a1 against several constants to write specific bytes to a stack location or a destination address, or writes a byte to a global variable at offset 2720 of a pointer in d1.
 - `write_byte_if_zero`: Checks if a word at the address in a1 is zero; if so, it writes the byte 253 to offset 2720 of a structure pointed to by d1.
-- `call_library_vector_198_8`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_210_8`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 
 ### HP_LaserJet_PLUS
 
 - `return_constant_53`: Returns the constant an address in d0 to the caller without any other effect.
 - `execute_nested_pointer_calls`: Loads a pointer from a global variable, performs three sequential indirect calls using pointers derived from that global variable and its offset, and returns zero or negative one based on the results.
-- `execute_triplet_function_sequence`: Loads a pointer from a global variable into a1, then executes two consecutive functions from a table by jumping to an offset within the routine pointed to by a6.
 - `execute_indirect_function_calls_5`: Retrieves a function pointer from an offset within a structure pointed to by a global variable and calls that function three times using a value from a register as an argument.
 - `return_constant_54`: Returns the constant an address in d0 to the caller without any other effect.
 - `dispatch_pending_entry_6`: Checks a condition via a routine call; if the result is zero, it populates a structure with two parameters and a byte at specific offsets, then executes three routines through a global base and one routine via a pointer stored in the structure.
@@ -1502,14 +1562,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `convert_to_ascii_sequence_2`: Writes a byte to a location calculated from a2 and param_2 based on the value of param_1, then writes a second byte to the subsequent location based on the value of param_1, and finally calls another routine to write a third byte.
 - `convert_byte_to_ascii`: Compares the byte in d0 to 99, and if d0 is greater than 99, it writes the byte 49 to the address in a2, increments d3, and adds the value in d4 to a2 before branching to another location.
 - `convert_digit_to_ascii`: Writes the byte 48 to a destination address, writes either 48 or the result of dividing a byte in d0 by 10 plus 48 to the next address, calls another routine, and writes the returned byte plus 48 to the following address.
-- `store_digit_ascii`: Writes the character zero to a memory location pointed to by the sum of two registers, calls another routine, and then writes the returned byte incremented by 48 to the subsequent memory location.
+- `convert_digit_to_ascii_3`: Writes the character zero to a memory location pointed to by two registers, calls another routine, and then writes the returned byte incremented by 48 to the subsequent memory location.
 - `execute_dual_function_pointers`: Pushes two parameters onto the stack, calls a subroutine via a pointer at an offset of 100 in a global variable, then calls a second subroutine via a pointer at an offset of 104 in the same global variable before returning zero.
 - `rotate_32bit_value_5`: Performs a 16-iteration loop that rotates a 32-bit value left by one bit using the carry flag, while subtracting a value from the result if it exceeds a threshold.
-- `rotate_and_subtract_32bit_value`: Rotates a 32-bit value left by one bit for sixteen iterations using the carry flag to transfer bits between the high and low halves.
+- `rotate_32bit_value_8`: The library code rotates a 32-bit value left by one bit per iteration for sixteen iterations, using a carry flag to move bits between the high and low halves.
 - `multiply_32_bit_integers_5`: Computes the 32-bit product of two 32-bit integers by summing the products of their 16-bit components.
+- `frag_move_bsr_rts_5`: Short code fragment that copies d2 to the stack, then copies d1 to d2, then copies d0 to d1, then calls another routine, then copies the top of the stack to d2, then returns.
+- `frag_move_bsr_rts_6`: Short code fragment that copies d2 to the stack, then copies d1 to d2, then copies d0 to d1, then calls another routine, then copies d1 to d0, then copies the top of the stack to d2, then returns.
 - `negate_result_on_flag_3`: Calls another routine and negates the returned value if the low word of the returned value is nonzero.
-- `dispatch_jump_table`: Pops registers from the stack, loads a value from the stack into d0, and uses it to index into a jump table to perform a jump.
-- `clear_registers_and_return_2`: Sets d0 to zero and restores several registers from the stack before returning.
+- `call_and_negate_on_flag_5`: Calls a helper, then returns its first result, or the negation of that result when the second result left in an address register is nonzero.
 - `call_library_vector_198_9`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
 - `call_library_vector_210_9`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 - `branch_on_word_value`: Saves registers a2 and a3 to the stack, loads a word from the stack into d0, and branches to different locations depending on whether d0 is less than 768 or greater than 768.
@@ -1520,6 +1581,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_structure_constants`: Sets offset 26 to 800 and offset 30 to 1060 in a structure, then sets offset 36 to 100, offset 34 to 100, and offset 45 to 49 in the same structure before branching.
 - `set_structure_constants_with_byte`: Sets offset 26 to 1168 and offset 30 to 1590 in a structure, then sets offset 36 to 150, offset 34 to 150, offset 45 to 49, and offset 34 of a second structure to 53 before branching.
 - `initialize_printer_structure_values`: Writes several 16-bit and 32-bit values into a structure pointed to by a1, sets a global variable to 51, and writes 48 to two memory locations.
+- `dispatch_jump_table`: Pops registers from the stack, loads a value from the stack into d0, and uses it to index into a jump table to perform a jump.
+- `clear_registers_and_return_2`: Sets d0 to zero and restores several registers from the stack before returning.
 
 ### 12
 
@@ -1641,6 +1704,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `invoke_callback_and_return`: The library code receives a pointer in A0 and a value in D0, calls the routine pointed to by A0, and returns the value originally in D0 unchanged.
 - `call_indirect_return_d0`: The library code receives a function pointer in A0 and a value in D0, calls the routine pointed to, and then returns the value that was in D0 on entry.
 - `load_address_into_a0`: As library code, it loads a long value into a0 and then branches to the next instruction.
+- `frag_lea_bra`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_2`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_3`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_4`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_5`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_6`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_7`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_8`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_9`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
 - `load_address_pointer`: As library code, it loads the address of a global variable into a0 and then branches to another location.
 - `load_address_to_a0_2`: As library code, it loads the address of a constant into a0 and branches to the start of the routine.
 - `load_zero_address`: Library code loads zero into a0 and then branches to another routine.
@@ -1720,80 +1792,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_zero_and_restore_2`: This library routine sets d0 to zero, restores registers from the stack, and returns.
 - `update_icon_table_entry`: Decrements a 16-bit counter through a pointer and, if the counter is not zero, stores two 32-bit values into a table at an offset calculated from the counter and a base address.
 - `decrement_counter_and_store_pair`: The routine decrements a short counter through a pointer, computes an address from a table base and the counter, and stores two 32-bit values from registers and the stack into consecutive slots of that table.
-- `execute_icon_logic`: As library code, it calls a routine with specific constants, and if the result is non-zero, it calls another routine, then calls a third routine with four arguments, and finally calls a fourth routine if certain conditions are met.
-- `move_d6_to_d0`: Copies the contents of register d6 into register d0 and then branches to another location.
-- `call_lib_func_and_return_zero`: Invokes a function pointer retrieved from a global variable associated with library index -210.
-- `incremental_offset_recurse_2`: As library code, it calls another routine with the same first argument and the second argument increased by 78, then returns.
-- `traverse_pointer_list`: As library code, it loops through a list of pointers, calling another routine for each element, and returns a pointer to a specific character if a match is found or zero if the list is empty or the match condition is not met.
-- `restore_registers_and_return_4`: Clears register d0 and restores registers d2, d3, a2, and a3 from the stack before returning.
-- `iterate_nested_values_2`: Library code that executes a loop calling another routine, updates a value in d4, and uses that value to calculate a new pointer.
-- `iterate_nested_values`: As library code, it executes a loop that calls another routine, updates a value in d4, and uses that value to calculate a new pointer, returning zero or one based on specific comparison results.
-- `increment_and_branch`: As library code, it tests register d4, and if it is not zero, it increments d4, moves the result to d2, and branches to another routine; otherwise it branches to another routine.
-- `clear_d2_and_branch`: Sets register d2 to zero and then branches to another location.
-- `restore_registers_and_return_5`: Clears register d0 and restores registers d2, d3, d4, d5, d6, and a2 from the stack before returning.
-- `parse_numeric_string_2`: Library code that clears a byte at offset 30 of a structure, calls another routine to check a condition, and then loops through a string to calculate a numeric value by multiplying by 10.
-- `increment_pointer_and_branch_3`: Library code that adds five to a pointer in a2, pushes two pointers onto the stack, calls another routine, and then either branches if d0 is non-zero or sets d5 to one and increments a2 before branching.
-- `set_d5_and_branch`: Sets d5 to zero and performs a short branch.
-- `parse_numeric_string`: As library code, it loops through a string to calculate a numeric value, then calls another routine to check a condition, and finally calls a library function at a fixed offset from a global base.
-- `calculate_offset_value`: Compares a value from the stack with decimal 48 and decimal 57 to determine whether to set register d0 to the stack value, decimal 48, or decimal 57 minus 48.
-- `set_d0_to_all_ones`: Sets register d0 to all ones and returns.
-- `call_library_vector_198_10`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_210_10`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
-- `call_library_vector_228`: Library stub: loads a library base from a global variable and calls the library function at offset minus 228 of that base, returning its result to the caller.
-- `call_library_vector_246_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 246 of that base, returning its result to the caller.
-- `call_library_vector_264`: Library stub: loads a library base from a global variable and calls the library function at offset minus 264 of that base, returning its result to the caller.
-- `call_library_vector_30_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
-- `call_library_vector_36_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 36 of that base, returning its result to the caller.
-- `call_library_vector_42_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
-- `call_library_vector_48_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 48 of that base, returning its result to the caller.
-- `execute_conditional_library_calls`: Library code that calls another routine and uses the result to conditionally call a second routine or perform a cleanup call.
-- `call_library_and_update_memory`: As library code, it calls a library function, and if the result is non-zero, it stores 10 at an offset of 14 from the returned address, stores 10 at the address in a parameter, and calls another routine with an incremented pointer.
-- `restore_registers_and_return_3`: The library code clears d0, restores d2, d3, a2, and a7 from the stack, and returns.
-- `compare_library_result`: The library code calls a library function and, if the returned value does not match the fourth parameter, returns zero; otherwise, it returns the result of the library call.
-- `move_d1_to_d0_and_return`: The library code moves the contents of d1 to d0, restores d2 and d3 from the stack, and returns.
-- `verify_library_return`: The library code calls a library function and, if the result is not equal to the fourth parameter, returns zero; otherwise, it returns the result of the library call.
-- `transfer_d1_to_d0_and_restore_registers`: Moves a longword from register d1 to register d0 and restores registers d2 and d3 from the stack before returning.
-- `divide_32_bit_integers_3`: Performs a 32-bit division using a loop that rotates a 32-bit value and subtracts a threshold, then calls another routine to return the result.
-- `rotate_and_threshold_32bit_2`: Rotates a 32-bit value left by one bit for sixteen iterations using the carry flag to transfer bits between the high and low halves.
-- `multiply_32_bit_integers_6`: Computes the 32-bit product of two 32-bit integers by summing the products of their 16-bit partial components and returns the result.
-- `invoke_table_entry_4`: Loads a library base from a global variable and calls a function pointer located at an offset of 522 bytes from that base, passing three arguments from the stack.
-- `store_byte_and_increment_pointer`: Stores a byte from register d0 into the memory location pointed to by a3, then increments the pointer in a3 by one before returning.
-- `compute_string_checksum`: The library code iterates through a null-terminated byte string, updating a 32-bit accumulator with a decrementing 1s-complement-style pattern for each character.
-- `compare_and_decrement_pointer`: Library code that loads a pointer and a byte value from the stack, compares the byte to the value in d0, and if they are equal, decrements the pointer by 1 and moves it into d0 before returning; otherwise it returns.
-- `set_zero_and_branch_2`: Library code that sets d0 to zero and performs a relative branch.
-- `copy_c_string`: The library code copies bytes from a source pointer to a destination pointer until a zero byte is encountered, advancing both pointers each iteration.
-- `skip_zero_byte`: Restores a0 and a1 from the stack, checks if the byte pointed to by a0 is zero, and if not, decrements a0 and branches back to the start of the routine.
-- `compare_bytes_and_set_d0`: As library code, it decrements a value from the stack, and if it is not less than zero, it compares a byte from a pointer in a1 with a byte from a pointer in a0, and if they match and the byte in a1 is zero, it sets d0 to zero; otherwise it returns.
-- `set_d0_conditional`: Sets register d0 to 1 if it is greater than zero, otherwise it sets register d0 to 255 and returns.
-- `test_byte_and_decrement_d0`: As library code, it tests a byte at the address in a0, and if it is not zero, it decrements d0 if d0 is greater than zero, then branches to another routine; otherwise it branches to another routine.
-- `decrement_pointer_and_call`: Decrements the address in register a0 by 1 and calls another routine.
-- `copy_bytes_with_counter`: Decrements d0 and, if d0 is not less than zero, copies a byte from the address in a1 to the address in a0 and repeats the process; otherwise, it clears a single byte at the address in a0 and returns.
-- `empty_stub_10`: Empty routine: returns to the caller immediately without doing anything.
-- `setup_pointer_chain_3`: Stores the address of a pointer argument into the memory location pointed to by the argument, adds four to that stored value, clears the next word in the pointed-to block, and stores the original pointer value into the following word.
-- `conditional_library_branching`: The library code checks if a parameter is non-zero; if so, it calls another routine and, if that returns non-zero, calls three more routines in sequence, including one that uses a value from a pointer at offset 10 of a structure; otherwise, it returns one.
-- `traverse_and_call_structure`: As library code, it enters a loop that calls a library function with a parameter, and if the result is non-zero, it calls the same library function again using a pointer and a value from an offset of the parameter, then updates the parameter using an offset of 12.
-- `branch_with_constant_2`: The library code sets register d0 to one and then branches to another routine.
-- `clear_d0_and_restore_registers_4`: Sets register d0 to zero and restores registers d2 through d5 and a2 from the stack before returning.
-- `allocate_icon_structure`: Calls several routines to manage memory and data, and if successful, stores a 32-bit value at an offset of 10 from a pointer returned by another routine.
-- `return_negative_one_stub`: This library routine returns negative one after restoring registers from the stack.
-- `traverse_icon_linked_list`: Library code that iterates through a linked list, updating a pointer at offset 12 of a structure and performing several calls to other routines based on retrieved values and a loop condition.
-- `traverse_and_update_linked_list`: Iterates through a linked list by repeatedly calling another routine to fetch the next element, updating a pointer at offset 12 of a structure and storing a value at offset 8 of a stack-based structure.
-- `branch_with_longword`: The library code moves a longword from a3 to d0 and then branches to another routine.
-- `return_negative_one_extended_stub`: This library routine returns negative one after restoring a larger set of registers from the stack.
-
-### translator.library
-
-- `initialize_library_structure`: Calls a function through a pointer at an offset from a global variable, and if the result is not zero, stores a global variable and a register value into a structure and calls another routine before returning a value.
-- `clear_flag_and_increment_counter`: Increments a 16-bit counter in the structure it is given and clears bit 5 of that structure's flag byte.
-- `decrement_counter_call_on_zero`: As library code, it decrements a 16-bit counter in the structure it is given.
-- `modify_node_status`: Saves registers, updates a library base from a pointer at a fixed offset, checks a bit at offset 32 of a structure, and if that bit is set, sets bit 5 at offset 14 of that structure before branching.
-- `unlink_node_and_call_library`: Removes the node from its doubly linked list, then calls a function through the Amiga library base and returns a value stored in the node.
-- `return_constant_63`: Returns the constant an address in d0 to the caller without any other effect.
-- `initialize_text_buffer`: Library code that fills a stack-based buffer with space characters using a loop and then performs conditional calls to other routines based on character checks.
-- `move_word_and_branch`: As library code, it moves a 16-bit word from register d0 to d1 and then performs a short branch.
-- `clear_byte_and_return_word`: As library code, it calls one unnamed library routine, clears the byte just before the pointer held in the address register, and returns the low 16-bit value of the data register.
-- `execute_conditional_library_calls_3`: Library code that loads a pointer from a global structure, compares it to zero, and if non-zero, loads a second pointer, calls two routines, and then branches based on the sign of d7.
-- `execute_conditional_library_calls_2`: Loads two pointers from a global structure, calls two routines sequentially, and then branches based on the sign of d7.
-- `execute_conditional_calls_2`: As library code, it calls three different routines sequentially, using the results of the first two to determine whether to call a third, and restores two pointers from the stack before returning.
 
 The function list continues in: g634-recovery-functions-2.md.

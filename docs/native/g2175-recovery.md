@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901520 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 29 of 29 named (0 author symbols), 29 of 29 described (2 by rule, 18 by the local model) |
+| Functions named and described | pass, 30 of 30 named (0 author symbols), 30 of 30 described (2 by rule, 19 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 17 of 17 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 526 of 526 instructions identical in start and length, 0 mismatches |
@@ -17,9 +17,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | class | bytes |
 |---|---|
-| asset | 76966 |
-| code | 2136 |
-| data | 776850 |
+| asset | 76313 |
+| code | 2670 |
+| data | 776969 |
 | unused | 45568 |
 
 ## Code units
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Great Giana Sisters, The (1988)(Time Warp)[cr RSi][a3].adf:bootblock | 1 | 12 | 1 |
-| logged disk load from Great Giana Sisters, The (1988)(Time Warp)[cr RSi][a3].adf boot-block load | 1 | 441 | 20 |
+| logged disk load from Great Giana Sisters, The (1988)(Time Warp)[cr RSi][a3].adf boot-block load | 1 | 546 | 21 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 73 | 8 |
 
 ## Cases handled
@@ -84,6 +84,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `restore_registers_and_jump`: Restores the status register and several registers from the stack, then performs an absolute jump.
 - `configure_hardware_and_close_library`: Polls bit 6 of the CIAA PRA register, modifies the interrupt enable and DMA control registers, updates a global variable with a value from a pointer, and calls two routines to close a library and release a permit.
 - `initialize_system_data_structures`: Opens a library, calculates a size from a table, and performs multiple memory operations including zeroing large blocks, copying data from source tables to destination buffers, and populating a series of 8-byte structures with specific byte patterns and integer values.
+- `initialize_audio_channels`: Initializes audio channel data structures by loading parameters from tables based on a lookup index, setting up DMA pointers and lengths, and updating global audio state variables.
 - `call_fixed_routine_then_store`: Three-instruction routine that makes one call to a fixed-address routine, then stores a constant into a global variable; the listed facts also note a DMA control register touch.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)

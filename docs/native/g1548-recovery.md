@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (917264 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (917888 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 242 raw-word lines |
-| Functions named and described | pass, 250 of 250 named (11 author symbols), 250 of 250 described (45 by rule, 116 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3399 of 3399 (100.00%) |
+| Functions named and described | pass, 254 of 254 named (11 author symbols), 254 of 254 described (51 by rule, 161 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3433 of 3433 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 326122 bytes, 128 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8149 of 8170 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 8218 of 8239 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 28817 |
-| code | 28078 |
-| data | 343513 |
+| code | 28324 |
+| data | 343891 |
 | padding | 1784 |
 | unused | 515072 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Helter Skelter (1990)(Audiogenic)[cr SKR][a2].adf:Type | 2 | 434 | 15 |
 | Helter Skelter (1990)(Audiogenic)[cr SKR][a2].adf:hs | 1 | 205 | 12 |
 | Helter Skelter (1990)(Audiogenic)[cr SKR][a2].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3457 | 85 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3526 | 89 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 148 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 | Helter Skelter (1990)(Audiogenic)[cr SKR][a2].adf:hs.img (raw code file, load address unknown) | 1 | 3912 | 128 |
@@ -38,7 +38,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - 2865 executed addresses below an address (an address) run the game's own code, not harness stubs (their opcode words are not the fake OS's): treated as game code (LOWCODE, 15 Nov 2026)
-- runtime segment an address: 3052 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 3086 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 144 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - helter skelter (1990)(audiogenic)[cr skr][a2]/Helter Skelter (1990)(Audiogenic)[cr SKR][a2].adf:hs.img: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
@@ -51,8 +51,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Copy protection found
 
-- `increment_and_store_loop` (runtime segment an address): Continuously increments a short integer value starting at offset 384 of a global structure and stores the result back to the same location, creating an infinite loop that never exits. Kind: disk hardware check. Pass path: branch taken when ADKCON and CIAB_PRB values match expected hardware configuration.
-- `process_input_conditions` (runtime segment an address): Processes conditional operations based on a global variable's value, calling other routines and returning a value from one of them when the condition is met. Kind: checksum trap. Pass path: The function returns the result of `u3__sub_121C()` when `DAT_0000089b` is non-zero, indicating a successful checksum validation..
+- `increment_and_store_value` (runtime segment an address): Continuously increments a value and stores it to a memory location, creating an infinite loop that updates a global variable with sequential integers. Kind: disk hardware check. Pass path: branch taken when ADKCON and CIAB_PRB values match expected hardware state.
+- `process_global_conditions` (runtime segment an address): Checks a global variable and calls other routines based on its value, returning a value from one of the called routines when the condition is met. Kind: disk/track check. Pass path: The check passes if DAT_0000089b is zero, and the function returns the result of u3__sub_121C() when it's non-zero. If DAT_0000089b is zero, u3__sub_0A02() is called but no return value is used, implying a successful pass through the check..
 - `initialize_and_store` (hs.img (raw code file, load address unknown)): Runs a helper routine three times, stores a fixed value and a hardware address into global variables, then calls another routine three times. Kind: disk hardware check. Pass path: CIAB_PRB value is valid and matches expected pattern.
 - `frag_move_moveq_dbra_rts` (hs.img (raw code file, load address unknown)): Short code fragment that copies 255 to a fixed memory address, then copies 127 to a fixed memory address, then copies 119 to a fixed memory address, then loads 3 into d0, then loads 255 into d1, then loops back while counting down d1, then loops back while counting down d0, then returns. Kind: disk hardware check. Pass path: CIAB_PRB sequence executes without interruption, allowing normal execution to continue.
 - `frag_move_rts` (hs.img (raw code file, load address unknown)): Short code fragment that copies 255 to a fixed memory address, then copies 135 to a fixed memory address, then copies 255 to a fixed memory address, then returns. Kind: disk hardware check. Pass path: CIAB_PRB read value matches expected hardware signature.
@@ -102,90 +102,94 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_bra`: Short code fragment that jumps to another point in the code.
-- `process_keyboard_input`: Reads a byte from the keyboard serial register, processes it through bit manipulation, and updates various global variables based on specific byte values.
-- `compare_with_threshold`: Compares a global variable with data from a table and performs conditional operations based on the comparison results, using flags and loop controls to determine execution flow.
+- `process_keyboard_input`: Reads a byte from the keyboard serial register, processes it through bit manipulation including rotation and negation, and updates various global variables based on specific byte values.
+- `check_condition_loop`: Tests a global variable against table data with conditional loops controlled by a flag, returning early when conditions are met.
 - `update_joystick_positions`: Reads joystick and mouse input data, calculates position differences, updates global variables with movement values, and sets flags based on button states and input conditions.
-- `clear_global_word`: Sets a global variable to zero using multiple instructions.
-- `clear_global_long`: Sets a global variable to zero using a sequence of instructions.
-- `update_calculated_values`: Performs arithmetic operations using values from a table and stores the results into a global variable.
-- `process_sprite_list_2_2`: Iterates through a list of pointers, performing memory copies from source addresses to destination addresses based on values stored in the list.
-- `blit_transformed_sprites_2_2`: Iterates through a list of sprite definitions to perform bitwise scaling and color manipulation, copying transformed pixel data from a source table into destination buffers using bitwise rotations and masks.
+- `frag_clr_sf_rts`: Short code fragment that clears a fixed memory address (6 times in a row), then returns.
+- `frag_sf_rts`: Short code fragment that clears a fixed memory address (8 times in a row), then returns.
+- `multiply_and_store_longs`: Performs a 32-bit multiplication of two values loaded from a table by doubling a 16-bit value and adding the carry, then stores the resulting two 32-bit values back into the table at the original offsets.
+- `process_sprite_list`: Iterates through a list of pointers, performing memory copies from source addresses to destination addresses based on values stored in the list.
+- `blit_transformed_sprites`: Iterates through a list of sprite definitions to perform bitwise scaling and color manipulation, copying transformed pixel data from a source table into destination buffers using bitwise rotations and masks.
 - `frag_move_dbra_rts_2`: Short code fragment that copies 7999 to d2, then copies d1 to the memory at a1 (advancing a1), then loops back while counting down d2, then returns.
-- `transform_memory_values`: Iterates through a memory block, masking each word with a specific bitmask and multiplying the result by two.
+- `frag_moveq_move_andi_add_dbra_rts`: Short code fragment that loads 15 into d0, then copies the memory at a0 to d1, then masks d1 with 1911, then adds d1 to d1, then copies d1 to the memory at a0 (advancing a0), then loops back while counting down d0, then returns.
 - `copy_memory_blocks_2`: Calls another routine and then performs two large block memory copies to different destination addresses.
 - `frag_lea_move_bsr_bra`: Short code fragment that loads the address of a fixed memory address into a1, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a2, then copies 1679 to d0, then calls another routine, then jumps to another point in the code.
 - `frag_lea_move_bsr_bra_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then loads the address of a fixed memory address into a2, then copies 1679 to d0, then calls another routine, then jumps to another point in the code.
 - `frag_lea_move`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then loads the address of a fixed memory address into a2, then copies 1999 to d0.
-- `copy_memory_chunks`: Copies 32-bit values from one memory location to three different destinations using pre-calculated offsets, processing a fixed number of iterations with a decrementing counter.
+- `copy_memory_chunks`: Copies 32-bit values from one memory location to three different destinations, processing a fixed number of iterations with pre-calculated offsets.
 - `frag_lea_tst_bne_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of the memory at an offset from a0 into a0, then tests the memory at a0, then branches if the last result was not zero, then returns.
 - `update_counter_and_process`: Decrements a counter and if it reaches zero, processes data from a buffer by reading values and updating pointers in a structure.
 - `apply_xor_mask_to_memory`: Performs a bitwise XOR operation between values from a global table and a source table, then writes the results to two different memory destinations.
-- `apply_conditional_xor_to_memory_2_2`: Calculates a value using a bitwise XOR and a conditional mask, then writes the resulting 32-bit word to two different memory destinations.
-- `process_decimal_input`: Processes multi-byte input by performing BCD-style addition and updates a structure with a calculated value and a counter, handling carry propagation through byte operations.
-- `repeat_routine_eight_times_2_2`: Executes another routine eight times in a loop.
-- `update_display_data`: Decrements a global variable and performs bitwise operations to write data to two separate memory buffers.
-- `apply_xor_mask_to_memory_2`: Calls two routines and then performs a loop that applies a bitwise XOR operation to data and writes the results to two separate memory destinations.
-- `apply_dual_destination_xor_transform`: Iterates through a table to perform bitwise XOR operations on data using a mask and writes the resulting 32-bit words to two separate memory locations.
-- `apply_masked_xor_to_dual_buffers`: Calculates a bitwise XOR between a global value and a mask, then distributes the resulting 32-bit word across four specific offsets in two separate memory buffers.
+- `apply_conditional_xor_to_memory`: Calculates a value using a bitwise XOR and a conditional mask, then writes the resulting 32-bit word to two different memory destinations.
+- `process_decimal_input`: Processes a multi-byte input by performing BCD-style addition and updates a structure with a calculated value and a counter through multiple conditional operations and memory writes.
+- `repeat_routine_eight_times`: Executes a memory manipulation routine exactly eight times in a loop, incrementing an address pointer after each execution while maintaining a counter that decrements from seven to zero.
+- `update_global_variable`: Updates a global variable based on conditional logic and performs bitwise operations on data from a table, writing results to memory locations.
+- `apply_xor_mask_four_times`: Performs bitwise XOR operations with conditional masks on data derived from a global variable, writing the results to four different memory locations through a loop that iterates eight times.
+- `apply_xor_mask_seven_times`: Executes a series of bitwise XOR operations with conditional masks on data from multiple global variables, writing transformed values to memory addresses through a loop that iterates eight times.
+- `process_divided_value_four_times`: Calculates a divided value from a global variable through arithmetic operations, then applies bitwise XOR operations with conditional masks to that value, writing results to memory locations through a loop that iterates eight times.
 - `process_byte_sequence`: Processes a sequence of bytes from a buffer, skipping zero values, and calls another routine for each non-zero byte while managing register state.
 - `compare_and_set_flags`: Compares several word values against thresholds and sets processor flags based on comparison results, returning one of the input values depending on which condition is met.
-- `process_relocation_list`: Iterates through a list of pointers ending with a negative value, calling another routine for each entry.
+- `frag_tst_bmi_lea_bsr_bra_rts`: Short code fragment that tests the memory at a0, then branches if the last result was negative, then loads the address of a fixed memory address into a2, then calls another routine, then jumps to another point in the code, then returns.
 - `update_tile_flags`: Processes tile data by setting or clearing specific bit flags in multiple memory locations based on input parameters and a global variable condition, then returns.
-- `copy_data_with_expansion_2_2`: Performs a nested loop to move and expand data between memory locations based on signed byte values.
-- `clear_memory_table`: Fills a series of word-sized entries in a table with zero.
-- `initialize_data_structure`: Writes a series of constant values and pointers into a memory location.
-- `enter_infinite_loop_2_2`: Executes an infinite loop that prevents further code execution.
-- `execute_infinite_loop`: The routine performs a series of operations that result in an infinite loop, preventing further execution.
-- `copy_and_transform_memory_blocks`: Copies data from a source table to a destination while applying specific offsets and performs multiple memory block transfers.
+- `copy_data_with_expansion`: Performs a nested loop to move and expand data between memory locations based on signed byte values.
+- `frag_lea_moveq_clr_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads 15 into d0, then clears the memory at a0, then loads the address of the memory at an offset from a0 into a0, then loops back while counting down d0, then returns.
+- `frag_bsr_move_rts`: Short code fragment that calls another routine, then copies 12 to the memory at a0, then copies 35496 to the memory at an offset from a0, then copies 6904 to the memory at an offset from a0, then copies 1 to the memory at an offset from a0, then returns.
+- `enter_infinite_loop`: Executes an infinite loop that prevents further code execution.
+- `process_coordinate_data`: Processes coordinate values from a buffer, performs bit operations on them, and stores the results in two memory locations.
+- `copy_and_process_data`: Copies structured data from a lookup table to multiple memory locations, processes coordinate values with bitwise operations, and updates global variables with calculated results.
 - `frag_lea_bra`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of the memory at an offset from a0 into a0, then loads the address of a fixed memory address into a3, then jumps to another point in the code.
 - `frag_lea_move_bra`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of the memory at an offset from a0 into a0, then copies a fixed memory address to d0, then jumps to another point in the code.
 - `frag_lea_bra_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of the memory at an offset from a0 into a0, then loads the address of a fixed memory address into a3, then jumps to another point in the code.
 - `frag_lea_move_bra_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of the memory at an offset from a0 into a0, then copies a fixed memory address to d0, then jumps to another point in the code.
-- `decrement_and_clear`: Decrements a counter in a global structure and clears multiple memory locations with zero or specific values when the counter reaches zero.
+- `initialize_game_state_3`: Decrements a counter in a global structure and, if it reaches zero, initializes multiple global variables with specific values and clears several memory locations.
 - `update_animation_data`: Decrements a global counter and processes animation data from a buffer when the counter reaches zero, updating values in a structure.
 - `update_position_and_collision`: Processes position coordinates and performs collision detection with boundaries, updating position and velocity values based on comparison results.
 - `load_and_adjust_pointer`: Loads a value from memory, adjusts an address based on offset values, and copies data from a calculated location to another memory area.
 - `frag_movea_lea_bra`: Short code fragment that copies a fixed memory address to a0, then loads the address of the memory at an offset from a0 into a0, then jumps to another point in the code.
-- `compare_coordinate_ranges`: Compares coordinate values against ranges defined in memory, returning different status codes based on whether the comparisons fall within specified bounds.
-- `scale_and_update_value`: Scales a value by dividing and multiplying with constants, updates a memory location with the result, and sets a flag to indicate completion.
+- `compare_coordinate_ranges`: Compares coordinate values against ranges defined in memory and returns different status codes based on whether the comparisons fall within specified bounds.
+- `frag_moveq_move_beq_lsr_divu_mulu_st_rt`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a4 to d0, then branches if the last result was zero, then shifts d0 right by 1, then divides d0 by 10 (unsigned), then multiplies d0 by 10 (unsigned), then copies d0 to the memory at an offset from a4, then sets the memory at an offset from a4 to all ones, then returns.
 - `update_position_and_velocity`: Updates position and velocity components based on input conditions and global state, then adjusts related counters and flags accordingly.
-- `process_collision_data`: Processes collision-related data by loading word values from memory locations, performing arithmetic operations on them, and applying lookup table transformations based on the results.
+- `process_collision_data`: Loads word values from memory locations, performs arithmetic operations on them, and applies lookup table transformations based on the results.
 - `frag_lea_cmpa_bne_rts`: Short code fragment that loads the address of the memory at an offset from a1 into a1, then compares a1 with an address, then branches if the last result was not zero, then returns.
-- `invert_position_components_2`: Inverts the sign of three signed values located at specific offsets in a data structure, then increments a counter until it reaches twelve.
+- `adjust_coordinate_values`: Clears specific memory locations, performs arithmetic operations on global variables, and adjusts coordinate values in a data structure based on bit shifts.
 - `invert_position_components`: Inverts the sign of three signed values located at specific offsets in a data structure, then increments a counter until it reaches twelve, performing this sequence multiple times before clearing a global variable and returning.
 - `update_position_values`: Updates position-related values in memory by performing arithmetic operations on data from global variables and lookup tables.
 - `increment_global_counter`: Increments a counter in a global variable while traversing a sequence of integers until it encounters a negative value, then returns the incremented counter value.
-- `update_position_vector`: Processes a bit sequence to determine a range, calculates vector components using multiplication and accumulation, and updates position data based on table lookups.
-- `initialize_conditional_structures`: Checks a global variable and populates one of two different data structures with specific constant values and offsets.
+- `find_max_sequence`: Scans a bitfield to locate the longest consecutive sequence of set bits, calculates a value based on the sequence start and length, and updates global variables accordingly.
+- `setup_event_structures`: Checks a byte at a global address and, if zero, calls another routine to populate a structure with a constant, a longword, and values from a global table, then sets three status bytes.
 - `build_lookup_table`: Iterates through a list of values to populate a table with calculated offsets and data derived from the list entries.
 - `frag_bsr_cmpi_bne_clr_rts`: Short code fragment that calls another routine, then compares the memory at an offset from a5 with 32176, then branches if the last result was not zero, then clears the memory at a5, then returns.
-- `process_string_buffer`: Iterates through a null-terminated string at a fixed address and calls another routine for each character.
+- `frag_lea_moveq_bsr`: Short code fragment that loads the address of a fixed memory address into a2, then loads 18 into d1, then loads 2 into d2, then calls another routine, then loads the address of a fixed memory address into a2, then loads 18 into d1, then loads 23 into d2.
 - `process_string_characters_3`: Iterates through a null-terminated string, calling another routine for each character while incrementing a counter, and returns immediately after processing all characters.
-- `update_collision_flags`: Updates collision detection flags based on object positions and thresholds, then processes table entries and adjusts BCD values in a memory region.
-- `update_data_structure`: Updates a data structure by copying values from another structure, performing arithmetic operations on memory locations, and setting specific flags based on comparison results before returning.
-- `initialize_game_state`: Initializes game state variables and clears specific memory locations before proceeding with further setup.
-- `increment_and_store_loop`: Continuously increments a short integer value starting at offset 384 of a global structure and stores the result back to the same location, creating an infinite loop that never exits.
+- `process_game_state`: Updates game state variables based on counters and conditions, performs boundary checks between entities, and manages buffer pointers and flags.
+- `update_data_structure`: Copies data from one structure to another, adjusts specific memory values based on arithmetic operations, and sets flags according to comparison results before returning.
+- `initialize_game_state`: Initializes game state variables and clears specific global flags.
+- `increment_and_store_value`: Continuously increments a value and stores it to a memory location, creating an infinite loop that updates a global variable with sequential integers.
 - `frag_add_cmp_bne_rts`: Short code fragment that adds a fixed memory address to d0, then compares d0 with a fixed memory address, then branches if the last result was not zero, then returns.
-- `process_input_conditions`: Processes conditional operations based on a global variable's value, calling other routines and returning a value from one of them when the condition is met.
+- `process_global_conditions`: Checks a global variable and calls other routines based on its value, returning a value from one of the called routines when the condition is met.
 - `search_string_for_byte`: Iterates through a memory buffer looking for a specific byte and returns a value from an offset if found.
-- `iterate_string_sequence`: Iterates through a null-terminated byte sequence and calls another routine for each byte.
-- `apply_bitmask_to_table_2`: Copies blocks of data from a source table to a destination and then applies a bitwise mask to several specific memory locations.
-- `apply_bitmask_to_table_3`: Applies bitwise AND operations to specific word entries in a large table using values from registers.
-- `copy_block_of_words`: Copies a sequence of words from one memory location to another using a loop.
-- `transfer_memory_blocks_2`: Iterates through a list of descriptors to copy blocks of data from one memory range to another.
-- `increment_recursive_value`: Calls another routine and returns its result incremented by one.
-- `transform_digit_value`: Manipulates a value derived from a register and a global variable to perform digit manipulation before calling another routine.
-- `execute_repeated_calls`: Calls another routine four times in succession.
-- `apply_xor_mask_loop`: Executes a loop that applies XOR operations on memory data using a global table, with multiple iterations controlled by division operations.
+- `process_byte_sequence_2`: Processes a sequence of bytes from a buffer, skipping zero values, and calls another routine for each non-zero byte while managing register values.
+- `apply_bitmask_to_table_3`: Applies bitwise AND operations to specific word entries in a large table using values from registers, then performs additional bit manipulation and calls another routine multiple times.
+- `apply_bitmask_to_table_2`: Applies bitwise AND operations to specific word entries in a large table using values from registers.
+- `copy_data_blocks`: Copies data from a source table to multiple destination locations with specific offsets and performs a loop of four iterations.
+- `process_sprite_data`: Processes sprite data by copying word values between memory locations with offset calculations and handles boundary conditions for data movement.
+- `process_byte_sequence_3`: Processes a sequence of bytes from a buffer, skipping zero values, and calls another routine for each non-zero byte while managing register contents.
+- `calculate_and_store_values_3`: Calculates values based on global data, performs division operations, and stores results in memory locations through a series of arithmetic manipulations.
+- `calculate_and_store_values_2`: Calculates values based on global data, performs division operations, and stores results in memory locations through a series of arithmetic and memory operations.
+- `calculate_and_store_values`: Calculates values based on global data, performs division operations, and stores results in memory locations.
 - `frag_move_bsr_cmpi_bge_moveq_rts`: Short code fragment that copies d0 to a fixed memory address, then calls another routine, then copies a fixed memory address to d0, then calls another routine, then compares d1 with 32, then branches if the comparison was greater or equal, then compares d1 with 29, then branches if the comparison was greater or equal, then loads 255 into d0, then returns.
 - `frag_move_rts_4`: Short code fragment that copies a fixed memory address to d0, then returns.
-- `manage_global_state`: Manages global state variables through iterative loops with conditional checks, performing arithmetic operations and boundary validations on numeric values before returning results.
-- `fill_pattern_buffer_2`: Calculates two values from a global variable and stores them in a table, then performs a nested loop to fill a large memory area with a repeating pattern of words.
+- `update_position_limits`: Updates position values with boundary checks and performs iterative calculations on global variables while maintaining an infinite loop structure.
+- `initialize_sprite_pattern`: Initializes sprite pattern data by copying values from a lookup table and setting up multiple memory locations with repeated word values.
 - `frag_movea_lea_bra_3`: Short code fragment that copies a fixed memory address to a0, then loads the address of the memory at an offset from a0 into a0, then jumps to another point in the code.
-- `iterate_pointer_list`: Iterates through a list of pointers in increments of three, calling another routine for each entry until a negative value is found.
+- `iterate_pointer_list`: Processes a sequence of sprite definition entries by reading word values from a data structure, performing bit manipulation operations on them, and calling another routine with transformed data until a negative value is encountered.
 - `frag_movea_move_lea_bra`: Short code fragment that copies a fixed memory address to a0, then copies the memory at an offset from a0 to d0, then copies the memory at an offset from a0 to d1, then loads the address of a fixed memory address into a0, then jumps to another point in the code.
 - `frag_movea_move_lea_bra_2`: Short code fragment that copies a fixed memory address to a0, then copies the memory at an offset from a0 to d0, then copies the memory at an offset from a0 to d1, then loads the address of a fixed memory address into a0, then jumps to another point in the code.
 - `frag_bsr_clr_move_rts`: Short code fragment that calls another routine (3 times in a row), then clears a fixed memory address, then copies an address to a fixed memory address, then calls another routine (3 times in a row), then returns.
+- `save_and_restore_registers`: Saves four 16-bit registers and a pointer on the stack, updates two global variables with values from registers d4 and d5, then calls another routine before restoring the stack pointer and returning.
+- `frag_tst_bne_bsr_move_lea_moveq_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then calls another routine, then copies a fixed memory address to d0, then copies a fixed memory address to d1, then loads the address of the memory at an offset from a7 into a7, then loads 255 into d2, then returns.
+- `blit_transformed_sprites_3`: Iterates through a list of sprite definitions to perform bitwise scaling and color manipulation, copying transformed pixel data from a source to a destination while handling boundary conditions.
+- `frag_bsr_lea_move_bra`: Short code fragment that calls another routine (3 times in a row), then loads the address of a location in the code into a0, then copies 140 to d0, then loads the address of a location in the code into a1, then jumps to another point in the code.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1804816 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 14 of 14 named (0 author symbols), 14 of 14 described (5 by rule, 8 by the local model) |
+| Functions named and described | pass, 15 of 15 named (0 author symbols), 15 of 15 described (5 by rule, 8 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 133 of 133 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 91136 bytes, 0 functions |
+| Recovered without load address (counted in proof 1, flagged) | 91136 bytes, 1 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 325 of 325 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Federation Quest (19xx)(-)(beta)[cr Black Monks](Disk 1 of 2).adf boot-block load | 1 | 107 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 204 | 11 |
 | Federation Quest (19xx)(-)(beta)[cr Black Monks](Disk 1 of 2).adf bytes 1024-26112 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Federation Quest (19xx)(-)(beta)[cr Black Monks](Disk 1 of 2).adf bytes 27648-93696 (code never loaded by a reference run) | 1 | 8 | 0 |
+| Federation Quest (19xx)(-)(beta)[cr Black Monks](Disk 1 of 2).adf bytes 27648-93696 (code never loaded by a reference run) | 1 | 8 | 1 |
 
 ## Cases handled
 
@@ -87,3 +87,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `setup_blitter_dma`: Configures multiple blitter registers with specific values and iterates through a loop to set up blitter source and destination pointers while updating counters.
 - `modify_bitmasks_and_pointers`: Modifies bitmasks in memory locations, updates various data structures, and performs bitwise operations on global variables and pointer values.
 - `update_pointer_table`: Updates a pointer table by calculating offsets based on input values and storing computed addresses at specific memory locations.
+
+### Federation Quest (19xx)(-)(beta)[cr Black Monks](Disk 1 of 2).adf bytes 27648-93696 (code never loaded by a reference run)
+
+- `read_two_mouse_button_bits`: Clears d0, tests one POTGOR button and one CIAA port bit, sets corresponding low bits in d0 when pressed, and returns.

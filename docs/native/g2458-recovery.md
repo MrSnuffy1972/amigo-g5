@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 60 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 40 raw-word lines |
-| Functions named and described | pass, 1219 of 1219 named (0 author symbols), 1219 of 1219 described (145 by rule, 496 by the local model) |
+| Functions named and described | pass, 1222 of 1222 named (0 author symbols), 1222 of 1222 described (147 by rule, 496 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 9371 of 9371 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 28525 of 28533 instructions identical in start and length, 8 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 29884 of 29892 instructions identical in start and length, 8 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 375979 |
-| code | 110244 |
-| data | 384007 |
+| code | 110272 |
+| data | 383979 |
 | padding | 15530 |
 | unused | 15360 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Powerdrome (1989)(Electronic Arts)[cr QTX][a].adf:PD | 1 | 19616 | 586 |
+| Powerdrome (1989)(Electronic Arts)[cr QTX][a].adf:PD | 1 | 19623 | 589 |
 | type | 2 | 188 | 2 |
 | endcli | 2 | 208 | 2 |
 | loadwb | 12 | 536 | 30 |
@@ -475,6 +475,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `select_pointer_by_low_bits`: Chooses a source value by a flag, stores the sum of two stored values into a pointer field, and branches on the low bits of that sum to pick the path taken.
 - `clear_plane_rows_backward`: Clears 32-bit words backward from a stored pointer in nine-word steps, counting down from a stored count until it passes below zero.
 - `fill_rows_with_ones`: Writes all-one longwords into ten longwords per row for a row count stored in the state block, walking backwards through the buffer.
+- `tiny_move_move_rts_2`: Small routine of 3 instructions that copies 199 to d2, then copies 99 to d7, then returns.
 - `compute_row_offset_and_count`: Computes a byte offset from a stored row index multiplied by forty, and a row count from the difference between that index and a stored limit minus one, storing both in record fields.
 - `copy_memory_block_forward`: Copies groups of eight 32-bit words from a source block to a destination block in a loop of one thousand groups; the reference run did not reach it.
 - `blit_bitmap_via_library`: Calls the graphics library's bit-block copy function through a library vector, passing the arguments already set in the registers.
@@ -606,6 +607,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_colors_to_custom_registers`: Copies 16-bit colour words four at a time into the custom chip colour registers, starting at colour register zero; the reference run did not reach it.
 - `save_longword_rows_when_enabled`: When a flag is nonzero, copies groups of longwords from a source block back into a destination pointer, then makes further routine calls.
 - `fade_colour_nibbles_step`: Makes a routine call, then steps through a buffer of 4-bit colour values, decreasing each nonzero value by one and setting a flag when any value changes.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (movea.l) and then falls through into the code that follows, with no return of its own.
 - `repeat_two_helpers_until_zero`: Calls one helper, then calls two helpers in a loop until a 16-bit count reaches zero.
 - `repeat_calls_while_counter_nonzero`: Tests a global word and optionally calls a subroutine, then runs a loop of four subroutine calls that repeats while a 16-bit counter is non-zero.
 - `load_view_after_two_calls`: Calls two subroutines, then invokes graphics.LoadView through the graphics library base.
@@ -616,6 +618,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `interpolate_colour_word_and_store`: Scales the per-channel differences between two 4-bit colour words by a factor, divides by 15 to blend them, and stores the result in two palette tables.
 - `clear_rectangle_in_four_bitplanes`: Zeroes a rectangular block of words in four bitplanes whose planes are 8000 bytes apart.
 - `blit_bitmap_via_library_2`: Calls the graphics library's bit-block copy function through a library vector and returns.
+- `frag_move_movea_bra`: Short code fragment that copies the memory at an offset from a6 to d0, then copies the memory at an offset from a6 to d1, then copies the memory at an offset from a6 to d2, then copies the memory at an offset from a6 to d3, then copies d0 to d4, then copies d1 to d5, then copies the memory at an offset from a6 to a1, then copies the memory at an offset from a6 to a0, then jumps to another point in the code.
 - `call_graphics_helper`: Calls a routine located via a pointer stored in a global table.
 - `call_blt_bit_map`: Library stub: loads its arguments and the graphics library base, calls BltBitMap and returns its result to the caller.
 - `blit_bitmap_from_data_pointer`: Calls BltBitMap through the graphics library base, reached via a pointer stored in the hunk data.

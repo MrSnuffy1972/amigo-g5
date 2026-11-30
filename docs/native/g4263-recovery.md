@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 70 of 70 named (0 author symbols), 70 of 70 described (45 by rule, 22 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 58 of 58 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1678 of 1678 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1702 of 1702 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2010746 |
-| code | 6390 |
-| data | 2690633 |
+| code | 6496 |
+| data | 2690527 |
 | padding | 3014 |
 | unused | 147456 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Links Championship Course 1 - Firestone Country Club Akron, Ohio (Europe) (Addon).adf:golf153 | 3 | 380 | 7 |
 | Links Championship Course 1 - Firestone Country Club Akron, Ohio (Europe) (Addon).adf:instalcrs | 3 | 471 | 30 |
 | Links Championship Course 1 - Firestone Country Club Akron, Ohio (Europe) (Addon).ipf#adf:golf153 | 3 | 380 | 7 |
-| Links Championship Course 1 - Firestone Country Club Akron, Ohio (Europe) (Addon).ipf#adf:instalcrs | 3 | 447 | 26 |
+| Links Championship Course 1 - Firestone Country Club Akron, Ohio (Europe) (Addon).ipf#adf:instalcrs | 3 | 471 | 26 |
 
 ## Cases handled
 

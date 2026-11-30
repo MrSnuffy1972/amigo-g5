@@ -222,7 +222,7 @@
 - `fetch_next_table_entry_4`: Compares a global pointer against a global limit; if the pointer is less than the limit, it calls another routine, retrieves a 16-bit value from the current pointer location, increments the pointer, and updates the global pointer before returning.
 - `initialize_memory_buffers_4`: Fills a memory region with word-sized values of all ones and a second region with zeros using a loop, then performs a second loop to fill the first region with ones and the second region with decrementing bytes.
 - `process_bitstream_buffer`: Manipulates a bitstream by shifting values from a source buffer into a destination buffer and updates a table of indices.
-- `shift_byte_and_update_index_table`: Copies a byte value between memory locations, updates a word-sized entry in a separate table, and conditionally increments a counter and updates a value before potentially calling another routine.
+- `update_dynamic_table_entry_2`: Copies a byte value between memory locations, updates a word-sized entry in a separate table, and conditionally increments a counter and updates a value before potentially calling another routine.
 - `copy_bytes_with_sign_check`: Loads several bytes and words from a structure, performs a comparison between two longwords, and if they are equal, moves a byte from a pointer in a1 to d4 if that byte is not negative.
 - `branch_on_byte_sign`: Calls another routine, then checks if a byte in d1 is negative, and if so, moves it to d4 before branching.
 - `compare_and_decrement_byte_3`: Compares two longwords in a5 and a1, and if they are equal, decrements a byte from a source pointed to by a1 by two and branches.
@@ -241,7 +241,7 @@
 - `decrement_and_update_pointer`: Decrements a 16-bit value in a global variable and, if it is non-zero, branches to another routine; otherwise, it loads a word from a global variable into d0 and returns.
 - `dispatch_buffer_pointer`: Loads a value from an offset of a5, calls a routine using a pointer from a6, and branches based on the result in d0.
 - `update_buffer_pointers_and_dispatch`: Stores a value into a global variable, calculates a new pointer by adding two hundred fifty-six to an existing address, updates two global variables with this new address, calls another routine, and finally executes a function via a pointer retrieved from a memory location.
-- `set_global_sum_range`: Stores two integer parameters into consecutive global variables, where the second global variable contains the sum of the provided parameters, and then calls another routine.
+- `set_global_range_params_4`: Stores two integer parameters into consecutive global variables, where the second global variable contains the sum of the provided parameters, and then calls another routine.
 - `copy_table_to_buffer`: Copies a sequence of 32-bit words from a fixed memory address into a destination buffer, where the number of words to copy is half the value stored in a global variable.
 - `update_status_counters`: Increments a value at a pointer, compares two word values from a structure against global variables to set a flag, and decrements a byte until it reaches zero.
 - `setup_interrupt_handler_2`: Initializes a structure with specific values and a function pointer, then calls a routine via a pointer retrieved from a global variable.
@@ -420,7 +420,7 @@
 - `writes_digit_string_with_separator`: Loops over a counter in d6 from high to low, writing each digit as a character offset from a table in a5 into the buffer at a2 and inserting a comma before the second digit when the counter is 2 and the previous flag is 1, then terminates the buffer with a zero byte.
 - `formats_word_as_decimal_string`: Splits the low word of its argument into six decimal digits by repeated division and writes them from the most significant nonzero digit into a buffer at a fixed offset from a global base, inserting a comma after the third digit and terminating with a zero byte, then returns that buffer address.
 - `writes_digit_string_and_returns_offset`: Loops over a counter in d6 from high to low, writing each digit as a character offset from a table in a5 into the buffer at a3 and inserting a comma before the second digit when the counter is 2 and the previous flag is 1, terminates the buffer with a zero byte, and returns the address formed by adding 9924 to a4.
-- `forwards_arguments_to_file_data_routine`: decodes a sequence of variable-length-encoded bytes from a source buffer into a destination buffer.
+- `decode_variable_length_bytes_2`: decodes a sequence of variable-length-encoded bytes from a source buffer into a destination buffer.
 - `calculate_logarithmic_scale`: Calculates a value based on the number of times a 16-bit integer can be doubled before reaching 32768.
 - `add_fixed_point_product`: Takes two 32-bit fixed-point values from registers, calculates their product, and adds a shifted constant to the result.
 - `calculate_fixed_point_product`: Calculates the product of two 32-bit fixed-point values and adds a shifted constant to the result.
@@ -440,7 +440,7 @@
 - `copy_byte_and_loop`: Copies a byte from the address in a1 to the address in a0, then enters a loop that decrements d0 and repeats the copy until d0 is zero, otherwise it branches to a different location.
 - `zero_memory_block`: Fills a memory block with zeros using a loop controlled by a counter in d0.
 - `calculate_string_length_5`: Receives a pointer to a zero-terminated byte string and advances a pointer until it finds the terminating zero byte, returning the number of bytes before the terminator.
-- `compare_signed_bytes`: Compares two null-terminated strings and returns a value indicating if the first is greater, smaller, or equal.
+- `compare_c_strings_2`: Compares two null-terminated strings and returns a value indicating if the first is greater, smaller, or equal.
 - `append_string_to_buffer_2`: Finds the null terminator of a destination buffer and copies bytes from a source pointer into that location until a null byte is encountered, then returns the original destination pointer.
 - `zero_extend_word_branch`: Clears d0 to zero, loads a word argument from the stack into the low word of d0, then branches unconditionally to a point inside another routine.
 - `convert_and_reverse_buffer_2`: Repeatedly calls another routine, stores a byte from a register through a pointer by adding 48 to a value, and then reverses the resulting buffer in place before terminating it with a null byte and returning its length.
@@ -456,7 +456,7 @@
 - `process_object_list`: Iterates through a linked list of structures and calls another routine on each entry that meets specific bitwise and value comparison criteria.
 - `execute_io_operation_2`: Checks a pointer, calls a routine via a pointer, and if the result is negative, retrieves another value via a pointer and stores it in a global variable.
 - `calculate_offset_value`: Calls a routine via a pointer and returns a value based on conditional logic applied to input parameters and the result of that call.
-- `free_structure_memory`: It writes a full-byte bitmask at a fixed offset of a structure and writes full-word bitmasks at two other offsets.
+- `initialize_structure_fields_7`: It writes a full-byte bitmask at a fixed offset of a structure and writes full-word bitmasks at two other offsets.
 - `reset_and_cleanup_context_2`: If a field at offset 10 of the passed structure is non-zero, it calls a callback from a global table.
 - `close_file_resource_2`: Checks a global variable and calls a function pointer to close a file or resource.
 - `multiply_fixed_point_values_2`: Takes two 32-bit fixed-point values in registers and returns their 32-bit product by multiplying the high and low 16-bit components and summing the cross-products.
@@ -464,13 +464,13 @@
 - `divide_32bit_by_32bit_normalized_2`: Performs a 32-bit division of the dividend in d0 by the divisor in d1 using a normalization process to align the divisor.
 - `check_pointer_and_branch_3`: Saves registers to the stack, loads a pointer from a stack offset into a3, and branches based on whether a3 is non-zero.
 - `allocate_and_initialize_structure_2`: Calls a routine to allocate a memory block and, if successful, stores the value five at offset 8, zero at offset 9, and the contents of a register at offset 14 of the returned structure.
-- `allocate_and_initialize_object_structure`: Allocates a structure and populates its fields with provided arguments, a value from a function call, and a system-derived value.
+- `initialize_and_link_object_6`: Allocates a structure and populates its fields with provided arguments, a value from a function call, and a system-derived value.
 - `get_table_entry`: Checks if an index is within valid bounds and if the corresponding entry in a table is non-zero, returning the address of the entry or a default value.
 - `extract_and_cleanup_context`: Allocates and initializes a structure, then if successful, invokes a function pointer from a global variable and conditionally copies two 16-bit values from offsets 32 and 36 of the structure into a destination buffer.
 - `free_linked_list_elements`: Iterates through a linked list, calling a destructor function for each element and freeing the memory, before clearing the list pointers.
 - `enqueue_structure_pointer`: Allocates a new structure, populates its fields, and inserts it into several linked lists managed by a global state.
 - `reset_context_fields_2`: Sets a byte at offset 8 of a structure to all ones, sets two 32-bit fields at offsets 20 and 24 to all ones, and calls a destructor function via a pointer in a global variable.
-- `initialize_message_structure`: If a non-zero parameter is provided, it calls another routine via a global table and populates the returned structure with a message type, a zero byte, the original parameter, and a 16-bit value.
+- `set_message_type_and_target_3`: If a non-zero parameter is provided, it calls another routine via a global table and populates the returned structure with a message type, a zero byte, the original parameter, and a 16-bit value.
 - `resolve_table_pointer`: Retrieves a value from a table, performs a conditional check on a byte within that value, and returns a pointer or a specific constant.
 - `parse_format_specifier_3`: Parses a format specifier string to extract flags, width, precision, length, and conversion type, then reads corresponding arguments from a pointer and writes formatted output using helper routines.
 - `scan_format_string_3`: Iterates through a string looking for percent signs, skipping escaped percent signs, and calls parse_format_specifier to extract arguments.
@@ -484,7 +484,7 @@
 - `call_dos_function_4`: Calls a function through a pointer located at an offset from a value stored in a global variable.
 - `call_dos_open`: Calls a function pointer located within a structure at a specific offset relative to a global pointer.
 - `copy_null_terminated_string_7`: Copies bytes from a source pointer to a destination pointer until a zero byte is encountered, including the terminator, and returns the original destination pointer.
-- `update_random_generator_scaled`: Steps a 32-bit shift-register pseudo-random generator once per bit of the argument, reseeding it with a fixed feedback constant when the carry is set or the state is zero.
+- `_RangeRan_2`: Steps a 32-bit shift-register pseudo-random generator once per bit of the argument, reseeding it with a fixed feedback constant when the carry is set or the state is zero.
 - `double_and_conditional_xor`: Reads a longword argument from the stack, doubles it, and if the doubling carried or produced zero, XORs the result with the constant an address, then returns it in d0.
 - `call_library_vector_30_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
 
@@ -682,7 +682,7 @@
 - `decrement_and_branch_3`: Decrements a word in a global variable and branches to another routine if the result is not zero; otherwise it clears a word in a global variable and returns.
 - `call_library_function_3`: Loads a value from a structure in a5, calls a library function using a pointer from a6, and branches to another routine based on the return value in d0.
 - `update_buffer_pointers_and_call_library`: Stores a value into a global variable, calculates a new address by adding 256 to a base address, updates two global variables with this new address, calls another routine, and then executes a library function via a pointer retrieved from a memory location.
-- `update_global_range_parameters`: Stores two integer parameters into consecutive global variables, where the second global variable contains the sum of the provided parameters, and then calls another routine.
+- `set_global_range_params_5`: Stores two integer parameters into consecutive global variables, where the second global variable contains the sum of the provided parameters, and then calls another routine.
 - `copy_table_from_address_3`: Copies a sequence of 32-bit words from a fixed memory address into a destination buffer, where the number of words to copy is determined by halving the value of a global variable.
 - `update_offset_and_status_2`: Increments a value in a structure and updates global variables if specific short values in a structure have changed.
 - `setup_interrupt_handler_3`: Sets values in a structure and registers itself as an interrupt handler.
@@ -884,7 +884,7 @@
 - `write_digits_with_separator`: Loops from a decreasing index down to zero, writing each digit from a table offset by 48 into a buffer and inserting a comma after the first digit when the index and the flag match, then terminates the buffer with a null byte.
 - `format_decimal_with_commas`: Splits a 16-bit value in the first parameter into decimal digits, then writes them as ASCII into a buffer at a fixed offset from a base register, from most significant digit down, inserting a comma after the thousands group and ending with a zero byte.
 - `write_digits_return_offset`: Writes digits from a table into a buffer in a descending loop, inserting a comma between groups under the same flag condition, terminates the buffer with a null byte, and returns a value computed by adding 18024 to a register.
-- `forward_three_arguments_file_op`: decodes a sequence of variable-length-encoded bytes from a source buffer into a destination buffer.
+- `decode_variable_length_bytes_3`: decodes a sequence of variable-length-encoded bytes from a source buffer into a destination buffer.
 - `call_joystick_input_then_return`: Calls another routine and then returns to its caller.
 - `return_constant_8`: Returns the constant an address in d0 to the caller without any other effect.
 - `copy_buffer_segments`: Copies bytes from one source to a destination until a value greater than sixteen is encountered, then copies bytes from a second source to the same destination until a zero byte is found.
@@ -1021,15 +1021,15 @@
 - `copy_bytes_from_stack_args`: Loads two pointers and a 16-bit count from the stack into address and data registers and then jumps into the middle of a byte copy loop.
 - `copy_bytes_in_loop`: Copies a byte from one location to another and enters a loop that repeats based on a counter in d0, otherwise it branches to another location.
 - `zero_memory_block_2`: Fills a memory block with zeros using a counter.
-- `compare_byte_arrays_with_counter`: The routine compares two byte arrays byte by byte while a counter is non-zero, returning the signed difference of the first mismatching bytes.
+- `compare_two_byte_arrays_2`: The routine compares two byte arrays byte by byte while a counter is non-zero, returning the signed difference of the first mismatching bytes.
 - `calculate_string_length_7`: Receives a pointer to a zero-terminated byte string via a stack argument, iterates through the bytes until a null terminator is found, and returns the count of bytes preceding the terminator in d0.
-- `compare_byte_strings`: Compares two null-terminated strings and returns a value indicating if the first is greater, smaller, or equal.
+- `compare_c_strings_3`: Compares two null-terminated strings and returns a value indicating if the first is greater, smaller, or equal.
 - `append_string_to_buffer_3`: Locates the null terminator of a destination buffer and copies bytes from a source pointer into that location until a null byte is encountered.
 - `load_word_arg_and_branch`: Clears d0, loads the 16-bit argument from the stack into its low word, and branches into a string formatting routine.
-- `format_and_reverse_string`: Repeatedly calls another routine, stores a byte from a register through a pointer, and then reverses a 12-byte buffer in place before terminating it with a null byte.
+- `reverse_engineer_4`: Repeatedly calls another routine, stores a byte from a register through a pointer, and then reverses a 12-byte buffer in place before terminating it with a null byte.
 - `load_word_arg_and_branch_ascii`: Clears d0, loads the 16-bit argument from the stack into its low word, and branches into an integer-to-ASCII conversion routine.
 - `convert_integer_to_ascii_string_4`: Converts an integer into ASCII decimal digits by storing them in a temporary stack buffer and then copying them in reverse order to a destination buffer.
-- `expand_packed_nibbles_to_reversed_bytes`: The routine expands a packed nibble value using a global lookup table and writes the resulting bytes in reverse order to a destination.
+- `reverse_nibbles_from_table_4`: The routine expands a packed nibble value using a global lookup table and writes the resulting bytes in reverse order to a destination.
 - `parse_ascii_integer_2`: Checks if a byte at the pointer in a0 is a plus or minus sign, then iterates through subsequent bytes to calculate a numeric value from ASCII digits.
 - `increment_and_store_byte_3`: Increments a 16-bit value at a fixed offset from a base address and stores a byte into a location pointed to by another offset from that same base address.
 - `execute_formatted_callback`: Stores parameters into a structure and executes a routine that processes a format string.
@@ -1038,19 +1038,19 @@
 - `execute_indirect_calls_5`: Iterates through a linked list of pointers, checking bit flags at offset 19 and comparing values at offset 4 and offset 12 before executing a routine via a pointer or another routine.
 - `perform_dos_write`: Checks a flag, calls a function via a pointer in a structure, and if the result is negative, retrieves an error code and stores it in a global variable.
 - `perform_dos_seek`: Calls a function via a pointer in a structure, handles error codes, and calculates a new position based on the provided parameters and the result of the function call.
-- `clear_structure_and_free_memory`: It writes a full-byte bitmask at a fixed offset of a structure and writes full-word bitmasks at two other offsets.
+- `initialize_structure_fields_8`: It writes a full-byte bitmask at a fixed offset of a structure and writes full-word bitmasks at two other offsets.
 - `reset_and_cleanup_context_3`: If a field at offset 10 of the structure is non-zero, it calls a callback via a global table.
 - `close_file_handle_3`: Checks a global variable and calls a library function to close a file.
 - `multiply_fixed_point_values_3`: Takes two 32-bit fixed-point values in registers and returns their 32-bit product by multiplying the high and low 16-bit components and summing the results.
 - `divide_signed_32bit_fixed_point`: Performs a 32-bit signed division of a dividend in d0 by a divisor in d1 by normalizing the values and adjusting the sign.
-- `divide_32bit_fixed_point`: The routine divides a 32-bit dividend in d0 by a 32-bit divisor in d1 using a normalized fixed-point method.
+- `normalize_fixed_point_divide_4`: The routine divides a 32-bit dividend in d0 by a 32-bit divisor in d1 using a normalized fixed-point method.
 - `check_pointer_and_branch_4`: Loads a pointer from the stack, compares it to zero, and branches based on the result.
 - `initialize_allocated_structure`: Calls another routine to allocate memory and, if successful, stores the value five at offset eight, zero at offset nine, and the contents of a register at offset fourteen of the returned structure.
 - `initialize_and_link_object_4`: Allocates a structure using a system call with a specific flag, populates its fields with two provided arguments, a value from another routine, and a system-derived value.
 - `lookup_table_entry`: The routine checks if an index is within valid bounds and if a corresponding entry in a table is non-zero, returning either a calculated offset or a default value.
 - `reset_and_cleanup_context_5`: Invokes a function pointer from a global variable, then conditionally performs memory operations and calls a destructor on a structure.
 - `free_linked_list_elements_2`: The routine traverses a linked list and calls a destructor function for each element before clearing the list head pointers.
-- `reset_structure_and_call_destructor`: Sets a byte at offset 8 of a structure to certain value, sets certain 32-bit fields to negative one, and calls a destructor function via a pointer in a6.
+- `reset_context_fields_3`: Sets a byte at offset 8 of a structure to certain value, sets certain 32-bit fields to negative one, and calls a destructor function via a pointer in a6.
 - `set_message_type_and_target_2`: If a non-zero parameter is provided, it calls another routine via a global table and populates the returned structure with a message type of 5, a zero byte, the original parameter, and a 16-bit value from the second parameter.
 - `validate_lookup_result`: Checks the result of a lookup routine and performs conditional logic involving bitwise checks and secondary lookups, potentially calling another routine and returning a value or negative one.
 - `parse_format_specifier_4`: Parses a format string to extract flags, width, precision, length, and conversion type, then retrieves arguments from a pointer and writes the formatted output using helper routines.
@@ -1063,7 +1063,7 @@
 - `call_dos_function_5`: Calls a function through a pointer located within a table.
 - `execute_indirect_function_pointer_4`: Retrieves a function pointer from a table located via an offset from a global variable and executes it.
 - `copy_null_terminated_bytes`: Copies bytes one at a time from the source pointer to the destination pointer, including the terminating zero byte, stopping after the zero is written.
-- `update_random_generator`: Steps a 32-bit shift-register pseudo-random generator once per bit of the argument, reseeding it with a fixed feedback constant when the carry is set or the state is zero.
+- `_RangeRan_3`: Steps a 32-bit shift-register pseudo-random generator once per bit of the argument, reseeding it with a fixed feedback constant when the carry is set or the state is zero.
 - `doubles_and_conditionally_xors_2`: Loads a 32-bit parameter from the stack, doubles it, and if the doubling carried out or produced zero it XORs the result with the constant a fixed address; otherwise it returns the doubled value unchanged.
 - `call_library_vector_30_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
 - `call_library_vector_198_7`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
@@ -1074,4 +1074,13 @@
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `restore_runtime_context_return_minus_one`: Sets d0 to minus one, removes four stack bytes, stores a runtime pointer, restores d2 through d7 and a2 through a6, then returns.
+- `frag_move_ori_eori`: Short code fragment that copies d0 to d2, then merges 0 into d0, then exclusive-ors 0 into d0, then merges 0 into d0.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_24`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.

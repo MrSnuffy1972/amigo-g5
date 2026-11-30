@@ -5,30 +5,6 @@
 ### icon.library
 (continued)
 
-- `set_icon_bit`: Sets bit 3 of a byte at offset 14 of a structure pointed to by a6 and returns 0.
-- `return_constant_62`: Returns the constant an address in d0 to the caller without any other effect.
-- `execute_callback_and_store_result`: Stores d0 and a6 into a structure, calls a routine using a pointer from a6, and if the result is zero, calls another routine; otherwise, it stores a6 and the result into two global variables.
-- `copy_two_pointers_from_table`: Library code that copies two 32-bit values from an address derived from a register into two global variables.
-- `tiny_ori`: Small routine of 1 instruction that merges 0 into d0.
-- `perform_logical_or`: Performs a bitwise logical OR of register d0 with zero.
-- `manage_icon_chain`: This library routine calls another routine to manage an icon chain.
-- `call_icon_data_copy`: This library routine unconditionally calls a helper routine to copy icon data to the stack and then returns.
-- `invoke_icon_structure_update`: This library routine calls a function to update various fields within an icon structure or its associated linked lists.
-- `call_icon_data_copy_2`: This library routine unconditionally calls a helper routine to copy icon data to the stack and then returns.
-- `manage_icon_chain_2`: This library routine calls another routine to manage an icon chain.
-- `traverse_icon_chain`: Saves two registers to the stack and calls incremental_offset_recurse to process a linked list of icons.
-- `call_library_helper`: Library code that calls another routine to allocate memory and initialize a structure, then returns.
-- `invoke_icon_structure_update_2`: This library routine calls a function to update various fields within an icon structure or its associated linked lists.
-- `invoke_icon_chain_handler`: Pushes two pointers from registers onto the stack and calls another routine, then returns.
-- `manage_icon_chain_3`: Saves two registers onto the stack and calls another routine to manage an icon chain, then returns.
-- `call_other_routine`: This library code calls another routine and then returns.
-- `call_other_routine_2`: Saves two registers to the stack, calls another routine, and then returns.
-- `call_and_return`: Calls another routine and then returns.
-- `update_data_field`: Library code that calls another routine via a function pointer table using a passed parameter, then stores a second parameter into a memory location at an offset from the returned pointer.
-- `clear_data_register_d0`: Performs a logical OR operation on register d0 with zero.
-- `process_icon_update`: Library code that calls another routine, and if the result is non-zero, calls another routine with an offset of 140 from the result, then copies 43 bytes from a stack buffer to a structure at an offset from the result, and finally writes several values to the structure at various offsets.
-- `copy_structure_data`: Copies 43 bytes from a source structure pointed to by a6 plus an offset to a destination structure pointed to by a2, then performs several 32-bit and 8-bit transfers from the source to the destination, and finally updates a pointer in the destination structure if a specific 32-bit value is non-zero.
-- `return_zero_stub`: Clears register d0 and restores registers d2 through d4 and a2 from the stack before returning.
 - `copy_icon_data_to_stack`: Copies 43 bytes from a structure pointed to by the third argument into a local stack buffer, extracts several fields from the same structure into local stack slots, and calls another routine with the first two arguments and a pointer to a two-word stack header.
 - `populate_icon_attribute_structure_2`: Validates a structure by checking for specific magic values and flags, then populates various offsets within the structure, including updating linked list nodes and allocating memory for icon attributes.
 - `populate_icon_attribute_structure`: Checks a structure for specific magic values and flags, then uses a series of function calls to populate various offsets within that structure, including a loop that writes values into a memory block pointed to by a retrieved pointer.
@@ -816,6 +792,9 @@
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `initialize_libraries`: Calls another routine multiple times and, if the return value is zero, calls two other routines to handle errors.
+- `set_bit_flag`: Sets a specific bit to 1 in two different memory locations using calculated offsets based on parameters from the stack.
+- `store_word_values`: Writes word-sized values from the routine's parameters to specific offsets within a table located at an address loaded from a global variable.
+- `store_word_values_2`: Writes word-sized values from the routine's parameters to specific offsets within a table located at an address loaded from a global variable.
 - `clamp_value_range`: Calculates a clamped value based on division and addition operations, then performs boundary checks to ensure the result stays within specified minimum and maximum limits.
 - `copy_multiple_tables`: Calls another routine several times to allocate memory, then performs four loops to copy various sequences of words from fixed source locations to the newly allocated memory.
 - `initialize_memory_pointers`: Initializes multiple memory pointers by calling a library function with constant parameters and storing the returned values to global variables in sequence.

@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (904096 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 3 raw-word lines |
 | Functions named and described | pass, 41 of 41 named (0 author symbols), 41 of 41 described (2 by rule, 9 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 545 of 545 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 547 of 547 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 783 of 783 instructions identical in start and length, 0 mismatches |
 
@@ -36,7 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - leander (1991)(psygnosis)(disk 1 of 3)(disk 1 of 3)[cr skr][t icepic]/Leander (1991)(Psygnosis)(Disk 1 of 3)(Disk 1 of 3)[cr SKR][t Icepic].adf: custom-format (non-DOS) disk, 1755 non-empty blocks: matched against track-loaded segments
 - leander (1991)(psygnosis)(disk 1 of 3)(disk 1 of 3)[cr skr][t icepic]/Leander (1991)(Psygnosis)(Disk 1 of 3)(Disk 1 of 3)[cr SKR][t Icepic].adf: the boot block reads 2048 bytes from disk offset 899072 to an address (found statically); recovered as a unit
 - leander (1991)(psygnosis)(disk 1 of 3)(disk 1 of 3)[cr skr][t icepic]/Leander (1991)(Psygnosis)(Disk 1 of 3)(Disk 1 of 3)[cr SKR][t Icepic].adf: the boot block reads 11264 bytes from disk offset 0 to an address (found statically); recovered as a unit
-- runtime segment an address: 351 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 353 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 4 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 3 immediate, 1 jump target
 - leander (1991)(psygnosis)(disk 1 of 3)(disk 1 of 3)[cr skr][t icepic]/Leander (1991)(Psygnosis)(Disk 1 of 3)(Disk 1 of 3)[cr SKR][t Icepic].adf: 2 logged loads cover 13312 bytes of the image
 - 1 packed track region(s), 886784 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)

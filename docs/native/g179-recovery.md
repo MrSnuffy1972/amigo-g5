@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (902048 top-level bytes in 87 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 53 of 53 units identical (bytes and relocations), 56 raw-word lines |
-| Functions named and described | pass, 4039 of 4039 named (670 author symbols), 4039 of 4039 described (872 by rule, 3107 by the local model) |
+| Byte-identical reassembly with vasm | pass, 53 of 53 units identical (bytes and relocations), 63 raw-word lines |
+| Functions named and described | pass, 4036 of 4036 named (670 author symbols), 4036 of 4036 described (872 by rule, 3104 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 7166 of 7166 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 68825 of 68842 instructions identical in start and length, 6 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 72895 of 72918 instructions identical in start and length, 6 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 122015 |
-| code | 236386 |
-| data | 323486 |
+| code | 241094 |
+| data | 318778 |
 | padding | 18945 |
 | unused | 201216 |
 
@@ -28,23 +28,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Run | 2 | 687 | 5 |
-| Stack | 2 | 242 | 2 |
-| Delete | 2 | 408 | 23 |
+| Stack | 2 | 252 | 2 |
+| Delete | 2 | 440 | 22 |
 | prefs | 45 | 9159 | 208 |
-| Type | 2 | 188 | 2 |
+| Type | 2 | 401 | 2 |
 | ilbm | 3 | 2311 | 105 |
-| Assign | 2 | 117 | 2 |
-| endcli | 2 | 208 | 2 |
-| Dir | 2 | 408 | 23 |
-| NewCLI | 2 | 179 | 2 |
-| Echo | 2 | 117 | 2 |
+| Assign | 2 | 552 | 2 |
+| endcli | 2 | 217 | 2 |
+| Dir | 2 | 440 | 22 |
+| NewCLI | 2 | 439 | 2 |
+| Echo | 2 | 161 | 2 |
 | fastmem | 3 | 603 | 42 |
-| Execute | 2 | 117 | 2 |
-| Copy | 2 | 622 | 18 |
+| Execute | 2 | 477 | 2 |
+| Copy | 2 | 649 | 18 |
 | CD | 2 | 505 | 3 |
 | loader | 3 | 1884 | 108 |
 | loadwb | 11 | 362 | 22 |
-| db | 8 | 13309 | 1078 |
+| db | 8 | 13310 | 1077 |
 | wait | 2 | 392 | 12 |
 | Hunt for Red October, The.adf:HFRO | 3 | 17803 | 750 |
 | Port-Handler | 1 | 306 | 1 |
@@ -138,7 +138,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bchg_bvs_bcc_bcs_bra`: Short code fragment that flips bit d3 of the memory just below a6 (moving a6 down), then branches if the overflow flag is set, then branches if the carry flag is clear, then branches if the carry flag is set, then jumps to another point in the code.
 - `initialize_entity`: Sets up entity state by calculating memory addresses, performs memory operations with specific offsets, and calls memory allocation routines to initialize entity data.
 - `frag_move_moveq_lea_jsr_tst_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then loads 24 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
-- `setup_memory_operations`: Performs conditional checks on a register value, calculates memory addresses using offset arithmetic, and calls memory management routines with specific parameters.
 - `frag_move_lsl_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at an offset from a2 to an indexed entry from a0, then copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at a1 to an indexed entry from a0, then copies the memory at an offset from a1 to the memory at an offset from a2, then jumps to the address in a6.
 
 ### prefs
@@ -498,7 +497,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bchg_bvs_bcc_bcs_bra_2`: Short code fragment that flips bit d3 of the memory just below a6 (moving a6 down), then branches if the overflow flag is set, then branches if the carry flag is clear, then branches if the carry flag is set, then jumps to another point in the code.
 - `initialize_structure_2`: Calculates and stores memory addresses, then calls another routine with specific parameters and exits with a zero value.
 - `initialize_memory_block`: Initializes a memory block by performing library calls with specific parameters, and exits with a zero value when certain conditions are not met.
-- `store_entity_fields`: Stores entity data at indexed locations in memory, updates fields based on input values, and performs jumps to other routines after completion.
 - `store_entity_data`: Stores entity data at indexed locations in memory, updates fields based on input values, and performs a jump to another routine after completing these operations.
 
 ### NewCLI
@@ -1087,7 +1085,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decrement_and_copy_bytes`: Copies bytes from a source at a0 to a destination at a1 by decrementing both pointers and a counter in d0 in a loop until d0 reaches zero.
 - `copy_memory_block`: Copies a block of memory from the address in a0 to the address in a1 one byte at a time, using a dbra loop counter, and returns.
 - `set_limit_and_branch_2`: Sets d0 to 32767 and branches to another location.
-- `append_string_with_length`: Appends a source string to the end of a destination string, copying at most the count given in d0 and then writing a terminator.
 - `set_and_branch`: Sets d0 to 32767 and branches to another routine.
 - `compare_memory_blocks`: Decrements a value from a stack offset, and if it is not negative, compares bytes from two memory blocks pointed to by a0 and a1 in a loop, returning 0 if they are equal or a non-zero value otherwise.
 - `branch_and_set_d0`: Branches to another routine if the carry flag is set, otherwise it loads one into register d0 and returns.
@@ -1713,5 +1710,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_global_pointer`: Copies a value from a global variable into a2, stores a value from offset 8 of a5 into offset 4 of a2, updates the global variable with the value in a2, and branches to another routine.
 - `forward_parameter_field_3`: Loads a 16-bit word from offset 8 of a structure, pushes it onto the stack, and calls another routine.
 - `initialize_pointer_register`: Subtracts a3 from itself, loads a pointer from a negative offset of a4 into a2, and branches.
+- `traverse_pointer_chain`: Compares a pointer derived from offset 8 of a structure with a2, and if they are not equal, follows a pointer chain in a2 to update d0 before returning.
+- `move_and_branch_long`: Moves a long word from a3 to d0, then branches to another routine if d0 is zero, otherwise it moves the value at the pointer in a2 to the location pointed to by a3 and branches.
 
 The function list continues in: g179-recovery-functions-2.md, g179-recovery-functions-3.md.

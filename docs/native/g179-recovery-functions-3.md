@@ -5,8 +5,6 @@
 ### narrator.device
 (continued)
 
-- `call_subroutines`: Calls two different subroutines in succession and then returns.
-- `mask_structure_byte`: Loads a pointer from offset 744 of the structure in a5 into a1, compares the byte at that pointer to 255, and if they are equal, masks the byte at that pointer with 15 and increments the pointer before branching to another routine.
 - `check_table_byte_2`: Loads two pointers from a structure in a5, fetches a byte from a table in a4 using a zeroed d0, and returns if the byte is not 255.
 - `update_data_and_branch`: Uses a scaled index in d0 to fetch a value from a table in a4, modifies bytes at a1 and a0 based on bit tests of the fetched value and a byte at a1, and branches to other routines depending on the results.
 - `update_status_flags_2`: Sets bit 0 of a byte at the address in a1, checks bit 7 of d1, and if bit 7 is not set, compares a byte from a0 against the values 24 and 23; if the byte matches neither, it sets bit 1 of the byte at the address in a1 and moves the address in a1 to a3 before branching.

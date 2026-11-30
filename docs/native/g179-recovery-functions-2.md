@@ -5,8 +5,6 @@
 ### db
 (continued)
 
-- `traverse_pointer_chain`: Compares a pointer derived from offset 8 of a structure with a2, and if they are not equal, follows a pointer chain in a2 to update d0 before returning.
-- `move_and_branch_long`: Moves a long word from a3 to d0, then branches to another routine if d0 is zero, otherwise it moves the value at the pointer in a2 to the location pointed to by a3 and branches.
 - `call_routine_with_stack_args`: Loads a value from a global variable into a2, calculates an offset by adding 8 to the value at offset 4 of a2, pushes that offset and the pointer in a2 onto the stack, calls another routine, cleans the stack, and branches to another routine.
 - `validate_table_index`: Calculates a table offset by multiplying a 16-bit word from offset 8 of a5 by six, checks if the value is within a specific range, and if the resulting pointer is non-zero, calls another routine; otherwise it updates a global variable and returns negative one.
 - `multiply_and_call_library`: Multiplies a word from offset 8 of a5 by 6, uses the result to fetch a pointer from a table, pushes the value at that pointer to the stack, calls another routine, and then sets d0 based on a test of the original product.
@@ -1606,3 +1604,5 @@
 - `zero_registers_and_branch`: Sets d1, d4, and d3 to zero, moves the byte from d0 into d1, and branches to another location.
 - `sync_three_buffers`: Iterates through three buffers using a byte from the first buffer as an index into a table, and if bit 14 of the table entry is clear, copies the bytes from all three buffers to their respective destinations and increments the pointers; the loop continues until a byte of 255 is encountered in the first buffer.
 - `write_byte_to_three_pointers`: Writes the same byte from a register to the memory locations pointed to by three registers.
+- `call_subroutines`: Calls two different subroutines in succession and then returns.
+- `mask_structure_byte`: Loads a pointer from offset 744 of the structure in a5 into a1, compares the byte at that pointer to 255, and if they are equal, masks the byte at that pointer with 15 and increments the pointer before branching to another routine.

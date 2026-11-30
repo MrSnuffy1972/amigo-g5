@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (902096 top-level bytes in 21 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 7 raw-word lines |
-| Functions named and described | pass, 445 of 445 named (0 author symbols), 445 of 445 described (168 by rule, 270 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2408 of 2408 (100.00%) |
+| Functions named and described | pass, 606 of 606 named (0 author symbols), 606 of 606 described (289 by rule, 310 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2406 of 2406 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 14526 of 14558 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 16164 of 16164 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 123418 |
-| code | 49530 |
-| data | 684507 |
+| asset | 121843 |
+| code | 55098 |
+| data | 680514 |
 | padding | 4193 |
 | unused | 40448 |
 
@@ -28,16 +28,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Disk-Validator | 1 | 386 | 1 |
-| Faery Tale Adventure, The (1986)(MicroIllusions).adf:FMAIN | 3 | 13906 | 353 |
+| Faery Tale Adventure, The (1986)(MicroIllusions).adf:FMAIN | 3 | 15452 | 454 |
 | 9 | 1 | 51 | 2 |
 | Faery Tale Adventure, The (1986)(MicroIllusions).adf:echo | 2 | 117 | 2 |
 | Faery Tale Adventure, The (1986)(MicroIllusions).adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 88 | 86 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 148 | 146 |
 
 ## Cases handled
 
-- reference crashes at an address (OSHLE RUNAWAY: PC reached an address after an address (op 4EF8) A7=an address (A7)=an address, slid to exec.library -an address): 557 executed addresses of the slide through empty memory after it (an address) are not game code and are excluded from proof 4
 - runtime segment an address: 59 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate
 - faery tale adventure, the (1986)(microillusions)/Faery Tale Adventure, The (1986)(MicroIllusions).adf: blocks 32-136 (bytes 16384-70144) outside the filesystem hold data, not code (opcode density 0.004, entropy 6.25)
 - faery tale adventure, the (1986)(microillusions)/Faery Tale Adventure, The (1986)(MicroIllusions).adf: blocks 149-159 (bytes 76288-81920) outside the filesystem hold data, not code (opcode density 0.005, entropy 4.69)
 - faery tale adventure, the (1986)(microillusions)/Faery Tale Adventure, The (1986)(MicroIllusions).adf: blocks 164-256 (bytes 83968-131584) outside the filesystem hold data, not code (opcode density 0.003, entropy 4.96)
@@ -113,6 +113,100 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `collect_flagged_table_entries`: Walks a table of 18-byte records up to a stored count, and for each record with bit two set in its flag byte copies a value into an output buffer.
 - `map_value_to_state_index`: Reads a byte from a buffer and remaps it based on a mode or value, then calls several routines to update a state or write a value to a table.
 - `populate_lookup_tables`: Iterates through a source buffer to extract and store byte values into several lookup tables.
+- `frag_cmpi_bne_pea_jsr_addq_bra`: Short code fragment that compares the memory at an offset from a5 with 8, then branches if the last result was not zero, then pushes the address of a fixed memory address onto the stack, then calls set_initial_state_and_call, then adds 4 to a7, then jumps to another point in the code.
+- `initialize_game_state`: Initializes game state variables including position and counters, performs boundary checks on a counter, and manages state transitions when limits are exceeded.
+- `update_game_state`: Updates game state variables including position and counters, performs boundary checks on a counter, and manages state transitions when limits are exceeded.
+- `process_item_action`: Checks if a value equals 6 and branches if not, otherwise processes item actions based on character values and updates global variables accordingly.
+- `check_and_call`: Compares a value with 20 and branches if not equal, then calls a routine with a fixed parameter, adds 4 to the stack pointer, compares another value with 7 and branches if less or equal, then calls the same routine again with a different fixed parameter.
+- `frag_pea_jsr_addq_bra`: Short code fragment that pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_cmp_bne_pea_jsr_addq_bra`: Short code fragment that compares d5 with 148, then branches if the last result was not zero, then pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `update_status_byte`: Reads a long value from a global offset, uses it as an address offset to access memory, adds the value to a pointer, then reads a byte from that location and stores it in another global variable.
+- `update_byte_pointer`: Reads a long value from a global offset, uses it as an address offset to access memory, adds the value to a pointer, then reads a byte from that location and adds it to another memory location.
+- `frag_cmp_bne_pea_jsr_addq_bra_2`: Short code fragment that compares d5 with 15, then branches if the last result was not zero, then pushes the address of a location in the code onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_cmp_bne_pea_jsr_addq_bra_3`: Short code fragment that compares d5 with 14, then branches if the last result was not zero, then pushes the address of a location in the code onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_cmp_bne_pea_jsr_addq_bra_4`: Short code fragment that compares d5 with 16, then branches if the last result was not zero, then pushes the address of a location in the code onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_cmp_beq_clr_bra`: Short code fragment that compares d5 with 29, then branches if the last result was zero, then compares d5 with 31, then branches if the last result was zero, then clears the memory at an offset from a5, then jumps to another point in the code.
+- `process_and_update`: Loads a byte value from a table using an offset from a global variable, compares it with another value, and if they don't match, branches to another routine.
+- `frag_addq_move_lea_tst_bne_bra`: Short code fragment that adds 2 to the memory at an offset from a5, then copies the memory at an offset from a5 to d0, then loads the address of the memory at an offset from a4 into a0, then tests an indexed entry from a0, then branches if the last result was not zero, then jumps to another point in the code.
+- `frag_jsr_move_tst_bne_pea_addq_bra`: Short code fragment that calls another routine, then copies d0 to the memory at an offset from a5, then tests the memory at an offset from a5, then branches if the last result was not zero, then pushes the address of a location in the code onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `update_game_state_2`: Reads a global variable at offset -8 from a5, performs conditional operations based on its value, updates a counter in a table, and calls several routines with parameters from global variables.
+- `frag_cmpi_bne_jsr_move_addq_cmp_moveq_a`: Short code fragment that compares the memory at an offset from a5 with 2, then branches if the last result was not zero, then calls another routine, then copies d0 to d4, then adds 8 to d4, then compares d4 with 8, then branches if the last result was not zero, then loads 34 into d4, then adds 100 to the memory at an offset from a4, then jumps to another point in the code.
+- `update_counter_and_check`: Updates a counter value by adding eight to it, compares the result with a global value, and branches based on the comparison outcome.
+- `reset_and_increment_counter`: Checks if a counter equals three, and if so, clears the counter and increments it while performing conditional operations.
+- `update_and_process`: Calls several routines with parameters from global variables, updates a byte at an offset in a structure, performs arithmetic operations on values from memory, and conditionally sets flags based on a test result.
+- `frag_move_muls_lea_tst_bge_bra`: Short code fragment that copies the memory at an offset from a4 to d0, then multiplies d0 by 22 (signed), then loads the address of the memory at an offset from a4 into a0, then tests an indexed entry from a0, then branches if the comparison was greater or equal, then jumps to another point in the code.
+- `update_entity_state`: Updates an entity's state based on a lookup table value, modifies counters and flags in a structure, and performs conditional operations including calls to handlers for specific conditions.
+- `load_and_process_byte_value`: Loads a byte value from a lookup table based on a word index, checks if the most significant bit is set, and performs conditional operations.
+- `lookup_and_modify`: Performs a lookup using two values as indices, modifies a global variable based on the lookup result, and updates another value in memory depending on whether the lookup result is less than 31.
+- `frag_movea_addq_bra`: Short code fragment that copies the memory at an offset from a4 to a0, then adds 1 to an indexed entry from a0, then jumps to another point in the code.
+- `frag_tst_bne_pea_jsr_addq_bra`: Short code fragment that tests d4, then branches if the last result was not zero, then pushes the address of a location in the code onto the stack, then calls another routine, then adds 4 to a7, then pushes the address of a location in the code onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_pea_jsr_addq_bra_2`: Short code fragment that pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_pea_jsr_addq_bra_3`: Short code fragment that pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_cmpi_bne_clr_lea_movea_moveq_bra`: Short code fragment that compares the memory at an offset from a5 with 7, then branches if the last result was not zero, then clears the memory at an offset from a5, then loads the address of the memory at an offset from a4 into a0, then copies a0 to a2, then loads 0 into d4, then jumps to another point in the code.
+- `validate_and_increment`: Validates conditions on memory locations, calls routines with parameters, increments counters, and compares them against a limit to continue or exit a loop.
+- `frag_cmpi_bne_pea_jsr_addq_bra_2`: Short code fragment that compares the memory at an offset from a5 with 9, then branches if the last result was not zero, then pushes the address of a fixed memory address onto the stack, then calls set_initial_state_and_call, then adds 4 to a7, then jumps to another point in the code.
+- `validate_and_dispatch`: Compares a word value with five, and if less than five, branches to another location.
+- `frag_movea_cmpi_bne_pea_jsr_addq_bra`: Short code fragment that copies the memory at an offset from a4 to a0, then compares the memory at an offset from a0 with 9, then branches if the last result was not zero, then pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_move_ext_bra`: Short code fragment that copies the memory at an offset from a5 to d0, then sign-extends d0, then jumps to another point in the code.
+- `frag_addi_bra`: Short code fragment that adds 760 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_addi_bra_movem_unlk_rts`: Short code fragment that adds 360 to the memory at an offset from a4, then jumps to another point in the code, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `frag_addi_bra_2`: Short code fragment that adds 100 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_tst_bne_cmpi_bls_bra`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was not zero, then compares the memory at an offset from a4 with 7, then branches if the comparison was lower or same (unsigned), then jumps to another point in the code.
+- `calculate_and_dispatch`: Calculates values using arithmetic operations on data from global variables, stores results in memory, calls routines with calculated parameters, and updates a byte in a structure based on the calculations.
+- `update_character_position`: Updates character position coordinates based on movement calculations and checks boundaries, then calls a delta calculation routine with updated values.
+- `frag_addq_cmp_bcs_bra`: Short code fragment that adds 1 to d4, then compares d4 with 11, then branches if the carry flag is set, then jumps to another point in the code.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `frag_bra_3`: Short code fragment that jumps to another point in the code.
+- `adjust_timer_value`: Adjusts a timer value stored at a specific offset in memory by adding a calculated increment, then performs a comparison with another timer value to determine conditional execution.
+- `frag_pea_jsr_addq_bra_4`: Short code fragment that pushes the address of a location in the code onto the stack, then calls another routine, then adds 4 to a7, then pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_lea_movea_moveq_bra`: Short code fragment that loads the address of the memory at an offset from a4 into a0, then copies a0 to a2, then loads 1 into d4, then jumps to another point in the code.
+- `process_record_entries`: Processes record entries by checking conditions on a structure, clearing flags, calling a reset routine, decrementing a counter, and updating pointers while looping through records.
+- `frag_subq_cmp_bcc_asl_move_jmp`: Short code fragment that subtracts 5 from d0, then compares d0 with 7, then branches if the carry flag is clear, then shifts d0 left by 1, then copies a location in the code to d0, then jumps to another point in the code.
+- `frag_move_ext_movea_adda_subq_tst_bne_j`: Short code fragment that copies the memory at an offset from a5 to d0, then sign-extends d0, then copies d0 to a0, then adds the memory at an offset from a4 to a0, then subtracts 1 from the memory at an offset from a0, then tests the memory at an offset from a0, then branches if the last result was not zero, then calls load_bytes_from_lookup_table, then jumps to another point in the code.
+- `frag_cmpi_bne_pea_jsr_addq_move_bra`: Short code fragment that compares the memory at an offset from a5 with 5, then branches if the last result was not zero, then pushes the address of a fixed memory address onto the stack (2 times in a row), then calls another routine, then adds 8 to a7, then copies d0 to d5, then jumps to another point in the code.
+- `validate_and_dispatch_2`: Loads a byte value from a table using an index from a global variable, then performs different actions based on the loaded value.
+- `load_byte_from_table`: Loads a byte from a table using an index from a global variable, then performs different actions based on the loaded value.
+- `frag_cmpi_bge_pea_jsr_addq_bra`: Short code fragment that compares the memory at an offset from a4 with 10, then branches if the comparison was greater or equal, then pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_move_ext_movea_pea_jsr_addq_bra`: Short code fragment that copies the memory at an offset from a2 to d0, then sign-extends d0 (2 times in a row), then copies d0 to a0, then pushes the address of the memory at an offset from a0 onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `check_and_call_2`: Tests a byte value at a specific offset from a4 and branches to different locations based on the result.
+- `frag_pea_jsr_addq_bra_5`: Short code fragment that pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_cmpi_bge_pea_jsr_addq_bra_2`: Short code fragment that compares the memory at an offset from a4 with 10, then branches if the comparison was greater or equal, then pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `update_and_call`: Loads a word value from memory, extends it to long format, then calls a routine with the extended value.
+- `frag_pea_jsr_addq_bra_6`: Short code fragment that pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_tst_beq_pea_jsr_addq_bra`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was zero, then pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_tst_beq_pea_jsr_addq_bra_2`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was zero, then pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_pea_jsr_addq_bra_7`: Short code fragment that pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `compare_and_increment`: Loads a word value from memory, extends it to long format, then calls a routine with that value.
+- `frag_pea_jsr_addq_move_bra`: Short code fragment that pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then copies 1 to the memory at an offset from a4, then pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_cmpi_bge_pea_jsr_addq_bra_3`: Short code fragment that compares the memory at an offset from a4 with 5, then branches if the comparison was greater or equal, then pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_cmpi_ble_pea_jsr_addq_bra`: Short code fragment that compares the memory at an offset from a4 with 7, then branches if the comparison was less or equal, then pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_pea_jsr_addq_bra_8`: Short code fragment that pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_pea_jsr_addq_bra_9`: Short code fragment that pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_pea_jsr_addq_bra_10`: Short code fragment that pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_cmp_bcc_asl_move_jmp`: Short code fragment that compares d0 with 14, then branches if the carry flag is clear, then shifts d0 left by 1, then copies a location in the code to d0, then jumps to another point in the code.
+- `frag_bra_4`: Short code fragment that jumps to another point in the code.
+- `validate_and_call`: Compares byte values at specific offsets from a2 and a4, then calls a routine with a memory address.
+- `frag_movea_move_pea_jsr_addq_bra`: Short code fragment that copies the memory at an offset from a4 to a0, then copies 1 to the memory at an offset from a0, then pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_cmpi_bne_moveq_move_jsr_addq_bra`: Short code fragment that compares the memory at an offset from a2 with 2, then branches if the last result was not zero, then loads 0 into d0, then copies the memory at an offset from a2 to d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `copy_and_compare`: Copies a word value from a specific offset in a structure to another location, then performs a multiplication and uses the result as an index to read a byte from a table.
+- `update_game_state_3`: Updates a game state counter and performs conditional operations based on the counter value, including calling different routines with specific parameters.
+- `frag_cmp_bne_movea_adda_addi_pea_jsr_ad`: Short code fragment that compares d4 with 8, then branches if the last result was not zero, then copies the memory at an offset from a4 to a0, then adds d4 to a0, then adds 10 to the memory at a0, then pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `increment_and_call`: Increments a byte value at an offset from a0, then calls multiple routines with different parameters.
+- `frag_pea_jsr_addq_bra_11`: Short code fragment that pushes the address of a location in the code onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `handle_special_conditions`: Checks the value of a game state counter and calls different routines based on whether it equals 6, 8, or 9.
+- `frag_cmpi_bne_tst_beq_pea_jsr_addq_bra`: Short code fragment that compares the memory at an offset from a5 with 7, then branches if the last result was not zero, then tests the memory at an offset from a4, then branches if the last result was zero, then pushes the address of a fixed memory address onto the stack, then calls set_initial_state_and_call, then adds 4 to a7, then jumps to another point in the code.
+- `frag_pea_jsr_addq_bra_12`: Short code fragment that pushes the address of a location in the code onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_cmpi_bge_tst_beq_move_ext_addq_bra`: Short code fragment that compares the memory at an offset from a5 with 5, then branches if the comparison was greater or equal, then tests the memory at an offset from a4, then branches if the last result was zero, then copies the memory at an offset from a5 to d0, then sign-extends d0, then adds 1 to d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `validate_and_setup_display`: Validates certain conditions related to game state and calls a display setup routine when specific criteria are met.
+- `set_flag_conditions`: Sets specific flags in global variables based on the value of a game state counter, then calls another routine with a parameter.
+- `frag_move_ext_jsr_addq_pea_bra`: Short code fragment that copies the memory at an offset from a5 to d0, then sign-extends d0, then copies d0 to the stack, then calls set_initial_state_and_call, then adds 4 to a7, then pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `process_and_patch`: Decrements a counter at a specific offset, clears a byte value in a structure, then performs a loop that calls two routines with parameters derived from the processed data.
+- `increment_and_process`: Increments a counter and processes data until a condition is met, then calls a routine with parameters derived from the processed data.
+- `check_and_execute`: Tests a word value at a specific offset and branches if it's zero.
+- `frag_pea_jsr_addq_bra_13`: Short code fragment that pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `check_and_dispatch`: Checks if a game state counter equals 8, then performs additional checks on global variables before calling another routine.
+- `clear_and_dispatch`: Clears a byte value at a specific offset in a structure, loads a word from memory, extends it to long, and dispatches to different code paths based on its value.
 - `iterate_display_setup_loop`: Increments a local counter while calling another routine and a display routine, stopping if a specific return value or a maximum count is reached.
 - `invoke_display_setup`: Calls a routine that sets a mode byte and an offset using a value from a global variable and a constant.
 - `set_initial_state_and_call`: Checks a bit in a global variable and, if not set, stores a passed parameter into a global variable, resets another global variable to zero, and calls another routine.
@@ -171,7 +265,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decrement_offset_on_condition`: Compares a word to a constant and, if it is not greater or equal, decrements a byte at a location relative to a pointer.
 - `increment_vertical_offset_above_ten`: Adds one to a stored vertical offset when the difference is above ten, and otherwise leaves it unchanged.
 - `handle_error_message`: Checks if a parameter is not equal to two and, if so, calls three other routines with constant arguments and a global variable pointer while referencing error text.
-- `select_index_with_range_checks`: Indexes a table with a short parameter, applies a series of range checks to choose a small index, then returns a combined value formed from that index and an input register.
+- `select_blitter_mode`: The routine indexes a table with a short parameter, applies a series of range checks to choose a small index, then returns a combined value formed from that index and an input register.
 - `modify_registers_and_test_bit`: Loads a word from a pointer, increments a byte, and tests a bit in a register.
 - `update_index_from_joystick`: Checks a joystick port and, if certain conditions are met, resets a stored index to zero and sets it to nine, or otherwise updates a stored index based on certain conditions.
 - `check_joystick_and_reset_index`: Checks the state of a joystick port and, if certain conditions are met, resets a stored index to zero and sets it to nine, or otherwise updates a value from a table and calls another routine.
@@ -187,7 +281,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `blit_four_planes_by_table`: Loops over four bitplane pointers held in a table, waiting on the blitter when busy, and programs its registers for each plane from stored values.
 - `execute_indirect_call`: Loads an address from a table and calls the routine at that address.
 - `execute_indirect_function`: loads a function pointer from a memory location relative to a register and executes it.
-- `set_bit_and_test_register`: Performs a bitwise OR with a constant on a byte-sized register, tests a bit in a long-word register, and adds a zero-value byte to a register.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs two instructions (andi.b, addi.b) and then falls through into the code that follows, with no return of its own.
 - `calculate_coordinate_offset`: Calculates a coordinate offset using a table, checks certain conditions, and writes a value to a memory location based on the result of another routine.
 - `calculate_masked_offset_2`: Negates a word in a register and performs conditional checks on a register before branching.
 - `calculate_masked_offset`: Performs several conditional checks and arithmetic operations, calls a routine via a pointer, and stores a masked value into a memory location.
@@ -221,6 +315,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `fill_table_with_random_values`: Fills word table entries with values from the random generator masked to twelve bits, then calls a routine to finish the table.
 - `compare_and_dispatch_table_entry`: Compares a value loaded from a table against a limit and, if not equal, calls a routine using a pointer or value pushed onto the stack.
 - `dispatch_table_index_and_execute`: Loads a value from a table using an index, increments that index masked to a certain range, and branches to a routine or executes conditional logic based on that value.
+- `load_and_call_coordinates`: Loads 16-bit values from offsets -17784 and -17782 of a global structure, passes them as parameters to a library routine, then loads another value and calls the same routine with that value.
+- `format_and_display`: Formats coordinate and memory values by shifting bits, calling library routines with these values, and then incrementing a pointer.
+- `display_attributes`: Calls library routines to display attribute values from memory, including a value that is extended from word to long format before being passed to the routine.
+- `frag_jsr_bra`: Short code fragment that calls collect_flagged_table_entries, then jumps to another point in the code.
+- `display_stats`: Checks if a value in memory is negative and clears it if so.
+- `frag_pea_jsr_addq_bra_14`: Short code fragment that pushes the address of a location in the code onto the stack, then calls increment_pointer_and_test, then adds 4 to a7, then jumps to another point in the code.
 - `branch_to_table_address`: Decrements a register, compares it to a constant, and if a condition is met, shifts the register and jumps to an address loaded from a table.
 - `tiny_move_unlk_rts`: Small routine of 3 instructions that copies (a7)+ to d4, then removes the stack frame held in a5, then returns.
 - `enqueue_event_if_not_full`: Advances a write index through a 32-entry ring and, unless the ring is full, stores the argument at the new position.
@@ -323,6 +423,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decrement_counter_and_update_state`: Writes constant words to two offsets of a structure pointed to by the first argument, then reads a byte from an offset of the second argument.
 - `start_audio_channel_one_playback`: Stores channel-one state bytes, then writes the sample pointer, length, and period from its three arguments, along with a volume of 64, to the channel-one registers, and enables the channel-one interrupt and DMA.
 - `silence_audio_con_one`: Clears the low bit of a channel-one state byte, then sets the channel-one volume register to zero and the period register to two.
+- `frag_lea_move_rts`: Short code fragment that loads the address of the memory at an offset from a4 into a1, then copies the memory at an offset from a7 to d0, then copies d0 to the memory at an offset from a1, then returns.
 - `store_four_channel_values`: Stores four 32-bit arguments into four state slots in a global block, one argument per slot.
 - `initialise_four_audio_channels`: Stores two copies of each of four 32-bit arguments into a global block, zeroes the volume registers of all four audio channels, and copies four words from a table into state.
 - `mute_all_audio_channels`: Zeroes the volume registers of all four audio channels, clears the DMA enable bits for channels zero to three, and sets a status byte to a terminal value.
@@ -462,41 +563,93 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_infinite_loop`: The routine executes an infinite loop that repeats a single instruction indefinitely.
 - `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_51`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_3`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_37`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_52`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry_4`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_4`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_38`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_53`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_54`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_55`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_5`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_6`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_39`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_56`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_40`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_41`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_42`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_43`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_44`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_45`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_57`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_46`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_58`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_7`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_8`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_47`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_59`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_60`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_61`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_62`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry_5`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_9`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_63`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_48`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_64`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry_6`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_10`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_49`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_65`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_50`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_66`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_67`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_68`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_51`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_69`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_52`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_11`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_12`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_53`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_7`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_13`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_14`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_15`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_54`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_16`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_17`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry_8`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_18`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry_9`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_70`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_55`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_71`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_19`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_20`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_56`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_72`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_57`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_58`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_59`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_73`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_60`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_61`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_10`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_11`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_62`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_21`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_22`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry_12`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_23`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_74`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry_13`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_14`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_15`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_75`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_76`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry_16`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_17`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_18`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -504,6 +657,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_vector_entry_19`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_25`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry_20`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_77`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_78`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_79`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_26`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_27`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry_21`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -521,6 +677,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_vector_entry_26`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_35`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_36`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_80`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_81`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_82`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry_27`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_28`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_29`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -535,6 +694,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_41`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry_34`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_35`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_63`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_42`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_43`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_44`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
@@ -542,6 +702,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_46`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_47`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry_36`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_83`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_48`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_49`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_50`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.

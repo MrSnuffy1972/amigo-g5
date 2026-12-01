@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (1805520 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 81 raw-word lines |
 | Functions named and described | pass, 22 of 22 named (0 author symbols), 22 of 22 described (5 by rule, 8 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 372 of 372 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 375 of 375 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 761 of 761 instructions identical in start and length, 0 mismatches |
 
@@ -40,9 +40,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - super cars ii (1991)(gremlin)[cr skr](disk 2 of 2)/Super Cars II (1991)(Gremlin)[cr SKR](Disk 2 of 2).adf: custom-format (non-DOS) disk, 1738 non-empty blocks: matched against track-loaded segments
 - super cars ii (1991)(gremlin)[cr skr](disk 1 of 2)/Super Cars II (1991)(Gremlin)[cr SKR](Disk 1 of 2).adf: the boot block reads 25600 bytes from disk offset 872448 to an address (found statically); recovered as a unit
 - runtime segment an address: 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 81 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 42 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 243 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 82 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 43 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 244 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - super cars ii (1991)(gremlin)[cr skr](disk 1 of 2)/Super Cars II (1991)(Gremlin)[cr SKR](Disk 1 of 2).adf: 1 logged loads cover 25600 bytes of the image
 - 2 packed track region(s), 1751040 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 

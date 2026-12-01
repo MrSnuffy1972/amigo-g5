@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (908640 top-level bytes in 17 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 286 of 286 named (0 author symbols), 286 of 286 described (63 by rule, 52 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1554 of 1554 (100.00%) |
+| Bytes classified (913760 top-level bytes in 17 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 9 raw-word lines |
+| Functions named and described | pass, 320 of 320 named (0 author symbols), 320 of 320 described (74 by rule, 74 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2173 of 2173 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 16892 bytes, 89 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6201 of 6205 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7329 of 7333 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 34968 |
-| code | 21502 |
-| data | 452760 |
+| code | 25844 |
+| data | 453538 |
 | padding | 3122 |
 | unused | 396288 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:WALKTRO | 4 | 2483 | 51 |
 | startup | 1 | 901 | 63 |
 | Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1129 | 35 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 861 | 81 |
 | code (raw code file, load address unknown) | 1 | 1949 | 89 |
 
@@ -43,11 +43,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - walker (1993)(psygnosis)(disk 1 of 3)[cr scx]/Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:game/nwalkedd.ppp: high-entropy data file (7.96 bits/byte), classified as packed data
 - walker (1993)(psygnosis)(disk 1 of 3)[cr scx]/Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:game/nwlevdd.ppc: high-entropy data file (7.98 bits/byte), classified as packed data
 - walker (1993)(psygnosis)(disk 1 of 3)[cr scx]/Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:game/nwlevdd.ppp: high-entropy data file (7.96 bits/byte), classified as packed data
-- 4 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 7 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500): 10 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - walker (1993)(psygnosis)(disk 1 of 3)[cr scx]/Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:s/code: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 10 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 10 immediate
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 11 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 10 immediate, 1 displacement
 
 ## Cracktros (kept, not protection)
 
@@ -55,7 +55,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Copy protection found
 
-- none found
+- `update_render_parameters_and_expand` (runtime segment an address): Initializes a memory region with a specific pattern using a loop, then performs a series of conditional updates to a structure in a6. Kind: disk hardware/track check. Pass path: the loop continues or the routine completes normally without triggering a crash/reset/sabotage.
 
 ## Functions
 
@@ -187,6 +187,40 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `initialize_and_process`: Initializes memory locations with sequential values, calls other routines multiple times, clears memory regions, and performs additional processing operations before returning.
+- `load_and_store_data`: Loads three longwords from a memory location, stores the first one at offset 8, moves the second and third to the original location, then writes multiple values to global variables based on a bit test result.
+- `frag_lea_cmpi_bne_move_bra`: Short code fragment that loads the address of a fixed memory address into a1, then compares a fixed memory address with 7, then branches if the last result was not zero, then copies 1 to a fixed memory address, then jumps to another point in the code.
+- `calculate_and_copy_values`: Performs arithmetic operations on word values from tables, updates counters and accumulators, divides values, and copies calculated results into a structure through a loop with decrementing counter.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `update_bitmasks_and_structure`: Sets a bit in a byte at offset 496 of a structure and in a global variable, clears specific bits in two words at offsets 0 and 1 of that structure, writes a value to a memory location, and then writes several values to a structure based on a bit test result.
+- `save_context`: Saves the processor context registers and state information to a structure, including program counter and stack pointer values, then waits for a specific bit in a control structure to clear before returning.
+- `transform_vector_matrix`: Calculates a 3x3 transformation matrix by performing cross-products and arithmetic on three 16-bit values retrieved from a table, then uses this matrix to transform a series of 3D vectors through multiplication and division, storing the resulting coordinates back into a table.
+- `process_coordinate_cross_product`: Sets several pointers and global values, then enters a loop that reads indices from a table, fetches coordinate pairs from a table in a6, calculates the difference between cross products of these coordinates, and if the result is non-positive, calls another routine to update a destination table.
+- `update_interpolated_data`: Calculates a value by dividing a negative d5 by the high word of a global variable, clamps it to 50, and copies a word from a source table at a calculated offset to two different locations in a destination table, then enters a loop that processes a list of indices and calls another routine.
+- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+- `filter_and_update_coordinates`: Initializes several pointers and global values, then enters a loop that reads indices from a table, fetches coordinate pairs from a table in a4, calculates the difference between cross products, and if the result is non-negative, writes a scaled value to a destination table and calls another routine.
+- `write_scaled_index`: Calculates a value by shifting d5 right by 4, clamps it to 50, and writes the result multiplied by 2 to a destination table at an offset derived from d7, then enters a loop that processes a list of indices and calls another routine.
+- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
+- `interpolate_coordinate_range`: Performs linear interpolation between two coordinate pairs based on a global value and updates the resulting values.
+- `interpolate_and_update_coordinates`: Performs linear interpolation between two points based on a global value and updates a structure in a6 with the resulting coordinate data, including calculated offsets and bit-packed values.
+- `calculate_coordinates`: Performs coordinate calculations using bit manipulation and arithmetic operations to determine positions, stores results in memory locations, and handles conditional processing based on flags.
+- `process_tile_data`: Processes tile data by extracting and masking word values from a source pointer, then calling another routine with the processed data before storing results back to memory.
+- `copy_and_process_words`: Copies word values from one memory location to another while applying bit masking operations to extract specific components, then calls a processing routine and stores the result.
+- `process_and_store_data`: Processes data by extracting and masking word values, calling a processing routine, then storing the results to two consecutive memory locations before decrementing a loop counter.
+- `duplicate_and_process`: Duplicates processed word values by copying them to two consecutive memory locations after applying bit masking and calling a processing routine, then decrements a loop counter.
+- `frag_move_andi_cmp_beq_bgt_addq_bra`: Short code fragment that copies d0 to d1, then copies d0 to d2, then masks d0 with 15, then masks d1 with 240, then masks d2 with 3840, then compares d0 with d3, then branches if the last result was zero, then branches if the comparison was greater, then adds 1 to d0, then jumps to another point in the code.
+- `frag_subq_cmp_beq_bgt_addi_bra`: Short code fragment that subtracts 1 from d0, then compares d1 with d4, then branches if the last result was zero, then branches if the comparison was greater, then adds 16 to d1, then jumps to another point in the code.
+- `frag_subi_cmp_beq_bgt_addi_bra`: Short code fragment that subtracts 16 from d1, then compares d2 with d5, then branches if the last result was zero, then branches if the comparison was greater, then adds 256 to d2, then jumps to another point in the code.
+- `frag_subi_or_rts`: Short code fragment that subtracts 256 from d2, then merges d2 into d0, then merges d1 into d0, then returns.
+- `update_render_parameters_and_expand`: Initializes a memory region with a specific pattern using a loop, then performs a series of conditional updates to a structure in a6.
+- `setup_render_parameters`: Sets up rendering parameters by writing specific values to memory locations, performs conditional checks on flags, and updates various graphics-related registers before returning.
+- `calculate_differences`: Calculates differences between corresponding values from two memory regions, shifts the results right by four bits, and stores them in a third memory region while decrementing a loop counter.
+- `expand_bitmask_to_coordinate_table`: Reads a sequence of bytes from a table, converts each byte into a series of 8-bit character values via a nested loop, and then expands these values into a larger table of coordinate pairs based on bitwise flags.
+- `update_and_process_data`: Updates data by performing bit tests and arithmetic operations, stores results in memory, handles loop control with decrementing counters, and performs conditional processing based on comparisons.
+- `frag_move_rts`: Short code fragment that copies 27580 to a fixed memory address, then copies 1 to a fixed memory address, then returns.
+- `frag_move_not_add_lea_movea_jsr_bra`: Short code fragment that copies a0 to a fixed memory address, then inverts d0, then adds d0 to d0 (2 times in a row), then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to a0, then calls the routine whose address is in a0, then jumps to another point in the code.
+- `frag_move_rts_2`: Short code fragment that copies 0 to a fixed memory address, then returns.
+- `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

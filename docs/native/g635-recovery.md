@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (924288 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 108 raw-word lines |
-| Functions named and described | pass, 200 of 200 named (0 author symbols), 200 of 200 described (8 by rule, 178 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2532 of 2532 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 11264 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4661 of 4667 instructions identical in start and length, 2 mismatches |
+| Bytes classified (924240 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 96 raw-word lines |
+| Functions named and described | pass, 190 of 190 named (0 author symbols), 190 of 190 described (43 by rule, 14 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2570 of 2570 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 7680 bytes, 0 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 4607 of 4613 instructions identical in start and length, 2 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 19662 |
-| code | 29294 |
-| data | 629854 |
-| padding | 742 |
+| asset | 21832 |
+| code | 31892 |
+| data | 625032 |
+| padding | 748 |
 | unused | 244736 |
 
 ## Code units
@@ -29,38 +29,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Rick Dangerous.adf:bootblock | 1 | 56 | 1 |
 | logged disk load from Rick Dangerous.adf boot-block load | 1 | 215 | 12 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 293 | 11 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 195 | 10 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3871 | 164 |
-| Rick Dangerous.adf bytes 212992-214016 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Rick Dangerous.adf bytes 221696-222720 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Rick Dangerous.adf bytes 223744-224768 (code never loaded by a reference run) | 1 | 0 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 475 | 20 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3867 | 157 |
 | Rick Dangerous.adf bytes 226304-226816 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Rick Dangerous.adf bytes 228352-228864 (code never loaded by a reference run) | 1 | 24 | 1 |
 | Rick Dangerous.adf blocks 2-15 (bytes 1024-8192) (code never loaded by a reference run, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
 - Rick Dangerous/Rick Dangerous.adf: custom-format (non-DOS) disk, 1280 non-empty blocks: matched against track-loaded segments
-- reference run failed (Karl 4 Nov 2026): run play-long-joy slid through memory (an address: 6 64 KB pages each with >= 29491 distinct PCs executed, 98304 of its 121382 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
-- reference run failed (Karl 4 Nov 2026): run play-long-keys slid through memory (an address: 6 64 KB pages each with >= 29491 distinct PCs executed, 98304 of its 121382 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
-- reference run failed (Karl 4 Nov 2026): run play-long-mixed slid through memory (an address: 6 64 KB pages each with >= 29491 distinct PCs executed, 98304 of its 121382 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
+- reference run failed (Karl 4 Nov 2026): run play-long-joy slid through memory (an address: 8 64 KB pages each with >= 29491 distinct PCs executed, 121382 of its 121382 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
+- reference run failed (Karl 4 Nov 2026): run play-long-keys slid through memory (an address: 8 64 KB pages each with >= 29491 distinct PCs executed, 121382 of its 121382 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
+- reference run failed (Karl 4 Nov 2026): run play-long-mixed slid through memory (an address: 8 64 KB pages each with >= 29491 distinct PCs executed, 121382 of its 121382 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - Rick Dangerous/Rick Dangerous.adf: the boot block reads 14848 bytes from disk offset 522240 to an address (found statically); recovered as a unit
-- runtime segment an address (play-rs-m1500): 251 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-long-joy): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 128 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 2152 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- Rick Dangerous/Rick Dangerous.adf: bytes 212992-214016 look like code no run loaded: recovered position-independently (load address unknown)
-- Rick Dangerous/Rick Dangerous.adf: bytes 221696-222720 look like code no run loaded: recovered position-independently (load address unknown)
-- Rick Dangerous/Rick Dangerous.adf: bytes 223744-224768 look like code no run loaded: recovered position-independently (load address unknown)
+- runtime segment an address: 380 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2190 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Rick Dangerous/Rick Dangerous.adf: bytes 226304-226816 look like code no run loaded: recovered position-independently (load address unknown)
-- Rick Dangerous/Rick Dangerous.adf: bytes 228352-228864 look like code no run loaded: recovered position-independently (load address unknown)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-long-joy)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (38 bytes change between runtime segment an address (play-long-joy) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 displacement
-- Rick Dangerous/Rick Dangerous.adf: 6 logged loads cover 18944 bytes of the image
-- Rick Dangerous/Rick Dangerous.adf: 24 track-loaded blocks found in recovered runtime segments and classified through them
+- Rick Dangerous/Rick Dangerous.adf: 2 logged loads cover 15360 bytes of the image
+- Rick Dangerous/Rick Dangerous.adf: 34 track-loaded blocks found in recovered runtime segments and classified through them
 - Rick Dangerous.adf blocks 2-15 (bytes 1024-8192) (code never loaded by a reference run, load address unknown): never-loaded code-like bytes recovered position-independently (load address unknown, 0 of 7168 bytes decode)
 - Rick Dangerous/Rick Dangerous.adf: blocks 17-17 (bytes 8704-9216) outside the filesystem hold data, not code (opcode density 0.000, entropy 1.50)
 - Rick Dangerous/Rick Dangerous.adf: blocks 20-186 (bytes 10240-95744) outside the filesystem hold data, not code (opcode density 0.003, entropy 5.29)
@@ -68,10 +53,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Rick Dangerous/Rick Dangerous.adf: blocks 357-364 (bytes 182784-186880) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.77)
 - Rick Dangerous/Rick Dangerous.adf: blocks 367-374 (bytes 187904-192000) outside the filesystem hold data, not code (opcode density 0.000, entropy 1.65)
 - Rick Dangerous/Rick Dangerous.adf: blocks 377-384 (bytes 193024-197120) outside the filesystem hold data, not code (opcode density 0.000, entropy 1.86)
-- Rick Dangerous/Rick Dangerous.adf: blocks 386-414 (bytes 197632-212480) outside the filesystem hold data, not code (opcode density 0.020, entropy 5.35)
-- Rick Dangerous/Rick Dangerous.adf: blocks 423-423 (bytes 216576-217088) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.23)
-- Rick Dangerous/Rick Dangerous.adf: blocks 426-428 (bytes 218112-219648) outside the filesystem hold data, not code (opcode density 0.034, entropy 0.76)
-- Rick Dangerous/Rick Dangerous.adf: blocks 431-431 (bytes 220672-221184) outside the filesystem hold data, not code (opcode density 0.008, entropy 5.32)
+- Rick Dangerous/Rick Dangerous.adf: blocks 386-416 (bytes 197632-213504) outside the filesystem hold data, not code (opcode density 0.026, entropy 5.42)
 - Rick Dangerous/Rick Dangerous.adf: blocks 653-653 (bytes 334336-334848) outside the filesystem hold data, not code (opcode density 0.008, entropy 1.53)
 - Rick Dangerous/Rick Dangerous.adf: blocks 843-907 (bytes 431616-464896) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.54)
 - Rick Dangerous/Rick Dangerous.adf: blocks 915-915 (bytes 468480-468992) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.08)
@@ -111,7 +93,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Rick Dangerous/Rick Dangerous.adf: blocks 1235-1235 (bytes 632320-632832) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.08)
 - Rick Dangerous/Rick Dangerous.adf: blocks 1243-1759 (bytes 636416-901120) outside the filesystem hold data, not code (opcode density 0.002, entropy 4.87)
 - 1 executed PCs start inside another executed instruction (overlapping-instruction idiom): decoded and counted as instruction starts
-- 5 never-loaded region(s), 10752 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 2 never-loaded region(s), 7680 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 - 1 packed track region(s), 98304 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -137,7 +119,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `extract_flag_bit_from_table`: Scans a table of word pairs until a condition on a global mask is met, then reads a byte from a table entry and uses it as an index into a global mask to extract a bit, calling another routine if a borrow condition is detected.
 - `tiny_moveq_moveq`: Small routine of 2 instructions that loads 255 into d0, then loads 16 into d1.
 - `mask_and_conditional_call`: The routine masks a word from a register with a word from a register and, if a byte from a register is less than a byte from a register, it calls another routine and uses its returned word as the result; otherwise it returns the masked word.
-- `perform_arithmetic_on_registers`: Performs a series of arithmetic and bit manipulation operations on d1, d6, d7, and a3 before returning.
+- `refill_bit_buffer_from_a3_stream`: Adds d1 back into d7, shifts d6 right by d7, swaps d6, advances a3 by four and loads two bytes backwards into d6 with a byte swap, then resets d7 to sixteen minus d1.
 - `accumulate_32bit_from_bytes`: The routine reads four consecutive bytes from a pointer in a register and builds a 32-bit value in a register by concatenating each byte into the result.
 - `decode_and_fill_table_2`: Calls another routine to retrieve a count, then fills a stack-based buffer with bytes from that routine.
 - `build_and_execute_jump_table`: Copies ten words from a table to the stack and then jumps to the address stored at the top of the stack.
@@ -146,93 +128,79 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_data_blocks`: Copies a block of data from a source pointer to two different destination memory areas using a loop.
-- `reset_hardware_and_globals`: Sets several hardware registers and global variables to zero or specific constant values.
+- `copy_data_blocks`: copies a block of data from a source pointer to two different destination memory areas using a loop.
+- `reset_hardware_and_globals`: Sets several global variables and hardware registers to zero or specific constant values.
 - `evaluate_table_and_branch`: Checks a value in a table via an index and either calls another routine or updates a global variable and a status flag.
 - `reset_and_evaluate_table`: Calls a routine to reset hardware and globals, then performs a series of conditional calls based on the values of global variables and a table.
-- `set_global_pointer`: Sets a global variable to a specific value and returns immediately.
-- `process_bitfield_flags`: Iterates through bits of a value to check specific flags and updates a global structure with values from a table based on those flags.
-- `initialize_memory_tables`: Clears several memory ranges, populates a table with specific values derived from an index, and fills a sequence of bytes with a repeating pattern.
-- `update_byte_from_table`: If a byte at a location relative to the program counter is non-zero, it loads three bytes from a table, combines them using bitwise OR, and stores the result at that location, otherwise it returns.
-- `initialize_and_call_subroutines`: Writes a byte to the location pointed to by a0, then performs three consecutive sequences of loading a6 and a4 with relative addresses and calling another routine.
-- `decode_compressed_data_stream`: Iterates through a data stream to decompress bytes into a destination buffer using a variable-length encoding scheme.
-- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `store_register_values_to_structure_2`: Stores a byte from a register into a global variable at offset 32, stores a word from a pointer into a global variable at offset 21, and stores the incremented pointer into a global variable at offset 10.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `fetch_stream_byte`: Stores a byte from d0 into offset 32 of a structure, fetches a byte from a pointer in a0 and stores it in offset 21 of a structure, updates a pointer at offset 10 of the structure with the incremented a0, and branches to another routine.
-- `store_byte_and_pointer`: Stores a byte from a pointer in a0 into a structure at offset 21 of a4, then stores the incremented pointer in a0 into a structure at offset 10 of a4.
-- `parse_command_stream`: Reads a byte from a buffer in a0 and performs conditional updates to a structure pointed to by a4 based on the byte value.
-- `update_stream_state_and_fetch_byte`: Updates a structure containing bit-packed stream state and byte offsets, then fetches a byte from a source pointer to store in a destination structure while updating a pointer and a counter.
-- `execute_sequential_calls`: Loads three different relative addresses into a6 and calls another routine three times.
-- `update_system_state`: Disables interrupts and DMA, updates several values in a structure at a4, modifies hardware registers at a fixed address and a fixed address, and calls a routine via a pointer in a structure at a6.
-- `step_and_clamp_counter`: Adds a byte from a source to a byte at an offset in a structure; if the result is negative or exceeds a value at offset 4 of the source, it clamps the counter and stores a handler address.
-- `update_structure_pointer`: Adds a byte from a source to an offset in a structure, and if the result is negative, performs a comparison and potentially stores a new address at offset 20 of the structure.
-- `store_address_to_global`: If a word at offset 12 of a structure in a6 is non-zero, it loads the address of a location relative to the program counter into a0 and stores it at offset 20 of the structure in a6, then returns.
-- `update_memory_and_register`: Loads a byte from an offset of a5 into d0, adds d0 to a value at an offset of a6, and if the result is positive, performs several operations including clearing a byte at an offset of a6, moving a pointer to a4, writing 128 to a location at a4, and writing a value to a location at a4.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (btst.l) and then falls through into the code that follows, with no return of its own.
+- `frag_btst_move_rts`: Short code fragment that tests bit d0 of d5, then copies an address to a fixed memory address, then returns.
+- `process_bitfield_flags`: iterates through bits of a value to check specific flags and updates a global structure with values from a table based on those flags.
+- `initialize_memory_tables`: clears several memory ranges, populates a table with specific values derived from an index, and fills a sequence of bytes with a repeating pattern.
+- `parse_compressed_data_stream`: Decodes a custom compressed byte stream by interpreting control codes to expand data, handle jumps, and populate a lookup table.
+- `set_byte_at_pointer`: Stores a single byte into the memory location pointed to by a register.
+- `parse_bytecode_stream`: Iterates through a data stream to decode custom instruction bytes, updating internal counters and state structures.
+- `process_conditional_byte`: Compares a byte from a pointer against several values and updates a table or a global byte based on the result.
+- `manage_indexed_data`: Uses a byte from a structure to index into a table, updates several counters, and returns a calculated offset.
+- `configure_hardware_registers`: Writes values to a structure, modifies hardware registers for DMA and interrupts, and sets up a pointer to a routine.
+- `frag_lea_bsr`: Short code fragment that loads the address of a location in the code into a6, then calls another routine, then loads the address of a location in the code into a6, then calls another routine, then loads the address of a location in the code into a6, then calls another routine, then loads the address of a location in the code into a6.
+- `update_display_parameters`: Checks a bit flag in a structure, then writes four values to a memory location pointed to by a field within that structure.
+- `step_and_clamp_counter`: Adds a signed byte value to a counter and clamps the result if it falls below zero or exceeds a specified limit.
+- `update_min_value_and_pointer`: Compares two byte values, updates a byte in a structure with the minimum of the two, and stores a routine address in that structure.
+- `frag_tst_bne_lea_move_rts`: Short code fragment that tests the memory at an offset from a6, then branches if the last result was not zero, then loads the address of a location in the code into a0, then copies a0 to the memory at an offset from a6, then returns.
+- `increment_accumulated_value_2`: Adds two bytes together, stores the result in a global variable, and updates a structure if the result is negative.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `execute_iterative_subroutine_calls`: Calls a routine twice, then enters a loop that calls the same routine seven times while incrementing a value in a register and adjusting a pointer in a0 by an offset of thirty.
 - `update_string_table`: Iterates through a two-dimensional data structure to perform character-based replacements and pattern matching.
 - `redraw_cursor_and_name_buffer`: Converts the grid cursor position d2/d3 and the name-entry index d7 into screen coordinates and calls the draw routine three times to redraw the cursor, the name buffer and the current character.
-- `test_bit_in_d0`: Tests a bit in register d0 using the value in register d2.
-- `adjust_bcd_and_write`: Performs a binary-coded decimal adjustment on d2 using d0, stores a longword into a global variable, and then stores the byte eighty-nine into another global variable, then returns.
-- `handle_serial_interrupt`: Saves d0, reads a byte from a global variable, tests bit 3, and if set, performs bitwise operations on a byte from another global variable, stores the result in a third global variable, writes specific bytes to three global variables, restores d0, writes 8 to a hardware register, and returns from interrupt.
-- `return_from_interrupt`: If bit 0 of d0 is set, it writes the value 8 to a global variable, then writes 8 to a global variable and a hardware register before returning from an interrupt.
-- `process_input_state`: Clears a word in a global variable, reads a byte from a global variable, and evaluates bits within hardware input registers to calculate and store new values into a routine address and a global byte.
-- `update_interrupt_handler`: Updates a global variable with an interrupt handler address and returns the value in register D0.
-- `increment_and_restore_interrupt`: Increments a byte in a global variable, calls two other routines, writes the value 32 to a hardware register, and performs an interrupt return.
-- `clear_global_if_not_one`: Compares a byte from a global variable with 1; if it is not 1 and not less than 1, it clears the global variable and returns.
-- `set_bits_in_globals`: If a global variable is not less than 1, it sets bits 7 through 0 in five consecutive global variables.
+- `write_cia_registers`: Performs binary coded decimal arithmetic on two registers, writes a fixed value to a memory location, and then writes two specific values to a hardware register.
+- `update_keyboard_registers`: Reads from a hardware register, tests a bit, and conditionally updates multiple CIA registers including keyboard serial data and interrupt control.
+- `frag_btst_beq_move_nop_rte`: Short code fragment that tests bit 0 of d0, then branches if the last result was zero, then copies 8 to a fixed memory address, then copies the top of the stack to d0, then copies 8 to a fixed memory address, then pauses for one no-operation step, then returns from the exception.
+- `process_input_state`: Evaluates bits within a global variable and hardware input registers to calculate and store new values into a routine address and a global byte.
+- `frag_move_rts`: Short code fragment that copies an address to a fixed memory address, then returns.
+- `increment_and_reset_global`: Increments a global variable, calls two other routines, and then sets that same global variable to a fixed value.
+- `frag_move_cmpi_blt_cmp_beq_clr_rts`: Short code fragment that copies d0 to the stack, then copies a fixed memory address to d0, then compares a fixed memory address with 1, then branches if the comparison was less, then compares d0 with a fixed memory address, then branches if the last result was zero, then clears a fixed memory address, then copies the top of the stack to d0, then returns.
+- `frag_cmpi_blt_bchg_rts`: Short code fragment that compares a fixed memory address with 1, then branches if the comparison was less, then flips bit 7 of a fixed memory address (5 times in a row), then returns.
 - `setup_blt_registers`: Writes several constant values to a series of registers and memory locations, including hardware registers for DMA and bitplane operations.
 - `shift_color_data`: Iterates through a source table and stores the left-shifted values into a global variable array.
-- `process_bitfield_operations`: Performs multiple bit manipulation operations on registers and memory locations, including bit testing and setting.
+- `modify_and_test`: Increments a data register by 51, toggles a bit in another data register, tests a bit in a memory location using the first register as an offset, modifies a memory location through a pointer with a constant offset, and performs additional bit operations on memory locations.
 - `transform_color_table`: Zeros out a table and then performs a multi-pass transformation on sixteen words by applying conditional increments based on bitmasks and shifting values.
 - `transform_and_copy_table`: Copies a block of memory to itself, then performs bitwise reductions on a sixteen-word table before shifting the results left and storing them in a global variable.
 - `calculate_offset_and_call`: Calculates a value based on shifts and additions using registers d0, d1, and d2, then calls another routine.
-- `traverse_linked_list_structure`: Iterates through a list of bytes, where each non-negative byte is used to calculate offsets for two consecutive calls to another routine, and returns when a byte is negative one.
+- `traverse_linked_list_structure`: Iterates through a linked list of data structures by following pointers until a null terminator is reached.
 - `copy_structured_data_loop`: Reads a byte from a buffer, checks if it is the end marker, and if not, calculates an offset by shifting the value left by five, adds it to a base address, and calls another routine to copy data to the resulting destination before incrementing the source pointer and looping.
 - `copy_structured_data`: Copies a series of bytes from a source buffer to a destination buffer using a non-contiguous pattern of offsets.
 - `initialize_global_values`: Stores two specific longword values into two consecutive global variables.
-- `update_global_values`: Swaps two 32-bit values from global variables, performs a bitwise rotation and subtraction on one, and stores the results back into the original global variables.
-- `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (eor.b) and then falls through into the code that follows, with no return of its own.
-- `tiny_ori_4`: Small routine of 1 instruction that merges 36 into d1.
-- `tiny_ori_5`: Small routine of 1 instruction that merges 144 into d4.
-- `tiny_ori_6`: Small routine of 1 instruction that merges 240 into d4.
-- `tiny_ori_7`: Small routine of 1 instruction that merges 180 into d4.
-- `clear_high_bit`: Clears the high bit of bytes in a table using a loop.
+- `update_obfuscated_values`: Performs bitwise shifts and arithmetic operations to update two global variables based on their current contents.
+- `frag_move_lea_andi_dbra_rts`: Short code fragment that copies 522 to d0, then loads the address of a fixed memory address into a0, then copies the memory at an offset from a0 to d1, then masks d1 with 127, then copies d1 to the memory at an offset from a0, then loads the address of the memory at an offset from a0 into a0, then loops back while counting down d0, then returns.
 - `execute_conditional_calls`: Checks specific bits in a byte and conditionally calls another routine multiple times or once based on those bits.
 - `validate_sprite_data`: Scans memory ranges to validate sprite data structures and updates bitfield data based on specific conditions.
 - `initialize_sprite_object`: Populates a data structure with attributes and coordinate information loaded from a lookup table based on an input index.
 - `execute_complex_loop`: Executes a series of calls to another routine within a loop that performs conditional arithmetic and bitwise checks on a return value to update a global variable.
-- `transfer_word_and_execute_subroutines`: Copies a 16-bit word from one memory location to another and calls three different subroutines before returning.
-- `call_subroutines`: Calls two different routines and then returns.
-- `assign_global_pointers`: Sets several global variables to specific addresses and values, then calls two other routines.
+- `frag_bsr_move_rts`: Short code fragment that calls another routine, then copies a fixed memory address to a fixed memory address, then calls another routine (2 times in a row), then returns.
+- `frag_bsr_rts`: Short code fragment that calls another routine (2 times in a row), then returns.
+- `assign_global_pointers`: Sets several global variables to specific addresses and values, then calls another routine.
 - `process_data_table`: Iterates through a table using a pointer to perform conditional updates and assignments to global variables.
-- `call_two_routines`: Calls another routine twice and then returns.
+- `frag_bsr_rts_2`: Short code fragment that calls another routine (2 times in a row), then returns.
 - `execute_sequence_of_calls`: Performs a sequence of calls to another routine using two different base addresses derived from a global pointer and bit-changed values.
 - `execute_bytecode_loop`: Decrements a value, then enters a loop that executes a routine multiple times while checking a global variable and performing blitter operations.
 - `execute_bytecode_loop_alt`: Increments a value, then enters a loop that executes a routine multiple times while checking a global variable and performing blitter operations.
-- `execute_partial_sequence_of_calls`: Calls several routines, updates a structure using a global pointer, clears two bytes at offsets 6576 and 6578 of a structure, and calls several more routines before returning.
+- `reset_and_call_routine`: Sets a function pointer to zero, clears a global variable, and then performs several calls to another routine.
 - `execute_nested_loop_calls`: Executes a routine within a nested loop structure, continuing to iterate as long as the return values of the called routines are non-zero.
 - `configure_blt_hardware`: Updates hardware registers for bitplane transfers and waits for the DMA controller to complete operations.
 - `load_lookup_table`: Copies large blocks of data from a lookup table into a destination memory area using nested loops.
 - `copy_structured_data_2`: Copies a series of bytes from a source table to a destination table using specific non-contiguous offsets.
-- `wait_for_bit_clear`: Polls a global variable until bit 6 is cleared, then repeatedly writes values to hardware registers and global variables.
+- `wait_for_bit_clear`: Polls a global variable until a specific bit is cleared, then writes several values to global variables and hardware registers.
 - `clear_status_bits`: Clears the lowest bit of two bytes at offsets 22 and 28 from a pointer in a register.
-- `clear_data_structure_list`: Checks if a word at a global variable is not negative sixty-five thousand five hundred thirty-five; if it is not, it clears a word at that location, two specific offsets of 22 and 28 from that location, and then jumps to a routine that sets the address in a0 to a new location.
-- `update_flag_byte`: Sets bit 2 of a byte at offset 17 or 28 of a structure based on the state of bit 15 of a global variable.
-- `check_and_branch_on_pointer`: Loads a pointer into a0, compares the word at that pointer to 65535, and branches if they are not equal.
-- `write_zero_offsets`: Writes zero to two word offsets relative to a pointer in a0 and then branches to another routine.
-- `process_structure_list`: Iterates through a list of structures, performing bitwise operations on flags and updating hardware registers and memory with calculated values based on structure offsets.
-- `update_object_properties_and_bitmask`: Checks a global variable and either calls a function from a table or updates several offsets in a structure by adding a value from a local word.
+- `reset_data_structures`: Iterates through a list of structures, setting specific word offsets within each structure to zero.
+- `update_flag_byte`: Sets a bit in a byte at a specific offset from a pointer based on the state of a bit in a global variable.
+- `zero_list_elements_2`: Iterates through a list of structures by following a pointer and sets two word-sized offsets to zero for each element until a terminator is reached.
+- `frag_move_lea_bra`: Short code fragment that copies 0 to the memory at an offset from a0 (2 times in a row), then loads the address of the memory at an offset from a0 into a0, then jumps to another point in the code.
+- `update_blt_graphics_table`: Iterates through a table of structures, checking flags and bitmasks to perform a series of Blitter transfers.
+- `process_virtual_machine_bytecode`: Iterates through a table of instruction descriptors to execute a custom bytecode interpreter.
 - `reset_game_state_variables`: Clears several global variables and sets specific memory locations to zero, six, or two hundred fifty-five.
-- `clear_and_call_routine`: Calls another routine and then sets a global pointer to zero if a byte at a global address is non-zero.
+- `clear_and_call_routine`: Calls another routine and then sets a global pointer to zero.
 - `process_bcd_value`: Performs BCD adjustments and arithmetic operations on a value passed in a register and stores the results in multiple global variables.
 - `clear_and_call_routine_2`: Checks if a function pointer is non-zero, calls it, and then sets that pointer to zero.
 - `execute_and_clear_function_pointer`: Checks if a global function pointer is non-zero, executes the routine it points to, and then clears the pointer to zero.
@@ -240,108 +208,103 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `fill_memory_pattern`: Fills a memory range starting at a pointer with a repeating pattern of bytes.
 - `load_table_entry_to_globals`: Calculates an offset into a table using a multiplier and loads a series of words and a longword into global variables.
 - `copy_and_initialize_data`: Copies a block of memory from one location to another using a loop and then initializes several global variables and pointers with values from a data structure.
-- `execute_double_routine`: Calls another routine twice using a pointer from a global variable.
+- `frag_movem_movea_bsr_move_bchg_rts`: Short code fragment that saves registers on the stack, then copies a fixed memory address to a0, then calls another routine, then copies a fixed memory address to d0, then flips bit 15 of d0, then copies d0 to a0, then calls another routine, then restores saved registers from the stack, then returns.
 - `initialize_global_bytes`: Calls a routine, writes the value 255 to four consecutive bytes starting at a global address, calls four other routines, and returns.
-- `clear_memory_blocks`: Clears four blocks of memory starting at offsets 0, 8192, 16384, and 24576 from the address in a0 using a loop that runs 1000 times.
+- `clear_memory_blocks`: Clears four large, non-contiguous blocks of memory by writing zeros to them in a loop.
 - `update_table_index`: Updates a global index and pointer based on values read from a table, including conditional logic for resetting offsets and updating a secondary pointer.
-- `store_byte_indexed`: Stores a byte from register d0 into a memory location at offset 16 plus the value in register d0 relative to the address in a4.
-- `clear_word_global`: Clears a word in a global variable and returns.
+- `frag_clr_rts`: Short code fragment that clears a fixed memory address, then returns.
 - `decrement_and_update_timer`: Decrements a global variable and, if it reaches zero, calculates a value using subtraction and stores it in a global word.
-- `clear_structure_offset`: Clears a long value at offset 34 of a structure in a0, loads a pointer into a2, and calls another routine before returning.
+- `frag_move_lea_bsr_rts`: Short code fragment that copies 0 to the memory at an offset from a0, then loads the address of a fixed memory address into a2, then calls another routine, then returns.
 - `initialize_specific_values`: Sets a global variable to two hundred fifty-five, assigns a constant to another global, and stores a specific value into a third global.
-- `clear_structure_offset_alt`: Clears a long value at offset 34 of a structure in a0, loads a different pointer into a2, and calls another routine before returning.
+- `frag_move_lea_bsr_rts_2`: Short code fragment that copies 0 to the memory at an offset from a0, then loads the address of a fixed memory address into a2, then calls another routine, then returns.
 - `process_and_clear_bcd`: Checks if a global word is non-zero, calls a routine to process a BCD value, clears the global word, and then calls another routine with a value from a global word.
-- `execute_conditional_callback`: Checks if a word at a global address is zero, then performs a range check on a value from a structure, calls a routine, executes a function pointer from a register, and conditionally calls another routine if a bit is set in a structure member.
+- `execute_conditional_callback`: Checks a global variable and a numeric range before conditionally calling another routine and potentially performing a bitwise check on a structure member.
 - `clear_all_globals`: Resets a large number of global variables, pointers, and memory locations to zero or specific constant values.
-- `set_word_global`: Sets a word in a global variable to one and returns.
-- `copy_multiple_values`: Copies six values from various global variables into a contiguous block of memory starting at a global variable.
-- `assign_function_pointers`: Calls another routine and then assigns several values and addresses to various global variables and pointers.
-- `update_scrolling_window_parameters`: Updates a set of coordinates and offsets within a data structure, performing bounds checking and bitwise manipulations on several global variables.
+- `frag_move_rts_3`: Short code fragment that copies 1 to a fixed memory address, then returns.
+- `frag_move_rts_2`: Short code fragment that copies a fixed memory address to a fixed memory address (6 times in a row), then returns.
+- `assign_function_pointers_4`: Calls another routine and then assigns several values and addresses to various global variables and pointers.
+- `reset_system_state_2`: Clears multiple global variables and resets various system state flags and routine pointers to zero or specific constant values.
 - `reset_state_and_check_flag`: Clears several global variables and sets a specific memory location to a constant value before performing a conditional check on a global byte.
-- `update_offset_variable`: Adjusts a global variable by adding or subtracting eight based on the value of a word at a global address, performs a range check, and conditionally calls a routine and updates a value from a register into a global variable.
-- `manage_recursive_table`: Checks a global flag to decide whether to traverse a table of pointers recursively, updates several global variables, and performs bounds checking on table indices.
-- `return_concatenated_registers`: Loads three words from a global location into d0, d1, and d2, calls another routine, and returns.
-- `update_global_flags`: Calls another routine and, if the carry flag is set, clears a word in a global variable and sets bit 2 of two different global variables.
-- `test_register_and_clear_carry`: Tests a word in d0 and clears the carry bit if the value is zero.
-- `validate_range_bounds`: Checks if two values derived from a structure in a0 fall within two specified ranges defined by other values in a1 and a2, otherwise it sets the least significant bit of the condition code register and returns.
-- `clear_ccr_bit`: Clears the least significant bit of the condition code register and returns.
-- `validate_range_bounds_2`: Checks if a value derived from a global variable and a pointer falls within two specified ranges defined by other global variables, otherwise it sets the least significant bit of the condition code register and returns.
+- `update_offset_variable`: Adjusts a global variable by adding or subtracting eight based on the value of a pointer and performs conditional checks on a numeric range.
+- `manage_recursive_table`: Checks a global flag to decide whether to traverse a table of pointers recursively.
+- `return_concatenated_registers`: Calls another routine and returns the concatenated values of two registers.
+- `update_global_flags`: Calls another routine and, if a condition is met, updates a global variable and sets a specific bit in another global variable.
+- `frag_tst_bne_andi_rts`: Short code fragment that tests d0, then branches if the last result was not zero, then masks the condition codes with 254, then returns.
+- `check_range_bounds`: Compares two short integers against two separate ranges defined by values stored within a structure.
+- `frag_andi_rts`: Short code fragment that masks the condition codes with 254, then returns.
+- `validate_range_bounds`: Checks if a value derived from a global variable and a pointer falls within two specified ranges defined by other global variables.
 - `check_bit_and_bounds`: Verifies if a specific bit is set in a memory location calculated from two registers and checks if other registers fall within specific global bounds.
 - `update_tile_attribute_data`: Calculates a memory offset using bitwise operations on registers and updates a series of bytes within a data table.
-- `store_address_and_call`: Stores a longword at offset 34 of a structure in a6 and calls another routine.
-- `store_pointer_and_call_logic`: Stores a longword constant into a memory location at offset thirty-four from a pointer in a0, loads a longword into a2, and calls execute_conditional_logic.
-- `write_constant_values`: Stores the value six into a global variable and the value two hundred and fifty-five into another global variable, then returns.
-- `write_global_bytes`: Writes the value 6 to a global variable and the value 255 to another global variable.
-- `execute_conditional_logic`: Tests a word at offset 58 of a structure and, if zero, calls three different routines sequentially with carry flag checks.
+- `frag_move_lea_bsr_rts_3`: Short code fragment that copies an address to the memory at an offset from a0, then loads the address of a fixed memory address into a2, then calls another routine, then returns.
+- `frag_move_lea_bsr_rts_4`: Short code fragment that copies an address to the memory at an offset from a0, then loads the address of a fixed memory address into a2, then calls another routine, then returns.
+- `frag_move_rts_4`: Short code fragment that copies 6 to a fixed memory address, then copies 255 to a fixed memory address, then returns.
+- `frag_move_rts_5`: Short code fragment that copies 6 to a fixed memory address, then copies 255 to a fixed memory address, then returns.
+- `update_structure_index`: Checks a value in a structure, and if a condition is met, increments a field and retrieves a value from a table via a pointer.
 - `execute_conditional_callback_2`: Calls a routine and then executes a series of other routines if a specific carry flag is set.
-- `fetch_and_verify_pointer`: Loads a pointer from a table using an index derived from a structure, increments a counter in that structure, and if the pointer is not all ones, stores it at offset 34 of the structure and calls another routine.
-- `call_cleanup_routine`: Calls a routine and returns.
-- `call_decrement_routine`: Sets d0 to zero and calls another routine before returning.
-- `call_decrement_byte_1`: Loads the value 1 into register D0 and calls a byte decrementing routine.
-- `call_decrement_byte_3`: Loads the value 3 into register D0 and calls a byte decrementing routine.
-- `call_decrement_byte_2`: Loads the value 2 into register D0 and calls a byte decrementing routine.
-- `decrement_and_check_byte`: Checks a byte at an offset of 44 from a pointer in a0; if it is non-zero, it subtracts one from that byte and loops back to the check, otherwise it calls a routine and returns.
-- `modify_structure_values`: Writes a longword to an offset of 34 from a pointer in a0 and subtracts 2 from a 16-bit word at offset 6 of that same pointer.
+- `process_table_entry`: Retrieves a value from a table using an index stored in a structure, updates the index, and calls another routine.
+- `frag_bsr_rts_3`: Short code fragment that calls another routine, then returns.
+- `frag_moveq_bsr_rts`: Short code fragment that loads 0 into d0, then calls another routine, then returns.
+- `frag_moveq_bsr_rts_2`: Short code fragment that loads 1 into d0, then calls another routine, then returns.
+- `frag_moveq_bsr_rts_3`: Short code fragment that loads 3 into d0, then calls another routine, then returns.
+- `frag_moveq_bsr_rts_4`: Short code fragment that loads 2 into d0, then calls another routine, then returns.
+- `update_structure_data`: Updates values within a structure based on a counter, performing different arithmetic and calls depending on whether the counter is zero.
+- `frag_move_subi_rts`: Short code fragment that copies an address to the memory at an offset from a0, then subtracts 2 from the memory at an offset from a0, then returns.
 - `calculate_and_update_data`: Performs a calculation using a register value and a constant, stores the result in a structure, and calls other routines based on a boolean result.
 - `update_entity_state_and_position`: Updates an entity's internal index and pointer based on a lookup table, while incrementing and checking coordinate bounds.
-- `reset_structure_value_on_bit`: Sets a long value at offset 34 of a structure in a0 to zero, then checks bit 7 of a byte at offset 70 of the structure; if that bit is set, it writes the constant 35616 to the long value at offset 34 and calls another routine before returning.
+- `reset_entity_timer_on_flag`: Sets a four-byte value at an offset from a pointer to zero, then checks a specific bit in a byte at another offset; if that bit is set, it writes a constant value to the same four-byte location.
 - `set_entity_timer_by_flag`: Clears the longword at offset 34 of the structure in a0 and, when bit 7 of the byte at offset 70 is set, stores 35616 there instead; it then calls another routine that updates position and timer with d0 set to 1.
-- `initialize_and_call_decrement`: Sets a byte value to 2, writes zero to memory at offset 34 of a pointer, then calls a conditional word decrementing routine.
+- `frag_move_bsr_rts`: Short code fragment that copies 2 to d0, then copies 0 to the memory at an offset from a0, then calls another routine, then returns.
 - `set_entity_frame_and_update`: Stores the constant 3360 into the longword at offset 34 of the structure in a0, replaces it with 38304 when bit 7 of the byte at offset 70 is set, then calls the position-and-timer update routine with d0 cleared to 0.
 - `set_entity_frame_alt_and_update`: Stores the constant 3360 into the longword at offset 34 of the structure in a0, replaces it with 38304 when bit 7 of the byte at offset 70 is set, then calls the position-and-timer update routine with d0 set to 1.
-- `set_memory_and_call_decrement`: Sets a byte value to 2, writes the value 3360 to memory at offset 34 of a pointer, then calls a conditional word decrementing routine.
+- `frag_move_bsr_rts_2`: Short code fragment that copies 2 to d0, then copies 3360 to the memory at an offset from a0, then calls another routine, then returns.
 - `set_entity_range_frame_and_update`: Stores the constant 6720 into the longword at offset 34 of the structure in a0, replaces it with 41000 when bit 7 of the byte at offset 70 is set, then calls the position-and-timer update routine with d0 cleared to 0.
 - `set_entity_range_alt_and_update`: Stores the constant 6720 into the longword at offset 34 of the structure in a0, replaces it with 41000 when bit 7 of the byte at offset 70 is set, then calls the position-and-timer update routine with d0 set to 1.
-- `set_memory_and_call_decrement_2`: Sets a byte value to 2, writes the value 6720 to memory at offset 34 of a pointer, then calls a conditional word decrementing routine.
+- `frag_move_bsr_rts_3`: Short code fragment that copies 2 to d0, then copies 6720 to the memory at an offset from a0, then calls another routine, then returns.
 - `set_entity_range_frame_and_update_2`: Stores the constant 6720 into the longword at offset 34 of the structure in a0, replaces it with 41000 when bit 7 of the byte at offset 70 is set, then calls the position-and-timer update routine with d0 cleared to 0.
 - `set_entity_range_alt_and_update_2`: Stores the constant 6720 into the longword at offset 34 of the structure in a0, replaces it with 41000 when bit 7 of the byte at offset 70 is set, then calls the position-and-timer update routine with d0 set to 1.
-- `set_memory_and_call_decrement_3`: Sets a byte value to 2, writes the value 10080 to memory at offset 34 of a pointer, then calls a conditional word decrementing routine.
-- `decrement_word_conditionally`: Tests a byte at offset 73 of a structure in a0; if it is not zero, tests a word at offset 2 of the structure, and if that word is not zero, decrements a word at offset 4 of the structure and branches to another location.
-- `update_structure_values_2`: Increments a word at offset 6 of a structure, performs a bitwise manipulation involving a word at offset 10 and a word at offset 8 to update offsets 6 and 10, increments a word at offset 42, and branches to another routine.
-- `call_and_load_constant`: Calls another routine, and if the carry flag is not set, loads the constant 80 into d0, calls another routine, and branches to another location.
-- `execute_conditional_calls_2`: Calls another routine, and if the carry flag is not set, calls another routine and then branches to another location.
-- `modify_byte_and_branch`: Tests a byte at offset 74 of a structure in a0; if it is not zero, it decrements that byte, calls another routine, and if the carry flag is not set, sets that byte to 25, clears a long value at a global location, tests a byte at offset 72 of the structure, and branches based on the results of testing offset 74 and offset 72.
-- `adjust_structure_value_and_increment`: Loads two 16-bit values from offsets 4 and 6 of a structure in a0, sets a value at offset 8 to 256, and updates a global byte to 127.
-- `increment_and_store_value`: Adds 2 to register d7, calls another routine, and if the carry flag is set, stores d7 at offset 6 of a structure in a0 and increments a value at offset 42 of the same structure.
-- `update_structure_and_decrement_counter`: Loads a word from offset 6 of a structure in a0 into d7, compares d6 to a global longword, and if the comparison results in equality or d6 is greater than or equal to that global, it branches; otherwise, it sets a word at offset 2 of the structure to 255, subtracts 2 from d6, calls another routine, and if the carry flag is set, branches.
-- `update_structure_field_and_increment`: Clears a 16-bit word at offset 2 of a structure, calls another routine, and if the carry flag is not set, stores a value from a register at offset 4 of the structure, increments a value at offset 42 of the structure, checks bit 1 of a global variable, and either clears a byte at offset 48 of the structure and sets a value at offset 42 to 2 before clearing a word at offset 0 or otherwise returns.
-- `update_object_coordinate_and_timer`: Combines two 16-bit values from offsets 6 and 10 of a structure into a single 32-bit value, then splits it to update offsets 6 and 10 of the same structure.
-- `update_object_state_on_condition`: Checks specific conditions against a global variable and a table; if met, it modifies a structure in a0 by setting a word at offset 4, updating a byte at offset 7, clearing a 16-bit value at offset 10, and setting bytes at offsets 72 and 42 before branching to another routine.
-- `update_object_state_and_accumulator`: Sets bits 0 and 1 of a byte at offset 7 of the structure in a0, clears a 16-bit value at offset 10, and sets a 16-bit value at offset 8 to 256.
-- `test_byte_and_branch`: Tests a byte at offset 74 of the structure in a0; if the byte is zero, it branches to another routine, otherwise it branches to a third routine.
-- `decrement_register_on_condition`: Tests a word at offset 2 of a structure in a0 and, if it is zero, branches; otherwise, it subtracts 2 from register d6 and branches.
-- `update_structure_timer_and_state`: Increments a word at offset 42 of a structure in a0 and updates words at offsets 4 and 6 using values from d6 and d7.
-- `compare_and_branch`: Compares a word at a global address with a value in d6, then tests a word at offset 2 of a structure and branches accordingly.
-- `branch_on_word`: Tests a word at offset 2 of a structure in a0 and branches to another routine or a later instruction based on the result.
-- `decrement_and_branch`: Subtracts 2 from a word at offset 44 of a structure in a0, then branches to another routine or a later instruction based on the result.
-- `reset_structure_fields`: Moves a word from offset 48 to offset 44 of a structure, clears a word at offset 42, and if a word at offset 2 is not zero, clears it before branching to another routine.
-- `update_structure_values`: Sets a word at offset 2 of a structure to 255 and, depending on various conditions and other routine calls, adds values from a table to an offset in the structure.
-- `add_value_from_table`: Clears bit 0 of d1, doubles d1, and if a byte at offset 73 of a structure in a0 is non-zero, adds a longword from a table to the structure at offset 34.
-- `add_accumulated_value`: If a byte at offset 72 of a structure in a0 is non-zero, it loads a longword from a pointer at offset 424e of a constant address into d1, adds it to a longword at offset 34 of the structure in a0, and returns.
+- `frag_move_bsr_rts_4`: Short code fragment that copies 2 to d0, then copies 10080 to the memory at an offset from a0, then calls another routine, then returns.
+- `update_entity_position_and_timer`: Updates an entity's coordinate fields using 32-bit fixed-point arithmetic and modifies internal timer or counter values.
+- `accumulate_structure_value_2`: Increments a field in a structure, performs a 32-bit arithmetic operation using a table, and adds a value to a long field in the structure.
+- `frag_bsr_bcc_move_bra`: Short code fragment that calls another routine, then branches if the carry flag is clear, then copies 80 to d0, then calls another routine, then jumps to another point in the code.
+- `frag_bsr_bcc_bra`: Short code fragment that calls another routine, then branches if the carry flag is clear, then calls another routine, then jumps to another point in the code.
+- `update_entity_spatial_state`: Updates an entity's coordinate offsets and internal counters based on conditional checks.
+- `recursively_calculate_offset_accumulation`: This routine uses recursion to traverse a structure based on comparison of two short integer fields, incrementing a counter at a specific offset during each step.
+- `accumulate_structure_value_3`: Updates a long field in a structure by adding a value retrieved from a table based on conditional checks and byte values.
+- `update_structure_field`: Modifies a structure by updating a counter and adding values from a table to a long field based on specific conditions.
+- `update_and_accumulate_value`: Resets a short field, increments a counter, and adds a value from a table to a long field in a structure based on conditional checks.
+- `update_entity_position_and_state`: Updates an entity's coordinate offsets and internal counters based on conditional checks.
+- `update_entity_physics_and_counters`: Updates an entity's movement coordinates, direction flags, and internal counters based on conditional checks.
+- `update_entity_state_and_accumulator`: Modifies an entity's status flags, direction, and internal counters based on conditional checks.
+- `frag_tst_beq_bra`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_tst_beq_subi_bra`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was zero, then subtracts 2 from d6, then jumps to another point in the code.
+- `update_entity_state_and_accumulate_offset`: Updates an entity's internal counters and state flags based on conditional checks and table lookups.
+- `frag_cmp_ble_tst_bne_bra`: Short code fragment that compares d6 with a fixed memory address, then branches if the comparison was less or equal, then tests the memory at an offset from a0, then branches if the last result was not zero, then jumps to another point in the code.
+- `frag_tst_bne_bra`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was not zero, then jumps to another point in the code.
+- `frag_subi_cmpi_ble_bra`: Short code fragment that subtracts 2 from the memory at an offset from a0, then compares the memory at an offset from a0 with 0, then branches if the comparison was less or equal, then jumps to another point in the code.
+- `update_structure_field_with_table_offset`: Copies a word from one offset to another within a structure and toggles a short value between zero and a specific constant.
+- `accumulate_structure_value`: Updates a value in a structure by adding an offset derived from a table based on various conditional checks and byte values.
+- `accumulate_offset_value`: Adds a value from a global table to a longword in a structure, using different source values based on the contents of specific bytes within that structure.
+- `accumulate_value_with_offset`: Adds a value from a global variable to a longword in a structure, applying an additional offset if a specific byte in that structure is non-zero.
 - `increment_accumulated_value`: Adds a value from a global variable to a longword in a structure, optionally adding an offset if a specific byte in that structure is non-zero.
 - `initialize_structure_data`: Sets specific bytes and words within a structure and performs BCD arithmetic via multiple routine calls.
-- `check_list_bounds`: Iterates through a list of structures, checking if values at offsets 4 and 6 fall within specific ranges defined by values in the list elements.
-- `check_bounds_in_list`: Iterates through a list of structures, checking if specific values at offsets 4 and 6 fall within ranges defined by values at offsets 2, 3, 4, and 6 of each structure.
-- `update_pointer_and_branch`: Loads the address at offset 76 of a structure in a1 into a1 and branches to another routine.
-- `set_carry_flag`: Restores registers d0 through d1 and a1 from the stack and sets the carry flag.
-- `clear_carry_flag`: Restores registers d0 through d1 and a1 from the stack and clears the carry flag.
+- `search_table_for_bounds_2`: Validates bounds against global variables or iterates through a table of descriptors to find an entry matching specific range criteria.
+- `search_bounds_table`: Iterates through a table of values to find an entry that satisfies specific range comparisons against values stored in a structure.
+- `frag_lea_bra`: Short code fragment that loads the address of the memory at an offset from a1 into a1, then jumps to another point in the code.
+- `frag_movem_ori_rts`: Short code fragment that restores saved registers from the stack, then merges 1 into the condition codes, then returns.
+- `frag_movem_andi_rts`: Short code fragment that restores saved registers from the stack, then masks the condition codes with 254, then returns.
 - `check_coordinate_bounds`: Compares two 16-bit values in d0 and d1 against four 16-bit values in a structure and sets or clears the carry flag based on the result.
 - `verify_multiple_ranges`: Performs several range checks by comparing values derived from global variables and pointers against bounds stored in a structure.
-- `set_status_bit`: Sets bit 7 of a byte located at offset 2 of a pointer retrieved from a structure.
-- `update_masked_attribute_bitmask`: Calculates a bitmask by reading and ORing multiple bytes from a table using offsets derived from two input registers, then updates a global variable by ANDing it with this mask.
-- `combine_table_bytes`: Reads bytes from a table to populate two registers, performs bitwise masking and clearing on those registers, and then ors them together before branching to another routine.
-- `conditionally_update_mask`: Checks bit 2 of a register and either calls another routine or performs a series of table lookups and bitwise operations to update a register before branching to another routine.
-- `update_masked_global`: Ors bytes from a table into a register using offsets from a pointer, performs range checks against three global variables, and updates a global variable with a masked value before potentially calling itself.
-- `execute_complex_sequence`: Calls several subroutines and library functions, performs conditional checks on global variables and table values, and contains a loop that executes a routine multiple times based on a counter.
-- `clear_memory_block`: Fills a specific block of memory with zeros using a loop, decrementing a counter and advancing a pointer until the counter reaches zero.
-- `initialize_dma_registers`: Sets up hardware registers for DMA and bitplane operations by calling a register setup routine, then clears a word-sized value at a specific memory location.
-- `copy_memory_block`: Copies a block of sixteen words from one location to another and, if a global variable is zero, toggles a byte in that global variable via another routine.
+- `frag_move_movea_bset_rts`: Short code fragment that copies a1 to the stack, then copies the memory at an offset from a0 to a1, then sets bit 7 of the memory at an offset from a1, then copies the top of the stack to a1, then returns.
+- `calculate_composite_collision_mask`: Computes a bitmask by performing bitwise OR operations on multiple bytes retrieved from a table using various offsets.
+- `update_collision_mask`: Performs a bitwise OR of multiple bytes retrieved from a table using offsets, applies bitwise AND operations with specific masks, and updates a global variable with the result.
+- `update_masked_global`: Calculates a bitmask using different table offsets based on a bit test and applies it to a global variable.
+- `mask_global_variable`: Calculates a bitmask by performing bitwise OR operations on several bytes from a table and applies it to a global variable.
+- `execute_multiple_routines`: Calls multiple routines in sequence and performs conditional operations based on global variable values, including checks on memory locations and bit tests.
+- `frag_lea_move_clr_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then copies 29183 to d0, then clears the memory at a0 (advancing a0), then loops back while counting down d0, then returns.
+- `frag_bsr_lea_clr_rts`: Short code fragment that calls another routine, then loads the address of a fixed memory address into a0, then calls another routine, then clears a fixed memory address, then returns.
+- `copy_memory_block`: Copies a block of sixteen words from one location to another and toggles a global byte.
 - `modify_registers_and_memory`: Increments a register, modifies a byte in a register, performs a bit test on a memory location, and writes to a memory location using an indexed calculation.
-- `modify_registers_and_data`: Performs bitwise OR operations on d0, subtracts 555 from d4, tests bits in a table using d1 and d0, and performs bitwise AND operations on the value pointed to by a2.
-- `undecodable_bytes_4`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
-- `execute_nested_loops`: Calls several routines and enters a loop that repeats a sequence of calls and checks a bit in a global variable, then repeats this process in a second loop before returning.
-- `copy_multiple_word_blocks`: Copies several blocks of words from a source to four destination areas starting at offsets 0, 8192, 16384, and 24576 from a base address.
-
-### Rick Dangerous.adf bytes 228352-228864 (code never loaded by a reference run)
-
-- `update_status_flags`: Compares a value from a global variable with a constant and checks a byte at a global address to set bit 6 of either a global variable or another global variable.
+- `mask_bytes`: Performs a bitwise AND operation on two consecutive bytes using a constant mask.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `process_nested_loops`: Executes nested loops that check specific bits in registers and perform repeated routine calls.
+- `copy_data_block`: Copies a block of data from a source table to four destination memory locations using a loop.

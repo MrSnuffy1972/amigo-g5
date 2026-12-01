@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (1317918 top-level bytes in 16 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 112 raw-word lines |
 | Functions named and described | pass, 324 of 324 named (0 author symbols), 324 of 324 described (28 by rule, 225 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2750 of 2750 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 2770 of 2770 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 393536 bytes, 97 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 10042 of 10055 instructions identical in start and length, 4 mismatches |
 
@@ -43,8 +43,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - runtime segment an address: 14 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 382 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 2328 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 385 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2345 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - rick dangerous (1989)(micro style)[cr qtx][a]/Rick Dangerous (1989)(Micro Style)[cr QTX][a].adf: 5 executed PCs whose RAM was overwritten before any snapshot match its bytes 452272-452352: recovered as a unit run at an address
 - 2 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 18 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - rick dangerous (1989)(micro style)[cr qtx][a]/Rick Dangerous (1989)(Micro Style)[cr QTX][a].adf:rick: PowerPacker 2.3 (xfd) stream found by ancient scan (18912 -> 69672 bytes) but only 0 of 15 sampled windows are in reference RAM: not used

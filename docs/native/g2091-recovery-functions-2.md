@@ -5,6 +5,86 @@
 ### Secret of Monkey Island, The (1990)(LucasFilm Games)(It)(Disk 1 of 4).adf:monkey_island#unpacked
 (continued)
 
+- `frag_jsr_unlk_rts_6`: Short code fragment that calls another routine, then removes the stack frame held in a5, then returns.
+- `compare_result_with_function`: Fetches three values and then compares a value returned by a specific function against a result from another routine to decide which branch to take.
+- `frag_jsr_unlk_rts_7`: Short code fragment that calls another routine, then removes the stack frame held in a5, then returns.
+- `execute_script_branch_logic`: Resolves a script value and executes a routine or a conditional branch based on a comparison of two previously resolved script values.
+- `frag_jsr_unlk_rts_8`: Short code fragment that calls another routine, then removes the stack frame held in a5, then returns.
+- `frag_move_jsr_addq_rts_2`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls another routine, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then returns.
+- `fetch_and_call_table_entry_2`: Calls a routine with a constant value, and if the result is zero, uses a byte from a table at offset 7296 in a4 to index into a second table at offset 7498 in a4 to call another routine with the retrieved word.
+- `populate_data_table_2`: Populates a table of words by recursively fetching values from a data stream.
+- `resolve_and_read_script`: Loads a global byte and a word from another routine, calls a routine with a stack buffer, then calls another routine with a combined value derived from the word and a bit test of the byte and a value from the buffer.
+- `clear_indexed_table_entry_2`: Resets a specific entry in a table by clearing a word value and a byte flag.
+- `validate_and_process_data`: Calls a routine to fetch data, then compares the result with a shifted value from another source.
+- `frag_jsr_unlk_rts_9`: Short code fragment that calls another routine, then removes the stack frame held in a5, then returns.
+- `initialize_and_process_2`: Initializes a counter and calls a routine twice with different parameters, then retrieves values from tables using an index calculated from the counter and stores them in memory.
+- `frag_jsr_move_unlk_rts_2`: Short code fragment that calls another routine, then copies the top of the stack to d2, then removes the stack frame held in a5, then returns.
+- `validate_and_dispatch`: Calls a routine to retrieve a value, performs bitwise operations on that value and another retrieved value, compares the result with a global value, and conditionally calls another routine based on the comparison.
+- `frag_jsr_unlk_rts_10`: Short code fragment that calls another routine, then removes the stack frame held in a5, then returns.
+- `frag_movem_move_moveq_lea_bra`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to d7, then loads 1 into d6, then loads the address of the memory at an offset from a4 into a3, then jumps to another point in the code.
+- `update_table_attribute_offset`: Compares a word value against a register and, if not equal, calculates a new pointer or offset within a table and updates a register or pointer.
+- `set_table_attributes`: Iterates through a table, setting a high bit in a byte at a calculated offset, and updates a global byte.
+- `update_register_and_restore_stack`: Increments a register and a pointer, compares a global byte to a register, and if the register is not less than or equal to that byte, restores registers from the stack and returns.
+- `process_conditional_logic_2`: Retrieves a value from a routine, performs bitwise operations to construct a parameter, calls another routine with that parameter, and conditionally calls a routine based on a global byte flag.
+- `update_object_state_and_trigger_scripts`: Updates two word tables indexed by a byte from a global variable using values from two other global words, then writes those values into two byte tables.
+- `reconstruct_and_schedule_script`: Reconstructs a long value, copies a block of bytes, and updates a table with a pointer or a flag-modified byte.
+- `copy_bytes_and_schedule_script`: Copies a block of bytes from one memory area to another using a counter, calls another routine to obtain a byte, stores that byte and a flag into a structure, writes pointers into global tables indexed by the byte, and updates a flag byte in a table.
+- `compare_and_trigger_flag`: Calls a routine to obtain a value, compares it to a byte at offset 5716 of a structure in a4, and if they differ, calls another routine followed by a third routine before setting a byte at offset 24290 of the structure in a4 to one.
+- `update_system_state_3`: Updates various global tables and state variables based on retrieved indices and conditional comparisons.
+- `update_segment_state_2`: Copies a byte from a global variable to another global location, updates multiple tables based on that byte, and conditionally stores words and a byte into a global structure.
+- `process_nested_data_2_2`: Calls three separate routines sequentially without performing any direct data manipulation or returning a value.
+- `frag_link_movem_moveq_lea_bra`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then loads 1 into d7, then loads the address of the memory at an offset from a4 into a3, then jumps to another point in the code.
+- `process_string_list_and_clear_entry`: Iterates through a list of pointers, and if a match is found with a global pointer, it calls another routine, clears a table entry, and then shifts elements in a list to remove an entry.
+- `compact_non_zero_list`: The routine iterates through a list of shorts, shifting non-zero values to fill zero gaps and updating a global pointer and a byte value.
+- `process_string_list_cleanup`: Increments registers, compares a register against a constant, and if a certain condition is met, restores registers, unlocks a pointer, and returns.
+- `modify_global_values_2`: Calls a routine to retrieve a value, updates a global word with another value from memory, performs bitwise operations on retrieved values, and conditionally calls another routine based on the result.
+- `map_script_argument_to_table`: Calculates an index based on a value read from a global variable and copies or modifies a series of script argument or state flag values within a table.
+- `frag_move_bra_6`: Short code fragment that copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_clr_bra_5`: Short code fragment that clears the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_bra_7`: Short code fragment that copies 2 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_bra_8`: Short code fragment that copies 3 to the memory at an offset from a5, then jumps to another point in the code.
+- `update_script_argument_table`: Updates a table of script arguments and state flags by reading values from a script stream and storing them in a temporary buffer.
+- `update_script_command_state`: Updates a table of pointers and state flags by checking a bitmask or command byte.
+- `process_script_command_opcode`: Parses a command byte from a script stream to update a table of pointers and state flags.
+- `update_script_state_and_table`: Updates a table of pointers and flags based on a bitmask-driven state machine.
+- `update_menu_selection_state`: Updates a table of menu or UI-related flags and pointers based on a retrieved input or index.
+- `update_menu_navigation_state`: Updates a table of menu or UI-related pointers and flags based on a value read from a data pointer.
+- `update_menu_navigation_state_2`: Updates a table of menu or list-related pointers and flags based on a returned index or command.
+- `process_script_command_opcode_2`: Decodes a command byte from a script stream and updates a table of command-related state or pointers based on a bitmask.
+- `copy_and_branch_on_byte_value`: Copies a longword from a global address to another global address, then checks a byte from a global address and branches or decrements a register based on that byte's value.
+- `frag_moveq_move_jsr_addq_bra_2`: Short code fragment that loads 1 into d0, then copies d0 to the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
+- `frag_jsr_bra`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_jsr_bra_2`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_jsr_move_bra`: Short code fragment that calls another routine, then copies the memory at an offset from a4 to the memory at an offset from a4, then jumps to another point in the code.
+- `process_script_opcode_arguments`: Decodes a script command byte and populates a table with any required subsequent arguments or state flags.
+- `frag_move_bsr_rts`: Short code fragment that copies the memory at an offset from a4 to d0, then copies d0 to the memory at an offset from a4, then calls another routine, then returns.
+- `store_script_byte`: Obtains a byte from another routine, stores it into a global byte, and then calls another routine.
+- `initialize_call_state_5`: The routine calls another routine to clear state, loads a constant into a register, obtains a value from another routine, combines it with the constant via another routine, passes the combined result with the earlier value to another routine, and finally calls another routine with no arguments.
+- `compute_minimum_delta`: Computes minimum values by iterating through a range of data, comparing each value with a stored result and updating the minimum when a smaller value is found.
+- `set_flag_and_call_handlers_2`: Calls another routine, loads a constant into a register, calls another routine, calls another routine with the constant as an argument, and then calls another routine without returning a value.
+- `execute_flag_sequence_2`: Calls a routine to retrieve a value, loads a constant into a register, calls another routine with that constant, retrieves a byte from a table using the retrieved value as an index, and calls another routine with that byte.
+- `execute_nested_calls_2`: Calls a routine and, if the return value is non-zero, calls another routine and potentially calls itself recursively.
+- `frag_clr_jsr_addq_move_rts_2`: Short code fragment that clears the stack, then calls another routine, then adds 2 to a7, then copies the top of the stack to d7, then returns.
+- `execute_conditional_branch_5`: Saves registers to the stack, calls another routine, restores the stack, and then calls another routine while setting a register to a constant before branching to another location.
+- `search_table_for_match_2`: Iterates through a table, checking if a value at an offset matches a certain byte and if a certain byte is not zero, potentially calling another routine if a limit is reached.
+- `search_table_for_match_3`: Increments a register, compares it against a constant, and if a certain condition is met, calls another routine and restores registers.
+- `store_script_value_to_table`: The routine reads a byte from a global structure, calls another routine to obtain a word, stores that word into a table indexed by the byte with a stride of four, and writes a constant byte to another table entry.
+- `build_pointer_delta_table`: Reads a byte from a global variable, calls another routine three times to accumulate a 32-bit value into a global table, writes a constant byte to a global variable, and calls another routine once before returning.
+- `set_variable_and_call_routines_2`: The routine loads a constant word into a local variable, calls another routine with no argument, then calls the same routine passing the variable as an argument.
+- `frag_jsr_rts_3`: Short code fragment that calls another routine, then returns.
+- `set_variable_and_call_routines_3`: The routine loads a constant word into a local variable, calls another routine with no argument, then calls the same routine passing the variable as an argument.
+- `store_word_to_global_and_call_helpers`: Stores a word from a parameter into an offset of a global variable and then calls three other routines in sequence.
+- `frag_move_jsr_addq_rts_3`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls another routine, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then returns.
+- `update_script_object_state_2`: Fetches a byte via another routine, stores it into a global byte, calls another routine with a constant byte, then calls another routine to obtain a short.
+- `update_conditional_state_table`: Updates a table with a byte from a routine return value and conditionally stores two constant words if a specific value is returned.
+- `set_fixed_values_2`: Stores two constant values into global memory locations, retrieves a byte from a table using a global byte as an index, and calls another routine with the stored values and the retrieved byte.
+- `validate_hunk_type`: Compares a value with hunk type codes from AmigaDOS, and if they match, performs calculations and updates several global fields before calling other routines.
+- `compare_and_update_object_fields`: Compares object field values with hunk type codes, and if they match, updates various global fields and calls routines to process object state changes.
+- `update_object_fields_4`: Calls a routine to retrieve a value, performs arithmetic operations on that value, stores the result in global memory, retrieves values from tables using indices, compares them, and updates global fields based on the comparison.
+- `update_object_fields_3`: The routine writes a computed short to a global field, clears a byte in global memory, calls another routine with a word from global memory, copies two words from global or a table to other global fields, and calls another routine.
+- `update_object_state_fields`: Calls another routine to obtain a byte and stores it in a global byte, calls another routine with a constant and stores the returned word in a global word, calls another routine and stores the result in another global word, writes a constant byte to a global byte, then calls another routine.
+- `update_state_indices_2`: Retrieves a value from a routine, stores it in global memory, calls another routine with that value, stores results from another routine in global memory locations, and calls another routine with values from global memory.
+- `process_table_update_2`: Retrieves a value from a routine and stores it in global memory, calls another routine to retrieve a value, performs conditional checks on global values, updates a table with the retrieved value, and conditionally calls another routine.
 - `initialize_call_state_6`: The routine calls another routine to clear state, loads a constant into a register, obtains a value from another routine, combines it with the constant via another routine, passes the combined result with the earlier value to another routine, and finally calls another routine with no arguments.
 - `increment_and_process_state`: Increments a byte in a global variable, calls another routine, and if the result is a specific value, updates the global variable to a maximum and calls two other routines; otherwise it continues to a branch.
 - `set_flag_and_clear_byte_2`: Writes a byte from a register to a location, calls another routine, and writes a word to a table or a byte to a table or a byte to a global variable.
@@ -21,7 +101,7 @@
 - `process_and_branch_on_result_2`: Saves a register to the stack, calls another routine, and then checks the return value to either branch or call a second routine after saving the result to the stack.
 - `frag_jsr_move_rts_2`: Short code fragment that calls another routine, then copies the top of the stack to d7, then returns.
 - `dispatch_script_command`: The routine fetches a byte, stores it in a global byte, and performs different actions based on a masked value of that byte, including updating global bytes, calling other routines, or executing a switch-like logic.
-- `expand_bytes_to_words`: The routine copies a single byte from a global variable into a word, and copies another single byte from a global variable into a different word.
+- `execute_script_commands`: Executes multiple conditional branch operations with different parameter combinations, followed by data copying and memory updates based on byte values from specific offsets.
 - `process_data_structure_2`: Calls a routine to fetch a value, loads 128 into a register, calls another routine with that value, then calls a third routine and cleans up the stack before returning.
 - `call_script_dispatch_sequence_3`: Calls another routine, loads a constant into a register, calls another routine, then calls another routine with that constant.
 - `validate_and_dispatch_2`: Calls a routine to fetch a value, loads 128 into a register, calls another routine with that value, compares a fetched value against a global variable, and dispatches based on the comparison result.
@@ -49,7 +129,10 @@
 - `copy_bytes_from_pointer`: Repeatedly fetches a byte through a pointer stored in a global variable and writes it into a buffer pointed to by the same global variable, handling a sentinel value by writing extra bytes.
 - `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
 - `process_script_instruction_stream`: Recursively traverses a data structure to interpret a sequence of commands.
-- `function_epilogue_5`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `set_bit_in_buffer`: Sets a specific bit in a buffer location by using an index to access a table, performing calculations on the index value, and then OR-ing a constant with the buffer byte.
+- `clear_bit_in_buffer`: Clears a specific bit in a buffer location using an index value, performs a bitwise AND operation with a mask, and branches to a common exit point.
+- `conditional_clear_bit`: Compares a counter value with data from a global variable, clears a bit in a buffer if the condition is met, then performs additional operations on another buffer location.
+- `mask_byte_from_index_2`: Uses a value to index into a table, retrieves a byte, performs a bitwise AND operation on a memory location using that byte, and clears a specific bit in the result.
 - `execute_subroutine_branch`: The routine calls another routine, then checks a register and branches to different locations based on whether a register equals a certain value.
 - `frag_clr_jsr_addq_bra`: Short code fragment that clears the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
 - `frag_jsr_rts_4`: Short code fragment that calls another routine, then returns.
@@ -68,7 +151,6 @@
 - `traverse_byte_sequence`: Iterates through a sequence of bytes, reconstructing a 32-bit long from memory and updating a pointer, until a null byte is encountered, then calls another routine.
 - `traverse_byte_sequence_2`: Iterates through a sequence of bytes, reconstructing a 32-bit long from memory and updating a pointer until a null byte is encountered.
 - `execute_script_opcode_6_2`: Fetches a byte and performs a switch-based operation including initializing structures, updating tables, or clearing memory based on the value retrieved.
-- `function_epilogue_6`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 - `process_conditional_table_updates`: This routine iterates through a range of values and conditionally updates a byte in a global table or clears a byte in a global table based on a previously fetched value.
 - `frag_move_bra_9`: Short code fragment that copies d5 to d7, then jumps to another point in the code.
 - `update_script_objects`: The routine iterates through a table and, if a condition is met, updates a global byte using a value from another memory location and calls other routines.
@@ -84,12 +166,14 @@
 - `frag_moveq_bra_2`: Short code fragment that loads 0 into d7, then jumps to another point in the code.
 - `copy_bytes_and_update_counter`: The routine copies a block of bytes from one buffer to another using a loop controlled by a stack value, writes constant values to the destination, conditionally adds the loop count to a field in a global variable, and returns the loop count.
 - `parse_script_opcode`: Reads an opcode from a pointer and executes a specific sequence of sub-routines based on the value.
-- `function_epilogue_7`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `store_and_update_table`: Executes script calls with parameters, copies data segments to a memory location, stores a word value in a table at an offset calculated from a counter, and sets a flag byte.
+- `frag_moveq_move_jsr_addq_bra_3`: Short code fragment that loads 1 into d0, then copies d0 to the stack, then calls store_handler_parameter, then adds 2 to a7, then jumps to another point in the code.
+- `frag_clr_jsr_addq_bra_2`: Short code fragment that clears the stack, then calls store_handler_parameter, then adds 2 to a7, then jumps to another point in the code.
+- `process_script_operations`: Executes conditional script calls with various parameters, processes byte values through multiple routines, and stores results to a global memory location before interpolating values.
 - `dispatch_instruction_opcode`: Reads a byte from a memory location and executes a specific branch or data-writing routine based on a bitmask.
 - `select_table_index`: extracts a masked bitfield from a global byte, checks if it falls within a specific range, and uses the resulting value to perform a jump via a table-based dispatch.
-- `update_global_byte`: Calls another routine, stores the returned byte into a global variable, and if the byte is not certain value, restores registers and returns.
 - `initialize_call_state_7`: Calls a routine to clear state, loads 128 into a register, obtains a value from another routine, combines it with 64 via another routine, passes the combined result with the earlier value to another routine, and finally calls another routine with no arguments.
-- `setup_script_execution`: Initializes script execution state by clearing prior state, loading a constant value, retrieving a value from another routine, combining the constant with the retrieved value, and passing the result to another routine for further processing.
+- `initialize_call_state_8`: The routine calls another routine to clear state, loads a constant into a register, obtains a value from another routine, combines it with the constant via another routine, passes the combined result with the earlier value to another routine, and finally calls another routine with no arguments.
 - `push_and_call_routine`: Saves several registers to the stack, pushes a constant onto the stack, pushes that constant, calls another routine, and then restores the stack pointer and moves a register value to another register before branching.
 - `update_bitmask_buffer`: Checks a bitmask to either perform a bitwise OR or bitwise AND operation on a destination buffer, or clears a buffer if a certain value is zero.
 - `apply_bitmask_to_buffer_2`: Performs bitwise OR or AND operations between a source buffer and a destination buffer based on a bitmask.
@@ -123,12 +207,13 @@
 - `frag_jmp_104`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_105`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_106`: Short code fragment that jumps to another point in the code.
+- `jump_to_initialize_and_process_nodes`: Jump stub: passes control straight on to initialize_and_process_nodes.
 - `frag_jmp_107`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_108`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_109`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_110`: Short code fragment that jumps to another point in the code.
 - `process_with_build_long`: It calls a routine that constructs a 32-bit value from four consecutive bytes pointed to by its parameter and returns it.
-- `process_resource_data`: Sets up a stack frame, fetches data from a table, processes byte values through multiple conditional checks, updates pointers based on comparisons, and manages state variables during resource processing.
+- `process_long_value_2`: A routine consisting of 118 instructions that calls a routine to combine four consecutive bytes into a 32-bit integer.
 - `set_buffer_pointer_and_parse`: Stores the address of a local stack buffer into a global pointer, calls another routine with a value from a global word, and writes the returned value back to that global word.
 - `setup_script_object_and_parse`: Stores a stack buffer address into a global pointer, calls another routine to update a global pointer, and calls a routine to parse a byte stream into a buffer.
 - `update_script_entry_2`: Initializes a script buffer pointer and updates a global entry with a pointer and timing or position data from a table.
@@ -140,9 +225,9 @@
 - `clear_flags_and_conditional_copy`: The routine clears two global bytes and a global byte, checks a global short against a range and a byte table match, conditionally stores a byte and calls another routine, clears a global word, and calls another routine.
 - `clear_flags_and_copy_words`: The routine clears two global bytes, conditionally calls another routine with two words from global memory and sets a global word to a sentinel, then copies two word pairs from global memory to other global words.
 - `frag_link_move_jsr_unlk_rts_5`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to the stack, then calls another routine, then removes the stack frame held in a5, then returns.
-- `convert_signed_integer_to_ascii`: Converts a signed integer value into a sequence of ASCII characters representing its decimal form, storing the result in a global buffer.
+- `format_signed_integer_as_string`: Takes a signed 16-bit integer returned by another routine and writes its decimal representation into a buffer pointed to by a global variable.
 - `parse_script_byte_stream`: Walks a byte stream pointed to by its parameter, copying non-control bytes to a buffer via a global pointer and handling control bytes by dispatching to another routine or writing bytes to a global buffer.
-- `validate_and_process_entry`: Iterates through a table to find an entry matching a value and two zero bytes, then calls another routine with a calculated offset or handles a default case.
+- `validate_and_execute_action_2`: Validates a value against entries in multiple tables, and if conditions are met, calls another routine with an address from a table before returning.
 - `resolve_nested_data_3_2`: Recursively traverses a data structure and conditionally calls another routine using either a fixed offset or a value from a global pointer.
 - `resolve_table_pointer_2`: Fetches a pointer from a table using an index multiplied by four, stores it in a global variable, and if the pointer is non-zero, increments the global variable by six and calls another routine with the new value; otherwise, it calls another routine with a different value.
 - `frag_jmp_111`: Short code fragment that jumps to another point in the code.
@@ -187,7 +272,7 @@
 - `clamp_interpolated_table_value`: The routine copies eight words from a global variable area onto the stack, then repeatedly swaps the low/high bounds stored in globals and the stack to find an interval that contains the current value.
 - `update_state_flags_2`: Reads indexed table values to update integer flags and a byte variable based on conditional bitmask checks and arithmetic operations.
 - `set_flag_byte`: The routine stores the constant byte value 4 into a byte within a global byte array at an offset derived from the high 16 bits of its parameter.
-- `find_nearest_point`: Iterates through points to find the one with minimum squared distance to a target, storing resulting coordinates and an index into global memory.
+- `find_nearest_valid_point_2`: Iterates through a list of points to find the one with the minimum squared distance to a target coordinate, provided the point passes specific bitmask and orientation validation tests.
 - `check_range_overlap`: The routine calls another routine and, if a field of the second parameter is non-zero, computes two intervals from the parameters and compares them against several short limits stored in a global variable area, returning zero if any interval lies completely outside the limits.
 - `find_best_intersection`: The routine initializes a global word to a maximum, calls another routine with parameters derived from globals and the inputs, repeatedly calls another routine with different global words, keeps the smallest returned word and the associated words from globals, then writes those words back to globals.
 - `find_closest_point_on_segment_2`: Calculates the point on a line segment defined by two coordinates that is closest to a target point.
@@ -261,7 +346,7 @@
 - `frag_jmp_114`: Short code fragment that jumps to another point in the code.
 - `handle_input_event`: Processes input events by parsing formatted strings, updating state tables, and calling event handlers.
 - `parse_formatted_string_2`: The routine parses a string, handling character sequences and nested formatting, while maintaining a stack of characters and updating two separate buffers.
-- `execute_event_sequence`: Executes a sequence of calls that includes searching an event list, managing a linked list, and updating a table via a loop.
+- `execute_event_loop_2`: Executes a sequence of calls that includes searching an event list, managing a linked list, and updating a table via a loop.
 - `frag_jmp_115`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_116`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_117`: Short code fragment that jumps to another point in the code.
@@ -302,7 +387,7 @@
 - `toggle_state_flags`: Conditionally calls another routine and clears a global byte, copies and toggles a global byte, calls another routine, and if a global short is non-zero it calls another routine, flips a global short, and calls another routine.
 - `empty_c_function_2`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `empty_c_function_3`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
-- `initialize_handler_state`: The routine calls another routine with a global word, sets a global byte, clears a block of 40 bytes in global memory, and writes a constant word to 20 consecutive words in global memory.
+- `setup_display_config_2`: Configures display settings by setting up blitter operations and initializing memory regions.
 - `setup_display_config`: Configures display settings by setting up blitter operations and initializing memory regions.
 - `execute_callback_pairs`: Retrieves a pointer from a global structure, calls two functions via offsets from that pointer, pushes two words from the stack onto the stack, calls another routine, then repeats the process of calling two functions via different offsets from the same pointer and returns.
 - `execute_nested_callbacks_2`: Calls two different routines using pointers retrieved from a global structure, then repeats the process after a recursive call.

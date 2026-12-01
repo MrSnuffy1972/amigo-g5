@@ -5,7 +5,6 @@
 ### Lords of the Rising Sun (1989)(MirrorSoft)(Disk 1 of 2)[a2].adf:Echo
 (continued)
 
-- `frag_move_bra_16`: Short code fragment that copies the memory at an offset from a1 to d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
 - `validate_position_range`: Validates position range by comparing calculated values with stored limits, performs arithmetic operations on position components, and updates a counter field in a structure based on comparison results.
 - `frag_move_bra_17`: Short code fragment that copies the memory at an offset from a1 to d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
 - `update_position_and_call`: Updates several position fields in a structure, compares values, calculates an index from a table, reads a byte from that index, calls a library routine with a fixed parameter, and updates a counter before branching.
@@ -19,7 +18,6 @@
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
-- `setup_and_clear_flag`: Saves a4 to stack, loads a4 from program counter relative address, sets up stack frame, tests a global flag, clears it if set, and returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -27,15 +25,19 @@
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `empty_stub_16`: Empty routine: returns to the caller immediately without doing anything.
-- `frag_movea_move_addq_jmp_102`: Short code fragment that copies the memory at an offset from a7 to a1, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
-- `frag_movea_move_addq_jmp_103`: Short code fragment that copies the memory at an offset from a7 to a1, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
-- `frag_movea_move_addq_jmp_104`: Short code fragment that copies the memory at an offset from a7 to a0, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_stub_17`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_move_movea_addq_jmp_34`: Short code fragment that copies the memory at an offset from a7 to d0, then copies the memory at an offset from a7 to a1, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 6 to a7, then jumps to another point in the code.
+- `frag_movea_move_addq_jmp_120`: Short code fragment that copies the memory at an offset from a7 to a1, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
+- `call_disable_2`: Wrapper that calls the exec library function Disable and returns its result to the caller.
+- `call_enable_2`: Wrapper that calls the exec library function Enable and returns its result to the caller.
+- `call_forbid_2`: Wrapper that calls the exec library function Forbid and returns its result to the caller.
+- `handle_interrupts`: Handles multiple interrupt-related operations including setting up interrupt vectors, enabling/disabling interrupts, and managing system states through various OS calls.
 - `empty_stub_18`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_link_movea_move_unlk_rts_5`: Short code fragment that creates a stack frame in a5, then copies a fixed memory address to a3, then copies 32 to the memory at an offset from a3, then removes the stack frame held in a5, then returns.
 - `empty_stub_19`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_stub_20`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_movea_move_addq_jmp_105`: Short code fragment that copies the memory at an offset from a7 to a1, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
@@ -46,6 +48,25 @@
 - `frag_movea_move_addq_jmp_108`: Short code fragment that copies the memory at an offset from a7 to a1, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
 - `call_set_function_2`: Library stub: loads its arguments and the exec library base, calls SetFunction and returns its result to the caller.
 - `frag_movea_move_addq_jmp_109`: Short code fragment that copies the memory at an offset from a7 to a1, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
+- `call_add_task_2`: Library stub: loads its arguments and the exec library base, calls AddTask and returns its result to the caller.
+- `frag_move_ext_movea_addq_jmp`: Short code fragment that copies the memory at an offset from a7 to d0, then sign-extends d0, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 2 to a7, then jumps to another point in the code.
+- `frag_move_ext_movea_addq_jmp_2`: Short code fragment that copies the memory at an offset from a7 to d0, then sign-extends d0, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 2 to a7, then jumps to another point in the code.
+- `frag_movea_move_addq_jmp_121`: Short code fragment that copies the memory at an offset from a7 to a1, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
+- `frag_move_ext_movea_addq_jmp_3`: Short code fragment that copies the memory at an offset from a7 to d0, then sign-extends d0, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 2 to a7, then jumps to another point in the code.
+- `manage_tasks`: Manages task operations such as freeing traps, removing tasks, setting exceptions, signaling, and waiting for specific signals using OS library functions.
+- `frag_movea_move_addq_jmp_122`: Short code fragment that copies the memory at an offset from a7 to a1, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
+- `frag_movea_move_addq_jmp_123`: Short code fragment that copies the memory at an offset from a7 to a1, then copies the memory at an offset from a7 to a0, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 8 to a7, then jumps to another point in the code.
+- `frag_movea_move_addq_jmp_124`: Short code fragment that copies the memory at an offset from a7 to a1, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
+- `frag_movea_move_addq_jmp_125`: Short code fragment that copies the memory at an offset from a7 to a1, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
+- `frag_movea_move_addq_jmp_126`: Short code fragment that copies the memory at an offset from a7 to a0, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
+- `process_parameters`: Processes various parameters from the stack by moving values between registers and memory locations, then jumps to different OS library functions based on those parameters.
+- `process_entity_table`: Iterates through a table of pointers, accesses structures to increment a 16-bit value at offset 2, checks bit flags at offset 4, and performs bitwise operations to extract nibbles from values at specific offsets.
+- `update_table_entry_4`: Updates entries in a table based on a counter value, loading data from the stack and storing it into the table until the counter reaches four or a condition is met.
+- `frag_addq_cmpi_bls_bra_2`: Short code fragment that adds 1 to the memory at an offset from a5, then compares the memory at an offset from a5 with 3, then branches if the comparison was lower or same (unsigned), then jumps to another point in the code.
+- `frag_bra_22`: Short code fragment that jumps to another point in the code.
+- `frag_unlk_movea_addq_jmp_25`: Short code fragment that removes the stack frame held in a5, then copies the top of the stack to a0, then adds 8 to a7, then jumps to the address in a0.
+- `initialize_global_fields_2`: Sets a byte in a global variable to 1, clears four consecutive longwords starting at offset 16, and calls another routine with two pointers on the stack.
+- `frag_link_pea_jsr_unlk_rts`: Short code fragment that creates a stack frame in a5, then pushes the address of a fixed memory address onto the stack, then calls another routine, then removes the stack frame held in a5, then returns.
 - `empty_stub_21`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_link_movea_cmpa_bne_moveq_bra`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to a3, then compares a3 with 0, then branches if the last result was not zero, then loads 0 into d0, then jumps to another point in the code.
 - `frag_move_jsr_tst_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a5 to the stack, then copies 65537 to the stack, then calls another routine, then copies d0 to the memory at an offset from a5, then tests the memory at an offset from a5, then branches if the last result was not zero, then loads 0 into d0, then jumps to another point in the code.
@@ -61,6 +82,11 @@
 - `frag_movea_move_addq_jmp_111`: Short code fragment that copies the memory at an offset from a7 to a0, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
 - `frag_move_movea_addq_jmp_33`: Short code fragment that copies the memory at an offset from a7 to d0, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
 - `frag_movea_move_addq_jmp_112`: Short code fragment that copies the memory at an offset from a7 to a0, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
+- `frag_ror_lea_move_rts`: Short code fragment that rotates d4 right by d0, then loads the address of a location in the code into a0, then copies the memory at an offset from a4 to the memory at an offset from a0, then returns.
+- `call_library_vector_420_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 420 of that base, returning its result to the caller.
+- `frag_move_movea_addq_jmp_35`: Short code fragment that copies the memory at an offset from a7 to d0, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 2 to a7, then jumps to another point in the code.
+- `frag_movea_move_addq_jmp_127`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to d0, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 6 to a7, then jumps to another point in the code.
+- `call_library_vector_426_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 426 of that base, returning its result to the caller.
 - `execute_branch_loop`: Pushes a4 onto the stack, loads a new address into a4 from a relative offset, links a5, branches to an earlier instruction in the routine, then unlinks a5, restores a4 from the stack, and returns.
 - `update_table_entry_3`: Updates a table entry by calculating an address from input parameters, stores a memory address at that location, and performs conditional operations to manage table state.
 - `update_table_entry_2`: Reads a word value from a5, shifts it left by 2 bits, calculates an address in a3, updates a table entry at that address with another address, and returns.
@@ -96,4 +122,29 @@
 - `frag_movea_addq_jmp_2`: Short code fragment that copies the top of the stack to a0, then adds 4 to a7, then jumps to the address in a0.
 - `frag_movea_move_addq_jmp_115`: Short code fragment that copies the memory at an offset from a7 to a0, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
 - `frag_movea_move_addq_jmp_116`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to d0, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 6 to a7, then jumps to another point in the code.
+- `update_value`: Compares a value from one location with another and updates the first if the second is smaller, then performs a jump to another routine.
+- `populate_data_block`: Populates a data block in memory with values from specific offsets, clears certain fields, and copies data from one memory location to another before jumping to another routine.
+- `initialize_entity_data_5`: Writes a global variable address to a structure offset, sets multiple fields in the structure with specific values, and updates another global variable with a value from the structure.
+- `call_library_vector_156_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 156 of that base, returning its result to the caller.
+- `frag_movea_move_addq_jmp_128`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 8 to a7, then jumps to another point in the code.
+- `frag_movea_move_addq_jmp_129`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 8 to a7, then jumps to another point in the code.
+- `frag_movea_move_addq_jmp_130`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 8 to a7, then jumps to another point in the code.
+- `frag_movea_move_addq_jmp_131`: Short code fragment that copies the memory at an offset from a7 to a1, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
+- `call_os_functions`: Calls various Amiga OS library functions using different jump offsets from a base address, handling parameters and stack management for each call before returning.
+- `frag_movea_move_addq_jmp_132`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 8 to a7, then jumps to another point in the code.
+- `frag_movea_move_addq_jmp_133`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 8 to a7, then jumps to another point in the code.
+- `frag_movea_move_addq_jmp_134`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 8 to a7, then jumps to another point in the code.
+- `frag_movea_move_addq_jmp_135`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 8 to a7, then jumps to another point in the code.
+- `call_insert_2`: Library stub: loads its arguments and the exec library base, calls Insert and returns its result to the caller.
+- `setup_linked_list`: Sets up a linked list node by initializing its fields with pointers to itself, increments a counter field, clears a next pointer, and jumps to another routine.
+- `frag_move_movea_addq_jmp_36`: Short code fragment that copies the memory at an offset from a7 to d0, then copies the memory at an offset from a7 to a6, then copies the top of the stack to the memory at an offset from a7, then adds 6 to a7, then jumps to another point in the code.
+- `call_library_vector_6_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 6 of that base, returning its result to the caller.
+- `call_library_vector_12_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 12 of that base, returning its result to the caller.
+- `frag_move_movea_addq_jmp_rts`: Short code fragment that copies the memory at an offset from a7 to d0, then copies the memory at an offset from a7 to a6, then copies the top of the stack to the memory at an offset from a7, then adds 6 to a7, then jumps to another point in the code, then returns.
+- `frag_movea_move_addq_jmp_136`: Short code fragment that copies the memory at an offset from a7 to a1, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
+- `frag_movea_move_addq_jmp_137`: Short code fragment that copies the memory at an offset from a7 to a1, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
+- `frag_movea_move_addq_jmp_138`: Short code fragment that copies the memory at an offset from a7 to a1, then copies a fixed memory address to a6, then copies the top of the stack to the memory at an offset from a7, then adds 4 to a7, then jumps to another point in the code.
+- `frag_link_movea_move_unlk_rts_6`: Short code fragment that creates a stack frame in a5, then copies a fixed memory address to a3, then copies 256 to the memory at an offset from a3, then removes the stack frame held in a5, then returns.
+- `frag_link_movea_move_unlk_rts_7`: Short code fragment that creates a stack frame in a5, then copies a fixed memory address to a3, then copies 32800 to the memory at an offset from a3, then removes the stack frame held in a5, then returns.
+- `frag_link_movea_move_unlk_rts_8`: Short code fragment that creates a stack frame in a5, then copies a fixed memory address to a3, then copies 32 to the memory at an offset from a3, then removes the stack frame held in a5, then returns.
 - `empty_stub_22`: Empty routine: returns to the caller immediately without doing anything.

@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 3482 of 3482 named (0 author symbols), 3482 of 3482 described (835 by rule, 2570 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3404 of 3405 (99.97%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 56933 of 56933 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 57442 of 57442 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 266969 |
-| code | 191426 |
-| data | 389681 |
+| code | 193030 |
+| data | 388077 |
 | padding | 32840 |
 | unused | 22016 |
 
@@ -28,19 +28,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | More | 19 | 2321 | 79 |
-| Else | 2 | 117 | 2 |
-| Binddrivers | 11 | 652 | 35 |
+| Else | 2 | 192 | 2 |
+| Binddrivers | 11 | 653 | 35 |
 | Mount | 2 | 117 | 2 |
 | AddBuffers | 2 | 117 | 2 |
 | FF | 3 | 767 | 39 |
 | Assign | 2 | 435 | 7 |
 | EndCLI | 2 | 182 | 3 |
-| Dir | 2 | 419 | 11 |
+| Dir | 2 | 672 | 11 |
 | NewCLI | 2 | 388 | 9 |
 | Echo | 2 | 241 | 10 |
 | Failat | 2 | 297 | 11 |
 | Execute | 2 | 117 | 2 |
-| Copy | 2 | 601 | 42 |
+| Copy | 2 | 775 | 42 |
 | Makedir | 2 | 211 | 4 |
 | CD | 2 | 282 | 5 |
 | EndIf | 1 | 2 | 1 |

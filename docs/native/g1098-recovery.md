@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 6098 of 6098 named (0 author symbols), 6098 of 6098 described (2217 by rule, 3546 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 16406 of 16406 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 13319 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 115794 of 115795 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 116211 of 116212 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1215430 |
-| code | 441400 |
-| data | 2791819 |
+| code | 442930 |
+| data | 2790289 |
 | padding | 356 |
 
 ## Code units
@@ -28,19 +28,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | game.slave | 1 | 1117 | 72 |
 | HDInstall | 19 | 3625 | 290 |
-| game | 118 | 89345 | 4238 |
+| game | 118 | 89355 | 4238 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 489 | 404 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 117 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4878 | 308 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5108 | 308 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 253 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3460 | 121 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3487 | 121 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2491 | 105 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4185 | 280 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4287 | 280 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2313 | 140 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1177 | 62 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 120 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1222 | 62 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 123 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2146 | 30 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 62 | 36 |

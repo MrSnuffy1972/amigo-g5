@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (913808 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 50 of 50 named (0 author symbols), 50 of 50 described (20 by rule, 28 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 768 of 768 (100.00%) |
+| Bytes classified (914048 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 6 raw-word lines |
+| Functions named and described | pass, 56 of 56 named (0 author symbols), 56 of 56 described (22 by rule, 32 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 904 of 904 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1068 of 1068 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1262 of 1262 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 6086 |
-| code | 3792 |
-| data | 101720 |
+| asset | 5873 |
+| code | 4466 |
+| data | 101499 |
 | padding | 930 |
 | unused | 801280 |
 
@@ -29,15 +29,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Beyond the Ice Palace.adf:load | 2 | 152 | 5 |
 | Beyond the Ice Palace.adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 319 | 13 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 75 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 460 | 16 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 82 | 5 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 46 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 512 | 27 |
 
 ## Cases handled
 
-- runtime segment an address (play-lgpc01): 208 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpc01): 32 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 292 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 38 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 46 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpc01): 383 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 branch displacement
 - Beyond the Ice Palace/Beyond the Ice Palace.adf:load: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 
 ## Cracktros (kept, not protection)
@@ -77,15 +80,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bclr_move_rts`: Short code fragment that clears bit 6 of a fixed memory address, then copies 127 to a fixed memory address, then copies 136 to a fixed memory address, then returns.
 - `handle_keyboard_interrupt`: Reads a byte from the keyboard serial register, modifies it via bitwise operations, and writes the result to a table at an offset determined by the input, then clears an interrupt bit and returns via an exception.
 - `process_joystick_input`: Reads joystick port data, calculates a bitmask based on direction and button states, and uses a lookup table to update a global variable and several other memory locations.
+- `frag_move_movea_bsr`: Short code fragment that copies a0 to the stack, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a0, then copies a fixed memory address to a6.
+- `execute_blt_graphics_sequence`: Calculates memory offsets, configures several hardware registers for bitblock transfer, and enters a loop that calls another routine and updates hardware registers to perform multiple graphical transfers.
+- `wait_for_bit_clear`: Loops while bit 6 of a byte at offset 2 of a structure pointed to by a5 is set, otherwise it returns.
 - `initialize_and_copy_data_buffers`: Clears a large block of memory starting at a global variable and populates several structured buffers by copying data from a table.
 - `trigger_trap_and_loop`: Executes a trap instruction, clears a word in a global variable, and if the value is not three, returns; otherwise it enters an infinite loop.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `map_character_input`: Searches a table for a non-zero byte, then performs range checks and transformations on that byte to return a mapped value.
-- `transform_byte_data`: Performs a series of bitwise rotations and XOR operations on two bytes read from a table and writes the result back to the same locations.
+- `frag_bsr_tst_bne_beq_rts`: Short code fragment that calls another routine, then tests d0, then branches if the last result was not zero, then calls another routine, then tests d0, then branches if the last result was zero, then returns.
+- `map_character_to_value`: Iterates through a table of 128 bytes using a loop, performs transformations on the byte found at the index in d0, and returns the resulting value in d0.
+- `transform_bytes_via_logic`: Reads two bytes from a structure, performs a series of bitwise rotations and XOR operations, and writes the modified bytes back to the same structure locations.
 - `frag_move_rts`: Short code fragment that copies 53800 to a fixed memory address, then returns.
-- `populate_ram_table`: Writes a word from a global variable to a table at offset 1e4, followed by three subsequent words incremented by 8000, and updates a global variable from another location.
+- `initialize_memory_blocks`: Writes a 16-bit value from d0 to a structure at offset 0, then calculates and writes three subsequent values at offsets 8, 16, and 24 by adding 8000 to the previous value, and finally updates a global pointer based on a comparison.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `call_trap_and_test`: Calls a routine at offset 1e, executes a trap, clears a 32-bit value at a global address, and branches if that value is zero.
+- `copy_and_or_data_blocks`: Performs multiple nested loops to copy 16-bit words from a source table to a destination structure at specific offsets, and then performs bitwise OR operations between a source table and the destination structure.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

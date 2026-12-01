@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (3635824 top-level bytes in 139 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 21 of 21 units identical (bytes and relocations), 68 raw-word lines |
-| Functions named and described | pass, 177 of 177 named (0 author symbols), 177 of 177 described (39 by rule, 108 by the local model) |
+| Byte-identical reassembly with vasm | pass, 21 of 21 units identical (bytes and relocations), 575 raw-word lines |
+| Functions named and described | pass, 190 of 190 named (0 author symbols), 190 of 190 described (42 by rule, 117 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3132 of 3132 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 583548 bytes, 49 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9338 of 9338 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 583548 bytes, 63 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 9353 of 9353 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 517926 |
-| code | 26090 |
-| data | 2692080 |
+| asset | 515808 |
+| code | 28220 |
+| data | 2692068 |
 | padding | 17264 |
 | unused | 382464 |
 
@@ -38,16 +38,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Barbarian II (1991)(Psygnosis)(M4)[cr SKR](Disk 4 of 4)(Intro).adf boot-block load | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1597 | 25 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 26 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1362 | 35 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1886 | 34 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 75 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 104 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1511 | 26 |
 | Barbarian II (1991)(Psygnosis)(M4)[cr SKR](Disk 2 of 4).adf:an address (raw code file, load address unknown) | 1 | 122 | 9 |
 | Barbarian II (1991)(Psygnosis)(M4)[cr SKR](Disk 2 of 4).adf:an address (raw code file, load address unknown) | 1 | 352 | 17 |
 | Barbarian II (1991)(Psygnosis)(M4)[cr SKR](Disk 2 of 4).adf:an address#unpacked (raw code file, load address unknown) | 1 | 0 | 0 |
-| Barbarian II (1991)(Psygnosis)(M4)[cr SKR](Disk 1 of 4).adf:blocks 264-1306 (bytes 135168-669184)#unpacked (raw code file, load address unknown) | 1 | 1048 | 23 |
+| Barbarian II (1991)(Psygnosis)(M4)[cr SKR](Disk 1 of 4).adf:blocks 264-1306 (bytes 135168-669184)#unpacked (raw code file, load address unknown) | 1 | 1230 | 37 |
 
 ## Cases handled
 
@@ -250,7 +250,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `process_joystick_input`: Reads joystick and mouse input from hardware registers, processes button states, and updates global variables based on input conditions.
+- `update_input_state`: Reads a value from the mouse port and CIAA_PRA, then performs bitwise manipulations and table lookups to update a global variable.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -258,11 +258,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `handle_potentiometer_input`: Processes input from potentiometer hardware registers, performs bit manipulation on input values, and writes results to a hardware output register.
+- `process_joystick_buttons`: Checks the POTGOR register and several global variables to set specific bits in a value, which is then stored in a global variable at offset 20c and combined with another global variable at offset 20f.
 - `update_game_state_2`: Processes a global variable's bitfield values, modifies data based on comparisons, and updates hardware registers including audio and display control.
 - `update_bitfield_values`: Updates a bitfield structure by processing values from memory locations, performing arithmetic operations, and modifying data based on comparison results.
 - `update_collision_data`: Loads collision-related parameters from global variables, performs arithmetic operations on them, stores intermediate results into a table, and updates a global counter before returning.
-- `handle_tile_operations_2`: Processes tile bit manipulation using a global variable and table lookups, updating memory locations with shifted bit values.
 - `update_tile_bits`: Processes tile bit manipulation using a global variable and table lookups, updating memory locations with shifted bit values.
 - `frag_move_clr_rts`: Short code fragment that copies 16384 to a fixed memory address (4 times in a row), then clears a fixed memory address (4 times in a row), then returns.
 - `update_animation_states`: Updates multiple animation state variables based on conditional checks and arithmetic operations, then processes bit flags to control execution of additional routines.
@@ -377,21 +376,35 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_and_test_word`: Clears a 16-bit word at an offset of 1412 from a5 and returns if the resulting value is zero, otherwise it returns.
 - `update_sprite_attributes`: Constructs sprite attribute entries by calculating vertical positions and color values, then populates a buffer with these attributes using loops.
 - `initialize_and_loop`: Clears a 16-bit word at offset 5c2 of the structure in a5, then enters a loop that calls another routine a number of times determined by a value at offset 64c of a5.
+- `load_and_scale_colors`: Loads a longword from a pointer in a4 to calculate an address in a0, then writes two 16-bit values to offsets 1696 and 1702 of a5, and writes two more 16-bit values to offsets 1718 and 1716 of a5 before branching to another routine.
 - `scale_color_components`: Processes color component values from a source pointer, scales them using a multiplication factor, clamps results to a maximum of 15, and stores the final 12-bit packed value at a destination pointer.
 - `update_frame_counter`: Increments a frame counter and conditionally updates other game state variables based on comparison results with threshold values, potentially triggering data decompression operations.
 - `decode_data_stream`: Processes a compressed data stream by reading bytes from a source pointer and writing decoded values to a destination pointer, with various control codes that dictate how many bytes to copy or skip.
 - `initialize_parameters`: Calculates and stores several parameters including scaled values, bit-shifted results, and array indices based on input word values, then performs a series of memory operations to write data into a buffer.
 - `decode_compressed_data`: Decompresses run-length encoded data using bit manipulation and stores results at a specified memory location.
+- `decompress_data_stream`: Performs a multi-stage decompression loop using a0 as a source and a1 as a destination, involving bit-shifting and conditional byte or longword copies, and eventually updates a structure at a5.
 - `initialize_game_structure`: Initializes various fields in game structures including pointers, word values, and function pointers, then calls other initialization routines to set up game state.
+- `calculate_status_flags`: Performs bitwise manipulations on a 16-bit value from offset 12 of a6 to determine two 16-bit values, which are then stored at offsets 1436 and 1438 of a5.
+- `adjust_coordinate_values`: Updates two 16-bit values at offsets 1440 and 1442 of a5 by calculating differences between a byte from offset 10 of a6 and bytes from offsets 1448 and 1450 of a5, while clamping the results to specific ranges.
 - `update_game_state`: Reads input flags from a structure, updates a counter and a status byte based on bit tests, then jumps to a function pointer table based on a value from another structure.
+- `frag_move_bsr_btst_bne_addq_bra`: Short code fragment that copies 2148 to d0, then calls another routine, then tests bit 5 of the memory at an offset from a0, then branches if the last result was not zero, then adds 2 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_btst_beq_moveq_bsr_bra`: Short code fragment that tests bit 4 of the memory at an offset from a0, then branches if the last result was zero, then loads 1 into d0, then calls another routine, then jumps to another point in the code.
+- `update_counter_and_modify_buffer`: Clears a 16-bit value and increments a 16-bit value at specific offsets within a structure pointed to by a5, then performs conditional calls to other routines based on the result of a calculation involving a 16-bit value at an offset in a5.
+- `frag_move_ori_bra`: Short code fragment that copies the memory at an offset from a5 to d1, then merges 128 into d1, then jumps to another point in the code.
+- `modify_and_call_fragment`: Manipulates a byte from offset 6d0 of a5 using bitwise operations and calls a routine twice with d0 set to 864.
+- `set_structure_parameters`: Writes several 16-bit constants to various offsets of a6, sets a pointer in a6 to offset 6e0 of a5, increments offset 6da of a5, and branches to another routine.
+- `update_game_state_logic`: Checks status flags in a structure in a6 and updates a counter in a structure in a5, then performs a series of memory writes to a buffer in a0 and calls several subroutines.
 - `frag_movea_move_rts`: Short code fragment that copies a location in the code to a0, then copies 127 to the memory at an offset from a0, then copies 136 to the memory at an offset from a0, then copies 0 to the memory at an offset from a0, then returns.
 - `update_input_flags`: Reads a byte from a memory location, rotates it right by one bit, inverts the result, and updates flags based on comparison operations with other values.
 - `frag_moveq_movea_move_bsr_dbra_rts`: Short code fragment that loads 0 into d1, then copies a location in the code to a0, then copies the memory at an offset from a0 to d1, then calls another routine, then loops back while counting down d1, then returns.
 - `increment_conditional_value`: Checks a 32-bit value at offset 1602 of a5; if bit 23 is not set and bit 1 is not set, it stores the value doubled; otherwise, if bit 1 is set, it increments the value and stores it back at offset 1602.
 - `handle_collision_event`: Checks collision flags and timing values in a structure, updates position-related fields, and manages state transitions for collision handling based on bit test results.
+- `process_and_call_subroutines`: If a 16-bit value at offset 128 of a structure in a5 is non-zero, it sets two 16-bit values in a6 using that value and its bit-shifted version, clears the value at offset 128, and calls another routine four times with different offsets from a5.
 - `update_position_values`: Updates position-related values in a structure by adding components, clamping results to a range, and storing intermediate calculations in related memory locations.
 - `initialize_structure_fields_2`: Initializes multiple data structure fields with specific values and calls another routine for each field set, updating pointers and configuration flags.
 - `clear_structure_fields_2`: Clears specific word-sized and byte-sized fields in a data structure pointed to by a0, then returns.
+- `validate_and_initialize_structure`: Compares a 16-bit value at offset 1760 of a5 against a constant, and if it matches, calls three different routines to combine masked words, perform a checksum, and initialize structure fields.
 - `xor_checksum_longword_run_2`: XORs a run of longwords starting at the input address into one accumulator, with the count taken from the high bits of a word argument.
 - `combine_masked_longword_pair_2`: Combines two adjacent longwords by masking each with a mask register and OR-ing the results, shifting the first one left by one bit.
 - `initialize_structure_fields`: Initializes various fields in a data structure including pointers, counters, and configuration values based on input parameters and performs bit manipulation operations.
+- `frag_move_lsr_tst_ori_btst_beq_rts`: Short code fragment that copies 127 to the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then shifts d0 right by 8, then copies d0 to the memory at an offset from a0, then tests the memory at an offset from a0, then merges 25 into the memory at an offset from a0, then tests bit 0 of the memory at an offset from a0, then branches if the last result was zero, then returns.

@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (917888 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 242 raw-word lines |
 | Functions named and described | pass, 254 of 254 named (11 author symbols), 254 of 254 described (51 by rule, 161 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3433 of 3433 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 3441 of 3441 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 326122 bytes, 128 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 8218 of 8239 instructions identical in start and length, 0 mismatches |
 
@@ -37,8 +37,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- 2865 executed addresses below an address (an address) run the game's own code, not harness stubs (their opcode words are not the fake OS's): treated as game code (LOWCODE, 15 Nov 2026)
-- runtime segment an address: 3086 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 2873 executed addresses below an address (an address) run the game's own code, not harness stubs (their opcode words are not the fake OS's): treated as game code (LOWCODE, 15 Nov 2026)
+- runtime segment an address: 3094 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 144 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - helter skelter (1990)(audiogenic)[cr skr][a2]/Helter Skelter (1990)(Audiogenic)[cr SKR][a2].adf:hs.img: raw code file no run loaded verbatim: recovered position-independently (load address unknown)

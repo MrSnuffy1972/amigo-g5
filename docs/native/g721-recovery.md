@@ -8,29 +8,29 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (83546 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 337 of 337 named (0 author symbols), 337 of 337 described (10 by rule, 326 by the local model) |
+| Functions named and described | pass, 500 of 500 named (0 author symbols), 500 of 500 described (169 by rule, 328 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1846 of 1846 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2794 of 2794 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3115 of 3115 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 4531 |
-| code | 12044 |
-| data | 66968 |
-| padding | 3 |
+| code | 13316 |
+| data | 65690 |
+| padding | 9 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Pong | 3 | 1614 | 47 |
-| game.slave | 1 | 908 | 71 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 265 | 212 |
+| game.slave | 1 | 1031 | 78 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 417 | 345 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 6 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 52 | 29 |
 
 ## Cases handled
 
@@ -119,6 +119,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_immediately_14`: This routine is empty: it performs no operations and simply returns to its caller.
 - `duplicate_structure_with_allocations`: Allocates a new structure, copies a word count and then copies pairs of fields from the source structure, allocating memory for each non-zero second field; on allocation failure it frees the previously allocated blocks and returns an error-tagged value.
 - `call_library_vector_30`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `frag_movea_move_andi_rte`: Short code fragment that copies a0 to a5, then copies d1 to the memory at an offset from a7, then masks the top of the stack with 57343, then returns from the exception.
 - `find_node_by_string`: Iterates through a linked list and returns a pointer to a node whose string field matches the provided string, or null if none matches.
 - `store_register_to_global`: Copies the value from a data register into a global variable and returns.
 - `jump_through_global_pointer`: Loads a global variable and performs an indirect jump through an unrecovered jump table.
@@ -130,7 +131,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_collision_flags`: XORs a global state word with a value from a linked list node and checks for specific bit flags; if conditions are met, it iterates through the linked list and invokes a callback for nodes matching certain criteria.
 - `tiny_addq_rts`: Small routine of 2 instructions that adds 8 to a7, then returns.
 - `copy_word_if_valid`: Checks that two pointer arguments are non-null and, if so, copies a 16-bit value from an offset in the first pointer to an offset in the second pointer.
-- `combine_and_store_byte`: Calls a function pointer from a global structure, combines its result with two register bytes and a byte at an offset in a structure using bitwise logic, stores the result back at that offset, and returns it ORed with a byte from another structure offset.
+- `compute_and_store_byte_logic`: Calls a function pointer from a global structure and combines its result with register values using bitwise logic.
 - `clear_four_words`: Writes the value -1 to four consecutive 32-bit words ending at an offset in a structure pointed to by a register.
 - `calculate_table_offset`: Reads three values from a global table, divides the third by fifty, multiplies the first by a constant and adds the second, multiplies that sum by sixty, adds the division result, and stores the computed value into a global variable.
 - `select_disk_status_byte`: Reads a byte from a structure, clears a byte at an offset in another structure, and sets that byte to a status value based on flags and a table lookup, calling other routines conditionally.
@@ -147,11 +148,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_or_recurse_on_register`: Compares a register against a global value and, depending on the result, either performs an indirect jump through a table or calls a function pointer; otherwise it recurses into itself and then jumps through another function pointer.
 - `store_pc_relative_address`: Stores the address of this routine into a global variable and returns.
 - `halt_on_bad_instruction`: The disassembly shows no valid 68000 instructions at this entry point; the decompiler treats the bytes as bad instruction data and truncates control flow.
-- `open_expansion_library_and_setup_messages`: Allocates memory, opens the expansion library, and builds message structures by calling library functions and storing pointers and fields into the allocated blocks and global variables.
+- `open_expansion_library`: The routine allocates memory, opens the expansion.library, and sets up message structures by calling library functions and manipulating global variables.
 - `call_dos_library_function`: Calls a function through a pointer obtained from the dos.library base, then calls another function through a pointer offset from the returned value.
 - `open_dos_library_and_dispatch`: Calls exec library functions to find a task, get messages, open dos.library, put messages, and wait on a port, then scans a table and performs an indirect jump based on a matched value.
 - `dispatch_table_jump`: Calls several routines, then scans a table of short entries comparing each against a value read from a structure until a match is found, and jumps to the code offset stored in the following table entry.
 - `set_error_and_dispatch`: Calls two routines, stores an error code into a structure field, calls three library functions, and scans a table to dispatch through an offset.
+- `build_path_and_dispatch`: Initializes a path string by calling another routine, then checks if the result is valid.
+- `frag_bsr_movea_move_moveq_tst_bne_bra`: Short code fragment that calls allocate_and_initialize_structure, then copies d7 to a0, then copies the memory at an offset from a0 to d1, then loads 0 into d0, then loads 254 into d2, then calls open_dos_library_and_dispatch, then tests d0, then branches if the last result was not zero, then jumps to another point in the code.
+- `frag_bsr_movea_jsr_lea_bra`: Short code fragment that calls open_dos_library_and_dispatch, then copies d7 to a0, then calls return_immediately_4, then copies d7 to a1, then loads the address of the memory at an offset from a1 into a0, then calls shift_string_left_and_store_length, then loads the address of the memory at an offset from a1 into a0, then calls another routine, then jumps to another point in the code.
+- `frag_bsr_bra`: Short code fragment that calls return_immediately_4, then jumps to another point in the code.
+- `initialize_string_buffer`: Clears memory locations in a buffer and writes fixed values including a string identifier, then stores a pointer to the buffer and clears a final location before returning.
 - `copy_buffered_bytes_to_output`: Copies a bounded number of bytes from a source buffer into a destination buffer, first from a direct source pointer and then, if a second buffer pointer is set, from that buffer starting at an offset derived from a stored position.
 - `copy_buffer_with_retry`: Copies bytes from a source pointer into a destination buffer in chunks, tracking a running offset and maximum, and retrying through an allocation routine when the destination chunk is exhausted.
 - `dispatch_by_task_id`: Calls a function through a pointer, copies a value into a structure field, calls two more functions, then scans a table of word entries comparing each against a field of a structure obtained from a function result and jumps to an offset from the matching entry.
@@ -165,13 +171,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_without_action`: The routine contains only a return sequence and performs no data operations; it exits immediately to its caller.
 - `return_immediately_4`: The routine contains only a return instruction and performs no operation on its data before returning to its caller.
 - `return_immediately_5`: The routine consists of three instructions that perform no data operations and simply return to the caller.
-- `rotate_string_and_store_length`: Rotates a null-terminated byte string one position to the right by shifting each byte forward and writes the original first byte into the last position, then stores the length of the string minus one as a byte just before the string in memory.
+- `shift_string_left_and_store_length`: Copies bytes from a0 forward one position until a zero byte, then writes the byte count into the slot before the shifted string and returns.
 - `allocate_and_initialize_structure`: Calls a routine that returns a value; if nonzero, calls an allocation routine and, on success, optionally calls another routine and stores returned values and register values into fields of the allocated structure, calling an error routine on failure.
 - `free_structure_fields`: If the incoming register is nonzero, reads a field from the structure, calls a library function with it and another field, and if the first field is nonzero calls the library function again, then calls it a third time and returns.
 - `build_path_from_strings`: Computes the length of a first string and scans a second string for a colon, then allocates memory and copies the first string, a slash, and the portion of the second string after the colon into it, returning the new buffer and a status code.
 - `compare_two_strings_twice`: Calls a string comparison routine twice, returning a value only if both comparisons succeed.
 - `compare_two_strings`: Compares the bytes pointed to by two pointers until a zero byte is found, returning early if the bytes differ, otherwise it falls through after the terminating zero.
 - `empty_return`: Performs no operations and simply returns to the caller.
+- `frag_btst_beq_bne_rts`: Short code fragment that tests bit 0 of a fixed memory address, then branches if the last result was zero, then tests bit 0 of a fixed memory address, then branches if the last result was not zero, then returns.
 - `invalid_instruction_stub`: The routine's single instruction is not valid 68000 code, so it cannot execute any operation; the decompiler reports bad instruction data and truncated control flow.
 - `invalid_instruction_stub_2`: The routine's single instruction is not valid 68000 code, so it cannot execute as a normal routine; the disassembly shows only bad instruction data.
 
@@ -185,6 +192,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `trap_on_bad_instruction`: Is a one-instruction stub whose single word is invalid, so execution stops rather than continuing.
 - `return_empty_stub_2`: An empty routine that performs no operations and immediately returns to its caller.
 - `halt_on_invalid_opcode`: The routine contains no valid instructions; decoding stops at an invalid opcode, so it performs no operation and cannot be executed.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_3`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_4`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_5`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_6`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_7`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `execute_invalid_opcode_3`: The routine's single instruction is not valid 68000 code, so execution stops at that point; the decompiler cannot recover any further behavior.
 - `halt_on_invalid_opcode_2`: The single instruction is not valid 68000 code, so the processor would take an illegal-instruction exception rather than execute a routine.
 - `execute_invalid_opcode_4`: The routine's single instruction is not a valid 68000 opcode, so the processor traps rather than performing any defined operation.
@@ -209,6 +223,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `halt_on_bad_instruction_2`: Consists of one instruction that is not valid code, causing execution to stop.
 - `stop_at_undecodable_word`: Holds a single undecodable instruction word that terminates execution when reached.
 - `halt_unreached_gap`: A one-instruction gap that decodes as invalid code and is never reached during execution.
+- `undecodable_bytes_8`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_9`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_10`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `execute_invalid_opcode_11`: The routine's single instruction is not a valid 68000 opcode, so the processor traps rather than performing any operation; the decompiler cannot recover further control flow.
 - `stop_on_bad_opcode`: A single bad instruction word that stops the processor when control reaches it.
 - `halt_at_invalid_word`: One instruction that fails to decode, ending execution at this point.
@@ -234,20 +251,27 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decode_invalid_instruction_5`: The bytes at this location do not form a valid 68000 instruction, so the disassembly stops here; no operation is performed.
 - `return_immediately_empty_stub`: This routine is empty: it performs no operations and simply returns to its caller.
 - `decode_invalid_instruction_6`: The bytes at this location do not form a valid 68000 instruction, so the disassembly cannot continue and control flow is truncated here.
+- `undecodable_bytes_11`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_12`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_13`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_invalid_opcode_49`: The routine contains no valid 68000 instructions; execution stops on undecodable data, so it performs no operation and returns nothing.
 - `execute_invalid_instruction_6`: The routine's single instruction is not valid 68000 opcode data, so execution cannot proceed past it; the decompiler truncates control flow here.
 - `halt_on_invalid_opcode_12`: Contains a single instruction that decodes as invalid data, so execution stops here without performing any operation.
+- `undecodable_bytes_14`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_15`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_invalid_opcode_13`: Consists of one instruction that is not valid code; control flow terminates immediately with no data effect.
 - `execute_invalid_instruction_7`: The routine contains a single instruction that the disassembler cannot decode as valid 68000 code, so it does not perform any recoverable operation.
 - `halt_on_invalid_opcode_14`: Holds a single undecodable instruction; entering it stops execution without touching registers or memory.
 - `halt_on_invalid_opcode_15`: The routine contains no valid instructions; execution stops on an invalid opcode, so it performs no data or register operations.
 - `halt_on_invalid_opcode_16`: The bytes at this location do not decode as a valid instruction, so the processor would take an illegal-instruction exception rather than execute a routine.
+- `undecodable_bytes_16`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_invalid_opcode_17`: A single bad opcode that terminates execution immediately when reached, with no side effects.
 - `execute_invalid_instruction_8`: The routine's single instruction is not valid 68000 code, so execution cannot continue past it; the decompiler truncates control flow here.
 - `decode_invalid_instruction_7`: The bytes at this location do not form a valid 68000 instruction, so the disassembly cannot decode a routine here; it is a gap in the code rather than executable logic.
 - `halt_on_invalid_opcode_18`: One undecodable instruction that stops execution on entry and leaves all state unchanged.
 - `halt_on_invalid_opcode_19`: The routine contains no valid 68000 instructions; execution stops at an invalid opcode, so it performs no operation on data.
 - `invalid_instruction_gap_2`: This location does not contain a valid instruction; it is an unreached gap that the disassembler cannot decode as code, so no routine behavior can be described.
+- `undecodable_bytes_17`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_invalid_opcode_20`: The routine contains a single instruction that the disassembler cannot decode as valid code, so execution stops at that point.
 - `execute_invalid_instruction_9`: The routine's single instruction is not valid 68000 code, so execution cannot continue past it; the decompiler truncates control flow here.
 - `execute_invalid_opcode_17`: The routine's single instruction is not a valid 68000 opcode, so it cannot be decoded as executable code and produces no defined data operation.
@@ -255,6 +279,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `halt_on_invalid_opcode_21`: The routine contains no valid instructions; execution stops at invalid opcode data, so it performs no operation and returns nowhere.
 - `execute_invalid_opcode_18`: The routine's single instruction is not valid 68000 code, so control flow cannot continue past it; the decompiler reports bad instruction data and truncates the flow.
 - `decode_invalid_instruction_8`: The bytes at this location do not form a valid 68000 instruction, so the disassembly cannot recover a routine here; it is a gap that decodes as bad instruction data rather than executable code.
+- `undecodable_bytes_18`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_19`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_invalid_opcode_22`: The routine contains no valid instructions; execution stops on an illegal opcode, so it performs no operation and returns nothing.
 - `halt_on_bad_data`: Contains a single instruction that decodes as invalid data, so execution stops immediately without performing any operation.
 - `stop_at_invalid_opcode_2`: Consists of one undecodable instruction; control flow is truncated at this point and no data is processed.
@@ -265,27 +291,61 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_invalid_opcode_22`: The routine's single instruction is not a valid 68000 opcode, so the processor takes an illegal-instruction exception rather than performing any data operation.
 - `execute_invalid_opcode_23`: The routine consists of a single instruction that is not a valid 68000 opcode, so execution stops at that point rather than performing any operation.
 - `decode_invalid_instruction_9`: The single instruction at this location does not decode as valid 68000 code, so no operation is performed and control cannot continue through it.
+- `undecodable_bytes_20`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_21`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_22`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_23`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_24`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_25`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_26`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_at_entry_point`: One undecodable instruction that stops execution as soon as it is reached, with no observable effect.
 - `invalid_instruction_gap_3`: This location does not contain a valid instruction; the bytes decode as an illegal opcode, so control cannot proceed through it as code.
+- `undecodable_bytes_27`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_28`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_29`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_30`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_31`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_32`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_33`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_34`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_35`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_36`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_37`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `execute_invalid_opcode_24`: The routine's single instruction is not valid 68000 code, so the processor traps on an illegal instruction rather than performing any operation.
 - `execute_invalid_opcode_25`: The routine's single instruction is not valid 68000 code, so the processor traps rather than performing any operation.
 - `execute_invalid_opcode_26`: The routine consists of a single instruction that is not a valid 68000 opcode, so execution stops at that point rather than performing any data operation.
 - `decode_invalid_instruction_10`: The bytes at this location do not form a valid 68000 instruction, so the disassembly cannot proceed and control flow is truncated.
+- `undecodable_bytes_38`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_39`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `execute_invalid_opcode_27`: The routine consists of a single instruction that is not a valid 68000 opcode, so the processor takes an illegal-instruction exception rather than performing any data operation.
 - `execute_invalid_opcode_28`: The routine's single instruction is not a valid 68000 opcode, so the processor would take an illegal-instruction exception rather than perform any data operation.
 - `decode_invalid_opcode_halt`: The bytes at this location do not form a valid 68000 instruction, so the disassembly cannot proceed and control flow stops here.
+- `undecodable_bytes_40`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_41`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_42`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_43`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `execute_invalid_instruction_11`: The routine's single instruction is not valid 68000 opcode data, so execution stops at this point rather than performing any operation.
 - `execute_invalid_instruction_12`: The routine's single instruction is not valid 68000 code, so execution cannot proceed past it; the decompiler truncates control flow here.
 - `halt_on_invalid_opcode_24`: The single instruction is not a valid 68000 opcode, so the processor would trap rather than execute a routine; it is an unreached gap that the disassembler decoded as code.
+- `undecodable_bytes_44`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_45`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_46`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_47`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_bad_instruction_3`: Consists of one instruction that is not valid code, so control flow stops there.
 - `halt_on_bad_instruction_4`: Holds a lone instruction that fails to decode, terminating execution.
 - `execute_invalid_instruction_13`: The routine's single instruction is not valid 68000 opcode data, so execution stops at that point rather than performing any operation.
 - `invalid_instruction_gap_4`: This location does not decode to a valid instruction; the disassembly treats the bytes as an illegal opcode, so no routine behavior can be recovered here.
+- `undecodable_bytes_48`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_49`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_50`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_51`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_bad_instruction_5`: Comprises one bad instruction that stops control flow.
 - `halt_on_invalid_opcode_25`: The bytes at this location do not decode as a valid instruction, so execution would stop here; the routine performs no operation.
+- `undecodable_bytes_52`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_bad_instruction_6`: Has one instruction that is not valid code, ending execution.
 - `halt_on_bad_instruction_7`: Contains a lone undecodable instruction that terminates the flow.
 - `decode_invalid_instruction_11`: The bytes at this location do not form a valid 68000 instruction, so the disassembly cannot continue and control flow is truncated.
+- `undecodable_bytes_53`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_bad_instruction_8`: Contains a single instruction that decodes as invalid data, so control flow stops here without performing any operation.
 - `execute_invalid_instruction_14`: The routine contains a single instruction that is not valid 68000 opcode data, so execution stops there; the disassembly cannot recover any further behavior.
 - `abort_on_undecodable_data`: Holds a single undecodable instruction that terminates execution when reached.
@@ -293,21 +353,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `halt_on_invalid_opcode_26`: The single instruction is not a valid 68000 opcode, so the processor would trap rather than execute it.
 - `halt_on_invalid_opcode_27`: The routine contains a single instruction that is not valid 68000 opcode data, so execution stops immediately without performing any operation.
 - `unreached_invalid_opcode_gap`: Is a lone undecodable instruction in an unreached gap that decodes as code.
+- `undecodable_bytes_54`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `stop_on_bad_instruction_entry`: Is a single bad instruction that stops execution when entered externally.
 - `halt_on_invalid_opcode_28`: The single instruction is not a valid 68000 opcode, so execution cannot continue past this point; it is a decoding gap rather than a real routine.
+- `undecodable_bytes_55`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_56`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_57`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `execute_invalid_instruction_15`: The routine consists of a single instruction word that the disassembler cannot decode as a valid 68000 opcode, so execution would trap as an illegal instruction rather than perform any data operation.
 - `halt_on_bad_data_2`: Consists of a single instruction that decodes as invalid data, so execution stops immediately without performing any operation.
 - `stop_at_invalid_opcode_3`: Contains one instruction that is not valid code; control flow is truncated at this point and nothing is executed.
 - `execute_invalid_instruction_16`: The routine contains a single instruction that is not valid 68000 opcode data, so execution cannot continue past it; the decompiler truncates control flow here.
 - `decode_invalid_instruction_12`: The bytes at this location do not form a valid 68000 instruction, so the disassembly cannot be decoded as code; this is a gap that was mistakenly treated as a routine.
+- `undecodable_bytes_58`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_59`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_60`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `execute_invalid_opcode_halt`: The routine's single instruction is not valid 68000 code, so the processor traps on an illegal instruction rather than performing any defined operation.
 - `fail_on_bad_opcode`: A single undecodable instruction that truncates control flow on entry and leaves registers and memory unchanged.
 - `halt_without_effect`: Consists of one bad-data instruction; entering it stops execution immediately with no side effects.
 - `unreached_bad_data_stub`: An unreached one-instruction gap that decodes as invalid data and is never executed.
 - `execute_invalid_opcode_30`: The routine's single instruction is not a valid 68000 opcode, so the processor traps it as an illegal instruction rather than executing any meaningful operation.
 - `invalid_instruction_gap_5`: This location does not decode to a valid instruction; it is a gap in the code that Ghidra could not disassemble, so no routine behavior is present.
+- `undecodable_bytes_61`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_bad_instruction_9`: The routine contains no valid 68000 instruction; execution stops on invalid opcode data, so it performs no operation and returns nothing.
 - `invalid_instruction_gap_6`: This location is not a real routine; it falls in a gap that the disassembler attempted to decode as code, and the bytes do not form a valid instruction, so no operation is performed.
+- `undecodable_bytes_62`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_63`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `abort_on_undecodable_data_2`: Holds one undecodable instruction word, causing control flow to terminate immediately with no side effects.
 - `halt_on_invalid_opcode_29`: The routine contains no valid instructions; execution stops on bad instruction data, so it performs no operation and returns to no caller.
 - `fail_on_invalid_encoding`: Contains only an instruction that cannot be decoded, so the routine ends at once without touching registers or memory.
@@ -318,6 +388,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_invalid_instruction_17`: The routine's single instruction is not valid 68000 opcode data, so execution stops at this point; the decompiler cannot recover any further control flow.
 - `execute_invalid_instruction_18`: The routine's single instruction is not valid 68000 opcode data, so control flow cannot continue past it; the decompiler truncates here.
 - `halt_on_invalid_opcode_31`: Consists of one undecodable instruction that stops execution at once; it is not reached by the static flow.
+- `undecodable_bytes_64`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_65`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_66`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_67`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_68`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_69`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_70`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_71`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_72`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_73`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_74`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `invalid_instruction_stub_3`: The routine's single instruction is not valid 68000 opcode data, so execution cannot proceed through it; the decompiler treats it as a bad instruction rather than a real operation.
 - `halt_on_invalid_opcode_32`: Holds a single bad instruction that terminates execution immediately and touches no registers or memory.
 - `decode_invalid_instruction_13`: The bytes at this location do not form a valid 68000 instruction, so the disassembly cannot be decoded as code.
@@ -326,28 +407,41 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_invalid_opcode_32`: The routine consists of a single instruction that is not a valid 68000 opcode, so execution stops at this point rather than performing any operation.
 - `halt_on_invalid_opcode_35`: A one-instruction routine decoding as invalid data that terminates execution at once.
 - `decode_invalid_instruction_14`: The bytes at this location do not form a valid 68000 instruction, so the disassembly cannot produce executable code here.
+- `undecodable_bytes_75`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_invalid_opcode_36`: The routine consists of a single instruction that the disassembler cannot decode as valid 68000 code, so execution stops there rather than performing any operation.
 - `execute_invalid_opcode_33`: The routine consists of a single instruction that is not a valid 68000 opcode, so the processor traps rather than performing any defined operation.
 - `invalid_instruction_gap_7`: This location does not decode to a valid instruction; it is an unreached gap in the code that the disassembler cannot interpret, so no routine behavior can be described.
+- `undecodable_bytes_76`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_77`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `execute_invalid_instruction_19`: The routine's single instruction is not valid 68000 opcode data, so control flow cannot continue past it; the decompiler truncates the flow at this point.
 - `fail_on_invalid_encoding_2`: Contains only one instruction that fails to decode, stopping the processor at entry.
 - `invalid_instruction_gap_8`: This location does not decode to a valid instruction; it is an unreached gap in the code that the disassembler cannot interpret as executable code.
+- `undecodable_bytes_78`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_79`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `execute_invalid_instruction_20`: The routine's single instruction is not valid 68000 code, so control flow cannot be decoded and execution would trap rather than perform any operation.
 - `abort_on_bad_instruction_2`: Contains a single undecodable instruction that terminates execution on entry.
 - `halt_on_invalid_opcode_37`: The bytes at this location do not decode as a valid instruction, so execution would stop here.
+- `undecodable_bytes_80`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_81`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `trap_on_invalid_code`: Holds a single instruction that is not valid machine code, so execution stops immediately.
 - `execute_single_instruction`: Performs a single instruction execution.
 - `halt_on_invalid_opcode_38`: Contains a single instruction that decodes as invalid data, so execution stops here.
 - `invalid_instruction_stub_4`: The bytes at this location do not decode as a valid instruction, so the routine cannot execute; it is a gap in the code that the disassembler treats as an illegal opcode.
+- `undecodable_bytes_82`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_invalid_opcode_39`: A single instruction that fails to decode as a valid opcode, terminating control flow.
 - `halt_on_invalid_opcode_40`: The routine contains no valid instructions; execution stops on an illegal opcode, so control flow cannot continue past this point.
+- `frag_ori_andi_jmp`: Short code fragment that merges 196 into d0, then masks an indexed entry from a6 with 0, then jumps to another point in the code.
 - `halt_on_invalid_opcode_41`: Contains a single undecodable instruction that stops execution when reached.
 - `decode_invalid_instruction_15`: The single instruction at this location is not valid 68000 code, so the disassembly cannot be decoded as a routine.
+- `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `halt_on_invalid_opcode_42`: A single bad instruction that terminates control flow on entry.
 - `halt_on_invalid_opcode_43`: The routine contains no valid 68000 instructions; execution stops at an illegal opcode, so it performs no data processing and returns to no caller.
 - `invalid_instruction_gap_9`: The bytes at this location do not decode as a valid instruction, so no routine behavior can be recovered; it is an unreached gap in the code.
+- `jump_vector_entry_4`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `execute_invalid_instruction_21`: The routine contains a single instruction that is not valid 68000 opcode data, so execution stops there; the disassembly cannot be interpreted as a meaningful operation.
 - `decode_invalid_instruction_16`: The bytes at this location do not decode as a valid instruction, so control flow cannot continue here.
+- `jump_vector_entry_5`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `execute_invalid_opcode_34`: The routine's single instruction is not a valid 68000 opcode, so the processor traps it as an illegal instruction rather than executing any defined operation.
 - `decode_invalid_instruction_17`: The bytes at this location do not form a valid 68000 instruction, so the disassembly cannot produce a routine body here.
 - `store_byte_via_pointer`: Stores a single byte from a data register into a memory location pointed to by another register.
@@ -355,29 +449,75 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decode_invalid_instruction_18`: The bytes at this location do not form a valid 68000 instruction, so the disassembly cannot produce a routine body here.
 - `update_pointer_offset`: Increments a value stored in a memory location by a constant amount.
 - `store_byte_via_pointer_2`: stores a single byte from a data register into a memory location pointed to by another register.
+- `jump_vector_entry_6`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_7`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_8`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_9`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_10`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_11`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_12`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_13`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_14`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_15`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `execute_invalid_opcode_35`: The routine's single instruction is not valid 68000 code, so execution stops there; the decompiler cannot recover any further behavior.
 - `stop_on_illegal_opcode`: Consists solely of an illegal instruction that terminates the flow.
 - `decode_invalid_instruction_19`: The bytes at this location do not form a valid 68000 instruction, so the routine cannot execute; it is a decoding gap rather than real code.
+- `jump_vector_entry_16`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_17`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `execute_invalid_opcode_36`: The routine consists of a single instruction that is not a valid 68000 opcode, so execution stops there; the decompiler cannot recover any further behavior.
 - `return_from_subroutine_2`: The routine performs a single return instruction.
 - `execute_invalid_instruction_22`: The routine contains a single instruction that the disassembler cannot decode as valid 68000 code, so control flow stops at this point.
 - `invalid_instruction_gap_10`: This location is not a real routine; its single word does not decode as a valid 68000 instruction, so execution cannot continue here.
 - `halt_on_bad_data_3`: The routine contains no valid instructions; execution stops on illegal instruction data, so it performs no operation and returns nothing.
 - `halt_on_invalid_opcode_44`: The single instruction is not a valid 68000 opcode, so the processor would trap rather than execute any operation; the routine performs no work.
+- `jump_vector_entry_18`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_19`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `execute_invalid_opcode_37`: The routine's single instruction is not a valid 68000 opcode, so the processor traps rather than executing any defined operation.
 - `halt_on_invalid_opcode_45`: The routine contains no valid instructions; execution stops on an illegal opcode, so it performs no data operation and never returns.
 - `decode_invalid_instruction_20`: The bytes at this location do not form a valid 68000 instruction, so the disassembly cannot decode a routine here.
+- `jump_vector_entry_20`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_21`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `execute_invalid_instruction_23`: The routine consists of a single instruction that is not valid 68000 code, so control flow cannot continue past it.
 - `execute_invalid_instruction_24`: The routine contains a single instruction that the disassembler cannot decode as valid 68000 code, so control flow stops at that point.
 - `decode_invalid_instruction_21`: The single instruction at this location is not valid 68000 code, so control flow cannot continue past it.
+- `jump_vector_entry_22`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_23`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_24`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_25`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_26`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_27`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_28`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_29`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_30`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_31`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_32`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `trap_on_bad_data`: Is a single bad instruction that terminates flow as undecodable data.
 - `halt_on_invalid_opcode_46`: The routine's single instruction is not valid 68000 code, so execution stops there; it performs no data operation.
 - `decode_invalid_instruction_22`: The single instruction at this location is not valid 68000 code, so the disassembler cannot decode it as a routine.
+- `jump_vector_entry_33`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_34`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `execute_invalid_instruction_25`: The routine's single instruction is not valid 68000 code, so execution cannot continue past it; the decompiler reports bad instruction data and truncates control flow here.
 - `call_increment_word`: Calls a routine that increments a 16-bit value at an offset from a base pointer.
 - `call_indirect_via_pc`: Calls a routine through an indirect pointer fetched from program memory, then returns the value left in a data register.
+- `frag_moveq_bra_2`: Short code fragment that loads 232 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_3`: Short code fragment that loads 233 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_4`: Short code fragment that loads 234 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_5`: Short code fragment that loads 235 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_6`: Short code fragment that loads 236 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_7`: Short code fragment that loads 82 into d0, then jumps to another point in the code.
 - `call_indirect_through_pc`: Calls the routine whose address is held in memory through the program counter, then returns the value left in a data register.
 - `call_indirect_through_pc_2`: Calls a routine through an indirect pointer held in the program counter, then returns the value left in a data register.
+- `frag_moveq_bra_8`: Short code fragment that loads 238 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_9`: Short code fragment that loads 239 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_10`: Short code fragment that loads 240 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_11`: Short code fragment that loads 241 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_12`: Short code fragment that loads 242 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_13`: Short code fragment that loads 243 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_14`: Short code fragment that loads 244 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_15`: Short code fragment that loads 113 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_16`: Short code fragment that loads 109 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_17`: Short code fragment that loads 245 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_18`: Short code fragment that loads 246 into d0, then jumps to another point in the code.
 - `decrement_word_at_offset`: Decrements the 16-bit value located at offset 32 from the base pointer in register A6 and returns zero.
 - `increment_word_at_offset`: The routine increments a 16-bit value located at offset 32 from a base pointer stored in register A6.
 - `halt_on_invalid_opcode_47`: The routine contains no valid instructions; execution stops at an invalid opcode, so it performs no data operation.
@@ -397,8 +537,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `return_void`: The routine is empty and performs no operations before returning.
+- `nop_padding`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_2`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_3`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_4`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `return_immediately_6`: The routine is empty and performs no operations before returning to the caller.
+- `nop_padding_5`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_6`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_7`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_8`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_9`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `do_nothing`: the routine is empty and performs no operations before returning.
+- `nop_padding_10`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_11`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_12`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_13`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_14`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `return_from_subroutine`: This routine is empty and performs no operations before returning.
 - `perform_no_operation`: the routine is empty and performs no action.
+- `nop_padding_15`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_16`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_17`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `empty_routine`: This routine is empty and performs no action.
+- `nop_padding_18`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_19`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_20`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_21`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_22`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `frag_move_rte`: Short code fragment that copies 32767 to a fixed memory address, then returns from the exception.

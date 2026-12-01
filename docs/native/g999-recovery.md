@@ -9,9 +9,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (914576 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 15 raw-word lines |
 | Functions named and described | pass, 61 of 61 named (0 author symbols), 61 of 61 described (5 by rule, 40 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1556 of 1556 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 1558 of 1558 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1840 of 1840 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1895 of 1895 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -39,7 +39,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - universal warrior (1993)(zeppelin)[cr qtx]/Universal Warrior (1993)(Zeppelin)[cr QTX].adf: custom-format (non-DOS) disk, 1470 non-empty blocks: matched against track-loaded segments
 - runtime segment an address: 481 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 881 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 883 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 194 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - universal warrior (1993)(zeppelin)[cr qtx]/Universal Warrior (1993)(Zeppelin)[cr QTX].adf: blocks 720-975 (bytes 368640-499712) outside the filesystem hold data, not code (opcode density 0.008, entropy 6.16)
 - universal warrior (1993)(zeppelin)[cr qtx]/Universal Warrior (1993)(Zeppelin)[cr QTX].adf: blocks 984-999 (bytes 503808-512000) outside the filesystem hold data, not code (opcode density 0.001, entropy 2.71)

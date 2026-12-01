@@ -6,19 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (904048 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (904480 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 38 of 38 named (0 author symbols), 38 of 38 described (2 by rule, 29 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 223 of 223 (100.00%) |
+| Functions named and described | pass, 46 of 46 named (0 author symbols), 46 of 46 described (7 by rule, 16 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 285 of 285 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 602 of 602 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 704 of 704 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| code | 4384 |
-| data | 878672 |
+| code | 4848 |
+| data | 878638 |
+| padding | 2 |
 | unused | 20992 |
 
 ## Code units
@@ -26,14 +27,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Midwinter (1990)(MicroProse)(En)[cr Defjam - CCS - ACC][h Timecircle].adf:bootblock | 1 | 52 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 308 | 14 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 410 | 22 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 237 | 22 |
 
 ## Cases handled
 
 - midwinter (1990)(microprose)(en)[cr defjam - ccs - acc][h timecircle]/Midwinter (1990)(MicroProse)(En)[cr Defjam - CCS - ACC][h Timecircle].adf: custom-format (non-DOS) disk, 1717 non-empty blocks: matched against track-loaded segments
-- runtime segment an address: 163 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 225 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 55 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - midwinter (1990)(microprose)(en)[cr defjam - ccs - acc][h timecircle]/Midwinter (1990)(MicroProse)(En)[cr Defjam - CCS - ACC][h Timecircle].adf: 3 track-loaded blocks found in recovered runtime segments and classified through them
@@ -69,18 +70,26 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `process_vertical_blank_sequence`: Waits for the vertical blank to start, then clears a global flag and increments two 16-bit counters before calling a handler.
 - `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
-- `jump_forward`: Performs a short branch to an instruction at a fixed offset and returns.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
 - `init_captains_from_table`: Returns immediately unless a global longword matches a fixed address, then returns when a byte at offset 59 is nonzero, and otherwise when a byte at offset 60 is nonzero and a global word is at least four, it indexes a table by a tripled value and stores three bytes into three global words before setting several constants.
-- `update_global_pointer_via_table`: Calculates a new index using bitwise shifts and an XOR mask, then loads a value from a table into a global variable.
-- `update_pointer_with_calculated_value`: Calculates a new value based on a global pointer and writes it to the memory location pointed to by that global pointer.
+- `update_global_pointer_via_table`: Reads a global word, transforms it with a rotate and bit change, and loads a value from a table into a structure, setting a flag word to all ones or clearing it depending on the sign, then clears the flag word when it was zero.
+- `update_pointer_with_calculated_value`: If a value at offset 0 of a global pointer is not 2, it combines a shifted value from one global with a scaled value from another global, stores the sum at the pointer, writes a carry-adjusted result two bytes later, and clears the global at offset 0.
 - `clamp_global_value`: Checks a global variable and, if certain conditions are met, clamps its value within a specific range or sets it to a constant.
-- `set_global_to_max`: Sets a global variable to a constant maximum value.
-- `accumulate_modified_pointer_values`: Checks a byte at an offset from a global pointer, modifies that byte, and then adds the signed or unsigned version of that pointer to two different global counters.
-- `accumulate_joystick_input_to_counters`: Reads certain bits from a joystick or mouse register and, based on the state of those bits, adds a modified version of the input value to two global counters.
-- `update_input_flags`: Checks a global variable and sets specific bits in another global variable based on certain bit flags.
-- `execute_indirect_call_from_table`: Reads a byte from a pointer, uses its lower bits to select a table entry, and executes a routine at an address retrieved from that table if certain pointer-based conditions are met.
-- `add_registers_to_global`: Adds the contents of two registers to a global variable.
+- `frag_move_rts`: Short code fragment that copies 65535 to a fixed memory address, then returns.
+- `accumulate_modified_pointer_values`: Sets bits in a structure based on the state of bytes indexed by two global pointers, then, when a flag word is nonzero, clears one of those bytes and adds the signed or unsigned version of a global pointer to two counters.
+- `accumulate_joystick_input_to_counters`: When a flag word is nonzero, it reads a joystick register, derives a gray-code difference, and based on the state of specific bits adds a signed or unsigned version of two global pointers to two counters.
+- `accumulate_mouse_delta`: Returns early unless a global word is nonzero, sets two bits in a structure based on button registers, then reads a mouse port, shifts both halves, masks them, and adds them into offsets 2 and 6 of the structure.
+- `dispatch_via_table`: Updates several global words based on bits in a byte from a0, and if two 32-bit values at offsets 2 and 6 of a0 are zero, it performs an indirect jump through a table.
+- `frag_add_rts`: Short code fragment that adds d1 to a fixed memory address, then adds d0 to a fixed memory address, then returns.
 - `update_global_with_clamping`: Adds a value to a global variable and clamps the result so it does not drop below zero or exceed a certain threshold.
+- `clamp_global_variable_bounds`: Adds the value in d0 to a 32-bit global variable at offset 1FF3E, clamps it to a minimum of three and a maximum of 325, then stores the result back.
+- `load_table_pair_values`: Clears two 32-bit global variables at offsets 1FED8 and 1FEDC, then, when two flag bytes at offsets 2A9B8 and 2A9BA are both zero, reads a pair of 32-bit values from a table indexed by a shifted global variable and stores them into those two variables.
+- `enable_interrupts_set_vectors`: Points a register at the custom chip, clears both interrupt mask words at offsets 154 and 156 to enable all interrupts, stores seven routine addresses into the interrupt vector table, sets the DMA enable word at offset 154, and restores the saved registers before returning.
+- `frag_movem_lea_move_btst_beq_and_andi`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a6, then copies the memory at an offset from a6 to d0, then tests bit 14 of d0, then branches if the last result was zero, then masks d0 with the memory at an offset from a6, then masks d0 with 16383, then copies d0 to the memory at an offset from a6, then restores saved registers from the stack.
+- `frag_move_rte`: Short code fragment that copies 3840 to a fixed memory address, then returns from the exception.
+- `handle_cia_port_toggle`: Checks whether a specific interrupt bit and a status bit are both set, and if so saves a CIA port byte, runs a 100-iteration delay loop, clears that status bit, and toggles a bit in a global byte before setting or clearing a table entry based on the toggled value.
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `stub_infinite_loop`: Spins forever in an empty loop, so the routine never returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1828592 top-level bytes in 58 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 31 of 31 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 930 of 930 named (0 author symbols), 930 of 930 described (272 by rule, 637 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 4614 of 4614 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 412683 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 19869 of 19869 instructions identical in start and length, 0 mismatches |
+| Bytes classified (1828624 top-level bytes in 60 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 33 of 33 units identical (bytes and relocations), 9 raw-word lines |
+| Functions named and described | pass, 934 of 934 named (0 author symbols), 934 of 934 described (275 by rule, 636 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 4620 of 4620 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 412683 bytes, 3 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 22200 of 22200 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 627183 |
-| code | 65654 |
-| data | 778264 |
+| code | 65694 |
+| data | 778256 |
 | padding | 12915 |
 | unused | 344576 |
 
@@ -52,24 +52,27 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 492 | 11 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2893 | 90 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1076 | 16 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
-| paranoimia#unpacked | 1 | 55 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| paranoimia#unpacked | 1 | 162 | 3 |
 | TV Sports Basketball (1990)(Cinemaware)[cr PNA][a3](Disk 1 of 2).adf:pgame.BOLT (raw code file, load address unknown) | 1 | 0 | 0 |
 | TV Sports Basketball (1990)(Cinemaware)[cr PNA][a3](Disk 2 of 2).adf:Fluff.BOLT (raw code file, load address unknown) | 1 | 0 | 0 |
 | TV Sports Basketball (1990)(Cinemaware)[cr PNA][a3](Disk 2 of 2).adf:pgame.BOLT (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
-- extended reference run ignored: it does not re-execute 43 of the 4587 PCs the canonical run logged (4544 PCs logged; the harness no longer reproduces the game), so its PCs and RAM are not used
+- extended reference run ignored: it does not re-execute 49 of the 4590 PCs the canonical run logged (4544 PCs logged; the harness no longer reproduces the game), so its PCs and RAM are not used
+- 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - runtime segment an address: 48 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 205 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 193 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 533 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 668 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- 7 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 2 first-run image unit(s) in 1 version group(s); 100 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
-- tv sports basketball (1990)(cinemaware)[cr pna][a3](disk 1 of 2)/TV Sports Basketball (1990)(Cinemaware)[cr PNA][a3](Disk 1 of 2).adf:S/paranoimia: crunched executable unpacked with ancient scan (ByteKiller 1.3 (xfd), 6920 -> 12322 bytes), 5 of 5 windows confirmed in reference RAM, loaded at an address: recovered as u27
+- 13 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 4 first-run image unit(s) in 1 version group(s); 100 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
+- tv sports basketball (1990)(cinemaware)[cr pna][a3](disk 1 of 2)/TV Sports Basketball (1990)(Cinemaware)[cr PNA][a3](Disk 1 of 2).adf:S/paranoimia: crunched executable unpacked with ancient scan (ByteKiller 1.3 (xfd), 6920 -> 12322 bytes), 5 of 5 windows confirmed in reference RAM, loaded at an address: recovered as u29
 - tv sports basketball (1990)(cinemaware)[cr pna][a3](disk 1 of 2)/TV Sports Basketball (1990)(Cinemaware)[cr PNA][a3](Disk 1 of 2).adf:pgame.BOLT: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - tv sports basketball (1990)(cinemaware)[cr pna][a3](disk 2 of 2)/TV Sports Basketball (1990)(Cinemaware)[cr PNA][a3](Disk 2 of 2).adf:Fluff.BOLT: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - tv sports basketball (1990)(cinemaware)[cr pna][a3](disk 2 of 2)/TV Sports Basketball (1990)(Cinemaware)[cr PNA][a3](Disk 2 of 2).adf:pgame.BOLT: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
@@ -188,7 +191,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Assign
 
-- `reconstruct_resource_metadata_table`: Traverses a linked list to determine a maximum value and then populates a structured table with metadata and incremental values.
+- `find_max_and_prepare_buffer_2`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `transfer_register_and_branch_3`: Moves a longword from one data register to another and then performs a short relative branch to another location.
 - `initialize_assignment`: Sets up assignment state variables including counters and flags based on input conditions and table lookups, managing data through conditional branches and memory operations.
 - `update_assign_state`: Updates assignment state variables based on input conditions and table lookups, managing counters and flags through conditional branches and hardware operations.
@@ -198,7 +201,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### EndCLI
 
-- `populate_resource_metadata_table`: Traverses a linked list to determine a maximum value and then populates a table with incremental data.
+- `find_max_and_prepare_buffer_3`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `transfer_register_and_branch_4`: Copies the contents of one data register to another and then performs a short relative branch to another location.
 - `update_game_state`: Sets specific bits in a hardware register, updates array indices, calls multiple functions with different parameters, and performs conditional operations based on array element values.
 
@@ -240,7 +243,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Copy
 
-- `reconstruct_resource_metadata`: Iterates through a linked list to determine a maximum value and then populates a structured table with metadata and incremental values.
+- `find_max_and_prepare_buffer_4`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `transfer_register_and_branch_7`: Copies a longword from one data register to another and then performs a short relative branch.
 - `initialize_graphics_data_2`: Initializes graphics-related data by setting up pointers and clearing counters, then processes character data from a table using a loop that updates multiple global variables based on table lookups.
 - `load_character_data`: Reads 32-bit values from a global structure, uses them as offsets to load bytes from memory, and stores the loaded bytes into another global structure.
@@ -292,7 +295,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### CD
 
-- `reconstruct_resource_table`: Iterates through a linked list to find a maximum value and then populates a data structure with a sequence of incrementing values.
+- `find_max_and_prepare_buffer_5`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `transfer_register_and_branch`: Moves the contents of one data register into another and then performs a short relative branch to another location.
 - `update_game_state_2`: Updates various game state variables including flags, pointers, and counters stored in memory structures referenced by a1 and a2.
 - `check_and_call_2`: Loads a value from memory, shifts it left by two bits, checks if another value at an offset is non-zero, and branches to a specific address when the condition is met.
@@ -304,7 +307,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### If
 
-- `rebuild_resource_table`: Iterates through a linked list to find a maximum value and then populates a table with incrementing data.
+- `find_max_and_prepare_buffer_6`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `transfer_register_and_branch_2`: Moves the contents of one data register into another and performs a short relative branch to another location.
 - `update_ball_state`: Updates ball-related state fields in a structure based on conditions and calculations involving pointers and offsets, then calls another routine multiple times depending on various checks.
 - `check_ball_condition`: Loads a long value from memory location pointed by a1 into d1, shifts it left by two bits, tests a long value at offset 8 of address (a0,d1), and if the test result is zero, branches to address 182.
@@ -323,12 +326,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### IconX
 
 - `initialize_environment_and_parse_args`: Initializes system libraries and allocates memory for a state structure.
-- `update_and_cleanup_state`: Retrieves a pointer from a global structure and saves a parameter into a slot within a structure pointed to by that pointer.
+- `restore_patch_state_2`: Retrieves a pointer from a global structure and saves a parameter into a slot within a structure pointed to by that pointer.
 - `dispatch_cli_or_workbench_start`: Chooses between a command-line start and a Workbench start by referencing text for Workbench-only use and utilizing the icon library.
 - `build_wait_and_endcli_command`: Builds a command string from a template and the given name, including a wait command with a long timeout and an endcli redirected to NIL, after checking whether the name starts with a dot.
 - `install_library_functions`: Creates and installs a library from a descriptor: it makes the library structure, sets up its function table, and returns the result.
 - `scan_ram_entries_for_names`: Allocates a 260-byte buffer and walks a linked list of entries, copying the entries whose name bytes are above the control range into it and passing them to helper routines.
-- `concatenate_and_dispatch`: Copies one null-terminated string into a destination buffer, appends a second null-terminated string to that same buffer, and then calls another routine using the resulting buffer and the combined string length as arguments.
+- `concatenate_strings_and_call_helper`: Copies a null-terminated string into a destination buffer, appends a second null-terminated string to that buffer, and then calls another routine with the buffer pointer and the total length of the combined strings.
 - `count_string_length`: The routine receives a pointer to a zero-terminated byte string and returns the number of bytes before the terminating zero.
 - `copy_null_terminated_string_2`: As part of library code, this routine copies bytes from a source pointer to a destination pointer until a null terminator is encountered.
 - `append_string_end_and_call`: Advances a pointer to the terminating zero of a string, then passes that position and a second argument to a helper routine.
@@ -355,7 +358,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_library_vector_78`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
 - `call_library_vector_90`: Library stub: loads a library base from a global variable and calls the library function at offset minus 90 of that base, returning its result to the caller.
 - `call_library_vector_96`: Library stub: loads a library base from a global variable and calls the library function at offset minus 96 of that base, returning its result to the caller.
-- `execute_and_verify_buffer`: Invokes a function pointer stored in a global variable and computes a rolling checksum over the subsequent stack buffer until a null terminator is reached.
+- `call_global_and_checksum_buffer_2`: Invokes a function pointer stored in a global variable, then computes a rolling checksum over a stack buffer until a null terminator is found.
 - `store_byte_indirect`: Stores a byte from a register through a pointer.
 - `invoke_table_entry_2`: The library code invokes a function pointer retrieved from an offset within a global variable.
 - `store_byte_via_pointer`: Stores a byte from a data register into a memory location pointed to by a register.
@@ -367,7 +370,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### paranoimia
 
-- `unpack_compressed_stream`: Unpacks a compressed stream by reading bits from its end and copying back-referenced runs backward into memory, then checks a checksum.
+- `intro_bytekiller_depack`: Unpacks a compressed stream by reading bits from its end and copying back-referenced runs backward into memory, then checks a checksum.
 - `bk_refill_bit_buffer`: Depacker bit reader refill: fetches the previous longword of the packed stream, folds it into the checksum and shifts out its lowest bit with a marker bit entering at the top.
 - `bk_read_bits`: Depacker bit reader: collects the number of bits given in D1 from the bit buffer into D2, most significant first, refilling from the packed stream whenever the buffer runs empty.
 
@@ -1040,7 +1043,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_buffer_offset`: Updates a global variable or pointer offset based on a calculated value and checks it against certain bounds.
 - `update_index_and_clamp_value`: Updates a global index by scanning a table for duplicate adjacent values, then clamps a secondary global value within a fixed range.
 - `update_global_values`: Copies several dwords or words from a source table or pointer-based memory to a set of global variables and clears two or certain global variables to zero or one.
-- `call_with_indexed_table_lookup`: Calls a function pointer using a parameter and a value derived from a table lookup involving multiple offset calculations.
+- `call_with_calculated_offset`: Adds a parameter to a value from a global variable, uses the low word of that sum as an index into a table to read a byte, multiplies it by four, adds the high word of the parameter, and calls the function pointer obtained from another global variable with the parameter and that computed value, then returns.
 - `update_pointer_and_state`: Updates a pointer or a global word with a value from another memory location and conditionally sets certain global words based on a parameter.
 - `clear_memory_and_assign`: Clears a range of bytes in a memory block, then calls another routine and stores its return value into a global variable.
 - `execute_multiple_calls`: Executes a sequence of function calls, some of which pass a value retrieved from a global table or pointer-based memory.
@@ -1097,8 +1100,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `read_interrupt_registers`: Reads interrupt status and enable registers from hardware memory locations, performs a bit test operation on the result, and returns without modifying any registers.
+- `frag_move_movem_rts`: Short code fragment that copies an address to a fixed memory address, then copies several registers to or from memory, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `call_library_vector_144_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 144 of that base, returning its result to the caller.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_and_btst_beq_rts`: Short code fragment that copies a fixed memory address to d1, then masks d1 with a fixed memory address, then tests bit 4 of d1, then branches if the last result was zero, then copies an indexed entry from a0 to d3, then returns.
 
 ### paranoimia#unpacked
 
 - `setup_copper_and_clear_memory_2`: Opens a library through the exec base, copies a table of words into a block of memory and clears a 1920-byte region.
+- `write_next_table_entry_2`: Reads a byte from a pointer, wraps the pointer to a base address if the value is negative, stores a word built from that byte and a constant into a table, and advances the pointer by four.
+- `build_frame_copper_list_2`: Computes per-frame display geometry from state fields and fills a copper-style list of word pairs in memory.

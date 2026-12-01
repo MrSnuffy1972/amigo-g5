@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (904480 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 0 raw-word lines |
 | Functions named and described | pass, 54 of 54 named (0 author symbols), 54 of 54 described (3 by rule, 36 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 283 of 283 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 285 of 285 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 832 of 832 instructions identical in start and length, 0 mismatches |
 
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - midwinter (1990)(microprose)(en)[cr defjam][f pdx]/Midwinter (1990)(MicroProse)(En)[cr Defjam][f PDX].adf: custom-format (non-DOS) disk, 1730 non-empty blocks: matched against track-loaded segments
-- runtime segment an address: 223 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 225 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 55 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - midwinter (1990)(microprose)(en)[cr defjam][f pdx]/Midwinter (1990)(MicroProse)(En)[cr Defjam][f PDX].adf: 3 track-loaded blocks found in recovered runtime segments and classified through them

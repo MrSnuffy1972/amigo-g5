@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (1806112 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 4 raw-word lines |
 | Functions named and described | pass, 44 of 44 named (0 author symbols), 44 of 44 described (9 by rule, 32 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1012 of 1012 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 1013 of 1013 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1199 of 1199 instructions identical in start and length, 0 mismatches |
 
@@ -40,7 +40,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - forgotten worlds (1988)(u. s. gold)[cr telstar](disk 1 of 2)/Forgotten Worlds (1988)(U. S. Gold)[cr Telstar](Disk 1 of 2).adf: the boot block reads 24576 bytes from disk offset 626688 to an address (found statically); recovered as a unit
 - runtime segment an address: 15 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 108 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 420 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 421 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 246 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - forgotten worlds (1988)(u. s. gold)[cr telstar](disk 1 of 2)/Forgotten Worlds (1988)(U. S. Gold)[cr Telstar](Disk 1 of 2).adf: 1 logged loads cover 24576 bytes of the image
 - 2 packed track region(s), 1085952 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)

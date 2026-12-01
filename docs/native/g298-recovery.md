@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (923856 top-level bytes in 27 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 156 of 156 named (0 author symbols), 156 of 156 described (32 by rule, 10 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2939 of 2939 (100.00%) |
+| Bytes classified (973356 top-level bytes in 28 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 0 raw-word lines |
+| Functions named and described | pass, 319 of 319 named (0 author symbols), 319 of 319 described (99 by rule, 67 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3698 of 3698 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 32000 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5790 of 5790 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 11384 of 11384 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 411740 |
-| code | 21322 |
-| data | 91723 |
-| padding | 6367 |
+| asset | 432080 |
+| code | 42272 |
+| data | 99861 |
+| padding | 6439 |
 | unused | 392704 |
 
 ## Code units
@@ -31,13 +31,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bubble Ghost (1988)(Accolade).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3275 | 48 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2275 | 102 |
+| unit:u0#packproof-None#unpacked | 15 | 5594 | 163 |
 | Bubble Ghost (1988)(Accolade).adf:ghost.pre (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
-- runtime segment an address: 1683 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 1027 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2378 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1090 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - bubble ghost (1988)(accolade)/Bubble Ghost (1988)(Accolade).adf:BG: Imploder (xfd) stream found by ancient scan (18628 -> 49500 bytes) but only 3 of 15 sampled windows are in reference RAM: not used
+- u0#packproof-None: code lead from fmtread (49500 bytes, hunk exe), 3 of 15 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
 - bubble ghost (1988)(accolade)/Bubble Ghost (1988)(Accolade).adf:ghost.pre: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - bubble ghost (1988)(accolade)/Bubble Ghost (1988)(Accolade).adf:BG: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 - 1 never-loaded region(s), 32000 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
@@ -220,3 +222,169 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_library_vector_396`: Library stub: loads a library base from a global variable and calls the library function at offset minus 396 of that base, returning its result to the caller.
 - `call_library_vector_492`: Library stub: loads a library base from a global variable and calls the library function at offset minus 492 of that base, returning its result to the caller.
 - `call_library_vector_570`: Library stub: loads a library base from a global variable and calls the library function at offset minus 570 of that base, returning its result to the caller.
+
+### unit:u0#packproof-None#unpacked
+
+- `frag_jmp`: Short code fragment that jumps to another point in the code.
+- `initialize_message_handler`: Initializes global variables with values from the stack and a library base, then performs conditional operations based on a test result before returning.
+- `process_message_chain`: Processes a series of messages by calling multiple routines and handling different message types based on global variable pointers, then calls library functions to manage message queues and performs cleanup operations.
+- `frag_lea_jsr_rts`: Short code fragment that loads the address of the memory at an offset from a4 into a0, then calls another routine, then loads the address of the memory at an offset from a4 into a0, then calls another routine, then returns.
+- `frag_lea_moveq_jsr_move_beq_rts`: Short code fragment that loads the address of a fixed memory address into a1, then loads 0 into d0, then calls another routine, then copies d0 to a fixed memory address, then branches if the last result was zero, then returns.
+- `init_file_stream`: Initializes a file stream structure by allocating memory, setting up its initial state, and associating it with provided parameters.
+- `parse_file_mode`: Analyzes a string to determine file access modes and flags, then opens a handle and populates a structure with the resulting handle and configuration.
+- `process_input_buffer_2`: Reads bytes from a buffer, updates the buffer pointer and counter, and handles special characters like end-of-buffer markers.
+- `frag_movea_jsr_move`: Short code fragment that copies a fixed memory address to a7, then calls another routine, then copies 20 to the stack, then calls another routine.
+- `open_file_handle`: Finds an available entry in a file handle table, initializes file access parameters based on flags, and updates the table with file descriptor and position information before returning the handle.
+- `setup_file_operation`: Prepares file operation parameters by extracting flags from a structure, setting specific bits in one value while clearing corresponding bits in another, then passes these values along with a file handle to another routine for processing.
+- `process_file_handle`: Checks a status bit in a structure and calls another routine if set, storing the result; performs additional conditional checks on file parameters and calls routines to write data or handle file operations based on those conditions.
+- `traverse_callback_list`: Iterates through a linked list of structures and calls another routine if specific bitmask conditions are met within the structure, then calls another routine with a parameter.
+- `initialize_library_state`: Checks a global variable, calls a routine to initialize a pointer, updates a global pointer from a structure, and calls another routine with several arguments and a constant.
+- `frag_jmp_2`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_3`: Short code fragment that jumps to another point in the code.
+- `process_input_buffer`: Reads bytes from a buffer at offset 4 of a structure, updates the buffer pointer and counter at offset 8, and handles special characters like carriage return and end-of-buffer markers.
+- `dopen`: Opens an existing directory file using provided parameters, returning an error code if the operation fails.
+- `frag_jmp_4`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_5`: Short code fragment that jumps to another point in the code.
+- `check_and_init`: Tests a global variable and initializes related data if it is non-zero, then performs conditional operations based on return values from subsequent calls.
+- `frag_jmp_6`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_7`: Short code fragment that jumps to another point in the code.
+- `dcreat`: Creates a new file with specific permissions, handling abort conditions and error states during the file creation process.
+- `frag_jmp_8`: Short code fragment that jumps to another point in the code.
+- `close`: Validates a file handle, clears its status bit 2 if set, and closes the underlying device handle through a system call.
+- `compare_c_strings_2`: Compares two null-terminated strings and returns a value indicating if the first is greater, smaller, or equal.
+- `execute_callback_chain`: Iterates through a list of pointers and executes a routine for each non-zero entry that meets a specific bitmask condition, then calls another routine with two parameters.
+- `write_stream_byte`: Writes a byte to a buffered stream, expanding newline characters based on a text-mode flag, and manages buffer capacity by flushing when full.
+- `read`: Validates a file handle, reads data from the underlying device using three parameters, returning the result or an error code.
+- `frag_link_tst_beq_jsr_move_addq_moveq_u`: Short code fragment that creates a stack frame in a5, then tests a fixed memory address, then branches if the last result was zero, then calls another routine, then copies the memory at an offset from a5 to the stack, then calls another routine, then adds 4 to a7, then loads 0 into d0, then removes the stack frame held in a5, then returns.
+- `frag_jmp_9`: Short code fragment that jumps to another point in the code.
+- `frag_movea_cmpi_bne_subq_suba_move_rts`: Short code fragment that copies the memory at an offset from a7 to a0, then compares the memory at a0 (advancing a0) with 0, then branches if the last result was not zero, then subtracts 1 from a0, then subtracts the memory at an offset from a7 from a0, then copies a0 to d0, then returns.
+- `memset`: Checks if a count provided on the stack is greater than zero, then loops to write a byte value from a stack-provided register into a memory range, and returns the original destination address.
+- `initialize_structure_2`: Checks a condition using a byte at offset 27 and a longword at offset 20 of a structure, then updates multiple fields of that structure including offsets 4, 16, 20, 24, 12, and 8.
+- `process_buffer_entry`: Looks up a value in a table and if found, checks a bit in the returned structure; if set, it calls another routine with specific parameters and returns a result based on a global variable's state.
+- `handle_io_error`: Checks a bitmask status and attempts to process a string buffer, potentially calling an error routine and updating a global variable if an error occurs.
+- `frag_jmp_10`: Short code fragment that jumps to another point in the code.
+- `frag_link_move_bsr_addq_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to the stack, then calls another routine, then adds 4 to a7, then removes the stack frame held in a5, then returns.
+- `traverse_linked_list`: Traverses a linked list of 32-bit values, performing various arithmetic and memory operations, and calls several routines including one for fixed-point division and one for list insertion.
+- `handle_io_error_2`: Checks a bitmask status and attempts to process a string buffer, potentially calling an error routine and updating a global variable if an error occurs.
+- `frag_jmp_11`: Short code fragment that jumps to another point in the code.
+- `execute_search_sequence`: Calls another routine to find a value, then calls a second routine with three parameters, returning a specific value if either call returns zero or if a global variable is non-zero.
+- `append_node_to_list_2`: Calls another routine, updates a link at an offset in the returned pointer, calls a library function, and updates a global variable if it is zero.
+- `frag_link_move_bsr_addq_tst_beq_unlk_rt`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to the stack, then calls another routine, then adds 4 to a7, then copies d0 to the memory at an offset from a5, then tests d0, then branches if the last result was zero, then removes the stack frame held in a5, then returns.
+- `frag_movea_move_unlk_rts`: Short code fragment that copies an address to a0, then copies a0 to d0, then removes the stack frame held in a5, then returns.
+- `initialize_and_process`: Initializes multiple global variables to zero, checks a condition, and if true, performs calculations and calls routines with computed values before returning.
+- `frag_move_jsr_addq_moveq_movem_unlk_rts`: Short code fragment that copies d7 to the stack, then copies a4 to the stack, then calls call_with_repeated_second_argument, then adds 8 to a7, then loads 0 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `traverse_and_clear_list`: Iterates through a linked list, calling another routine for each element, and then clears the list head.
+- `append_node_to_list_3`: Links a node onto the tail of a two-pointer list header, clearing the node's forward link and setting the head when the list was empty.
+- `frag_jmp_12`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_13`: Short code fragment that jumps to another point in the code.
+- `execute_search_sequence_2`: Executes a search sequence by calling a processing routine with parameters from a table, handling error conditions, and performing arithmetic operations based on parameter values to determine return results.
+- `frag_jmp_14`: Short code fragment that jumps to another point in the code.
+- `search_table_for_value`: Iterates through a table of 32-bit values to find an entry matching the value in a parameter, returning a pointer to the match or a pointer to the table with a specific value set in a global variable if no match is found.
+- `multiply_32bit_words_2`: Multiplies two 32-bit values taken from the data registers using 16-bit partial products, adding the two cross terms to the low-word product.
+- `normalize_division`: Performs normalized fixed-point division of two 32-bit values by handling negative inputs, normalizing the divisor, and calculating the quotient through bit manipulation and division operations.
+- `normalize_fixed_point_divide_2`: The routine divides a 32-bit dividend in d0 by a 32-bit divisor in d1 using a normalized fixed-point method.
+- `frag_link_move_bsr_addq_unlk_rts_2`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to d0, then copies d0 to the stack, then copies the memory at an offset from a5 to the stack, then copies d0 to the memory at an offset from a5, then calls another routine, then adds 8 to a7, then removes the stack frame held in a5, then returns.
+- `frag_link_movem_move_tst_bgt_moveq_unlk`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then copies the memory at an offset from a5 to d7, then tests d7, then branches if the comparison was greater, then loads 255 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `check_bitmask_status`: Calls a library function with a value of 3072 and returns 0 if the result does not have bits 13 or 14 set.
+- `frag_bsr_rts`: Short code fragment that calls another routine, then returns.
+- `frag_jmp_15`: Short code fragment that jumps to another point in the code.
+- `call_library_vector_198_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_294_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_library_vector_306_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
+- `call_library_vector_330_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 330 of that base, returning its result to the caller.
+- `call_library_vector_336_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 336 of that base, returning its result to the caller.
+- `call_library_vector_354_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 354 of that base, returning its result to the caller.
+- `call_library_vector_360_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 360 of that base, returning its result to the caller.
+- `call_library_vector_372_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
+- `call_library_vector_384_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 384 of that base, returning its result to the caller.
+- `call_library_vector_444_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 444 of that base, returning its result to the caller.
+- `call_library_vector_450_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 450 of that base, returning its result to the caller.
+- `call_library_vector_462_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 462 of that base, returning its result to the caller.
+- `call_library_vector_480_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 480 of that base, returning its result to the caller.
+- `call_library_vector_552_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
+- `frag_cmpa_bcc_jmp_bsr_rts`: Short code fragment that compares a7 with a fixed memory address, then branches if the carry flag is clear, then jumps to another point in the code, then calls another routine (2 times in a row), then returns.
+- `initialize_game_objects`: Initializes game object data structures including ghost configurations and display buffers, sets up DMA control registers, and prepares audio playback parameters.
+- `initialize_bubble_ghost_2`: Initializes bubble ghost data structures by setting up pointers, configuration values, and counters based on conditional checks, then performs arithmetic operations and loops to reorder table elements before returning.
+- `load_ghost_data`: Loads ghost data from a file using DOS library calls, processes the data, and updates ghost status flags based on global variables.
+- `check_ghost_status_2`: Evaluates ghost status flags and updates related variables based on conditional logic, then returns a computed result.
+- `validate_and_process`: Checks stack pointer against a global variable, jumps to another routine if condition fails, otherwise performs multiple operations including setting up parameters for a call and updating global state variables.
+- `initialize_enemy_data`: Writes fixed values to multiple global variables based on offsets, then returns an integer value.
+- `initialize_ghost_data`: Initializes ghost-related data structures by setting up pointers and configuration values based on conditional checks, then returns a status code.
+- `update_ghost_position`: Updates the position of a ghost object by modifying its counter and calculating a new coordinate, then stores the result in a global variable.
+- `initialize_ghost_strings`: Initializes multiple string data structures with specific values and offsets, updating a global variable and handling conditional logic based on a counter's sign.
+- `initialize_string`: Initializes a string buffer by converting a 32-bit integer into a decimal representation and storing ASCII characters.
+- `update_ghost_data`: Updates ghost-related data in a global structure, including position and state flags, then performs boundary checks and returns a status value.
+- `initialize_ghost_data_4`: Initializes ghost-related data in a global structure, sets up animation state and position coordinates using fixed-point arithmetic, then returns a status value.
+- `update_ghost_state`: Updates ghost state variables based on conditional checks and global flags, then performs arithmetic operations on counters before returning.
+- `initialize_ghost_data_2`: Initializes ghost-related data by setting up pointers and clearing counters, then performs a loop to reorder elements in a table based on comparisons, and finally returns a counter value.
+- `render_score_display`: Updates and renders score-related text elements on screen by processing digit values and calling display routines for each score position.
+- `frag_link_cmpa_bcc_jmp`: Short code fragment that creates a stack frame in a5, then compares a7 with a fixed memory address, then branches if the carry flag is clear, then jumps to another point in the code.
+- `save_score_file`: Opens a file for writing scores, writes score data twice, then closes the file.
+- `load_score_file`: Opens a score file, reads data into memory, and closes the file handle.
+- `update_ghost_behavior`: Updates ghost position coordinates based on movement calculations, clamps values within specific ranges, and manages ghost state transitions including behavior flags and timing counters.
+- `update_ghost_position_3`: Updates ghost position coordinates based on movement calculations and stores resulting values in global variables.
+- `update_ghost_animation_2`: Updates ghost animation state by incrementing a frame counter and resetting it when reaching a specific value, then processes object data and performs coordinate calculations based on global variables.
+- `initialize_ghost_behavior`: Sets up ghost data structures and initializes behavior flags based on status conditions, then performs conditional operations depending on frame counters and collision states before returning.
+- `initialize_ghost_data_3`: Initializes ghost-related data by setting up pointers and counters, then performs conditional operations based on status flags before returning.
+- `initialize_ghost_sprites`: Initializes ghost sprite data by setting up position coordinates and calling rendering routines with specific parameters.
+- `update_ghost_data_2`: Updates ghost-related data structures by calculating addresses and storing 32-bit values from global variables into memory locations pointed to by calculated offsets.
+- `initialize_sprite_data`: Initializes sprite-related data by setting up pointers and parameters for rendering, then performs two sequential rendering operations with different configurations before restoring the stack and returning.
+- `update_ghost_animation`: Updates ghost animation state and position coordinates using fixed-point arithmetic, manages frame counters and collision detection, then invokes rendering routines with calculated parameters.
+- `update_ghost_animation_3`: Updates ghost animation state by incrementing counters and performing conditional logic based on object flags, then calls a rendering routine with calculated parameters.
+- `update_ghost_position_2`: Updates ghost position coordinates by performing fixed-point arithmetic operations on input values and storing results to specific memory locations.
+- `initialize_bubble_ghost`: Initializes bubble ghost object data including position and flags, then performs collision detection and updates global variables accordingly.
+- `update_ghost_status`: Updates ghost status flags and handles conditional logic based on global variables, then returns a computed value.
+- `check_ghost_status`: Reads a word value from a structure, compares it to 104, sets a global variable to 1 if equal or 0 otherwise, then returns the word value.
+- `frag_link_cmpa_bcc_jmp_2`: Short code fragment that creates a stack frame in a5, then compares a7 with a fixed memory address, then branches if the carry flag is clear, then jumps to another point in the code.
+- `extract_bit_from_table`: Reads a value from a table using a calculated index, shifts it right by a specified amount, extracts the least significant bit, and returns the result.
+- `initialize_sound_channel`: Initializes a sound channel using audio.device library functions, sets up channel parameters including volume, frequency, and waveform, then returns a status code indicating success or failure of the initialization process.
+- `validate_and_setup`: Validates stack pointer against a global variable, performs parameter copying and setup operations, then returns a value from the stack.
+- `initialize_ghost`: Initializes a ghost object's properties including position, sprite data, and state flags.
+- `process_object_data`: Processes object data by checking flags and calling routines based on conditions, then updates global variables and returns.
+- `initialize_file_stream`: Initializes a file stream structure by allocating memory, setting up its initial state, and associating it with provided parameters.
+- `initialize_game_assets`: Initializes game asset handles and file streams, processes input buffers, and manages memory allocation for game objects.
+- `process_game_state`: Updates game state variables based on input conditions and performs conditional operations on game object properties.
+- `initialize_game_object`: Initializes game object data by setting up pointers, calling initialization routines, and managing memory allocation for game assets.
+- `validate_stack_pointer`: Checks if the stack pointer is valid, jumps to an error handler if not, otherwise performs parameter validation and setup operations.
+- `process_object_data_2`: Checks object flags and conditionally calls routines based on those flags, updates global variables, and returns.
+- `initialize_counter`: Initializes a counter in local memory to zero, increments it, and calls another routine with the counter as an argument.
+- `frag_movem_movea_jsr_rts`: Short code fragment that saves registers on the stack, then copies a fixed memory address to a6, then copies the memory at an offset from a7 to a0, then copies several registers to or from memory, then copies the memory at an offset from a7 to a1, then copies several registers to or from memory, then calls another routine, then restores saved registers from the stack, then returns.
+- `call_library_vector_60_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 60 of that base, returning its result to the caller.
+- `call_library_vector_192_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 192 of that base, returning its result to the caller.
+- `call_library_vector_198_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_204_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 204 of that base, returning its result to the caller.
+- `call_library_vector_210_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_216_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 216 of that base, returning its result to the caller.
+- `call_library_vector_222_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 222 of that base, returning its result to the caller.
+- `call_library_vector_234_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 234 of that base, returning its result to the caller.
+- `call_library_vector_240_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 240 of that base, returning its result to the caller.
+- `call_library_vector_246_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 246 of that base, returning its result to the caller.
+- `call_library_vector_270_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 270 of that base, returning its result to the caller.
+- `call_library_vector_318_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 318 of that base, returning its result to the caller.
+- `call_library_vector_324_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 324 of that base, returning its result to the caller.
+- `call_library_vector_342_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 342 of that base, returning its result to the caller.
+- `call_library_vector_360_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 360 of that base, returning its result to the caller.
+- `call_library_vector_390_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 390 of that base, returning its result to the caller.
+- `call_library_vector_396_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 396 of that base, returning its result to the caller.
+- `call_library_vector_492_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 492 of that base, returning its result to the caller.
+- `call_library_vector_570_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 570 of that base, returning its result to the caller.
+- `call_library_vector_30_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `allocate_and_init_message_node`: Allocates a node via the memory routines, fills its type, size, flags and data pointer fields from the arguments, links it into a list or queue, and returns the node pointer.
+- `release_message_port`: Removes the port from a list when it is linked, marks it as deleted and frees its signal bit, then releases the 34-byte memory block.
+- `call_open`: Library stub: loads its arguments and the dos library base, calls Open and returns its result to the caller.
+- `call_close`: Library stub: loads its arguments and the dos library base, calls Close and returns its result to the caller.
+- `call_read`: Library stub: loads its arguments and the dos library base, calls Read and returns its result to the caller.
+- `call_write`: Library stub: loads its arguments and the dos library base, calls Write and returns its result to the caller.
+- `call_seek`: Library stub: loads its arguments and the dos library base, calls Seek and returns its result to the caller.
+- `call_delete_file`: Library stub: loads its arguments and the dos library base, calls DeleteFile and returns its result to the caller.
+- `call_lock`: Library stub: loads its arguments and the dos library base, calls Lock and returns its result to the caller.
+- `call_un_lock`: Library stub: loads its arguments and the dos library base, calls UnLock and returns its result to the caller.
+- `call_io_err`: Library stub: loads its arguments and the dos library base, calls IoErr and returns its result to the caller.
+- `call_execute`: Library stub: loads its arguments and the dos library base, calls Execute and returns its result to the caller.
+- `frag_move_pea_jsr_addq_rts`: Short code fragment that copies d2 to the stack, then copies the memory at an offset from a7 to d2, then pushes the address of a fixed memory address onto the stack, then copies d2 to the stack, then calls another routine, then adds 8 to a7, then copies the top of the stack to d2, then returns.
+- `frag_move_jsr_addq_rts`: Short code fragment that copies d2 to the stack, then copies the memory at an offset from a7 to d2, then copies d2 to the stack, then calls another routine, then adds 4 to a7, then copies the top of the stack to d2, then returns.
+- `frag_movea_move_addq_clr_rts`: Short code fragment that copies the memory at an offset from a7 to a0, then copies a0 to the memory at a0, then adds 4 to the memory at a0, then clears the memory at an offset from a0, then copies a0 to the memory at an offset from a0, then returns.
+- `create_ext_io`: Allocates a cleared memory block of a given size for an I/O request, marks its type, stores its size and attaches it to a port.
+- `delete_ext_io`: The routine clears specific fields in the I/O request structure and frees the memory block using the size stored within the structure, performing no operation if the pointer is zero.
+- `call_global_library_function`: Calls one library function through a library base read from a global variable at a fixed offset, passing no arguments, and returns.

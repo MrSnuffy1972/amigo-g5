@@ -7,45 +7,46 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1806592 top-level bytes in 73 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 842 of 842 named (0 author symbols), 842 of 842 described (263 by rule, 552 by the local model) |
+| Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 2 raw-word lines |
+| Functions named and described | pass, 1003 of 1003 named (0 author symbols), 1003 of 1003 described (304 by rule, 560 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 6022 of 6022 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 33042 of 33042 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 36519 of 36519 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1424257 |
-| code | 119636 |
-| data | 186405 |
-| padding | 19462 |
+| code | 133182 |
+| data | 172843 |
+| padding | 19478 |
 | unused | 56832 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Run | 2 | 117 | 2 |
-| Assign | 2 | 117 | 2 |
-| EndCLI | 2 | 117 | 2 |
-| Nuclear War (1989)(New World Computing)[cr](Disk 1 of 2).adf:Nuclear war | 3 | 5042 | 127 |
+| Run | 2 | 759 | 2 |
+| Assign | 2 | 435 | 7 |
+| EndCLI | 2 | 208 | 2 |
+| Nuclear War (1989)(New World Computing)[cr](Disk 1 of 2).adf:Nuclear war | 3 | 5081 | 134 |
 | 8 | 1 | 7 | 2 |
-| mathtrans.library | 17 | 830 | 94 |
+| mathtrans.library | 17 | 848 | 103 |
 | diskfont.library | 15 | 1040 | 61 |
-| Nuclear War (1989)(New World Computing)[cr](Disk 2 of 2).adf:runnw | 3 | 574 | 36 |
-| Nuclear War (1989)(New World Computing)[cr](Disk 2 of 2).adf:quick nuclear war | 3 | 24660 | 470 |
+| Nuclear War (1989)(New World Computing)[cr](Disk 2 of 2).adf:runnw | 3 | 576 | 38 |
+| Nuclear War (1989)(New World Computing)[cr](Disk 2 of 2).adf:quick nuclear war | 3 | 26851 | 596 |
 | Nuclear War (1989)(New World Computing)[cr](Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
 | Nuclear War (1989)(New World Computing)[cr](Disk 2 of 2).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 516 | 42 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1056 | 54 |
 
 ## Cases handled
 
 - 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate
 
 ## Cracktros (kept, not protection)
 
@@ -66,12 +67,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Assign
 
-- `update_linked_list_and_copy_data`: Traverses a linked list to find the maximum value in a specific field, then updates a buffer with a header and performs a series of memory copies between a source and a destination based on the calculated maximum value.
+- `find_max_and_prepare_buffer_2`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `transfer_register_and_branch`: Copies the contents of one data register to another and performs a short relative branch to another location in the code.
+- `initialize_structure_fields_5`: Updates multiple fields in a structure by performing arithmetic operations on register values, clears certain memory locations, and calls library routines to set up various data fields.
+- `update_structure_fields_4`: Reads indexed data from global arrays, performs conditional updates on structure fields based on comparisons, and calls library routines with calculated parameters.
+- `update_structure_fields_2`: Updates multiple structure fields by reading from tables using indexed offsets, performing arithmetic operations, and setting up various data elements in a data structure.
+- `update_structure_fields_3`: Copies data between global array locations based on indexed offsets, performs conditional operations, and calls external routines with stack parameters.
+- `update_and_branch`: Updates several global variables with specific values, performs conditional branches based on test results, and calls external routines through function pointers in a register.
 
 ### EndCLI
 
-- `update_linked_list_and_copy_buffer`: Traverses a linked list to find the maximum value in a specific field and then expands a data buffer based on that value.
+- `find_max_and_prepare_buffer_3`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `transfer_register_and_branch_2`: Copies the contents of one data register to another and performs a short relative branch to another location.
 
 ### Nuclear War (1989)(New World Computing)[cr](Disk 1 of 2).adf:Nuclear war
@@ -95,6 +101,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
 - `call_subroutine_with_parameter`: Calls another routine with a specific integer value and a pointer to a memory location.
 - `process_game_state_loop`: Iterates through a series of data structures to update object attributes, perform memory block copies, and execute a sequence of callback functions.
+- `handle_audio_request`: Handles audio requests by checking a game state flag, preparing parameters for an audio library call, executing the call, and updating a global counter with the result.
+- `update_game_state`: Processes game state updates including sprite attributes, buffer management, and callback dispatching while handling various game conditions through conditional branches.
 - `manage_audio_data`: Initializes a data structure, releases and resets a record, and executes several indirect functions related to audio device functionality.
 - `process_audio_request`: Manages a sequence of operations involving audio data structures, clamping values, and executing a loop of indirect function calls.
 - `process_record_and_library_calls`: Checks a pointer in a structure, calls a routine if it is non-zero, and executes functions via library calls and indirect pointers from a table.
@@ -103,6 +111,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_memory_blocks_2`: Copies blocks of data between two memory areas using lengths specified within the data itself, handling signed length values.
 - `initialize_resource_allocation_tables`: Iterates through nested loops to populate memory tables with results from a resource allocation routine.
 - `load_game_assets`: Loads audio and data files from the disk into memory and initializes resource allocation tables.
+- `frag_movea_bra`: Short code fragment that copies the memory at an offset from a4 to a3, then jumps to another point in the code.
+- `frag_movea_bra_2`: Short code fragment that copies the memory at an offset from a4 to a3, then jumps to another point in the code.
+- `frag_movea_bra_3`: Short code fragment that copies the memory at an offset from a4 to a3, then jumps to another point in the code.
+- `frag_movea_bra_4`: Short code fragment that copies the memory at an offset from a4 to a3, then jumps to another point in the code.
+- `load_game_assets_3_2`: Manages asset loading operations by copying memory blocks, processing audio requests, and updating state buffers during the loading sequence.
 - `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
 - `clamp_modified_values`: Modifies two passed short values by adding a pseudo-random offset derived from another routine.
 - `allocate_graphics_buffers`: Attempts to allocate several memory blocks for cloud, sky, and bomber assets.
@@ -230,12 +243,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_and_store_result`: As library code, it calls a subroutine using a pointer from a register and then stores the returned value back into that register.
 - `test_and_load_constant`: As library code, it tests a long value and either branches or loads a specific constant into a register.
 - `mask_return_value`: This library code calls a function through a pointer stored in a global variable twice, then calls another routine and returns its result with certain bits cleared.
-- `call_library_vector_414_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 414 of that base, returning its result to the caller.
-- `call_library_vector_528`: Library stub: loads a library base from a global variable and calls the library function at offset minus 528 of that base, returning its result to the caller.
-- `call_library_vector_552_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
 - `invoke_callback_and_return`: The library code receives a pointer in A0 and a value in D0, calls the routine pointed to by A0, and returns the value originally in D0 unchanged.
 - `call_indirect_return_d0`: The library code receives a function pointer in A0 and a value in D0, calls the routine pointed to, and then returns the value that was in D0 on entry.
 - `execute_callback_and_return_2`: Calls a routine via a pointer provided in a register and returns the original value from that register unchanged.
+- `frag_lea_bra`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_2`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_3`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_4`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_5`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_6`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_7`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_8`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra_9`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
 - `execute_callback_and_return_5`: Invokes a routine via a pointer and returns the original value held in a data register.
 - `invoke_callback_wrapper`: As library code, it calls another routine and returns the value originally held in a register.
 - `pass_through_register`: As library code, it calls another routine and returns the original value held in a register.
@@ -305,6 +324,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `test_and_shift_byte`: This library routine compares a byte in a register to a constant and performs logical shifts and branches based on the result.
 - `shift_and_rotate_register`: This library routine performs a logical shift left, loads a byte constant, and rotates the register right.
 - `clear_register_and_branch`: This library routine clears a register with a zero value and performs a short branch.
+- `call_library_vector_414_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 414 of that base, returning its result to the caller.
+- `call_library_vector_528`: Library stub: loads a library base from a global variable and calls the library function at offset minus 528 of that base, returning its result to the caller.
+- `call_library_vector_552_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
 
 ### diskfont.library
 
@@ -318,7 +340,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_flag_and_increment_counter`: Library code that clears the most significant bit of a byte at a fixed offset and increments a short integer at another fixed offset.
 - `decrement_and_branch`: Library code that decrements a word in a structure, loops if the result is non-zero, and performs a conditional jump based on a bit test.
 - `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
-- `compute_scaled_font_index`: Library code that calculates a font index by performing subtraction and scaling on two structures, then iteratively subtracting values from a global table based on bitwise comparisons of byte pairs through a loop.
+- `compute_scaled_offset_2`: Library code that computes an integer from two structures using subtraction, scaling, and a loop that subtracts values from a global table based on byte comparisons, then returns the result.
 - `load_and_install_disk_font_2`: Opens a font file from disk, reads its header, and allocates memory to load the font segment.
 - `call_open_2`: Library stub: loads its arguments and the dos library base, calls Open and returns its result to the caller.
 - `call_close_2`: Library stub: loads its arguments and the dos library base, calls Close and returns its result to the caller.
@@ -374,6 +396,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `branch_to_address`: Performs a short branch to a specific memory location.
 - `call_external_routines`: Calls two instances of another routine with zeroed arguments.
+- `initialize_manx_structure`: Allocates and initializes a structure, storing the result at offset -32730 of a4, then performs a conditional jump based on the result.
 - `return_from_subroutine_3`: This routine performs a single return instruction to exit the current function.
 - `allocate_and_initialize_manx_structure`: Allocates a memory block based on a table value and initializes it with a specific four-byte signature.
 - `move_d0_to_d5`: Copies the contents of the d0 register into the d5 register.
@@ -385,6 +408,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_data_register_d0_to_d5`: Copies the contents of data register zero into data register five.
 - `execute_conditional_callback`: This routine checks if a value at a specific memory offset is non-zero and, if so, executes the function pointed to by that value.
 - `process_callback_list`: Iterates through a list of function pointers and executes them while performing various conditional checks and data assignments.
+- `process_callback_list_2`: Checks flags in the structure at offset -32732 of a4, and if set, calls library routines with parameters from the structure, then returns.
 - `nop_padding_sequence`: This routine is empty and performs no operations.
 - `close_file_handle_2`: Validates an index against a table size and, if valid, calls a routine with a pointer from that table before clearing the table entry.
 - `call_close_3`: Wrapper that calls the dos library function Close and returns its result to the caller.
@@ -471,6 +495,35 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `empty_stub_18`: Empty routine: returns to the caller immediately without doing anything.
 - `reset_and_call_routines`: Sets a global word to zero and calls another routine multiple times using various parameters.
 - `format_event_text_messages`: Selects and formats descriptive text strings based on event outcomes, such as population changes or city destruction.
+- `frag_move_pea_jsr_lea_bra`: Short code fragment that copies the memory at an offset from a5 to the stack, then pushes the address of a location in the code onto the stack, then pushes the address of the memory at an offset from a4 onto the stack, then calls store_formatted_value, then loads the address of the memory at an offset from a7 into a7, then jumps to another point in the code.
+- `handle_game_event_1`: Moves a word value from a global variable to the stack, prepares string parameters for a library call, and executes a function to manage game events.
+- `load_and_call_event_handler`: Loads a word value from a global variable at offset -246 relative to a5 onto the stack, then calls a routine with two parameters prepared on the stack, and finally adjusts the stack pointer.
+- `load_and_execute_event`: Loads a word value from a global variable at offset -246 relative to a5, pushes two addresses onto the stack, calls a library function, and adjusts the stack pointer.
+- `handle_game_events`: Manages game events by updating various state variables, calling library functions for string formatting and drawing, and handling conditional logic based on game data.
+- `check_missile_status_2`: Checks if a missile has exploded off target and updates the display with a message when this condition is met, then processes game state and handles DMA transfers.
+- `check_missile_status`: Checks if a missile has exploded off target and updates the display with a message when this condition is met.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `frag_pea_jsr_addq_clr_bra`: Short code fragment that pushes the address of a location in the code onto the stack, then calls draw_string_and_elements, then adds 4 to a7, then clears the memory at an offset from a5, then jumps to another point in the code.
+- `update_table_entry_2`: Updates a table entry by calculating an index based on two word values, then stores a new value in the table at that calculated offset.
+- `frag_pea_jsr_addq_bra`: Short code fragment that pushes the address of a location in the code onto the stack, then pushes the address of the memory at an offset from a4 onto the stack, then calls draw_string_and_elements, then adds 8 to a7, then pushes the address of the memory at an offset from a4 onto the stack, then calls store_formatted_value, then adds 4 to a7, then jumps to another point in the code.
+- `frag_pea_jsr_addq_bra_2`: Short code fragment that pushes the address of a location in the code onto the stack, then calls draw_string_and_elements, then adds 4 to a7, then jumps to another point in the code.
+- `modify_table_value`: Modifies a table value by incrementing a counter and performing comparisons with stored data before calling a formatted string store routine.
+- `render_game_element`: Prepares and calls drawing routines with string and value parameters, then branches to a game state processing routine.
+- `display_explosion_message_2`: Compares city values with a global counter, updates the counter if needed, and calls a library function to format and display an explosion message.
+- `display_explosion_message`: Displays a message indicating that a nuclear explosion has destroyed a city by calling drawing functions with specific text parameters.
+- `display_fallout_message_2`: Increments a global counter, compares city values with the updated counter, updates the counter if needed, and calls a library function to format and display a fallout message.
+- `display_fallout_message`: Displays a message indicating that radioactive fallout has destroyed a city by calling drawing functions with specific text parameters.
+- `update_beta_damage`: Updates the beta radiation damage value by adding five to a global counter and performs a bounds check against a table entry before updating the counter with a value from the table.
+- `display_beta_message`: Displays a message indicating that radioactive beta-rays have destroyed a city by calling drawing functions with specific text parameters.
+- `update_gamma_damage`: Increments a global damage counter by ten and performs a bounds check against a table entry before updating the counter with a value from the table.
+- `display_gamma_message`: Displays a message indicating that lethal gamma-rays have destroyed a city by calling drawing functions with specific text parameters.
+- `update_dirty_bomb_damage`: Multiplies a global damage counter by two and performs a bounds check against a table entry before updating the counter with a value from the table.
+- `display_dirty_bomb_message`: Displays a message indicating that a dirty bomb has destroyed a city by calling drawing functions with specific text parameters.
+- `update_stockpile_damage`: Loads a value from a table based on coordinates, stores it in a global damage counter, multiplies the counter by three, and performs a bounds check before updating the counter with a value from the table.
+- `display_stockpile_message`: Displays a message indicating that a stockpile explosion has destroyed a city by calling drawing functions with specific text parameters.
+- `handle_bomber_shotdown`: Sets a global flag to one, checks a conditional value in a table, and if the condition is met, draws a string and clears specific table entries before resetting a damage counter.
+- `update_missile_status`: Checks a conditional value in a table and updates game state variables based on the result, then calls a string drawing routine.
+- `process_game_state`: Processes game state by handling various conditional branches, updating table entries, calling library routines, and managing DMA transfer parameters based on counter values.
 - `evaluate_and_store_status`: Performs a series of conditional checks and function calls to determine a state, then stores the resulting values into provided memory locations via pointers.
 - `execute_callback_routine_2`: Executes a function via a pointer retrieved from a stack-based source after checking a global variable.
 - `execute_callback_routine_3`: Performs a callback execution using a pointer from the stack after verifying a state in a global variable.
@@ -484,8 +537,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `manage_asynchronous_timer_callbacks`: Decrements multiple independent counters and executes associated callback routines when they reach zero.
 - `update_recursive_animation_counters`: This routine manages multiple concurrent animation sequences by decrementing frame counters and updating state variables.
 - `process_recursive_animation_state`: This routine manages a recursive state machine that decrements counters and updates memory locations based on a switch-case structure.
+- `setup_dma_parameters_1`: Initializes several DMA transfer parameters including counters and addresses, calculates a value based on two registers, stores it in a global variable, and calls a configuration routine with multiple parameters.
+- `update_dma_parameters_2`: Updates DMA transfer parameters by modifying counters and calculating a new value based on global variables, then calls routines to configure DMA settings with computed parameters.
+- `setup_dma_parameters_3`: Handles a counter variable by decrementing it and checking if it reaches zero, then calls a DMA configuration routine with parameters from global variables, increments another counter, and calls a final routine with multiple parameters.
+- `frag_move_bra`: Short code fragment that copies 20 to the memory at an offset from a4, then copies 4 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_subq_tst_bne_move_bra`: Short code fragment that subtracts 1 from the memory at an offset from a4, then tests the memory at an offset from a4, then branches if the last result was not zero, then copies 5 to the memory at an offset from a4, then copies 1 to the memory at an offset from a4, then copies 44 to the memory at an offset from a4, then jumps to another point in the code.
+- `update_dma_counter`: Decrements a word value at a fixed offset in memory, tests if it's zero, and branches to a specific address if not; also tests another word value and branches based on its comparison with zero.
+- `configure_dma_parameters_2`: Updates counter values in global variables, prepares stack parameters for DMA configuration, and calls a routine to set up transfer parameters.
+- `setup_dma_parameters_4`: Calculates a value based on two global variables, updates a counter, checks if the counter exceeds a threshold, then calls a DMA configuration routine with parameters from global variables and calls a final routine.
+- `frag_move_jsr_addq_bra`: Short code fragment that copies 32 to the stack (2 times in a row), then copies 2 to the stack, then copies the memory at an offset from a4 to the stack, then calls configure_dma_transfer_parameters_2, then adds 8 to a7, then copies 7 to the memory at an offset from a4, then jumps to another point in the code.
 - `select_table_entry`: Compares a longword in a register to a constant and uses the result to select and jump to an address from a table.
 - `extend_table_value`: Compares a word at an offset from a pointer against a constant and, if equal, extends a word from another offset into a long integer before branching.
+- `initialize_dma_settings`: Initializes various DMA-related variables with specific values, calculates intermediate results using multiplication and bit shifts, then calls a configuration routine.
+- `manage_dma_transfer_loop`: Handles a loop counter for DMA transfers, updates timing variables, and calls routines to manage DMA parameters and perform linked memory operations.
+- `reset_dma_transfer_state`: Resets DMA transfer counters and state variables, calculates values using multiplication and bit operations, then calls routines to manage DMA parameters and perform linked memory operations.
+- `update_dma_parameters_3`: Updates DMA transfer parameters based on counter values and configures DMA settings.
 - `select_table_entry_and_jump`: Compares a long integer against a constant and, if the condition is met, shifts the value and uses it as an index to fetch a word from a table before jumping to the resulting address.
 - `compare_and_extend_value`: Compares a value from a table against a constant and extends a word from a table into a long integer.
 - `update_entity_state_table`: Iterates through a table of nine entries to update status values and perform conditional arithmetic on data members.
@@ -509,6 +575,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clamp_and_store_value`: Clamps an input value to a maximum range, stores it and another value into a structure, and updates the input value and a secondary value based on the clamping result.
 - `process_clamped_value`: Checks if a value is within a specific range, stores it and a secondary value into a structure, and adjusts the input values based on whether the limit was reached.
 - `fetch_scaled_table_value`: Fetches a 16-bit value from one of several tables based on a switch index and scales it by either ten or one hundred.
+- `calculate_scaled_value_2`: Computes a scaled value by multiplying word values with constants, adding results together, then storing the final value in a local variable.
+- `calculate_scaled_value_2_2`: Computes a scaled value by multiplying word values with constants, adding results together, then storing the final value in a local variable.
+- `calculate_scaled_value_3`: Reads two word values from a structure, performs multiplication and addition operations to calculate a scaled result, stores the intermediate value in a local variable, then multiplies this value with another word from the structure and writes the final result back to the same local variable.
+- `scale_and_accumulate_2`: Reads two word values from offsets 8 and 10 of a local structure, scales them using multiplication constants, accumulates the results, stores the final value in a global table, then performs a second scaling operation on that value and writes it back to the same location.
+- `scale_and_store_value`: Reads a word from a global variable, multiplies it by ten, adds another word value scaled by two, stores the result in a local variable, then reads a word from a table using the result as an index, multiplies that word by ten, and stores the final result back in the local variable.
+- `calculate_scaled_value`: Calculates a scaled value by multiplying word values with constants, adding results together, then storing the final value in a local variable.
 - `classify_table_value`: Retrieves a 16-bit value from a table and returns a specific category code based on its range.
 - `categorize_table_value`: Retrieves a 16-bit value from a table and returns one of three possible status codes based on its magnitude.
 - `update_table_values`: Iterates through a loop of four elements to fetch scaled values from a table and update a corresponding table with a calculated sum, clamped between specific bounds.
@@ -556,26 +628,74 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_iterative_data`: Performs a series of library calls and nested routine executions within a loop that runs thirty-nine times.
 - `execute_parameterized_loop`: Executes a loop thirty-nine times, making several library calls and routine calls using parameters passed via the stack.
 - `update_object_state`: Reads an index from a table to determine an object type and performs calculations based on its coordinate differences.
+- `calculate_dma_parameters`: Calculates differences between values from two tables, performs arithmetic operations to determine DMA transfer parameters, and stores these values in specific memory locations.
+- `configure_dma_transfer_2`: Performs arithmetic calculations on table values to determine DMA transfer parameters, stores these calculated values in memory locations, and sets specific flags for DMA configuration.
+- `calculate_dma_parameters_2`: Calculates differences between memory values, stores results in local variables, and configures DMA transfer parameters by calling multiple routines.
+- `calculate_dma_parameters_3`: Calculates differences between memory values, stores results in local variables, and configures DMA transfer parameters by calling multiple routines.
+- `update_dma_parameters`: Calculates and stores DMA transfer parameters by reading values from two tables, performing arithmetic operations on them, and writing the results to specific global variables.
+- `configure_dma_transfer`: Configures DMA transfer parameters by calculating differences between memory values, storing results in local variables, and calling multiple library functions for setup.
 - `render_scaled_values`: Iterates through a table to calculate scaled values and calls a routine to perform drawing or data processing based on those values.
 - `copy_data_block`: Copies a block of five 32-bit words from one memory location to another based on a conditional check of a global variable.
 - `update_pointer_tables`: Copies several 32-bit words between memory locations and updates a set of pointers based on a conditional check.
 - `update_ui_element_table`: Iterates through a table of four entries to update specific display parameters and coordinate values.
+- `initialize_projectiles_2`: Initializes projectile data in global arrays by setting specific values at calculated offsets, calculates a value based on two registers, and calls a projectile initialization routine with parameters from global variables.
+- `initialize_projectiles`: Initializes projectile parameters and manages projectile data in global arrays with a loop that processes projectile entries based on a counter.
+- `initialize_projectile_data`: Sets up projectile parameters in global arrays based on an index value, then calls a routine to initialize those parameters with calculated values.
+- `initialize_projectiles_3`: Initializes projectile parameters and manages projectile data in global arrays with a loop that processes projectile entries based on a counter.
+- `setup_projectile_parameters`: Initializes projectile data entries in global arrays using an index, then invokes another routine to process those entries with specific calculations.
+- `update_projectile_loop`: Processes projectile entries in a global array by initializing parameters and updating counters, with a loop that iterates based on a conditional comparison between a counter and a table entry.
+- `setup_conditional_dma_transfer_2`: Writes fixed values to specific memory locations, performs word arithmetic operations including multiplication and bit shifting, pushes calculated values onto the stack, calls a DMA transfer setup routine with these parameters, and clears a local counter variable before branching to a loop that continues the process.
+- `update_projectile_data`: Updates projectile parameters and manages projectile data in global arrays, with a loop that processes projectile entries based on a counter.
 - `process_list_elements`: Iterates through a table of four entries, calling another routine with specific parameters derived from memory and a calculated offset.
 - `update_ui_with_math`: Calls another routine and performs conditional logic based on the result modulo a constant.
 - `branch_on_parameter`: Performs conditional branching based on whether a passed parameter is less than seven.
 - `empty_stub_20`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_stub_21`: Empty routine: returns to the caller immediately without doing anything.
 - `update_coordinate_pair`: Modifies two short integer values by incrementing or decrementing them based on a provided mode identifier.
+- `frag_movea_subq_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then subtracts 1 from the memory at a0, then jumps to another point in the code.
+- `frag_movea_subq_addq_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then subtracts 1 from the memory at a0, then copies the memory at an offset from a5 to a0, then adds 1 to the memory at a0, then jumps to another point in the code.
+- `frag_movea_addq_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then adds 1 to the memory at a0, then jumps to another point in the code.
+- `frag_movea_addq_bra_2`: Short code fragment that copies the memory at an offset from a5 to a0, then adds 1 to the memory at a0, then copies the memory at an offset from a5 to a0, then adds 1 to the memory at a0, then jumps to another point in the code.
+- `frag_movea_addq_bra_3`: Short code fragment that copies the memory at an offset from a5 to a0, then adds 1 to the memory at a0, then jumps to another point in the code.
+- `frag_movea_addq_subq_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then adds 1 to the memory at a0, then copies the memory at an offset from a5 to a0, then subtracts 1 from the memory at a0, then jumps to another point in the code.
+- `frag_movea_subq_bra_2`: Short code fragment that copies the memory at an offset from a5 to a0, then subtracts 1 from the memory at a0, then jumps to another point in the code.
+- `decrement_counters`: Decrements two word-sized values pointed to by global variables located at offsets 8 and 12 of the stack frame, then branches to a table lookup routine based on a comparison result.
 - `update_defector_event_state`: Processes a defection event by retrieving entity coordinates from a table and updating several global state variables.
 - `process_combat_event_visuals`: Calculates combat outcome parameters and updates global state based on a selected template index.
+- `format_and_display_message`: Loads a value from memory, formats it into a string, and displays a message about launching leftist liberals laterally.
+- `format_and_display_message_2`: Loads a value from memory, formats it into a string, and displays a message about expelling undesirables par avion.
+- `format_and_display_message_3`: Loads a value from memory, formats it into a string, and displays a message about firing the human catapult.
+- `update_target_data_2`: Updates target coordinates and related data based on index values, performs calculations involving multiplication and addition, and manages state variables for target movement and rendering.
 - `update_combat_display_state`: Calculates new coordinate and dimension values based on combat event data and updates several global variables.
+- `load_target_data`: Loads two 32-bit values from a table using indices from the stack and pushes them onto the stack, then calls a formatting routine with specific text and data.
+- `load_bomb_data`: Loads two 32-bit values from a table using indices from the stack and pushes them onto the stack, then calls a formatting routine with specific text and data.
+- `format_target_names`: Formats target names using a global table and stores the result into a formatted string buffer, then updates target coordinates based on index values.
+- `update_target_coordinates`: Updates target coordinates and related data based on index loaded from a global table, then performs boundary checks and initializes target position data.
 - `update_sprite_animation_state`: Calculates animation frame indices and timing based on a table lookup and updates global state variables.
+- `load_and_call_2`: Loads a value from a table using an index from a global variable, then calls a routine with that value and specific data.
+- `load_delivery_data`: Loads a 32-bit value from a table using an index from the stack and pushes it onto the stack, then calls a formatting routine with specific text and data.
+- `load_boom_data`: Loads a 32-bit value from a table using an index from the stack and pushes it onto the stack, then calls a formatting routine with specific text and data.
+- `initialize_projectile_2_2`: Initializes projectile-related data including position, velocity, and status flags using values from global tables, then performs conditional updates to projectile state variables based on comparison results.
 - `update_entity_state_and_graphics`: Selects an entity from a table based on a search loop and updates its properties, including a state value determined by a series of threshold comparisons.
+- `load_city_data`: Reads a value from a global table using an index from another global variable, then stores that value on the stack.
+- `load_city_data_2`: Reads a value from a global variable, uses it as an index to access a table, and pushes the indexed value onto the stack.
+- `load_city_data_3`: Reads a value from a global array using an index from another global variable, then stores that value on the stack before calling a routine to update city data.
+- `update_city_data`: Updates city-related data based on a global counter, including modifying values in multiple global arrays and setting specific thresholds for different conditions.
 - `update_sprite_animation_data`: Determines a sprite frame index based on a modulo operation and a series of threshold comparisons, then updates multiple global variables with calculated coordinate and offset values derived from a data table.
+- `load_explosion_data`: Loads explosion-related data from a table using an index from a global variable, then calls another routine to process the loaded data.
+- `load_explosion_data_2`: Loads explosion-related coordinates and parameters from a table using a counter value, then stores the data in a global variable and calls a handler routine.
+- `process_explosion_event`: Retrieves explosion-related data from a table based on a counter, pushes it onto the stack, and calls a formatting routine with specific parameters.
+- `update_explosion_data`: Processes explosion-related data by calculating and storing coordinates and parameters based on input values, then updates global variables with computed results.
 - `calculate_divided_value`: Performs a division on a value and branches to another routine after manipulating the result.
 - `call_formatted_function`: Loads a value from a table, shifts it, and calls a routine using parameters pushed onto the stack.
+- `setup_missile_launch`: Retrieves missile launch parameters from a table based on a counter, pushes the data onto the stack, and calls a formatting routine with specific parameters.
+- `load_missile_data`: Loads a missile data entry from a table using a counter value, pushes it onto the stack, and calls another routine to process the data.
 - `format_missile_strike_message`: Calculates memory offsets and screen coordinates to prepare a formatted string for display.
 - `update_entity_state_and_timer`: Updates a set of entity properties by fetching values from a table and performing arithmetic calculations.
+- `deploy_defense_system`: Retrieves defense system parameters from a table based on a counter, pushes the data onto the stack, and calls a formatting routine with specific parameters.
+- `assume_defensive_posture`: Loads defensive posture parameters from a table using a counter value, stores formatted text in a global variable, and sets up explosion-related data.
+- `prepare_for_impact`: Retrieves impact preparation parameters from a table based on a counter, pushes the data onto the stack, and calls a formatting routine with specific parameters.
+- `initialize_explosion`: Initializes explosion-related data by loading values from tables based on a counter, storing them in global variables, and setting up parameters for DMA transfer and display updates.
 - `perform_bit_rotation`: Performs bitwise rotation and shifting operations on blocks of memory using values retrieved from a table.
 - `traverse_linked_list_recursively`: Recursively traverses a linked structure by checking a pointer stored in a global variable and following it.
 - `populate_data_buffer`: Fills a buffer with alternating positive and negative byte values in two sequential loops.
@@ -612,14 +732,37 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `empty_stub_32`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_stub_33`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_stub_34`: Empty routine: returns to the caller immediately without doing anything.
+- `update_structure_pointers`: Updates multiple pointers in a data structure based on values from global variables, then branches to a common exit point.
 - `reset_and_draw_elements`: Resets a global flag and calls several routines to perform drawing operations with specific parameters.
 - `draw_string_and_elements`: Resets a global flag and performs multiple drawing operations, including one that uses the length of a string.
 - `compare_coordinate_pairs`: Compares two pairs of values and returns a specific integer code based on their relative magnitudes and equality.
 - `resolve_entity_state_and_position`: Calculates a new state value through a loop of modulo operations and updates a global variable until a specific condition is met.
+- `format_bomb_drop_message`: Loads target coordinates from a table using a counter value, retrieves additional data, stores formatted text in a global variable, and calls a message handler.
+- `format_warhead_launch_message`: Loads target coordinates from a table using a counter value, retrieves additional data, stores formatted text in a global variable, and calls a message handler.
+- `load_alien_data`: Loads alien position coordinates from a table using a scaled index and pushes the loaded value onto the stack.
+- `update_alien_position`: Updates alien position coordinates and direction based on movement parameters, then calls a direction update routine.
 - `update_sprite_animation_and_position`: Selects a sprite frame based on a modulo operation and updates animation state counters.
+- `process_bomber_deploy`: Loads bomber data from a table using an index, formats a string with the loaded data, and calls a storage routine to handle the formatted message.
+- `load_bomber_data`: Loads a longword from a table using an index from a global variable, then pushes it onto the stack before branching to another routine.
+- `load_bomber_data_2`: Loads a longword from a table using an index from a global variable, then pushes it onto the stack before branching to another routine.
+- `process_bomber_scramble`: Processes a bomber scramble event by loading data from a table using an index, formatting a string with the loaded data, and storing the formatted result.
 - `update_sprite_animation_and_position_2`: Selects a sprite frame based on a modulo operation of a returned value and updates various global coordinate and state variables.
+- `handle_propaganda_event`: Loads propaganda-related data from tables using scaled indices, pushes the loaded values onto the stack, formats a string with the data, and calls a storage routine.
+- `handle_blitz_event`: Loads blitz-related data from tables using scaled indices, pushes the loaded values onto the stack, formats a string with the data, and calls a storage routine.
+- `load_concert_data`: Loads concert-related data from tables using scaled indices derived from input values, pushes the loaded values onto the stack, and calls a storage routine to format and store the data.
+- `handle_concert_event`: Handles a concert event by calculating an index from input data, loading values from tables using that index, formatting a string with the loaded data, and updating game state variables related to positions and timers.
 - `update_sprite_and_position_data`: Updates a set of coordinate and attribute values in a table based on a counter and a modulo-based selection.
+- `manage_nuclear_meltdown`: Loads accident-related data from a table using an index, formats a string with the loaded data, and calls a storage routine to handle the formatted message.
+- `manage_chernobyl_park`: Loads accident-related data from a table using an index, formats a string with the loaded data, and calls a storage routine to handle the formatted message.
+- `load_accident_data`: Loads a longword value from a table using an index from a global variable, then pushes the value onto the stack.
+- `format_atomic_accident`: Formats an atomic accident message by retrieving a value from a table using an index, pushing it onto the stack, and calling a formatting routine with specific parameters.
+- `manage_atomic_accident`: Manages an atomic accident event by formatting a string with accident-related data, updating position coordinates, calculating values for display, and setting up timer variables for the accident state.
 - `update_entity_animation_and_position`: Updates an entity's animation frame and position by fetching values from tables and applying a calculated offset.
+- `load_arsenal_entry`: Loads an arsenal entry from a table using an index from a global variable, then calls a formatting routine with the loaded data.
+- `produce_weapons`: Handles weapon production logic by accessing a data table through an indexed offset, placing retrieved data on the stack, and calling a formatting routine with specific parameters.
+- `create_destruction_instruments`: Processes destruction instrument creation by reading from a lookup table using an index, pushing the result to the stack, and executing a string formatting function with predetermined values.
+- `build_nuclear_toys`: Manages nuclear toy construction by fetching data from a table via an index, placing it on the stack, and invoking a formatting routine with fixed parameters.
+- `update_arsenal_state`: Updates the arsenal state by formatting a string with arsenal-related data, calculating position coordinates, setting up timer variables, and configuring game state values for display purposes.
 - `resolve_combat_event_data`: Selects a random string template index based on a loop that ensures a specific result is not met, then calculates numerical differences between two values.
 - `process_destruction_event_text`: Selects a random destruction message from a table based on a modulo calculation and formats it with a city name.
 - `initialize_alien_landing_event`: Calculates landing coordinates and randomized attributes for an alien landing event, then updates several global state variables and sprite-related data.
@@ -631,7 +774,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `get_short_value_from_info`: Retrieves a 16-bit value from a specific offset within a structure after validating system information.
 - `check_disk_status`: Calls a library function to check a status and updates a global flag based on the result.
 - `return_constant_4`: Returns the constant an address in d0 to the caller without any other effect.
-- `test_and_clear_register_d0`: Performs a bitwise OR on a byte in a register and branches if the result is non-zero.
+- `frag_andi_bne_moveq_unlk_rts`: Short code fragment that masks the memory at a2 with 19008, then branches if the last result was not zero, then loads 0 into d0, then removes the stack frame held in a5, then returns.
 - `validate_and_copy_key_sequence`: Validates a multi-stage character sequence by comparing data from a table against specific expected values.
 - `verify_and_copy_key_sequence`: Validates a specific character sequence within a data table and, if successful, copies a subset of bytes to a destination buffer.
 - `validate_and_copy_sequence`: Verifies a specific sequence of characters within a data table and, if valid, copies a subset of bytes to a destination buffer.
@@ -691,8 +834,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `populate_buffer_recursively`: Iteratively calls another routine to fetch values from a table and stores them into a buffer while decrementing a pointer, potentially inserting a constant value if a condition is met.
 - `parse_printf_format_string`: Iterates through a format string to extract numeric values, floating-point numbers, or strings based on percent-sign specifiers.
 - `parse_and_add_value_2`: Parses a string to extract a numeric value and adds it to a global long integer.
+- `frag_move_bra_2`: Short code fragment that copies 10 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_bra_3`: Short code fragment that copies 16 to the memory at an offset from a5, then jumps to another point in the code.
 - `parse_and_add_value`: Pushes several values from a frame pointer onto the stack, calls a routine to parse a string, and then adds a signed long value to a global variable.
 - `parse_formatted_string`: Parses a string to extract numeric values and handle format specifiers.
+- `frag_move_sub_cmpi_bne_moveq_bra`: Short code fragment that copies d4 to d0, then subtracts 101 from d0, then copies d0 to the stack, then compares the memory at an offset from a5 with 10000, then branches if the last result was not zero, then loads 6 into d0, then jumps to another point in the code.
+- `format_float_string`: Formats a floating-point number into a string buffer, calculates the string length, and updates global counters and flags based on formatting options like width and alignment.
+- `parse_format_string`: Processes format specifiers in a string, updating counters and handling width and alignment flags while reading characters from an input stream.
 - `resolve_and_execute_library_offset`: Checks if a library base is stored in a global variable, loads it if necessary, and then executes a function at an offset retrieved from the stack.
 - `format_floating_point_string`: Converts a numeric value into a formatted string representation, handling sign, decimal points, and scientific notation.
 - `execute_conditional_subroutines`: Calls two different subroutines based on the result of a comparison and updates a value in a structure.
@@ -739,11 +887,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `safe_memory_copy`: The routine copies a specified number of bytes from a source to a destination, handling overlapping memory regions by copying backwards if the destination address is higher than the source.
 - `traverse_string_and_call`: Iterates through a null-terminated string and calls another routine for each non-zero character encountered.
 - `initialize_and_check_system`: Zeros out a memory range, updates global variables, and calls routines via pointers from a global structure based on specific bit flags.
+- `load_dos_library`: Loads the DOS library and stores its result in a global variable, then branches based on whether the result is zero.
 - `return_from_subroutine_4`: The routine is empty and performs no operations before returning.
 - `tokenize_and_store_string`: Parses a source string into individual tokens by handling whitespace and quoted substrings.
 - `set_d0_and_branch`: Sets the D0 register to a specific value and then performs a short branch.
 - `copy_string_with_limit_3`: copies a source string to a destination buffer up to a specified maximum length.
-- `copy_and_pad_string`: copies a string to a destination and pads the remaining space with null bytes up to a specified limit.
+- `copy_string_pad_zeros_3`: Copies bytes from a source to a destination up to a specified count or until a null terminator is found, then fills any remaining bytes in the count with zeros.
 - `multiply_32_bit_values_2`: Computes the full 64-bit product of two 32-bit values using the cross terms of their 16-bit halves.
 - `update_window_structure`: Retrieves data from nested structures and populates fields within a provided structure, utilizing icon library and DOS functions.
 - `move_register_data`: moves the contents of one data register to another.
@@ -771,6 +920,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_conditional_library_call`: Calls a library function and checks a specific bit in the return value.
 - `execute_indirect_callback`: Checks if a pointer stored at a memory offset is non-zero and, if so, executes the function at that address.
 - `process_structured_data`: Iterates through a loop based on a table limit, executes several library functions via offsets, and performs multiple indirect function calls and pointer assignments.
+- `process_data_structure`: Processes data from a structure in memory by checking flags, performing arithmetic operations, calling library functions with parameters, and managing the stack before returning.
 - `nop_padding_sequence_2`: This routine is empty and consists only of instructions that perform no operation.
 - `close_file_entry`: Validates an index against a table and a global limit, then calls a DOS close function on a pointer retrieved from a table.
 - `call_dos_close_wrapper`: Performs an indirect call to a function located at an offset within a structure pointed to by a global variable.
@@ -899,22 +1049,29 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_4`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_5`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_3`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
-- `return_without_action`: The body contains only a return, with no calls, memory access or arguments used.
+- `frag_andi_bra`: Short code fragment that masks a fixed memory address with 48, then jumps to another point in the code.
+- `initialize_font_handle`: Initializes a font handle by setting up global variables and calling library routines, then configures a structure with pointer values and returns the handle or zero.
 - `branch_on_library_bit`: Decrements a value at an offset from a library base and performs a conditional branch based on a bit test of another value at an offset from that same base.
 - `return_constant_zero`: The body only returns zero, with no calls, memory access or arguments used.
+- `frag_ori_subi_move_jsr_adda_rts_addq`: Short code fragment that merges 48 into d0, then subtracts an address from d5, then copies a0 to the stack, then calls load_and_install_disk_font, then adds 12 to a7, then returns, then copies a0 to the stack, then calls another routine, then adds 4 to a7, then returns.
+- `frag_movem_jsr_addq_rts`: Short code fragment that saves registers on the stack, then calls another routine, then adds 8 to a7, then returns.
 - `call_font_dispatch`: Calls another routine by passing a pointer and an argument retrieved from the stack.
+- `process_file_entry`: Processes file path data by copying and modifying string components, updating counters, and handling file extension comparisons.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs two instructions (andi.w, bset.b) and then falls through into the code that follows, with no return of its own.
+- `load_disk_font`: Loads a disk font table for a given string, processes the string to extract a filename extension, and manages memory allocation for the font data structure.
 - `dispatch_font_request_2`: As part of library code, this routine reads a pointer and an argument from the stack and passes them to another routine.
 - `compute_scaled_offset`: Library code that computes an integer from two structures using subtraction, scaling, and a loop that subtracts values from a global table based on byte comparisons, then returns the result.
 - `load_and_install_disk_font`: Opens a disk font file, reads its header, allocates memory for the font data, and loads the segment.
 - `copy_null_terminated_string_2`: As part of library code, this routine copies bytes from a source pointer to a destination pointer until a null terminator is encountered.
 - `load_and_branch`: Loads two values from the stack into registers and then performs a short branch.
-- `skip_to_string_terminator_and_call_2`: The routine increments a pointer until it reaches the terminating zero byte of a zero-terminated string and then calls another routine with the pointer to that terminator.
 - `count_string_length`: The routine receives a pointer to a zero-terminated byte string and returns the number of bytes before the terminating zero.
 - `compare_byte_strings`: Compares two null-terminated strings and returns a result based on their lexicographical order.
-- `test_and_branch_byte`: Tests a byte at a pointer and branches based on the result, otherwise clears a register and performs a jump.
-- `compare_and_branch_bytes`: Compares a byte from a pointer with a register, branches based on the result, and may move a byte into a register.
-- `return_constant_5`: Returns the constant an address in d0 to the caller without any other effect.
+- `frag_movea_move_bra`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to d0, then jumps to another point in the code.
+- `frag_cmp_bne_move_bra`: Short code fragment that compares d1 with d0, then branches if the last result was not zero, then copies a0 to d0, then jumps to another point in the code.
+- `frag_addq_move_bne_moveq_rts`: Short code fragment that adds 1 to a0, then copies the memory at a0 to d1, then branches if the last result was not zero, then loads 0 into d0, then returns.
 - `find_last_occurrence_in_string`: Receives a pointer to a zero-terminated string and a byte value, determines the string length via a library call, then walks backwards from the end to find the last occurrence of the byte and returns its pointer.
 - `find_delimiter_and_advance_pointer`: Searches a string for specific delimiter characters and advances the pointer past the first found delimiter.
 - `call_library_vector_30_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
@@ -922,6 +1079,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_library_vector_42`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
 - `call_library_vector_84_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 84 of that base, returning its result to the caller.
 - `call_library_vector_90_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 90 of that base, returning its result to the caller.
+- `call_examine_2`: Library stub: loads its arguments and the dos library base, calls Examine and returns its result to the caller.
+- `call_ex_next_2`: Library stub: loads its arguments and the dos library base, calls ExNext and returns its result to the caller.
 - `call_library_vector_126_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 126 of that base, returning its result to the caller.
 - `call_library_vector_132_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
 - `call_library_vector_150`: Library stub: loads a library base from a global variable and calls the library function at offset minus 150 of that base, returning its result to the caller.
@@ -935,7 +1094,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_library_vector_72_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 72 of that base, returning its result to the caller.
 - `call_library_vector_78_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
 - `call_library_vector_480_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 480 of that base, returning its result to the caller.
-- `dispatch_font_pointer`: Retrieves a pointer and an argument from the stack to pass them to another routine.
+- `jump_to_call_font_dispatch`: Jump stub: passes control straight on to call_font_dispatch.
+- `frag_jmp`: Short code fragment that jumps to another point in the code.
 - `return_zero_constant`: This routine performs no operations and simply returns a constant zero value to the caller.
 - `return_immediately_2`: This routine is empty and performs no operations before returning to its caller.
+- `frag_jmp_2`: Short code fragment that jumps to another point in the code.
+- `jump_to_branch_on_library_bit`: Jump stub: passes control straight on to branch_on_library_bit.
 - `modify_memory_values`: Clears the most significant bit of a byte at a specific offset from a pointer and increments a word at another offset from that same pointer.

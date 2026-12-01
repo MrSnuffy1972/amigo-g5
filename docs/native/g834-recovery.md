@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (908640 top-level bytes in 18 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 286 of 286 named (0 author symbols), 286 of 286 described (65 by rule, 216 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1554 of 1554 (100.00%) |
+| Bytes classified (913760 top-level bytes in 18 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 8 raw-word lines |
+| Functions named and described | pass, 320 of 320 named (0 author symbols), 320 of 320 described (77 by rule, 237 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2173 of 2173 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 16892 bytes, 89 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6201 of 6205 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7329 of 7333 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 34984 |
-| code | 21502 |
-| data | 453296 |
-| padding | 3594 |
+| code | 25842 |
+| data | 454074 |
+| padding | 3596 |
 | unused | 395264 |
 
 ## Code units
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Walker (playable preview) (1992)(Psygnosis)[h SCX].adf:WALKTRO | 4 | 2483 | 51 |
 | startup | 1 | 901 | 63 |
 | Walker (playable preview) (1992)(Psygnosis)[h SCX].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1129 | 35 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 861 | 81 |
 | code (raw code file, load address unknown) | 1 | 1949 | 89 |
 
@@ -43,11 +43,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - walker (playable preview) (1992)(psygnosis)[h scx]/Walker (playable preview) (1992)(Psygnosis)[h SCX].adf:game/nwalkedd.ppp: high-entropy data file (7.96 bits/byte), classified as packed data
 - walker (playable preview) (1992)(psygnosis)[h scx]/Walker (playable preview) (1992)(Psygnosis)[h SCX].adf:game/nwlevdd.ppc: high-entropy data file (7.98 bits/byte), classified as packed data
 - walker (playable preview) (1992)(psygnosis)[h scx]/Walker (playable preview) (1992)(Psygnosis)[h SCX].adf:game/nwlevdd.ppp: high-entropy data file (7.96 bits/byte), classified as packed data
-- 4 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 10 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 7 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 10 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - walker (playable preview) (1992)(psygnosis)[h scx]/Walker (playable preview) (1992)(Psygnosis)[h SCX].adf:s/code: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 10 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 10 immediate
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 11 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 10 immediate, 1 displacement
 
 ## Cracktros (kept, not protection)
 
@@ -55,7 +55,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Copy protection found
 
-- none found
+- `initialize_rendering` (runtime segment an address): Sets up rendering parameters by writing specific values to memory locations, performs conditional checks on flags, and updates various graphics-related variables. Kind: disk hardware check. Pass path: The routine waits for specific CIAB_PRB register states and sync patterns, suggesting it's checking for presence of a valid disk or track. The check passes when the expected hardware state is detected (e.g., after waiting for bit 6 to clear.
 
 ## Functions
 
@@ -187,90 +187,124 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `initialize_and_process`: Initializes memory locations with sequential values, calls other routines multiple times, clears memory regions, and performs additional processing operations before returning.
+- `load_and_store_data`: Loads three longwords from a memory location, stores the first one at offset 8, moves the second and third to the original location, then writes multiple values to global variables based on a bit test result.
+- `frag_lea_cmpi_bne_move_bra`: Short code fragment that loads the address of a fixed memory address into a1, then compares a fixed memory address with 7, then branches if the last result was not zero, then copies 1 to a fixed memory address, then jumps to another point in the code.
+- `calculate_and_copy_values`: Performs arithmetic operations on word values from tables, updates counters and accumulators, divides values, and copies calculated results into a structure through a loop with decrementing counter.
+- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+- `set_bits_and_update_globals`: Sets specific bits in memory locations using bitwise OR operations, then updates multiple global variables with various constants and computed values based on a bit test condition.
+- `save_context`: Saves processor context registers and state information to a structure, including program counter and stack pointer values, then waits for a specific bit in a control structure to clear before returning.
+- `transform_vector`: Processes three 16-bit values from a table through multiplication and addition operations, storing results in a matrix.
+- `initialize_and_process_coordinates`: Initializes global variables with coordinate data from tables and processes coordinate pairs to calculate geometric relationships between points.
+- `store_interpolated_values`: Calculates interpolated coordinate values using fixed-point arithmetic and stores them in a global table at specific offsets based on input parameters.
+- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
+- `process_coordinate_differences`: Calculates differences between coordinate values, performs multiplication operations on these differences, and stores scaled results in memory locations based on conditional logic.
+- `store_scaled_interpolation`: Processes interpolation data by scaling results and storing them in memory locations determined by loop counters and input values.
+- `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
+- `interpolate_coordinates_2`: Performs linear interpolation between two coordinate pairs using fixed-point arithmetic and stores intermediate results in memory.
+- `interpolate_coordinates`: Performs linear interpolation between two coordinate pairs using fixed-point arithmetic and stores intermediate results in memory.
+- `calculate_coordinates`: Performs coordinate calculations using bit manipulation and arithmetic operations to determine positions, stores results in memory locations, and handles conditional processing based on flags.
+- `process_tile_data`: Processes tile data by extracting and masking word values from a source pointer, then calling another routine with the processed data before storing results back to memory.
+- `copy_and_process_words`: Copies word values from one memory location to another while applying bit masking operations to extract specific components, then calls a processing routine and stores the result.
+- `process_and_store_data`: Processes data by extracting and masking word values, calling a processing routine, then storing the results to two consecutive memory locations before decrementing a loop counter.
+- `duplicate_and_process`: Duplicates processed word values by copying them to two consecutive memory locations after applying bit masking and calling a processing routine, then decrements a loop counter.
+- `frag_move_andi_cmp_beq_bgt_addq_bra`: Short code fragment that copies d0 to d1, then copies d0 to d2, then masks d0 with 15, then masks d1 with 240, then masks d2 with 3840, then compares d0 with d3, then branches if the last result was zero, then branches if the comparison was greater, then adds 1 to d0, then jumps to another point in the code.
+- `frag_subq_cmp_beq_bgt_addi_bra`: Short code fragment that subtracts 1 from d0, then compares d1 with d4, then branches if the last result was zero, then branches if the comparison was greater, then adds 16 to d1, then jumps to another point in the code.
+- `frag_subi_cmp_beq_bgt_addi_bra`: Short code fragment that subtracts 16 from d1, then compares d2 with d5, then branches if the last result was zero, then branches if the comparison was greater, then adds 256 to d2, then jumps to another point in the code.
+- `frag_subi_or_rts`: Short code fragment that subtracts 256 from d2, then merges d2 into d0, then merges d1 into d0, then returns.
+- `initialize_rendering`: Sets up rendering parameters by writing specific values to memory locations, performs conditional checks on flags, and updates various graphics-related variables.
+- `setup_render_parameters`: Sets up rendering parameters by writing specific values to memory locations, performs conditional checks on flags, and updates various graphics-related registers before returning.
+- `calculate_differences`: Calculates differences between corresponding values from two memory regions, shifts the results right by four bits, and stores them in a third memory region while decrementing a loop counter.
+- `initialize_game_data`: Initializes game data by setting up status flags and memory pointers, then processes character data from a buffer into structured storage, and finally transfers processed data to another location in memory.
+- `update_and_process_data`: Updates data by performing bit tests and arithmetic operations, stores results in memory, handles loop control with decrementing counters, and performs conditional processing based on comparisons.
+- `frag_move_rts`: Short code fragment that copies 27580 to a fixed memory address, then copies 1 to a fixed memory address, then returns.
+- `frag_move_not_add_lea_movea_jsr_bra`: Short code fragment that copies a0 to a fixed memory address, then inverts d0, then adds d0 to d0 (2 times in a row), then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to a0, then calls the routine whose address is in a0, then jumps to another point in the code.
+- `frag_move_rts_2`: Short code fragment that copies 0 to a fixed memory address, then returns.
+- `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_moveq_movea_jsr_jmp`: Short code fragment that loads 0 into d2, then loads 0 into d3, then copies 5120 to a6, then calls another routine, then jumps to another point in the code.
 - `frag_move_lea_jsr_cmp_beq_tst_bne_rts`: Short code fragment that copies the memory at an offset from a4 to the memory at an offset from a5, then loads the address of a fixed memory address into a5, then calls another routine, then compares d0 with 31, then branches if the last result was zero, then tests d0, then branches if the last result was not zero, then calls another routine, then returns.
 - `frag_jsr_rts`: Short code fragment that calls another routine, then returns.
-- `copy_data_and_jump`: Initializes data copying loop, copies bytes from one memory area to another using a decrementing counter, then jumps to a routine pointed to by a register.
+- `copy_memory_data`: Copies data from one memory location to another using a loop that decrements a counter and moves bytes between addresses.
 - `frag_movea_moveq_rts`: Short code fragment that copies an address to a0, then loads 0 into d0, then returns.
-- `clear_memory_block`: Clears a 90-byte block starting at offset 40 of the structure in a5 by setting each byte to zero, then performs a series of operations including checking task messages and calling several other routines, returning zero if all checks pass.
-- `cleanup_and_close_handles`: Saves register state, calls several cleanup routines, checks a flag and calls a library function if set, then restores registers and returns zero.
-- `call_library_function_2`: Saves registers, sets up arguments for a library call, executes the call, retrieves the result, and handles error conditions based on the result.
-- `handle_library_error`: Calls a library function to get a value, checks if it's negative, and calls another library function with an error code or zero depending on the result.
+- `initialize_structure`: Clears a block of memory, calls multiple initialization routines, and performs conditional library operations based on flags in the structure.
+- `execute_helpers_when_flagged`: Calls three helper routines in sequence, then conditionally calls a routine through a vector when a flag bit at offset 36 of the structure in a5 is set.
+- `handle_library_error_2`: Processes a library function result, stores the error code in a global variable, and calls another library function with specific parameters.
+- `handle_library_error`: Processes a library function result, stores the error code in a global variable, and calls another library function with specific parameters when the result is negative.
 - `call_library_vector_36`: Library stub: loads a library base from a global variable and calls the library function at offset minus 36 of that base, returning its result to the caller.
 - `frag_movem_move_cmp_beq_adda_bra`: Short code fragment that saves registers on the stack, then copies the memory at a0 (advancing a0) to d0, then compares d0 with 1011, then branches if the last result was zero, then adds d1 to a0, then jumps to another point in the code.
 - `frag_bsr_move_cmp_beq_bra`: Short code fragment that calls another routine, then copies the memory at a0 (advancing a0) to d0, then compares d0 with 1001, then branches if the last result was zero, then compares d0 with 1004, then branches if the last result was zero, then compares d0 with 1010, then branches if the last result was zero, then jumps to another point in the code.
 - `frag_addq_rts`: Short code fragment that adds 4 to a0 (5 times in a row), then returns.
 - `frag_bsr_move_subq_bne_bra`: Short code fragment that calls another routine, then copies the memory at a0 (advancing a0) to d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then subtracts 1 from d7, then branches if the last result was not zero, then jumps to another point in the code.
 - `frag_move_addq_lsl_adda_bra`: Short code fragment that copies the memory at a0 (advancing a0) to d7, then adds 8 to a0, then shifts d7 left by 2, then adds d7 to a0, then jumps to another point in the code.
-- `update_table_values`: Processes data from a table structure, adds values to memory locations based on offsets, and repeats until a counter reaches zero.
+- `update_array_elements`: Iterates through an array structure, adds a value to elements at calculated offsets, and updates a pointer to traverse the data.
 - `function_epilogue`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `function_epilogue_2`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
-- `execute_setup_sequence`: Executes a sequence of library calls in order, checking the return value of each call and branching to an error handler if any call fails, otherwise continuing to the end of the routine.
+- `check_and_call`: Saves all general-purpose and address registers on the stack, then calls a routine and tests its result.
 - `frag_jsr_movem_rts`: Short code fragment that calls another routine (2 times in a row), then restores saved registers from the stack, then returns.
 - `frag_movem_move_movea_jsr_rts`: Short code fragment that saves registers on the stack, then copies a5 to the stack, then copies the memory at an offset from a5 to a6, then calls another routine, then copies the top of the stack to a5, then copies a fixed memory address to a6, then calls another routine, then restores saved registers from the stack, then returns.
 - `frag_movem_move_movea_jsr_rts_2`: Short code fragment that saves registers on the stack, then copies a5 to the stack, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a5, then copies the memory at an offset from a5 to a6, then calls another routine, then restores saved registers from the stack, then returns.
 - `call_disable_2`: Library stub: loads its arguments and the exec library base, calls Disable and returns its result to the caller.
 - `call_enable_2`: Library stub: loads its arguments and the exec library base, calls Enable and returns its result to the caller.
-- `initialize_hardware_and_jump`: Calls two library functions to initialize system components, restores a register from the stack, sets up hardware registers, and jumps to another routine.
-- `initialize_hardware_registers`: Sets up CIA interrupt control registers, clears memory areas, initializes system registers, and jumps to another routine.
+- `initialize_hardware_registers_2`: Initializes multiple hardware registers including CIA interrupt control registers, sets up system status words, clears memory areas, and jumps to a specific address.
+- `initialize_hardware_registers`: Initializes multiple hardware registers including CIA interrupt control registers, sets up system status words, clears memory areas, and jumps to an address stored in a register.
 - `frag_movem_movea_suba_jsr_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a5 to a6, then subtracts a0 from a0, then calls another routine, then restores saved registers from the stack, then returns.
 - `frag_movem_movea_moveq_tst_beq_addq_bra`: Short code fragment that saves registers on the stack, then copies d2 to a0, then loads 0 into d3, then tests the memory at a0 (advancing a0), then branches if the last result was zero, then adds 1 to d3, then jumps to another point in the code.
 - `frag_tst_bne_moveq_bra`: Short code fragment that tests d3, then branches if the last result was not zero, then loads 15 into d0, then jumps to another point in the code.
 - `frag_move_movea_jsr_tst_bpl_moveq_bra`: Short code fragment that copies the memory at an offset from a5 to d1, then copies the memory at an offset from a5 to a6, then copies a5 to the stack, then calls another routine, then copies the top of the stack to a5, then tests d0, then branches if the last result was not negative, then loads 16 into d0, then jumps to another point in the code.
 - `frag_move_moveq_movea_jsr_tst_bpl_bra`: Short code fragment that copies an address to d2, then loads 1 into d3, then copies the memory at an offset from a5 to d1, then copies the memory at an offset from a5 to a6, then calls another routine, then tests d0, then branches if the last result was not negative, then loads 24 into d0, then jumps to another point in the code.
 - `function_epilogue_3`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
-- `store_global_pointers`: Stores pointers from a structure to global variables, then calls a library function with predefined parameters.
-- `call_library_function`: Calls a library function using a pointer from a structure and returns its result value.
+- `setup_and_call_library_function`: Saves registers, stores pointers to global variables, sets up parameters for a library function call, and executes the function with predefined values.
+- `call_library_function_with_parameters`: Saves registers, prepares parameters for a library function call, executes the function, and returns its result.
 - `frag_movem_tst_beq_bpl_moveq_bra`: Short code fragment that saves registers on the stack, then tests d0, then branches if the last result was zero, then branches if the last result was not negative, then loads 25 into d0, then jumps to another point in the code.
-- `call_library_with_parameters`: Compares a value against a constant, adjusts it if needed, calculates an address offset, then calls a library function with parameters.
+- `calculate_and_call_library_function`: Performs arithmetic operations on input values to calculate an address offset, sets up parameters for a library function call, and executes the function.
 - `frag_movem_tst_beq_bpl_moveq_bra_2`: Short code fragment that saves registers on the stack, then tests d1, then branches if the last result was zero, then branches if the last result was not negative, then loads 21 into d0, then jumps to another point in the code.
 - `frag_cmpi_ble_moveq_bra`: Short code fragment that compares d0 with 41, then branches if the comparison was less or equal, then loads 22 into d0, then jumps to another point in the code.
 - `frag_subq_mulu_lea_moveq_movem_rts`: Short code fragment that subtracts 1 from d0, then multiplies d0 by 64 (unsigned), then loads the address of a location in the code into a0, then loads 0 into d0, then restores saved registers from the stack, then returns.
-- `check_task_and_message`: Finds a task and checks for messages, stores message pointers in a structure if present, and returns zero.
+- `check_and_receive_message`: Finds a task, checks if it has a message, retrieves a message from a port, and stores the message in a global variable when available.
 - `frag_move_lea_moveq_movea_jsr_bne_rts`: Short code fragment that copies a5 to the stack, then loads the address of a fixed memory address into a1, then loads 33 into d0, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a5, then copies d0 to the memory at an offset from a5, then branches if the last result was not zero, then loads 1 into d0, then returns.
 - `frag_move_lea_moveq_movea_jsr_bne_rts_2`: Short code fragment that copies a5 to the stack, then loads the address of a fixed memory address into a1, then loads 33 into d0, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a5, then copies d0 to the memory at an offset from a5, then branches if the last result was not zero, then loads 2 into d0, then returns.
 - `frag_move_lea_moveq_movea_jsr_bne_rts_3`: Short code fragment that copies a5 to the stack, then loads the address of a fixed memory address into a1, then loads 33 into d0, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a5, then copies d0 to the memory at an offset from a5, then branches if the last result was not zero, then loads 3 into d0, then returns.
 - `frag_tst_bne_move_movea_jsr_moveq_rts`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was not zero, then copies a5 to the stack, then copies the memory at an offset from a5 to a6, then calls another routine, then copies the top of the stack to a5, then copies d0 to the memory at an offset from a5, then branches if the last result was not zero, then loads 4 into d0, then returns.
 - `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
-- `close_library_handles`: Closes three library handles referenced by a structure and clears their pointers if they are not null.
-- `open_resource_and_check`: Loads a resource name into a register, calls a library function to open it, stores the result in a structure, and returns an error code if the operation failed.
+- `close_library_references`: Checks for and closes library references stored at specific offsets in a structure, clearing the references after closing them.
+- `open_resource_file`: Loads a resource file using a library call, stores the result in a structure field, and returns an error code if the operation fails.
 - `frag_bsr_rts`: Short code fragment that calls another routine (3 times in a row), then returns.
-- `set_flag_and_call_resource`: Sets a flag in a structure, prepares arguments for a library call with a resource name, executes the call, and returns an error code if the call failed.
-- `set_and_call_resource`: Sets bits in a structure, calls a library function with a resource name, and returns a specific value if the function succeeds.
+- `clear_and_test_flag`: Clears a byte at offset 121 of a structure pointed to by a5, then tests the result and branches to another routine if zero.
+- `set_flags_and_call_function`: Sets specific bits in memory locations, saves registers, prepares parameters for a library function call, and executes the function with predefined values.
 - `frag_st_rts`: Short code fragment that sets the memory at an offset from a5 to all ones, then returns.
-- `set_flag_and_clear_2`: Sets a flag in a structure, prepares arguments for a library call with a resource name, executes the call, and returns an error code if the call failed.
-- `set_flag_and_clear`: Sets a byte at offset 123 of the structure in a5 to one, then clears a byte at offset 122 of the same structure, and returns.
+- `clear_misc_flags`: Clears specific bits in a memory location, saves registers, prepares parameters for a library function call, and executes the function with pre-set parameters.
+- `clear_flags_and_call_function`: Clears specific bits in memory locations, saves registers, prepares parameters for a library function call, and executes the function with predefined values.
 - `frag_st_rts_2`: Short code fragment that sets the memory at an offset from a5 to all ones, then returns.
 - `frag_move_lea_movea_jsr_bne_moveq_rts`: Short code fragment that copies a5 to the stack, then loads the address of a fixed memory address into a1, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a5, then copies d0 to the memory at an offset from a5, then branches if the last result was not zero, then loads 7 into d0, then returns.
-- `lock_and_query_device`: Acquires a system lock, queries a device by name, and if found removes it from the system, then releases the lock.
+- `disable_interrupts`: Disables system interrupts by calling Forbid, sets a flag in the structure, then calls Permit before returning.
 - `call_permit`: Library stub: loads its arguments and the exec library base, calls Permit and returns its result to the caller.
 - `frag_bsr_rts_2`: Short code fragment that calls another routine (3 times in a row), then returns.
-- `clear_two_flags`: Checks two flags at offsets 120 and 121 of the structure in a5, and if either is set, calls another routine with argument zero and clears that flag.
-- `clear_two_more_flags`: Checks two flags at offsets 122 and 123 of the structure in a5, and if either is set, calls another routine with argument two and clears that flag.
+- `clear_flags_and_call`: Clears two flags and makes a library call when the first flag is set, then clears the second flag and makes another library call if it's set.
+- `clear_more_flags_and_call`: Clears two more flags and makes a library call when the first flag is set, then clears the second flag and makes another library call if it's set.
 - `frag_tst_beq_sf_move_movea_jsr_rts`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was zero, then clears the memory at an offset from a5, then copies a5 to the stack, then copies the memory at an offset from a5 to d0, then copies the memory at an offset from a5 to a6, then calls another routine, then copies the top of the stack to a5, then clears the memory at an offset from a5, then returns.
-- `remove_device_by_name`: Acquires a system lock, searches for a device by name in the system list, removes it if found, then releases the lock.
-- `setup_interrupt_servers`: Copies values from a structure to global memory locations, sets up interrupt servers based on conditions, and returns an error code if setup fails.
-- `initialize_and_check`: Sets a flag at offset 129 of the structure in a5 to all ones, copies two values from the structure to global memory locations, and if the second value is non-zero, calls another routine with argument one.
+- `remove_device`: Removes a device from the system by finding it with FindName, removing it with RemDevice, and managing system locks with Forbid and Permit.
+- `check_and_setup_interrupt`: Checks condition flags in a structure and sets up an interrupt server when a flag is true, updating a status byte afterward.
+- `set_flags_and_check`: Sets flags in a structure, copies data to global variables, and checks if a condition is met before returning a constant value.
 - `frag_st_moveq_rts`: Short code fragment that sets the memory at an offset from a5 to all ones, then loads 0 into d0, then returns.
-- `remove_interrupt_servers`: Checks three flags at offsets 128, 129 and 130 of the structure in a5, and if any is set, calls another routine with different arguments and clears that flag.
-- `allocate_memory_block`: Loads a value from offset 20 of the structure in a5 into d0, and if it's non-zero, allocates memory and stores the result at offset 108 of the same structure.
+- `remove_interrupt_servers`: Removes interrupt servers from the system by calling RemIntServer when a flag is set, then clears that flag, and also calls other routines to clear flags.
+- `allocate_memory`: Allocates memory using a library call and stores the result in a structure field, returning a constant value if allocation fails.
 - `frag_bsr_rts_3`: Short code fragment that calls another routine, then returns.
 - `frag_movem_move_beq_bsr_tst_moveq_bra`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a5 to d2, then branches if the last result was zero, then copies 2 to d1, then calls another routine, then tests d0, then branches if the last result was zero, then loads 35 into d0, then jumps to another point in the code.
 - `frag_move_beq_bsr_tst_bne_bra`: Short code fragment that copies a0 to the memory at an offset from a5, then copies the memory at an offset from a5 to d2, then branches if the last result was zero, then copies 4 to d1, then calls another routine, then tests d0, then branches if the last result was not zero, then copies a0 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_move_add_bsr_tst_beq_moveq_bra`: Short code fragment that copies the memory at an offset from a5 to d2, then adds the memory at an offset from a5 to d2, then copies 2 to d1, then calls another routine, then tests d0, then branches if the last result was zero, then loads 37 into d0, then jumps to another point in the code.
 - `frag_move_add_moveq_movem_rts`: Short code fragment that copies a0 to the memory at an offset from a5 (2 times in a row), then copies the memory at an offset from a5 to d1, then adds d1 to the memory at an offset from a5, then loads 31 into d0, then restores saved registers from the stack, then returns.
-- `compare_memory_blocks`: Loads several values from a structure pointed to by a6, performs arithmetic operations on them, compares results, and returns a value based on these comparisons.
+- `compare_memory_blocks`: Compares memory block sizes against a value, returns a constant if comparison fails, otherwise returns the calculated size difference.
 - `frag_movea_move_moveq_movem_rts`: Short code fragment that copies the memory at an offset from a6 to a0, then copies d3 to d1, then loads 0 into d0, then restores saved registers from the stack, then returns.
-- `allocate_memory_pool`: Allocates multiple memory blocks of different sizes using a library function, stores each result at specific offsets in the structure in a5, and returns an error code if any allocation fails.
-- `allocate_and_store_memory_2`: Allocates memory using a library function with a size from offset 8 of the structure in a5, stores the result at offset 96 of the same structure, and returns immediately if allocation fails or if the size is zero.
-- `allocate_and_store_memory`: Loads a size value from a structure, allocates memory using a library function, stores the result in another location of the structure, and returns an error code if allocation failed.
-- `allocate_and_store_block`: Loads a value from offset 16 of the structure in a5 into d0, and if it's non-zero, allocates memory and stores the result at offset 104 of the same structure.
+- `initialize_memory_blocks`: Saves the structure pointer on the stack, then calls a library function multiple times with different parameters to allocate memory blocks.
+- `allocate_memory_2`: Loads a value from a global variable at offset 8 of the structure in a5, then branches to a specific location if the value is zero.
+- `load_memory_block`: Allocates memory using a library call and stores the result in a structure field at offset 100, returning immediately if allocation fails.
+- `allocate_and_store`: Allocates memory using a library call and stores the result in a structure field, returning a constant value if allocation fails.
 - `return_constant_3`: Returns the constant an address in d0 to the caller without any other effect.
-- `free_memory_blocks`: Checks multiple memory pointers in a structure and frees each non-null pointer using a library function, clearing the pointer after freeing.
-- `restore_runtime_context_return_minus_one`: Sets d0 to minus one, removes four stack bytes, stores a runtime pointer, restores d2 through d7 and a2 through a6, then returns.
+- `free_allocated_memory`: Frees multiple allocated memory blocks by calling FreeMem for each non-zero pointer in the structure, then clears those pointers.
+- `frag_move_addq_movem_rts`: Short code fragment that copies an address to d0, then adds 4 to a7, then copies an address to a fixed memory address, then copies several registers to or from memory, then returns.
 
 ### code (raw code file, load address unknown)
 

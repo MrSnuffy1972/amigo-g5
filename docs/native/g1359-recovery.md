@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (902608 top-level bytes in 45 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 19 of 19 units identical (bytes and relocations), 33 raw-word lines |
-| Functions named and described | pass, 1499 of 1499 named (609 author symbols), 1499 of 1499 described (206 by rule, 1152 by the local model) |
+| Functions named and described | pass, 1503 of 1503 named (609 author symbols), 1503 of 1503 described (206 by rule, 1155 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5515 of 5515 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 327001 bytes, 10 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 33346 of 33346 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 33391 of 33391 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 175006 |
-| code | 123312 |
-| data | 462256 |
+| code | 124068 |
+| data | 461500 |
 | padding | 11986 |
 | unused | 130048 |
 
@@ -27,8 +27,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| PGA Tour Golf (1991)(Electronic Arts)(Disk 1 of 2)(Program).adf:GOLF | 3 | 28177 | 1249 |
-| endcli | 2 | 182 | 3 |
+| PGA Tour Golf (1991)(Electronic Arts)(Disk 1 of 2)(Program).adf:GOLF | 3 | 28344 | 1253 |
+| endcli | 2 | 208 | 3 |
 | echo | 2 | 241 | 10 |
 | loadwb | 12 | 535 | 30 |
 | Disk-Validator | 1 | 386 | 1 |
@@ -37,8 +37,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | diskfont.library | 15 | 1040 | 75 |
 | PGA Tour Golf (1991)(Electronic Arts)(Disk 1 of 2)(Program).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 235 | 5 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 126 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 243 | 5 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 146 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | PGA Tour Golf (1991)(Electronic Arts)(Disk 1 of 2)(Program).adf:FXLARGE (raw code file, load address unknown) | 1 | 260 | 2 |
 | PGA Tour Golf (1991)(Electronic Arts)(Disk 1 of 2)(Program).adf:GR3.EGA (raw code file, load address unknown) | 1 | 0 | 0 |
@@ -867,6 +867,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_conditional_state`: Checks if a global word is equal to one; if not, it sets that global word to sixteen, calls another routine, and if the return value is zero, sets a 16-bit value at offset negative eighteen of a structure in a5 to one, otherwise it returns.
 - `initialize_special_shot_state`: Checks a global word value, and if it is not one, calls _special_shots and _game_disable_choice, then updates a value at an offset from a pointer in a5 before branching to jump_to_play_hole.
 - `trigger_special_shot_sequence`: Checks if a global variable equals seven; if so, it calls _special_shots and _game_disable_choice, then sets a value at an offset from a pointer in a5 before jumping to jump_to_play_hole.
+- `initialize_hole_sequence`: Sets a global variable to 19, calls a routine to disable choices, and if that routine returns zero, stores the value one at an offset from a5.
 - `clear_structure_field_and_branch`: Clears a 16-bit word at a negative offset from a pointer in a5 and branches to the next instruction.
 - `branch_on_calculated_offset`: Subtracts 76 from d0, compares it to 14, and branches if it is less than 14.
 - `jump_to_play_hole`: Performs a short branch to another location in the code.
@@ -1139,10 +1140,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_bra_3`: Short code fragment that copies 8 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_move_bra_4`: Short code fragment that copies 10 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_move_bra_5`: Short code fragment that copies 16 to the memory at an offset from a5, then jumps to another point in the code.
-- `parse_and_update_value`: Pushes several values from a structure in a5 onto the stack, calls another routine, stores the result in a global variable at offset 22 of the structure, and then adds a sign-extended word from offset 16 of the structure to a global variable at offset 4 of the structure.
+- `load_and_process_format`: Loads a word value from a global structure, pushes it onto the stack, calls a format parsing routine, and stores the result back into the structure.
 - `update_pointer_and_decrement`: Loads a pointer from offset 4 of a structure in a5, increments that offset by 4, loads a value from the pointer into a1, stores that value into offset 22 of the structure, and enters a loop that checks if a byte at the address in a1 is non-zero; if it is, the loop continues, otherwise it subtracts the original value from a1, decrements a1, stores the result in offset 16 of the structure, and branches.
 - `frag_move_sub_cmpi_bne_moveq_bra`: Short code fragment that copies d4 to d0, then subtracts 101 from d0, then copies d0 to the stack, then compares the memory at an offset from a5 with 10000, then branches if the last result was not zero, then loads 6 into d0, then jumps to another point in the code.
 - `parse_formatted_string`: Converts a numeric value to a string and parses it according to a format string, handling sign characters, decimal precision, and percent-based field widths by calling another routine to consume characters and updating a local structure.
+- `parse_format_specifier`: Processes a format specifier from a string, updating counters and handling flags like width and precision.
 - `_ftoa`: Converts a floating-point value into a null-terminated ASCII string, handling sign, decimal precision, and scientific notation.
 - `process_floating_point_values`: Enters a loop that compares a word at offset 22 of a structure in a5 to 2, calls two different routines using values from a3 and a5, and updates a word at offset 6 of the structure in a5 before repeating.
 - `clamp_value_in_structure`: Compares a word at offset 22 of a structure in a5 to 2; if it is not 2, it returns.
@@ -1188,6 +1190,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `_open`: Iterates through a table of file structures to find an empty entry, attempting to open, lock, or delete files and libraries as required by the provided parameters.
 - `_read`: Validates a file index against a table, checks file flags, and calls another routine to read data into a buffer, returning an error if the read fails.
 - `_begin`: Clears a block of memory using a pointer offset from a register and checks a global variable flag to decide whether to call a cleanup routine or proceed to the main program entry point.
+- `initialize_system`: Initializes system resources by loading a string address, calling a library function with a specific parameter, storing the result to a global variable, and then branching based on the result.
 - `_geta4`: Loads the address of a global variable into a4 and returns.
 - `__main`: Allocates memory for a global structure, parses arguments to set a directory, and redirects standard input and output streams.
 - `tiny_move_2`: Small routine of 1 instruction that copies d0 to d5.
@@ -1239,6 +1242,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `_Chk_Abort`: Sets a signal handler and checks the return value; if a specific bit is set and a global variable is non-zero, it calls an abort routine, otherwise it returns.
 - `_exit`: Checks a global pointer variable; if it is non-null, calls the function it points to.
 - `__exit`: Iterates through tables to close entries, calls various library functions, and executes several stored function pointers to release resources.
+- `cleanup_memory_blocks`: Checks conditions related to memory management structures and frees allocated memory blocks using system functions, then handles message reply operations before returning.
 - `tiny_move_unlk_rts`: Small routine of 3 instructions that copies (a7)+ to d4, then removes the stack frame held in a5, then returns.
 - `_close`: Calculates an offset into a table based on a provided index, checks if the index is valid and the entry is non-zero, then calls a close routine and clears the entry.
 - `_Close`: Jump stub: passes control straight on to __Close.
@@ -1604,7 +1608,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### PGA Tour Golf (1991)(Electronic Arts)(Disk 1 of 2)(Program).adf:FXLARGE (raw code file, load address unknown)
 
-- `execute_branch_sequence`: Performs a series of relative branches and then copies a long value from a memory location to a destination calculated from the program counter.
+- `parse_dma_bytecode_table`: Iterates through a table of bytecode entries to configure DMA transfer parameters.
 - `update_dma_transfer_table`: Calculates a destination address and transfer count based on a table, then writes a pointer or value to a memory location and modifies the DMA controller register.
 
 ### PGA Tour Golf (1991)(Electronic Arts)(Disk 1 of 2)(Program).adf:FLYMUS (raw code file, load address unknown)
@@ -1621,5 +1625,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### PGA Tour Golf (1991)(Electronic Arts)(Disk 1 of 2)(Program).adf:FXSMALL (raw code file, load address unknown)
 
-- `branch_and_load_pointer`: performs four conditional branches, loads a pointer into a0 from an offset of 36 from the program counter, and stores that pointer into a global variable at offset 112.
+- `parse_dma_bytecode_table_2`: Iterates through a table of bytecode instructions to configure DMA transfer parameters.
 - `configure_dma_transfer_parameters`: Calculates a memory offset using a value from a register and writes a routine pointer, a value, and a certain byte to a specific memory location or table entry, and modifies the DMA controller register.

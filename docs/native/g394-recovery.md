@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1844472 top-level bytes in 254 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 139 raw-word lines |
-| Functions named and described | pass, 984 of 984 named (0 author symbols), 984 of 984 described (90 by rule, 546 by the local model) |
+| Bytes classified (1844494 top-level bytes in 255 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 14 of 14 units identical (bytes and relocations), 139 raw-word lines |
+| Functions named and described | pass, 988 of 988 named (0 author symbols), 988 of 988 described (93 by rule, 546 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5762 of 5763 (99.98%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 17268 of 17271 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 17283 of 17286 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 33216 |
-| code | 60256 |
-| data | 1412441 |
+| code | 60308 |
+| data | 1412411 |
 | padding | 26751 |
 | unused | 311808 |
 
@@ -37,9 +37,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 154 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 173 | 17 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 184 | 20 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 2 |
 | unit:u3#packproof-None#unpacked | 1 | 365 | 20 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 
 ## Cases handled
 
@@ -172,6 +173,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 7 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 3 immediate, 3 jump target, 1 immediate+displacement
 - gloom (1995)(black magic)(aga)[cr psg](disk 2 of 2)/Gloom (1995)(Black Magic)(AGA)[cr PSG](Disk 2 of 2).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 22 bytes, added as run-time units
 - gloom (1995)(black magic)(aga)[cr psg](disk 1 of 2)/Gloom (1995)(Black Magic)(AGA)[cr PSG](Disk 1 of 2).adf:GLTRO.EXE: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 
 ## Cracktros (kept, not protection)
@@ -1173,8 +1175,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_lea_bsr_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then calls another routine, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then calls another routine, then returns.
 - `frag_tst_bne_lea_bsr_rts_2`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then calls another routine, then returns.
 - `frag_lea_bsr_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then calls another routine, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then calls another routine, then returns.
+- `empty_stub_10`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_11`: Empty routine: returns to the caller immediately without doing anything.
 - `handle_keyboard_input`: Processes keyboard input by reading the serial register, manipulating bit patterns, and updating a memory structure based on the input state.
 - `wait_for_vertical_blank`: Clears a bit in memory, waits for vertical blank interrupts by polling a hardware register, and clears another bit in the CIA control register.
+- `frag_move_movem_jsr_rts`: Short code fragment that copies d7 to d1, then restores saved registers from the stack, then copies a1 to d2, then copies d0 to d3, then calls another routine, then copies d7 to d1, then calls another routine, then restores saved registers from the stack, then returns.
 - `frag_move_bra`: Short code fragment that copies a1 to a fixed memory address, then jumps to another point in the code.
 - `validate_and_process`: Checks text content against specific values and performs conditional operations based on a global variable, then calls external functions multiple times.
 - `frag_bsr_movem_rts`: Short code fragment that calls another routine, then restores saved registers from the stack, then returns.
@@ -1208,3 +1213,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_global_values_2`: Stores a byte from a pointer into a global variable and writes a word to the interrupt request register before performing a return from exception.
 - `build_data_structures`: Iterates through a list to calculate values, updates a global variable, and populates a series of structures with pointers and modified characters.
 - `copy_linked_list_data_3`: Traverses a linked list to find a specific terminator, copies blocks of data from a lookup table into a destination buffer, and handles special character processing during the copy operation.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_tst_move_rte`: Short code fragment that tests a fixed memory address (2 times in a row), then copies 16271 to a fixed memory address, then returns from the exception.

@@ -5,6 +5,33 @@
 ### Champions of Krynn - Advanced Dungeons&Dragons (1990)(SSI)(Disk 1 of 3)[cr PNA].adf:game
 (continued)
 
+- `update_byte_from_table_offset_30`: Compares a 16-bit value from a table at offset 30 of a structure in a2 with a byte from a3, and if the table value is not less than the byte, stores a 16-bit value from a table into a byte at offset 1 of a structure in a2.
+- `call_indexed_routine_variant`: Compares d2 to five; if it is not below five, it calculates an index by shifting d2, fetches a routine address from a table, and calls it.
+- `execute_conditional_store`: Checks if a word at offset -64 of a structure in a5 is 7, and if so, calls a routine to add and store a byte, then calls another routine twice to compare and update a byte at offset 100 of a structure in a3.
+- `reset_counter_after_search`: Calls a routine with three parameters on the stack, decrements d0, and compares the result to a 16-bit value at offset minus 76 of the structure in a5; if they are not equal, it branches, otherwise it clears that value and branches.
+- `increment_global_counter`: Increments a 16-bit value at a negative offset from a5.
+- `increment_and_clamp_counter_2`: Increments a 16-bit value at a negative offset from a5 and clears it if the value exceeds 7.
+- `process_string_sequence`: If a byte at offset -64 of a5 is 6 and a 16-bit value at offset -76 of a5 is non-zero, it calls a routine to copy a string, then calls another routine twice to search for null terminators and updates the value at offset -76 of a5 with the result.
+- `copy_and_process_data`: Clears a byte at offset -60 of a structure in a5, loops to copy bytes from a structure in a5 to a structure pointed to by a global variable, updates bytes in the global structure from values in a5, calls copy_string_loop, calls process_linked_list_and_update_stats, and clears a global byte.
+- `dispatch_stat_update_and_calculate_bonus`: Dispatches a routine from a jump table based on a value in d2, calls process_linked_list_and_update_stats and transfer_a4_and_branch, then updates a stat table and calculates a weighted bonus by multiplying a value by a multiplier fetched from a table and adding it to a field in a structure.
+- `accumulate_weighted_value`: Fetches a multiplier from a table using an index stored at offset 57 of a structure, multiplies it by a value in d0, and adds the result to a 16-bit accumulator at offset 16 of that structure.
+- `update_accumulated_value_and_table`: Calculates an accumulated value by multiplying a register by a value from a table and adding it to a variable, then performs a division and updates a byte in a structure.
+- `update_attribute_growth_modifier`: Reads a byte from a structure via a pointer, compares it to one, and if it matches, writes the value four to a byte at a specific offset in the stack frame; otherwise it returns.
+- `calculate_attribute_growth_and_update`: Calculates a value by dividing a byte from a structure by a divisor, stores the result in a local stack variable, and calls another routine to determine a growth increment.
+- `execute_conditional_event_and_process`: Initializes a stack frame with a series of twelve word values, calls execute_conditional_event_handler, and if the return value is non-zero, proceeds to initialize data tables and perform conditional string copying and dispatching based on values within a structure.
+- `initialize_and_dispatch_conditional_text`: Initializes data tables, checks a byte at offset 261 of a structure for specific values, and if certain conditions are met, copies a string, performs blitter operations, and calls a routine from a table based on a value at offset 93.
+- `render_text_and_dispatch_handler`: Copies a string of up to 12 bytes from a source to a destination, calculates a value based on the string length, and performs two blitter operations to draw graphics.
+- `copy_six_bytes`: Copies up to 6 bytes from a source at offset 362 of a4 to a destination at offset -6 of a5, stopping if a null byte is encountered.
+- `copy_six_bytes_offset_368`: Copies up to 6 bytes from a source at offset 368 of a4 to a destination at offset -6 of a5, stopping if a null byte is encountered.
+- `dispatch_indexed_handler_and_update`: Calls an indexed routine from a table based on a value in d2, copies 80 bytes from one memory location to another, calls copy_string_with_limit_2 and dispatch_blitter_parameters, then enters a loop that calls a handler and an indexed routine from a table for each byte in a string.
+- `render_dynamic_string_blitter_sequence`: Calculates a string length and stores a derived value into a structure offset, then conditionally copies string data and calls dispatch_blitter_parameters to perform a blitter-based graphical render.
+- `process_and_render_string_data`: Calculates a length based on a null terminator in a3 and iterates through a small loop to compare bytes from a table against values in a structure.
+- `build_centered_text_block`: Computes a centering column from the length of a string, stores it in a global variable at offset -26, copies a 80-byte-limited string and a second string into buffers, dispatches two blitter parameter blocks, and copies up to 12 bytes from a fixed offset into a global buffer at offset -18.
+- `render_dynamic_text_block`: Calculates a text length based on a null terminator, then performs conditional string copying and blitter parameter dispatching to render text data.
+- `process_and_render_string_data_2`: Calculates a length based on a null terminator in a3, then iterates through a loop to compare bytes from a table against values in a5.
+- `build_centered_text_block_alt`: Computes a centering column from the length of a string, stores it in a global variable at offset -26, copies an 80-byte-limited string and a second string into buffers, dispatches two blitter parameter blocks, and copies up to 12 bytes from a different fixed offset into a global buffer at offset -18.
+- `dispatch_indexed_handler`: Subtracts 1 from a word in d2 and, if the result is greater than 1, uses the scaled value to call a routine from a table, then pushes several values onto the stack before calling load_and_branch_handler and performing a loop.
+- `call_attribute_growth_modifier`: Pushes two 32-bit values from registers and a value from a structure offset onto the stack, calls a routine to update an attribute growth modifier, restores the first value to a register, sets a byte at offset 22 of a structure in a5 to 1, and returns.
 - `set_status_byte_4`: Stores the byte value 1 into a location at a negative offset from a5.
 - `dispatch_table_entry_9`: Compares a word in d2 against 69, and if it is less than that value, loads a word from a table using d2 as an index and calls the resulting address.
 - `branch_to_handler_alt`: Saves a4 to the stack, loads a pointer from a table, links a5, and branches to another routine.
@@ -23,9 +50,10 @@
 - `validate_if_nonzero`: Tests a byte at an offset from a5 and a longword in a global variable; if both are non-zero, it calls another routine.
 - `initialize_entity_data_tables`: Checks status flags in a structure and, if specific conditions regarding a byte value and a 16-bit field are met, calls populate_data_tables_2.
 - `execute_chained_calls`: Calls a routine at address 816, pushes a value from 13160 to the stack, calls a routine at 3456, and branches to 20790.
-- `update_entity_data`: Checks two 16-bit values at offsets 1156 and 1572 of a structure pointed to by a pointer in d5; if both are non-zero, it calls populate_nested_data_tables, pushes a pointer from a global variable onto the stack, and calls update_entity_status_and_attributes and call_process_structure_bounds.
+- `update_entity_data`: Checks two 16-bit values at offsets 1156 and 1572 of a structure pointed to by a pointer in d5; if both are non-zero, it calls process_nested_data_loops, pushes a pointer from a global variable onto the stack, and calls update_entity_status_and_attributes and call_process_structure_bounds.
 - `empty_stub_34`: Empty routine: returns to the caller immediately without doing anything.
 - `process_entity_logic`: Tests a byte at an offset from a5 and, if non-zero, performs two buffer copy operations with specific stack parameters, potentially calling another routine to validate input, and if certain conditions are met, calls three consecutive routines after updating a pointer and a longword in a structure.
+- `process_entity_operation`: Indexes into a table of function pointers using a parameter value, then calls the selected function.
 - `dispatch_conditional_structure_data_2`: Prepares a stack frame and calls a routine to load an address, then checks if the returned character is a carriage return or 'A' and if the next character is not a hash symbol.
 - `process_conditional_structure_list`: Iterates through a linked list of structures, calling a routine for each element and evaluating several conditions based on bytes at offsets 236, 257, 258, 271, and 284.
 - `dispatch_conditional_structure_data`: Evaluates a series of conditions based on bytes within a structure and its associated data pointer, including a modulo-three check on a value at offset 271.
@@ -77,7 +105,7 @@
 - `divide_structure_member_by_divisor`: Divides a 16-bit value at offset 22 of a structure by a 16-bit divisor at offset 38 of the same structure, stores the quotient at offset 36, and calls another routine using the structure pointer as an argument.
 - `call_indexed_routine_4`: Compares d2 to 10, and if d2 is at least 10, uses a value from a table to call another routine.
 - `process_and_dispatch_data_2`: Calls a routine to process a data stream, clears several values in a stack frame, and if a pointer retrieved from a global variable is not zero, iterates through a list to check for specific byte values, then calls two routines to calculate values and calls a third routine to dispatch them.
-- `calculate_and_dispatch`: Calls another routine twice, storing the results in a structure at offsets 12 and 14, then calls another routine twice using values from offsets 6 and 8 combined with the stored results.
+- `store_offsets_and_classify_pair`: Stores the results of two offset calculations into words at offsets -12 and -14 of the frame in a5, then passes two word pairs taken from offsets -6, -12 and -8, -14 to the range classifier.
 - `update_fixed_point_values_2`: Calls a routine to process a data stream, then enters a loop that calls another routine to fetch multiple bytes and stores them in a table, after which it calls a routine twice to update fixed-point values and sets a word at offset -8 of the stack frame based on comparisons of the results.
 - `set_status_and_dispatch`: Sets a 16-bit value at offset 8 of a structure to 1, and if a value at offset 4 is less than or equal to a value at offset 14, sets offset 8 to 2, then calls another routine with the constant 715.
 - `dispatch_conditional_entity_events`: Increments a global counter and checks a flag in a global table; if the flag is set, it clears a word in a structure, then conditionally calls a command processor and an entity initialization routine based on a global byte.
@@ -88,7 +116,7 @@
 - `check_global_and_call`: Tests a byte at a global address, and if it is zero, pushes the word -1 onto the stack and calls another routine, then tests the same global byte again and, if it is non-zero, calls a third routine.
 - `initialize_and_dispatch_entities`: Checks a global byte to conditionally call a command processor, then initializes an entity structure and a status structure using values from a table.
 - `check_and_set_status`: Checks a byte at a global address, and if it is zero, pushes the word -1 onto the stack and calls a routine; it then checks the same global address again, and if it is zero, calls another routine, checks a word at offset 452 of a structure in a3, and if that word is zero, sets a byte at offset 45449 to 3.
-- `process_indexed_data`: Sets a byte at a global address to 4, calls another routine to get a value, stores that value in a table, calls another routine to copy a byte, and if a byte at offset 7 of a structure is non-zero, calls another routine and potentially another routine if certain conditions in a second structure are met.
+- `copy_table_and_dispatch_conditionally`: Stores 4 in a global variable, computes a byte through an offset calculation and stores it as a word in a structure in a global area, then copies a block of bytes.
 - `parse_data_stream_and_dispatch`: Reads values from a data stream using multiple calls to process_data_stream and fetch_multiple_bytes_and_branch, then enters a loop that compares a local counter against a fetched value.
 - `increment_and_call_routine`: Increments a word at offset negative 8 of a structure in a5, pushes the result onto the stack, calls another routine, stores the byte 1 at offset negative 9 of the structure in a5, and branches to another location.
 - `increment_and_branch_12`: Increments a word at offset -8 of a structure in a5 and branches to another routine.
@@ -139,9 +167,9 @@
 - `function_epilogue_31`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 - `parse_event_data_stream`: Reads a stream of data to update a status structure, including a loop that populates an array from a table based on values fetched from the stream.
 - `initialize_status_and_dispatch_callback`: Sets a byte at offset 1049 of a structure to zero, updates a boolean flag at offset 1048 based on a comparison of a value from a table, and writes specific constants to offsets 334E and 334C of a global structure before calling a function from a table via a branch.
-- `copy_data_blocks_loop`: Sets a counter to 1, and enters a loop that copies 64 longwords from a source table to a destination buffer, incrementing the counter and checking a termination byte and a limit of 4.
-- `copy_data_blocks_with_reset`: Sets a counter to 2, and enters a loop that copies 64 longwords from a source table to a destination buffer, incrementing the counter and resetting it to 1 if it exceeds 3, while checking a termination byte and a target counter value of 2.
-- `copy_data_blocks_to_target`: Sets a counter to 3, and enters a loop that copies 64 longwords from a source table to a destination buffer, incrementing the counter and resetting it to 1 if it exceeds 3, while checking a termination byte and a target counter value of 3.
+- `copy_three_buffer_rows`: Sets a global word to 1 and copies rows of 64 longwords from a buffer into a fixed block in the global area, advancing the row index until the first byte of the block is nonzero or the index reaches 4.
+- `copy_rows_cycling_index`: Sets a global word to 2 and repeatedly copies 64 longwords from a buffer row into a fixed block, wrapping the row index from above 3 back to 1, until the first byte of the block is nonzero and the index is not 2.
+- `copy_rows_wrapping_until_match`: Sets a global word to 3 and repeatedly copies 64 longwords from a buffer row into a fixed block, wrapping the row index from above 3 back to 1, until the first byte of the block is nonzero and the index is not 3.
 - `dispatch_callback_and_update_buffer`: Dispatches a function from a table based on a value in d2, then performs a bounds-checked copy of data into a structure.
 - `copy_data_and_dispatch_subroutine`: Copies 40 bytes from a source buffer to a destination buffer and calls copy_and_process_data_blocks.
 - `compare_and_dispatch_word`: Compares a word at offset negative 2 of a structure in a5 to the constant 2, and if they are equal, pushes two words onto the stack and calls another routine.
@@ -149,7 +177,7 @@
 - `dispatch_category_value_via_a5`: Pushes a 16-bit word from an offset of negative 1100 in a structure pointed to by a5 and the constant 1 onto the stack, then calls another routine.
 - `load_word_and_branch_6`: Loads a 16-bit word from offset -2 of a structure in a5 into d2 and then branches to another routine.
 - `dispatch_category_value_via_a5_alt`: Pushes a 16-bit word from an offset of negative 1100 in a structure pointed to by a5 and the constant 1 onto the stack, then calls another routine.
-- `validate_and_copy_buffer`: Sets a byte at an offset of negative 1047 in a structure pointed to by a5 to 1, then calls another routine with a pointer to a location at an offset of 94 from a4.
+- `set_flag_and_copy_string`: Sets a byte-sized global variable to 1 at a fixed offset from a5, pushes a series of constant parameters, calls the string copy and validation routine on a string located at a fixed offset from a4, then returns.
 - `call_indexed_table_entry`: Compares a 16-bit word in d2 to 4, sets d2 to negative 1 if it is larger, then uses d2 to index into a table and calls the resulting address.
 - `load_word_and_branch_alt`: Loads a 16-bit word from offset -2 of a structure in a5 into d2 and then branches to another routine.
 - `dispatch_and_copy_buffer_2`: Compares a word at offset -1040 of a structure in a5 to a word at offset -1044, and if the first is not lower than the second, pushes a word from offset -1100 and zero to the stack, calls dispatch_category_value, sets two global variables, and calls copy_and_validate_buffer_bounds_2 with a pointer from a4 plus 128.
@@ -158,7 +186,7 @@
 - `dispatch_function_from_table`: Loads a 16-bit value from an offset of negative 2 relative to a6, clamps it to a maximum of 4 (setting it to negative 1 if exceeded), and calls a function from a table using the clamped value as an index.
 - `call_function_from_table_2`: Compares a 16-bit value in d2 against 4; if the value is greater than 4, it sets d2 to negative 1, otherwise it shifts d2 left by 1 and uses it as an index into a table of pointers to call a subroutine.
 - `dispatch_function_via_table_3`: Checks if a value in register d2 is less than 4; if not, it uses the value as an index into a table to call a subroutine.
-- `process_complex_data_stream`: Calls another routine to process a stream, then enters a loop that fetches bytes and stores them in a table until a counter reaches 4 or a specific value is met, followed by calls to copy data blocks, calculate a value, and dispatch a category.
+- `build_parameter_block_and_call_3`: Builds a parameter block on the stack by storing constants and addresses, loops five times calling a byte fetch-and-transform routine and storing each result into a buffer, then calls a buffer shrink and processing routine and stores bytes from global variables into the block.
 - `process_and_traverse_data`: Calls process_data_stream and fetch_multiple_bytes_and_branch, then copies a byte to a table and traverses a linked list of structures to compare a byte at offset 48 of a structure in a3 with a word stored at offset negative 2 of a structure in a5.
 - `transfer_pointer_value`: Loads a longword from an offset of negative eight from a structure in a5 into a3, stores a longword from an offset of 398 in a3 into an offset of negative eight of the structure in a5, and branches to another location.
 - `function_epilogue_32`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
@@ -175,13 +203,33 @@
 - `iterate_fixed_point_list`: Iterates through a linked list of structures, calling loop_fixed_point_update for each element and updating a counter.
 - `process_fixed_point_attribute_list`: Iterates through a linked list of structures, calling dispatch_fixed_point and format_attribute_string for each element, then updates a counter and a value within the structure.
 - `initialize_and_dispatch_data`: If a global byte is non-zero, it calls another routine to initialize tables, sets two global words to 2, copies a buffer using a pointer from a4, calls another routine via an offset, and finally calls another routine to process and dispatch data.
-- `execute_conditional_event_handlers`: Saves a4 to the stack, clears a byte on the stack, and calls several routines while pushing values from a global pointer.
+- `update_character_attributes_2`: Fetches data from a stream, validates attribute indices, processes byte values through bitwise operations, and writes results to a character structure while updating linked lists and status flags.
+- `validate_and_process_data`: Clears two local bytes, calls several data processing routines, and performs comparisons between fetched values and stored data to determine execution flow.
+- `frag_cmpi_bhi_addq_bra`: Short code fragment that compares the memory at an offset from a5 with 57, then branches if the comparison was higher (unsigned), then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `initialize_flag_and_counter`: Sets a byte value to 1 at a specific offset in the stack frame, then checks another byte value at a different offset and branches based on its zero status.
+- `dispatch_category_data`: Validates category values against limits, dispatches data using multiple function calls with parameters from the stack, and processes complex data structures with byte-level operations.
+- `validate_character_index`: Fetches character data from a stream, calculates an index value, compares it against a fixed constant, and clears the index when the comparison fails.
+- `frag_cmpi_bne_move_bra`: Short code fragment that compares the memory at an offset from a5 with 26627, then branches if the last result was not zero, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_cmpi_bne_move_bra_2`: Short code fragment that compares the memory at an offset from a5 with 45571, then branches if the last result was not zero, then copies 2 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_cmpi_bne_move_bra_3`: Short code fragment that compares the memory at an offset from a5 with 49176, then branches if the last result was not zero, then copies 3 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_cmpi_bne_move_bra_4`: Short code fragment that compares the memory at an offset from a5 with 49182, then branches if the last result was not zero, then copies 4 to the memory at an offset from a5, then copies the memory at an offset from a5 to d2, then jumps to another point in the code.
+- `handle_character_action`: Validates character state flags, processes data through multiple routines including copying and dispatching, then executes callback functions with calculated parameters while clearing status flags.
+- `process_structure_element`: Validates and processes a structure element, executes a data handler, updates counters, and calls another routine with scaled values when limits are exceeded.
+- `frag_move_bra`: Short code fragment that copies a fixed memory address to d2, then jumps to another point in the code.
+- `frag_move_jsr_rts`: Short code fragment that copies 17 to the stack, then calls dispatch_event_sequence_2, then returns.
+- `frag_move_jsr_rts_2`: Short code fragment that copies 19 to the stack, then calls dispatch_event_sequence_2, then returns.
+- `frag_move_jsr_rts_3`: Short code fragment that copies 17 to the stack, then calls dispatch_event_sequence_2, then returns.
+- `frag_lea_subq_cmpi_bls_moveq_asl_move_j`: Short code fragment that loads the address of a location in the code into a3, then subtracts 8 from d2, then compares d2 with 2, then branches if the comparison was lower or same (unsigned), then loads 255 into d2, then shifts d2 left by 1, then copies an indexed entry from a3 to d2, then calls another routine, then returns.
+- `frag_move_moveq_jsr_rts`: Copies fixed memory addresses to the stack twice, loads zero into a register, copies another fixed address to that register, pushes the register value onto the stack, calls a validation routine, and stores the result back to memory.
+- `call_load_and_branch_to_handler`: Call stub: calls load_and_branch_to_handler, then returns to its own caller.
+- `frag_lea_cmpi_bls_moveq_asl_move_jsr_un`: Short code fragment that loads the address of a location in the code into a3, then compares d2 with 4, then branches if the comparison was lower or same (unsigned), then loads 255 into d2, then shifts d2 left by 1, then copies an indexed entry from a3 to d2, then calls another routine, then removes the stack frame held in a5, then copies the top of the stack to a4, then returns.
+- `dispatch_event_sequence`: Saves a4 to the stack, loads a pointer into a4, links a stack frame, clears a byte at offset negative 1 of a5, and performs a series of calls to other routines while checking various global variables and structure offsets.
 - `execute_indexed_handler`: Copies a byte from a global variable to a stack location, clears a byte in a global variable, and if that byte is non-zero, copies a long value from a global variable to another global variable.
 - `dispatch_conditional_routine_3`: Clears a byte in a global variable, calls another routine, sets that global variable to 1, and then calls a dispatch routine if a byte at offset 624 and a word at offset 460 of a structure pointed to by a global variable are both zero.
 - `execute_event_handlers`: Saves a word from a global variable onto the stack, calls another routine, restores the word from the stack to the global variable, and then calls another routine if a word at offset 624 of a structure pointed to by a global variable is zero.
 - `call_indexed_handler_2`: Compares a word in d2 against 9, and if d2 is greater than 9, sets d2 to negative 257 and shifts it left by 1 before using it to index into a table of pointers to call another routine; finally, it stores a byte from the stack into a global variable.
 - `frag_move_movea_link_unlk_rts_5`: Copies a4 to the stack, copies a location in the code to a4, creates a stack frame in a5, removes the stack frame in a5, copies the top of the stack to a4, and returns.
-- `update_entity_status`: Saves a4 to the stack, loads a location in the code into a4, increments a global variable, calls another routine, copies a value from a global variable to another global variable, calls another routine with that value, and returns.
+- `increments_counter_and_processes_lists`: Adds 1 to a global word counter, calls one routine to process a linked list, copies a global longword into another global longword, passes that value to a routine that processes an entity list and updates status, then returns.
 - `update_global_byte`: Calls three routines to copy a byte to a table, process a data stream, and fetch bytes.
 - `set_global_byte_and_restore_a5`: Sets a byte in a global variable to 1, unlinks register a5, loads a value from the stack into a4, and returns.
 - `dispatch_event_from_linked_list`: Iterates through a linked list of structures, comparing a byte at offset 48 of each element with a value fetched from a data stream.
@@ -202,8 +250,9 @@
 - `call_update_structure_values_8`: Call stub: calls update_structure_values_8, then returns to its own caller.
 - `call_decrement_and_dispatch_2`: Call stub: calls decrement_and_dispatch_2, then returns to its own caller.
 - `dispatch_event_data_stream`: Calls a routine, then if a word in d2 is at least sixty-five, it calculates an offset using a table and calls a routine at that table entry.
-- `copy_data_and_execute_conditional_logic`: Copies eight bytes from a source table to a destination buffer, then performs a series of conditional checks and calls to other routines based on the results of those calls and specific byte comparisons.
-- `process_event_and_update_entities`: Clears several global bytes and updates a structure field based on a value from a table, then traverses a linked list of structures to update their status and attributes.
+- `handle_string_operation`: Indexes into a table of function pointers using a parameter value, then jumps to the function pointer found at that index in the table.
+- `copy_data_and_dispatch_events`: Copies eight bytes from a source structure to a destination buffer, clears a global byte, and executes a sequence of conditional routine calls based on the results of those calls and specific byte comparisons.
+- `process_event_dispatch_sequence`: Clears several global bytes and sets a status byte in a global variable, then processes a sequence of events by updating a structure's field from a value in a global variable and calling various subroutines.
 - `prepare_branch_parameters`: Pushes a pointer from a4 onto the stack, loads a new address into a4 from a PC-relative offset, initializes the stack frame, and branches to another location.
 - `copy_multiple_byte_blocks`: Clears two 32-bit global variables and then performs a series of loops that copy varying amounts of bytes from a source buffer in a4 to several destination locations in a global table.
 - `setup_stack_and_branch_5`: Pushes a3 to the stack, loads a constant into a4, links a5, and branches to another routine.
@@ -251,7 +300,7 @@
 - `function_epilogue_34`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 - `process_attribute_lists`: Loads a pointer from a global variable, calls another routine to process nested attribute lists, and updates a 16-bit value at offset -6 of a structure in a5 based on the result in d0.
 - `calculate_and_display_status`: Calculates three values based on a 16-bit value from a structure in a5, stores them in global variables, clears a linked list, copies a byte to a table, calls a display routine, and then jumps to a routine pointer stored in a structure in a5.
-- `sort_table_elements`: Performs a nested loop to sort a table of bytes using a mask and jump routine to compare values, swapping elements in the table if the second value is greater than the first.
+- `sorts_table_entries_by_value`: Runs nested loops over index values 0 to 56 and 0 to 57 inside a stack frame, calling a helper for each entry value and swapping bytes of a global table at offset 30 whenever one computed value is less than another.
 - `dispatch_entity_data_and_update`: Calls a routine to copy and dispatch data, then updates a structure by clearing a byte at offset minus 1 and setting a 16-bit value at offset minus 10 before calling a table-indexed routine.
 - `set_byte_and_branch_5`: Stores the byte 1 at offset minus 1 of a structure in a5 and branches to another routine.
 - `update_entity_attribute_from_table_3`: Clears a byte at offset minus 3 and sets a 16-bit value at offset minus 10 of a structure in a5.
@@ -259,7 +308,7 @@
 - `process_entity_type_and_update_table`: Pushes two bytes from a table into the stack based on a value at offset -6 of a structure, calls another routine, and if the result is not zero, checks a table value; if that value is 3 and a global variable is non-zero, it clears a 16-bit word at offset -8 of the structure, enters a loop to find the end of a string in a table, and stores a modified byte from the structure into that table.
 - `update_table_value`: Clears a longword at a global address, clears a 16-bit word at offset -8 of a structure in a5, and enters a loop that loads a byte from a table using that word as an index and increments the word at offset -8 if the byte is not zero.
 - `modify_table_byte_2`: Loads a word from offset -8 of a structure in a5, adds 128 to it, stores the resulting byte into a table at an offset determined by a word from offset -6 of the structure, and calls another routine.
-- `dispatch_indexed_table_call`: Checks a 16-bit value at offset -10 of a structure, sets it to 65535, and calls a table-indexed routine.
+- `conditionally_dispatch_table_event`: If a word in a global variable is not -1, sets it to -1, calls a table-indexed routine with a parameter block, stores its word result in the structure at offset -6 from a5, and when the byte at offset -2 is nonzero, calls a copy routine and a clear-and-jump routine if its result is 'N'. Afterwards, if the byte at offset -3 is nonzero, it calls an indexed dispatch routine.
 - `dispatch_parameter_structure_and_process`: Calls a routine to copy and dispatch data, then updates a structure by clearing a byte at offset minus 1 and setting a 16-bit value at offset minus 12 before calling a table-indexed routine.
 - `set_byte_and_branch_4`: Sets a byte to 1 at offset minus 1 of a structure in a5 and branches to another routine.
 - `dispatch_parameter_structure`: Clears a byte at offset minus 3 and sets a 16-bit value at offset minus 12 of a structure in a5.
@@ -269,13 +318,13 @@
 - `process_linked_list_elements_4`: Iterates through a linked list of structures, comparing a value from a table with a field in the current structure and calling another routine to update data if they match.
 - `branch_to_offset_6752`: Performs a short branch to a location 6752 bytes ahead in the executable.
 - `dispatch_parameters`: Pushes a pointer from offset 323 of a structure in a4 onto the stack and calls another routine.
-- `dispatch_linked_list_call`: Checks a 16-bit value at offset -12 of a structure, sets it to 65535, and calls a table-indexed routine.
+- `conditionally_process_table_event`: If a word at offset -12 from a5 is not -1, sets it to -1, calls a table-indexed routine with a parameter block, stores its word result at offset -6, and when the byte at offset -2 is nonzero, calls a copy routine and a process-and-copy routine if its result is 'N'. Afterwards, if the byte at offset -3 is nonzero, it calls an indexed dispatch routine.
 - `dispatch_event_and_update_string_data_2`: Calls a jump table routine to obtain a pointer, copies up to forty-four bytes from a source address to a destination within the returned structure, and then populates several fields of that structure with various constants and pointers before calling other routines.
 - `copy_and_dispatch_string_2`: Copies a block of bytes from a source to a destination based on a count in a structure, calls a jump table routine, updates a value in a structure, calls a string copy loop, and finally jumps to an address popped from the stack.
 - `dispatch_event_and_update_string_data`: Calls a jump table routine, stores the result in a structure, copies forty bytes from a source to a destination within that structure, and then processes a secondary data pointer to either initialize data tables and branch or execute a sequence of indexed routine calls.
 - `validate_and_copy_string`: Sets a 16-bit value to 1 and clears a byte at offset -24 of a structure in a5, then checks if the value is less than 56; if it is, it compares a byte from a table to a value at offset -18 of the structure and, if they match, calls a routine to copy a string from a source to a destination.
 - `increment_structure_field`: Adds 1 to a 16-bit value at offset 20 of a structure in a5 and branches to another location.
-- `convert_and_copy_string`: Copies 40 bytes from a source to a destination if a byte at offset -24 is zero, then converts a number to a string and copies that string to a destination using a limit.
+- `copy_string_and_convert_number`: If the byte at offset -24 from a5 is zero, copies up to 40 bytes from a string at a fixed offset from a4 into a stack buffer at offset -68 from a5, stopping at a null byte, then calls a number-to-string routine and a string copy routine with a limit of 40.
 - `copy_string_limit_offset_1e2`: Copies up to 40 bytes from a source at offset 482 of a structure to a destination at offset -68 of another structure using a loop.
 - `copy_string_limit_offset_1ee`: Copies up to 40 bytes from a source at offset 494 of a structure to a destination at offset -68 of another structure using a loop.
 - `copy_string_limit_offset_1f7`: Copies up to 40 bytes from a source at offset 503 of a structure to a destination at offset -68 of another structure using a loop.
@@ -301,7 +350,7 @@
 - `update_pointer_offset`: Loads a pointer from an offset of negative 4 from a5, copies a longword from a global table into offset 398 of that pointer, and returns.
 - `synchronize_structure_pointers_2`: Loads a pointer from a global table into a4, retrieves a pointer from offset -4 of a structure in a5, and if that pointer and the value at offset 398 of the pointed-to structure do not match the value in another global table, it updates offset -4 of the structure in a5 with the value from offset 398.
 - `synchronize_table_pointers`: Loads a longword from a global table into a structure at offset 382, and if the value at offset 382 of that structure is not zero, it updates a different offset in the table with a value from a5.
-- `synchronize_structure_pointers`: Compares several values from a structure pointed to by a5 and global tables, then conditionally updates a longword at offset 398 of a structure, updates a global table with a pointer from a5, and updates another offset of a structure based on comparisons.
+- `relink_list_entry_pointers`: Copies the link field at offset 398 of the structure referenced at offset -8 of a5 into a global variable, updates another global variable when it matches the entry at offset -8, and stores the entry at offset -8 into the link field of the structure at offset -4 when they differ.
 - `compare_global_longwords`: Pushes a6 to the stack, loads a value from a memory location into a4, sets up a stack frame, compares two longwords from global memory, and branches to another routine or continues to another routine.
 - `update_structure_from_global`: Loads a pointer from a global variable into a3, copies a longword from offset 18e of the structure in a3 to offset minus 8 of the structure in a5, compares a longword from a global variable with another longword at a global variable, and if they are not equal, branches to another routine; otherwise, it clears a longword at offset minus 4 of the structure in a5 and branches to another routine.
 - `update_pointer_from_longword`: Copies a longword from a global variable to offset minus 4 of a structure in a5, then compares a value at offset 18e of a structure pointed to by that longword with the original longword and branches accordingly.
@@ -333,7 +382,7 @@
 - `set_word_three_2`: Stores the word 3 into an offset of negative 4 from a5 and returns.
 - `set_word_four`: Stores the word 4 into an offset of negative 4 from a5 and returns.
 - `set_word_five`: Stores the word 5 into an offset of negative 4 from a5 and returns.
-- `dispatch_indexed_function`: Subtracts 65 from a 16-bit value in d2, checks if the result is less than 21, and if so, uses the result to index into a table to call a function.
+- `dispatch_table_then_store_word`: Subtracts 65 from a word register, clamps the result to 65535 when it exceeds 21, calls the routine selected by that index from a table, then stores a word from a frame location into a global array element at offset 1000.
 - `parse_hunk_metadata_and_load`: Copies a string from a data structure into a local buffer, converts a numeric value to a string, and copies several subsequent strings from the data structure into the buffer.
 - `decrement_global_word_2`: Decrements a 16-bit global variable by 1 if it is not zero.
 - `increment_global_word_limited`: Increments a 16-bit global variable by 1 if it is less than 9.
@@ -375,12 +424,13 @@
 - `execute_status_updates`: Pushes the address in a5 onto the stack, calls two different routines, moves the result in d0 to d2, and if d2 is non-zero branches to another routine; otherwise it pushes a longword from a global variable onto the stack, calls two routines, and branches to another routine.
 - `sync_and_update_entity_status`: Copies 14 bytes from a global buffer to a structure, calls several routines to clear linked list elements, update attributes, and format status data, then copies the data back to the global buffer before performing an indirect jump.
 - `dispatch_event_and_update_state`: Copies a block of data from a table to a destination, updates a global status byte, and executes a conditional handler based on a value from a jump table.
-- `dispatch_input_sequence`: Increments a 16-bit word at offset 632 of a structure pointed to by a global variable, calls several routines including one to validate input range and one to execute multiple subroutines, pushes several values onto the stack, calls a routine to copy a buffer and call a handler, and calls another routine to execute multiple subroutines if a specific byte is returned.
+- `advance_counter_and_dispatch_handlers`: Increments the word at offset 632 of a global structure, and once it exceeds 9 it runs a flag-checked subroutine chain, dispatches an indexed subroutine and resets that word to zero.
 - `process_entity_attributes`: Sets a byte at a global address to 1 and calls validate_and_process_entity_attributes with a pointer located at an offset of negative 3 from a register.
 - `set_flag_and_dispatch_event_2`: Sets a byte in a global variable to one, pushes a pointer from an offset of twelve in a5 onto the stack, and calls process_event_handler_sequence.
 - `set_global_byte_3`: Sets a byte at a global address to 1, pushes a pointer from offset 12 of a structure onto the stack, calls another routine, and returns.
 - `push_and_branch_3`: Pushes a longword from offset 12 of the structure in a5 onto the stack, calls another routine, and then returns.
 - `dispatch_and_copy_data`: Sets a byte at a global address to 1, calls a subroutine, and then performs several operations including copying strings, comparing buffers, processing a structure with callbacks, processing a linked list, and copying four 40-byte blocks from various offsets of a4 to different destinations using loops.
+- `dispatch_with_copy`: Dispatches a routine based on a value in d2 after subtracting 65, with bounds checking against 21.
 - `link_and_branch_5`: Pushes a4 to the stack, loads a new address into a4 from a table, links a5, and performs a branch.
 - `shift_string_left`: Pushes a4 to the stack, sets up a frame, checks if a byte at offset 0 of a structure pointed to by a3 is 32, and if so, enters a loop that shifts bytes left within a buffer by copying from a source structure to a destination structure, then pops a4 and jumps to a routine.
 - `index_and_branch_table`: Loads a byte from offset 17 of a structure into d2, stores it on the stack, and performs a relative branch.
@@ -402,6 +452,7 @@
 - `compare_and_branch_value`: Loads a byte from offset 28 of a structure pointed to by a value at offset 12 of a5, compares it to 100, and if it is not below that value, stores 22 at offset -2 of the structure in a5 and branches to another routine.
 - `store_constant_23`: Stores the constant 23 as a 16-bit word at offset minus 2 of the structure in a6 and returns.
 - `increment_byte_from_structure`: Loads a byte from offset 17 of a structure pointed to by a pointer at offset 12 of the structure in a6, adds 5 to it, and stores the result as a 16-bit word at offset minus 2 of the structure in a6 and returns.
+- `empty_stub_48`: Empty routine: returns to the caller immediately without doing anything.
 - `dispatch_jump_table_alt_2`: Compares a 16-bit value in d2 to 25, uses it to index into a table of words to find an address, calls that address, and then moves a word from offset -2 of a structure in a5 into d0 before branching.
 - `dispatch_indirect_jump_4_alt`: Unlocks a5, pops two values from the stack into a4 and a0, adjusts the stack pointer by 4, and jumps to the address in a0.
 - `process_conditional_branch`: Calls a routine, stores the result on the stack, and then either branches to a specific location or performs an indirect jump based on a byte check in a structure.
@@ -413,6 +464,7 @@
 - `store_constant_three`: Stores the constant 3 as a 16-bit word at offset minus 4 of the structure in a6 and returns.
 - `write_constant_four`: Stores the word value 4 at offset -4 of the structure pointed to by a5 and returns.
 - `decrement_value_by_twenty_three`: Subtracts 23 from a 16-bit word at offset -2 of the structure in a5 and stores the result at offset -4 of that structure.
+- `empty_stub_49`: Empty routine: returns to the caller immediately without doing anything.
 - `dispatch_jump_table_decrement`: Subtracts 1 from a 16-bit value in d2, compares it to 29, uses it to index into a table of words to find an address, calls that address, and then moves a word from offset -4 of a structure in a5 into d0 before branching.
 - `dispatch_indirect_jump_via_stack_4`: Unlocks a semaphore, pops two longwords from the stack into registers, increments the stack pointer by four, and performs an indirect jump to the address stored in the second popped longword.
 - `update_character_attribute`: Reads a value from a structure, uses it as an index into a table to retrieve data, and calls several routines to modify character attributes and statistics.
@@ -453,6 +505,7 @@
 - `update_indexed_table_entry_2`: Calculates an index by masking a 16-bit word at offset -28 of the structure in a5, shifting it left by 2, and adding it to a base address from offset 12; it then stores a 32-bit word from offset -8 into that calculated location.
 - `update_pointer_from_table_4`: Checks if a value at offset 376 of a structure pointed to by a value at offset 12 of a5 is non-zero, and if a second value at offset 380 is non-zero, stores a word from offset -8 of a5 into offset 380 of that structure.
 - `store_word_to_offset`: Stores a 32-bit word from offset -8 of the structure in a5 into a location at offset 376 of another structure pointed to by a5 plus 12.
+- `empty_stub_50`: Empty routine: returns to the caller immediately without doing anything.
 - `dispatch_and_update_state`: Dispatches a function from a table based on a value in register d2, then updates several fields in a structure pointed to by a6, including performing a lookup in a table using a calculated offset and updating a value at offset 384 or 388 depending on a byte comparison.
 - `update_character_stats_and_attributes`: Iterates through a loop to increment a value in a structure by adding values from a table, then executes a second loop to copy bytes and words from one part of a structure to another.
 - `modify_structure_value`: Checks a byte at offset negative 9 of a structure in a5; if non-zero, it clears a 16-bit word at offset negative 14 of the structure.
@@ -475,6 +528,7 @@
 - `decrement_offset_minus_2_by_16`: Subtracts 16 from the 16-bit word at offset minus 4 of the structure in a5 and stores the result at offset minus 2 of that same structure.
 - `decrement_offset_minus_2_by_17`: Subtracts 17 from the 16-bit word at offset minus 4 of the structure in a5 and stores the result at offset minus 2 of that same structure.
 - `write_e_to_offset_minus_2`: Writes the value 14 to offset minus 2 of the structure in a5 and returns.
+- `empty_stub_51`: Empty routine: returns to the caller immediately without doing anything.
 - `execute_jump_table_entry_variant`: Decrements a value in d2, checks if it is less than or equal to 29, and if so, performs an indirect jump using a table entry at an offset determined by d2 multiplied by two; otherwise it sets d2 to negative one and performs the jump using that value.
 - `dispatch_indirect_jump_16`: Releases a semaphore, pops two pointers from the stack into registers, and performs an indirect jump to the second pointer.
 - `call_and_jump_table`: Calls a routine with a pointer from a5, stores the result in a local variable, and performs an indirect jump based on that result.
@@ -564,17 +618,19 @@
 - `select_maximum_value`: Uses a table to select a word based on the value in d4, calls another routine with that word, and then compares words at offsets -2 and -4 of a5 to store the larger one at offset -8 of a5.
 - `copy_offset_word`: Copies a 16-bit word from offset minus four of the address in a5 to offset minus eight of the address in a5 and returns.
 - `store_constant_word`: Stores the constant value twelve into a 16-bit word at offset minus eight from the address in a5 and returns.
+- `empty_stub_52`: Empty routine: returns to the caller immediately without doing anything.
 - `execute_table_function`: Uses a value in d4 to index into a table and calls a routine from that table, then checks a global byte and a value in a structure to potentially store 6 in a stack variable before calling another routine.
 - `pop_and_jump_one`: Pops two longwords from the stack into a4 and a0, increments the stack pointer by 2, and jumps to the address in a0.
 - `dispatch_indexed_routine`: Saves a4 to the stack, sets a global byte to 1, reads a byte from a global variable, and if that byte is 6 or less, calls a routine from a table using an index derived from that byte; otherwise, it calls a routine using a value from the table at a shifted index.
 - `call_initialize_routine`: Pushes the byte value one onto the stack and calls initialize_and_populate_data_tables.
 - `handle_nested_data`: Checks a global variable, calls another routine, and if a value at offset 460 of a structure in a3 is non-zero, pushes three values to the stack and calls another routine.
-- `update_and_display_status`: Pushes two bytes from memory pointed to by d5 into the stack, calls update_and_format_string_data, pushes three values to the stack, calls copy_and_dispatch_handlers_2, pushes a pointer from d5 to the stack, calls update_entity_status_and_attributes, and calls format_and_display_status_data.
-- `populate_and_dispatch_data`: Calls a routine, pushes three values to the stack, pushes a pointer to the stack, calls populate_nested_data_tables, calls dispatch_structure_data_and_call, pushes a pointer from a global variable to the stack, calls update_entity_status_and_attributes, and calls format_and_display_status_data.
-- `process_and_format_event`: Calls a routine, checks a word at offset 656 of a structure pointed to by a global variable, calls process_event_data if that word is zero, pushes a pointer from a global variable to the stack, calls update_entity_status_and_attributes, calls format_and_display_status_data, and clears a byte in a global variable.
-- `check_and_process_event`: Compares a byte from a global variable to nine, and if not equal, checks if a word at offset 656 of a structure pointed to by a global variable is zero before calling process_event_data.
-- `dispatch_indexed_structure`: Calls populate_nested_data_tables, pushes three values to the stack, calls dispatch_structure_data_and_call, pushes a pointer from d5 to the stack, calls update_entity_status_and_attributes, and then uses d2 to index into a table of routines to call another routine.
-- `format_and_display_status_data`: Copies a string from a global buffer to a local stack area, then converts several numeric values from a structure into strings and calls a routine to display them.
+- `refresh_status_and_character_display`: Pushes two bytes from memory pointed to by d5 into the stack, calls update_and_format_string_data, pushes three values to the stack, calls copy_and_dispatch_handlers_2, pushes a pointer from d5 to the stack, calls update_entity_status_and_attributes, and calls format_and_display_character_stats.
+- `populate_and_dispatch_data`: Calls a routine, pushes three values to the stack, pushes a pointer to the stack, calls process_nested_data_loops, calls dispatch_structure_data_and_call, pushes a pointer from a global variable to the stack, calls update_entity_status_and_attributes, and calls format_and_display_character_stats.
+- `process_and_format_event`: Calls a routine, checks a word at offset 656 of a structure pointed to by a global variable, calls dispatch_indexed_data if that word is zero, pushes a pointer from a global variable to the stack, calls update_entity_status_and_attributes, calls format_and_display_character_stats, and clears a byte in a global variable.
+- `check_and_process_event`: Compares a byte from a global variable to nine, and if not equal, checks if a word at offset 656 of a structure pointed to by a global variable is zero before calling dispatch_indexed_data.
+- `dispatch_nested_loops_and_entities`: Runs the nested data loop routine, then calls the string buffer expansion routine with a fixed length of 60 and an offset derived from a 16-bit value in a4 plus 191, and finally passes a global variable to the entity list processing routine.
+- `return_immediately`: Returns immediately without performing any operations, using a table lookup for dispatch but falling through to return directly.
+- `format_and_display_character_stats`: Copies a string from a table into a local buffer, then converts several numeric values from a structure into strings and calls a routine to display them.
 - `call_subroutine_with_offset_parameters`: Calls a routine, then retrieves two 16-bit values from a global structure, adds 3 to each, and passes these two values along with the constant 255 to another routine.
 - `evaluate_scaled_byte`: Loads a pointer from a structure, checks a longword at offset 520 of that pointer, and if non-zero, fetches a byte from a table at offset 14 of a global variable using a value from offset 72 of the pointer multiplied by 18, then sets d0 to 1 and branches if the fetched byte is greater than 1.
 - `branch_to_jump_table_2`: Performs a short relative branch to a location that executes an indirect jump through a table.
@@ -596,7 +652,6 @@
 - `load_byte_and_branch_2`: Loads a byte from offset -5 of a structure into d0 and performs a short branch to another location.
 - `pop_and_jump_two_3`: Unlinks a5, pops two longwords from the stack into a4 and a0, increments the stack pointer by 2, and jumps to the address in a0.
 - `process_command_string`: Copies a string from a source buffer into a structure, updates several global pointers and status bytes, and then performs a series of conditional checks on a character to either call a jump table or execute a sequence of subroutines that process input and update entity attributes.
-- `process_input_string`: Copies up to 40 bytes from a source buffer to a destination buffer within a structure, then calls another routine to process the input.
 - `update_pointer_from_offset`: Loads a pointer from an offset of 8 bytes below a5, updates that pointer with a value from offset 302 of the pointed-to structure, and if the result is zero, loads a new value from a global variable into that same location.
 - `load_list_pointer`: Checks two global variables; if both are non-zero, it copies a 32-bit value from a third global variable to offset minus 8 of a5 and then branches to another routine.
 - `load_pointer_from_global`: Copies a 32-bit value from a global variable into a location 8 bytes below a5 and then branches to another routine.
@@ -604,9 +659,6 @@
 - `branch_to_offset_46`: Performs a short branch to a location 46 bytes ahead of the current instruction.
 - `loop_pointer_update`: Checks a value at offset 302 of a structure pointed to by a location 8 bytes below a5; if the value is not zero, it updates that pointer with the value at that offset and loops back to the start of this routine, otherwise it branches to another routine.
 - `empty_stub_35`: Empty routine: returns to the caller immediately without doing anything.
-- `call_indexed_routine`: Subtracts 72 from d2, and if d2 is 8 or greater, shifts it left by 1, fetches a word from a table at offset 52 of a global variable, and calls the routine at that address.
-- `update_pointer_conditionally`: Checks bytes at offsets -1 and 18 of a structure, and if certain conditions are met, clears a longword at offset -8 and stores that value into a location pointed to by a value at offset 12 of the structure.
-- `clear_and_jump_via_offset`: Clears a byte in a global variable, unlinks a5, pops two longwords from the stack into a4 and a0, sets a0 to the address at offset 14 from the stack pointer, and jumps to the address in a0.
 - `execute_multiple_calls_2`: Calls four different routines using pointers from a structure, stores the results in stack offsets, and performs arithmetic on the results to determine subsequent stack values.
 - `validate_range_and_store`: Compares several 16-bit values at offsets -12, -8, -10, -6, -16, and -14 of a5, performing arithmetic on the value at offset -14, and stores 1 or 0 at offset -3 of a5 based on the results.
 - `clear_byte_at_offset_minus_3`: Sets a byte at offset 3 bytes below a5 to zero and returns.
@@ -624,6 +676,7 @@
 - `clear_byte_at_offset_minus_three`: Clears a byte at offset minus 3 of the structure in a6 and returns.
 - `evaluate_threshold_conditions`: Compares a 16-bit value at offset 10 with a value at offset 6, performs multiplication and division on a value at offset 14, and calls a routine to set a byte at offset minus 3 of the structure in a6 to zero if conditions are met.
 - `clear_byte_at_offset_minus_three_alt`: Sets a byte at offset minus 3 of the structure in a6 to zero and returns.
+- `empty_stub_53`: Empty routine: returns to the caller immediately without doing anything.
 - `execute_table_function_2`: Uses d2 to index into a table of pointers, calls a routine from that table, and then conditionally increments a 16-bit value at offset -2 of a structure or clears it if it exceeds 7.
 - `load_word_and_branch_2`: Loads a word from offset -2 of a structure into d0 and performs a short branch to another location.
 - `pop_and_jump_eight_alt`: Unlinks a5, pops two longwords from the stack into a4 and a0, increments the stack pointer by 8, and jumps to the address in a0.
@@ -665,7 +718,7 @@
 - `write_word_17`: Writes the word value 17 to offset -8 of a structure in a5 and returns.
 - `write_word_16_alt`: Writes the word value 16 to offset -8 of a structure in a5 and returns.
 - `write_word_15`: Writes the word value 15 to offset -8 of a structure in a5 and returns.
-- `update_character_stat_display`: Reads various numeric values from a structure, converts them to strings using a formatting routine, and updates a display buffer by calling a text rendering routine with different parameters and scaling factors.
+- `format_and_display_stat_string`: Retrieves a value from a structure, converts it to a string using various numeric formatting parameters, and calls routines to display or process the resulting text.
 - `test_and_set_byte_4`: Checks a byte at offset 12 of a structure in a5; if the byte is zero, it returns, otherwise it sets a 16-bit value at offset 14 of the structure to 13 and branches to another routine.
 - `format_and_copy_string_data`: Sets two 16-bit values in a structure, calls another routine to perform string formatting, and then conditionally copies a string from a buffer to a local area using a loop if specific bytes in a global table match certain criteria.
 - `validate_table_entry_pointer`: Calls a routine to retrieve a pointer from a global structure, then calls another routine with a stack-allocated structure containing a constant value of 9 and a pointer to the retrieved data.
@@ -710,7 +763,7 @@
 - `push_pointer_and_call_routine`: Pushes a 32-bit value from an offset of minus 56 in a5 onto the stack, calls another routine, sets two bytes at offsets minus 47 and minus 46 of the structure in a5 to 1, and returns.
 - `dispatch_event_pointer`: Calls normalize_and_dispatch_event with a pointer from a5.
 - `check_byte_and_dispatch_event`: Loads a pointer from an offset of minus 56 in a5 into a3, tests a byte at offset 58 of that pointer, and if the byte is zero, pushes a 16-bit constant to the stack, pushes a 32-bit value from an offset of 804 in a4 onto the stack, calls another routine, sets a byte at offset minus 1 of the structure in a5 to 32, and branches to another location.
-- `update_status_on_condition`: Calls check_status_byte, checks two bytes at offsets 69 and 70 of a pointer from a5, calls process_event_and_update_status if conditions are met, and conditionally clears a byte at offset 12 of a5 or sets a byte at offset -46 of a5.
+- `conditionally_processes_event_result`: Calls a byte comparison routine on a long from a frame slot and, if it returns nonzero or a byte at offset 69 is nonzero and the byte at offset 70 is below 128, calls the event result processor, clears a byte through a pointer unless a global variable equals 5, and sets a frame byte to 1 when that pointed byte is zero.
 - `dispatch_status_check`: Pushes a longword from offset negative 56 of a structure in a5 onto the stack, calls another routine, moves the byte from d0 to d2, and if d2 is zero, pushes the same longword onto the stack again and calls a different routine; otherwise it branches to another location.
 - `set_status_bytes_2`: Stores the value 32 at offset -1 of a5 and the value 1 at offset -46 of a5.
 - `process_entity_data_and_dispatch`: Validates a status check and, if successful, copies entity data and strings into a local buffer, then calls a handler to dispatch a data structure and scaled parameters.
@@ -723,20 +776,23 @@
 - `dispatch_jump_table_entry_5`: Calculates an index from a value in d2, uses it to fetch a function pointer from a table, and calls that function.
 - `dispatch_two_pointers_duplicate`: Unlocks register a5, loads two pointers from the stack into a4 and a0, adjusts the stack pointer by 4, and jumps to the address in a0.
 - `execute_masked_table_call`: Pushes a value and a constant onto the stack, calls a routine, masks the result to an 8-bit value, and uses that value to index into a table to perform an indirect call.
-- `call_conditional_member`: Sets a global variable to 1, pushes several values onto the stack including a pointer from a5, and calls another routine using a value retrieved from a structure member at offset 70 of a pointer at offset 14 of a5.
+- `sets_global_flag_and_dispatches`: Sets a global variable to 1, pushes several values onto the stack including a pointer from a5, and calls another routine using a value retrieved from a structure member at offset 70 of a pointer at offset 14 of a5.
+- `empty_stub_54`: Empty routine: returns to the caller immediately without doing anything.
 - `call_indexed_table`: Compares a word in d2 against 9, uses the result to index into a table at a specific offset to call a routine, then pops two pointers from the stack and jumps to the second one.
 - `normalize_and_dispatch_event`: Calculates a value by subtracting a byte from a table from a byte in a structure, stores the result at offset -1 of that structure, and then checks specific status bytes at offsets 56 and 58 of the structure to decide whether to call another routine.
 - `clear_and_call_routine_2`: Clears a byte at offset 58 of a structure pointed to by a5, then if a byte at offset -1 of a5 is not zero, it pushes a pointer from a5 onto the stack, clears a byte on the stack, and calls another routine.
 - `update_event_state_and_dispatch`: Calculates a value by adding a byte from a table to a byte from a structure, then updates a status field in the structure based on whether this sum exceeds two.
 - `update_status_from_table`: Calculates an index by masking and shifting a word from offset -6 of a5, checks a long word at that index within a table pointed to by offset -10 of a5, and if non-zero, writes the word 2 to offset -4 of a5.
 - `check_table_flag`: Checks if a long word at offset 444 of a table pointed to by offset -10 of a5 is non-zero, and if so, writes the word 2 to offset -4 of a5.
+- `empty_stub_55`: Empty routine: returns to the caller immediately without doing anything.
 - `process_event_action_logic`: Dispatches a function from a table based on a value in d2, then performs a series of conditional checks on structure members to update state variables at offsets -4 and -6 of the structure in a5.
 - `execute_masked_table`: Writes the byte 1 to offset 58 of a structure pointed to by offset 12 of a5, and if the byte at offset -1 of a5 is non-zero, calls another routine.
 - `dispatch_parameter_offset_365`: Pushes the word 11 onto the stack and calls another routine with the address at offset 869 of a4.
-- `copy_and_dispatch_entity_data`: Calls another routine to validate entity data, copies up to 80 bytes from a source at offset 881 of a4 to a destination at offset -90 of a4, calls another routine to copy a string from a table into a destination at offset -90 of a4, and finally calls another routine with the address at offset -90 of a4.
+- `copies_string_and_dispatches_entries`: Calls another routine to validate entity data, copies up to 80 bytes from a source at offset 881 of a4 to a destination at offset -90 of a4, calls another routine to copy a string from a table into a destination at offset -90 of a4, and finally calls another routine with the address at offset -90 of a4.
 - `dispatch_conditional_parameter`: If a global variable is not 5 and a byte at offset 378 of a table pointed to by offset -10 of a5 is zero, calls another routine with the address at offset 896 of a4.
 - `dispatch_parameter_offset_395`: Pushes the word 19 onto the stack and calls another routine with the address at offset 917 of a4.
 - `dispatch_parameter_offset_3a9`: Pushes the word 21 onto the stack and calls another routine with the address at offset 937 of a4.
+- `empty_stub_56`: Empty routine: returns to the caller immediately without doing anything.
 - `call_indexed_table_small`: Compares a word in d2 against 5, uses the result to index into a table at a specific offset to call a routine, then pops two pointers from the stack and jumps to the second one.
 - `process_event_and_update_status`: Calls a routine using a pointer from an offset of a structure, then checks the return value; if non-zero, it updates a global pointer with the structure's address and calls another routine with two arguments pushed onto the stack.
 - `process_event_status_and_dispatch`: Checks two bytes at offsets 69 and 70 of a structure pointed to by a value at offset 16 of a5; if the first byte is positive and the second is less than 128, it sets a global variable to 1, pushes the first byte and the value 127 onto the stack, and calls another routine.
@@ -756,6 +812,7 @@
 - `empty_stub_36`: Empty routine: returns to the caller immediately without doing anything.
 - `copy_table_pointer`: Loads a pointer from a table, checks the value at offset 366 of that pointer, and if it is not zero, copies that value to offset minus 4 of the structure in a5.
 - `dispatch_conditional_handler_2_2`: Stores a value from a global variable into offset -4 of a5, otherwise it performs a series of operations including a call to a routine from a table based on a modified d2 value and a jump to a location in a0.
+- `dispatch_and_store_value`: Uses a table lookup to dispatch a routine based on a value in d2 after subtracting 72, with bounds checking against 8.
 - `iterate_and_accumulate_table_values`: Iterates through a loop up to four times, using a byte from the stack to index into a table and a secondary table to fetch values.
 - `dispatch_indirect_jump_18`: Releases a semaphore, pops two pointers from the stack into registers, and performs an indirect jump to the second pointer.
 - `dispatch_table_indexed_call`: Loads a pointer from a table using a value from a stack offset scaled by two, then calls the resulting address.
@@ -800,7 +857,7 @@
 - `dispatch_jump_table_entry_with_two`: Unlocks a5, pops two pointers from the stack into a4 and a0, increments the stack pointer by 6, and jumps to the address in a0.
 - `compare_and_branch_3`: Loads a value from a global variable into d2, compares it with a word at offset 12 of a structure in a5, and branches if they are not equal.
 - `process_and_copy_data_2`: Copies 40 bytes from a source to a destination, calls three different routines with various parameters, and then enters a loop that copies words from a table to another table based on a counter in a structure before performing an indirect jump.
-- `populate_and_clear_table`: Calls three routines, calls a fourth routine with a pointer and a constant, calls a fifth routine, and calls a sixth routine; it then clears two bytes at offset minus two and minus one of a structure pointed to by a4 before returning.
+- `initialize_and_populate_stack`: Calls three routines, then calls another routine with a pointer to offset 44 of a structure pointed to by a global variable and a constant 32.
 - `transfer_and_branch`: Pushes the contents of a4 onto the stack, loads a constant into a4 from a nearby memory location, and branches to another routine.
 - `copy_string_and_format_output`: Copies a string from one buffer to another using a loop, then performs a series of calls to convert numbers to strings and format text using various parameters and offsets from a structure.
 - `prepare_stack_and_jump`: Saves register a4 to the stack, loads a constant into a4, links a5, and branches to another routine.
@@ -860,7 +917,7 @@
 - `dispatch_indirect_jump_38`: Pops a value from the stack, unlocks a5, and performs an indirect jump to an address found in a0 after restoring a4 and a0 from the stack.
 - `copy_string_and_dispatch_event`: Copies a string of a specified length from a source table to a destination buffer within a structure, calls another routine, and then conditionally performs a series of data transfers and calls to other routines based on a byte at offset 12 of the structure.
 - `process_command_parameters`: Calculates an offset into a table based on a value from a structure, calls a routine to fetch data, and then performs several data transfers and calls to update state using parameters from a structure in a5.
-- `dispatch_and_clear_fields`: Calls a library routine with a constant and two pointers from a5, performs an indirect jump, and clears four 32-bit fields at specific offsets within a structure pointed to by a3.
+- `initialize_structure_fields_4`: Calls a library vector with a constant of 426 and two frame values, stores the returned 16-bit result at offset -24 of the a5 frame, then calls another routine through an offset and clears four 32-bit fields in the structure pointed to by offset 16 of a5.
 - `execute_command_and_update_state`: Dispatches a command from a jump table based on a value in d2, then performs a series of data transfers and calls to update various structure members and buffers.
 - `update_structure_and_execute_commands`: Copies a block of 17 words from one structure to another, then performs a series of conditional calls to other routines using parameters retrieved from a structure, including a loop that copies data and a final conditional update to a structure field if a specific value is met.
 - `update_structure_and_copy_data`: Calls another routine to obtain a value, stores it in a structure at offset 6, and updates a pointer in that structure.
@@ -998,6 +1055,7 @@
 - `execute_conditional_jump_4`: Loads a byte from a structure, checks if it is non-zero, and if two other bytes from different pointers are also non-zero, it pushes two values onto the stack and calls a routine via a masked pointer.
 - `update_fixed_point_structure`: Calls another routine, stores the result at offset -6 of a structure in a6, calculates a new value at offset -4 of the structure using a multiplication and addition, calls another routine, and then performs conditional checks on a global variable and a value from the structure before jumping to a function pointer at offset 8 of the structure.
 - `dispatch_via_structure_word`: Loads a word from a structure in a5 into d2 and branches to a location that performs an indirect jump using a table entry indexed by d2.
+- `empty_stub_57`: Empty routine: returns to the caller immediately without doing anything.
 - `dispatch_table_jump_extended`: Uses a value in d2 to index into a table at a relative offset, calls the resulting address, and then pops two values from the stack into a4 and a0 before jumping to an address after adjusting the stack pointer by 6.
 - `validate_and_copy_data`: Copies bytes from a source table to a destination table, then enters a loop that checks if a byte at offset -5 is non-zero and validates two values against a table and two other values using a pointer from offset 20 of a structure.
 - `test_and_load_pointer_2`: Tests a byte at offset -5 of a structure; if it is not zero, it loads a pointer from offset -4 of the structure into a3, loads a longword from that pointer into d0, and performs a relative branch.
@@ -1015,6 +1073,7 @@
 - `increment_structure_offset_minus_two_one`: Adds 1 to a 16-bit value at offset -2 of a structure in a5 and returns.
 - `decrement_structure_offset_minus_two`: Subtracts 1 from a 16-bit value at offset -2 of a structure in a5 and returns.
 - `decrement_structure_offset_minus_two_two`: Subtracts 2 from a 16-bit value at offset -2 of a structure in a5 and returns.
+- `empty_stub_58`: Empty routine: returns to the caller immediately without doing anything.
 - `evaluate_range_condition`: Calls a routine from a table based on a value in d2, then calls another routine with a byte from offset 411 of a structure in a3, a byte from offset 12 of a5, and a byte from offset -2 of a5; if a global word is non-negative and a sum of three values is less than a value at offset 12 of a5, it sets a byte at offset -3 of a5 to 1.
 - `dispatch_with_stack_adjustment`: Unlinks a5, pops two values from the stack into a4 and a0, adjusts the stack pointer by 12, and jumps to the address in a0.
 - `execute_conditional_handler_2`: Sets a byte in a global variable to 1, calls a routine via a pointer, stores the returned byte in a global variable, and if that byte is 1, clears the previously set global variable and branches; otherwise it continues to another branch.
@@ -1022,6 +1081,7 @@
 - `index_and_call_routine`: Checks two bytes at offsets 259 and 95 of a structure in a3, and if both are non-zero, calculates a new value, stores it at offset -2 of a structure in a5, and calls a routine using an index from a global table.
 - `decrement_structure_offset_twelve`: Subtracts 1 from a 16-bit value at offset 12 of a structure in a5 and returns.
 - `increment_word_at_offset`: Increments a 16-bit word stored at offset 12 of the structure pointed to by a5 and returns.
+- `empty_stub_59`: Empty routine: returns to the caller immediately without doing anything.
 - `dispatch_and_update_globals`: Uses a value in d4 to index into a table and calls a routine, then updates a global byte by adding values from a structure in a5 and a sub-structure, calls another routine with a pointer from a5, and performs an indirect jump.
 - `clear_and_branch_2`: Clears a byte in a global variable, moves that byte into d0, and then performs a relative branch.
 - `dispatch_with_stack_adjustment_2`: Unlinks a5, pops two values from the stack into a4 and a0, adjusts the stack pointer by 8, and jumps to the address in a0.
@@ -1070,6 +1130,7 @@
 - `store_value_twenty_four`: Stores the word value 24 at offset negative 16 of the structure pointed to by a5 and returns.
 - `call_indexed_routine_5`: Compares d2 to 6, and if d2 is greater than 6, sets d2 to 65535, then calls a routine from a table using d2 as an index multiplied by 2.
 - `call_table_with_stack_setup`: Subtracts three from d2, compares it to two, and if it is not less than or equal to two, it uses a modified d2 to call a routine from a table, then pushes a pointer to a5 and calls another routine before returning.
+- `empty_stub_60`: Empty routine: returns to the caller immediately without doing anything.
 - `call_table_via_offset`: Checks if d2 is not below zero, calculates an offset using d2, calls a routine from a table, and then updates a pointer in a structure.
 - `load_byte_and_branch`: Loads a byte from offset 12 of a structure in a5 into d2 and performs a branch.
 - `update_structure_and_calculate_offset`: Checks a byte via a pointer and, if non-zero, updates two 16-bit values in a local structure based on bounds checks and a series of null-byte tests in a secondary structure.
@@ -1078,10 +1139,12 @@
 - `process_structure_data_loop`: Iterates through a series of bytes from a table using an index in a structure, performing conditional calls to another routine based on the values retrieved.
 - `process_structure_chain_5`: Clears a byte at offset 424 of a structure pointed to by a value at offset 14 of a5, copies a word from offset -14 of a5 to offset 25 of that structure, and if that byte is not less than 20, calls another routine with a pointer from offset -24 of a5, otherwise it calls another routine with several parameters including a pointer from offset 14 of a5.
 - `call_evaluate_chain`: Pushes a pointer from offset 14 of a5, the word 62, and a long zero onto the stack, then calls another routine.
+- `empty_stub_61`: Empty routine: returns to the caller immediately without doing anything.
 - `call_table_entry`: Compares d2 to 5, if d2 is not less than 5 it sets d2 to negative 1, then uses d2 to index into a table to call a routine, pops two values from the stack, adjusts the stack pointer by 6, and jumps to the address in a0.
 - `update_status_and_call_subroutine`: Copies a byte from offset 16 of a structure into a memory location pointed to by a byte at offset 2474, pushes offset 18 of the structure onto the stack to call another routine, and then either branches to a different location or moves a byte from offset 14 of the structure into a register.
 - `clear_global_long`: Clears the long value at the global variable address and returns.
 - `shift_global_long`: Loads the long value from a global variable, masks it to 16 bits, shifts it right by 1 bit, and stores the result back into the global variable.
+- `empty_stub_62`: Empty routine: returns to the caller immediately without doing anything.
 - `call_string_routine`: Loads a table address into a register, compares a value in a register to one, and if the value is greater than one, calculates an offset to call a routine from the table; otherwise it calls a routine using a value shifted left by one.
 - `format_and_display_string_data`: Checks a global variable and a flag in a structure to determine if a string should be copied from one buffer to another.
 - `copy_string_and_call_handler_2`: Copies up to 80 bytes from a source string at an offset of 114 from a structure in a4 to a destination buffer at an offset of -82 from a5, then calls a routine and uses the result to index into a table for a subsequent call.
@@ -1089,6 +1152,7 @@
 - `call_copy_string_limit_149`: Pushes a limit of 9 and a pointer to an offset of 149 from a structure in a4 onto the stack, then calls another routine.
 - `call_copy_string_limit_159`: Pushes a limit of 16 and a pointer to an offset of 159 from a structure in a4 onto the stack, then calls another routine.
 - `call_copy_string_limit_176`: Pushes a limit of 9 and a pointer to an offset of 176 from a structure in a4 onto the stack, then calls another routine.
+- `empty_stub_63`: Empty routine: returns to the caller immediately without doing anything.
 - `dispatch_event_and_update_buffer`: Selects and calls a routine from a table based on a value in a register, then performs a series of conditional checks on a structure to execute specific subroutines, copy memory blocks, and update a local buffer.
 - `process_structure_and_branch`: Pushes a pointer from offset 18 of a structure in a5 onto the stack, calls two routines, and if a byte at offset 408 of the structure pointed to by offset 18 of a5 is zero and a byte at offset 407 of that structure is not 10, calls another routine; otherwise, it calls a routine and then performs an indirect jump using a pointer from the stack.
 - `execute_indirect_calls_2`: Calls two separate routines and then performs an indirect jump using a pointer retrieved from the stack.
@@ -1129,8 +1193,8 @@
 - `dispatch_table_entry_10`: Sets a word to 1 at offset negative 36 of the structure in a5, loads a byte from offset negative 9 of a5 into d2, and calls a routine from a table using d2 as an index if the value is between 0 and 34 inclusive.
 - `set_constant_and_call`: Stores the byte 87 at offset minus 37 of a structure in a5, calls another routine, then stores the byte 6 at offset minus 20 of the structure in a5 before returning.
 - `set_short_value`: Stores the value 2 at offset -20 of the structure in a5, then returns.
-- `copy_string_and_buffers`: Sets a 16-bit value to 3 at offset -20 of a structure in a5, clears a byte at offset -29 of a5, calls copy_string_offset with a pointer from a5, and then calls copy_multiple_buffers using a pointer from a4.
-- `copy_string_and_buffers_variant`: Sets a 16-bit value to 3 at offset -20 of a5, sets a byte to 1 at offset -29 of a5, calls copy_string_offset with a pointer from a5, and then calls copy_multiple_buffers using a pointer from a4 offset 5.
+- `set_mode_and_copy_string`: Stores the word value 3 at offset -20 from a5 and the byte 0 at offset -29 from a5, copies a string from address a fixed address into the buffer at a5 minus 206, then calls another routine and returns.
+- `set_flag_and_copy_string_2`: Stores the word value 3 at offset -20 from a5 and the byte 1 at offset -29 from a5, copies a string from address a fixed address into the buffer at a5 minus 206, then calls another routine and returns.
 - `clamp_structure_values`: If the byte at offset 324 of a3 is 2, it sets that byte to 1 and then clamps the byte at offset 322 to a maximum of 36 and the byte at offset 321 to a maximum of 11; otherwise, it sets the byte at offset 324 to 2.
 - `dispatch_structure_data`: Sets a byte to 2 at offset 324 of a3 and calls another routine.
 - `execute_jump_table_entry_4`: Subtracts 49 from d2, checks if the result is less than or equal to 34, and if so, calls a routine from a table using d2 as an index; otherwise, it calls a routine using a value derived from d2 being set to negative one.
@@ -1155,11 +1219,12 @@
 - `dispatch_via_table_4`: Compares d2 against 83, uses d2 to index into a table of pointers to call a routine, and then calls validate_and_dispatch_structure_data_2.
 - `execute_masked_calls`: Performs two separate calls to routines from a table using values derived from a structure in a3 and a word at offset negative 44 of a5, stores the first result in offset negative 32 of a5, stores the second result shifted right by 4 in offset negative 34 of a5, and then calls a routine from a table using a byte from offset negative 9 of a5 as an index.
 - `increment_and_mask_word`: If the byte at offset negative 29 of a5 is not 0, it increments the word at offset negative 34 of a5, masks it with 15, and stores the result back at offset negative 34 of a5.
-- `increment_and_store_byte`: Increments a word at offset negative 32 of the structure in a5, masks the result, decrements a word at offset negative 28 of the structure in a5, and stores a byte calculated from the new value and a value at offset negative 34 into a table at offset 326 plus an offset derived from the structure in a3.
+- `advance_nibble_counter_and_store`: Increments a global word counter and masks it to its low four bits, then writes a byte combining that counter with a global word shifted left by four into a table in the structure at a3, indexed by a global word minus one.
 - `call_masked_routine`: If the byte at offset negative 29 of a5 is 0, it calls a routine from a table using a decremented word from offset negative 34 of a5 as an index and stores the result in offset negative 32 of a5; otherwise, it uses a decremented word from offset negative 34 of a5 to call a routine and stores the result in offset negative 34 of a5.
-- `mask_jump_and_store_byte`: Calls mask_and_jump with a byte from a decremented word at offset negative 32 of the structure in a5, updates that word with the returned byte, and stores a byte calculated from the new value and a value at offset negative 34 into a table at offset 326 plus an offset derived from the structure in a3.
+- `compute_nibble_and_store_entry`: Calls a routine that returns a byte in d0 and stores it as a global word counter, then writes a byte combining that counter with a global word shifted left by four into a table indexed by a global word minus one, using a stack-built base pointer.
 - `copy_data_to_structure`: Copies three 16-bit words from a source at offset 326 of a3 to a destination at offset -26 of a5, updates a value at offset -20 of a5 with the value from offset -36 of a5, and stores a byte of 32 at offset -9 of a5.
 - `copy_data_from_structure`: Copies three 16-bit words from a source at offset -26 of a5 to a destination at offset 326 of a3, updates a value at offset -20 of a5 with the value from offset -36 of a5, and stores a byte of 32 at offset -9 of a5.
+- `empty_stub_64`: Empty routine: returns to the caller immediately without doing anything.
 - `call_table_function_2`: Compares d2 to 80, and if d2 is greater than 80, sets d2 to 65535; then uses d2 to index into a table of pointers and calls the resulting address.
 - `dispatch_status_update`: Calculates an index from a byte at offset -9, calls a routine from a table, calls another routine, and then potentially updates a word at offset -14 and a byte at offset -9 based on a comparison with a global variable.
 - `call_with_two_word_parameters`: Pushes two 16-bit values of 65535 onto the stack, pushes a zero byte, calls another routine, and returns with the result in a3.
@@ -1168,6 +1233,8 @@
 - `call_with_word_and_byte_parameters_alt`: Pushes a 16-bit value of 65535, a zero word, and a zero byte onto the stack, calls another routine, and returns with the result in a3.
 - `call_with_word_and_byte_parameters_alt2`: Pushes the word 1, a zero word, and a zero byte onto the stack, calls another routine, and returns with the result in a3.
 - `call_with_mixed_parameters_alt`: Pushes a 16-bit value of 65535, the word 1, and a zero byte onto the stack, calls another routine, and returns with the result in a3.
+- `frag_move_clr_pea_bsr_movea_rts`: Short code fragment that copies a3 to the stack, then clears the stack, then copies 1 to the stack, then clears the stack, then pushes the address of the memory at a5 onto the stack, then calls update_grid_coordinates, then copies the top of the stack to a3, then returns.
+- `frag_move_clr_pea_bsr_movea_rts_2`: Short code fragment that copies a3 to the stack, then copies 1 to the stack (2 times in a row), then clears the stack, then pushes the address of the memory at a5 onto the stack, then calls update_grid_coordinates, then copies the top of the stack to a3, then returns.
 - `update_indices_and_status`: Calls a routine from a table using d2 as an index, calls another routine, and if a word at offset negative 20 of a5 is 0, it calls a routine to update indices using a pointer from a global variable and then sets a word at offset negative 20 of a5 to either 1 or 2 and a byte at offset negative 9 of a5 to 32 based on a byte at offset 322 of a3.
 - `update_status_values_2`: Stores the word 2 at offset -20 of a5 and the byte 32 at offset -9 of a5.
 - `dispatch_and_update_structure`: Selects and calls a routine from a table based on a value in d2, then performs a series of conditional updates to a structure in a5 by copying bytes from its stack-relative offsets into a destination structure in a3.
@@ -1219,7 +1286,8 @@
 - `call_copy_string_dc`: Pushes two values from a structure in a5 onto the stack, pushes the constant 5, calls a routine with a pointer from a4 plus 220, and returns.
 - `call_copy_string_e2`: Pushes two values from a structure in a5 onto the stack, pushes the constant 5, calls a routine with a pointer from a4 plus 226, and returns.
 - `dispatch_and_copy_string`: Calls a routine with a pointer from a4 plus 232, then uses a table to call another routine based on a value derived from d2, and finally jumps to a pointer from a0.
-- `process_conditional_commands`: Checks a word at an offset in a structure to execute various branches, including calling other routines to modify bytes in a structure, performing a loop to process a sequence of values, or jumping to an address from a table.
+- `dispatch_by_index`: Uses a table lookup to dispatch a routine based on a value in d2, with bounds checking against 21.
+- `dispatch_event_sequence_2`: Processes a sequence of events by checking a word at offset 12 of a structure in a5 and performing various actions including calling other routines, clearing bytes in a global structure, or executing a loop that calls two different routines while incrementing the value at offset 12.
 - `branch_to_offset_196`: Branches to an instruction at offset 196.
 - `branch_to_offset_33e`: Branches to an instruction at offset 33e.
 - `multiply_32bit_fixed_point_2`: The routine takes two 32-bit fixed-point values from registers and returns a 32-bit fixed-point product.
@@ -1290,7 +1358,7 @@
 - `mask_and_add_offset`: Links a5, masks the lower 4 bits of a word at offset 12 of a structure, and if the result is less than 10, adds 48 to that word before branching.
 - `increment_table_value_and_dispatch`: Adds 55 to a 16-bit value at offset 12 of a structure, pushes the new value to the stack, calls another routine, and then performs an indirect jump using a pointer from the stack.
 - `decrement_and_dispatch_4`: Compares a word at offset 8 of the structure in a5 to 4, branches if it is lower, otherwise decrements that word by 1, pushes 32 to the stack, calls another routine, and branches to another location.
-- `dispatch_scaled_indices`: Calls a routine four times with different scaled versions of a word at an offset of a5, calls clear_byte_at_index_and_reset_index, and then jumps to an address popped from the stack.
+- `run_four_then_indirect_call_2`: Calls one routine four times in a row, then clears a global variable and calls the function pointer stored at offset 4 of the structure in a5.
 - `empty_stub_14`: Empty routine: returns to the caller immediately without doing anything.
 - `call_add_head`: Moves a pointer from an offset of 8 in the stack to a0, moves a pointer from an offset of 4 in the stack to a1, moves a global pointer to a6, moves the stack pointer to an offset of 8 in the stack, increments the stack pointer by 8, and jumps to an offset of 240 from the address in a6.
 - `call_add_tail`: Moves a pointer from an offset of 8 in the stack to a0, moves a pointer from an offset of 4 in the stack to a1, moves a global pointer to a6, moves the stack pointer to an offset of 8 in the stack, increments the stack pointer by 8, and jumps to an offset of 246 from the address in a6.
@@ -1330,7 +1398,7 @@
 - `convert_shifted_value_left_1`: Fetches a 16-bit word from a table, shifts it left by 1 bit, and calls another routine to convert the resulting value to a string using several parameters pushed onto the stack.
 - `convert_shifted_value_left_2`: Fetches a 16-bit word from a table, shifts it left by 2 bits, and calls another routine to convert the resulting value to a string using several parameters pushed onto the stack.
 - `convert_shifted_value_left_3`: Fetches a 16-bit word from a table, shifts it left by 3 bits, and calls another routine to convert the resulting value to a string using several parameters pushed onto the stack.
-- `convert_table_value`: Fetches a 16-bit word from a table and calls another routine to convert that value to a string using several parameters pushed onto the stack.
+- `convert_value_to_string`: Fetches a word from offset 66 of a structure pointed to by a6, and calls a routine at a fixed address to convert that value into a string using parameters pushed onto the stack.
 - `process_string_from_table`: Selects a function from a table based on a value in d2, calls it, and then finds the length of the resulting string.
 - `process_entity_data_chain`: Stores a longword from a global variable into offset -4 of a structure in a5, clears a byte in a global variable, pushes several parameters onto the stack, calls load_address_and_branch, and then enters a loop that calls copy_and_validate_entity_data while traversing a linked list.
 - `pop_and_jump_13`: Unlocks the address register a5, loads two longwords from the stack into a4 and a0, and jumps to the address held in a0.
@@ -1349,6 +1417,7 @@
 - `shift_left_one`: Loads a word from offset 66 of a structure pointed to by a pointer at offset -4 of a5, shifts it left by 1 bit, and stores the result at offset -8 of a5.
 - `shift_left_two`: Loads a word from offset 66 of a structure pointed to by a pointer at offset -4 of a5, shifts it left by 2 bits, and stores the result at offset -8 of a5.
 - `shift_left_three`: Loads a word from offset 66 of a structure pointed to by a pointer at offset -4 of a5, shifts it left by 3 bits, and stores the result at offset -8 of a5.
+- `empty_stub_65`: Empty routine: returns to the caller immediately without doing anything.
 - `process_table_and_dispatch_parameters`: Selects a routine from a jump table based on a value in d2, accumulates values from a global table, and evaluates conditional logic.
 - `prepare_parameter_buffer_and_dispatch`: Copies three strings into a parameter buffer using various string copying routines and then calls a routine to dispatch the resulting parameters.
 - `process_fixed_point_and_dispatch`: Copies seven words from a global table to a stack-based buffer, calls a routine to process a fixed-point value, and then either calls a conditional handler or performs a series of string copies and parameter dispatches based on the results and a byte check at offset 64 of a structure.
@@ -1384,72 +1453,3 @@
 - `process_fixed_point_loop`: Enters a loop that runs up to four times, performing a fixed-point multiplication using values from a table and a structure, updating a local sum, and then performs a signed division before branching.
 - `dispatch_indirect_jump_offset_1c`: Unlocks a5, restores a4 and a0 from the stack, adjusts the stack pointer by 28 bytes, and performs an indirect jump using the value in a0.
 - `clear_table_entries`: Iterates up to five times to clear 16-bit words at specific offsets in a table pointed to by a pointer in a global variable, then writes a 16-bit word from the stack to an offset of 248 in that table and performs an indirect jump.
-- `clear_table_and_store_pointer`: Iterates up to five times to clear 32-bit words at specific offsets in a table pointed to by a global variable, then stores a 16-bit word from the stack into a global pointer and performs an indirect jump.
-- `update_global_table_and_jump`: Calls another routine to check a condition, then either adds a word from a stack frame to a value at offset 248 of a global structure or performs a series of arithmetic operations on a global variable using values from the stack and a structure, before performing an indirect jump.
-- `add_to_table_and_jump`: Adds a word from a5 to a value at an offset of a global table, calls another routine, and performs an indirect jump using a value restored from the stack.
-- `process_data_and_dispatch`: Copies a block of bytes from a source to a destination using a loop, calls four different routines with various parameters pushed onto the stack, and performs a 6-byte copy from a table to a local buffer before branching to another routine.
-- `process_string_and_branch`: Copies a byte from offset -21 of a structure to offset -34, clears offset -33, calls a routine to copy a string with a limit, calls another routine with parameters from offset -20 and -26, then updates offset -27 with the result of that call and either updates offset -2 or branches to another routine.
-- `copy_and_blitter_dispatch`: Calls copy_string_loop and search_null_terminator using values from a5, updates a 16-bit value at offset -2 of a5, and calls dispatch_blitter_parameters.
-- `search_and_process_bounds`: Searches for a null terminator at offset -20 of a5, and if found, clears a byte at a calculated offset, decrements a 16-bit value at offset -2, and calls process_structure_bounds.
-- `dispatch_table_entry_5`: Calculates an index into a table using a value decremented by 8, calls a routine from that table, and then either clears a longword at offset -32 of a structure or calls another routine with three parameters based on a byte comparison at offset -21 of a structure.
-- `branch_conditional_subroutine`: Tests a byte at offset negative 20 of a structure in a5; if the byte is zero, it branches to another location, otherwise it pushes three values onto the stack, pushes two pointers from offsets negative 20 and negative 20 of a5, clears a byte on the stack, pushes the value 10, and calls another routine before moving a byte from d0 to offset negative 27 of the structure and branching to another location.
-- `clear_and_branch_long`: Clears a longword at a negative offset of a5, moves that value into d2, moves the lower word into d0, and branches to another routine.
-- `dispatch_indirect_jump_offset_a`: Unlocks a5, restores a4 and a0 from the stack, adjusts the stack pointer by 10 bytes, and performs an indirect jump using the value in a0.
-- `update_attribute_table_values`: Compares a value from a table against a threshold; if the threshold is not met, it subtracts a value from one table and adds it to another, calling subtract_from_table_value, add_to_table_value, and dispatch_parameter_pointer during the process.
-- `dispatch_parameter_pointer`: Pushes a 16-bit value to the stack, calls a routine with a pointer from a4 plus an offset of 42, restores a4 and a0 from the stack, and performs an indirect jump using the address in a0.
-- `process_linked_list_data`: Iterates through a linked list, performing arithmetic on a global table using values from the list nodes and calling other routines based on specific byte values found in the nodes.
-- `function_epilogue_6`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
-- `count_list_nodes`: Iterates through a linked list and increments a 16-bit counter whenever a specific byte value is found at a specific offset within a node.
-- `return_word_from_stack`: Loads a 16-bit word from an offset of -6 relative to a5 into d0 and branches to another routine.
-- `function_epilogue_7`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
-- `distribute_table_values_by_division`: Calculates the quotient and remainder of a 16-bit value from a table divided by a value obtained from another routine, then stores these results into two separate arrays.
-- `process_table_index_updates_2`: Clears two 16-bit values in a table using an index stored at offset 43 of a structure, increments that index, and then enters a loop that iterates until the index reaches a limit.
-- `update_table_value_and_decrement_index`: Calculates a new value by adding a word from a structure to an existing entry in a table, then updates a second table entry by adding two values and subtracting a third.
-- `process_table_index_updates`: Decrements a byte at offset 43 of a structure and enters a loop that iterates based on this value.
-- `increment_table_value_and_clear`: Calculates an index from a byte at offset 43 of a structure, adds a 16-bit value from a table to a target location at offset 240 of a base pointer, calls another routine, and then clears the original table value before updating the base pointer via an offset of 398.
-- `update_table_entry_from_index`: Decrements a byte at a negative offset from a pointer, then uses that value as an index to fetch a word from a table and store it into another table at a calculated offset.
-- `subtract_and_update_table`: Subtracts a word from a table entry at an offset calculated from a byte in a structure, calls another routine, and if a global variable is 1 or 6, adds a value from a second table to that same table entry before performing an indirect jump.
-- `dispatch_parameter_data`: Pushes a word from offset 14 and a longword from offset 16 of a structure in a5 onto the stack, calls another routine, and if the returned byte in d2 is not zero, calls a routine using a value from offset 53 of a pointer in a4.
-- `clamp_and_modify_values`: Updates a value in a table with a value from a structure if it is smaller, subtracts a value from a table entry, adds a value to another table entry at a different offset, and calls another routine before performing an indirect jump.
-- `copy_and_dispatch_table`: Copies bytes from a source at offset eighteen of a structure in a5 to a destination at offset eighteen of a structure in a2 using a loop, then performs an indirect jump to a routine found in a table.
-- `dispatch_table_byte`: Loads a byte from a table using an index and a pointer from a structure, and then branches to a location.
-- `copy_string_with_type_five`: Sets a byte at offset -3 of a5 to 5 and calls copy_string_loop with a pointer at offset 64 of a4.
-- `copy_string_with_type_three`: Calls copy_string_loop with a pointer at offset 70 of a4 and sets a byte at offset -3 of a5 to 3.
-- `copy_string_with_type_two`: Calls copy_string_loop with a pointer at offset 80 of a4 and sets a byte at offset -3 of a5 to 2.
-- `check_character_and_copy`: Increments a value from offset -2 of a structure, fetches a byte from a table using that value, and if the byte is a lowercase letter between 'a' and 'i', calls a routine to copy a string and clears offset -3; otherwise, it calls a routine to copy a string and sets offset -3 to 4.
-- `copy_string_with_type_four`: Calls copy_string_loop with a pointer at offset 96 of a4 and sets a byte at offset -3 of a5 to 4.
-- `call_copy_string_one`: Pushes three values onto the stack, calls another routine with a pointer to an offset of 103 from a4, sets a byte at offset -3 of a structure in a5 to 1, and returns.
-- `call_copy_string_two`: Pushes three values onto the stack, calls another routine with a pointer to an offset of 111 from a4, sets a byte at offset -3 of a structure in a5 to 6, and returns.
-- `dispatch_table_jump_2`: Subtracts 66 from a word, and if the result is not less than 17, uses the result to index into a table of pointers to call a routine; otherwise it calls a routine using a value from the table with an index of -518.
-- `dispatch_indirect_jump_offset_c`: Unlocks a5, restores a4 and a0 from the stack, adjusts the stack pointer by 12 bytes, and performs an indirect jump using the value in a0.
-- `process_attribute_table_entry`: Iterates through a table of attributes, fetches a value from a secondary table using an index derived from the attribute type, and calls another routine to allocate memory or initialize a structure based on that value.
-- `process_attribute_table_and_update_status`: Iterates through a table of attributes, calling several routines to fetch and process data, including a routine to convert numbers to strings and another to perform calculations based on an index.
-- `validate_and_process_attribute_table`: Calls several routines to fetch and process data from a table based on an index, then enters a loop to check if any entries in a sequence of up to six table elements are non-zero, setting a flag and clearing a byte in a structure if a match is found.
-- `check_table_and_set_flags`: Clears two bytes in a structure, iterates up to seven times to check if 32-bit words in a table are non-zero to set a flag, and if a specific global pointer is non-zero, sets another flag before performing an indirect jump.
-- `compare_and_branch_result_2`: Calls a routine with two words on the stack, then compares the result in d2 with ten and branches if it is less than ten.
-- `jump_to_function_epilogue_8`: Jump stub: passes control straight on to function_epilogue_8.
-- `return_constant_two`: Loads the value 2 into d0 and branches to another routine.
-- `function_epilogue_8`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
-- `initialize_and_populate_structure`: Initializes a large stack-based array with a series of 16-bit values, calls another routine to allocate and initialize a structure, populates specific fields of that structure using values from the array, and then calls another routine to perform an indirect jump based on a value within that structure.
-- `update_structure_and_execute_table_calls`: Calls a routine, stores the result as a word at offset 54 of the structure in a3, and then executes a routine from a table using a value at offset 48 of the structure in a3 decremented by 7 as an index.
-- `update_fixed_point_data`: Calls another routine with a3, a1, and a5 as arguments, stores the result in a structure at offset -2 of a5, and if that value is 5, sets a 16-bit value at offset -8 of a5 to 49, sets a byte at offset 52 of a3 to 7, and sets a byte at offset 51 of a3 to the sum of a byte at offset 54 of a3 and 110.
-- `set_data_twelve`: Sets a byte at offset 52 of a structure in a3 to 12 and sets a byte at offset 51 of that structure to the sum of a 16-bit value at offset 54 and 110.
-- `set_data_zero`: Copies a byte from offset 48 of a structure in a3 to offset 52, sets offset 51 to 48, sets offset 50 to the sum of a 16-bit value at offset 54 and 110, and sets offset 59 to 4.
-- `set_data_slash`: Copies a byte from offset 48 of a structure in a3 to offset 52, sets offset 51 to 47, sets offset 50 to the sum of a 16-bit value at offset 54 and 110, and sets offset 59 to 4.
-- `set_data_thirty`: Sets a byte at offset 52 of a structure in a3 to 30 and sets a byte at offset 51 of that structure to the sum of a 16-bit value at offset 54 and 110.
-- `set_data_fixed`: Sets a byte at offset 52 of a structure in a3 to 50, sets offset 51 to 90, sets a 16-bit value at offset 54 to 4, and sets offset 50 to 107.
-- `set_data_dot`: Sets a byte at offset 52 of a structure in a3 to 46, sets offset 51 to 49, and sets offset 50 to the sum of a 16-bit value at offset 54 and 110.
-- `set_data_copy`: Copies a byte from offset 48 of a structure in a3 to offset 52 and sets offset 51 to the sum of a 16-bit value at offset 54 and 110.
-- `execute_table_calls_2`: Decrements d2 by 7, and if the result is between 0 and 52, fetches a word from a table using d2 as an index and calls the routine at that address; then it clears a word at offset 56 and a byte at offset 64 of the structure in a3, moves a byte from offset 48 of a3 into d2, and branches to another routine.
-- `write_value_75`: Stores the word value 75 at offset 62 of the structure pointed to by a3 and returns.
-- `write_value_50`: Stores the word value 50 at offset 62 of the structure pointed to by a3 and returns.
-- `write_value_125`: Stores the word value 125 at offset 62 of the structure pointed to by a3 and returns.
-- `write_value_100`: Stores the word value 100 at offset 62 of the structure pointed to by a3 and returns.
-- `write_value_150`: Stores the word value 150 at offset 62 of the structure pointed to by a3 and returns.
-- `write_value_175`: Stores the word value 175 at offset 62 of the structure pointed to by a3 and returns.
-- `write_value_10`: Stores the word value 10 at offset 62 of the structure pointed to by a3 and returns.
-- `write_multiple_values`: Stores the word value 5 at offset 62 and the byte value 20 at offset 64 of the structure pointed to by a3 and returns.
-- `write_value_60`: Stores the word value 60 at offset 62 of the structure pointed to by a3 and returns.
-- `write_value_80`: Stores the word value 80 at offset 62 of the structure pointed to by a3 and returns.
-- `store_word_at_offset`: Stores the word value 20 at offset 62 of the structure pointed to by a3 and returns.
-- `execute_table_calls`: Decrements d2, and if the result is between 0 and 70, calls a routine from a table using a value derived from d2; then it fetches a byte from offset 48 of a structure, and if that value minus 30 is between 0 and 20, calls another routine from a table.

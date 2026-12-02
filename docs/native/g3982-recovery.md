@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (922496 top-level bytes in 37 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 280 of 280 named (0 author symbols), 280 of 280 described (82 by rule, 185 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2609 of 2609 (100.00%) |
+| Functions named and described | pass, 264 of 264 named (0 author symbols), 264 of 264 described (82 by rule, 169 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 4173 of 4173 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 78984 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 9908 of 9908 instructions identical in start and length, 0 mismatches |
 
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | I Ludicrus (1989)(Actual Screenshots)[cr Phenomena].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 109 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4666 | 104 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4666 | 88 |
 | I Ludicrus (1989)(Actual Screenshots)[cr Phenomena].adf:load#unpacked | 1 | 4665 | 153 |
 | I Ludicrus (1989)(Actual Screenshots)[cr Phenomena].adf:INTRO.BIN (raw code file, load address unknown) | 1 | 0 | 0 |
 
@@ -43,7 +43,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 97 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 2199 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 3763 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - i ludicrus (1989)(actual screenshots)[cr phenomena]/I Ludicrus (1989)(Actual Screenshots)[cr Phenomena].adf:intro: ByteKiller 1.3 (xfd) stream found by ancient scan (1088 -> 1006 bytes) but only 1 of 1 sampled windows are in reference RAM: not used
 - i ludicrus (1989)(actual screenshots)[cr phenomena]/I Ludicrus (1989)(Actual Screenshots)[cr Phenomena].adf:load: crunched executable decrunched by XFDMaster (TNM Cruncher 1.1 (xfd), 28224 -> 42624 bytes), 19 of 19 windows confirmed in reference RAM: recovered as a hunk executable
 - i ludicrus (1989)(actual screenshots)[cr phenomena]/I Ludicrus (1989)(Actual Screenshots)[cr Phenomena].adf:INTRO.BIN: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
@@ -133,18 +133,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_object_position_2`: Updates object coordinates based on movement parameters and boundary checks, then invokes rendering routines for the object's new position.
 - `update_object_position_3`: Updates object coordinates based on input data and performs boundary checks, then calls a rendering routine using a lookup table.
 - `frag_move_cmp_bge_rts_2`: Short code fragment that copies a fixed memory address to d0, then copies a fixed memory address to d1, then compares d1 with d0, then branches if the comparison was greater or equal, then returns.
-- `update_game_object_position`: Loads byte values from memory locations into registers, performs sign extensions on word values, updates global position variables with loaded values, and calls indexed routines based on conditional checks.
-- `update_game_position`: Updates game object coordinates and state variables based on input data, then performs conditional operations on global flags and counters before returning.
-- `check_buffer_end`: Reads bytes from a memory location and checks for an end marker value, looping through a counter until the marker is found or the counter expires.
-- `update_game_state_6`: Updates game state variables and executes two indexed subroutine calls using table lookups, then returns.
 - `update_position_data`: Reads input data from a buffer, performs coordinate arithmetic, updates global position variables, and handles special control codes.
 - `setup_game_state_variables`: Copies data between memory addresses, loads specific values into global variables, performs arithmetic operations on word values, and calls routines to handle input processing and rendering.
 - `process_input_byte`: Reads a byte from a buffer, processes it based on its value and position, updates global variables, and calls a function pointer table entry.
 - `frag_move_cmp_blt_rts_4`: Short code fragment that copies a fixed memory address to d0, then copies a fixed memory address to d1, then compares d1 with d0, then branches if the comparison was less, then returns.
-- `update_sprite_animation`: Loads sprite animation data from a global pointer, updates sprite coordinates and animation frame state, then performs conditional logic based on frame values before returning.
-- `update_sprite_position_2`: Updates sprite position coordinates based on input values and global animation data, then modifies several global variables with byte values from a structure pointed to by a0.
-- `animate_frame_update`: Updates animation frame data by loading values from global memory, performing bit shifts, and calling indexed routines while modifying a counter.
-- `update_animation_frame`: Updates animation frame data by loading values from global memory, performing bit shifts, and calling indexed routines while modifying counters and status flags.
 - `process_input_packet`: Processes input data from a packet buffer, updating position and state variables based on packet content, then calls a rendering routine.
 - `update_display_buffers`: Calculates display buffer addresses using global variables and table lookups, performs coordinate transformations, and copies data between memory locations in a loop.
 - `setup_and_call`: Initializes a global variable with a word value, reads a byte from memory, shifts it left by two bits, uses the result as an index into a table to load a routine address, then calls that routine while setting up parameters in registers.
@@ -171,17 +163,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_pattern_table`: Clears a pattern table by writing zero values to multiple offsets within a data structure, iterating 21 times with incrementing pointers.
 - `frag_bsr_tst_beq_clr_move_rts`: Short code fragment that calls another routine, then tests a fixed memory address, then branches if the last result was zero, then clears a fixed memory address, then copies a fixed memory address to a fixed memory address, then returns, then copies 1 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then returns.
 - `frag_cmpa_bge_move_movea_suba_bra`: Short code fragment that compares a3 with 8, then branches if the comparison was greater or equal, then copies a3 to d1, then copies 7 to a3, then subtracts d1 from a3, then copies 2 to a fixed memory address, then jumps to another point in the code.
-- `rotate_and_mask_6`: Performs bitwise rotation operations on multiple data words and longs, then applies masking and OR operations on memory locations based on control flags.
-- `rotate_and_mask_2`: Performs bitwise rotation operations on multiple data words and longs, then applies masking and OR operations on memory locations based on conditional checks against a global variable.
 - `frag_cmpa_bge_move_movea_suba_bra_2`: Short code fragment that compares a3 with 8, then branches if the comparison was greater or equal, then copies a3 to d1, then copies 7 to a3, then subtracts d1 from a3, then copies 2 to a fixed memory address, then jumps to another point in the code.
-- `rotate_and_mask_8`: Performs bit rotation on multiple data registers and applies conditional masking operations on memory locations based on comparison results.
-- `rotate_and_mask_3`: Performs bit rotation on multiple data registers and applies conditional masking operations on memory locations based on comparison results with global variables, then updates pointers and continues processing.
 - `frag_cmpa_bge_move_movea_suba_bra_3`: Short code fragment that compares a3 with 8, then branches if the comparison was greater or equal, then copies a3 to d1, then copies 7 to a3, then subtracts d1 from a3, then copies 2 to a fixed memory address, then jumps to another point in the code.
-- `rotate_and_write_pixels_3`: Performs bit rotation operations on multiple data registers and writes modified pixel data to a graphics buffer based on screen coordinate c.
-- `rotate_and_write_pixels_2`: Performs bit rotation operations on multiple data registers and writes modified pixel data to a graphics buffer based on screen coordinate comparisons.
 - `frag_cmpa_bge_move_movea_suba_bra_4`: Short code fragment that compares a3 with 8, then branches if the comparison was greater or equal, then copies a3 to d1, then copies 7 to a3, then subtracts d1 from a3, then copies 2 to a fixed memory address, then jumps to another point in the code.
-- `rotate_and_mask_9`: Performs bit rotation on multiple data registers and applies conditional masking operations on memory locations based on a global variable's value.
-- `rotate_and_mask_5`: Performs bit rotation on multiple data registers and applies conditional masking operations on memory locations based on a global variable's value range.
 - `rotate_and_store_bits`: Processes bit patterns from input data through rotation operations based on a global variable, then performs bitwise AND and OR operations with memory locations determined by calculated offsets, storing results back to those memory locations.
 - `rotate_and_mask`: Processes 64-bit data words through bitwise rotation and masking operations, storing results in memory locations determined by global variables.
 - `rotate_and_combine`: Processes bit fields from input data through rotation operations and combines results with bitwise operations, storing the final values to memory locations determined by table offsets.

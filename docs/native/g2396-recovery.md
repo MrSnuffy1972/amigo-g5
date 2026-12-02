@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1098427 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (1099035 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 21 raw-word lines |
-| Functions named and described | pass, 350 of 350 named (0 author symbols), 350 of 350 described (97 by rule, 227 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 4398 of 4398 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 21248 bytes, 151 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8205 of 8205 instructions identical in start and length, 0 mismatches |
+| Functions named and described | pass, 366 of 366 named (0 author symbols), 366 of 366 described (109 by rule, 228 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 4414 of 4414 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 21248 bytes, 166 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 8911 of 8911 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 274651 |
-| code | 32628 |
-| data | 791101 |
+| code | 32630 |
+| data | 791707 |
 | padding | 47 |
 
 ## Code units
@@ -32,18 +32,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 45 | 25 |
-| OSEmu.400 (raw code file, load address unknown) | 1 | 3066 | 151 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 46 | 26 |
+| OSEmu.400 (raw code file, load address unknown) | 1 | 3066 | 166 |
 
 ## Cases handled
 
 - SuperObliteration_v1.1/SuperObliteration_v1.1.hdf: hard-disk image (AmigaDOS OFS, 1184 blocks): its filesystem parses and all 6 files in it are byte-identical to the extracted tree SuperObliteration_v1.1_hdf, which is recovered file by file; no block outside the filesystem holds data
-- 4 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- 7 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - SuperObliteration_v1.1/SuperObliteration_v1.1_hdf/SuperObliteration/OSEmu.400: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 
 ## Cracktros (kept, not protection)
@@ -243,7 +243,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `modify_memory_values`: Decrements a byte at a specific offset within a structure and updates several fields in a table using values from pointers and other memory locations.
+- `update_game_state`: Reads a condition from a flag register and returns immediately if the condition is true.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -252,19 +252,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `return_from_subroutine`: This routine is empty and performs no operations before returning.
-- `return_immediately`: This routine is empty and performs no operations before returning to the caller.
-- `nop_placeholder`: This routine is empty and performs no operations.
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_2`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_3`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
-- `return_no_operation`: The routine consists of a single instruction that immediately returns to its caller, with no other reads, writes, library calls or hardware register accesses.
+- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding_4`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_5`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_6`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_7`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_8`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
-- `do_nothing`: the routine is empty and performs no operations before returning.
+- `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding_9`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_10`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_11`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
@@ -277,6 +277,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `nop_padding_18`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_19`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_20`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
 
 ### OSEmu.400 (raw code file, load address unknown)
 
@@ -354,6 +355,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_linked_list`: Updates a linked list node by modifying its contents and updating pointers, then enables interrupts before returning.
 - `frag_movem_rte`: Short code fragment that restores saved registers from the stack, then returns from the exception.
 - `manage_string_operations`: Processes string comparisons and handles different operations based on comparison results, with multiple branches for various conditions.
+- `frag_movea_jsr_rts_2`: Short code fragment that copies the memory at a2 to a0, then calls the routine whose address is in a0, then copies the top of the stack to a2, then returns.
+- `process_string_data`: Processes string data by copying bytes from one location to another, comparing strings using a comparison routine, and updating fields in a linked list node structure.
 - `handle_input_events`: Handles input events from joystick, mouse, and potentiometer hardware by checking status bits, updating global variables, and setting up data structures for further processing.
 - `clear_and_set_fields`: Clears a longword and several bytes at offsets 0, 4, 5, and 8 of a structure, sets byte at offset 1 to 1, copies a word from a global variable to offset 6, and returns a pointer loaded from another location in the same structure.
 - `frag_move_pea_bra`: Short code fragment that copies d0 to d6, then pushes the address of a fixed memory address onto the stack, then pushes the address of a location in the code onto the stack, then jumps to another point in the code.
@@ -386,6 +389,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_memory_range`: Updates a memory range based on input parameters, performing comparisons and arithmetic operations to adjust pointers and values within a structure.
 - `clear_and_process_entry`: Clears specific fields in a data entry structure and calls a function through a function pointer if certain conditions are met, then returns immediately.
 - `setup_system_entry`: Initializes system resource entries by clearing memory locations and setting specific values, with additional string processing logic.
+- `concatenate_paths_with_separator`: Stores a null terminator at the destination buffer, then copies characters from the first source pointer until the terminator, inserting a slash if the last copied character is not a slash, and finally copies characters from the second source pointer until its terminator.
 - `initialize_dma_channels`: Initializes multiple DMA channels by writing jump vector instructions and data pointers to specific memory offsets relative to a base address, then configures hardware registers to enable DMA functionality.
 - `frag_move_rts`: Short code fragment that copies d0 to a fixed memory address, then copies d1 to a fixed memory address, then returns.
 - `free_memory_block`: Frees a memory block by calling the Amiga OS FreeMem function with a pointer from a data structure and clears several longword fields in that structure.
@@ -406,11 +410,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_pea_bra_4`: Short code fragment that pushes the address of a fixed memory address onto the stack, then pushes the address of a location in the code onto the stack, then jumps to another point in the code.
 - `frag_move_clr_rts`: Short code fragment that copies a0 to the memory at an offset from a1, then clears the memory at an offset from a1, then copies the memory at an offset from a0 to the memory at an offset from a1 (4 times in a row), then returns.
 - `process_dma_data`: Processes DMA channel data by reading from memory locations, performing bit operations, and writing results to a destination address through a pointer.
+- `frag_btst_bne_and_beq_or_bra`: Short code fragment that tests bit d6 of the memory at an offset from a1, then branches if the last result was not zero, then masks d1 with d3, then tests bit d6 of the memory at an offset from a1, then branches if the last result was zero, then merges d5 into d1, then jumps to another point in the code.
+- `process_dma_data_2`: Processes data using bit manipulation and table lookups, updating values based on conditional flags and storing results to memory locations.
 - `process_coordinates`: Performs bit manipulation on word values from registers d1 and d2, stores results to memory locations pointed by a0, and initializes multiple 16-bit fields with a constant value.
 - `setup_render_data`: Initializes a data structure with various values including word-sized constants, performs bit shifts and additions on data from memory, and writes a sequence of words and longwords to the structure.
 - `frag_pea_bra_5`: Short code fragment that pushes the address of a fixed memory address onto the stack, then pushes the address of a location in the code onto the stack, then jumps to another point in the code.
 - `frag_bsr_lea_move_subq_bne_rts`: Short code fragment that calls another routine, then loads the address of a fixed memory address into a0, then copies the memory at a1 (advancing a1) to the memory at a0 (advancing a0), then subtracts 1 from d0, then branches if the last result was not zero, then returns.
 - `validate_dma_parameters`: Validates DMA parameters by comparing values against limits, performing multiplication and addition operations, then sets a flag based on bit testing results.
+- `tiny_moveq_rts_4`: Small routine of 2 instructions that loads 255 into d0, then returns.
 - `update_bitfield`: Compares input values against limits in a table, multiplies and adds values, then performs bit testing and setting operations on memory locations based on a counter value.
 - `frag_bclr_addq_cmp_bhi_move_movem_rts`: Short code fragment that clears bit d0 of an indexed entry from a1, then adds 1 to d2, then compares d4 with d2, then branches if the comparison was higher (unsigned), then copies d3 to d0, then restores saved registers from the stack, then returns.
 - `tiny_moveq_rts_2`: Small routine of 2 instructions that loads 255 into d0, then returns.
@@ -428,6 +435,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_data_block`: Allocates memory for a data block, initializes various fields with specific values, and calls multiple processing routines to set up the structure.
 - `install_interrupt_5`: Sets up an interrupt server with ID 5 by configuring interrupt structure fields, copying addresses to specific offsets, and calling the Amiga OS AddIntServer function.
 - `install_interrupt_3`: Sets up an interrupt server with ID 3 by configuring interrupt structure fields, copying addresses to specific offsets, and calling the Amiga OS AddIntServer function.
+- `frag_movem_movea_jsr_tst_beq_moveq_rts`: Short code fragment that saves registers on the stack, then copies a6 to a5, then copies a fixed memory address to a6, then calls another routine, then tests the memory at an offset from a5, then branches if the last result was zero, then calls another routine, then restores saved registers from the stack, then loads 0 into d0, then returns.
+- `initialize_structure`: Initializes a data structure at an offset from a5, calls system routines to set up resources, and updates control register bits based on conditional checks.
+- `frag_move_bne_moveq_rol_movea_bra`: Short code fragment that copies a6 to the memory at an offset from a4, then copies d0 to the memory at an offset from a4, then branches if the last result was not zero, then loads 14 into d1, then rotates d1 left by 8, then copies 65742 to d0, then copies an address to a1, then jumps to another point in the code.
+- `modify_cia_register`: Reads a byte from the CIA B control register, clears bit 4 of that byte, and writes the result back to the same register.
+- `check_two_flags`: Calls two routines sequentially using function pointers, storing flags on the stack based on their return values.
+- `frag_movem_tst_bne_moveq_rol_movea_move`: Short code fragment that saves registers on the stack, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 14 into d2, then rotates d2 left by 8, then copies 1024 to a1, then copies 65734 to d3, then copies an address to a0, then jumps to another point in the code.
+- `update_cia_timer`: Updates timer values in the CIA B registers based on division calculations and sets bits in the control register depending on conditions.
+- `frag_move_bclr_cmp_bne_ori_subi_bpl_mov`: Short code fragment that copies d2 to d1, then clears bit 7 of d1, then compares d1 with the memory at an offset from a4, then branches if the last result was not zero, then merges 255 into the memory at an offset from a4, then copies d2 to d0, then subtracts 249 from d2, then branches if the last result was not negative, then copies the memory at an offset from a4 to a1, then jumps to another point in the code.
+- `call_each_handler_in_list`: Library code that walks a linked list of handler nodes from the given pointer, calling the function at offset 18 of each node until the list ends.
 - `frag_ori_moveq_not_lea_bsr_movea_move_r`: Short code fragment that merges 117 into d4, then loads 93 into d0, then inverts d0, then loads 80 into d1, then loads the address of a location in the code into a0, then calls another routine, then copies d0 to a0, then copies d0 to a fixed memory address, then returns.
 - `frag_ori_moveq_not_lea_bsr_movea_move_r_2`: Short code fragment that merges 117 into d4, then loads 93 into d0, then inverts d0, then loads 80 into d1, then loads the address of a location in the code into a0, then calls another routine, then copies d0 to a0, then copies d0 to a fixed memory address, then returns.
 - `frag_ori_moveq_not_lea_bsr_movea_move_r_3`: Short code fragment that merges 117 into d4, then loads 93 into d0, then inverts d0, then loads 80 into d1, then loads the address of a location in the code into a0, then calls another routine, then copies d0 to a0, then copies d0 to a fixed memory address, then returns.

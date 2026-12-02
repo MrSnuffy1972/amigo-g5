@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (2029108 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 148 raw-word lines |
-| Functions named and described | pass, 399 of 399 named (0 author symbols), 399 of 399 described (65 by rule, 321 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 4477 of 4477 (100.00%) |
+| Bytes classified (2029172 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 147 raw-word lines |
+| Functions named and described | pass, 404 of 404 named (0 author symbols), 404 of 404 described (67 by rule, 323 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 4502 of 4502 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10901 of 12216 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10910 of 12225 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 402501 |
-| code | 49276 |
-| data | 1577258 |
+| code | 49322 |
+| data | 1577276 |
 | padding | 73 |
 
 ## Code units
@@ -29,9 +29,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | game.slave | 1 | 78 | 6 |
 | Disk.1:bootblock | 1 | 124 | 3 |
 | logged disk load from Disk.1 boot-block load | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 11927 | 371 |
+| logged disk load from Disk.1 | 1 | 11927 | 375 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 27 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 29 | 16 |
@@ -43,6 +44,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - FantasyWorldDizzy_v1.1_0120/FantasyWorldDizzy_v1.1_0120_hdf/FantasyWorldDizzy/Disk.1: the boot block reads 22528 bytes from disk offset 878592 to an address (found statically); recovered as a unit
 - 3 logged WHDLoad disk loads recovered as units built from the disk image bytes
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-ln-opt-0): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 8 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -131,6 +133,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_argument_unchanged`: Returns its incoming argument unchanged without modifying any data.
 - `return_argument_unchanged_2`: Returns its single argument unchanged; the body is effectively empty, passing the input value straight back to the caller.
 - `update_position_fields_2`: Updates position-related fields in a structure based on comparison results between two word values, setting flags and storing calculated values when differences exceed a threshold.
+- `update_position_fields`: Updates position-related fields in a structure based on comparison results between two word values, setting flags and storing calculated values at specific offsets.
+- `frag_cmp_ble_move_bset_movem_rts`: Short code fragment that compares d0 with d7, then branches if the comparison was less or equal, then copies d7 to the memory at an offset from a0, then copies 1 to the memory at an offset from a0, then sets bit 1 of d6, then restores saved registers from the stack, then returns.
 - `frag_movem_move_addq_cmp_bne_clr_bra`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a0 to d0, then adds 1 to the memory at an offset from a0, then compares d0 with the memory at an offset from a0, then branches if the last result was not zero, then clears the memory at an offset from a0, then jumps to another point in the code.
 - `frag_lea_move_sub_beq_bmi_cmp_ble_bra`: Short code fragment that loads the address of a fixed memory address into a1, then copies an indexed entry from a1 to d0, then subtracts the memory at an offset from a0 from d0, then branches if the last result was zero, then branches if the last result was negative, then compares d0 with 4, then branches if the comparison was less or equal, then jumps to another point in the code.
 - `frag_neg_cmp_blt_addq_bra`: Short code fragment that negates d0, then compares d0 with 4, then branches if the comparison was less, then adds 1 to the memory at an offset from a0, then jumps to another point in the code.
@@ -161,6 +165,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `link_and_clear_object`: Calls two routines, and if a byte register is non-zero, clears a pointer field and stores the byte exclusive-ored with three into a global variable.
 - `empty_routine`: Contains no instructions and returns immediately.
 - `update_collision_state`: Checks collision flags and updates object overlap handling by modifying buffer pointers, calling overlap functions, and managing status bytes based on comparison results between object positions.
+- `initialize_render_fields`: Initializes several fields in two structures with zero values, then performs arithmetic operations on word values before storing results at specific offsets.
+- `frag_move_add_rts`: Short code fragment that copies the memory at an offset from a0 to d0, then adds d0 to the memory at an offset from a1, then returns.
 - `run_scripted_state_sequence`: A state machine driven by a global counter: on the first pass it initializes a block of globals and object fields from a selected script entry, and on later passes it advances the counter, and at a threshold runs a long sequence of other routines, clears a table of object records, and resets the counter.
 - `setup_render_parameters`: Sets up various render parameters by copying data from a structure to another location, initializes global variables, and prepares for rendering operations.
 - `draw_text_glyph_tiles`: Writes character codes into a table of tile/bitmap entries, filling a run of repeated glyph bytes between a start and end marker, then calls the toggle routine and other helpers to update the display.
@@ -208,7 +214,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `reset_animation_state`: Clears a bit in a structure field, initializes several fields with specific values, updates a counter in the structure, and sets a global variable to a maximum value of three.
 - `handle_script_entry`: Processes script entry conditions based on a structure field's value, calls various routines for text handling, and updates global variables with timing values.
 - `process_tile_data`: Handles tile data processing by calculating offsets from a table, updating structure fields with values from the table, and performing conditional operations based on a global variable.
-- `set_byte_masks`: Sets specific bit masks in two data registers using bitwise OR operations with immediate values, then returns.
+- `set_interrupt_mask`: Sets specific bits in multiple registers using immediate values and returns the result of ORing a register with 238.
 - `toggle_flag_and_redraw`: Tests the sign bit of a byte in a structure; if set, clears that bit and, when a global flag is clear, sets the flag, calls a formatting routine and two tile-blitting routines with the flag changed between them, then clears the flag and calls the formatting routine again.
 - `process_script_state_and_advance`: Checks a global sign and structure fields to update a script pointer, call routines, and set fields, then advances a script pointer and decodes tiles while handling control bytes.
 - `handle_negative_flag_simple`: If a byte in a structure is negative, clears its sign bit and, depending on a global, either sets the global and calls two routines or just calls one routine.
@@ -455,6 +461,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_routine_2`: Contains a single instruction and no observable effect; it is empty.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

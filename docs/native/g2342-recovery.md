@@ -6,20 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (916432 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 35 raw-word lines |
-| Functions named and described | pass, 99 of 99 named (0 author symbols), 99 of 99 described (3 by rule, 12 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 321 of 321 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2173 of 2173 instructions identical in start and length, 0 mismatches |
+| Bytes classified (927376 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 39 raw-word lines |
+| Functions named and described | pass, 276 of 276 named (0 author symbols), 276 of 276 described (92 by rule, 3 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3224 of 3224 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 13824 bytes, 1 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 7409 of 7409 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 22966 |
-| code | 14306 |
-| data | 846392 |
+| asset | 14610 |
+| code | 49796 |
+| data | 830193 |
+| padding | 9 |
 | unused | 32768 |
 
 ## Code units
@@ -30,7 +31,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Blades of Steel.adf boot-block load | 1 | 85 | 2 |
 | logged disk load from Blades of Steel.adf boot-block load | 1 | 0 | 0 |
 | logged disk load from Blades of Steel.adf boot-block load | 1 | 424 | 21 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1633 | 75 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 241 | 5 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1650 | 55 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4974 | 191 |
+| Blades of Steel.adf bytes 11264-25088 (code never loaded by a reference run) | 1 | 4 | 1 |
 
 ## Cases handled
 
@@ -38,11 +42,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Blades of Steel/Blades of Steel.adf: the boot block reads 11264 bytes from disk offset 889856 to an address (found statically); recovered as a unit
 - Blades of Steel/Blades of Steel.adf: the boot block reads 1024 bytes from disk offset 1024 to an address (found statically); recovered as a unit
 - Blades of Steel/Blades of Steel.adf: the boot block reads 4096 bytes from disk offset 2048 to an address (found statically); recovered as a unit
-- runtime segment an address: 321 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- Blades of Steel/Blades of Steel.adf: 3 logged loads cover 16384 bytes of the image
-- Blades of Steel/Blades of Steel.adf: 29 track-loaded blocks found in recovered runtime segments and classified through them
-- Blades of Steel/Blades of Steel.adf: blocks 22-111 (bytes 11264-57344) outside the filesystem hold data, not code (opcode density 0.047, entropy 6.48)
-- Blades of Steel/Blades of Steel.adf: blocks 141-158 (bytes 72192-81408) outside the filesystem hold data, not code (opcode density 0.036, entropy 5.38)
+- runtime segment an address: 130 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1017 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2077 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- Blades of Steel/Blades of Steel.adf: bytes 11264-25088 look like code no run loaded: recovered position-independently (load address unknown)
+- Blades of Steel/Blades of Steel.adf: 4 logged loads cover 30208 bytes of the image
+- Blades of Steel/Blades of Steel.adf: 49 track-loaded blocks found in recovered runtime segments and classified through them
+- Blades of Steel/Blades of Steel.adf: blocks 60-108 (bytes 30720-55808) outside the filesystem hold data, not code (opcode density 0.038, entropy 6.36)
+- Blades of Steel/Blades of Steel.adf: blocks 147-158 (bytes 75264-81408) outside the filesystem hold data, not code (opcode density 0.002, entropy 4.58)
 - Blades of Steel/Blades of Steel.adf: blocks 160-180 (bytes 81920-92672) outside the filesystem hold data, not code (opcode density 0.005, entropy 4.54)
 - Blades of Steel/Blades of Steel.adf: blocks 182-219 (bytes 93184-112640) outside the filesystem hold data, not code (opcode density 0.003, entropy 5.26)
 - Blades of Steel/Blades of Steel.adf: blocks 221-235 (bytes 113152-120832) outside the filesystem hold data, not code (opcode density 0.002, entropy 4.49)
@@ -63,6 +70,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Blades of Steel/Blades of Steel.adf: blocks 1149-1168 (bytes 588288-598528) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.04)
 - Blades of Steel/Blades of Steel.adf: blocks 1178-1183 (bytes 603136-606208) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.06)
 - Blades of Steel/Blades of Steel.adf: blocks 1193-1737 (bytes 610816-889856) outside the filesystem hold data, not code (opcode density 0.000, entropy 5.00)
+- 1 never-loaded region(s), 13824 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -112,78 +120,264 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `program_blitter_from_block`: Waits until the blitter is idle, then copies a block of parameters into the blitter registers for source, destination, modulo, control and size.
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `initialize_and_manage_game_state`: Initializes several global variables and a structure in a4, then enters a loop that manages a sequence of three sub-states.
+- `empty_c_function`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `update_input_table_and_status`: Reads a byte from a hardware register and uses it to either increment or clear a 16-bit word in a table at an offset calculated from a parameter.
+- `check_input_status`: Calls another routine twice to retrieve bytes, stores them in a table, and if a specific bit pattern is found in the combined bytes, sets a byte at a specific offset to 255.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `initialize_hunk_relocation_data`: Clears several 16-bit fields in a structure, populates a table with specific constants, and uses a counter to determine a dispatch value.
+- `frag_clr_jsr_addq_bra`: Short code fragment that clears the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
+- `frag_clr_move_jsr_addq_bra`: Short code fragment that clears the stack, then copies the memory at an offset from a4 to the stack, then calls another routine, then adds 4 to a7, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_jsr_addq_bra`: Short code fragment that copies 1 to the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
+- `frag_move_jsr_addq_bra_2`: Short code fragment that copies 1 to the stack, then copies the memory at an offset from a4 to the stack, then calls another routine, then adds 4 to a7, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_jsr_addq_bra_3`: Short code fragment that copies 2 to the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
+- `update_fragment_state_and_dispatch`: Checks a 16-bit value at a negative offset from a4; if non-zero, it pushes the value 3 and a byte from a negative offset onto the stack to call another routine, then stores the result back to that offset; otherwise, it pushes the value 2 and the same byte to call another routine and stores the result.
+- `dispatch_fragment_state_updates`: Updates a state variable by calling another routine and then executes a series of conditional calls to a dispatch table based on a counter and various flags in a structure pointed to by a4.
+- `dispatch_state_dependent_function_calls`: Checks a byte at a specific offset in a structure to determine which function pointer to call from a table, using an index derived from adding a byte and a word from the structure.
+- `frag_jsr_move_bra`: Short code fragment that calls another routine, then copies 65535 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_jsr_addq_bra_4`: Short code fragment that copies 3 to the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
+- `increment_character_state`: Increments a 16-bit counter in a global structure and performs a jump table dispatch based on the counter's value.
+- `update_character_state`: Increments a 16-bit counter in a global structure and performs a jump table dispatch based on the counter's value.
+- `update_structure_state_and_dispatch`: Increments a 16-bit counter in a structure and uses its value to perform a jump table dispatch.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (addq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_2`: Entry point part-way through straight-line code: runs one instruction (subq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_3`: Entry point part-way through straight-line code: runs one instruction (addq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_4`: Entry point part-way through straight-line code: runs one instruction (subq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_5`: Entry point part-way through straight-line code: runs one instruction (addq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_6`: Entry point part-way through straight-line code: runs one instruction (addq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_7`: Entry point part-way through straight-line code: runs one instruction (subq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_8`: Entry point part-way through straight-line code: runs one instruction (addq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_9`: Entry point part-way through straight-line code: runs one instruction (addq.b) and then falls through into the code that follows, with no return of its own.
+- `frag_subq`: Short code fragment that subtracts 7 from the top of the stack (5 times in a row), then subtracts 7 from d0.
+- `frag_subq_2`: Short code fragment that subtracts 7 from the top of the stack (5 times in a row), then subtracts 7 from d0.
+- `update_fragment_interpolation`: Sets a bit in a status byte based on a parameter and performs interpolation between four 16-bit values retrieved from a table.
+- `fall_through_entry_10`: Entry point part-way through straight-line code: runs one instruction (subq.b) and then falls through into the code that follows, with no return of its own.
+- `parse_and_store_string_data_2`: Calculates an offset into a data table using a parameter, retrieves four 16-bit values, and stores two modified values and two raw values into a global structure.
+- `initialize_shuffle`: Initializes a shuffle sequence by setting up a table with sequential values and updating global variables based on a random seed.
+- `shuffle_bytes`: Shuffles bytes in a table using indices derived from a global word value, then updates multiple global variables with computed results based on bitwise operations.
+- `update_fragment_state`: Increments a counter in a structure and updates status flags based on bitwise manipulations of input bytes.
+- `fall_through_entry_11`: Entry point part-way through straight-line code: runs one instruction (subq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_12`: Entry point part-way through straight-line code: runs one instruction (addq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_13`: Entry point part-way through straight-line code: runs one instruction (addq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_14`: Entry point part-way through straight-line code: runs one instruction (subq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_15`: Entry point part-way through straight-line code: runs one instruction (subq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_16`: Entry point part-way through straight-line code: runs one instruction (addq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_17`: Entry point part-way through straight-line code: runs one instruction (addq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_18`: Entry point part-way through straight-line code: runs one instruction (addq.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_19`: Entry point part-way through straight-line code: runs one instruction (subq.b) and then falls through into the code that follows, with no return of its own.
+- `update_structure_offsets`: Checks a global variable and, if non-zero, performs arithmetic on values from a structure to update several 16-bit fields within that same structure using scaling and conditional offsets.
+- `calculate_coordinate_offsets`: Calculates and stores coordinate values into a structure pointed to by a2 based on bit tests of a global variable and arithmetic involving values from a4 and a5.
+- `parse_and_store_string_data`: Clears twelve bytes in a global structure and then parses strings from a data table into a secondary buffer using arithmetic offsets and multiplication.
+- `process_bit_flags`: Performs a loop that checks bit flags in a byte from a4, updates a global variable, and calls another routine to perform memory operations or bitwise toggling.
+- `clear_hunk_bits`: Loops 20 times to clear the most significant bit of 16-bit words at offsets within a table pointed to by a0.
+- `frag_move_movem_unlk_rts`: Short code fragment that copies the memory at an offset from a5 to the memory at an offset from a4, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `frag_asl_move_jmp`: Short code fragment that shifts d0 left by 1, then copies a location in the code to d0, then jumps to another point in the code.
+- `frag_tst_beq_move_bra`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was zero, then copies the memory at an offset from a5 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `frag_cmp_bne_move_jsr_addq_bra`: Short code fragment that compares d4 with 6, then branches if the last result was not zero, then copies 12 to the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
+- `set_hunk_bits`: Calls another routine and then loops to set the most significant bit of 16-bit words at offsets within a table pointed to by a0, finally storing a byte from a5 into a4.
+- `update_structure_elements`: Writes four 16-bit values into a structure pointed to by a2 at specific offsets, using values from a5 and a4.
+- `update_structure_elements_2`: Calculates two new 16-bit values by adding constants to values from a structure, stores them in the structure, and calls another routine twice with different parameters to update a second structure.
+- `clear_table_entries`: Loops 120 times to clear 16-bit words at offsets within a table pointed to by a0.
+- `call_other_routines`: If the input is not 1, it calls another routine and then calls it again, returning the result of the second call.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `execute_conditional_jump`: Calls another routine, and if the result is not negative one, calls a second routine with three parameters before returning a value.
+- `frag_jsr_rts`: Short code fragment that calls another routine, then returns.
+- `copy_swapped_values`: Loops 8 times to copy and swap 16-bit values between two structures pointed to by a2 and a3 using a value from a4.
+- `frag_movem_lea_move_dbra_pea_jsr_addq_r`: Short code fragment that saves registers on the stack, then loads the address of the memory at an offset from a4 into a0, then copies 15 to d0, then copies 0 to the memory at a0 (advancing a0), then loops back while counting down d0, then pushes the address of the memory at an offset from a4 onto the stack, then calls another routine, then adds 4 to a7, then restores saved registers from the stack, then returns.
+- `frag_jsr_rts_2`: Short code fragment that calls another routine (3 times in a row), then returns.
+- `frag_bsr_jsr_rts`: Short code fragment that calls another routine (6 times in a row), then returns.
+- `perform_blitter_loop`: Iterates through a table to set up blitter parameters and calls a routine to perform transfers, then waits for a DMA bit to clear and writes a value to a hardware register.
+- `sort_and_copy_data`: Performs complex data manipulation including a loop to add values to a table, a conditional loop to sort elements in a table, and a final loop to copy longwords from one table to another.
+- `configure_blitter_parameters`: Iterates through a table of data to calculate and populate a blitter control structure, performing complex arithmetic to determine destination addresses, area sizes, and bitmask values based on entries in a secondary table.
+- `frag_btst_bne`: Short code fragment that tests bit 6 of a fixed memory address (2 times in a row), then branches if the last result was not zero, then tests bit 6 of a fixed memory address (2 times in a row), then branches if the last result was not zero.
 - `setup_blt_registers`: Copies various values from a structure pointed to by a2 into the hardware bitplane and block transfer registers.
-- `poll_until_high_word_clears`: Writes a fixed value to a control field, then repeatedly calls a routine and stores its low word until the high word of the returned value is zero.
-- `forward_call_to_routine`: Calls one routine and returns, adding no logic of its own.
+- `update_graphics_mode_fields_2`: If a value in a global variable is non-negative, it calls two routines to initialize graphics fields, then enters a loop to call another routine and store its result in a global variable.
 - `copy_table_entry_to_buffers`: Reads three 16-bit values from a table entry chosen by flag bits and stores them into two parallel buffers at an offset, substituting all-ones for one value when a flag bit is set.
-- `advance_frame_counter_and_call`: Calls two routines, increments a 16-bit counter in the object, then calls a third routine.
+- `advance_frame_counter_and_call`: Calls two routines, increments a 16-bit counter in a global variable, then calls a third routine.
 - `write_longword_pairs_to_buffers`: Writes a pair of 32-bit values, as high and low words, into two parallel buffers, then writes a second pair eight and twelve bytes further on.
 - `init_sprite_position_from_table`: Looks up a base value in a table indexed by a short entry, adds a second value from the same entry and stores the sum.
 - `setup_paired_buffer_objects`: Initializes an object's fields with a size and an offset, computes two buffer addresses at fixed distances, and calls a routine twice to program them.
 - `clamp_offset_adjusted_value`: Subtracts a stored offset from each of two values when the matching bit in a flag word is set.
 - `write_sprite_control_bytes`: Computes a start value from an input and writes it and derived bytes into two control buffers.
 - `setup_graphics_operation_fields`: Initializes a block of fields for a graphics operation, calls routines to compute an address and a size, and combines a shifted value with a constant into a size field before setting a mode field.
-- `queue_optional_graphics_operation`: When one status bit is set, copies a stored address into the object, sets a size field, optionally offsets the address by a fixed amount and calls a routine to finish the operation.
-- `conditional_finish_graphics_operation`: If one bit of a status byte is set, copies the stored address into the object, calls a routine and clears the mode field.
+- `update_graphics_mode_fields`: Checks bits in a global variable to determine if it should update a graphics structure with a specific size field and call a routine, potentially adding an offset to a buffer address.
 - `setup_and_run_blitter`: Calculates a destination address using values from a4, populates a structure at offset -26982 of a4 with blitter parameters, calls a routine to perform the transfer, and waits for a DMA bit to clear.
 - `setup_and_run_blitter_alt`: Calculates a destination address using values from a4, populates a structure at offset -26982 of a4 with different blitter parameters, calls a routine to perform the transfer, and waits for a DMA bit to clear.
 - `initialize_graphics_buffers`: If a value at a specific offset in a4 is non-negative, it sets a field in a structure, calls another routine to setup graphics fields, calls another routine to initialize sprite positions, and calls another routine to setup paired buffer objects.
 - `write_longword_into_double_buffers`: Reads a 32-bit value through a pointer table and writes its high and low words into two parallel buffers at an offset computed from a stored position.
-- `setup_cia_timer_interrupt`: Writes a sequence of values to the CIA-A timer and interrupt control registers and the interrupt enable register to set up a timer interrupt; some decompiled values are garbled.
-- `advance_timer_and_acknowledge_interrupt`: When a status bit is set, advances a counter, and when a timer reaches its limit it resets state fields and calls routines to restart the sequence.
-- `return_stack_value`: It returns the 64-bit value that was passed to it on the stack without modifying anything.
+- `configure_cia_timer_and_interrupts`: Writes a sequence of constants to the CIA A timer and interrupt control registers and then to the interrupt enable register, with one call.
+- `handle_cia_interrupt`: Reads a byte from the CIAA interrupt control register and checks a 16-bit value at an offset from a4 and a 16-bit value at another offset from a4.
+- `handle_interrupt_and_update_state`: Checks a bit in the interrupt request register, then performs a series of conditional updates to various 16-bit and 8-bit values at offsets from a4, calls several other routines, and finally writes a value to the interrupt acknowledge register before returning via an exception return.
+- `frag_tst_bra`: Short code fragment that tests the memory at an offset from a4, then jumps to another point in the code.
 - `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
-- `swap_double_buffer_pointers`: Exchanges front and back pointers for several double-buffered lists and writes the chosen list to the copper list pointer register.
+- `frag_tst_bmi_move_movem_bra`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was negative, then copies 0 to the memory at an offset from a4, then saves registers on the stack, then jumps to another point in the code.
+- `copy_longword_chain_to_cop`: Moves several longwords from a stack-based chain to another location, stores one of these values into a cop register, and sets another cop register to zero if a condition is met.
 - `compute_position_deltas_and_copy`: Computes the differences between current and previous coordinate fields, copies several fields into their companion fields, and clears a counter.
 - `fill_column_cells_with_ff`: Computes a table address from a pair of 16-bit inputs, calls one routine, then writes all ones to eight bytes spaced 44 bytes apart in the table.
-- `fill_cells_in_nested_loop`: Clears two values in a4, then executes nested loops that call another routine to fill column cells, using values from a stack-based structure to control the iteration counts.
-- `build_blitter_block_list`: Constructs a series of Blitter block transfer commands by populates a list with source and destination addresses, widths, and heights, then updates the copper list and enables DMA channels.
+- `fill_cells_in_nested_loop`: Clears two 16-bit values in a4, then executes nested loops that call another routine to fill column cells, using values from a stack-based structure to control the iteration counts.
+- `build_blitter_graphics_tables`: Populates several memory tables with interleaved coordinate or color data through multiple loops, then updates the copper list, clears the blitter control registers, and enables DMA channels.
 - `function_epilogue_2`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
-- `update_cell_state_and_position_2`: Initializes several fields in a structure pointed to by a4, updates a bitmask derived from d2, and modifies a status word based on bitwise operations.
-- `update_cell_bit_two`: Tests bit 2 of register d2; if set, it writes the word in d0 to an offset of minus 20762 from the pointer in a4 and branches to another routine, otherwise it branches to another routine.
-- `update_cell_status`: Tests a word at offset 20508 in a structure pointed to by a4; if non-zero, it branches to another routine, otherwise it writes d0 to offset 20762 of the structure, modifies d2 by masking bit 0 and 1 and setting bit 1, writes 0 and 1 to offsets 0 and 2 of a structure in a1, decrements a 16-bit value at offset 20748 in the structure in a4, and branches to another routine based on the result.
-- `update_cell_mask`: Tests bit 2 of register d4; if set, it performs a bitwise AND on register d2 with 3, writes the result to an offset of minus 20758 from the pointer in a4, and branches to another routine, otherwise it branches to another routine.
-- `update_cell_bit_three`: Tests bit 3 of register d2; if set, it writes the word in d0 to an offset of minus 20762 from the pointer in a4 and branches to another routine, otherwise it branches to another routine.
-- `update_cell_state_and_position`: Checks a status word in a structure pointed to by a4; if zero, it initializes several fields including a bitmask derived from d2, writes values to a table via a1, and calls reset_cell_loop_then_mark.
-- `modify_status_word`: Performs bitwise operations on d2, moves a word from one offset of a4 to another, and updates several other offsets in a4 based on the result.
-- `update_cell_data`: Checks bits in a value at an offset from a4, clears a word at an offset, and if a specific bit is set, writes two words to a table at a1 and modifies a value at an offset from a4.
-- `update_cell_values`: If bit 3 of d0 is set, writes four words to a table at a1 and calls another routine; otherwise, it modifies a value in d2 based on bits in a global variable and updates a global variable.
+- `update_coordinate_and_status`: Clears two 32-bit values in a structure pointed to by a4, compares two 32-bit values formed by swapping two 16-bit words from that structure, and if they are not equal, updates a status field and potentially modifies a 16-bit value at an offset from a4 based on bit tests and comparisons.
+- `frag_btst_beq_move_bra`: Short code fragment that tests bit 2 of d2, then branches if the last result was zero, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `update_cell_counter`: Tests a 16-bit word at offset -20736 from a4; if zero, it writes d0 to offset -20730 of a4, modifies d2 by masking with 3 and setting bit 2, writes 0 to a1 and 1 to offset 2 of a1, decrements a 16-bit value at offset -20748 of a4, and if the result is negative, sets that value to 0.
+- `frag_btst_beq_andi_move_bra`: Short code fragment that tests bit 2 of d4, then branches if the last result was zero, then masks d2 with 3, then copies d2 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_btst_beq_move_bra_2`: Short code fragment that tests bit 3 of d2, then branches if the last result was zero, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `reset_cell_loop_then_mark_2`: Tests a 16-bit value at an offset from a4, and if zero, performs several 16-bit writes to a4 and a1, calls another routine, and then performs conditional 16-bit writes based on the results of swapping and comparing d0 and d1.
+- `frag_andi_bset_move_tst_beq_bra`: Short code fragment that masks d2 with 12, then sets bit 1 of d2, then copies the memory at an offset from a4 to the memory at an offset from a4, then copies d2 to the memory at an offset from a4 (2 times in a row), then tests the memory at an offset from a4, then branches if the last result was zero, then copies 0 to the memory at an offset from a4, then jumps to another point in the code.
+- `modify_offset_data`: Loads a 16-bit word from offset -20744 of a4 and checks if bits 2 and 3 are clear; if so, it loads a 16-bit word from offset -20728 of a4, clears that location, checks bit 2 of the loaded value, and if set, writes 0 to a1 and 1 to offset 2 of a1, decrements a 16-bit value at offset -20732 of a4 twice, and if the result is negative, sets that value to 0.
+- `update_offset_values_2`: Tests bit 3 of d0, and if set, writes several 16-bit values to a1, calls another routine, and then performs conditional 16-bit writes to a4 based on the value of a global variable.
 - `update_offset_values`: Checks a bit in a global variable and, if set, modifies a value in d2 by adding or subtracting 16, then stores the result in a global variable.
-- `update_position_with_bounds`: Adjusts an x and a y position by direction flags, clamps each to its range, stores a derived offset from the x value, and calls a routine to finish.
+- `update_position_with_bounds`: Checks if a value is positive, then adjusts two 16-bit coordinates based on bitwise direction flags, clamps them to specific ranges, and stores a derived 16-bit value at a new offset before calling another routine.
 - `reset_cell_loop_then_mark`: Clears a pending flag if set, computes a table index from position values, and calls two routines repeatedly until one returns zero.
 - `program_blitter_three_rows`: Loops three times, waiting for the blitter to be idle each time, and writes the blitter control, mask, modulo, pointer and size registers.
 - `program_blitter_three_rows_swapped`: Loops three times, waiting for the blitter to be idle each time, and writes the blitter control, mask, modulo, pointer and size registers.
-- `copy_32_byte_cell_planes`: Copies a 32-byte entry from a table selected by a shifted index into a destination block, writing each byte at offsets that step by a fixed row spacing and by a second plane offset.
-- `copy_32_bytes_strided_destination`: Copies 32 bytes from an input pointer into a destination block, writing each byte at offsets that step by a fixed row spacing and by a second plane offset.
+- `calculate_address_offsets`: Calculates new values for a2 and a3 using d2, d3, d5, and d6 through multiplication, bit shifting, and addition with a global variable.
+- `copy_32_bytes_strided_destination`: Copies 32 bytes from a source pointed to by a3 into a destination pointed to by a2, using fixed offsets for each byte that follow a strided pattern across two distinct memory regions.
 - `write_four_positions_to_lists`: Writes four 32-bit positions into each of two output lists, each position being a base offset plus a stored value adjusted by a small amount.
 - `wait_for_flag_then_clear`: Busy-waits until a state flag becomes nonzero, then clears it.
 - `program_blitter_from_table_entry`: Loads a value from a table selected by its input, waits until the blitter is idle, then writes a set of blitter registers with constants and offsets.
 - `copy_and_process_data`: Copies bytes from a source table to a destination table using a loop, then performs a second loop that copies words from a table to a destination while calculating a value based on division and multiplication.
 - `copy_32_words_three_destinations`: Copies 32 words from an input block into three destinations: two state structures and a fixed table in the object.
-- `clear_word_array`: Fills an array of words with zero using a loop that runs 29384 times.
+- `frag_movem_movea_move_dbra_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a4 to a0, then copies the memory at a0 to a0, then copies 29040 to d0, then copies 0 to the memory at a0 (advancing a0), then loops back while counting down d0, then restores saved registers from the stack, then returns.
 - `load_and_copy_structure`: Decrements a global counter and, if it reaches zero, calls another routine, then calculates an offset to copy three words from a table into a local structure and calls copy_32_words_three_destinations.
 - `write_calculated_positions`: Copies several values from the stack to global variables, calculates a new value by shifting and masking a global word, and calls write_four_positions_to_lists.
-- `set_word_to_all_ones`: Writes the word 65535 to an offset of minus 20962 from the pointer in a4 and returns.
-- `clear_flag_word`: Sets one 16-bit state word to zero and returns.
+- `frag_move_rts`: Short code fragment that copies 65535 to the memory at an offset from a4, then returns.
+- `frag_move_rts_2`: Short code fragment that copies 0 to the memory at an offset from a4, then returns.
 - `reset_state_fields_to_defaults`: Sets four longwords to all ones, clears several 16-bit fields in two tables and a state flag, and sets a counter to one.
 - `read_timer_values`: Reads bytes from CIAA and CIAB timer registers to construct two 32-bit values, which are then stored in global variables.
 - `process_keyboard_input`: Reads a byte from the keyboard serial register, performs bitwise operations to transform it, stores the result in a global variable, and toggles a bit in a CIAA control register.
 - `test_key_and_set_flag`: Compares a word at an offset from a4 to a constant and checks a byte at an offset from a4, and if a specific byte in d0 matches a constant, stores a byte at an offset from a4.
-- `check_key_and_reset_flag`: Compares a byte in d0 to 107; if it does not match, it branches to another routine, otherwise it writes a byte of all ones to an offset of minus 20573 from the pointer in a4 and branches to another routine.
-- `clear_byte_and_branch`: Writes a zero byte to an offset of minus 20637 from the pointer in a4 and branches to another routine.
-- `fetch_and_compare_byte`: Checks the sign of d0, and if positive, loads a byte from a table at an offset from a4 using d0 as an index, then compares it to a constant and branches.
-- `toggle_key_flags`: Compares d0 against three specific byte values and, if a match is found, inverts the corresponding byte in a global variable.
-- `save_registers_and_branch`: Pushes registers d0 through d7 and a0 through a6 onto the stack, loads a pointer from an offset of 64 from the stack pointer into a0, and branches to another routine.
-- `copy_word_table`: Calls another routine, and if a byte at an offset from a4 matches itself, enters a loop that copies 32 words from one location to another using a4 as a base.
-- `save_registers_and_branch_short`: Pushes registers d0 through d7 and a0 through a6 onto the stack and branches to another routine.
-- `reset_and_copy_table`: Checks if a word at an offset from a4 is non-negative, and if so, sets it to all ones, calls another routine, and enters a loop that runs 8 times.
+- `calculate_and_copy_words_2`: Calls another routine to increment a counter in a4, and if the counter is not equal to a specific byte, executes a loop that copies 32 words from one location to another.
+- `reset_counter_and_fill`: Checks if a 16-bit value at an offset from a4 is non-negative, and if so, sets it to negative one and executes a loop that calls another routine 15 times.
 - `calculate_and_copy_words`: Runs a loop 31 times to calculate three scaled values from a word in a0 using another routine, stores them in a table at offset -20568 of a4, and then calls a routine to copy 32 words from that table.
-- `calculate_scaled_value`: Multiplies d1 by d7, divides the result by 15, and then combines this with d2 shifted left by 4 bits.
-- `copy_words_loop`: Copies 31 words from a source pointed to by a pointer at offset 64 of the stack to a destination at offset -20680 of a4 using a loop.
-- `call_setup_sequence_routines`: Calls a routine with an argument computed from its input, then calls two more routines.
-- `fill_column_cells`: Iterates through a table at a2, and if a byte is neither zero nor 32, calls another routine with parameters pushed from the stack.
-- `initialize_setup_sequences`: Calls call_setup_sequence_routines and build_rows_from_two_lists after performing data initialization.
+- `frag_and_mulu_divu_lsl_or_rts`: Short code fragment that masks d1 with 15, then multiplies d1 by d7 (unsigned), then divides d1 by 15 (unsigned), then shifts d2 left by 4, then merges d1 into d2, then returns.
+- `frag_movem_movea_lea_move_dbra_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a0, then loads the address of the memory at an offset from a4 into a1, then copies 31 to d0, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d0, then restores saved registers from the stack, then returns.
+- `initialize_global_pointer_tables`: Calculates a base address and populates numerous global variables with various offsets and pointers derived from that base.
+- `process_conditional_list_entries`: Computes a 16-bit value from two bytes at an offset of a pointer in a4, then checks a flag at offset 16 of a5 to conditionally call a routine twice with specific arithmetic offsets, calls four other routines, and if the flag is set, calls the same routine twice more with the same arithmetic offsets.
+- `execute_conditional_sequence`: Calls a routine with a constant, then checks a 16-bit value at offset 8 of a5 to conditionally call another routine and a third routine, repeats this check, and calls three more routines before returning.
+- `execute_multiple_subroutines`: Calls six different subroutines in sequence and then returns.
+- `dispatch_audio_commands`: Iterates through a table, calls a subroutine to process each entry, and performs multiple conditional calls to various subroutines to update values in a structure.
+- `frag_move_jsr_pea_addq_bra`: Short code fragment that copies the memory at an offset from a4 to the memory at an offset from a4 (2 times in a row), then calls another routine, then pushes the address of the memory at an offset from a4 onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `fill_and_copy_data`: Calls two subroutines with specific parameters, copies two longwords to a destination, and then calls a third subroutine.
+- `initialize_and_fill_structure`: Copies two words from a structure to the stack, calls a subroutine, copies two longwords to a destination, and calls another subroutine.
+- `populate_data_table`: Executes a loop that calculates and writes several different word values into a table at specific offsets derived from a counter.
+- `update_specific_table_entries`: Copies two longwords to a destination, calls a subroutine, and then calls another subroutine with two words on the stack.
+- `process_audio_parameter_list`: Copies several longwords to a destination, calls multiple subroutines to perform bitwise OR operations on the results, and then calls a final subroutine.
+- `frag_pea_jsr_addq_bra`: Short code fragment that pushes the address of the memory at an offset from a4 onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_pea_jsr_addq_bra_2`: Short code fragment that pushes the address of the memory at an offset from a4 onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `execute_complex_sequence`: Calls several routines using offsets from a4, performs bitwise OR operations on the results stored in d4, stores two longwords from a4 into new locations, and calls several other routines with specific word constants on the stack before calling another routine with a value from a4.
+- `frag_move_pea_jsr_addq_or_bra`: Short code fragment that copies 4 to the memory at an offset from a4, then copies the memory at an offset from a4 to the stack, then pushes the address of a location in the code onto the stack, then calls another routine, then adds 8 to a7, then merges d0 into d4, then calls another routine, then jumps to another point in the code.
+- `process_multiple_data_points`: Sets a word at an offset from a4 to 4, performs five consecutive calls to a routine using pointers from a4 and ORs the results into d4, calls another routine, and then calls two different routines with the constants 1 and 2 on the stack.
+- `copy_table_and_dispatch`: Copies words from a source table to a destination table in a loop, then executes a jump table based on a value in a register.
+- `copy_table_data`: Copies four 16-bit values from a table to a destination structure using offsets derived from two other values, then enters a loop to copy eight 16-bit values from a second table to the destination structure.
+- `process_complex_command_sequence`: Copies words from a table to a destination using a loop, then executes a series of conditional branches to call various subroutines based on a command value from a structure.
+- `update_flagged_byte_loop`: Copies a byte from an offset of a4 to the stack, then if a byte at another offset of a4 is non-zero, it sets that byte to all ones, calls a routine, and checks a bitmask against two bytes at offsets of a4 to conditionally clear them and loop back.
+- `decrement_and_copy_blocks`: Copies a byte from a5 to a4, then decrements several 16-bit values at offsets from a4 and calls another routine if certain conditions are met.
+- `prepare_and_call_fill_routine`: Calculates two 16-bit values by shifting bytes from a4 and stores them on the stack, pushes two constants and a longword from a4 onto the stack, and calls a routine twice using a nested routine to prepare arguments.
+- `fill_cells_with_calculated_offsets`: Calculates several 16-bit values using arithmetic on a4 and a5, then executes nested loops that call another routine to fill cells using values from a stack-based structure.
+- `process_input_and_update_display`: Calculates sprite dimensions and offsets, then enters a loop that processes character input from a global buffer, updates a text string, performs a numeric conversion for a comparison against a table, and calls routines to blit sprites, dispatch audio commands, and build display rows.
 - `copy_16_words_then_call`: Copies sixteen 16-bit words from an input block into a fixed table in the object, then calls one routine on that table.
-- `build_rows_from_two_lists`: When a first counter is nonzero, initializes a set of position fields and calls a routine in a loop, advancing a stored address by a fixed stride each pass until the routine returns zero.
-- `place_flagged_cells_into_lists`: Loops over an input list of entries and, for each entry whose flag is negative, computes a position from table values and clamps a vertical value to a window.
+- `dispatch_audio_parameter_commands`: Reads a command value from a structure and executes a series of conditional branches that either call another routine with specific parameters or update two global variables with values from a table and a constant.
+- `update_table_elements`: Performs a loop that modifies values in a table by decrementing them, conditionally sets table entries to all ones, and calls subroutines to update specific entries based on calculated values.
+- `process_flagged_list_entries_2`: Loops over an input list of entries and, for each entry whose flag is negative, computes a position from table values and clamps a vertical value.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `frag_cmpi_beq_tst_bne_bra`: Short code fragment that compares the memory at an offset from a4 with 65535, then branches if the last result was zero, then tests the memory at an offset from a4, then branches if the last result was not zero, then jumps to another point in the code.
+- `frag_move_jsr_addq_bra_5`: Short code fragment that copies 254 to the stack, then calls another routine, then adds 2 to a7, then copies 4 to the memory at an offset from a4, then jumps to another point in the code.
+- `fetch_and_transform_string_byte`: Iterates through a data buffer using a global index until a non-zero byte is found, then either sets a global word to negative one if the byte is negative two or performs a transformation by adding 101 to the byte value and returning it.
+- `update_index_and_value`: If a byte in d4 is negative two, it sets a global word to negative one; otherwise, it calculates an offset using a global word and a value from a table, updates a global word, and potentially sets d4 to 32, 64, or negative one based on the value read.
+- `frag_move_ext_add_movem_unlk_rts`: Short code fragment that copies d4 to d0, then sign-extends d0, then copies d0 to d5, then adds 101 to d5, then copies d5 to d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `update_timer_and_decrement_counter_2`: Tests a 16-bit value at an offset from a5, and if zero, calls two routines and performs several 16-bit writes to a4 based on the results of subtractions.
+- `update_timer_and_decrement_counter`: Checks if a word at offset 8 from a5 is negative; if not, it checks if a word at offset 48 from a4 is non-zero, then writes two calculated 16-bit values to a structure, increments a global word, and conditionally decrements the value at offset 48 from a4 and increments a global word if a specific bit is set and the value remains greater than one, before calling another routine.
+- `increment_timer_and_counter`: If a word at an offset from a4 is non-zero, it writes two 16-bit values to a structure, increments a global word, and if a bit is set and a counter is greater than one, increments another global word.
+- `decrement_timer_and_counter_2`: If a word at an offset from a4 is non-zero, it writes two 16-bit values to a structure, increments a global word, and if a bit is set and a condition is met, calls another routine.
+- `decrement_timer_and_counter`: If a word at an offset from a4 is non-zero, it writes two 16-bit values to a structure, increments a global word, and if a bit is set and a counter is greater than one, decrements another global word.
+- `blit_tiled_sprite_blocks`: Calculates dimensions and memory offsets for two sets of sprite-like tiles based on values in a structure, then executes a loop that calls program_blitter_from_block to draw multiple blocks of data to a destination buffer.
+- `build_rows_from_two_lists`: If a counter is non-zero, it initializes a set of position fields and calls another routine in a loop, advancing a stored address by a fixed stride each pass until the routine returns zero; it then repeats the same process for a second list if a second counter is also non-zero.
+- `process_flagged_list_entries`: Loops over an input list of entries and, for each entry whose flag is negative, computes a position from table values and clamps a vertical value to a window.
+- `copy_data_blocks_2`: Calculates an offset into a table using a value from a register and a global variable, then copies two sets of bytes from that table location.
+- `copy_data_blocks`: Calculates an offset into a table using a value from a register and a global variable, then copies two sets of bytes from that table location to a destination buffer.
+- `update_dual_tables_2`: Writes two 16-bit values to a4, calls another routine, writes a 32-bit value to a location pointed to by a2, calls another routine twice, and finally calls a third routine with three 32-bit values and a 16-bit value.
+- `update_dual_tables`: Copies three 32-bit values from registers into two separate tables at offsets determined by a value from a global variable.
+- `frag_movem_move_bsr_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a4 to d0, then copies the memory at an offset from a4 to d1, then copies the memory at an offset from a4 to d3, then copies 16 to d2, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_move_jsr_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a4 to d0, then copies the memory at an offset from a4 to d1, then copies the memory at an offset from a4 to d3, then copies 16 to d2, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_tst_bpl_rts`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was not negative, then returns.
+- `copy_nested_tables`: Performs a triple-nested loop to copy bytes from a source table into a destination table.
+- `initialize_structure_from_list`: Clears several global variables, iterates through a list of pointers to clear the memory they point to, and then populates a structure with calculated values and offsets.
+- `frag_clr_move_rts`: Short code fragment that clears the memory at an offset from a4, then copies 65535 to the memory at an offset from a4, then copies 0 to a fixed memory address (4 times in a row), then copies 15 to a fixed memory address, then returns.
+- `frag_move_rts_3`: Short code fragment that copies 65535 to the memory at an offset from a4, then returns.
+- `frag_tst_beq_movem_bsr_rts`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was zero, then saves registers on the stack, then calls another routine, then restores saved registers from the stack, then returns.
+- `update_audio_and_dma_state`: Iterates through a table of three entries to update audio volume and channel parameters based on internal arithmetic, then manages DMA controller settings and a secondary loop to reset or update audio channel pointers and volume levels.
+- `update_entity_state`: Loads an entity structure from a table based on an index, updates its position and hardware DMA settings, and modifies various global state variables.
+- `update_audio_parameters`: Iterates through a table to compare a byte at offset 24 with 5, then performs arithmetic on values from a structure to update a 16-bit word at offset 8 of a destination and a word at offset 18 of the source.
+- `process_interrupt_requests`: Calls another routine, then checks if bit 3 of the result of an AND operation between the interrupt mask and interrupt request registers is set.
+- `copy_data_table`: Copies 19 words from one memory location to another using a loop, where the destination is a table and the source consists of two separate memory areas.
+- `update_audio_parameter_and_call_handler`: Extracts a byte and a word from a structure, writes the byte to a global variable at a negative offset from a pointer, and calls another routine with the word passed on the stack.
+- `update_audio_and_interrupt_settings`: Calculates an offset from a value on the stack to write a longword from a table into a memory location and writes a word zero to another location, then calls another routine.
+- `frag_moveq_bset_move_asl_rts`: Short code fragment that loads 0 into d0, then sets bit d1 of d0, then copies d0 to a fixed memory address, then copies 128 to d0, then shifts d0 left by d1, then copies d0 to a fixed memory address (2 times in a row), then returns.
+- `configure_audio_hardware`: Calculates an offset using bit manipulation on d0, loads a value from a table, and updates audio registers including a volume register and an interrupt request register.
+- `frag_move_and_cmp_blt_addq_rts_asl_lea`: Short code fragment that copies the memory at a1 (advancing a1) to d0, then masks d0 with 255, then compares d0 with 7, then branches if the comparison was less, then adds 1 to a1, then returns, then shifts d0 left by 2, then loads the address of the memory at an offset from a4 into a0, then copies an indexed entry from a0 to a0, then jumps to the address in a0.
+- `frag_move_beq_movea_bra_lea_rts`: Short code fragment that copies the memory at a1 (advancing a1) to d0, then branches if the last result was zero, then copies the memory at a1 to a1, then jumps to another point in the code, then loads the address of the memory at an offset from a4 into a0, then copies 1 to an indexed entry from a0, then returns.
+- `transfer_audio_data`: Multiplies a byte from a buffer by 10, uses the result to index a table to load several values, and writes them to a destination structure and another table before calling another routine.
+- `process_audio_buffer`: Loads a byte from a buffer, multiplies it by 10, and uses the result to index a table to update a destination structure and several entries in another table before calling another routine.
+- `frag_moveq_move_and_lea_bra`: Short code fragment that loads 0 into d0, then copies the memory at a1 (advancing a1) to d0, then masks d0 with 255, then loads the address of the memory at an offset from a4 into a0, then copies d0 to an indexed entry from a0, then jumps to another point in the code.
+- `frag_moveq_move_and_lea_subq_beq_asl_su`: Short code fragment that loads 0 into d0, then copies the memory at a1 (advancing a1) to d0, then masks d0 with 255, then loads the address of the memory at an offset from a4 into a0, then subtracts 1 from an indexed entry from a0, then branches if the last result was zero, then shifts d0 left by 1, then subtracts d0 from a1, then jumps to another point in the code.
+- `frag_moveq_move_and_lea_tst_beq_asl_sub`: Short code fragment that loads 0 into d0, then copies the memory at a1 (advancing a1) to d0, then masks d0 with 255, then loads the address of the memory at an offset from a4 into a0, then tests an indexed entry from a0, then branches if the last result was zero, then shifts d0 left by 1, then subtracts d0 from a1, then jumps to another point in the code.
+- `tiny_addq_rts`: Small routine of 2 instructions that adds 1 to a1, then returns.
+- `frag_move_asr_bra`: Short code fragment that copies d3 to d1, then shifts d1 right by 1, then jumps to another point in the code.
+- `clear_memory_block`: Calls another routine, then fills a block of memory starting at a calculated address with zeros using a loop, and finally calls another routine via a jump.
+- `frag_lea_rts`: Short code fragment that loads the address of a fixed memory address into a4, then returns.
+- `frag_link_movem_movea_jsr_unlk_rts`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then copies the memory at an offset from a5 to a0, then copies a fixed memory address to a1, then copies the memory at a1 to a1, then calls the routine whose address is in a1, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `execute_jump_vector`: Loads a function pointer from a structure and calls it.
+- `frag_link_movem_move_movea_jsr_unlk_rts`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then copies the memory at an offset from a5 to d0, then copies a fixed memory address to a1, then copies the memory at an offset from a1 to a1, then calls the routine whose address is in a1, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `frag_link_movem_movea_jsr_unlk_rts_2`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then copies a fixed memory address to a1, then copies the memory at an offset from a1 to a1, then calls the routine whose address is in a1, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `multiply_32_bit_values`: Computes the full 64-bit product of two 32-bit values using the cross terms of their 16-bit halves.
+- `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_4`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_5`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_6`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_7`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_8`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_9`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_10`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_11`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_12`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_13`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_14`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_15`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_16`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_17`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_3`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `frag_jmp`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_2`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_3`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_4`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_5`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_6`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_7`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_8`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_9`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_10`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_11`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_12`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_13`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_14`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_15`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_16`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_17`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_18`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_19`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_20`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_21`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_22`: Short code fragment that jumps to another point in the code.
+
+### Blades of Steel.adf bytes 11264-25088 (code never loaded by a reference run)
+
+- `frag_ori_jmp`: Short code fragment that merges 0 into d0, then merges 132 into d1, then merges 0 into d0, then jumps to another point in the code.

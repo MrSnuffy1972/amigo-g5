@@ -869,6 +869,7 @@
 - `frag_link_bra_2`: Short code fragment that creates a stack frame in a5, then jumps to another point in the code.
 - `frag_link_movea_move_sub_bra`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to a3, then copies the memory at an offset from a3 to d2, then subtracts the memory at an offset from a3 from d2, then copies d2 to d0, then jumps to another point in the code.
 - `frag_unlk_movea_addq_jmp`: Short code fragment that removes the stack frame held in a5, then copies the top of the stack to a0, then adds 4 to a7, then jumps to the address in a0.
+- `adjust_pointer`: Adjusts a pointer value to ensure it is aligned to an even address by clearing the least significant bit, then performs a jump to the adjusted address.
 - `function_epilogue_60`: Function exit sequence shared or jumped to by a routine: removes the stack frame with unlk, then returns to the caller.
 - `setup_and_branch_3`: Creates a stack frame using a5 and branches to another routine.
 - `update_longword_from_pointer`: Compares a longword at offset 28 of a pointer found at offset 8 of a structure against a constant, and if they match, calls another routine using a pointer from the structure and a value from offset 4 of the structure, then updates a longword at offset -4 of the structure with the return value.
@@ -1373,4 +1374,3 @@
 - `sets_frame_byte_to_one`: Writes the value 1 to a byte at offset -2 relative to the frame pointer a5, then returns.
 - `pushes_frame_byte_and_calls`: Pushes the byte at offset -1 from the frame pointer a5 onto the stack and calls a fixed routine with it as the argument, then returns.
 - `pushes_frame_byte_and_calls_again`: Pushes the byte at offset -1 from the frame pointer a5 onto the stack and calls a fixed routine with it as the argument, then returns.
-- `dispatch_table_loop_calls`: Repeatedly reads a 16-bit index from a word table in the global area, clamps it to a maximum of 80 by substituting -1 when it is larger, and calls the routine at the table-relative address it selects.

@@ -5,6 +5,7 @@
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 (continued)
 
+- `dispatch_table_loop_calls`: Repeatedly reads a 16-bit index from a word table in the global area, clamps it to a maximum of 80 by substituting -1 when it is larger, and calls the routine at the table-relative address it selects.
 - `calls_two_routines_then_branches`: Calls two routines at fixed absolute addresses in sequence, then branches unconditionally to a location just past the start of this block without storing or reading any data itself.
 - `call_chain_walker_then_jump`: Calls the chain-walking routine, then pops the frame link and two saved values from the stack and jumps through a pointer held at offset 8 from the frame base.
 - `build_message_pair_and_draw`: Copies a fixed 80-column string from a global text table into a stack buffer and a 15-character string into a second buffer, selecting alternate text (a status-dependent 15-character string) when a flag is set and scanning a 58-byte global table for specific code values.

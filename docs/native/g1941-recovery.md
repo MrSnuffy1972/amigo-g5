@@ -9,17 +9,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (902112 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 4 raw-word lines |
 | Functions named and described | pass, 16 of 16 named (0 author symbols), 16 of 16 described (5 by rule, 1 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 131 of 131 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 140 of 140 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 308 of 308 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 382 of 382 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 92478 |
-| code | 1372 |
-| data | 762448 |
+| code | 1410 |
+| data | 762410 |
 | padding | 758 |
 | unused | 45056 |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Kick Off 2 - Return to Europe v2.1e (1991)(Anco)[cr QTX][f Abandon].adf:bootblock | 1 | 54 | 4 |
-| logged disk load from Kick Off 2 - Return to Europe v2.1e (1991)(Anco)[cr QTX][f Abandon].adf boot-block load | 1 | 0 | 0 |
+| logged disk load from Kick Off 2 - Return to Europe v2.1e (1991)(Anco)[cr QTX][f Abandon].adf boot-block load | 1 | 16 | 0 |
 | logged disk load from Kick Off 2 - Return to Europe v2.1e (1991)(Anco)[cr QTX][f Abandon].adf boot-block load | 1 | 88 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 215 | 8 |
@@ -39,7 +39,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - kick off 2 - return to europe v2.1e (1991)(anco)[cr qtx][f abandon]/Kick Off 2 - Return to Europe v2.1e (1991)(Anco)[cr QTX][f Abandon].adf: the boot block reads 20992 bytes from disk offset 1536 to an address (found statically); recovered as a unit
 - kick off 2 - return to europe v2.1e (1991)(anco)[cr qtx][f abandon]/Kick Off 2 - Return to Europe v2.1e (1991)(Anco)[cr QTX][f Abandon].adf: the boot block reads 73728 bytes from disk offset 811008 to an address (found statically); recovered as a unit
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 129 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 138 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - kick off 2 - return to europe v2.1e (1991)(anco)[cr qtx][f abandon]/Kick Off 2 - Return to Europe v2.1e (1991)(Anco)[cr QTX][f Abandon].adf: 2 logged loads cover 94720 bytes of the image
 - kick off 2 - return to europe v2.1e (1991)(anco)[cr qtx][f abandon]/Kick Off 2 - Return to Europe v2.1e (1991)(Anco)[cr QTX][f Abandon].adf: blocks 2-2 (bytes 1024-1536) outside the filesystem hold data, not code (opcode density 0.031, entropy 2.53)
 - kick off 2 - return to europe v2.1e (1991)(anco)[cr qtx][f abandon]/Kick Off 2 - Return to Europe v2.1e (1991)(Anco)[cr QTX][f Abandon].adf: blocks 153-168 (bytes 78336-86528) outside the filesystem hold data, not code (opcode density 0.008, entropy 7.14)

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901248 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 61 raw-word lines |
-| Functions named and described | pass, 446 of 446 named (0 author symbols), 446 of 446 described (31 by rule, 75 by the local model) |
+| Functions named and described | pass, 449 of 449 named (0 author symbols), 449 of 449 described (32 by rule, 76 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1865 of 1877 (99.36%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8339 of 8342 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 8359 of 8362 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 115868 |
-| code | 33624 |
-| data | 751726 |
+| code | 33680 |
+| data | 751670 |
 | padding | 30 |
 
 ## Code units
@@ -27,8 +27,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Addams Family, The (demo) (1992)(Ocean)(M3)[a].adf:bootblock | 1 | 33 | 3 |
-| logged disk load from Addams Family, The (demo) (1992)(Ocean)(M3)[a].adf boot-block load | 1 | 8270 | 436 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| logged disk load from Addams Family, The (demo) (1992)(Ocean)(M3)[a].adf boot-block load | 1 | 8274 | 437 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | logged disk load from Addams Family, The (demo) (1992)(Ocean)(M3)[a].adf | 1 | 37 | 5 |
 
@@ -40,8 +40,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 11 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - prefix run f100 ignored: it logged 1046 PCs the canonical run never executed (not a prefix of it)
 - prefix run f50 ignored: it logged 1046 PCs the canonical run never executed (not a prefix of it)
-- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - addams family, the (demo) (1992)(ocean)(m3)[a]/Addams Family, The (demo) (1992)(Ocean)(M3)[a].adf: 35 executed PCs whose RAM was overwritten before any snapshot match its bytes 0-240: recovered as a unit run at an address
 - addams family, the (demo) (1992)(ocean)(m3)[a]/Addams Family, The (demo) (1992)(Ocean)(M3)[a].adf: 2 logged loads cover 156912 bytes of the image
 - addams family, the (demo) (1992)(ocean)(m3)[a]/Addams Family, The (demo) (1992)(Ocean)(M3)[a].adf: blocks 2-33 (bytes 1024-17408) outside the filesystem hold data, not code (opcode density 0.001, entropy 5.09)
@@ -53,12 +53,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Copy protection found
 
-- `wait_blitter_done_and_clear_intreq` (Addams Family, The (demo) (1992)(Ocean)(M3)[a].adf boot-block load +an address to an address (156672 bytes)): Loads custom chip base into a1, waits for blitter busy bit to clear via two helper calls, then writes 2 to INTREQ and 16384 to DSKLEN, returning -1 or 0 in d0. Kind: track/disk check (sync/length check). Pass path: the loop continues (bVar2 remains true) and eventually exits via the loop condition, or specifically, the branch where the check does not trigger an immediate return/failure.
+- `configure_cia_timer_loop` (Addams Family, The (demo) (1992)(Ocean)(M3)[a].adf boot-block load +an address to an address (156672 bytes)): Checks a global flag and input register, then writes constant values to CIA timer hardware registers in a loop until a specific bit condition is met. Kind: track/disk check (sync/length check). Pass path: the loop continues (bVar2 remains true) and eventually exits via the loop condition, or specifically, the branch where the check does not trigger an immediate return/failure.
 - `enable_disk_dma_and_check_signal` (Addams Family, The (demo) (1992)(Ocean)(M3)[a].adf boot-block load +an address to an address (156672 bytes)): Writes 1024 to the ADKCON register to enable disk DMA, tests a word at offset -30 from a6 and sets d1 to 255 if that value is negative. Kind: disk/track check (ADKCON/hardware-dependent check). Pass path: The routine checks a value (likely a disk-related or timing-related flag or checksum) and, if certain conditions are met, modifies a bitmask in memory. A successful check allows the routine to proceed or sets a state that permits the subseq.
 - `pulse_ciab_disk_select_line` (Addams Family, The (demo) (1992)(Ocean)(M3)[a].adf boot-block load +an address to an address (156672 bytes)): Writes d1 to CIAB port B, reads a word at offset -36 from a6, adds 3, clears then sets that bit in d1 and rewrites the port each time. Kind: disk hardware/track check (CIAB_PRB). Pass path: the routine modifies a bit in a register/memory (DAT_00bfd100) representing a bitmask or status, where a successful read/sync would result in a specific bit being set or cleared without triggering a failure branch or a jump to an error-hand.
 - `assert_ciab_disk_select_and_delay` (Addams Family, The (demo) (1992)(Ocean)(M3)[a].adf boot-block load +an address to an address (156672 bytes)): Loads 255 into d1, writes it to CIAB port B, clears bit 7 of d1, calls a delay routine, then loads 200 into d0 and branches onward. Kind: disk hardware/track check. Pass path: iVar1 == 1.
 - `select_drive_and_step_head` (Addams Family, The (demo) (1992)(Ocean)(M3)[a].adf boot-block load +an address to an address (156672 bytes)): Saves d0, calls the CIAB motor/select helper, tests bit 7 of d1, clears bits 0 and 1 of d0, writes d0 to CIAB port B, sets bit 0 and writes again, restores d0 and jumps onward. Kind: disk/track/drive check. Pass path: iVar1 == 1.
-- `ciab_motor_select_and_wait` (Addams Family, The (demo) (1992)(Ocean)(M3)[a].adf boot-block load +an address to an address (156672 bytes)): Saves d1-d2, reads CIAB port B and the drive number at offset -36 from a6, builds a select mask, optionally clears bit 2, writes it to CIAB port B, then polls CIAB status until ready or a countdown expires. Kind: disk hardware/track check. Pass path: the branch where the bitmasking/bit-clearing logic (bVar4) proceeds without triggering the conditional bit-clear (the 'if' condition failing or resulting in the default bVar4 state or the non-sabotaged bitmasking logic)..
+- `build_port_byte_from_table` (Addams Family, The (demo) (1992)(Ocean)(M3)[a].adf boot-block load +an address to an address (156672 bytes)): Builds a port byte from a frame field and a bit index, clearing one further bit when a looked-up table entry has its lowest bit set. Kind: disk hardware/track check. Pass path: the branch where the bitmasking/bit-clearing logic (bVar4) proceeds without triggering the conditional bit-clear (the 'if' condition failing or resulting in the default bVar4 state or the non-sabotaged bitmasking logic)..
 
 ## Functions
 
@@ -91,34 +91,35 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `scale_d3_minus_a6_offset_by_512`: Copies d3 into d1, subtracts the word at offset minus sixteen from a6, multiplies the result by 512 and returns it in d1.
 - `set_bit_and_increment_counter`: Sets the bit indexed by d3 in the word at offset minus four from a6, then increments the word at offset minus six from a6 and returns.
 - `clear_eleven_longwords_spaced_272_bytes`: Starting from a5 plus 1088, writes zero to eleven longwords spaced 272 bytes apart, using d1 as the down counter and d0 as the zero value, then returns.
-- `read_four_bytes_from_a5_offset_eight`: Calls a helper with the address eight bytes past a5, then splits the returned long into four byte values in d3, d2, d1 and d0 and returns.
+- `extract_high_byte_pair`: It calls another routine to obtain a 32-bit value and reassembles it so the low 16 bits come from the result and the high 8 bits come from the original high byte.
 - `interleave_two_words_masked`: Reads two longwords from the address in a0, masks each with the alternating bit pattern, doubles the first and ORs in the second, returning the result in d0.
 - `compare_checksum_of_two_buffers`: Calls the setup routine, saves d0, points a0 at a buffer offset from a5, calls the interleave routine, then compares its result with the saved value and returns.
 - `set_buffer_pointer_and_count`: Loads a0 with an address offset from a5 and sets d1 to forty, preparing a buffer pointer and count before falling into the following routine.
 - `xor_words_masked_parity`: XORs consecutive longwords from the address in a0 into d0 for a count derived from d1 shifted right twice, then masks d0 with alternating bits and returns.
-- `interleave_two_buffers_masked`: Reads 128 longwords from a0 and from a0 plus 512, masks each with alternating bits, shifts the first left and ORs in the second, storing results to a1.
-- `start_disk_dma_read`: Programs the custom chip registers to enable disk DMA, sets sync word and disk pointer from a0, and starts a read of d0 shifted length.
-- `wait_blitter_done_and_clear_intreq`: Loads custom chip base into a1, waits for blitter busy bit to clear via two helper calls, then writes 2 to INTREQ and 16384 to DSKLEN, returning -1 or 0 in d0.
+- `interleave_word_bits`: It interleaves the low and high bits of two 32-bit word streams pointed to by two input pointers.
+- `set_audio_dma_control`: The routine writes to a global variable, another global variable, a custom chip register, a custom chip register, a global variable, and a global variable.
+- `configure_cia_timer_loop`: Checks a global flag and input register, then writes constant values to CIA timer hardware registers in a loop until a specific bit condition is met.
 - `enable_disk_dma_and_check_signal`: Writes 1024 to the ADKCON register to enable disk DMA, tests a word at offset -30 from a6 and sets d1 to 255 if that value is negative.
 - `pulse_ciab_disk_select_line`: Writes d1 to CIAB port B, reads a word at offset -36 from a6, adds 3, clears then sets that bit in d1 and rewrites the port each time.
 - `assert_ciab_disk_select_and_delay`: Loads 255 into d1, writes it to CIAB port B, clears bit 7 of d1, calls a delay routine, then loads 200 into d0 and branches onward.
-- `step_vertical_position_toward_target`: Saves d2-d3, reads a signed word from a table indexed by a6 offset, and moves d2 toward it one step at a time, calling a sound routine each step, then stores d3 back.
-- `poll_fire_button_with_retry_limit`: Saves d2, tests bit 4 of CIAA port A up to 86 times, calling a delay each pass; if the button is released it clears the table entry and returns zero, else returns 30.
+- `update_table_entry`: Reads a word from a global table using an index, conditionally calls another routine if the value is negative, computes the absolute difference against a register, and writes the result back to the table.
+- `wait_for_input_flag_clear`: Saves d2, tests bit 4 of CIAA port A up to 86 times, calling a delay each pass; if the button is released it clears the table entry and returns zero, else returns 30.
 - `select_drive_and_step_head`: Saves d0, calls the CIAB motor/select helper, tests bit 7 of d1, clears bits 0 and 1 of d0, writes d0 to CIAB port B, sets bit 0 and writes again, restores d0 and jumps onward.
 - `write_d0_to_ciab_port_b`: Calls the CIAB motor/select helper, then writes the returned d0 byte to the CIAB port B register and returns to its caller.
-- `ciab_motor_select_and_wait`: Saves d1-d2, reads CIAB port B and the drive number at offset -36 from a6, builds a select mask, optionally clears bit 2, writes it to CIAB port B, then polls CIAB status until ready or a countdown expires.
+- `build_port_byte_from_table`: Builds a port byte from a frame field and a bit index, clearing one further bit when a looked-up table entry has its lowest bit set.
 - `poll_ciab_flag_decrement_d0`: Tests bit 0 of the CIAB control register at a fixed address and branches if set, otherwise decrements d0 and branches when it reaches zero.
 - `init_ciab_timer_and_ports`: Writes 8 to the CIAB control register, 204 to the CIAB timer high byte and 2 to the CIAB timer low byte, then returns.
 - `run_loader_chain_and_jump_entry`: Saves registers, stores a0/a1/a2 pointers, calls three loader routines checking d1 sign, verifies a magic longword at a0, then jumps to the loaded entry and restores registers.
-- `check_and_store_dire_checksum`: Reads a6 from the global pointer, compares the longword at offset minus eight with the marker value, and if it matches and d7 equals the stored value returns; otherwise calls the disk routine, and on success stores d7 and the marker, returning d1 zero or minus one.
+- `update_global_signature_state`: Stores a signature value into a global variable and updates a counter field, but only when a matching signature is already present and a comparison of a second value succeeds; otherwise it calls another routine to obtain a value and conditionally records the counter and signature.
 - `call_two_disk_routines_with_params`: Loads d1 with twenty-two and d2 with twelve, calls the routine at the first vector with a0 from the global pointer, then repeats the same parameters and calls the second vector with a0 set to the global pointer address, then returns.
 - `sum_1536_longwords_into_d7`: Copies a6 into a5, clears d7, sets d6 to fifteen hundred thirty-five, then adds each longword pointed to by a5 into d7 while decrementing d6 until it wraps, and returns.
-- `verify_encrypted_password_table`: Scans a table of 299 entries against an input string, comparing each byte after a nibble swap and optional case flip, then returns two longwords read past the match XORed with a constant.
-- `read_and_verify_disk_track`: Reads a 512-byte sector from disk into a buffer, copies it to a track buffer, computes a rolling checksum over the data and compares it with the stored checksum, returning the remaining length or minus one.
-- `poll_disk_until_ready_with_color_flash`: Disables DMA, repeatedly calls the disk routine while incrementing the COLOR00 register to flash the background, and returns zero after setting a delay counter when the disk reports ready.
+- `check_nibble_swap_pattern`: Walks through a table of byte pairs, swapping the nibbles of each value and comparing them to detect a palindromic or mirrored pattern.
+- `frag_rts_dbra_adda_addq_move_eori`: Short code fragment that returns, then loops back while counting down d6, then adds d6 to a0, then adds 1 to a0, then copies the memory at a0 (advancing a0) to d0, then exclusive-ors an address into d0, then copies the memory at a0 (advancing a0) to d1, then exclusive-ors an address into d1, then returns.
+- `copy_and_verify_block`: Copies a block of 128 words from a fixed source table into a destination buffer, handling wrap-around when the destination crosses a 512-byte boundary, then processes a second partial block if needed.
+- `wait_for_joystick_fire_and_set_color`: Clears a flag, disables DMA, calls the input routine until it returns zero, then waits for the joystick port register to become nonzero and writes the counter to COLOR00.
 - `disable_dma_and_call_init`: Clears the longword at 18436, sets d0 to zero and d3 to 32768, loads a1 from a fixed address, writes 33296 to DMACON to enable DMA, then calls the routine at 15726 and returns.
 - `control_ciab_ports`: Controls specific bits in a hardware register through a sequence of bit set and clear operations when a counter reaches zero.
-- `probe_and_claim_memory_block`: Saves all registers, checks two flags, then walks a pointer list at 18392 writing and verifying test patterns in each block until one passes, storing it at 18388 and marking it with a fixed address.
+- `clear_linked_list_nodes`: It then sets several state values, writes a terminator into the last node, and returns two register values.
 - `find_and_verify_named_block`: Saves registers, walks the block list from 18388 comparing the caller's name string, then copies the block's words to a1 while computing a rotating checksum and returns the block length in d1 or minus one.
 - `queue_sound_sample_with_checksum`: Saves registers, calls three helpers, then if sound flags allow and space remains, copies a name string and word data into a sound queue node, computes a rotating xor checksum, writes terminator and links the node.
 - `chain_four_subsystem_calls`: Calls four fixed subroutines in sequence via jsr and a tail jmp, touching no registers or memory itself beyond the stack for return addresses.
@@ -135,20 +136,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `handle_input_condition`: Compares the value in register D0 with eight and branches to different sections based on equality.
 - `process_input_character`: Processes a character from input, storing it in a buffer and updating a global counter, with conditional logic based on the counter's value and input character range.
 - `call_and_return`: Calls a function through an address in a register, restores saved registers from the stack, and returns to the caller.
-- `update_key_state_tables`: Saves all registers, uses d0 bit 7 to set or clear key-pressed flags in two tables indexed by the key code, updates the current key bytes, and returns.
+- `update_disk_track_and_side_tables`: Saves all registers, uses d0 as a track/side index to set or clear entries in the track-presence and side tables, updates the current track and side bytes, and returns after restoring registers.
 - `set_three_volume_words`: Saves all registers, loads base address into a0, writes the word in d0 to three offsets within that block, restores registers and returns.
 - `set_single_volume_word`: Saves all registers, loads base address into a0, writes the word in d0 to one offset in that block, restores registers and returns.
 - `adjust_volume_with_clamp_and_callback`: Saves registers, increments or decrements a word counter based on two flag bytes, clamps it between zero and 256, passes it in d0 to a called routine, then restores and returns.
 - `add_offset_to_nonzero_long`: Tests the longword at a0; if nonzero, adds d1 to it, then advances a0 by four bytes and returns.
-- `relocate_structure_pointer_lists`: Saves registers, applies the offset fixup to several pointer fields of the structure at a0, relocates a linked list of entries, then processes two more pointer fields and restores registers.
-- `disable_dma_channel_by_index`: Uses d0 as an index into a table near pc, clears a field of the selected entry and writes a single-bit mask to DMACON to disable that DMA channel.
+- `adjust_pointer_offsets`: Runs a helper routine in a loop until it reports completion, then walks an array of pointers adding a base address to each entry when a specific field is negative.
+- `clear_field_and_set_flag`: Checks if the low six bits of an input byte are less than four, then clears a field at an offset within a table entry and sets a bit in a global variable.
 - `clear_sound_channels_and_zero_pointer`: Saves all registers, calls the sound routine sixteen times with d2 counting down, then clears the longword at the pc-relative address and restores registers.
 - `start_sound_sample_playback`: Saves registers, selects a sample from the module table, sets DMACON bit for the channel, computes period and volume, stores playback state in the channel structure and starts the sound routine.
 - `advance_sound_effect_script`: Steps the per-channel effect script counters, applies volume and period deltas, reads script opcodes from the sample data and updates the channel period and volume fields.
 - `copy_negated_indexed_byte_to_a5_offset_36`: Loads the byte at offset 22 from a0 indexed by d0 into d1, negates it, stores it at offset 54 of a5, then branches to another routine.
 - `copy_anim_byte_and_clear_flag`: Copies a byte from offset 22 of a0 indexed by d0 into offset 47 of a5, clears the byte at offset 49 of a5, then branches to another routine.
 - `advance_script_pointer_and_apply_velocity`: Decrements d0, stores it at offset 44 of a5, copies a byte to offset 2, advances a0 by 158, and steps a script pointer through a0 while updating a3 display offsets and velocity from a5 fields.
-- `step_frame_script_and_apply_bob_offset`: Decrements d0 into offset 46 of a5, reads a frame index from a0 into a1 table to set offsets 24 and 6 of a3, then adds a sine-scaled bob offset and pops a3.
+- `update_structure_fields`: Updates several fields in a structure using the input byte, adjusts a counter with clamping, and modifies a global variable based on a table lookup.
 - `wait_two_vblank_toggles`: Saves d0 on the stack, then polls the VHPOSR register until its low byte changes or a single-count dbra expires, restoring d0 and returning.
 - `apply_next_display_entry`: Loads a pointer from (a1)+ into a5, shifts d0 right by one bit, and if the shifted-out bit was set and the entry has a nonzero length, copies that length and a word into the entry's buffer.
 - `enable_dma_and_flush_three_entries`: Reads a word from PC-relative memory, enables DMA by setting bit 15 and writing DMACON, waits for a vblank toggle, then applies three display entries and branches to a fourth.
@@ -169,8 +170,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_and_clear_flag`: Checks if a data value equals decimal 248, and if so, clears bit 1 of a global variable located at offset an address; otherwise it returns.
 - `update_sound_dma_and_channels`: Sets a bit in a hardware register, updates sound channel data, and calls a routine to enable DMA and chain sound setup when conditions are met.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
-- `load_sprite_frame_pointer_and_advance`: Stores a table address into a5 offset 66, reads a word indexed by d1 from that table into d5, loads a long from a0 into d1, advances a0 by six, reads two words from a3 into d2 and d3, then returns.
-- `store_sprite_descriptor_by_index`: Masks d0 to two bits and scales it by eight to index a table via a5, stores a0 there, packs bits of d2 and d1 into byte four, d3 and d2 into byte five, and d4 into byte six, then returns.
+- `store_global_and_return_offset`: Stores the address of a global variable into a slot in a structure in a5 and returns the sum of the value pointed to by a0 and the value of a0 plus six.
+- `store_sound_channel_params`: Uses d0 bits to index a table at a5, stores a0 pointer, packs d1, d2 and d3 into bytes at offsets 4, 5 and 6, and stores d4 at offset 6.
 - `process_sound_command`: Reads sound command data from a table and updates various sound parameters in a structure, including channel settings, sample pointers, and DMA configuration.
 - `copy_sprite_rows_to_buffer`: Copies rows of sprite data from the structure pointed to by a0 into a fixed buffer, or clears the buffer when the source is missing, then restores registers and returns.
 - `clear_memory_block_2`: Clears 62 words of memory starting at the address pointed to by a2 using a loop.
@@ -206,7 +207,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `init_level_and_run_tile_animation`: Sets up level pointers and counters, copies a block of data, reads five bytes from the current animation record into the position and timer variables, then draws the tile and advances the record until the terminator.
 - `draw_tiles_with_bit13_set`: Walks a 14 by 16 tile map, and for each cell whose high byte has bit 13 set, decodes the tile index and draws it into the screen buffer via the tile blitter.
 - `draw_tiles_with_bit13_clear`: Walks a 14 by 16 tile map, and for each cell whose high byte has bit 13 clear, decodes the tile index and draws it into the screen buffer via the tile blitter.
-- `build_bitplane_tile_rows`: Tests bit 6 of the byte at a0; if clear, programs custom chip registers at offsets 100, 102, 64 and 68 of a6, then for sixteen rows reads words from d6, reverses their bits into d1 and stores them at offsets 0, 38, 76 and 114 of a1, clearing offset 152 and advancing a1 by 190.
+- `build_bitplane_tile_descriptors`: Reads a flag byte at a0 and, if bit 6 is clear, programs copper list entries at offsets 64 to 102 of a6 and fills four 38-byte tile descriptors from d6, then bit-reverses sixteen words into a1.
 - `bonus_room_enter_and_draw`: Clears the room counters, blanks five bytes of a text buffer, draws the room graphics and sprites, then waits on the input flag and returns the room number in d0.
 - `validate_and_init`: Checks if specific bytes at a fixed memory location match predetermined values, and if so, initializes a global variable to -1 and performs a series of function calls with hardcoded parameters.
 - `call_and_check`: Calls a function, loads a word value from memory into a register, checks if it's negative, and returns immediately if it is.
@@ -231,14 +232,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_loop_sequence`: Calls a function at a fixed address, sets register d7 to 200, calls another function at a fixed address, decrements d7 in a loop until it reaches zero, then writes values 256 and 1 to memory locations 39326 and 39722 respectively before branching to address 35776.
 - `loop_and_copy`: Initializes a loop counter with 200, calls a function in each iteration, then performs a second loop that copies data from one memory area to another.
 - `copy_3ba8_block_to_3b2e`: Copies four words from the long addresses around 3ba8 into the low-memory words at 3b2e, 3b30, 3b2a and 3b2c, then copies a longword from 12908 into 3b24 and returns.
-- `reset_display_and_clear_3ba8`: Calls several graphics and sound routines, writes all-ones to 3c04, clears the longwords at 3ba8 and 3ba4, calls the same routine twice, then calls another routine and returns.
+- `reset_display_and_clear_3ba4_state`: Calls several graphics and sound setup routines, writes all-ones to 3c04, clears the longs at 3ba8 and 3ba4, runs the 8530 routine twice, calls another routine and returns.
 - `call_11cea_then_9dae`: Calls the routine at 11cea, then calls the routine at 9dae, and returns to its caller without touching any registers itself.
 - `setup_display_and_wait_forever`: Calls three subroutines, writes the value 496 to two adjacent words at 15146, clears that longword, sets byte 15138 and loops forever while it stays nonzero.
 - `clear_chip_ram_68000_to_80000`: Calls a subroutine, then zeroes longwords from address a fixed address up to but not including a fixed address using a0 as the pointer, and returns.
 - `rearrange_table_entries`: Uses a global value to index into a table, retrieves a word from that location, and if the value is non-negative, shifts four long values in memory in a specific order.
 - `initialize_and_execute_sequence`: Sets up several global variables with initial values, calls multiple functions including one that uses stack parameters, and then enters an infinite loop that does not return.
-- `fade_palette_colors_down_and_copy`: Repeatedly decrements each of the 32 color words at a fixed address by one per nonzero nibble, calls a routine, copies 16 longwords to COLOR00, and repeats 16 times before a final call.
-- `clear_state_and_copy_palette_buffer`: Clears several long and word state variables, sets counters and pointers, zeroes 1200 bytes at the sprite buffer, then copies 256 bytes from one palette buffer to another.
+- `clean_table_copy_block`: Clears the low nibble of each value in a table, then copies a block of words from that table into a global variable, repeating this for several iterations before calling a final routine.
+- `clear_game_state_and_copy_palette`: Clears several long and word game-state variables, sets counters and pointers, zeroes 1200 bytes at the sprite buffer, then copies 256 bytes from one palette buffer to another.
 - `init_display_and_build_sprite_pointers`: Sets a flag and two pointers, calls four system routines, copies 256 palette bytes, then fills 256 longwords with increasing sprite frame addresses.
 - `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `set_level_counters_and_jump_to_main_loop`: Calls two library routines, stores 4 and 10 into two word counters, clears a third word counter, then jumps to the main loop entry.
@@ -250,7 +251,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `zero_registers_and_jump_to_init`: Sets d0, d1 and d2 to zero and d3 to 32768, then jumps to the game initialization entry point.
 - `fade_palette_toward_target`: Saves all registers, clears 16 longs of a work buffer, then repeatedly calls a routine and steps each of 32 words one nibble closer to a target table before copying 16 longs to COLOR00.
 - `toggle_flag_and_copy_256_bytes`: Tests a byte flag, copies it and toggles bit 1, calls a routine, then copies 256 bytes from one buffer to another and returns.
-- `clear_game_work_buffers`: Clears several memory regions: 304 bytes, 3840 bytes, 32 words spaced 16 bytes apart, 21 longs and 16 longs, then returns.
+- `clear_game_work_areas`: Clears several memory regions: 304 bytes, 3840 bytes, 32 words spaced 16 bytes apart, 21 longs and 16 longs, all set to zero before returning.
 - `init_level_and_call_setup_routines`: Copies four word globals into nearby state words, stores a longword, then calls five subroutines and clears a counter before returning.
 - `toggle_bits_and_reset`: Toggles specific bits in a data table and resets a counter variable when conditions are met.
 - `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
@@ -293,8 +294,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_and_execute`: Tests multiple global variables for non-zero values and branches to different addresses based on the results, then calls a library function and returns.
 - `per_frame_game_update_dispatch`: Calls the frame setup routine, checks several state words, decrements a counter, updates the two nibble counters at 3ba4 and 3ba6, then calls the sound, sprite and display routines before returning.
 - `process_and_update`: Processes data through nested loops, performs calculations, and updates memory locations with values from a lookup table.
-- `clear_sprite_slot_table`: Calls the sprite reset routine, then walks twenty entries at a86e, and for each active entry with valid fields calls the slot handler and clears its four bytes.
-- `spawn_entity_from_spawn_table`: Looks up a spawn record by index in d0, checks the spawn coordinates in a0 against screen limits, then finds or fills a 60-byte entity slot with position, type, pointer and zeroed counters.
+- `clear_sprite_and_effect_tables`: Calls a setup routine, then loops over twenty-one four-byte entries at the effect table, conditionally calling a cleanup routine and clearing each entry to zero.
+- `spawn_entity_from_table_slot`: Uses d0 as an index into a pointer table at a9d2, checks the entity's screen position against two globals, then scans 64 slots at ac72 for a free one and fills its fields from a0 and d2.
 - `update_all_entity_slots`: Iterates 64 entity slots at a0, advancing positions by velocity, decrementing timers, fetching script words from a1 and jumping through the opcode table when a negative command is read.
 - `tiny_movea_rts`: Small routine of 2 instructions that copies (a1) to a1, then returns.
 - `update_coordinates`: Moves words from a1 to memory locations 36(a0), 38(a0), 16(a0), 50(a0), 48(a0), reads two words from a1 into d2 and d3, tests bit 1 of a0, branches to 47946 if clear, adds d2 to 44(a0) and d3 to 46(a0).
@@ -316,9 +317,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `spawn_entity_every_32_frames`: Returns unless a flag is set, increments a frame counter masked to 31, and on wrap calls the allocator to create an entity at the camera position with type 1 and a sprite pointer, shifting it down when the mode is 3.
 - `scan_60_byte_records_for_nonzero`: Loads the address of a record table into a1, sets d7 to 63, tests the word at a1 and branches away if nonzero, otherwise clears d0 and returns.
 - `scan_backwards_records_then_check_state`: Steps a1 back by 60 bytes per d7 count until a nonzero word is found, returning minus one if none; otherwise checks game state words and jumps through a vector.
-- `count_matching_tiles_in_grid`: Computes a grid offset from level coordinates, scans two rows of three bytes, counts bytes within the min/max range, and sets a flag word when four or more match.
+- `count_out_of_range_bytes_in_grid`: Saves d6-d7, clears the flag at cb1a, computes a grid pointer from two globals, scans two rows of three bytes counting values outside the range, sets the flag when four or more match, then restores and returns.
 - `handle_input_key_and_start_level`: Calls a setup routine, sets display window size, then reads the current input character and updates game state flags, starting a level or jumping to a handler based on the key.
-- `advance_animation_frame_on_timer`: Reads the animation frame index, looks up a word from a table, adds it to a running total, and advances the frame index or sets a flag when the total reaches the threshold.
+- `advance_animation_frame_table`: Reads the animation index at 15304, looks up a word from the table at 52294, adds it to the accumulator at 15278, and advances the index or sets a flag when the frame value is six and the accumulator reaches 224.
 - `check_state_conditions`: Reads state values from a structure and performs conditional checks on them, updating a global variable based on the results.
 - `set_global_flags_and_jump`: Checks a bit in a global variable and branches if clear, then performs several conditional operations on global variables before jumping to another location.
 - `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
@@ -337,7 +338,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compare_and_decrement_counter`: Reads a byte from a memory location, compares it with decimal 2, branches to another routine if they are not equal, and decrements a global counter by twelve.
 - `decrement_global_counter`: Decrements a 16-bit value in a global variable at offset 15276 by one and returns.
 - `update_cached_pointer_if_changed`: Compares d0 with the value at a global long, and if different stores d0 into two global longs, otherwise returns without changing memory.
-- `update_platformer_vertical_motion`: Reads input flags and a per-frame table at a fixed address to adjust the player's vertical position and velocity words, calling sound and collision helpers and returning early on certain states.
+- `update_platform_ride_and_animation`: Reads input flags and platform state, adjusts the player's vertical offset and animation frame, plays sound effects, and returns early when no movement is active.
 - `check_adjacent_tile_for_special_object`: Looks up tilemap entries at offsets based on the current level word, checks tile type and object field, and returns a flag or jumps to a collision handler.
 - `play_sound_effect_and_return_minus_one`: Saves all registers, calls the sound routine with effect numbers six and twenty-three, restores registers, sets d0 to minus one and returns.
 - `poll_input_and_toggle_light_state`: Clears two state words, polls input ports via library calls, checks returned bytes and branches to toggle a light bit, clear bytes or set bytes at a1 and a1+4095, returning a status word in d0.
@@ -352,23 +353,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `calculate_and_store_values`: Calculates a value using data from tables and registers, performs comparisons, and stores results in global variables based on the calculation outcome.
 - `compare_and_update_variables`: Compares a 16-bit value in a register with the constant 65532, branches if less than, stores the register value to a global variable, updates two more global variables with arithmetic operations, and then returns.
 - `return_constant`: Returns the constant -1 in d0 to the caller without any other effect.
-- `player_input_state_machine`: Reads controller bytes through a0, updates global state words at fixed addresses, calls input helpers, and returns a status word in d0.
+- `addams_entity_action_state_machine`: Clears several state words, reads entity fields through a0, calls helper routines at fixed addresses, and branches on action codes to adjust position and velocity words before returning a status in d0.
 - `compute_tilemap_cell_pointer`: Multiplies row and column words, adds the base of the tile map, and returns the cell address in a1; a second entry copies row and column into state words and advances the row counter.
 - `decode_level_select_digit`: Reads a character through a0, and if it is a digit between 36 and 39 stores the low nibble as a level index and the high nibble as a previous value, then sets two state words.
-- `read_difficulty_from_input_byte`: Reads a byte from the pointer returned by the input routine, and if it is an asterisk or plus sign stores a difficulty index and two nibbles from a table into globals, then sets two state words.
+- `read_difficulty_from_menu_selection`: Calls the input routine, reads the selected menu byte, and if it is an opening or closing parenthesis stores the low nibble as the level index and the high nibble as the previous level, then sets two state words.
 - `process_tile_attributes`: Reads a byte from memory, performs several conditional checks based on its value, extracts nibbles from a table entry, and stores these values to global variables while setting specific flags.
 - `update_game_state_flags_and_branch`: Clears three state words, tests game flags and input, then branches to subroutines that set mode words and load pointers based on the button bits and a byte at offset twenty of the input buffer.
 - `start_level_if_not_active`: If the active flag is clear, sets mode and counter words, clears several state words, loads a pointer, saves all registers, calls the level setup routine with two parameters, restores registers and returns.
 - `init_sound_channel_and_set_mode`: Clears a word at 15450, copies two bytes into a sound chip register block at 52226, bumps the first byte, writes 1 to the third, calls the audio routine at 43296 with d2 set to a large count, then sets mode word 15228 to 2 and conditionally adjusts counters based on bit 4 of 15525.
 - `reset_mode_counters_to_default`: Clears the word at 15296, writes 12 to 15284 and clears 15450, then returns; used as the alternate branch when bit 4 of the status word is clear.
-- `blit_tile_row_from_map_to_bitmap`: Computes tilemap source offset from d6/d7 and scroll words, stores column and row indices, then copies four bytes per iteration from the map at a fixed address through a palette table at 56908 into the bitmap buffer at 15182, advancing by the row stride in d5.
-- `decrement_sound_timer_and_fetch_next_byte`: Decrements the word counter at 15536; when it goes negative it reloads from 15538, reads a byte from the pointer at 15540 (resetting to 15544 if the byte is negative), stores the byte in 15286 and returns.
+- `blit_tilemap_rows_to_buffer`: Computes a tilemap source offset from d6/d7 and scroll words, then copies four rows of four tile bytes into a buffer while translating each byte through a lookup table.
+- `decrement_timer_and_fetch_next_byte`: Decrements the word countdown at 15536; when it expires reloads it from 15538, reads a byte from the pointer at 15540 (resetting it from 15544 if negative), advances the pointer and stores the byte in 15286.
 - `advance_sound_sequence_and_trigger_effect`: Copies the sequence counter at 15308 to 15306, and if it is not five increments the counter, calls the sound routine at 65186 and returns; the remaining code handles effect state, sprite registers and a countdown.
 - `handle_game_state_update`: Saves all general-purpose and address registers to the stack, calls a routine with specific parameters, restores registers from the stack, compares two 16-bit values in global variables, increments a counter if they are not equal, calls another routine, and then returns.
-- `step_sprite_frame_animation`: Checks the animation flags at 15236, 15360 and 15358, then decrements the frame delay byte in the table at 58088 indexed by the direction word at 15288, advancing the frame and calling the sprite update at 60304.
+- `animate_sprite_frame_and_step_direction`: Checks game state words, then decrements the frame delay byte in the sprite table at 58088, advances the frame index in 15288 toward 15548 or 15550, and jumps to the sprite update at 60304.
 - `update_player_state_and_input_actions`: Reads the state word at offset 3b7c and, unless it is 15, clears 3b9a and calls movement, jump, attack and sound routines based on the sign and magnitude of the vertical velocity and the joystick bits at 3ca4/3ca5.
 - `check_3ba6_low_nibble_and_high_bits`: Loads word at 15270, shifts right four bits, compares with word at 15496, then reloads and masks low nibble, returning via rts if both checks pass.
-- `apply_vertical_velocity_and_trigger_sound`: Subtracts the words at 3bba and 3b9e from the word at 3bae, stores the result back, sums 3bba and 3b9e into d1, and if that sum is negative calls the sound routines at e8fe and e39a with all registers saved.
+- `apply_velocity_delta_and_clamp_negative`: Subtracts 15290 and 15262 from 15278, stores the result, sums the two subtrahends into d1 and calls the clamp routine when that sum is negative.
 - `compare_and_mask`: Loads a 16-bit value from a global variable at offset 15274 into a register, compares it with a value in another global variable at offset 15506, and if they are not equal, branches to another location.
 - `update_and_compare_coordinates`: Performs arithmetic operations on several 16-bit values in global variables, stores the result back to one variable, checks if a sum is negative, calls two routines if it's not negative, compares a shifted value with another global variable, and then returns.
 - `validate_and_adjust_value`: Stores a 16-bit value from a register to a global variable, checks if another global variable is zero, reads a byte from memory through an offset, performs arithmetic and bitwise operations on the byte, compares the result with a constant, and returns either zero or negative one.
@@ -392,22 +393,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `add_and_mask`: Adds a 16-bit value from a register to a global variable, masks the result with 4095, and stores it back to the same variable before returning.
 - `update_animation_frame_and_direction`: Checks game state flags, decrements the frame counter, reads a signed or unsigned byte from the animation table at a0 indexed by the counter, stores it as direction, and calls the animation update routines.
 - `advance_animation_when_state_zero`: If the state word is zero it calls the sound routine, then depending on the sign of the direction word calls the frame advance or reverse routine and branches to the common exit.
-- `step_animation_by_direction_flags`: Tests the frame counter and direction flags, calling the sound, forward and reverse animation routines conditionally, then returns to the caller.
+- `advance_or_reverse_frame_by_direction`: Tests the frame counter and direction words, calling the frame advance routine or the reverse routine depending on sign, then returns to the caller.
 - `update_and_process_counter`: Sets a 16-bit value in a global memory location to one, loads another 16-bit value from a global location into register D0, and branches to an address if the value is zero.
 - `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
 - `compute_scaled_value`: Takes an absolute value of a global variable, adds one to it, shifts the result left by three bits, and conditionally applies additional bit shifts based on other global variable values before storing the final result back to another global variable.
 - `set_bit_one`: Performs a bitwise OR operation between a global variable and the value one, storing the result back to the same global variable location.
 - `loop_until_positive`: Tests a 16-bit value in a global variable for positivity, enters a loop that continues while the value is non-negative, then copies another global variable's value to the first one before returning.
 - `dispatch_menu_selection_text`: Branches on a menu state word, loads text pointers and calls a text routine, appends characters from a3 into a buffer until a null byte, then returns.
-- `copy_eight_blocks_to_two_buffers`: Copies eight blocks of fourteen longs from a table selected by the global counter into two alternating destination buffers, clearing the final long of each block.
+- `copy_words_interleaved`: Copies eight consecutive four-byte words from a source table into two interleaved destination tables, padding the end of each with a zero word.
 - `copy_data_blocks`: Copies data blocks from different source locations to two destination locations based on an index counter, with conditional logic determining which source table to use for each iteration.
 - `interleave_bytes_and_words_2`: Reads byte values from two memory locations using a 16-bit value as indexed offsets, combines them into words, and writes these words to multiple memory locations in a specific pattern.
 - `interleave_bytes_and_words`: Interleaves bytes and words from two different memory locations into a third location by using input word values as indexed offsets to select data elements from a lookup table.
 - `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `decode_joystick_bits_to_flags`: Reads the word at offset 12 of a6, derives five flag bits from its joystick direction bits and the CIAA fire button, and stores the result to a global word.
 - `draw_two_sprite_frames_wait_blitter`: Computes two sprite frame pointers from the global frame index, programs the blitter registers at offsets 64 to 116 of a6, calls the blit routine, and waits on the blitter-done bit after each frame.
-- `set_palette_and_draw_three_frames`: Builds a palette value from the global index into a6 offset 64, calls the palette and blit routines, then draws two sprite frames from the global index and waits on the blitter-done bit.
-- `set_palette_and_draw_four_frames`: Builds a palette value from the global index into a6 offset 64, calls the palette and blit routines, then advances the source pointers and blits four frames before waiting on the blitter-done bit.
+- `set_playfield_modulo_and_draw_frames`: Builds a bitplane modulo from the global scroll value into a6+64, sets a6+68, 100 and 102, calls the setup and blit routines, then draws two frames and waits on bit 6 of a6+2.
+- `draw_four_frames_with_modulo_setup`: Sets the same bitplane modulo and blitter registers as the two-frame version, calls the setup and blit routines, then advances a0, a1 and a2 by 68 bytes and blits three more frames before the final wait.
 - `compute_level_row_offset`: Reads the word at 15148, derives a row index by halving it, adding 8 and subtracting its low nibble, wraps it into 0-255, then scales it by 272 into a1 and returns two shifted column offsets in d1 and d2.
 - `compute_row_offset`: Computes an offset value based on a loop counter, performs multiplication and addition operations with global variables to calculate memory addresses for row-based data access.
 - `queue_two_display_requests`: Stores a1, a0 and d1 into a6 offsets 80, 84 and 88, waits while bit 6 of a6+2 is set, then if d2 is nonzero stores a2 and d2 there and waits again.
@@ -439,21 +440,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_d0_return_value`: Clears the entire d0 register to zero, leaving all other registers and memory untouched.
 - `restore_trap_vector_and_registers`: Pops the saved level 1 autovector value back into the vector location, restores d0 and a0 from the stack, and returns to the caller.
 - `increment_return_address_and_rte`: Adds four to the saved return address at offset two on the stack, then returns from the exception with rte.
-- `configure_vector_table_and_copy_entries`: Selects interrupt and trap vector addresses based on status words, stores them into the vector table at a5, sets a6 offset 260, then copies eight pairs of words into the table at a0.
+- `setup_level_palette_and_sprite_ptrs`: Loads a5 with the palette table, selects pointer values based on game state flags, writes a6 offset 260 word, then copies seven pairs of words from the palette table into the sprite structure at a0.
 - `compare_and_branch`: Reads a word value from a table, masks it with 65280, compares it to 13824, and branches based on the comparison result.
 - `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 - `compare_11a6e_word_to_itself`: Loads the word at absolute address 11a6e into d0, compares it with the same word, and returns; the branch is never taken so it always returns.
 - `install_seven_interrupt_vectors_then_init`: Writes seven longword vector addresses into low memory at 100 through 124, loads the custom chip base into a6 and calls the init routine before returning.
-- `initialize_custom_chip_display_and_audio`: Clears sixteen longwords at offset 384 of a6, programs custom chip registers for bitplanes, colors, sprites and audio, then calls three setup routines and returns.
+- `initialize_custom_chip_registers`: Clears sixteen longwords at offset 384 of a6, programs color, bitplane, sprite and copper registers, then calls three setup routines and sets display control.
 - `copy_eight_longs_to_sprite_buffer`: Copies eight longwords from the source at a fixed address into the destination at a fixed address using a0 and a1 with dbra count seven, then returns.
-- `clear_sprite_registers_and_init_pointers`: Calls a setup routine, writes 32 to offset 150 of a6, clears sixteen longwords at the SPR0POS hardware area, stores the same pointer into eight a6 offsets, then returns.
+- `clear_sprite_registers_and_set_pointers`: Calls the shared setup routine, stores the value thirty-two at offset 150 of a6, clears sixteen longwords starting at the sprite hardware area, writes the same pointer into eight a6 slots, and returns.
 - `call_setup_and_set_display_mode_word`: Calls the setup routine at a fixed address, writes the value 33024 to offset 150 of a6, and returns to its caller.
 - `set_sound_priority_and_call`: Calls the routine at a fixed offset, then writes the immediate value 256 to offset 150 in the a6-relative structure before returning.
-- `update_sprite_frame_and_coordinates`: Reads a frame index, advances it, computes a source offset from screen and scroll values, then writes the sprite control word and successive coordinate pairs to the custom chip registers.
+- `update_sprite_position_from_table`: Reads a table entry indexed by a counter, decrements the counter, computes a screen offset from scroll and sprite values, and writes sprite control and position words to chip memory.
 - `clear_bitmap_memory_block`: Points a0 at the bitmap area, sets d7 to 24575, then clears longwords sequentially through that region using a decrementing loop before returning.
 - `setup_custom_register`: Loads the address of a hardware register into a register and returns immediately without making any changes to the register's contents.
-- `build_two_plane_tile_entries`: Calls the tile lookup, computes two bitplane words from d0/d1/d3, writes them to two tile slots in a0 and stores their pointers in the a1 list, then repeats for a second row.
-- `build_single_plane_tile_pair`: Calls the tile lookup, computes one bitplane word pair from d0/d1/d3, writes it to two consecutive tile slots in a0 and records both pointers in the a1 list.
+- `build_two_span_bitmap_columns`: Calls the graphics helper, computes two bitplane words from d0/d1 plus d3 stride, writes them at a0 and a0+stride, and stores both pointers into the a1 list.
+- `build_single_span_bitmap_column`: Calls the graphics helper, computes one bitplane word pair from d0/d1 plus d3 stride, writes it at a0 and a0+stride, and records both pointers in the a1 list.
 - `store_value_repeatedly`: Writes alternating values from global variables into eight consecutive word locations with specific offsets.
 - `copy_bitmap_columns`: Copies bitmap data in chunks of four words for multiple rows, updating pointers and handling row iterations based on a counter loaded from a register.
 - `call_three_functions`: Calls three functions in sequence using the standard subroutine call mechanism, preserving all general-purpose and address registers on the stack before the calls and restoring them afterward.
@@ -463,13 +464,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_data_blocks`: Processes data blocks by iterating through a loop that calls another routine multiple times per iteration, updating pointers and checking for a specific marker value before continuing or exiting.
 - `translate_and_copy_bytes`: Translates bytes from a source buffer through a lookup table and copies the translated values to a destination buffer, processing multiple byte pairs in a loop with indexed table lookups.
 - `bit_reverse_256_byte_table`: If the flag byte is clear, fills 256 bytes at the table with bit-reversed values of the index using rotate-through-extend on d1 and d2, then returns.
-- `build_tilemap_and_three_passes`: Saves registers, calls two setup routines, marks byte 11 of the structure, computes a destination pointer from tile counts and stores it at offset 12, then calls three subroutines and returns the pointer difference in d1.
-- `build_tilemap_single_pass`: Saves registers, calls two setup routines, marks byte 11 of the structure, computes a destination pointer from tile counts and stores it at offset 12, calls one subroutine and returns the pointer difference in d1.
-- `or_merge_tile_bitplanes`: Loops over rows and columns, ORs four bitplane words from a1 into one word written to a2, advancing a1 and a2, then returns after restoring all registers.
+- `build_sprite_frame_pointer_table`: Saves registers, calls two setup routines, marks byte 11 of the sprite header, computes frame data offsets from the header counts and stores the resulting pointers at offsets 12 and in d1, then calls three subroutines and returns the difference between d1 and a0.
+- `setup_sprite_frame_and_single_blit`: Saves registers, calls two library routines, marks byte 11 of the object, computes a frame offset from the object's width and height fields, stores the destination pointer at offset 12, calls one blit routine and returns the pointer difference in d1.
+- `or_planar_bitmap_rows_into_words`: Saves registers, then for each row and column of the object's bitmap it ORs four bitplane words spaced by the doubled width into consecutive output words at a2, advancing a0 by eight bytes per row.
 - `blit_tilemap_rows_to_bitmap`: Saves all registers, computes source and destination pointers from the a6 structure, then expands each tile row through the byte lookup table at a4 into the destination buffer, repeating for all rows and tiles.
 - `blit_tilemap_rows_to_second_buffer`: Saves all registers, derives a destination pointer from the a6 structure's longword field, then expands tile rows through the a4 lookup table into that buffer, looping over all tiles and rows.
 - `lookup_tile_offset_and_apply_delta`: Uses d2 as a tile index into the a3 tile table, adds the tile's offset to a0, loads width and height into d2 and d3, and conditionally adds signed deltas from the table to d0 and d1.
-- `dispatch_sprite_if_flag_then_redraw`: Tests byte at offset 10 of a0; if set, saves registers, calls two library routines with a2 set to 68000 and d1 advanced by 16, then calls the redraw routine and returns.
+- `conditional_blit_then_call_dispatch`: Tests byte at offset 10 of a0; if nonzero, saves registers, calls two library routines with a2 set to 68000 and d1 advanced by 16, then restores and calls a third routine with all registers.
 - `blit_tilemap_blocks_to_bitmap`: Saves all registers, walks a table of tile descriptors at a0, copies 4x4 word blocks through a scratch buffer into the destination bitmap, then restores registers and returns.
 - `setup_copper_split_for_scroll_strip`: Checks d0 and d1 against screen limits, computes source and destination pointers from a0 and d2, programs the copper list registers for a horizontal scroll strip, waits on the beam and returns.
 - `pop_all_registers_and_return`: Pops d0 through d7 and a0 through a6 from the stack, then returns to the caller; it restores the full register set and does nothing else.
@@ -502,7 +503,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `build_masked_tile_bitplanes`: Reads eight words from a tile table indexed by d0, splits each into two bytes, complements their OR into a mask buffer, rotates masks together, then combines tile bytes into five bitplane rows at a2 and advances a2 by 190 per tile.
 - `apply_tile_masking`: Applies bit masking operations to tile data during bitmap rendering.
 - `dispatch_on_low_nibble_table`: Reads the low nibble of the word at the global state address, shifts it left twice, loads a code pointer from a jump table indexed by that value into a5 and jumps to it.
-- `return_zero_constant_stub`: Returns the constant zero in d0 without touching other registers or memory, then returns to the caller.
+- `unreached_gap_decoded_as_code`: This 21-instruction block was never reached in the reference run; the bytes decode as code but are not executed, so it is treated as a gap rather than a real routine.
 - `copy_d4_to_d0`: Copies the value in register D4 to register D0 while clearing registers D1, D2, and D3.
 - `zero_d0_copy_d4_to_d1_zero_d2_d3`: Clears d0, copies the low byte of d4 into d1, clears d2 and d3, then returns to the caller.
 - `copy_d4_to_d0_and_d1_zero_d2_d3`: Copies the low byte of d4 into both d0 and d1, clears d2 and d3, then returns to the caller.
@@ -511,6 +512,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_stub_12`: Empty routine: returns to the caller immediately without doing anything.
+- `tiny_ori_ori_rts`: Small routine of 3 instructions that merges 0 into d6, then merges 2 into d0, then returns.
+- `store_global_and_return_offset_2`: Stores the address of a global variable into a slot in a structure and returns the sum of the value pointed to by a0 and the value of a0 plus six.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

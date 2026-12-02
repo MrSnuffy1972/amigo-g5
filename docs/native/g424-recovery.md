@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2829312 top-level bytes in 132 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 29 of 29 units identical (bytes and relocations), 16 raw-word lines |
-| Functions named and described | pass, 5957 of 5957 named (0 author symbols), 5957 of 5957 described (425 by rule, 2503 by the local model) |
+| Functions named and described | pass, 5958 of 5958 named (0 author symbols), 5958 of 5958 described (425 by rule, 2504 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 8073 of 8073 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 14346 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 116018 of 116018 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 122793 of 122793 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1600615 |
-| code | 473714 |
-| data | 362063 |
+| code | 477964 |
+| data | 357813 |
 | padding | 28888 |
 | unused | 364032 |
 
@@ -33,27 +33,27 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | endcli | 2 | 208 | 3 |
 | Champions of Krynn - Advanced Dungeons&Dragons (1990)(SSI)[cr Defjam - CCS](Disk 1 of 3).adf:hdinstall | 18 | 3525 | 300 |
 | disk-validator | 1 | 386 | 1 |
-| Champions of Krynn - Advanced Dungeons&Dragons (1990)(SSI)[cr Defjam - CCS](Disk 1 of 3).adf:game | 101 | 90532 | 4404 |
+| Champions of Krynn - Advanced Dungeons&Dragons (1990)(SSI)[cr Defjam - CCS](Disk 1 of 3).adf:game | 101 | 90781 | 4404 |
 | Champions of Krynn - Advanced Dungeons&Dragons (1990)(SSI)[cr Defjam - CCS](Disk 1 of 3).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 100 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 608 | 19 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1642 | 133 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1863 | 133 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 783 | 39 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5552 | 261 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5595 | 262 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1779 | 34 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2607 | 112 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2621 | 112 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1486 | 43 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1499 | 43 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 28 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 4 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6976 | 396 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1648 | 124 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 120 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7543 | 396 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1649 | 124 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 134 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2271 | 44 |
 | Champions of Krynn - Advanced Dungeons&Dragons (1990)(SSI)[cr Defjam - CCS](Disk 2 of 3).adf:8X8D1.DAX (raw code file, load address unknown) | 1 | 0 | 0 |
 

@@ -6,37 +6,37 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (919440 top-level bytes in 64 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 15 raw-word lines |
-| Functions named and described | pass, 287 of 287 named (26 author symbols), 287 of 287 described (15 by rule, 196 by the local model) |
+| Bytes classified (919760 top-level bytes in 64 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 20 raw-word lines |
+| Functions named and described | pass, 380 of 380 named (26 author symbols), 380 of 380 described (38 by rule, 204 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2988 of 2988 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 106865 bytes, 2 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4955 of 5336 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 106865 bytes, 32 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 9833 of 9833 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 293093 |
-| code | 16714 |
-| data | 474806 |
-| padding | 13995 |
+| asset | 292711 |
+| code | 29436 |
+| data | 462784 |
+| padding | 13997 |
 | unused | 120832 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Zany Golf (1988)(Electronic Arts)[h Born to Win].adf:type | 2 | 117 | 2 |
-| Zany Golf (1988)(Electronic Arts)[h Born to Win].adf:Zany | 15 | 1490 | 98 |
+| Zany Golf (1988)(Electronic Arts)[h Born to Win].adf:type | 2 | 363 | 12 |
+| Zany Golf (1988)(Electronic Arts)[h Born to Win].adf:Zany | 15 | 1593 | 102 |
 | Zany Golf (1988)(Electronic Arts)[h Born to Win].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1715 | 135 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2126 | 167 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1591 | 47 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1740 | 60 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 68 | 5 |
 | QUICKSCORE.UNV (raw code file, load address unknown) | 1 | 0 | 0 |
 | SPRITES8.SPR (raw code file, load address unknown) | 1 | 0 | 0 |
-| FILE1 (raw code file, load address unknown) | 1 | 397 | 2 |
+| FILE1 (raw code file, load address unknown) | 1 | 3790 | 32 |
 | HOLE6.REG (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
@@ -56,17 +56,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - zany golf (1988)(electronic arts)[h born to win]/Zany Golf (1988)(Electronic Arts)[h Born to Win].adf:files/MARQUEE.UNV: high-entropy data file (7.75 bits/byte), classified as packed data
 - zany golf (1988)(electronic arts)[h born to win]/Zany Golf (1988)(Electronic Arts)[h Born to Win].adf:files/HOLE3.UNV: high-entropy data file (7.77 bits/byte), classified as packed data
 - zany golf (1988)(electronic arts)[h born to win]/Zany Golf (1988)(Electronic Arts)[h Born to Win].adf:files/HOLE1.UNV: high-entropy data file (7.77 bits/byte), classified as packed data
+- 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address (play-long-joy): 1434 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-long-joy): 1429 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - zany golf (1988)(electronic arts)[h born to win]/Zany Golf (1988)(Electronic Arts)[h Born to Win].adf:files/QUICKSCORE.UNV: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - zany golf (1988)(electronic arts)[h born to win]/Zany Golf (1988)(Electronic Arts)[h Born to Win].adf:files/SPRITES8.SPR: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - zany golf (1988)(electronic arts)[h born to win]/Zany Golf (1988)(Electronic Arts)[h Born to Win].adf:files/FILE1: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - zany golf (1988)(electronic arts)[h born to win]/Zany Golf (1988)(Electronic Arts)[h Born to Win].adf:files/HOLE6.REG: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying code at an address (52 bytes change between runtime segment an address (play-long-joy) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (52 bytes change between runtime segment an address and runtime segment an address (play-long-joy)): both forms recovered; writer: not identified statically (indirect store)
-- 4 never-loaded region(s), 106865 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 3 never-loaded region(s), 41329 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -83,6 +84,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `copy_context_words_then_call`: If the output pointer argument is not null, it copies sixteen 32-bit words from a fixed offset in the context block into that pointer.
+- `initialize_golf_course`: Initializes golf course data structures by setting up pointers, clearing counters, and performing conditional updates based on table lookups.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `frag_moveq_move_bra`: Short code fragment that loads 255 into d1, then copies d1 to the memory at an offset from a2, then jumps to another point in the code.
+- `frag_moveq_move_bra_2`: Short code fragment that loads 255 into d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `load_and_compare_byte`: Loads a byte from a calculated memory address using values from registers and compares it with specific constants.
+- `process_memory_access`: Calculates a memory address using shift and add operations on values from registers, loads a byte from that address, and stores it in another register before making conditional jumps to other routines based on the loaded value.
+- `update_counters_and_call`: Increments a counter in memory, performs conditional checks on table values, updates multiple structure entries, and calls subroutines with specific parameters based on comparison results.
+- `initialize_and_process`: Initializes a global counter to one, then performs a series of subroutine calls with specific parameters and updates memory locations based on conditional checks.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `frag_move_movea_jsr_jmp`: Short code fragment that copies 232 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to the address in a6.
 
 ### Zany Golf (1988)(Electronic Arts)[h Born to Win].adf:Zany
 
@@ -116,7 +127,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `read_one_sector_trackdisk`: Allocates an I/O request block and opens the trackdisk device, returning 1 if opening fails.
 - `read_sector_into_buffer`: Allocates a 512-byte buffer and reads one sector into it through the disk request, using an unnamed routine to obtain the target address.
 - `copy_block_and_set_flags`: Copies a fixed 19-byte block from a global variable into the buffer given as the first argument, then writes a bit pattern derived from the second argument into the first byte of that buffer and stores the third argument eight bytes later.
-- `split_request_and_call`: Splits the low and high words of the first argument into two shared control bytes, stores the third argument into a control byte, then calls another routine with the second argument, two zero words, and a fixed device address.
+- `set_interrupt_and_adkcon_bits`: Sets the interrupt enable bits from the high word of the first argument and the disk control bits from its low word, stores the third argument in a fixed low-memory location, then calls a routine with the second argument.
 - `handshake_disk_control_bits`: Clears one control bit and sets another in a shared control byte, then waits for the disk status input read from a CIA to change state.
 - `poll_flag_bit_then_delay`: Sets bit 1 of the shared flag byte, then calls a routine with the request value repeatedly while bit 4 of that byte stays clear.
 - `delay_15000_then_call`: Waits through a 15000-count delay routine and then calls the same routine again with the argument it received.
@@ -125,7 +136,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `settle_then_step_frame_position`: Sets bit 2 of the shared control byte and waits for a 200-count delay.
 - `step_difference_then_store`: Sets the direction bit in the shared control byte, then steps the difference between two frame values one call at a time.
 - `delay_then_store_position`: Waits through a 15000-count delay, stores the requested value as a 16-bit number at offset 6 of the record, and passes the record to a called routine.
-- `merge_status_bytes_into_flags`: Clears the bits of the shared flag byte that are set in the first parameter byte.
+- `combine_status_bytes_into_flags`: Recomputes the shared control byte from two bytes at the argument address.
 - `set_drive_control_bits`: Sets bits 3 to 6 of the shared control byte and leaves its other bits unchanged.
 - `spin_quarter_count_loop`: Divides the requested count by four and calls a no-argument routine that many times as a timing loop.
 - `tiny_unlk_rts`: Small routine of 2 instructions that removes the stack frame held in a6, then returns.
@@ -158,7 +169,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `stub_return_zero_status`: Only returns 0 without touching any state.
 - `checksum_even_bits_of_longs`: Computes a checksum by XORing together the long words of a buffer, with the byte length given by the caller, and keeps only the even-numbered bits of the result.
 - `mask_frame_value_even_bits`: Returns a value from the caller frame with only its even-numbered bits kept and all other bits cleared.
-- `decode_interleaved_bit_longs`: Merges two long words that each hold alternate bits of a value.
+- `execute_disk_operations`: Calls a division routine, and if the quotient matches a word at offset 6 of a pointer and a byte at offset 2 of that pointer is non-zero, calls a seek routine and a timeout routine, then if the quotient is zero, calls an encoding routine, updates a byte at offset 2 of the pointer, calls a multiplication routine, calls a routine using SecBase, and calls another routine with a pointer offset by 64.
+- `decrement_and_check_drive`: Clears a byte at offset 2 of a structure in a0, decrements a value at offset 46 of a6, and if the result is not zero and meets specific bit criteria, calls another routine.
+- `merge_even_odd_bit_fields`: Takes a pointer to two 32-bit words and keeps the even-numbered bits of each.
+- `interleave_bit_patterns`: Decrements a counter in a stack frame and, while the counter is greater than zero, performs bitwise operations to interleave bits from two source tables into a destination table using a bitmask, then loops back to the start of the process.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: removes the stack frame with unlk, then returns to the caller.
 - `_AllocMem`: Library stub: loads its arguments and the exec library base, calls AllocMem and returns its result to the caller.
 - `_FreeMem`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
 - `_FindTask`: Library stub: loads its arguments and the exec library base, calls FindTask and returns its result to the caller.
@@ -202,19 +217,35 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_indirect_call_2`: constructs a 32-bit address from a register and a memory-resident halfword, then jumps to that address.
 - `execute_indirect_function_3`: loads a 32-bit address from a memory location and jumps to that address.
 - `multiply_at_offset_and_call`: Multiplies a byte at an offset pointer location by two and then performs an indirect call.
+- `store_bytes_and_jump_2_2`: Calculates an address using d1 and a table, stores two bytes from that address into a structure pointed to by a6, and then jumps to another address retrieved from the table.
+- `frag_move_movea_bra`: Short code fragment that copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to another point in the code.
+- `calculate_offset_and_jump`: Constructs a 32-bit address by combining three bytes from a table with a value in d2, performs a bitwise AND with d0, and then jumps to another address retrieved from the table.
+- `lookup_table_and_jump`: Constructs a 32-bit address from three bytes in a table, uses this as an offset into a table pointed to by a4 to perform a bitwise AND with d0, and then jumps to another address retrieved from the table.
 - `execute_indirect_function_4`: constructs a new function pointer from two bytes and calls it.
 - `call_indirect_offset_two`: Performs an indirect call to an address or a location offset by two words from a pointer.
+- `frag_move_movea_jmp`: Short code fragment that copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then copies the memory at a0 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_add_movea_jmp`: Short code fragment that copies d1 to d5, then adds the memory at a5 (advancing a5) to d5, then copies d5 to a0, then copies the memory at a0 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_move_andi_and_movea_jmp`: Short code fragment that copies the memory at a5 (advancing a5) to d5, then masks d5 with 255, then masks d5 with d0, then copies d5 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
 - `call_indirect_pointer`: Performs an indirect call using an address stored at a pointer location.
 - `shift_left_and_call`: Shifts the byte at a pointer location left by one bit, setting the low bit from the carry flag, and then performs an indirect call.
 - `shift_left_with_offset_and_call`: Shifts the byte at a pointer location offset by a signed value left by one bit, setting the low bit from the carry flag, and then performs an unable indirect call.
+- `store_bytes_and_jump_2_2_2`: Loads a pointer from a table, stores two bytes from that location into a structure pointed to by a6, and then jumps to a second pointer from the table.
 - `execute_indirect_function_5`: loads a word-sized or long-sized address from a pointer and branches to that address.
 - `execute_indirect_call_3`: Constructs a 32-bit address from a register and a memory-resident word, then jumps to that address.
+- `frag_move_add_movea_and_jmp`: Short code fragment that copies d1 to d5, then adds the memory at a5 (advancing a5) to d5, then copies d5 to a0, then masks d0 with the memory at a0, then copies d0 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a4, so the target is only known at run time.
+- `xor_and_jump_with_offset`: Adds a 16-bit value to a 32-bit register, stores two bytes from that location into a structure pointed to by a6, and then jumps to a second pointer from a table.
+- `frag_move_movea_bra_2`: Short code fragment that copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to another point in the code.
+- `calculate_index_and_jump`: Loads a pointer from a table, constructs a 32-bit index using bytes from that location and a 32-bit register, and then jumps to a second pointer from a table.
+- `lookup_and_jump`: Loads a pointer from a table, constructs an index using bytes from that location, uses that index to fetch a byte from a table in a4, and then jumps to a second pointer from the table.
 - `execute_indirect_subroutine`: constructs a 32-bit address from two registers and jumps to that address.
 - `execute_indirect_function_6`: constructs a 32-bit function pointer from a high-word and a low-word stored in a memory location, then calls that address.
 - `shift_right_and_call`: Shifts the byte at a pointer location right by one bit and then performs an indirect call.
 - `shift_right_with_offset_and_call`: Shifts the byte at a pointer or offset location right by one bit and then performs an indirect call.
+- `frag_rol_move_movea_jmp`: Short code fragment that rotates d0 left by 8, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a5, then jumps to another point in the code.
 - `update_and_call_subroutine`: Calculates an address using a pointer and an offset, stores two bytes from that address into a destination, and calls the resulting address.
 - `load_and_call_function`: Loads a 32-bit value from a pointer-based address, stores the lower two bytes into a memory location, and then executes the resulting address as a function call.
+- `indirect_jump_stub_2`: Jump stub: passes control to an address held in or computed from register a4, so the target is only known at run time.
 - `execute_conditional_indirect_call`: Checks a byte value and then performs an indirect call to an address retrieved from a table or a pointer-based location.
 - `branch_on_non_negative`: Checks if a byte is non-negative and then performs an indirect call using a pointer or an offset from a global variable.
 - `branch_on_non_zero`: Checks if a byte is non-zero and then performs an indirect call using a pointer or an offset from a global variable.
@@ -223,8 +254,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_on_positive`: Checks if a byte is greater than negative one and then performs an indirect call using a pointer or an offset from a global variable.
 - `execute_indirect_subroutine_2`: Constructs a 32-bit address from two registers and jumps to that address.
 - `update_and_call_subroutine_2`: Calculates an address using a pointer, stores two bytes from that address into a destination, and calls the resulting address.
+- `frag_move_add_movea_eor_jmp`: Short code fragment that copies d2 to d5, then adds the memory at a5 (advancing a5) to d5, then copies d5 to a0, then copies the memory at a0 to d7, then exclusive-ors d7 into d0, then copies d0 to d4, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
 - `call_subroutine_from_table`: Constructs an address from a register and a pointer-based value to perform an indirect call.
 - `load_and_call_indirect_function`: Loads a 32-bit value from a memory location, stores two bytes of that value into a destination address, and then executes a function call using the remaining part of that value as a pointer.
+- `frag_move_movea_bra_3`: Short code fragment that copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to another point in the code.
+- `call_constructed_address`: Performs an indirect call using an address constructed from a high word in a register and a word from a table.
+- `execute_indirect_call_40`: Constructs a 32-bit address from two 16-bit values stored in memory and performs an indirect call to that address.
 - `call_subroutine_from_pointer`: Constructs an address using a register and a value from a pointer to perform an indirect call.
 - `call_subroutine_from_pointer_2`: Constructs anaddress using a register and a value from a pointer to perform an indirect call.
 - `execute_indirect_function_7`: loads a 32-bit or 16-bit address from a pointer and jumps to that address.
@@ -244,6 +279,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_two_bytes_and_jump`: Stores two consecutive bytes from a pointer-based source into a destination, then jumps to another routine.
 - `execute_indirect_subroutine_5`: Loads a 32-bit address from a memory location and jumps to that address.
 - `execute_indirect_function_12`: Loads a 32-bit function pointer from a memory location and jumps to it.
+- `rotate_and_jump_6`: Loads a pointer from a table, performs a bitwise rotation on a byte from that address using d3 and d4, stores the result back to that address, and then jumps to another address from the table.
 - `update_and_call_pointer`: Updates a destination buffer with bytes from a source pointer and then performs an indirect call.
 - `store_byte_at_calculated_index`: Calculates a destination address using a pointer and an offset, stores a byte there, and then jumps to another routine.
 - `store_and_branch_indirect`: stores a byte from a register into a memory location calculated via a pointer and an offset, then performs an indirect call to a destination address located in a table.
@@ -258,6 +294,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_and_branch_indirect_2`: stores a byte into a memory location determined by a high-word and a pointer, then performs an indirect call to a destination or a value from a table.
 - `update_memory_and_call`: Updates multiple bytes in a memory area using a pointer and then performs an indirect call.
 - `store_byte_with_offset_and_call`: Stores a byte into a memory location using an offset and then performs an indirect call.
+- `frag_move_add_movea_jmp_2`: Short code fragment that copies d2 to d5, then adds the memory at a5 (advancing a5) to d5, then copies d5 to a0, then copies d1 to the memory at a0, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
 - `update_function_pointer_and_branch`: Calculates a new address using a register and a pointer, stores a byte at that calculated memory location, and then executes the routine located at the new address.
 - `update_pointer_and_branch`: calculates a new pointer or index using a register and a high-order byte, stores a byte to that calculated memory location, and then calls a routine located at an offset from a table or pointer.
 - `clear_byte_and_call`: Clears a byte at a memory location and then calls another routine using an address from a table.
@@ -279,6 +316,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_indirect_function_19`: constructs a function pointer from a high-word and a low-word stored in a memory location and calls it.
 - `execute_indirect_function_20`: constructs a 32-bit address from two registers and jumps to that address to call another routine.
 - `store_and_call_with_offset`: Calculates a pointer using an offset, stores two bytes from that pointer to a destination, and calls a routine using a reconstructed address.
+- `frag_move_movea_bra_4`: Short code fragment that copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to another point in the code.
+- `call_constructed_address_2`: Performs an indirect call using an address constructed from a high word in a register and a word from a table.
+- `execute_indirect_call_40_2`: Constructs a 32-bit address from two 16-bit values stored in memory and performs an indirect call to that address.
 - `execute_indirect_function_21`: loads a word-sized pointer from a memory location and executes the code at that address, using a high-order byte or a separate register to form a full 32-bit or 24-bit target address.
 - `execute_indirect_function_22`: loads a word-sized pointer from a memory location and executes the code at that address, using a high-order word or a separate register to form a full 32-bit or 24-bit target address.
 - `execute_indirect_call_14`: Performs an indirect call to a routine using an address stored in a pointer.
@@ -303,12 +343,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_via_register_offset_5`: Calculates a jump destination using a register-derived high-word and an offset from a pointer, then jumps.
 - `increment_and_jump`: Increments a byte at a calculated pointer address and then performs an indirect jump to a new address.
 - `store_bytes_and_jump_2`: Copies two bytes from a source pointer to a destination buffer and then performs an indirect jump.
+- `indirect_jump_stub_3`: Jump stub: passes control to an address held in or computed from register a4, so the target is only known at run time.
 - `jump_via_register_offset_6`: Performs an indirect jump to an address constructed from a register-based high-word and a pointer-based offset.
 - `execute_indirect_call_18`: Performs an indirect call to a destination address constructed from a register and a pointer.
 - `increment_and_call`: Increments a byte at a calculated memory location and then performs an indirect call to another routine.
+- `frag_add_move_movea_jmp`: Short code fragment that adds d2 to d2, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_lsr_move_movea_jmp`: Short code fragment that shifts d2 right by 1, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_add_move_movea_jmp_2`: Short code fragment that adds d1 to d1, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
+- `frag_lsr_move_movea_jmp_2`: Short code fragment that shifts d1 right by 1, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
 - `copy_word_and_call`: Copies a word from a source location to a destination location and then performs an indirect call to another routine.
 - `copy_bytes_and_call`: Copies a certain number of bytes from a source to a destination and then performs an indirect call to another routine.
 - `execute_indirect_call_simple`: Performs an indirect call using a destination address derived from a register and a pointer.
+- `frag_tst_bmi_neg_move_movea_jmp`: Short code fragment that tests d0, then branches if the last result was negative, then negates d0, then copies the memory at a5 (advancing a5) to d5, then copies d5 to a0, then jumps to the address in a0.
 - `copy_block_and_call`: Copies a block of four bytes from a source to a destination and then performs an indirect call to another routine.
 - `copy_and_call_word`: Copies a word from a calculated memory location to a destination and then executes a function pointer located at a certain offset in a global structure.
 - `execute_indirect_call_19`: Loads a function pointer from a table or memory location using an offset and executes it.
@@ -316,13 +362,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `xor_memory_block`: Iterates through a block of memory, XORing each byte with a constant, before calling another routine.
 - `update_bitmask_from_source_data`: This routine reads a source buffer and, based on the state of specific bits in the source bytes, sets or clears corresponding bits in several destination bitmask buffers.
 - `update_sprite_attribute_buffers`: Calculates new memory offsets and copies a block of attribute data into multiple interleaved destination buffers.
-- `copy_memory_block`: Uses a value from a global variable to determine a stride and copies a block of data from a source pointer to several destination pointers in a loop.
+- `distribute_table_data`: Reads a value from a global to determine a stride and then uses nested loops to copy and distribute data from a source table into several destination memory areas.
 - `update_table_with_swapped_data`: Calculates a source address based on a base pointer and an offset, then copies bytes from that source to a destination, followed by a secondary calculation involving byte-swapped or rotated words to update a series of bytes in a global structure before calling an indirect function pointer.
 - `swap_and_extend_word`: takes a 32-bit value, extracts the upper 16 bits, and returns a new 32-bit value where the lower 16 bits are a byte-swapped version of the original lower 16 bits, and the upper 16 bits are a byte-swapped version of the original upper 16 bits.
 - `update_bitmask_from_table`: Iterates through a data table to calculate a pointer and bit-offset, then updates specific bits in a series of memory buffers or bitmasks.
 - `swap_word_to_memory`: Swaps the bytes of a word from a global variable and stores the result back into a global variable.
-- `update_bitmask_graphics`: Iterates through a command buffer to clear and set specific bits in a bitset or bitmask spread across multiple memory planes.
+- `draw_bitmapped_line_sequence`: Iterates through a data stream to draw or clear bits in a bitmapped display using a series of bit manipulation operations.
 - `copy_block_with_scaling`: Calculates a destination address using a scaled offset and copies a block of memory from a source range to a destination range.
+- `update_tile_map_and_graphics`: Swaps the byte order of several 16-bit values in a structure, performs arithmetic on coordinate-like fields, and calls another routine to calculate a pointer.
 - `update_mouse_position`: stores a value from the mouse port through a pointer and calls another routine.
 - `update_input_state`: updates several global variables or table entries based on button or movement values and calls another routine.
 - `process_keyboard_input`: a routine that interacts with the keyboard serial register and certain control registers.
@@ -333,59 +380,106 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `update_input_state_and_table`: Reads a bit-manipulated value from the keyboard serial register and uses it as an index to clear or set bytes in a memory table.
+- `process_keyboard_input_2`: Reads keyboard data from hardware registers, processes bit manipulation on the input, and updates a global table based on the processed value.
 - `clear_table_bits`: clears the high bit of four or more consecutive word-sized entries in a table and calls another routine.
 - `swap_table_endianness`: iterates through a table and swaps the byte order of several word or long-sized entries if certain conditions are met.
 - `get_swapped_word`: returns a 32-bit value constructed from two 16-bit values that have had their byte order swapped.
 - `populate_word_tables`: Iterates through a source buffer, byte-swaps any non-zero-filled words, and writes them to two different destination tables.
-- `update_word_buffer`: Iterates through a source buffer, byte-swaps any non-zero-filled words, and writes them to a single destination buffer.
+- `populate_single_table`: Iterates through a source table and stores byte-swapped words into a single destination table.
 - `sync_table_values`: copies values from a source table to a destination table and sets a hardware register and a global variable.
 - `copy_table_to_source`: copies non-zero values from a table to a source location and sets a hardware register.
-- `update_mouse_delta_and_counters`: Calculates the difference between the current mouse position and a previous position, updating a running-sum or accumulator.
+- `process_mouse_delta_and_toggle_audio`: Calculates the relative movement of the mouse by comparing current hardware port values against previous values and updates global counters.
 - `store_loop_result`: Repeatedly calls another routine and stores a returned byte into a global variable until a certain value is returned.
-- `execute_and_store_byte`: Calls another routine and stores a returned byte into a global variable, continuing until a certain value is returned.
+- `call_then_loop_store`: Calls a routine once and then enters a loop that calls another routine and stores the returned word into memory until a zero is returned.
 - `do_nothing`: the routine is empty and performs no operations before returning.
 - `initialize_and_loop_buffer`: Clears a global word, calls a routine, and executes a loop that decrements a counter before calling another routine via a pointer.
 - `check_and_decrement_loop`: Checks if a global byte is zero, sets it to a certain value, and then executes a loop that decrements a counter before calling a routine via a pointer.
 - `update_counters_and_clear_memory`: Updates a set of four counters using a value derived from a pointer, clears a block of memory, and calls another routine.
 - `clear_memory_and_call`: Clears a large block of memory, writes a byte to a global variable, and calls another routine.
 - `set_variable_and_call`: Writes a byte to a global variable and calls another routine.
+- `swap_and_store_words`: Calculates a 32-bit product from two 16-bit values at offsets 22 and 24 of the structure in a6 after swapping their bytes, stores the low 16 bits and the high 16 bits back into those offsets with their bytes swapped, and calls a routine via a pointer at offset 262 of the structure in a6.
 - `update_transform_matrix`: Calculates and stores a new transformation matrix or coordinate-related lookup table by performing bitwise-heavy multiplication-like operations on values read from a source table.
+- `copy_memory_blocks`: Calculates source and destination pointers from values in a4, then copies a specified number of bytes between them using either a forward or backward copy loop depending on the relative positions of the pointers.
+- `frag_movea_move_subq_bne_nop_movem_lea`: Short code fragment that copies d0 to a0, then copies d2 to a1, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then subtracts 1 from d1, then branches if the last result was not zero, then pauses for one no-operation step, then restores saved registers from the stack, then loads the address of the memory at an offset from a4 into a5, then jumps to another point in the code.
 - `sync_and_set_global`: Copies a range of bytes from a source pointer to a destination pointer, null-terminates the destination, and updates a global variable with a byte-swapped value derived from a function return.
+- `modify_and_loop_bytes`: Increments values at pointers in a0 and a2, modifies d2, and enters a loop that performs a task based on a bit test of d0 until d1 reaches zero.
+- `frag_move_lea_jmp`: Short code fragment that copies the top of the stack to d1, then copies the top of the stack to d0, then loads the address of the memory at an offset from a4 into a5, then jumps to another point in the code.
 - `modify_bitmask_buffer`: Iterates through a buffer or a series of buffers, clearing and setting specific bits within a bitmask or a bit-plane-like structure based on a bit-masking or bit-setting pattern.
 - `update_scaled_value`: calculates a product of a byte and a byte-swapped word, then stores the result as a 3-byte little-endian value in a memory location, and finally calls a function pointer located at an offset from a base pointer.
+- `divide_and_store`: Performs a division of a 16-bit big-endian value at offset 34 of a structure in a4 by a byte at offset 36; if the byte is zero, it clears the 16-bit value at offset 34, otherwise it stores the quotient and remainder in the bytes starting at offset 34, then performs an indirect jump through a table offset in a4.
+- `frag_clr_move_lea_jmp`: Short code fragment that clears the memory at an offset from a4, then copies the top of the stack to d1, then copies the top of the stack to d0, then loads the address of the memory at an offset from a4 into a5, then jumps to another point in the code.
 - `update_sprite_index_and_position`: Updates a table of sprite or object properties by checking a priority or index-based condition and writing new coordinate or attribute data.
-- `update_audio_and_counters`: Toggles a byte in memory and updates a list of counters or values while modifying an audio volume register.
+- `update_audio_volume_table`: Toggles a byte in memory and decrements several global counters if it becomes zero.
 - `swap_and_rotate_registers`: Manipulates high and low register halves and performs a byte-swapping or rotation-like operation on a register.
 - `clear_memory_tables`: Zeros out two memory-resident tables and sets a specific memory location to a fixed value.
-- `search_and_update_collision_table`: Searches backward through a memory-resident table for an empty or invalid entry, then updates a pointer-based table with a new value and a modified flag.
+- `update_collision_lookup_table`: Calculates an index based on two input values and checks it against two memory tables for existing entries.
 - `initialize_memory_buffers`: Writes several values to a global structure, sets certain pointers to a specific memory range, and clears a large block of memory before calling a function pointer.
-- `update_path_buffer_and_rebuild_list`: Updates a memory-resident buffer with a new value and then rewrites a list or table by copying values from a source table to a destination table, potentially clearing or resetting certain counters or pointers in the process.
-- `decrement_conditional_counters`: Checks a value in memory and, if positive, toggles a byte and modifies two different counters by a certain offset.
+- `buffer_reorder_and_sync`: Copies data from one memory area to another while performing conditional bitwise checks and reordering elements based on a loop that processes a table.
+- `decrement_counters_on_toggle`: Toggles a byte in memory and modifies two different global integer counters based on whether the toggled byte results in zero.
 - `check_and_clear_table_entries`: Compares a value against a table and clears certain memory entries if a match or certain condition is met, then calls another routine.
 - `update_sprite_attribute_list`: Iterates backwards through a list of active or previously active objects, updating or clearing certain sprite-related or object-related attributes and clearing a set of associated data fields.
-- `update_object_properties_and_dispatch`: Iterates through a list of objects to update a coordinate or property value, checks for overflow, and dispatches a function call based on a value read from a table.
+- `update_physics_and_dispatch_event`: Updates a set of coordinate and velocity values based on an accumulation loop, then iterates through a table to fetch bytes used for indirect calls to various subroutines.
 - `copy_if_not_zero`: Checks if a byte in a global variable is non-zero and, if so, copies it to another global variable location.
-- `update_minimum_value`: Compares a value derived from a table with a global variable and updates that global variable if the table value is smaller.
+- `update_structure_from_table_2`: If a word at an offset in a structure is not four, it calculates a pointer based on that word and the structure's base address, then copies a byte from a table to that pointer, clears a byte at a different offset in the structure, copies a word from the structure to the calculated pointer, and increments the word at the original offset.
+- `update_pointer_and_jump_2`: Decrements a word from a source at offset 15710 of a0, stores the result in a structure at offset 17082 of a4, calculates a new pointer by shifting and adding values, and then performs a conditional byte copy and an indirect jump through a pointer at offset 17080 of a4.
+- `frag_sub_bcc_move_asl_movea_jmp`: Short code fragment that subtracts the memory at an offset from a4 from d0, then branches if the carry flag is clear, then copies a1 to d0, then shifts d0 left by 1, then copies d0 to a1, then copies the memory at an offset from a1 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_move_asl_movea_jmp`: Short code fragment that copies the memory at an offset from a4 to the memory at an offset from a1, then copies a1 to d0, then shifts d0 left by 1, then copies d0 to a1, then copies the memory at an offset from a0 to the memory at an offset from a1, then copies the memory at an offset from a1 to the memory at an offset from a0, then jumps to another point in the code.
+- `decrement_and_restore_structure`: Clears a byte at an offset in a structure, then if a byte at another offset is non-zero, decrements it; if that byte becomes zero, it decrements a word at a third offset in the structure, and finally updates a word in the structure using a value from a calculated pointer.
+- `update_minimum_values`: Performs byte swaps on two words from a table and updates a pair of global values if the new combined value is smaller.
 - `shift_and_return_byte`: Calls a routine to update a minimum value and returns a byte from a global variable or table-derived value left-shifted by one.
 - `execute_conditional_function`: Checks a bit in a global variable and, if certain conditions or certain values in a table are met, executes a function using a value from a table and a modified or or a pointer-derived value.
 - `calculate_shifted_value`: Returns a value composed of a bit-shifted version of a byte from a global variable and a provided parameter.
-- `update_division_remainder`: Performs a division-based calculation using a table and a global variable, then updates a global variable with the quotient and remainder-based logic.
-- `update_table_and_branch`: Copies values from a table to a global, then performs a loop that checks a condition and updates a global pointer or value based on table lookups.
-- `check_and_reset_flag`: Checks if a value derived from a global variable matches a byte in another global variable, and if so, resets that byte to zero.
+- `perform_division_and_remainder`: Calculates the quotient and remainder of a value derived from a table and a global, then updates several table entries based on the result.
+- `frag_ori_rts`: Short code fragment that merges 17 into the condition codes, then returns.
+- `process_table_data`: Performs division and remainder operations using a table and a global, then iterates through a loop to update several table entries and global values.
+- `reset_byte_on_match`: Compares a modified value from a register to a byte in a table and sets that byte to zero if they match.
 - `update_flag_on_bit_set`: Checks if a specific bit is set in a global variable and, if so, writes an incremented value to a global variable.
 - `return_empty_routine`: The routine is empty and performs no operations before returning.
 - `return_from_call`: The routine is empty and performs no operations before returning to its caller.
 - `return_empty_routine_2`: The routine performs no operations and immediately returns to its caller.
 - `populate_data_table_from_buffer`: Calculates a series of destination addresses and copies data or pointers from a source buffer into a global table.
-- `increment_global_counters`: Updates a global pointer or value while checking a condition, and increments a series of bytes in a global structure if certain overflow conditions or certain values are met.
-- `calculate_and_store_addresses`: Iterates through a loop, calculating and storing byte-swapped or modified addresses or pointers into a global table.
+- `increment_counters_in_loop`: Iterates through a list of values, updating a global variable and incrementing a series of bytes in a table when specific overflow conditions are met.
+- `update_swapped_pointers`: Iterates through a list of values and stores byte-swapped versions of calculated offsets into a table.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `stub_return_constant_16`: Only returns the constant 16 with no other effect.
+- `frag_jmp`: Short code fragment that jumps to another point in the code.
+- `copy_length_prefixed_file_name_2`: Performs the same length-prefixed string copy into a fixed global buffer, adds two zero bytes at the end and makes two further calls.
+- `poll_file_after_delay_2`: Clears pending interrupt requests, enables interrupts, busy-waits for about one million loop iterations, then makes library calls around file text Zany:FILES/FILE1 and disables interrupts again before returning.
+- `write_cia_data_port_b`: Writes the values 255, 135, 135, and 255 sequentially to the data port of the CIA A chip.
+- `tiny_moveq_rts`: Small routine of 2 instructions that loads 16 into d0, then returns.
 
 ### FILE1 (raw code file, load address unknown)
 
 - `store_context_then_indirect_call`: Copies a stack argument into a global variable and stores two register values into memory.
 - `configure_audio_channels_and_dma`: The decompiled body is only an indirect call through a table entry.
+- `copy_collision_data`: Copies collision mask data from a source buffer to multiple destination locations based on a counter value, with each iteration advancing pointers by a fixed offset and processing four bytes per loop iteration.
+- `handle_collision_mask`: Calculates offsets and performs bit manipulation on memory locations to update collision masks.
+- `update_bitmapped_graphics_from_data`: Iterates through a data stream to calculate a bit offset and updates a bitmapped buffer by setting or clearing bits across four memory planes.
+- `handle_keyboard_input`: Reads keyboard input from hardware registers, processes the input through bit manipulation and arithmetic operations, and stores decoded key values into global memory locations.
+- `load_and_copy_data`: Loads word values from specific offsets in a data structure, rotates them right by eight bits, swaps the bytes, and returns the result.
+- `populate_single_table_2`: Iterates through a source table and stores byte-swapped words into a single destination table.
+- `sync_table_values_2`: Copies values from one memory location to another in a loop and modifies a hardware register.
+- `initialize_dma_table`: Initializes a DMA table by copying data from a source location to a destination table, handling up to six entries with specific memory addressing and conditional logic based on zero values.
+- `loop_and_store_word`: Repeatedly calls another routine and stores a returned word into a memory location until the called routine returns zero.
+- `call_then_loop_store_2`: Calls a routine once and then enters a loop that calls another routine and stores the returned word into memory until a zero is returned.
+- `calculate_and_update_masks`: Performs bit manipulation calculations using shift and rotate operations on word values, then iterates through tables to store byte-swapped words into destination locations while managing loop counters and conditional branches.
+- `update_audio_volume_table_2`: Toggles a byte in memory and decrements several global counters if it becomes zero.
+- `frag_ror_swap_rts`: Short code fragment that rotates d0 right by 8, then swaps the halves of d0, then rotates d0 right by 8, then returns.
+- `clear_memory_tables_2`: Clears two memory areas by writing zeros to them using pointers from a table, then fills a subsequent memory area with a specific constant value.
+- `update_golf_position`: Processes golf ball positioning data by performing bitwise operations on coordinates, checking conditions against memory tables, and updating position values in two memory areas based on collision detection results.
+- `buffer_reorder_and_sync_2`: Copies data from one memory area to another while performing conditional bitwise checks and reordering elements based on a loop that processes a table.
+- `update_buffer_pointer`: Updates a buffer pointer and counter based on conditional checks, then returns with modified values in registers and memory locations.
+- `update_physics_and_dispatch_event_2`: Updates a set of coordinate and velocity values based on an accumulation loop, then iterates through a table to fetch bytes used for indirect calls to various subroutines.
+- `update_minimum_values_2`: Performs byte swaps on two words from a table and updates a pair of global values if the new combined value is smaller than the current value.
+- `frag_bsr_move_asl_rts`: Short code fragment that calls another routine, then copies the memory at an offset from a4 to d0, then shifts d0 left by 1, then returns.
+- `process_game_state`: Saves the processor status word, calls several subroutines, and conditionally updates global variables based on table data.
+- `perform_division_and_remainder_2`: Calculates the quotient and remainder of a value derived from table data and a global variable, then updates several table entries based on the division result with conditional adjustments.
+- `process_table_data_2`: Performs division and remainder operations using table data and global values, then iterates through a loop to update several table entries and global values while handling conditional branches and value transfers.
+- `reset_byte_on_match_2`: Compares a modified value from a register to a byte in a table and sets that byte to zero if they match.
+- `update_table_from_bit`: Checks if a specific bit is set in a table byte and, if so, stores a value derived from a register into another table location.
+- `frag_move_ror_swap_add_movea_rts`: Short code fragment that copies d7 to the stack, then copies the memory at an offset from a4 to d7, then rotates d7 right by 8, then swaps the halves of d7, then rotates d7 right by 8, then adds a4 to d7, then copies d7 to a0, then copies the top of the stack to d7, then returns.
+- `frag_move_ror_swap_add_movea_rts_2`: Short code fragment that copies d7 to the stack, then copies the memory at an offset from a4 to d7, then rotates d7 right by 8, then swaps the halves of d7, then rotates d7 right by 8, then adds a4 to d7, then copies d7 to a0, then copies the top of the stack to d7, then returns.
+- `update_graphics_data`: Processes memory addresses through bit rotation and swapping operations, then updates various global variables and table entries.
+- `increment_counters_in_loop_2`: Iterates through a list of values, updating a global variable and incrementing a series of bytes in a table when specific overflow conditions are met.
+- `update_swapped_pointers_2`: Iterates through a list of values and stores byte-swapped versions of calculated offsets into a table, updating memory locations with swapped pointer values.

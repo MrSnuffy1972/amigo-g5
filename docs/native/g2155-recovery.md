@@ -6,41 +6,44 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1356304 top-level bytes in 15 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 13 raw-word lines |
-| Functions named and described | pass, 661 of 661 named (0 author symbols), 661 of 661 described (212 by rule, 10 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3454 of 3454 (100.00%) |
+| Bytes classified (1369456 top-level bytes in 16 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 14 raw-word lines |
+| Functions named and described | pass, 875 of 875 named (0 author symbols), 875 of 875 described (361 by rule, 17 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 8114 of 8114 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 11816 of 13715 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 13226 of 15120 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 368317 |
-| code | 50886 |
-| data | 937052 |
-| padding | 49 |
+| code | 55900 |
+| data | 945116 |
+| padding | 123 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| game.slave | 1 | 1232 | 81 |
-| PacMan | 6 | 12190 | 349 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 284 | 222 |
+| game.slave | 1 | 1356 | 89 |
+| PacMan | 6 | 12539 | 365 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 441 | 356 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 28 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 690 | 27 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 7 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 65 | 36 |
 
 ## Cases handled
 
 - DeluxePacman_v1.0/DeluxePacman_v1.0.hdf: hard-disk image (AmigaDOS OFS, 1440 blocks): its filesystem parses and all 9 files in it are byte-identical to the extracted tree DeluxePacman_v1.0_hdf, which is recovered file by file; no block outside the filesystem holds data
-- 21 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 207 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 48 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 210 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 31 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 28 immediate, 1 displacement+displacement, 1 displacement, 1 address
 
 ## Cracktros (kept, not protection)
 
@@ -68,7 +71,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_custom_base_and_branch`: Loads the custom chip base address into a0 and branches to the shared continuation routine, touching no other registers.
 - `deep_copy_pointer_array_with_alloc`: Copies a counted array of pointers from a0 into a newly allocated block, allocating each non-null element, freeing on failure, and returning the block or a flagged null.
 - `call_library_vector_30`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
-- `find_node_by_name_string`: Walks a linked list from the pointer in a0, comparing each node's string at offset 10 against the string in a1, returning the matching node pointer in d0 or zero.
+- `restore_exception_and_return_02155_01`: It moves a0 into a5, then moves d1 into 2(a7), then masks (a7) with #57343, then returns from the exception.
+- `find_node_by_string`: The routine iterates through a linked list and returns a pointer to a node if a string stored within the node matches a provided input string.
 - `store_d0_to_scratch_and_set_ciab_base`: Copies d0 into the scratch longword referenced by pc-relative address, then loads the CIAB base address into a6 and returns.
 - `write_scratch_to_cop2lch_and_jump_a0`: Loads the saved scratch longword into the Copper COP2LCH register, then jumps to the address held in a0.
 - `copy_a0_offset6_to_a6_800`: Reads the byte at offset 6 from the structure pointed to by a0 and stores it at offset 2048 from a6, then returns.
@@ -76,15 +80,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_global_equals_21000_return_4_or_1`: Loads the longword at the pc-relative global, compares it to an address, and returns 4 if equal or 1 otherwise in d0.
 - `init_two_minus2_words_and_store_pointers`: Writes the longword minus two at a3, advances a3, stores the new a3 into a4 offset 132 and a2 offsets 50 and 54, writes minus two again, clears a4 offset 386, skips the return address and returns.
 - `copy_node_offsets_to_a3`: Reads the longwords at offsets 4 and 8 of the structure pointed to by a1, and if nonzero copies the longword at offset 4 of each target into offsets 50 and 54 of a3, then pops 14 bytes and returns.
-- `walk_list_call_4d82_on_matching_nodes`: Checks the flag word at offset 16 of a1 against the library base word, then walks the linked list at a1 calling the library vector at offset -216 for nodes whose word at offset 32 has bits 8192 and 4 set, finally pushing a return trampoline and jumping.
+- `check_collision_flags`: XORs a global state word with a value from a linked list node and checks for specific bit flags.
 - `pop_eight_bytes_and_return`: Adds 8 to the stack pointer a7 and returns immediately, discarding the pushed return address and argument left by the caller.
 - `copy_word_offset_20_to_58`: If both a0 and a1 are non-null, copies the 16-bit word at offset 20 of a0 into offset 58 of a1, then returns.
 - `blend_joystick_bits_into_byte_56`: Calls the library routine at offset -84 of a6, then combines the returned byte with d0, d1 and byte 56 of a1, stores the result to byte 56 and returns it ORed with byte 22 of the pointer at 52(a1).
 - `decrement_d0_set_byte_if_nonzero`: Subtracts one from d0, sets the low byte to all ones if the result is nonzero else zero, sign-extends it to a long and returns it in d0.
 - `modify_vhp_register_on_condition`: Checks if a bit-flipped and rotated byte in d0 matches certain immediate values, and if not, writes a longword from the video or pointer register or any other register into a global variable, otherwise it returns.
-- `push_minus_one_and_branch_to_cleanup`: Pushes the immediate value minus one onto the stack and branches forward into the shared cleanup code, transferring control without returning here.
-- `restore_registers_and_reenable_interrupts`: Tests d0, and if nonzero unwinds several saved register sets from the stack, writes the saved interrupt mask back to the interrupt enable register, and returns.
-- `compute_level_offset_store_to_a2`: Reads a pointer from a pc-relative table, multiplies its first word by 1440, adds the second long, scales the sum by 60, adds the third long divided by 50, and stores the result at offset 198 of a2.
+- `test_values_and_branch_02155_02`: It moves the branch target(pc) into d1, then loads the address of (an address) into a1, then compares 6(a1) with d1, then masks (an address) with #191, then returns.
+- `calculate_table_offset`: Reads values from a global table and performs arithmetic operations including division, multiplication, and addition.
 - `update_sprite_frame_from_direction_bits`: Reads direction bits from a3, clears the frame byte at offset 31 of a1, optionally sets frame values, calls two routines through the library base, and returns the frame byte in d0.
 - `data_table_not_executable`: The bytes decode as negated word, register moves and bit operations on a1 and a3, but this is a data table referenced by a pc-relative lea, not executable code.
 - `store_bit_test_result_to_a1_offset`: Tests bit selected by byte at offset 67 of a3 against byte at pc-relative address, stores 0 or 1 to offset 32 of a1, then adds 44 to the stack pointer and returns.
@@ -98,16 +101,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `zero_filled_data_area`: A single zero word that decodes as ori.b with immediate zero; this is zero-filled data referenced by address, not executable code.
 - `dispatch_or_restore_regs_via_a5`: Compares a4 with a nearby pc-relative value; if unequal jumps through the pointer at offset minus twelve of a5, otherwise saves all registers, reads a longword from a1, optionally calls a subroutine when d1 is nonzero, restores registers and jumps through a6.
 - `store_self_pointer_and_return_d1`: Loads a pc-relative address into a3, writes a3 into memory at offset minus two hundred twelve from a3, loads another pc-relative address into a3 and copies it to d1 before returning.
-- `open_dos_library_and_init_struct`: Copies a name string into allocated memory, opens dos.library, looks up a symbol, fills a forty-four byte structure with library base, node pointers and shifted addresses, then links it into a list and returns the structure pointer in d0.
-- `open_whdload_and_start_game_task`: Allocates 68 bytes of chip memory, sets bit 4 of the memory attributes, opens expansion.library and whdload.device, creates a message port and task, then sends the startup message to the device.
+- `copy_string_to_buffer`: The routine copies a null-terminated string from an input pointer to a newly allocated buffer, prefixing it with its length byte, and then sets up a structure with fields derived from a global table and a library base, storing the buffer address in the structure.
+- `initialize_expansion_structures`: Uses memory allocation and queueing functions to build descriptor structures, sets flags, and stores global pointers into RAM.
 - `open_dos_and_jump_to_entry`: Opens dos.library via the library vector, loads the returned structure's field at offset 22 into a0 and jumps to that address.
 - `game_task_message_loop`: Opens dos.library, builds a DOS packet on the stack, sends it to the task's port, waits for replies and dispatches on the reply type until it returns.
 - `find_entity_by_type_and_clear`: Calls three helper routines passing d7 as the search key, then shifts the returned d0 right by two and branches to the shared exit if the result is nonzero.
 - `lookup_entity_then_return_minus_one`: Calls a helper with d7 in d0, calls another helper, then loads minus one into d0 and branches to the shared exit path.
 - `resolve_entity_and_invoke_methods`: Looks up an entity from d7, checks its field at offset 28, calls a method through a2 offset 124 or 88, then calls a helper with d7 and returns minus one in d0.
 - `copy_d7_to_d0_call_e74_clear_d0`: Moves d7 into d0, calls the routine at e74, then sets d0 to zero and d1 to 39 before complementing d1 and branching to 8a0.
+- `prepare_values_and_call_02155_03`: It calls the listed target, then moves d7 into a0, then moves 4(a0) into a0, then shifts or rotates d0 by #2, then branches to the listed continuation.
+- `prepare_values_and_call_02155_04`: It moves d2 into a1, then moves (a1) into d0, then calls the listed target, then moves #103 into d1, then branches to the listed continuation.
+- `prepare_values_and_call_02155_05`: It calls the listed target, then moves d7 into d0, then calls the listed target, then inverts d1, then branches to the listed continuation.
+- `copy_values_and_continue_02155_06`: It moves #34 into d1, then inverts d1, then branches to the listed continuation.
 - `load_level_data_or_copy_whdload_name`: Calls two setup routines, then either copies 57 longs from the structure at a0 into d7 or calls the a2 offset 120 function and copies a string to d7 plus 8, finally storing -1 and branching to 8a4.
 - `copy_d7_clear_offsets_and_branch`: Calls the routine at dc6, invokes the a2 offset 124 function with d7, then clears the 8-byte and 144-byte areas at d7 before branching to 8a0.
+- `prepare_values_and_call_02155_07`: It calls the listed target, then branches to the listed continuation.
+- `clear_fields_and_branch_02155_08`: It moves d7 into a0, then clears (a0)+, then clears (a0)+, then moves #255 into d0, then branches to the listed continuation.
+- `open_parent_path_handle`: Scans the pathname from a0 for its final slash, builds a length-prefixed parent path on the stack, opens it with d2 set to minus two, then branches onward.
+- `clear_d0_d1_then_dispatch`: Sets d0 and d1 to zero, then branches into the game task message dispatch path without returning directly.
 - `copy_audio_buffer_with_ring_wrap`: Advances the audio stream position, copies up to the requested bytes from the sample buffer into the output buffer, handling the ring buffer wrap and allocating a buffer via library call when needed, then returns the copied count.
 - `write_audio_bytes_into_ring_buffer`: Adds the requested byte count to the stream position, updates the high-water mark, and copies bytes into the ring buffer at the current write offset, wrapping at the buffer boundary and flushing via the audio device.
 - `flush_audio_segment_and_restart_stream`: Loads the remaining byte count and stream offset into d0 and d1, calls the audio device write routine with the buffer pointers, then returns the requested length and jumps back into the main stream loop.
@@ -121,7 +132,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_a4_offset_20_shifted_left_two`: Reads the longword at offset twenty from a4 into d7, shifts d7 left by two bits, and returns to the caller.
 - `load_a4_offset_24_shifted_left_two`: Reads the longword at offset twenty-four from a4 into d7, shifts d7 left by two bits, and returns to the caller.
 - `get_shifted_a4_offset_field`: Loads the longword at offset 28 from a4, shifts it left by two bits into d7, and returns it.
-- `shift_bytes_and_store_length`: Shifts bytes in the a0 buffer one position forward until a zero byte, then writes the byte count just before the buffer start.
+- `shift_string_left_and_store_length`: Copies bytes from a0 forward one position until a zero byte, then writes the byte count into the slot before the shifted string and returns.
 - `open_allocate_and_init_file_handle`: Opens a file via dos.library, allocates a 264-byte handle, initializes fields from d2, a5 and a3, and returns the handle in d0 or zero on failure.
 - `close_file_and_free_buffer`: If d0 holds a file handle, saves its buffer pointer and length, closes the file via the dos library, frees the buffer, then closes the handle again and returns.
 - `build_whdload_path_from_args`: Combines the executable path in d0 with the argument string in d1, allocating memory and copying both separated by a slash, trimming trailing slashes and returning the path in d0 or an error code.
@@ -139,12 +150,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### PacMan
 
-- `open_dos_and_run_game_main`: Saves d0/a0, clears the global message pointer, opens dos.library via exec, checks the current directory, then calls the main game routine and cleans up the message port before returning.
+- `start_program_from_cli_or_workbench`: Program entry that checks whether the process was started from the command line or from the Workbench, opens dos.library and calls one routine to continue.
 - `pacman_game_main_loop_setup`: Saves all registers to global storage, initializes game state, score and level variables, sets DMA and copper registers, then runs the main Pacman game loop calling many subroutines.
 - `branch_to_cleanup_then_call_and_set_flag`: Branches forward to the cleanup code, otherwise calls a subroutine and writes minus one to a global word before continuing.
+- `restart_pacman_devices_and_interrupt`: Silences audio, closes and reopens display and input resources, invokes Permit and Forbid through a6, sets d1 to 10, adds an interrupt server, then branches onward.
 - `shutdown_game_and_permit_os`: Calls several teardown routines, releases the exec library with Permit, clears the CIAA fire-button bit, conditionally calls another routine, restores all registers from a table and returns zero in d0.
 - `silence_audio_channels_and_jump`: Points a5 at the custom chip base, clears the four audio volume registers, enables the audio DMA bits in DMACON, calls a sound routine and branches to another routine.
-- `play_selected_sound_and_alloc_memory`: Reads a signed word selector, indexes a pointer table to pick a sound, plays it via a helper, then calls the exec memory allocator for 100 bytes and returns.
+- `dispatch_via_pointer`: Checks if a global variable is non-negative and then calls a routine through a pointer retrieved from a global structure.
 - `pacman_data_table_160_words`: A block of 160 data words decoded as no-op ori.b instructions; it is a data table referenced by address, not executable code, and changes no registers.
 - `pacman_data_table_80_words`: A block of 80 data words decoded as no-op ori.b instructions; it is a data table referenced by address, not executable code, and changes no registers.
 - `pacman_data_table_160_words_alt`: A second block of 160 data words decoded as no-op ori.b instructions; it is a data table referenced by address, not executable code, and changes no registers.
@@ -179,7 +191,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `open_pacman_preferences_read_mode`: Opens the PACMAN.PREFERENCES file in read mode, saves the file handle, reads the preferences block into the preferences buffer and closes the file.
 - `open_pacman_preferences_append_mode`: If the preferences flag is clear, opens PACMAN.PREFERENCES in append mode, saves the handle, appends the preferences block and closes the file.
 - `open_prefs_and_show_dpacman`: Loads two string pointers and a library base into a0, a1 and a2, sets d0 and d1 to one, then calls the nonvolatile library function through a6 and returns.
-- `open_input_device_and_send_io`: If the input-active flag is zero, sets a flag, opens the input device, fills an IO request with command nine and a data pointer, increments the flag and sends the request.
+- `open_input_device_and_send_request`: Runs a one-time setup that adds a message port, opens the input device and sends an input request, using the same library calls as the shared setup routine.
 - `close_input_device_and_remport`: Returns immediately if the input-active flag is zero; otherwise advances a counter, sends a command ten request, closes the input device, clears the flag and removes the port.
 - `forbid_and_scan_object_list`: Saves registers, calls exec Forbid, checks a flag and a pointer, then walks a linked list marking entries with byte 1 as 6, decrements a counter and returns the list head in d0.
 - `permit_and_mark_entity_type`: Sets a countdown to 2, marks the a0 entity as type 6, walks the linked list to the next entry, decrements the countdown and calls exec.Permit before returning.
@@ -395,6 +407,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `open_libraries_and_init_xpk`: Opens xpkmaster, dos, graphics and intuition libraries via exec.OpenLibrary, stores their bases in globals, calls an init routine, then calls the xpkmaster library entry at offset minus 72 and stores the result.
 - `close_libraries_and_release_audio`: Loads several library name pointers into a5 and calls the close helper for each, then calls a cleanup routine, and if the audio pointer is nonzero closes that library via exec and clears its pointer.
 - `close_library_if_open`: Tests the longword at a5; if nonzero, moves it to a1, clears it, loads exec base from address 4 and jumps to CloseLibrary, otherwise returns immediately.
+- `call_library_vector_66`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
 - `zero_word_data_at_c734`: This lone zero word decodes as an OR of immediate zero into d0's low byte; it marks a zero-filled data slot reached by address references.
 - `clears_d0_register_2`: Clears the least significant byte of the d0 register using a logical or instruction with zero.
 - `zero_filled_data_word_at_c73c`: One zero word decoding as ori.b immediate zero to d0; this byte pair is zero-filled data pointed to by other code, not a routine.
@@ -406,10 +419,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `zero_word_data_at_c7a6`: One zero word read as ori.b #0,d0; this is a zero-filled data slot pointed to by six callers, not a real routine.
 - `zero_word_data_at_c7aa`: A lone zero word decoding to ori.b #0,d0; zero-filled data reached by address from two callers rather than runnable code.
 - `close_library_and_clear_globals`: Saves all registers, then if the library base is set, closes the two open library pointers via the library vector at offset minus thirty-six, clears those pointers, calls the cleanup routine and zeroes two more globals before restoring registers.
-- `open_graphics_library_check_chipset`: Opens graphics.library, stores its base, checks the display chipset flags at offset 236, and returns one if all three bits are set, otherwise minus one.
+- `open_graphics_library_and_check_flags`: Opens the graphics library by name through the exec library, checks the same status flags on the structure it returns, and calls the library function at offset minus 888 when they are all set.
 - `zero_filled_data_area_16`: This single zero word decodes as an ori.b immediate instruction but is actually a zero-filled data area referenced by address, not executable code.
 - `open_workbench_screen_and_init_display`: Saves copper and interrupt state, opens the Workbench screen via intuition, sets up display pointers, programs ADKCON/DMACON/INTENA/INTREQ copies, initializes sprite position tables to 160 or 152, and calls the setup check.
-- `shutdown_screen_and_audio_dma`: Saves registers, closes the screen and library handles, then restores the copper and audio DMA registers, disables interrupts and DMA, frees the audio channel and closes the remaining library, clearing each global.
+- `close_display_screen_and_restore_copper`: Undoes the display setup by calling intuition and graphics library functions for the screen, then writes the copper list pointer registers and clears the stored screen handle when it is set.
 - `increment_counter_when_flag_set`: Tests the word flag at memory location 4cf0; if nonzero, increments the byte counter at 4cf2 and returns once it wraps to zero.
 - `start_copper_list_2`: Points the copper at a new copper list by writing its address to COP1LC, then returns.
 - `copy_sprite_words_to_display_buffer`: Calls a check routine, and if it returns non-negative, calls the setup routine and copies ten words from the sprite source tables into the display buffer at the fixed destination, returning the result.
@@ -420,10 +433,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `vblank_handler_check_and_call_update`: Saves all registers, checks a byte at a fixed address for value fifteen and a longword flag, and if both pass calls the update routine before restoring registers and returning minus one.
 - `init_pacman_level_from_module`: Copies the module header into work memory, builds 30 sprite entries and 128 tile pointers, patches tile indices, then initialises the level state and returns.
 - `save_all_registers_then_jump`: Pushes d0-d7 and a0-a6 onto the stack and branches unconditionally into the middle of another routine, transferring control without returning here.
-- `silence_disabled_audio_channels`: Sets a flag word, then for each of the four audio channels whose enable bit is clear in the config byte, clears that channel's volume register and accumulates the mask into d0, which is written to DMACON.
+- `ensure_status_low_bits_set`: Sets a fixed constant word, then forces the low four bits of a global status word to be set, clearing and re-setting the word whenever a bit is missing.
 - `scale_volume_table_by_d0`: Saves all registers, fills a 64-entry byte table at the pc-relative buffer with entries scaled by d0 (or zero when d0 is zero), then calls the pointer stored in the following longword and restores registers.
 - `update_sprite_animation_frames`: Advances the animation counter and frame pointer for up to four sprite slots, copies frame data into the a5 sprite structure, dispatches per-frame handlers via the jump table, and updates the animation script pointer and counters.
 - `load_sprite_frame_from_table`: Reads frame and direction bytes from a6, indexes the sprite frame table at a2, copies position and image data into the a4 sprite record and a3, and sets the frame index from the direction table.
+- `load_actor_record_from_index`: Uses bytes at a6 and tables based at a2 to populate actor fields through a3 and a4, update words at offsets 150 and 752, then branch onward.
 - `load_sprite_frame_from_table_2`: Reads two bytes from a6, indexes the sprite table at a2+2074 by the first byte, and copies frame width, image pointer and flags into the a4 structure.
 - `load_scaled_sprite_with_offset`: Stores d7 into a5+150 and a2+752, then indexes the sprite table by the byte at a6, applying a vertical offset from a6+3 and copying the frame data into a3 and a4.
 - `copy_sprite_frame_advance_a0`: Copies a frame width, image pointer and flags from the table at a0 into the a3 and a4 structures, advancing a0 past the frame record.
@@ -432,28 +446,39 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `advance_animation_frame_index`: Decrements d1, doubles it as a byte index, computes a table offset from a4 word and d0, loads a1 from a1 plus that offset and stores the selected word at a4+2 and a6+2 at a4+4.
 - `load_actor_sprite_and_dispatch_state`: Reads actor index and sub-index from a6, copies sprite frame data from the sprite table at a2 into the a4 actor block, sets position fields, calls the shared update routine, then jumps through a state jump table indexed by a6+2.
 - `dispatch_actor_by_high_nibble`: Takes the high nibble of byte 3 of the a6 actor record, doubles it as a word offset and jumps through the jump table at the pc-relative table to the matching actor state routine.
+- `add_nibble_to_actor_y_clamped`: Masks the byte at a6 offset 3 to four bits, adds it to the word at a4 offset 12, clamps the result to d5, stores it, and returns.
+- `subtract_nibble_from_actor_y`: Subtracts the low four bits of the byte at a6 offset 3 from the word at a4 offset 12, substitutes d4 on underflow, stores the word, and returns.
 - `set_or_clear_cia_fire_bit`: Tests bit d4 of byte 3 of the a6 record; if set, sets bit 1 of CIAA port A, otherwise clears it, then returns to the caller.
 - `store_d4_word_if_flags_allow`: Checks byte at offset minus five of a2 and byte at offset one of a6, and if both conditions pass writes the d4 word to offset eighteen of a4, then returns.
 - `copy_a6_word_to_a4_offset`: Tests the byte at offset three of a6 and, when nonzero, copies the word at offset two of a6 into offset twenty-two of a4 before returning.
-- `store_d4_and_split_nibbles_to_a4`: If byte at a2 minus five is not one, stores d4 word at a4 offset eighteen and splits the byte at a4 offset five into high and low nibbles written to offsets twenty-four and twenty-five.
+- `copy_nibble_fields_when_enabled`: When a flag byte in the caller's record is not one, it stores a data register word into one field if a global byte is set, and copies the high and low nibbles of a byte into two other fields when they are non-zero.
+- `split_actor_speed_nibbles`: Unless a2 offset minus 5 equals one, optionally stores d4, copies offset 12 to 20, and splits the byte at a4 offset 5 into nonzero nibbles at offsets 30 and 31.
 - `clamp_d5_to_a6_limit_store_a4`: Compares byte d5 with the byte at offset 3 of a6; stores d5 into offset 13 of a4 if not greater, otherwise stores the a6 limit byte, then returns.
 - `read_a6_byte_set_a2_flag_or_store`: Loads the byte at offset 3 of a6 into d0; if zero writes 1 to offset -5 of a2, otherwise stores d0 there when below 32, then returns.
 - `scale_divisor_and_write_playfield_bytes`: Saves d2 and a4, clamps d0 to at least 32, stores it, divides a global by it, and writes the quotient bytes to a4 offsets 1024/1280 or 1536/1792 depending on a flag, then restores and returns.
 - `set_ghost_speed_from_state_byte`: Copies d4 into d0, loads byte at offset 3 of a6, adds 63, stores the word to a2 offset 526, increments the word at a2 offset 4 and returns.
+- `select_actor_pointer_and_increment`: Decrements the byte from a6 offset 3, substitutes 128 when negative, stores its low byte before a2, derives a table pointer at offset 518, writes 63 at 526, increments offset 4, and returns.
 - `update_four_ghost_animation_slots`: For each of four ghosts checks a bit in a2 offset -14, sets up a3 and a4 pointers, calls the animation helper, dispatches through a jump table and copies a tile byte into a5.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 - `dispatch_ghost_direction_jump_table`: Takes the high nibble of the byte at a4 offset 5, doubles it, indexes a jump table near pc and jumps to the selected entry using a0 and d0.
 - `advance_ghost_animation_frame`: Reads a per-ghost frame delta from a table indexed by word at offset 32 of a4, adds it to the byte at offset 35 of a4, and if the result overflows the sign bit resets the byte from d4 and toggles the byte pointed to by the pointer at offset 40 of a4, wrapping it to the base at offset 36 of a4.
 - `test_low_nibble_of_a4_offset5`: Loads the byte at offset 5 of a4, masks it with the low nibble, and returns immediately if the result is zero, otherwise branches onward to another routine.
-- `advance_ghost_state_and_copy_sprite`: Increments the word at offset 18 of a4 and, when it equals d0, writes d7 to offset 150 of a5, ors d7 into offset 752 of a2, and copies a 6-byte sprite record from a table indexed by the word at a4 into the structure at a3.
+- `advance_step_and_latch_entry`: Advances a step counter and, when it reaches the value passed in a data register, copies a table entry into the output pointer and sets a bit in a shared flag word.
+- `advance_counter_then_reset_words`: Increments the word at a4 offset 18, compares it with the low nibble at offset 5, and when reached writes d4 to offsets 12 and 54 before returning.
 - `lookup_tile_offset_from_sprite_table`: Reads a sprite index from a2 and a table byte, then scans a per-row word table in a0 to find the matching entry and writes the resulting offset word to 6(a3).
 - `reset_actor_position_from_home`: Calls two subroutines, copies byte at offset 23 of a4 into d2, loads words at offsets 26 and 28 into d0 and d1, calls another routine, then copies word at offset 14 of a4 to offset 26.
 - `load_direction_and_position_words`: Copies d4 into d2, loads byte at offset 5 of a4 into d2, and if nonzero loads byte at offset 23 into d2, then loads words at offsets 14 and 16 of a4 into d0 and d1.
 - `clamp_and_store_pacman_position`: Compares d0 with d1, adjusts d0 by d2, then writes the resulting position to offsets 14, 2 and 6 of a4/a3 and copies 14(a4) to 26(a4) when a2 holds one.
 - `apply_vertical_velocity_from_input_byte`: Reads the high nibble of byte 5(a4) as a vertical delta, adds or subtracts it from the position at 12(a4), clamps against d5 and stores the result to 12(a4) and 54(a4).
-- `apply_low_nibble_vertical_delta`: Masks d0 to its low nibble, subtracts it from the position at 12(a4), clamps against d5 and stores the result to 12(a4) and 54(a4).
-- `store_d5_to_a4_offsets_c_and_36`: Writes the low word of d5 into the two word fields at offsets 12 and 54 from a4, then returns to the caller.
-- `store_d4_to_a4_offsets_c_and_36`: Writes the low word of d4 into the two word fields at offsets 12 and 54 from a4, then returns to the caller.
+- `raise_actor_x_to_907`: Adds the byte at a4 offset 5 to the word at offset 2, caps it at 907, copies the result to a3 offset 6, and returns.
+- `lower_actor_x_to_108`: Subtracts the byte at a4 offset 5 from the word at offset 2, floors it at 108, copies the result to a3 offset 6, and returns.
+- `load_signed_motion_bytes`: Calls the preceding motion calculation, clears d0 and d1 from d4, loads bytes from a4 offsets 25 and 24 into them, then branches to shared continuation code.
+- `calculate_horizontal_actor_position`: Selects speed nibbles and a table-derived magnitude from actor fields, applies its sign to the word at offset 2, writes the result at a3 offset 6, advances offset 19, and returns.
+- `prepare_vertical_actor_delta`: Loads fallback nibbles from a4 offsets 31 and 30, derives an index from offset 18, tests the mask at offset 52, and branches with d0 through d3 prepared.
+- `form_negative_scaled_delta`: Shifts the low byte of d2 left three places, tests a4 offset 19, and on the negative path sets d3 to 255 minus d2 before branching onward.
+- `copy_delta_byte_to_d3`: Copies the low byte of d2 into d3 and branches directly to the shared delta continuation.
+- `apply_scaled_vertical_delta`: Reads a signed table byte indexed by d2, multiplies it by d0 and shifts six places, adjusts a4 offset 20 by direction, caps with d5, writes offset 54, advances offset 19, and returns.
+- `subtract_vertical_delta_floor_zero`: Subtracts d3 from d2, replaces a negative result with d4, stores the word at a4 offset 54, adds four times d1 to offset 19, and returns.
 - `pacman_level_data_table`: Bytes decoded as long runs of ori.b immediates are level or tile data, not executable code; the address is taken by a pointer and read as data.
 - `build_playfield_and_init_music`: Allocates a buffer, ORs five 200-byte playfield planes into it, computes sprite screen pointers from a table, then installs two music handlers and returns zero.
 - `zero_filled_data_area_20`: A single zero word that decodes as an ori.b instruction; the bytes are data, not executable code, referenced by address from two callers.
@@ -481,12 +506,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_level_tiles_to_bitplanes`: Saves all registers, selects a level block by checksum, copies tile bytes into the first bitplane buffer, ORs five tile rows into the second buffer, and copies sprite bytes into both buffers.
 - `reply_and_free_message_loop`: Saves all registers, then repeatedly fetches a message from the port at offset 86 of the object in a0 via exec.GetMsg, replies to it with exec.ReplyMsg, and loops until no message remains.
 - `restore_all_registers_and_return`: Pops d0 through d7 and a0 through a6 from the stack with movem, then returns to the caller.
+- `draw_text_rows_via_library`: Saves d2 through d7 and a1 through a6, stores incoming registers globally, invokes five a6 library vectors, advances the source pointer and row value by eight until a terminating byte, then restores registers.
 - `zero_filled_data_area_17`: A single zero word that decodes as ori.b #0,d0; this is zero-filled data referenced by pointers, not executable code.
 - `zero_filled_data_word_first_2`: A single zero word that decodes as ori.b with immediate zero on d0; it is data, not executable code.
 - `zero_filled_data_word_second_2`: The next zero word in the same zero-filled data area, decoding as ori.b with immediate zero on d0; data, not code.
 - `zero_filled_data_word_third_2`: A third consecutive zero word in the zero-filled data region, decoding as ori.b with immediate zero on d0; data, not code.
 - `zero_filled_data_word_2`: Contains a single zero word that decodes as an ori.b immediate instruction; this is zero-filled data, not executable code.
 - `count_chars_until_nul_or_newline`: Pushes a0, sets d0 to zero, then scans bytes at a0 counting until a zero byte or a newline is found, advancing a0 and returning the count in d0.
+- `count_until_nul_or_newline`: Saves a0, clears d0, then advances a0 and increments d0 until the current byte is zero or decimal 10, before branching to code that restores a0 and returns.
 - `pop_a0_and_return_2`: Pops a0 from the stack and returns immediately to the caller, restoring the saved address register.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
@@ -499,6 +526,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_7`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_to_shared_runtime_entry_one`: Performs an unconditional jump to a shared runtime entry point, transferring execution without saving registers or returning.
 - `undecodable_bytes_8`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_196`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_197`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_198`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_199`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_200`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_201`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_202`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_9`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_10`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_11`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
@@ -525,6 +559,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_27`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_28`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_29`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_203`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_30`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_31`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_32`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
@@ -550,20 +585,27 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_52`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_to_shared_exit_stub`: Jumps to the shared exit routine at a fixed address, transferring control without touching any registers or stack.
 - `undecodable_bytes_53`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_204`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_205`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_206`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_54`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_55`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_56`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_207`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_208`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_57`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_58`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_59`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_60`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_61`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_209`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_62`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_63`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_64`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_65`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_66`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_67`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_210`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_68`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_69`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_70`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
@@ -571,6 +613,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_72`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_73`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_74`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_211`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_212`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_75`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_76`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_77`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
@@ -581,27 +625,61 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_82`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_83`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_84`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_213`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_214`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_215`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_216`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_217`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_218`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_219`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_85`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_86`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_220`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_221`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_222`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_223`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_224`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_225`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_226`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_227`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_228`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_229`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_230`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_87`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_88`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_89`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_90`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_231`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_232`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_91`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_92`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_93`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_233`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_234`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_235`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_236`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_94`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_95`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_96`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_237`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_238`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_239`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_240`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_97`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_98`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_99`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_100`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_241`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_242`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_243`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_244`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_101`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_102`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_245`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_103`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_104`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_105`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_246`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_106`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_107`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_108`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
@@ -609,21 +687,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_110`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_111`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_112`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_247`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_113`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_114`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_248`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_249`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_250`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_115`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_116`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_117`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_118`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_119`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_251`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_252`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_253`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_120`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_121`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_122`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_123`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_124`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_125`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_254`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_126`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_127`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_255`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_256`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_128`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_129`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_130`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
@@ -634,6 +722,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_135`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_136`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_137`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_257`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_258`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_259`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_260`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_261`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_262`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_263`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_264`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_265`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_266`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_267`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_138`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_139`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_140`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
@@ -642,68 +741,129 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_143`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_144`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_145`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_268`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_146`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_147`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_148`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_269`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_149`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_150`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_151`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_152`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_270`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_271`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_153`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_154`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_155`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_272`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_273`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_156`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_274`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_157`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_158`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_275`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_159`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_160`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `runtime_gap_bitwise_dispatch`: Updates the condition code register, clears a word indexed by a6 and d0, then jumps to another runtime segment location.
 - `undecodable_bytes_161`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_162`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_276`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_277`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_163`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_164`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_165`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_278`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_166`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_167`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_279`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_168`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_169`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_280`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_170`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_171`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_281`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_282`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_283`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_284`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_285`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_286`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_287`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_288`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_289`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_290`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_291`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_172`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_173`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_174`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_292`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_293`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_175`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_176`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_177`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_178`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_179`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_180`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_294`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_295`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_181`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_182`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_183`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_296`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_297`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_184`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_185`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_186`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_298`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_299`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_300`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_301`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_302`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_303`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_304`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_305`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_306`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_307`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_308`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_187`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_188`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_189`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_190`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `load_47_and_branch_to_common`: Loads the immediate value 47 into d0 and branches unconditionally to a common routine, passing that value as an argument.
 - `load_231_and_branch_to_common`: Loads the immediate value 231 into d0 and branches unconditionally to a common routine, passing that value as an argument.
+- `dispatch_offset_232`: Loads decimal 232 into d0 and branches to the shared word-decrement path.
+- `dispatch_offset_233`: Loads decimal 233 into d0 and branches to the shared word-decrement path from its distinct runtime entry.
+- `dispatch_offset_234`: Loads decimal 234 into d0 and transfers control to the common decrement operation.
+- `dispatch_offset_235`: Loads decimal 235 into d0 and branches to the shared decrement code used by this runtime entry.
+- `dispatch_offset_236`: Loads decimal 236 into d0 and transfers control to the common word-decrement path.
+- `dispatch_offset_82`: Loads decimal 82 into d0 and branches to the shared decrement operation without returning here.
 - `load_negative_19_into_d0_and_branch`: Loads the sign-extended immediate value -19 into data register d0, then branches unconditionally to a shared routine elsewhere.
 - `load_2_into_d0_and_branch`: Loads the immediate value 2 into data register d0, then branches unconditionally to a shared routine elsewhere.
+- `dispatch_offset_238`: Loads decimal 238 into d0 and transfers control to the common decrement path.
+- `dispatch_offset_239`: Loads decimal 239 into d0 and branches to the shared word-decrement code.
 - `load_negative_16_into_d0_and_branch`: Loads the sign-extended immediate value -16 into data register d0, then branches unconditionally to a shared routine elsewhere.
 - `load_f1_and_branch_to_shared_exit`: Loads the immediate value 241 into d0 and branches unconditionally to the shared exit routine, which is not called here.
+- `dispatch_offset_242`: Loads decimal 242 into d0 and transfers control to the common decrement path from this entry.
+- `dispatch_offset_243`: Loads decimal 243 into d0 and branches to the shared word-decrement operation.
 - `load_f4_and_branch_to_shared_exit`: Loads the immediate value 244 into d0 and branches unconditionally to the shared exit routine, which is not called here.
 - `load_71_and_branch_to_shared_exit`: Loads the immediate value 113 into d0 and branches unconditionally to the shared exit routine, which is not called here.
 - `load_sound_id_109_and_branch`: Loads the immediate value 109 into d0 and branches unconditionally to a shared routine at a fixed offset.
 - `load_sound_id_245_and_branch`: Loads the immediate value 245 into d0 and branches unconditionally to a shared routine at a fixed offset.
 - `load_sound_id_246_and_branch`: Loads the immediate value 246 into d0 and branches unconditionally to a shared routine at a fixed offset.
+- `dispatch_offset_247`: Loads decimal 247 into d0 and transfers control to the common decrement code.
+- `dispatch_offset_248`: Loads decimal 248 into d0 and branches to the shared decrement path without a local return.
+- `dispatch_offset_66`: Loads decimal 66 into d0 and transfers control to the common word-decrement path.
+- `dispatch_offset_65`: Loads decimal 65 into d0 and branches to the shared decrement operation from this runtime entry.
+- `dispatch_offset_250`: Loads decimal 250 into d0 and transfers control to the common decrement code.
 - `load_minus_three_and_branch`: Loads the immediate value minus three into d0 and branches unconditionally to a shared routine elsewhere in the segment.
 - `load_ninety_three_and_branch`: Loads the immediate value ninety-three into d0 and branches unconditionally to a shared routine elsewhere in the segment.
 - `load_minus_one_and_branch`: Loads the immediate value minus one into d0 and branches unconditionally to a shared routine elsewhere in the segment.
 - `nop_then_branch_to_4cea`: Executes a no-operation instruction then branches unconditionally to the code at the target address, transferring control without touching registers or memory.
+- `nop_then_decrement_entry_a`: Executes one no-operation instruction, then branches to the first shared entry within the decrement code.
+- `nop_then_decrement_entry_b`: Executes one no-operation instruction, then branches to a different shared entry within the decrement code.
 - `increment_a6_offset_20_and_return_a6`: Executes a no-operation, branches past the following instructions, then increments the word at offset 32 of a6, moves a6 into d0 and returns.
-- `decrement_counter_or_dispatch_via_a5`: Decrements the word at offset 32 of a6 and returns zero, or on the alternate entry saves registers, computes a stack-derived pointer, loads a table entry indexed by d0 and calls through a5.
+- `decrement_word_at_offset`: The routine decrements a 16-bit value located at a fixed positive offset from a base pointer register and then returns a zero value.
 - `undecodable_bytes_191`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_192`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_193`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
@@ -712,11 +872,42 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `push_string_and_branch_to_shared_exit`: Decrements the stack pointer by eight, pushes the address of a string constant, then branches to the shared exit code at a later address.
 - `push_string_save_a5_and_return`: Decrements the stack pointer by eight, pushes a string address, branches to shared code, stores a5 in the stack frame, loads a local a5 base, stores it, then returns.
 - `pop_a5_from_stack_and_return`: Loads a5 from the top of the stack and increments the stack pointer by four, then returns to the caller.
+- `runtime_gap_data_cycle`: Applies immediate byte operations to indexed memory and d0, sets a stack-relative bit, increments an indexed word, then branches back to its own start.
 - `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `select_largest_register_value`: Executes trap zero after a no-operation, saves d0, finds the greatest value among d2 through d6, clears nonmatching d2 through d5, and places the selected value in d0.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `call_raw_do_fmt_2`: Library stub: loads its arguments and the exec library base, calls RawDoFmt and returns its result to the caller.
+- `append_d0_byte_to_a3`: Writes the low byte of d0 to the address in a3, advances a3 by one byte, and returns.
+- `store_and_test_control_word`: Stores d0 as a word in the runtime control location, tests that same word, branches to itself while nonzero, and returns when zero.
+- `pacman_key_hardware_setup`: Uses three library vectors while referencing the PACMAN.KEY text and reads the VHPOSR hardware register during runtime setup.
+- `test_object_proximity_and_flags`: Rejects objects with bits 4, 1, or 3 set at a6 offset 36, compares coordinate differences at offsets 0 and 4 against 8, and returns minus one only when the status word is zero.
+- `advance_object_slot_or_return_zero`: Advances a6 by 100 bytes, decrements d1 and branches back while entries remain, otherwise clears d0 and returns.
+- `clear_longword_at_a0`: Clears the longword addressed by a0 and returns immediately.
+- `fetch_byte_with_mask`: Compares two 16-bit values, and if they are equal, checks bit 1 of d7; if bit 1 is set, it decrements d1 and checks if it is negative, otherwise it decrements d2 by 16, compares d1 to d4, and if they are not equal, fetches a byte from a table at offset d2 of a4 into d7.
+- `increment_and_fetch_byte`: Compares d1 to d4, and if they are equal, checks bit 2 of d7; if bit 2 is set, it increments d0 and checks if it is 10, then increments d2 and compares d0 to d3; if they are not equal, it fetches a byte from a table at offset d2 of a4 into d7.
+- `increment_and_offset_fetch`: Compares d0 to d3, and if they are equal, checks bit 0 of d7; if bit 0 is set, it increments d1 and checks if it is 10, then increments d2 by 16 and compares d1 to d4; if they are not equal, it fetches a byte from a table at offset d2 of a4 into d7.
+- `decrement_and_fetch_byte`: Compares d1 to d4, and if they are equal, checks bit 3 of d7; if bit 3 is set, it decrements d0 and checks if it is negative, then decrements d2 and compares d0 to d3; if they are not equal, it fetches a byte from a table at offset d2 of a4 into d7.
+- `runtime_segment_data_table`: Represents a 193-instruction gap decode in the runtime segment whose bytes are treated as a data table rather than reliable executable code.
+- `scan_six_object_records`: Saves all data and address registers, scans up to six records spaced 36 bytes apart for a word equal to minus two, then restores every saved register and returns.
+- `format_decimal_into_bitplanes`: Initializes an object record, clears 150 bytes through a2, divides d0 repeatedly by 10, and copies digit patterns into alternating nibbles across five rows.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
+- `configure_blt_hardware`: Checks bit 6 of a custom register, and if not set, writes d0 to a destination address, a pointer from a1 to a source address, a value from a4 to a source address, and several constants to the Blitter registers.
+- `initialize_four_enemy_records`: Initializes four 100-byte records through a6 with positions, pointers, counters and flags, advances d1, d2, d3, d5 and d6 per record, then configures the player record.
+- `initialize_player_record_fields`: Writes 140, a global word, 8 and 3 into fields through a6, clears byte and long fields using d4, optionally clears a separate word, and returns.
+- `restore_registers_after_data_words`: Performs immediate and fixed-field writes including a4 and a6 offsets, restores d0 through d7 and a0 through a6 from the stack, then returns.
+- `setup_blitter_transfer`: Saves registers, checks a byte from a table, and if not zero, checks bit 6 of a custom register twice; if the bit is not set, it loads a value from a table into d0, writes it to a Blitter register, and sets several Blitter control and size registers.
+- `write_word_pairs_to_table`: Performs three loops using a dbra instruction, where each loop loads a 32-bit value from a table, splits it into two 16-bit words using a swap, and writes those words to offsets 2 and 6 of a structure at a specific address.
+- `initialize_two_descriptor_blocks`: Splits a loaded longword between d7 and d6, fills two descriptor structures with buffer pointers and minus one flags, writes paired words to a0 and a1, clears a status word, and returns.
+- `store_half_of_34`: Loads 34 into d0, copies it to d1, shifts d1 right once, stores decimal 17 through a0, and falls through without a local return.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -724,10 +915,39 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
-- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
-- `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_2`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_3`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_4`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_5`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_6`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_7`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_8`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_9`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `empty_stub_9`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_stub_10`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_10`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_11`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_12`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_13`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_14`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_11`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_15`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_16`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_17`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_18`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_19`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_12`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_20`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_21`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_22`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_13`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_14`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_23`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_24`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_25`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_26`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_27`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `clear_interrupt_requests_and_rte`: Writes decimal 32767 to INTREQ, returns from the exception, and leaves the following branch unreachable.

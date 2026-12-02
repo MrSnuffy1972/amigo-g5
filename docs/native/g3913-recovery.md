@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1849340 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 41 of 41 units identical (bytes and relocations), 205 raw-word lines |
-| Functions named and described | pass, 244 of 244 named (0 author symbols), 244 of 244 described (101 by rule, 131 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3801 of 3803 (99.95%) |
+| Byte-identical reassembly with vasm | pass, 41 of 41 units identical (bytes and relocations), 207 raw-word lines |
+| Functions named and described | pass, 242 of 242 named (0 author symbols), 242 of 242 described (98 by rule, 132 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 4208 of 4210 (99.95%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5368 of 5368 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5399 of 5399 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 163075 |
-| code | 20390 |
-| data | 1653169 |
+| code | 20564 |
+| data | 1652995 |
 | padding | 9122 |
 | unused | 3584 |
 
@@ -37,9 +37,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 | 1 | 228 | 7 |
 | logged disk load from Disk.1 | 1 | 980 | 35 |
 | logged disk load from Disk.1 | 1 | 1359 | 39 |
-| logged disk load from Disk.1 | 1 | 846 | 31 |
+| logged disk load from Disk.1 | 1 | 877 | 33 |
 | logged disk load from Disk.1 | 1 | 626 | 27 |
-| logged disk load from Disk.1 | 1 | 328 | 22 |
+| logged disk load from Disk.1 | 1 | 328 | 18 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
@@ -257,6 +257,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_structure_fields`: Checks bit 7 of a byte at an offset, performs conditional writes to a structure, and decrements two 16-bit values in a table, setting a bit if they fall below zero.
 - `update_structure_fields_alt`: Checks bit 15 of a word, performs conditional writes to a structure, and decrements two 16-bit values at an offset from a pointer, setting a bit if they fall below zero.
 - `execute_recursive_data_sequence`: Calls another routine, executes a specific routine three times, calls another routine twice, and then performs a series of writes to a global variable.
+- `update_global_variables`: Updates multiple global variables with specific constant values and stores bytes from registers into memory locations relative to pointers, then calls a routine that calculates and writes a buffer offset.
+- `frag_bsr_move_movea_jmp`: Short code fragment that calls execute_sequential_subroutines_2, then copies 24552 to a fixed memory address, then copies 67538 to a fixed memory address, then copies 67762 to a fixed memory address, then copies 68406 to a fixed memory address, then copies 16204 to a fixed memory address, then copies 67522 to a0, then calls another routine, then copies 14856 to a2, then jumps to another point in the code.
 - `execute_sequential_subroutines_2`: Calls three different routines in sequence, then calls itself twice, and finally calls another routine before returning.
 - `swap_and_store_words`: Loops 2047 times, reading two 32-bit words from a location, swapping their high and low words, and writing the results back to the same location.
 - `transform_table_data`: Performs a bitwise NOT on two 16-bit values at a memory location, then rearranges and stores several 16-bit and 32-bit values from that location into a new order using swaps and pointer increments within a loop that runs 219 times.
@@ -325,13 +327,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_entity_state_and_pointers`: If a global variable is negative, it initializes several global values and a structure at offset 180 of a5 with specific constants and function pointers, then clears the global variable.
 - `update_indexed_table_entry`: Decrements a global counter and, if non-zero, updates a structure in a5 with values from a table using the counter as an index, incrementing the table pointers and decrementing two other global values with a bitmask.
 - `update_structure_counters`: Increments two 16-bit values and decrements a third in a global structure, then copies these updated values and two 32-bit pointers into a structure pointed to by a5; if the third value reaches zero, it resets the structure values to specific constants and returns.
-- `frag_move_clr_rts_4`: Short code fragment that copies 150 to a fixed memory address, then copies 64 to a fixed memory address, then copies 150 to a fixed memory address, then copies 170 to a fixed memory address, then copies 52602 to a fixed memory address (2 times in a row), then copies 8 to the memory at an offset from a5 (2 times in a row), then clears the memory at a6, then returns.
 - `update_structure_fields_from_table`: Decrements a 16-bit value in a global variable and, if non-negative, copies several 16-bit and 32-bit values from a table into a structure pointed to by a5 at specific offsets.
-- `frag_move_clr_rts_5`: Short code fragment that copies 49654 to a fixed memory address (2 times in a row), then copies 3 to the memory at an offset from a5 (2 times in a row), then copies 64 to a fixed memory address, then copies 100 to a fixed memory address, then copies 101 to a fixed memory address, then clears the memory at a6, then returns.
 - `update_fragment_coordinates`: Decrements a global 16-bit counter and, if non-negative, updates a structure in a5 with new 32-bit and 16-bit values from global variables and increments two global 16-bit values by 10; otherwise, it resets the structure and global variables to fixed values.
-- `frag_move_clr_rts_6`: Short code fragment that copies 49614 to a fixed memory address (2 times in a row), then copies 10 to the memory at an offset from a5 (2 times in a row), then copies 64 to a fixed memory address, then copies 2000 to a fixed memory address, then copies 2020 to a fixed memory address, then clears the memory at a6, then returns.
 - `update_sprite_animation_state`: Decrements a counter in a global variable and, if non-zero, increments two index values, updates a structure in a5 with new frame offsets and pointers, and advances the pointer addresses and index values by fixed increments.
-- `frag_move_clr_bra`: Short code fragment that copies 52252 to a fixed memory address (2 times in a row), then copies 20 to the memory at an offset from a5, then copies 25 to the memory at an offset from a5, then copies 50 to a fixed memory address, then copies 200 to a fixed memory address, then copies 100 to a fixed memory address, then clears the memory at a6, then jumps to another point in the code.
 - `update_animation_frame_data`: If a global counter is negative, it initializes several values in a structure pointed to by a5 and resets the global counter; otherwise, it decrements a global countdown, increments two global counters, and updates a structure in a5 with new animation frame offsets, function pointers, and timing values derived from the global counters.
 
 ### logged disk load from Disk.1

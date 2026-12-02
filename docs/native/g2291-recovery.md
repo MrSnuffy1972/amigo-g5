@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (722555 top-level bytes in 38 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 24 raw-word lines |
-| Functions named and described | pass, 854 of 854 named (0 author symbols), 854 of 854 described (253 by rule, 545 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 11359 of 11359 (100.00%) |
+| Functions named and described | pass, 842 of 842 named (0 author symbols), 842 of 842 described (253 by rule, 533 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 14293 of 14293 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 32416 bytes, 200 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 22409 of 22409 instructions identical in start and length, 0 mismatches |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | game.slave | 1 | 202 | 12 |
-| starwars | 3 | 17718 | 408 |
+| starwars | 3 | 17718 | 396 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 994 | 67 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 175 | 39 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
@@ -45,14 +45,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 17 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 440 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 17 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m3000): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k3r2s0): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 69 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 75 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 10 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - StarWars_v4.0_0403/StarWars_v4.0_0403_hdf/StarWars/data/OSEmu.400#unpacked: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- self-modifying code at an address (3 bytes change between runtime segment an address and runtime segment an address (play-rs-m3000)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (3 bytes change between runtime segment an address and runtime segment an address (play-k3r2s0)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 displacement
 
 ## Cracktros (kept, not protection)
@@ -91,19 +91,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_and_clear_short`: Reads a short value from a memory offset, clears it if it is non-zero, and returns the original value.
 - `dispatch_callback_with_buffer`: Calls a function through a pointer and, if successful, populates a local buffer using another subroutine.
 - `execute_command_sequence`: Performs a series of function calls with specific arguments and waits for a memory location to reach zero.
-- `copy_word_to_memory`: Copies a word from one memory location to another using parameters passed through registers.
 - `call_and_store_result`: Calls a function with a specific constant and stores the return value in a global variable.
 - `check_and_call_function`: Checks if a global variable is non-zero, calls a function with that value, and if the returned value is non-zero, calls a second function with that new value.
 - `execute_callback_sequence_2`: Calls a function through a pointer and, if the result is non-zero, passes the result and other parameters to a subsequent routine.
 - `dispatch_function_call`: Calls a function via a pointer with specific parameters and, if successful, executes two subsequent function calls using the returned value.
 - `execute_conditional_sequence`: Performs a series of conditional checks and function calls through pointers, updates specific memory values, and enters loops that wait for memory thresholds or zero values.
-- `process_conditional_sequence`: Executes a complex sequence of conditional checks, function pointer calls, and loops that wait for specific memory values or thresholds.
-- `wait_and_execute_conditional`: Waits for a memory value to reach a threshold, calls a function, and if successful, performs a sequence of operations and waits for a global bit to clear.
-- `process_conditional_logic`: Performs a loop that updates memory values and calls various functions based on the results of comparisons and pointer dereferences.
-- `execute_conditional_block`: Checks a value from a function call and, if non-zero, executes a sequence of function calls and waits for a specific condition in a global variable.
 - `update_nested_table`: Executes a series of function calls using values derived from a nested loop structure and a provided table.
-- `decrement_and_update_table`: Iterates through a loop that modifies values in a table and calls two functions using calculated offsets.
-- `update_table_values`: Iterates through a loop that performs calculations using values from a table and updates memory locations via function calls.
 - `setup_blitter_loop`: Calculates several values based on input parameters and global data, then enters a loop that configures blitter registers and writes to several memory locations, including bitplane and address registers.
 - `update_and_return_shifted_value`: Initializes a global variable using a value from a table if it is currently zero, calls a function, updates the global variable with the result plus one, and returns the value shifted right by eight bits.
 - `conditionally_call_routine`: Checks if a value at a specific offset from a pointer is non-zero and, if so, calls another routine.
@@ -206,12 +199,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `render_polygon_vertices`: Calculates vertex coordinates using fixed-point multiplication and scales them based on a global scale factor.
 - `update_indexed_counters`: Updates three different memory locations with values derived from a primary counter, which is then incremented if it is below a limit.
 - `execute_pointer_list_2`: A short routine that calls another routine to execute a list of function pointers.
-- `execute_pointer_list`: Iterates through a list of pointers and calls each one until a counter reaches zero.
 - `call_two_functions`: Calls two different subroutines using arguments passed to the routine.
 - `execute_function_list`: Calls another routine twelve times in succession.
 - `process_function_loop`: Executes a loop that calls multiple subroutines, clears specific memory locations, and decrements a local counter.
-- `execute_function_loop`: Executes a series of function pointers and updates a short value in memory.
-- `clear_and_call_routine`: Repeatedly calls a routine to clear values until a specific memory location is zeroed, then calls another routine using a value from a table.
 - `populate_data_series`: Uses loops to call subroutines with a series of calculated values and concatenated constants.
 - `update_shield_status`: Checks a short value to determine which parameter to pass to another routine and updates various memory locations.
 - `update_conditional_counter`: Increments a global value by a parameter or resets several memory locations if specific conditions and thresholds are met.
@@ -283,8 +273,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_status_parameter`: Calculates a value based on a flag and a global variable, calls a function through a pointer, and updates a table entry.
 - `populate_player_data_table`: Iterates through a data stream to initialize a table of player or entity status parameters.
 - `accumulate_and_compare_table_values`: Sums the results of a function called repeatedly through a pointer in a loop.
-- `process_conditional_table`: Iterates through a table of values, compares them against a threshold, and calls a function through a pointer if the condition is met.
-- `iterate_and_call_table`: Loops through a table of values, compares them against a threshold, and calls a function through a pointer if the condition is met.
 - `reset_combat_variables`: Clears multiple global memory locations and calculates a value based on a short variable.
 - `update_particle_coordinates`: Iterates through a list of thirty structures to update coordinate values using modular arithmetic and wrapping logic.
 - `store_queried_values`: Queries a subroutine twice and stores the results into a structure with bit shifts applied.
@@ -607,7 +595,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `set_and_clear_bits_in_loop`: Sets bits in an array at multiple offsets, clears bits in other locations, and iterates through a loop decrementing a counter.
+- `clear_bits_and_shift`: Clears specific bits in multiple memory locations based on a counter value, then performs bit manipulation and conditional copying of bytes from a table.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

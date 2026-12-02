@@ -7,11 +7,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (913296 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 15 raw-word lines |
-| Functions named and described | pass, 265 of 265 named (0 author symbols), 265 of 265 described (138 by rule, 118 by the local model) |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 16 raw-word lines |
+| Functions named and described | pass, 240 of 240 named (0 author symbols), 240 of 240 described (125 by rule, 106 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 260 of 260 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 430080 bytes, 90 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5068 of 5069 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 430080 bytes, 65 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 5201 of 5202 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -32,7 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Crazy Sue Goes On (1992)(H. Jumpshoe).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1866 | 134 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 3 |
-| Crazy Sue Goes On (1992)(H. Jumpshoe).adf:Crazy_Sue_II#unpacked | 1 | 2731 | 90 |
+| Crazy Sue Goes On (1992)(H. Jumpshoe).adf:Crazy_Sue_II#unpacked | 1 | 2731 | 65 |
 
 ## Cases handled
 
@@ -267,21 +267,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `setup_audio_buffer`: Initializes audio buffer data by copying source addresses, processing sequential byte values, and setting up volume registers while clearing various audio channel states.
 - `frag_moveq_movea_move_bclr_rts_2`: Short code fragment that loads 0 into d0, then copies an address to a0, then copies d0 to the memory at an offset from a0 (4 times in a row), then copies 15 to the memory at an offset from a0, then clears bit 1 of a fixed memory address, then returns.
 - `update_sue_acceleration`: Updates Sue's acceleration and velocity values based on input parameters, clamping velocity to a maximum value and resetting acceleration when velocity exceeds the limit.
-- `update_sue_velocity`: Loads a long value from offset 10 of a structure, adds it to another long value at offset 12, and compares the result with the constant sixty-four before setting a maximum limit.
-- `update_sue_counter`: Increments a byte value at offset 8 of a structure, compares it with another byte at offset 4, and resets the counter to zero when the comparison fails.
-- `update_sue_positions`: Updates Sue's position multiple times using a loop that processes different data pointers and compares values before storing results.
 - `update_sue_position`: Processes Sue's movement based on state and input parameters, updating her position and handling boundary collisions.
-- `frag_move_rts_10`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a5, then returns.
-- `calculate_sue_offset`: Divides a byte value by three using signed division, swaps the result to a word, and branches based on whether the result equals zero or two.
-- `frag_moveq_move_andi_bra_2`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then jumps to another point in the code, then copies the memory at an offset from a6 to d2, then jumps to another point in the code.
-- `handle_sue_movement`: Processes Sue's movement by calculating offsets, checking boundaries, and updating position values based on direction and constraints.
-- `update_sprite_animation`: Manages sprite animation state by updating counters and handling conditional logic for different animation frames.
-- `calculate_sue_velocity`: Computes velocity adjustments for Sue's movement using lookup tables and arithmetic operations based on directional data.
-- `adjust_sue_acceleration`: Loads a byte from offset 3 of a structure, shifts it right by four bits, and adds the result to a word value at offset 18 of the same structure.
-- `frag_move_rts_11`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a5, then returns.
-- `adjust_sue_speed`: Modifies Sue's speed by reading from a table, applying bit masking, and updating position values with conditional branching.
-- `frag_move_rts_12`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a5, then returns.
-- `update_sprite_dma`: Configures audio DMA channels using buffer pointers from a table, updates sprite data for multiple channels, and manages sprite animation frame counters.
 - `update_sprite_data`: Processes sprite animation parameters from a table, updates position and velocity values, handles collision detection with screen boundaries, and manages various sprite state flags including fire button status, timer counts, and input handling.
 - `update_position_coordinates`: Updates position coordinates by adding calculated values to d0 and d1, then performs two subroutine calls with modified coordinates, and restores saved registers before returning.
 - `frag_lsr_bcc_move_bset_rts_bclr`: Short code fragment that shifts d0 right by 1, then branches if the carry flag is clear, then copies d0 to the memory at an offset from a0, then sets bit 0 of the memory at an offset from a0, then returns, then copies d0 to the memory at an offset from a0, then clears bit 0 of the memory at an offset from a0, then returns.
@@ -294,7 +280,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_movea_move_clr_adda_dbra_rts_2`: Short code fragment that copies an address to a0, then copies 63 to d0, then clears the memory at a0 (advancing a0) (5 times in a row), then adds 20 to a0, then loops back while counting down d0, then returns.
 - `process_game_data_blocks`: Processes multiple data blocks by copying values between memory locations, updating counters, and handling conditional operations based on comparison results.
 - `check_sue_status`: Tests bits in memory locations at fixed addresses, clears specific bits, and performs conditional jumps based on the results of bit testing operations.
-- `frag_bset_move_add_addi_bsr_bra_2`: Short code fragment that sets bit 0 of a fixed memory address, then copies d1 to a fixed memory address, then adds d1 to d1 (2 times in a row), then adds an address to d1, then copies d1 to d0, then calls initialize_hardware_registers, then jumps to another point in the code.
 - `clear_sue_flags`: Compares a word value at a fixed memory address with one, and clears specific flags in memory locations when the condition is met.
 - `initialize_sue_data`: Checks a word value at a fixed memory address for zero, loads index values from tables, and calls another routine to process data blocks using calculated addresses.
 - `initialize_data_blocks`: Sets up data block pointers, performs bit operations on memory locations, and clears specific memory areas before proceeding.
@@ -303,19 +288,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_data_indices`: Calculates indices using division and multiplication operations, then uses these to access arrays and perform conditional operations.
 - `frag_bsr_moveq_move_add_addi_rts`: Short code fragment that calls copy_data_blocks_2, then loads 0 into d0, then copies a location in the code to d0, then adds d0 to d0 (2 times in a row), then adds an address to d0, then calls initialize_hardware_registers, then returns.
 - `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
-- `frag_tst_beq_move_bsr_lea_rts_2`: Short code fragment that tests d0, then branches if the last result was zero, then copies 50876 to d0, then calls check_conditions, then branches if the last result was zero, then loads the address of a location in the code into a1, then copies 3 to the memory at an offset from a1, then copies 1 to the memory at an offset from a1, then returns.
-- `frag_lea_move_rts_5`: Short code fragment that loads the address of a location in the code into a1, then copies 5 to the memory at an offset from a1, then copies 2 to the memory at an offset from a1, then returns.
-- `frag_tst_beq_move_bsr_lea_bclr_rts_2`: Short code fragment that tests d0, then branches if the last result was zero, then copies 50928 to d0, then calls check_conditions, then branches if the last result was zero, then loads the address of a location in the code into a1, then clears bit 0 of the memory at an offset from a1, then returns.
-- `frag_lea_bset_rts_2`: Short code fragment that loads the address of a location in the code into a1, then sets bit 0 of the memory at an offset from a1, then returns.
-- `frag_tst_beq_move_bsr_lea_clr_rts_2`: Short code fragment that tests d0, then branches if the last result was zero, then copies 50966 to d0, then calls check_conditions, then branches if the last result was zero, then loads the address of a location in the code into a1, then clears the memory at an offset from a1, then returns.
-- `frag_lea_move_rts_6`: Short code fragment that loads the address of a location in the code into a1, then copies 65535 to the memory at an offset from a1, then returns.
-- `frag_lea_move_add_rts_2`: Short code fragment that loads the address of a location in the code into a1, then copies the memory at an offset from a0 to d0, then adds d0 to the memory at an offset from a1, then returns.
-- `frag_lea_addq_rts_3`: Short code fragment that loads the address of a location in the code into a1, then adds 1 to the memory at an offset from a1, then returns.
 - `check_conditions`: Tests a bit in a global variable and compares a value from memory, then decrements a counter if the condition is met.
 - `initialize_hardware_registers`: Sets up multiple hardware registers including blitter configurations, copper list pointers, and color table entries by writing specific values to memory locations.
 - `frag_move_swap_clr_lea_add_movea_rts_2`: Short code fragment that copies a0 to the stack, then swaps the halves of d7, then clears d7, then swaps the halves of d7, then loads the address of a location in the code into a0, then adds d7 to the memory at an offset from a0, then copies the top of the stack to a0, then returns.
-- `initialize_and_process_game_state`: Initializes color and copper settings, decodes data blocks into memory, updates counters, and processes game state information based on system conditions.
-- `setup_display_system`: Initializes display hardware by setting up copper lists, configuring audio buffers, and managing system registers for video output.
 - `update_copper_list`: Saves processor registers to stack, modifies system status registers, updates copper list pointers in hardware registers, and restores saved registers before returning.
 - `setup_copper_list`: Initializes copper list pointers and configures hardware registers by writing specific values to memory locations, then sets up color table entries and returns.
 - `initialize_color_and_copper`: Initializes color table entries by writing specific values to memory locations, sets up copper list pointers, and configures hardware registers for display control.

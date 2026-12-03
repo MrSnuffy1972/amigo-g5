@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (922496 top-level bytes in 37 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 0 raw-word lines |
 | Functions named and described | pass, 264 of 264 named (0 author symbols), 264 of 264 described (82 by rule, 169 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 4173 of 4173 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 4468 of 4468 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 78984 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 9908 of 9908 instructions identical in start and length, 0 mismatches |
 
@@ -43,7 +43,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 97 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 3763 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 4058 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - i ludicrus (1989)(actual screenshots)[cr phenomena]/I Ludicrus (1989)(Actual Screenshots)[cr Phenomena].adf:intro: ByteKiller 1.3 (xfd) stream found by ancient scan (1088 -> 1006 bytes) but only 1 of 1 sampled windows are in reference RAM: not used
 - i ludicrus (1989)(actual screenshots)[cr phenomena]/I Ludicrus (1989)(Actual Screenshots)[cr Phenomena].adf:load: crunched executable decrunched by XFDMaster (TNM Cruncher 1.1 (xfd), 28224 -> 42624 bytes), 19 of 19 windows confirmed in reference RAM: recovered as a hunk executable
 - i ludicrus (1989)(actual screenshots)[cr phenomena]/I Ludicrus (1989)(Actual Screenshots)[cr Phenomena].adf:INTRO.BIN: raw code file no run loaded verbatim: recovered position-independently (load address unknown)

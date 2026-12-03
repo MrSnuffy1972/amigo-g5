@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (905440 top-level bytes in 18 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 7 raw-word lines |
-| Functions named and described | pass, 115 of 115 named (0 author symbols), 115 of 115 described (7 by rule, 26 by the local model) |
+| Functions named and described | pass, 95 of 95 named (0 author symbols), 95 of 95 described (6 by rule, 26 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 569 of 569 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 845248 bytes, 89 functions |
+| Recovered without load address (counted in proof 1, flagged) | 845248 bytes, 69 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 3678 of 3679 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -31,10 +31,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex][a].adf boot-block load | 1 | 90 | 3 |
 | logged disk load from Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex][a].adf boot-block load | 1 | 132 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 590 | 19 |
-| Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex][a].adf:blocks 11-235 (bytes 5632-120832)#unpacked (raw code file, load address unknown) | 1 | 841 | 28 |
-| Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex][a].adf:blocks 242-289 (bytes 123904-148480)#unpacked (raw code file, load address unknown) | 1 | 53 | 4 |
-| Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex][a].adf:blocks 297-341 (bytes 152064-175104)#unpacked (raw code file, load address unknown) | 1 | 691 | 30 |
-| Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex][a].adf:blocks 352-458 (bytes 180224-235008)#unpacked (raw code file, load address unknown) | 1 | 156 | 8 |
+| Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex][a].adf:blocks 11-235 (bytes 5632-120832)#unpacked (raw code file, load address unknown) | 1 | 841 | 25 |
+| Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex][a].adf:blocks 242-289 (bytes 123904-148480)#unpacked (raw code file, load address unknown) | 1 | 53 | 1 |
+| Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex][a].adf:blocks 297-341 (bytes 152064-175104)#unpacked (raw code file, load address unknown) | 1 | 691 | 21 |
+| Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex][a].adf:blocks 352-458 (bytes 180224-235008)#unpacked (raw code file, load address unknown) | 1 | 156 | 3 |
 | Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex][a].adf:blocks 1100-1372 (bytes 563200-702976)#unpacked (raw code file, load address unknown) | 1 | 1105 | 19 |
 
 ## Cases handled
@@ -139,13 +139,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_pitch_from_command_table`: Computes a table index from the command word and a byte in the caller's data, then loads the pitch value at that index into the record.
 - `negate_field_and_subtract`: Stores the negated value of one record field into a second field and subtracts that value from a third field.
 - `adjust_counter_by_scaling`: When the field at offset 18 is zero and the byte at offset 4 of the record in a0 is zero, updates offset 13 from another record, then either adds a scaled value to or subtracts a scaled value from the counter at offset 12 depending on a bitmask, clamping the result.
-- `load_and_shift_position`: Loads a 16-bit value from a global variable at offset 52 of the structure in a2, shifts it left by seven bits, compares it with another value at offset 8 of the same structure, and updates the value at offset 8 if the comparison result is greater or equal.
-- `frag_move_rts`: Short code fragment that copies 1 to the memory at an offset from a2, then returns.
 - `frag_move_beq_clr_not_and_rts`: Short code fragment that copies the memory at an offset from a2 to d0, then branches if the last result was zero, then clears the memory at an offset from a2, then copies d0 to the memory at an offset from a2, then copies the memory at an offset from a2 to d1, then inverts d1, then masks the memory at a5 with d1, then returns.
 - `frag_move_beq_cmp_bne_clr_rts`: Short code fragment that copies the memory at an offset from a2 to d0, then branches if the last result was zero, then compares d0 with the memory at an offset from a0, then branches if the last result was not zero, then clears the memory at an offset from a2 (2 times in a row), then copies 0 to an indexed entry from a6, then returns.
 - `frag_move_beq_clr_rts`: Short code fragment that copies the memory at an offset from a2 to d0, then branches if the last result was zero, then clears the memory at an offset from a2, then copies d0 to the memory at an offset from a2, then copies the memory at an offset from a2 to the memory at an offset from a2 (2 times in a row), then returns.
 - `decrement_and_store`: Loads a byte from memory location 5 bytes offset from a0, decrements it by one, stores the result back to memory location 3 bytes offset from a0, then returns.
-- `scale_and_store_value`: Multiplies a value from a structure by four, caps it at 255, stores it back into the structure, then stores a scaled product into a destination pointed to by a register, and returns.
 - `frag_move_cmpi_bcc_add_rts`: Short code fragment that copies the memory at an offset from a2 to d0, then compares d0 with 31, then branches if the carry flag is clear, then adds a fixed memory address to d0, then copies d0 to the memory at an offset from a0, then returns.
 - `step_secondary_envelope_pitch`: Advances the secondary envelope counter at offset 43 by comparing it to a segment length, reloading it from the length minus the step and adding a table value to the pitch at offset 10 when the segment ends, otherwise incrementing the counter.
 - `step_primary_envelope_pitch`: Advances the primary envelope counter at offset 39 using its own record fields, reloading it and adding a lookup-table value to the pitch at offset 10 when the segment ends, otherwise incrementing the counter.
@@ -156,15 +153,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex][a].adf:blocks 242-289 (bytes 123904-148480)#unpacked (raw code file, load address unknown)
 
-- `configure_cia_registers`: Writes specific values to CIA hardware registers, calls a routine to update CIA settings multiple times, performs bitwise operations on a counter, and conditionally modifies register values based on comparison results.
-- `frag_move_bclr_not_andi_rts`: Short code fragment that copies 196 to a fixed memory address, then copies 192 to a fixed memory address, then clears bit 2 of a fixed memory address, then copies 128 to a fixed memory address, then copies a fixed memory address to d0, then inverts d0, then masks d0 with 63, then returns.
 - `configure_cia_ports`: Writes specific values to CIA port registers and manipulates a bit in a hardware control register based on the least significant bit of a register, then returns.
-- `frag_bset_lsl_move_not_andi_rts`: Short code fragment that sets bit 2 of a fixed memory address, then shifts d0 left by 6, then copies d0 to a fixed memory address, then copies a fixed memory address to d0, then inverts d0, then masks d0 with 63, then returns.
 
 ### Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex][a].adf:blocks 297-341 (bytes 152064-175104)#unpacked (raw code file, load address unknown)
 
-- `initialize_graphics_subsystem`: Configures DMA and interrupt settings, initializes multiple global variables with specific values, and sets up graphics rendering parameters.
-- `initialize_render_state`: Sets up initial graphics parameters and render state, configures pixel data copying, and initializes multiple render queues.
 - `copy_graphics_params`: Copies data between memory locations using longword moves in two separate loops, with calls to another routine in between the loops.
 - `bitwise_or_and_copy`: Processes data from two memory locations through bitwise OR operations and copies results to corresponding locations in a second memory area, repeating this process for multiple rows of data.
 - `initialize_data_block`: Initializes a data block by copying specific values to memory locations with calculated offsets, performing swaps and additions during the process.
@@ -175,34 +167,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `setup_graphics_parameters_2`: Checks a bit in memory and if set, performs a series of memory writes to configure graphics parameters including color and position data with different values than routine R6.
 - `configure_graphics_context`: Checks a bit in memory and if set, performs a series of memory writes to configure graphics parameters including color, position and address data for rendering.
 - `manage_rendering_state`: Updates a counter in memory, processes data from a memory block based on conditional checks, and configures rendering parameters based on the processed data.
-- `initialize_render_data`: Reads three values from a pointer, checks a bit in a global structure, and writes multiple constants and computed values to offsets in that structure when the first value is non-zero.
 - `manage_rendering_counter`: Decrements a counter at memory location 4e5da, and if not zero, branches to another routine.
 - `configure_rendering_parameters_2`: Increments a counter at memory location 4e824, loads a word from memory, and if negative, branches to another routine.
 - `configure_rendering_parameters`: Loads a value from memory, performs conditional checks on a bit in memory, and writes specific graphics configuration values to memory locations for rendering.
 - `update_sprite_attributes`: Decrements a counter at memory location 4e880, and if not zero, branches to update sprite attributes.
 - `update_animation_state`: Decrements a counter at memory location 4e8fc, and if not zero, branches to update animation data.
-- `setup_graphics_parameters_2_2`: Calculates a value based on input registers and a table, stores it at a specific memory location, then initializes multiple fields in a global structure with various constants and computed addresses derived from input values.
 - `update_sprite_data`: Decrements a counter at memory location 4ea30 and branches to update sprite data if the counter is not zero.
-- `initialize_graphics_data`: Initializes multiple graphics-related data structures with various constants and computed values, then returns.
 - `manage_sprite_data`: Decrements a counter at memory location 4eb86, and if not zero, branches to update sprite data.
 - `process_sprite_frame_2`: Decrements a counter at memory location 4ebf8 and branches to update sprite frame data if the counter is not zero.
-- `update_graphics_context`: Calculates a complex value using input registers and tables, stores it in memory, then initializes multiple fields in a global structure with various constants and computed addresses based on input values.
 - `process_sprite_frame`: Decrements a counter at memory location 4edaa, and if not zero, branches to update sprite frame data.
 - `setup_dma_channels`: Configures DMA channels by writing specific values to CIA registers and custom hardware registers, with conditional logic based on returned values from another routine.
-- `frag_move_bclr_not_andi_rts_2`: Short code fragment that copies 196 to a fixed memory address, then copies 192 to a fixed memory address, then clears bit 2 of a fixed memory address, then copies 128 to a fixed memory address, then copies a fixed memory address to d0, then inverts d0, then masks d0 with 63, then returns.
 - `configure_dma_channels`: Sets up DMA channel configuration by writing specific values to CIA registers and custom hardware registers.
-- `frag_bset_lsl_move_not_andi_rts_2`: Short code fragment that sets bit 2 of a fixed memory address, then shifts d0 left by 6, then copies d0 to a fixed memory address, then copies a fixed memory address to d0, then inverts d0, then masks d0 with 63, then returns.
-- `acknowledge_pending_interrupt_bits`: Reads the interrupt request register and, when certain pending bits are set, updates a control value and calls a helper, then writes the handled bits back to clear them.
 
 ### Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex][a].adf:blocks 352-458 (bytes 180224-235008)#unpacked (raw code file, load address unknown)
 
-- `initialize_structure_data`: Initializes various fields of a data structure with constants and computed values based on input registers, including bit manipulation and arithmetic operations.
-- `setup_memory_pointers`: Processes input values through arithmetic operations and bit shifts, then stores results at specific offsets in memory.
-- `process_collision_data`: Reads a word from a table using the lower 4 bits of a register as an index, stores the result at an offset in a structure, and updates a counter at another offset in the same structure.
 - `read_sprite_input`: Reads input data from sprite configuration registers and processes it through bit testing and conditional branching.
-- `frag_move_bclr_not_andi_rts_3`: Short code fragment that copies 196 to a fixed memory address, then copies 192 to a fixed memory address, then clears bit 2 of a fixed memory address, then copies 128 to a fixed memory address, then copies a fixed memory address to d0, then inverts d0, then masks d0 with 63, then returns.
 - `update_sprite_flags`: Modifies sprite configuration flags based on input data, then reads and processes a value from a global variable before returning.
-- `frag_bset_lsl_move_not_andi_rts_3`: Short code fragment that sets bit 2 of a fixed memory address, then shifts d0 left by 6, then copies d0 to a fixed memory address, then copies a fixed memory address to d0, then inverts d0, then masks d0 with 63, then returns.
 - `initialize_rendering_buffers`: Loads data from memory locations 57188 and 5737c, copies 5 words from each to memory locations 57188 and 5737c respectively, then compares values at memory locations 56ab6 and 56ab8 with constants 4 and 7.
 
 ### Dyna Blaster (1991)(Hudson Soft)[cr VF][t +5 Supplex][a].adf:blocks 1100-1372 (bytes 563200-702976)#unpacked (raw code file, load address unknown)

@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 3438 of 3438 named (15 author symbols), 3438 of 3438 described (371 by rule, 2804 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 841 of 841 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 196608 bytes, 28 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 77411 of 77429 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 78749 of 78767 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 426659 |
-| code | 279148 |
-| data | 188026 |
+| code | 279694 |
+| data | 187480 |
 | padding | 8711 |
 | unused | 3584 |
 
@@ -31,11 +31,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | stack | 2 | 154 | 2 |
 | more | 71 | 2097 | 110 |
 | setpatch | 20 | 749 | 42 |
-| assign | 2 | 435 | 7 |
+| assign | 2 | 613 | 7 |
 | endcli | 2 | 208 | 3 |
 | execute | 2 | 117 | 2 |
 | cd | 2 | 494 | 12 |
-| fastmemfirst | 7 | 207 | 6 |
+| fastmemfirst | 7 | 208 | 6 |
 | loadwb | 12 | 535 | 30 |
 | disk-validator | 1 | 386 | 1 |
 | 8 | 1 | 2 | 1 |
@@ -46,7 +46,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2)[a].adf:bootblock | 1 | 194 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 614 | 25 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 383 | 7 |
-| Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2)[a].adf:NOMAD#unpacked | 1 | 1023 | 28 |
+| Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2)[a].adf:NOMAD#unpacked | 1 | 1035 | 28 |
 
 ## Cases handled
 

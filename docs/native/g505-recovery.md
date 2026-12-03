@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1807248 top-level bytes in 55 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 20 of 20 units identical (bytes and relocations), 308 raw-word lines |
-| Functions named and described | pass, 3435 of 3435 named (15 author symbols), 3435 of 3435 described (272 by rule, 3092 by the local model) |
+| Functions named and described | pass, 3434 of 3434 named (15 author symbols), 3434 of 3434 described (271 by rule, 3092 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 841 of 841 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 196608 bytes, 29 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 78404 of 78422 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 196608 bytes, 28 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 78586 of 78604 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1225321 |
-| code | 278586 |
-| data | 248572 |
+| code | 279132 |
+| data | 248026 |
 | padding | 13297 |
 | unused | 41472 |
 
@@ -31,11 +31,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | stack | 2 | 154 | 2 |
 | more | 71 | 2097 | 110 |
 | setpatch | 20 | 749 | 42 |
-| assign | 2 | 435 | 7 |
+| assign | 2 | 613 | 7 |
 | endcli | 2 | 208 | 3 |
 | execute | 2 | 117 | 2 |
 | cd | 2 | 494 | 12 |
-| fastmemfirst | 7 | 207 | 6 |
+| fastmemfirst | 7 | 208 | 6 |
 | loadwb | 12 | 535 | 30 |
 | disk-validator | 1 | 386 | 1 |
 | 8 | 1 | 2 | 1 |
@@ -46,7 +46,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 614 | 25 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 383 | 7 |
-| Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2).adf:NOMAD#unpacked | 1 | 1032 | 29 |
+| Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2).adf:NOMAD#unpacked | 1 | 1035 | 28 |
 
 ## Cases handled
 

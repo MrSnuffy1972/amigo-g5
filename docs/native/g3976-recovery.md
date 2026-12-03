@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901200 top-level bytes in 19 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 19 raw-word lines |
-| Functions named and described | pass, 127 of 127 named (0 author symbols), 127 of 127 described (35 by rule, 86 by the local model) |
+| Functions named and described | pass, 128 of 128 named (0 author symbols), 128 of 128 described (35 by rule, 87 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 429 of 429 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 2844 of 2850 instructions identical in start and length, 0 mismatches |
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Hyper Viper (1996)(L. Carminati)[h ALE].adf:type | 6 | 230 | 17 |
-| Hyper Viper (1996)(L. Carminati)[h ALE].adf:HyperViper | 12 | 2593 | 108 |
+| Hyper Viper (1996)(L. Carminati)[h ALE].adf:HyperViper | 12 | 2593 | 109 |
 | Hyper Viper (1996)(L. Carminati)[h ALE].adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 
@@ -138,6 +138,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_movem_move_beq_bsr_addq_bra_rts`: Short code fragment that saves registers on the stack, then copies the memory at a5 (advancing a5) to d0, then branches if the last result was zero, then calls another routine, then adds 1 to a6, then jumps to another point in the code, then restores saved registers from the stack, then returns.
 - `copy_sprite_data_2`: Copies sprite data from a source table to multiple destination locations with specific offsets, then returns.
 - `parse_command_data`: Parses command data by iterating through a table, performing calculations on values, and storing results in memory locations using indexed addressing with specific offsets.
+- `update_graphics_data`: Updates multiple graphics-related variables by writing word-sized values from a2 to a5 with indexed addressing, sets a bit in a global structure, and performs several OR operations on d0 and d1 registers.
 - `parse_command_stream`: Processes a command stream by reading bytes and executing different actions based on their values, including copying data, updating counters, and handling conditional logic.
 - `iterate_structure_data`: Iterates through structured data elements, performing calculations and data movements while decrementing counters to control the loop execution.
 - `parse_structure_data`: Parses structured data by comparing against a fixed identifier and handling conditional data movement based on bit flags.

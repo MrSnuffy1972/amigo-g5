@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (918944 top-level bytes in 19 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 331 of 331 named (0 author symbols), 331 of 331 described (56 by rule, 268 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1168 of 1168 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 346014 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4824 of 4824 instructions identical in start and length, 0 mismatches |
+| Bytes classified (912680 top-level bytes in 21 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 15 of 15 units identical (bytes and relocations), 8 raw-word lines |
+| Functions named and described | pass, 309 of 309 named (0 author symbols), 309 of 309 described (64 by rule, 237 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1661 of 1661 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 346014 bytes, 3 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 5102 of 5102 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 113918 |
-| code | 17928 |
-| data | 402537 |
+| asset | 107774 |
+| code | 19026 |
+| data | 401319 |
 | padding | 3633 |
 | unused | 380928 |
 
@@ -30,32 +30,37 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bug Bomber (1991)(Kingsoft)[cr IP][t +8 Legend].adf:bugbomber | 1 | 116 | 5 |
 | disk-validator | 1 | 386 | 1 |
 | Bug Bomber (1991)(Kingsoft)[cr IP][t +8 Legend].adf:IP.txt | 2 | 24 | 4 |
-| Bug Bomber (1991)(Kingsoft)[cr IP][t +8 Legend].adf:-l-Bug | 3 | 938 | 78 |
+| Bug Bomber (1991)(Kingsoft)[cr IP][t +8 Legend].adf:-l-Bug | 3 | 938 | 42 |
 | Bug Bomber (1991)(Kingsoft)[cr IP][t +8 Legend].adf:ip! | 2 | 116 | 3 |
 | Bug Bomber (1991)(Kingsoft)[cr IP][t +8 Legend].adf:iconx | 12 | 806 | 37 |
 | Bug Bomber (1991)(Kingsoft)[cr IP][t +8 Legend].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1117 | 56 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 102 | 12 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1183 | 131 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1120 | 55 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 112 | 14 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1183 | 140 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| Bug Bomber (1991)(Kingsoft)[cr IP][t +8 Legend].adf:mainpart (raw code file, load address unknown) | 1 | 0 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| Bug Bomber (1991)(Kingsoft)[cr IP][t +8 Legend].adf:mainpart (raw code file, load address unknown) | 1 | 283 | 3 |
 
 ## Cases handled
 
-- reference run failed (Karl 4 Nov 2026): run play-rs-m1500 slid through memory (an address: 3 64 KB pages each with >= 29491 distinct PCs executed, 49152 of its 66777 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
-- reference run failed (Karl 4 Nov 2026): run play-rs-m3000 slid through memory (an address: 3 64 KB pages each with >= 29491 distinct PCs executed, 79211 of its 96850 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
-- reference run failed (Karl 4 Nov 2026): run play-rs-menu slid through memory (an address: 170 64 KB pages each with >= 29491 distinct PCs executed, 4342862 of its 4410519 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
-- reference run failed (Karl 4 Nov 2026): run play-rs-mixed slid through memory (an address: 102 64 KB pages each with >= 29491 distinct PCs executed, 1772741 of its 1794741 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
-- reference crashes at an address (HLE illegal instruction an address at an address: through vector 0, as before (vector 4 is 0 again)): 2658 executed addresses of the slide through empty memory after it (an address) are not game code and are excluded from proof 4
+- extended reference run ignored: it does not re-execute 651 of the 1841 PCs the canonical run logged (4113 PCs logged; the harness no longer reproduces the game), so its PCs and RAM are not used
+- reference run failed (Karl 4 Nov 2026): run play-rs-m1500 slid through memory (an address: 5 64 KB pages each with >= 29491 distinct PCs executed, 64557 of its 66777 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
+- reference run failed (Karl 4 Nov 2026): run play-rs-m3000 slid through memory (an address: 5 64 KB pages each with >= 29491 distinct PCs executed, 94616 of its 96850 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
+- reference run failed (Karl 4 Nov 2026): run play-rs-menu slid through memory (an address: 175 64 KB pages each with >= 29491 distinct PCs executed, 4391029 of its 4410519 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
+- reference run failed (Karl 4 Nov 2026): run play-rs-mixed slid through memory (an address: 104 64 KB pages each with >= 29491 distinct PCs executed, 1788146 of its 1794741 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
+- prefix run f100 ignored: it logged 2711 PCs the canonical run never executed (not a prefix of it)
+- prefix run f50 ignored: it logged 2711 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address (play-rs-m1500): 315 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 27 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 636 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 100 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 566 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 5 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 2 first-run image unit(s) in 1 version group(s); 0 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - bug bomber (1991)(kingsoft)[cr ip][t +8 legend]/Bug Bomber (1991)(Kingsoft)[cr IP][t +8 Legend].adf:ip!: Time Cruncher 1.7 (xfd) stream found by ancient scan (1324 -> 2048 bytes) but only 1 of 1 sampled windows are in reference RAM: not used
 - bug bomber (1991)(kingsoft)[cr ip][t +8 legend]/Bug Bomber (1991)(Kingsoft)[cr IP][t +8 Legend].adf:mainpart: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 5 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 branch displacement, 1 address, 1 immediate+address, 1 immediate
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 6 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 branch displacement, 1 immediate+address, 1 address, 1 immediate, 1 displacement
 - 1 never-loaded region(s), 346014 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -111,14 +116,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `reset_audio_volumes`: Sets four memory locations to zero and sets a global variable to fifteen.
 - `prepare_parameter_pairs`: Loads several pairs of memory addresses into registers and calls another routine multiple times.
 - `modify_and_clear_byte`: Checks a byte, calculates a new value by shifting the byte and subtracting it from a constant, stores that value in a new location, and clears the original byte.
-- `increment_byte_with_limit`: Increments a byte through a pointer if its value is less than a specific threshold.
 - `check_and_replace_byte`: Compares a byte at a specific memory location to a constant and replaces it with a different byte if the comparison fails.
-- `add_and_loop_bytes`: Adds a byte to a memory location and enters a loop that modifies a register and increments a pointer based on a comparison.
 - `clamp_difference_value`: Calculates the difference between two bytes, clamps the result within a specific range, and stores it in a global variable.
-- `negate_and_branch`: Subtracts one byte from another, moves the result to a register, negates it as a word, and performs a relative branch.
-- `clamp_signed_difference`: Calculates the difference between two bytes, converts it to a word, and clamps the result within a specific range before storing it in a global variable.
-- `negate_subtracted_value`: Subtracts a byte from a register, stores the result in another register, and then negates that register as a word.
-- `clamp_value_to_range`: Clamps a calculated value within a specific range and stores the result in a global variable.
 - `combine_lives_and_flag_bits`: Clears d4, saves d1, reads a byte from absolute address 4868 into d4, reads a byte from 4867 into d1, masks d1 with 4, shifts it left 6, ORs it into d4, restores d1 and returns.
 - `extract_bits_to_global`: Extracts a byte and a specific bit from a passed longword and stores them into a global variable.
 - `nop_padding_sequence`: This routine is empty and performs no operations.
@@ -127,49 +126,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_limit_and_recurse`: Compares a value in a register against a constant and calls itself if the condition is met.
 - `copy_data_blocks`: Performs a nested loop to copy multiple blocks of data from a source table to a destination buffer using calculated offsets.
 - `toggle_table_bits`: Iterates through a table of structures to find a specific entry based on a series of conditional checks and then performs a bitwise NOT operation on a byte at a calculated offset within that entry.
-- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 - `check_unlimited_lives`: Compares a value from a hardware register against a range of values stored in global variables.
 - `wait_for_input`: Polls a global variable in a loop until a specific bit is set, effectively waiting for a hardware status change.
 - `initialize_data_block`: Executes a loop twice to write several constant values and register contents into a block of memory at various offsets.
 - `wait_for_bit`: Enters a loop that continues as long as a specific bit in a byte at a memory offset is set.
 - `process_input_and_update`: Checks a hardware register, manages counters, and updates various memory locations and structure fields based on a character comparison.
-- `search_character_table`: Increments a long value and iterates through a table to compare a byte against a character set.
-- `update_structure_fields`: Repeatedly calls another routine and modifies multiple fields within a structure, including pointers and longwords.
-- `decrement_and_branch`: Decrements a word in a memory location and branches if it is not zero, otherwise resets the value and increments a long variable.
 - `update_pointer_and_compare`: Increments a long value at a memory location, updates a pointer, and compares a byte at that pointer to a constant before branching.
-- `process_byte_stream`: Iterates through a sequence of bytes, adding each byte to a counter and storing the result into a memory block pointed to by a register.
-- `load_pointer_and_branch`: Loads a long pointer into a register and performs a short branch to another routine.
 - `write_conditional_bytes`: Loops through a block of memory, writing specific byte values to three different offsets within each iteration based on the value of the current byte.
-- `write_constant_values`: Writes a byte value to a memory location pointed to by a register, writes the same byte to an offset of that pointer, writes a different byte to another offset, and branches to another routine.
-- `write_byte_sequence`: Loads a byte into a register and writes it to two consecutive memory locations via a pointer.
 - `update_data_structures`: Updates several global variables and performs a loop that populates a structure with values from a pointer and a table.
-- `update_pointer_and_check_byte`: Loads a pointer from a global variable, checks the byte at that pointer, and either branches based on the sign or performs a series of pointer updates and global variable writes.
-- `store_buffer_data`: Stores three consecutive bytes from a source pointer into three separate global variables and increments a fourth global variable.
 - `initialize_data_table`: Fills a large memory area with a repeating pattern of short integers using nested loops.
 - `modify_short_array`: Iterates through an array of short integers and applies a mathematical transformation to each element.
 - `increment_and_check_limit`: Increments a long value at a specific address, compares it to a constant, and clears the value if the comparison fails.
-- `update_variable_values`: Modifies various global variables based on the contents of a byte and a word through conditional logic and nibble extraction.
-- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
 - `branch_on_nibble`: Extracts a nibble from a byte and performs conditional branches based on its value.
-- `slide_channel_value_down`: Subtracts the record's parameter byte from its running value, clamps the result to a lower limit, and copies it to the output field.
-- `slide_channel_value_up`: Adds a parameter byte to a running value, clamps the result to an upper limit, and copies it to an output field.
-- `clamp_incremented_value`: Extracts the high nibble of a byte from the stack, adds it to a value at an offset, clamps the result to a maximum of sixty-four, and stores the result in another location.
-- `decrement_counter_clamped_zero`: Subtracts the low nibble of a parameter byte from a 16-bit counter, clamps the counter at zero, and copies it to an output field.
-- `branch_on_constant`: Compares a word loaded from a relative offset against several constant values and branches to different locations based on the result.
-- `fetch_table_entry_high`: Searches a table for a matching word and stores a word from the table at an offset determined by the high nibble of a byte.
-- `fetch_table_entry_low`: Searches a table for a matching word and stores a word from the table at an offset determined by the low nibble of a byte.
-- `copy_word_to_offset_2`: Copies a 16-bit word from one memory location to another location at a specific offset.
-- `fetch_table_entry`: Calculates an index using a value from the stack, loads a word from a table using that index, and compares it to another value.
-- `copy_word_to_offset`: Stores a 16-bit value from a register into a memory location at a specific offset.
-- `configure_audio_and_dma`: Updates audio channel registers and enables DMA channels by writing to the DMA controller register.
-- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 - `parse_command_byte_data`: Extracts a command identifier from a data structure to perform table lookups and update state variables.
-- `process_state_command_byte`: Evaluates a command byte from a data structure to update a global state word, a counter, or a bitmask.
-- `negate_state_and_store_count`: Bitwise-inverts a state word and stores the step's parameter byte minus one into a counter.
-- `store_byte_to_offset`: Stores a byte from a memory location into another memory location at a specific offset.
-- `invert_state_word`: Performs a bitwise NOT operation on a global word.
-- `set_state_bit_from_param`: Copies bit zero of a parameter byte into bit one of a global word while preserving the other bits.
-- `reset_counter_if_nonzero`: If the low nibble of a parameter byte is non-zero, it clears a global word and stores that nibble into another global variable.
 
 ### Bug Bomber (1991)(Kingsoft)[cr IP][t +8 Legend].adf:ip!
 
@@ -226,18 +195,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_ori_rts`: Small routine of 2 instructions that merges 48 into d3, then returns.
 - `execute_conditional_loops`: Executes a sequence of calls and loops that continue based on the return value of another routine.
 - `copy_and_clear_data_blocks`: Copies a series of data blocks from a source pointer to a destination address, then performs a second pass to zero out a subsequent block of memory.
-- `initialize_level_parameter_tables`: Clears specific memory regions and populates a series of data structures with varying configuration values based on a global state.
+- `initialize_game_objects`: Initializes multiple game object structures with specific parameters based on a global difficulty level, clearing several memory locations and setting up object properties such as type, size, and behavior flags.
 - `update_memory_bytes`: Iterates through a nested structure in memory to replace specific byte values with a new value.
-- `set_global_flags`: Sets a global variable to several different constant values through a series of conditional checks and calls to another routine.
+- `configure_blitter_sequence`: Configures blitter parameters based on a global variable's value, updating hardware registers with specific settings for different sequence stages, and then calls another routine before returning.
 - `process_recursive_flags`: Reads a bitmask from a global variable and performs recursive calls based on which bits are set.
-- `update_blitter_from_flags`: Checks bits 6 through 11 of a register and, for each set bit, calculates a destination address and size using values from a structure in a0 and a table, then calls update_blitter_parameters.
-- `execute_recursive_calls`: The routine calls itself three times in succession before returning.
+- `configure_blitter_from_flags`: Checks bits 6 through 11 of a register and for each set bit calculates destination parameters using data from a structure and a lookup table, then calls a subroutine to update blitter settings.
+- `blitter_parameter_calculation`: Calculates blitter parameters based on input values through a series of conditional comparisons and arithmetic operations, then calls another routine with calculated coordinates.
 - `update_blitter_parameters`: Calculates values based on table lookups and register inputs, then updates several hardware registers and memory locations, including bitplane and area parameters.
-- `set_blitter_offset`: Updates several hardware registers and memory locations with a calculated offset and specific bitplane parameters.
-- `set_blitter_source`: Updates hardware registers and memory locations using a provided pointer and a calculated offset.
+- `configure_blitter_double`: Configures blitter parameters twice with different memory addresses and values, updating hardware registers for graphics operations.
+- `configure_blitter`: Sets up blitter registers with specific values including source and destination addresses, then waits for DMA to complete before configuring the blitter again with different parameters.
 - `update_blitter_render_state`: Calculates a combined value from two memory tables and updates a structure via a pointer.
-- `set_blitter_parameters`: Writes values to a pointer and updates several blitter-related hardware registers and memory locations.
-- `update_entities_on_vblank`: Iterates through an entity list, checking if an entity's vertical position plus 80 exceeds the current vertical scanline; if the vertical sync bit is set or the position condition is met, it calls update_entity_hardware_parameters and decrements a global counter until the counter reaches zero.
+- `setup_blitter_parameters`: Writes values to a pointer and updates several blitter-related hardware registers and memory locations including address pointers, control words, and size parameters.
 - `validate_entity_list_pointer`: Checks if the 16-bit value in d0 is equal to 65535; if so, it branches to another routine, otherwise it increments the pointer in a0 by 8 and branches to another routine.
 - `process_entity_vertical_sync`: Iterates through a table of 16-bit values, comparing each value plus 50 to the vertical scanline position; if the condition is met, it calls another routine to update hardware parameters and decrements a global counter, repeating this process until the counter reaches zero or the vertical blanking bit is set.
 - `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
@@ -249,7 +217,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `wait_for_raster_line`: Busy-waits by reading the beam position registers (VPOSR/VHPOSR) until the display beam reaches a given raster line, then returns.
 - `update_entity_hardware_parameters`: Writes specific values to a memory structure and waits for a status bit to clear before updating several fields within that structure.
 - `wait_and_update_entity_parameters`: Loops until bit 6 of a byte at offset 2 of the structure in a6 is cleared, then stores d0 and d1 into offsets 84 and 80, and writes constants 24320 to offset 100, 3521 to offset 88, and 5104 to offset 64 of the structure in a6 before returning.
-- `initialize_memory_buffer`: Copies a byte from one memory location to another while zeroing out subsequent bytes in a loop.
+- `copy_and_clear_memory`: Copies data from one memory location to another while simultaneously clearing multiple memory locations, repeating this process for a fixed number of iterations.
 - `execute_blitter_sequence`: Performs a nested loop that calls routines to update blitter source and offset parameters based on values in a data table.
 - `handle_blitter_command_byte`: Compares a byte in register d5 to one and, if it is not equal to one, branches to another location; otherwise, it calls another routine and then branches to a subsequent instruction.
 - `process_blitter_command_loop`: Calculates a value from a byte in register d5, calls another routine, and increments two counters, returning when the first counter reaches twenty and the second counter reaches thirteen.
@@ -265,7 +233,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_audio_pointer`: Tests a byte in a global variable and, if non-zero, loads a constant into a register and sets up a pointer to a global variable.
 - `set_audio_channel_three_low_pointer`: Loads a pointer to the third audio channel low register into register a1, loads the address of a global variable into register a3, and sets register d4 to three.
 - `reset_global_bits`: Checks specific bits of a global variable and sets the variable to one or zero based on those checks.
-- `calculate_vertical_position_offset`: Reads the vertical display position from the custom chip, adds the value from a hardware register, and stores the resulting byte into a global variable after applying a constant offset.
+- `calculate_vertical_position`: Performs a series of bit operations and arithmetic calculations using hardware register values to determine a vertical position value.
 - `perform_memory_xor`: Calculates a character value from a global variable and performs a bitwise XOR operation on several non-contiguous memory locations.
 - `xor_memory_blocks`: Calculates an offset based on a global variable and performs a bitwise XOR operation on sixteen consecutive 32-bit memory locations.
 - `initialize_and_process_lookup_tables`: Clears a block of memory and populates a table using values from a global array.
@@ -289,6 +257,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_global_address`: Stores a specific constant value into a global variable.
 - `set_global_address_alt`: Stores a different constant value into a global variable.
 - `write_memory_constants`: Writes several constant word and byte values to specific memory locations and returns.
+- `frag_move_rts_bsr`: Short code fragment that copies 102 to a fixed memory address, then returns, then calls branch_to_offset, then calls set_global_address, then copies 94 to a fixed memory address, then returns.
+- `update_global_address`: Updates a global address pointer by adding 331 to its current value, modifies several memory locations with fixed values, and decrements a counter before checking if it reaches zero.
 - `branch_to_offset`: Performs a short relative branch to a specific instruction offset.
 - `execute_string_callbacks`: Iterates through a null-terminated string to execute a sequence of function calls via pointers.
 - `store_constant_values`: Stores three specific constant values into three consecutive memory locations.
@@ -332,6 +302,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_to_offset_2d6`: Performs a short branch to a specific offset within another routine.
 - `update_animation_frame_index_2`: Reads a byte from offset 13 of the structure in a6, masks the lower two bits, multiplies the result by two, and uses it as an index to store a word from offset 14 of the structure into a table located at a fixed memory address.
 - `reset_entity_animation_state`: Clears a 16-bit word at offset 26 of the structure pointed to by a6 and sets a byte at offset 72 of the structure pointed to by a0 to 255, then returns.
+- `frag_st_move_cmp_bne_bra`: Short code fragment that sets the memory at an offset from a0 to all ones, then copies the memory at an offset from a5 to d0, then compares d0 with the memory at an offset from a5, then branches if the last result was not zero, then copies the memory at an offset from a5 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_addq_bsr_st_rts`: Short code fragment that adds 1 to the memory at an offset from a5, then calls update_entity_attribute_list, then sets the memory at an offset from a6 to all ones, then returns.
+- `frag_tst_beq_cmpi_subq_bra`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was zero, then compares the memory at an offset from a0 with 255, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a0, then jumps to another point in the code.
+- `frag_st_bra`: Short code fragment that sets the memory at an offset from a0 to all ones, then jumps to another point in the code.
+- `frag_move_subq_bra`: Short code fragment that copies the memory at an offset from a6 to d0, then subtracts 1 from d0, then copies d0 to the memory at an offset from a0, then copies the memory at an offset from a6 to the memory at an offset from a0, then jumps to another point in the code.
 - `process_entity_animation_frames`: Updates entity state and animation properties by iterating through frame data and applying transformations based on a command byte.
 - `reset_animation_state`: Clears a 16-bit word in a structure pointed to by a6 and sets a byte at offset 72 of a structure pointed to by a0, then returns.
 - `update_pointer_data_2`: Moves a longword from one location to another, updates a byte at an offset, and fetches a value from a table using a modified index to store back into a pointer.
@@ -411,7 +386,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `calculate_entity_scaling_and_update_state`: Calculates a scaled value by looking up a base value in a table using an index derived from bytes at offsets 4 and 13 of two structures, then multiplies it by a value from offset 10 of the first structure plus 256.
 - `update_state_with_conditional`: Copies a word to a structure, conditionally updates another word based on a zero check, and performs an indirect call using a table lookup.
 - `update_entity_animation_frame`: Updates an entity's animation state by copying bytes from a source structure into a target structure and incrementing a frame counter.
+- `update_entity_state_2`: Copies byte values from one structure to another, performs bit shifting operations on a value, and updates various fields in the target structure based on conditional logic.
 - `reset_entity_and_dispatch`: Resets several fields in a structure, increments a counter, and performs an indirect call using a value retrieved from a table.
+- `frag_tst_beq_cmpi_subq_bra_2`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was zero, then tests the memory at an offset from a5, then branches if the last result was zero, then compares the memory at an offset from a5 with 255, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a5, then jumps to another point in the code.
+- `frag_st_bra_2`: Short code fragment that sets the memory at an offset from a5 to all ones, then jumps to another point in the code.
+- `frag_move_subq_bra_2`: Short code fragment that copies the memory at an offset from a6 to d0, then subtracts 1 from d0, then copies d0 to the memory at an offset from a5, then jumps to another point in the code.
 - `process_entity_transition`: Copies values between structure offsets, calculates a new pointer using a bitwise operation, and performs an indirect call based on a byte from a table.
 - `update_entity_animation_state_2`: Updates an animation index and pointer within a structure in a5, then branches to a jump table based on a byte value retrieved from the animation data.
 - `dispatch_table_entry`: Copies a word to a table location based on a masked byte, increments a counter, and performs an indirect call using a value from a table.
@@ -431,9 +410,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `execute_sequential_library_calls`: Calls a library function three times with different pointer arguments, updates two global variables with specific values, restores registers from a table, and jumps to a location stored in a jump table.
 - `return_constant`: Returns the constant -1 in d0 to the caller without any other effect.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (nop) and then falls through into the code that follows, with no return of its own.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_addq_move_movem_rts`: Short code fragment that adds 4 to a7, then copies an address to a fixed memory address, then copies several registers to or from memory, then returns.
+
+### Bug Bomber (1991)(Kingsoft)[cr IP][t +8 Legend].adf:mainpart (raw code file, load address unknown)
+
+- `clear_memory_block`: Clears a 260-byte memory block starting at the address in register A0 by writing zero bytes sequentially.
+- `initialize_audio_registers`: Initializes audio volume registers and sets up interrupt enable bits for DMA channels, then clears several global variables.
+- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.

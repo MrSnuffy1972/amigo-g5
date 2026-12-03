@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (621896 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 255 of 255 named (0 author symbols), 255 of 255 described (45 by rule, 206 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1639 of 1639 (100.00%) |
+| Functions named and described | pass, 251 of 251 named (0 author symbols), 251 of 251 described (45 by rule, 202 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1724 of 1724 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 4175 of 4176 instructions identical in start and length, 0 mismatches |
 
@@ -26,8 +26,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| AlienBash | 2 | 3542 | 198 |
-| game.slave | 1 | 104 | 10 |
+| AlienBash | 2 | 3542 | 196 |
+| game.slave | 1 | 104 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 72 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 389 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 68 | 36 |
@@ -35,7 +35,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - AlienBash_v1.0/AlienBash_v1.0.hdf: hard-disk image (AmigaDOS OFS, 672 blocks): its filesystem parses and all 5 files in it are byte-identical to the extracted tree AlienBash_v1.0_hdf, which is recovered file by file; no block outside the filesystem holds data
-- 4 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- 8 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 8 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 12 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -195,8 +195,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_object_from_string`: iterates through a string to calculate offsets and initialize multiple fields within a structure pointed to by a register.
 - `initialize_object_list`: Iterates through a string to populate a table of structures with calculated offsets, coordinates, and pointers to data.
 - `initialize_callback_structure_5`: Iterates through a list of bytes to find a non-zero value and populates a structure with constants and calculated offsets.
-- `initialize_structure_from_list`: Iterates through a list of bytes to find a non-zero value, then populates a structure with various constants, calculated offsets, and pointers.
-- `initialize_structure_fields_2`: Calculates an offset into a table and populates a structure with various values, including a pointer and several constants.
 - `tiny_ori_3`: Small routine of 1 instruction that merges 100 into d0.
 - `copy_data_block`: Copies eight 32-bit words from a source table to a destination starting at a global variable.
 - `copy_non_contiguous_data`: Copies eight 32-bit words from a source table to a destination buffer.
@@ -263,8 +261,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `assign_global_byte`: Stores a constant byte value into a global variable.
 - `set_interrupt_handler`: Writes a pointer to another routine into a global variable, then writes a masked byte, another byte, and a word value to global variables.
 - `update_status_bit`: Checks a bit in a hardware register and a global variable, then conditionally clears a bit in a global variable and writes a value to a table.
-- `modify_memory_byte`: Checks a byte against global values and, if conditions are met, clears a specific bit in a memory location and writes a value to a table.
-- `return_register_byte`: Returns the byte value currently held in a data register.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

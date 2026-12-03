@@ -8,10 +8,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901536 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 14 of 14 named (0 author symbols), 14 of 14 described (1 by rule, 10 by the local model) |
+| Functions named and described | pass, 16 of 16 named (0 author symbols), 16 of 16 described (1 by rule, 12 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 18 of 18 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 441 of 441 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 580 of 580 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -26,7 +26,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Dragon's Lair 2 - Time Warp (1990)(ReadySoft)[cr SKR](Disk 1 of 7)[t +1 Golden Betrayal].adf:bootblock | 1 | 30 | 1 |
+| Dragon's Lair 2 - Time Warp (1990)(ReadySoft)[cr SKR](Disk 1 of 7)[t +1 Golden Betrayal].adf:bootblock | 1 | 169 | 3 |
 | logged disk load from Dragon's Lair 2 - Time Warp (1990)(ReadySoft)[cr SKR](Disk 1 of 7)[t +1 Golden Betrayal].adf boot-block load | 1 | 163 | 2 |
 | logged disk load from Dragon's Lair 2 - Time Warp (1990)(ReadySoft)[cr SKR](Disk 1 of 7)[t +1 Golden Betrayal].adf boot-block load | 1 | 163 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 85 | 9 |
@@ -57,6 +57,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Dragon's Lair 2 - Time Warp (1990)(ReadySoft)[cr SKR](Disk 1 of 7)[t +1 Golden Betrayal].adf:bootblock
 
 - `init_exec_library`: Loads the base address of the exec library into a6, sets a few fields of a structure pointed to by a1, then calls the exec library and jumps to the handler at the library base.
+- `store_byte_and_shift`: Loads a longword from the address in a0 into d0, stores the lower byte of d0 into d7 and then into a global variable at the address in a5, and finally performs a logical shift right on d0.
+- `process_data_blocks`: Performs a loop that shifts a value in d0 right by one bit and calls another routine if the result is zero, decrementing d1 in each iteration.
 
 ### logged disk load from Dragon's Lair 2 - Time Warp (1990)(ReadySoft)[cr SKR](Disk 1 of 7)[t +1 Golden Betrayal].adf boot-block load
 

@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1002602 top-level bytes in 15 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 16 of 16 units identical (bytes and relocations), 259 raw-word lines |
-| Functions named and described | pass, 890 of 890 named (0 author symbols), 890 of 890 described (438 by rule, 55 by the local model) |
+| Byte-identical reassembly with vasm | pass, 16 of 16 units identical (bytes and relocations), 260 raw-word lines |
+| Functions named and described | pass, 888 of 888 named (0 author symbols), 888 of 888 described (435 by rule, 61 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 9817 of 9817 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 23533 of 23533 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 23553 of 23553 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 30949 |
-| code | 82346 |
-| data | 680913 |
+| asset | 30951 |
+| code | 82636 |
+| data | 680621 |
 | padding | 10 |
 | unused | 208384 |
 
@@ -27,19 +27,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| F1.adf:bootblock | 1 | 122 | 7 |
-| logged disk load from F1.adf boot-block load | 1 | 1336 | 33 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1076 | 39 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7266 | 242 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
+| F1.adf:bootblock | 1 | 131 | 7 |
+| logged disk load from F1.adf boot-block load | 1 | 1340 | 34 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1078 | 39 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7314 | 241 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12529 | 476 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12532 | 476 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 4 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 985 | 67 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 122 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 2 |
@@ -95,6 +95,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Copy protection found
 
+- `initialize_hardware_and_copy_instructions` (bootblock): Sets values in certain hardware registers, calls a routine, calls another routine, and then loops to copy a sequence of instructions to a destination pointed to by a register. Kind: disk hardware check. Pass path: The routine initializes hardware and copies instructions, then sets up interrupt masks and enters an infinite loop — indicating a check that must pass before proceeding. The use of CIAB_PRB suggests a hardware-based verification (e.g., read.
 - `process_input_and_audio` (runtime segment an address): Increments a global counter, performs conditional logic to update a global variable and call two other routines, calculates differences to update structure values, fetches bitwise values from tables to update structure bytes, and sets bits in a structure based on the status of hardware registers before returning via an exception return. Kind: disk hardware check (CIAB_PRB manipulation). Pass path: The check passes if _DAT_0000003a reaches zero after decrementing, allowing the CIAB_PRB bit manipulation to occur and complete successfully..
 - `frag_btst_beq_bset_bsr_bra_clr_rts` (runtime segment an address): Short code fragment that tests bit 4 of a fixed memory address, then branches if the last result was zero, then sets bit 1 of a fixed memory address, then calls another routine, then jumps to another point in the code, then clears a fixed memory address, then returns. Kind: disk hardware check. Pass path: bra.w an address.
 - `loop_until_zero` (runtime segment an address): Modifies a global variable and enters a loop that calls another routine until a value derived from the global variable reaches zero. Kind: disk hardware check. Pass path: The loop_until_zero routine completes and sets _DAT_0001eaa2 = uRam0100fb18, indicating successful hardware verification..
@@ -140,6 +141,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_data_blocks`: Copies two blocks of data from a source table to a destination table using a fixed stride.
 - `initialize_audio_and_random_tables`: If a certain bitmask check passes, it initializes a sequence of random numbers into a table, sets up several pointers or table offsets, and calls step_music_channel_sequence_2 and generate_pseudo_random_sequence multiple times.
 - `step_music_channel_sequence_2`: Reads the next sequence event for one channel, loading its instrument and state from data tables, and updates the channel's pitch and volume.
+- `generate_pseudo_random_sequence`: Performs a loop that updates a global variable using a mathematical transformation and writes the results to a memory location, then decrements a global byte and performs conditional checks on several other global counters, calls a music sequence handler, and sets bit 15 of the DMA controller or a global variable.
 - `step_music_channel_sequence`: Reads the next sequence event for one channel, loading its instrument and state from data tables, and updates the channel's pitch and volume counters.
 - `mask_and_store_byte`: Masks the lower 4 bits of register d1 and stores the result into a byte at an offset of 47 from the address in a6.
 - `frag_tst_bne_bset_rts`: Short code fragment that tests d1, then branches if the last result was not zero, then sets bit 1 of a fixed memory address, then returns.
@@ -156,7 +158,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_engine_data_tables`: Initializes system parameters and populates several memory tables by clearing regions with zeros and negative ones, then performs a large-scale data copy loop that distributes values from a source table into multiple destination tables using specific word offsets.
 - `initialize_system_parameters`: Writes values to specific memory locations, calls two routines, and then enters a loop that iterates 65544 times, performing various memory writes and bitwise operations using values from a table and a pointer.
 - `initialize_system_tables`: Checks if a word at a0 is 5555; if so, it enters a loop that calls a routine, updates several global pointers, and processes a table to fill a destination buffer with bit-shifted values and their complements.
-- `initialize_hardware_and_interrupts`: Sets several hardware registers including BPLCON0 and DIWSTRT, clears a range of color registers using a loop, writes specific values to a table at a0, and updates interrupt vectors and mouse data registers.
+- `initialize_graphics`: Sets up bitplane and display registers for graphics rendering, clears color table, configures interrupt handlers, and reads initial mouse position data.
 - `copy_structured_data_3`: Performs a nested loop to copy multiple blocks of 19 words from a source table to a destination table, using various offsets and increments to move data through memory.
 - `execute_blt_transfers`: Calculates source and destination addresses for several Blitter transfers based on a global structure, waits for DMA completion, and performs multiple Blitter operations with specific widths and modes before clearing several memory locations.
 - `initialize_and_populate_data_tables`: Clears several memory regions with zeros and negative ones, populates a table with incrementing values, and performs multiple loops to copy word pairs from various source tables into a destination buffer pointed to by a global variable.
@@ -214,7 +216,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `merge_and_increment_global`: Increments a global variable, calls several routines, and then performs a loop that bitwise-ORs five different memory sources into a destination table.
 - `store_argument_into_global`: Stores one argument into a shared global variable, choosing the source by the sign of a third argument.
 - `update_color_registers`: Reads a series of words from a table, masks and doubles each value, and writes the results to the hardware color registers in a loop.
-- `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (bset.b) and then falls through into the code that follows, with no return of its own.
 - `initialize_audio_hardware`: Clears several memory locations, sets up audio period and frequency values in a table, and configures DMA and interrupt registers.
 - `frag_move_rts`: Short code fragment that copies 43068 to a fixed memory address, then copies 15 to a fixed memory address, then copies 1920 to a fixed memory address (2 times in a row), then returns.
 - `update_audio_hardware_3`: Updates audio hardware registers based on global variables and performs conditional configuration of audio channels, including setting period, volume, and enabling DMA transfers.
@@ -440,19 +441,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `calculate_fixed_point_interpolation`: Performs fixed-point arithmetic and interpolation using values from a table and a structure, updating two 16-bit values at specific offsets within that structure.
+- `update_position`: Updates a position value based on calculations involving input parameters and table lookups, then stores the result in a global variable.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `update_interpolated_coordinate_table`: Calculates a new value based on a scaled difference and stores it into a table starting at a pointer in a0, then enters a loop that updates subsequent entries in the table using a pointer and a switch statement.
+- `process_graphics_data`: Processes graphics-related data by calculating offsets and updating values in a table based on input parameters, then performs conditional operations before returning.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `update_fixed_point_accumulator`: Performs fixed-point arithmetic using 32-bit values to update a counter in a structure, involving signed multiplication, division, and a loop that accumulates values into a memory buffer.
+- `update_race_position`: Updates race position data based on input values and performs conditional calculations involving offsets and counters, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `transform_and_validate_data_blocks_2`: Calculates a value by multiplying a 16-bit word from a source pointer by the sum of two 16-bit registers, subtracts a constant, and compares the result to zero.
+- `process_data_block`: Processes a data block by calculating a value from input registers and storing it at a specific offset in memory, then performs conditional operations based on the calculated value before dispatching to another routine.
 - `frag_bra_53`: Short code fragment that jumps to another point in the code.
 - `frag_subq_ble_addq_dbra_bra_move_cmp_bg`: Short code fragment that subtracts 2 from the memory at an offset from a4, then branches if the comparison was less or equal, then adds 4 to a3, then loops back while counting down d2, then jumps to another point in the code, then copies a location in the code to d7, then compares d7 with the memory at a3, then branches if the comparison was greater or equal, then jumps to another point in the code.
 - `frag_bra_54`: Short code fragment that jumps to another point in the code.
@@ -939,7 +940,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_stub_12`: Empty routine: returns to the caller immediately without doing anything.
-- `empty_stub_13`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding_3`: Padding: two no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_4`: Padding: two no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 
@@ -956,7 +956,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `nop_and_or_rts`: Does nothing but execute a no-operation instruction followed by an OR operation between two word-sized values, then returns immediately.
-- `tiny_or_rts_2`: Small routine of 2 instructions that merges d7 into d4, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

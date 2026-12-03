@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (905072 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 80 of 80 named (0 author symbols), 80 of 80 described (29 by rule, 48 by the local model) |
+| Functions named and described | pass, 90 of 90 named (0 author symbols), 90 of 90 described (34 by rule, 51 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 836 of 836 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 2048 bytes, 15 functions |
+| Recovered without load address (counted in proof 1, flagged) | 2048 bytes, 25 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1670 of 1670 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Bonanza Bros. (1991)(U. S. Gold)[cr Crack Inc][t +5 SCX].adf boot-block load | 1 | 163 | 3 |
 | logged disk load from Bonanza Bros. (1991)(U. S. Gold)[cr Crack Inc][t +5 SCX].adf boot-block load | 1 | 269 | 23 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 879 | 37 |
-| Bonanza Bros. (1991)(U. S. Gold)[cr Crack Inc][t +5 SCX].adf bytes 11264-13312 (code never loaded by a reference run) | 1 | 336 | 15 |
+| Bonanza Bros. (1991)(U. S. Gold)[cr Crack Inc][t +5 SCX].adf bytes 11264-13312 (code never loaded by a reference run) | 1 | 336 | 25 |
 
 ## Cases handled
 
@@ -201,17 +201,27 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Bonanza Bros. (1991)(U. S. Gold)[cr Crack Inc][t +5 SCX].adf bytes 11264-13312 (code never loaded by a reference run)
 
+- `process_masked_longword`: Combines a longword with a mask using exclusive or and addition, shifts the result, sets bit thirty-one, masks it back, ORs in the masked value, then clears bit thirty-one if bit zero of the preceding byte is set before storing the result through a0.
 - `initialize_game_state_2`: Sets multiple game state variables to initial values including a counter, flags, and coordinates, then performs several conditional updates based on bit tests.
+- `compute_checksum`: Adds values from an array to an initial value, handles carry propagation, and stores the final result with bitwise negation.
 - `load_system_data`: Loads a pointer from a global table into a system register and triggers a software interrupt.
 - `setup_system_environment`: Initializes system registers including interrupt and DMA control, sets up stack pointers, copies code segments to memory locations, and jumps to a relocated routine.
 - `configure_display_parameters`: Sets up display parameters by writing color values to video registers, initializes various game state variables, calls memory management routines, and performs hardware register updates.
+- `initialize_game_state_3`: Sets up initial game configuration values in a structured data area, initializes memory management, and copies pre-defined data patterns to specific memory locations.
+- `frag_andi_addq_move_bra_2`: Short code fragment that masks d0 with 15, then adds 1 to d0, then copies d0 to a fixed memory address, then jumps to another point in the code.
 - `setup_hardware_interface`: Initializes hardware registers including a custom chip port, sets up bit flags for input handling, writes specific values to memory locations, and performs multiple hardware register operations.
 - `frag_move_rts`: Short code fragment that copies 255 to the memory at an offset from a4, then copies 191 to the memory at an offset from a4, then copies 223 to the memory at an offset from a4, then copies 239 to the memory at an offset from a4, then copies 247 to the memory at an offset from a4, then copies 255 to the memory at an offset from a4, then returns.
 - `frag_btst_beq_moveq_bsr_bra_clr_rts`: Short code fragment that tests bit 4 of the memory at an offset from a4, then branches if the last result was zero, then loads 1 into d0, then calls another routine, then jumps to another point in the code, then clears a fixed memory address, then returns.
+- `frag_clr_rts_2`: Short code fragment that clears a fixed memory address, then returns.
 - `adjust_counter_value`: Loads a word value from memory, performs conditional branching based on sign test, calls another routine, adjusts the loaded value, and returns the modified result to caller.
 - `update_input_flags`: Reads a byte from a fixed memory location, modifies it with bitwise operations, decrements a counter, and stores the result in memory while handling loop iterations.
+- `frag_move_ori_not_subq_bra_2`: Short code fragment that copies a fixed memory address to d1, then merges 130 into d1, then copies d1 to d2, then merges 1 into d2, then inverts d1, then inverts d2, then subtracts 1 from d0, then copies d2 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `loop_and_store_byte_2`: Stores a byte value into memory, executes nested loops using multiplication and decrementing counters, then returns.
 - `manage_memory_operations`: Handles multiple memory operations including clearing registers, calling subroutines for hardware setup, managing stack operations, and performing conditional branching based on results.
+- `decrement_and_branch`: Decrements a 16-bit value at a global address and branches based on its comparison with zero, otherwise stores a byte to another global address and branches.
 - `configure_video_registers`: Writes several predefined values to video control registers including display modes, color settings, and timing parameters, then performs conditional updates based on a counter.
+- `frag_move_moveq_rts_2`: Short code fragment that copies 16384 to the memory at an offset from a5, then loads 255 into d4, then returns.
 - `validate_game_data`: Compares data values from different memory locations against expected constants, performs subroutine calls for data processing, and returns a comparison result through a global variable.
 - `frag_lsr_move_subq_eor_dbra_and_rts`: Short code fragment that shifts d1 right by 2, then copies the memory at a0 (advancing a0) to d0, then subtracts 2 from d1, then copies the memory at a0 (advancing a0) to d2, then exclusive-ors d2 into d0, then loops back while counting down d1, then masks d0 with d5, then returns.
 - `frag_move_and_add_or_rts`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then copies the memory at a0 (advancing a0) to d1, then masks d0 with d5, then masks d1 with d5, then adds d0 to d0, then merges d1 into d0, then returns.

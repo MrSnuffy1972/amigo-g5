@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1809552 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 32 raw-word lines |
-| Functions named and described | pass, 178 of 178 named (0 author symbols), 178 of 178 described (53 by rule, 111 by the local model) |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 34 raw-word lines |
+| Functions named and described | pass, 179 of 179 named (0 author symbols), 179 of 179 described (53 by rule, 112 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1076 of 1076 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 29184 bytes, 56 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7670 of 7752 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 29184 bytes, 57 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 8581 of 8663 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 30892 |
-| code | 26456 |
-| data | 1476725 |
+| code | 26982 |
+| data | 1476199 |
 | padding | 23 |
 | unused | 275456 |
 
@@ -32,10 +32,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Air Support (1992)(Psygnosis)[cr SKR](Disk 1 of 2).adf boot-block load | 1 | 94 | 3 |
 | logged disk load from Air Support (1992)(Psygnosis)[cr SKR](Disk 1 of 2).adf boot-block load | 1 | 138 | 8 |
 | logged disk load from Air Support (1992)(Psygnosis)[cr SKR](Disk 2 of 2).adf boot-block load | 1 | 3340 | 5 |
-| logged disk load from Air Support (1992)(Psygnosis)[cr SKR](Disk 2 of 2).adf boot-block load | 1 | 221 | 8 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 564 | 24 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1327 | 72 |
-| Air Support (1992)(Psygnosis)[cr SKR](Disk 2 of 2).adf bytes 6144-8192 (code never loaded by a reference run) | 1 | 430 | 23 |
+| logged disk load from Air Support (1992)(Psygnosis)[cr SKR](Disk 2 of 2).adf boot-block load | 1 | 292 | 9 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 576 | 23 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1329 | 72 |
+| Air Support (1992)(Psygnosis)[cr SKR](Disk 2 of 2).adf bytes 6144-8192 (code never loaded by a reference run) | 1 | 489 | 24 |
 | Air Support (1992)(Psygnosis)[cr SKR](Disk 2 of 2).adf bytes 12288-39424 (code never loaded by a reference run) | 1 | 2373 | 33 |
 
 ## Cases handled
@@ -136,6 +136,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### logged disk load from Air Support (1992)(Psygnosis)[cr SKR](Disk 2 of 2).adf boot-block load
 
+- `initialize_display_2`: Sets up display registers and initializes a global variable based on input values, then configures hardware ports and waits for a specific interrupt condition before returning.
 - `frag_btst_beq_moveq_bsr_bra_2`: Short code fragment that tests bit 4 of the memory at an offset from a4, then branches if the last result was zero, then loads 1 into d0, then calls another routine, then jumps to another point in the code.
 - `frag_clr_rts_2`: Short code fragment that clears a fixed memory address, then returns.
 - `update_cia_registers`: Updates multiple CIA timer registers with specific values and clears a bit in a control register, then stores byte values to memory locations offset from a4.
@@ -165,7 +166,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_btst_beq_moveq_bsr_bra`: Short code fragment that tests bit 4 of the memory at an offset from a4, then branches if the last result was zero, then loads 1 into d0, then calls another routine, then jumps to another point in the code.
 - `frag_clr_rts`: Short code fragment that clears a fixed memory address, then returns.
 - `frag_move_ori_bra`: Short code fragment that copies a fixed memory address to d1, then merges 128 into d1, then jumps to another point in the code.
-- `toggle_cia_timer_output`: Loops a specified number of times, alternating between writing inverted bitwise values to a table at offset 256 of a pointer in a6 and configuring CIAA timer registers to wait for an interrupt bit.
 - `calculate_bitstream_parameters_and`: Calculates a value using multiplication and subtraction, calls decompress_bitstream_data, and performs a bitwise toggle on bit 3 of a hardware register via a temporary load.
 - `decompress_bitstream_data`: Calculates a target value from a register, updates a byte in a structure, and configures custom hardware registers.
 - `adjust_byte_value`: Adjusts a byte value in a structure until it matches a derived target, sets or clears bits in a global variable based on the lowest bit of an input value.
@@ -243,7 +243,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `search_and_transform_data_2`: Saves registers to the stack, calls another routine to search for data, and if the result in d0 is zero, copies two pointers from the result into global variables before returning.
 - `transform_search_data`: Loads four values into a0 and a1, calls search_and_transform_data, and if the return value in d0 is zero, adds 1600 to a 32-bit value at offset 1750 of a5; otherwise it writes 4 to a 16-bit value at offset 1754 of a5.
 - `search_and_transform_data`: Loops through a list of words until a specific value is found, then performs bitwise transformations on data from the list and stores the results into a destination buffer at an offset from a0.
-- `frag_lsl_addq_move_rts`: Short code fragment that shifts d0 left by 3, then adds 2 to d0, then copies d0 to the memory at an offset from a5, then copies d0 to the memory at an offset from a6, then returns.
+- `frag_ori_addq_move_rts`: Short code fragment that merges 132 into d1, then merges 92 into d0, then merges 59208 into the memory just below a0 (moving a0 down), then adds 2 to d0, then copies d0 to the memory at an offset from a5, then copies d0 to the memory at an offset from a6, then returns.
 - `frag_move_rts_9`: Short code fragment that copies the memory at an offset from a5 to the memory at an offset from a6, then returns.
 - `frag_move_lsr_tst_ori_btst_beq_rts`: Short code fragment that copies 127 to the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then shifts d0 right by 8, then copies d0 to the memory at an offset from a0, then tests the memory at an offset from a0, then merges 25 into the memory at an offset from a0, then tests bit 0 of the memory at an offset from a0, then branches if the last result was zero, then returns.
 
@@ -254,6 +254,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_btst_beq_moveq_bsr_bra_clr_rts`: Short code fragment that tests bit 4 of the memory at an offset from a4, then branches if the last result was zero, then loads 1 into d0, then calls another routine, then jumps to another point in the code, then clears a fixed memory address, then returns.
 - `frag_move_tst_bpl_bsr_sub_beq_add_neg`: Short code fragment that copies d0 to d6, then tests a fixed memory address, then branches if the last result was not negative, then calls another routine, then subtracts a fixed memory address from d6, then branches if the last result was zero, then adds d6 to a fixed memory address, then copies d6 to d0, then branches if the last result was not negative, then negates d0.
 - `manage_timer_operations`: Controls timer hardware operations by setting up registers with specific values, managing state flags through conditional branches, and coordinating with other timer-related routines.
+- `configure_hardware_timers_2`: Decrements a counter and performs conditional operations based on its value.
 - `configure_hardware_timers`: Sets up timer hardware registers with predefined values, writes control bytes to specific memory locations, and performs conditional updates to timer configuration based on bit tests.
 - `frag_lsr_move_subq_eor_dbra_and_rts`: Short code fragment that shifts d1 right by 2, then copies the memory at a0 (advancing a0) to d0, then subtracts 2 from d1, then copies the memory at a0 (advancing a0) to d2, then exclusive-ors d2 into d0, then loops back while counting down d1, then masks d0 with d5, then returns.
 - `frag_move_and_add_or_rts`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then copies the memory at a0 (advancing a0) to d1, then masks d0 with d5, then masks d1 with d5, then adds d0 to d0, then merges d1 into d0, then returns.

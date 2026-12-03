@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 15672 |
-| code | 4702 |
-| data | 662522 |
+| code | 4744 |
+| data | 662480 |
 | unused | 220160 |
 
 ## Code units
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Dragon Breed (1989)(Activision)[cr SKR][t SKR].adf boot-block load | 1 | 514 | 25 |
 | logged disk load from Dragon Breed (1989)(Activision)[cr SKR][t SKR].adf boot-block load | 1 | 74 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 97 | 5 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 108 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 383 | 3 |
 
 ## Cases handled

@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901184 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 40 of 40 named (0 author symbols), 40 of 40 described (8 by rule, 27 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1313 of 1313 (100.00%) |
+| Bytes classified (901120 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 0 raw-word lines |
+| Functions named and described | pass, 39 of 39 named (0 author symbols), 39 of 39 described (7 by rule, 27 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1389 of 1389 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2342 of 2342 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2341 of 2341 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 346648 |
-| code | 9036 |
-| data | 49484 |
+| code | 9034 |
+| data | 49422 |
 | padding | 912 |
 | unused | 495104 |
 
@@ -29,12 +29,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Moving (19xx)(H. Mueller).adf:Moving | 2 | 2331 | 38 |
 | Moving (19xx)(H. Mueller).adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 
 ## Cases handled
 
-- 10 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 7 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - moving (19xx)(h. mueller)/Moving (19xx)(H. Mueller).adf: blocks 212-212 (bytes 108544-109056) outside the filesystem hold data, not code (opcode density 0.004, entropy 0.81)
 - moving (19xx)(h. mueller)/Moving (19xx)(H. Mueller).adf: blocks 215-215 (bytes 110080-110592) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.73)
 - moving (19xx)(h. mueller)/Moving (19xx)(H. Mueller).adf: blocks 217-217 (bytes 111104-111616) outside the filesystem hold data, not code (opcode density 0.004, entropy 0.54)
@@ -97,7 +95,3 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Moving (19xx)(H. Mueller).adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.

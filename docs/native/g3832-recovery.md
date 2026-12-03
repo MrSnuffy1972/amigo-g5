@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1343822 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 270 of 270 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 184 of 184 named (0 author symbols), 184 of 184 described (104 by rule, 78 by the local model) |
+| Functions named and described | pass, 183 of 183 named (0 author symbols), 183 of 183 described (103 by rule, 78 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1663 of 1663 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2597 of 2597 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2790 of 2790 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 219403 |
-| code | 9596 |
-| data | 1099371 |
+| asset | 218921 |
+| code | 10294 |
+| data | 1099155 |
 | padding | 1628 |
 | unused | 13824 |
 
@@ -32,9 +32,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 | 1 | 8 | 3 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 196 | 20 |
+| logged disk load from Disk.1 | 1 | 231 | 20 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 149 | 13 |
+| logged disk load from Disk.1 | 1 | 307 | 12 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
@@ -403,7 +403,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_tst_bne_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then returns.
 - `update_audio_parameters`: Updates audio channel parameters based on global state values and modifies timer counters, then returns.
 - `frag_addq_move_subq_bne_movea_clr_jmp`: Short code fragment that adds 1 to the memory at an offset from a0, then copies the memory at an offset from a0 to the memory at an offset from a0, then subtracts 1 from the memory at an offset from a0, then branches if the last result was not zero, then copies the memory at an offset from a0 to a1, then clears d0, then copies the memory at a1 (advancing a1) to d0, then jumps to another point in the code.
-- `frag_btst_beq_tst_bmi_subq_bra`: Short code fragment that tests bit 1 of the memory at an offset from a0, then branches if the last result was zero, then tests the memory at an offset from a0, then branches if the last result was negative, then subtracts 2 from the memory at an offset from a0, then jumps to another point in the code.
 - `decrement_and_branch`: Decrements an 8-bit value at offset 56 of a structure and branches if not zero.
 - `update_position_and_clamp`: Reads a word value from offset 42 of a structure, adds it to a word at offset 46, stores the result at offset 50, then reads another word from offset 42 and subtracts a word from offset 18 of another structure, storing the final result at offset 50.
 - `clamp_and_update_position`: Clamps a word value to 64 or less, stores it at an offset, adds a long value from another location to a position field, and decrements a counter at a specific offset.

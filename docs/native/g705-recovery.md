@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 888 of 888 named (0 author symbols), 888 of 888 described (435 by rule, 61 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 9817 of 9817 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 23553 of 23553 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 23605 of 23605 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 30951 |
-| code | 82636 |
-| data | 680621 |
+| code | 82634 |
+| data | 680623 |
 | padding | 10 |
 | unused | 208384 |
 
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12532 | 476 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12531 | 476 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 2 |
@@ -453,7 +453,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `process_data_block`: Processes a data block by calculating a value from input registers and storing it at a specific offset in memory, then performs conditional operations based on the calculated value before dispatching to another routine.
+- `update_and_dispatch`: Updates a counter and performs a conditional dispatch based on data validation, then transfers control to another routine.
 - `frag_bra_53`: Short code fragment that jumps to another point in the code.
 - `frag_subq_ble_addq_dbra_bra_move_cmp_bg`: Short code fragment that subtracts 2 from the memory at an offset from a4, then branches if the comparison was less or equal, then adds 4 to a3, then loops back while counting down d2, then jumps to another point in the code, then copies a location in the code to d7, then compares d7 with the memory at a3, then branches if the comparison was greater or equal, then jumps to another point in the code.
 - `frag_bra_54`: Short code fragment that jumps to another point in the code.

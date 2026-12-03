@@ -11,7 +11,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 642 of 642 named (0 author symbols), 642 of 642 described (387 by rule, 168 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 96 of 96 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2289 of 2289 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 8699 of 8699 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -54,7 +54,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `configure_dma_hardware` (Smash TV (1991)(Ocean)[cr FLT][t +4 Legend].adf boot-block load +an address to an address (335872 bytes)): Checks a byte at offset 1956, and if non-negative, clears a DMA control register, writes specific bytes to a hardware port, and sets several hardware registers including DMA and disk length registers. Kind: disk hardware/sync check. Pass path: the execution continues to the subsequent instructions (bsr.w an address, etc.) after the routine returns.
 - `modify_memory_with_xor` (Smash TV (1991)(Ocean)[cr FLT][t +4 Legend].adf boot-block load +an address to an address (335872 bytes)): Calls another routine, then performs two separate XOR operations on a byte from a memory location using constants and stores the results back to that same location. Kind: xor-based decryption/obfuscation loader. Pass path: bra.b an address.
 - `modify_memory_via_xor_and_pointer` (Smash TV (1991)(Ocean)[cr FLT][t +4 Legend].adf boot-block load +an address to an address (335872 bytes)): Calls another routine, performs two XOR operations on a byte read from a memory location using different constants, and writes the results to a memory location pointed to by a value in a register. Kind: disk hardware/track check. Pass path: bra.b an address.
-- `manage_hardware_and_data_tables` (Smash TV (1991)(Ocean)[cr FLT][t +4 Legend].adf boot-block load +an address to an address (335872 bytes)): Writes values to memory and hardware registers, calls several routines, and enters a nested loop that iterates through a table to perform bitwise operations and memory transfers using d1, d2, and d3. Kind: disk hardware/track validation. Pass path: bpl.b an address.
+- `manage_hardware_and_data_tables` (Smash TV (1991)(Ocean)[cr FLT][t +4 Legend].adf boot-block load +an address to an address (335872 bytes)): Writes values to memory and hardware registers, calls several routines, and enters a nested loop that iterates through a table to perform bitwise operations and memory transfers using d1, d2, and d3. Kind: disk hardware/timing check. Pass path: the loop continues to the data processing/loading stage after the hardware/timing validation succeeds.
 
 ## Functions
 

@@ -5,12 +5,13 @@
 ### Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 01 of 11).adf:monkey2
 (continued)
 
+- `frag_movem_movea_move_bra_7`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then copies the memory at an offset from a7 to d6, then jumps to another point in the code.
+- `update_linked_list_values`: Loops through a linked list and, if a byte at offset 21 matches a register value, calls another routine to update a byte at offset 32 and calculates a new 16-bit value at offset 38 using a byte at offset 36 and the result of the call.
+- `update_list_values`: Iterates through a linked list and, if a byte at offset 21 matches a register value, updates a byte at offset 31 with a function call result, updates a byte at offset 32 with that result, calculates a new 16-bit value at offset 38 by adding a 16-bit value from offset 36 to the result, and calls another routine with a pointer from offset 12.
+- `frag_movem_movea_move_bra_8`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then copies the memory at an offset from a7 to d6, then jumps to another point in the code.
 - `frag_movem_movea_move_bra_9`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then copies the memory at an offset from a7 to d6, then jumps to another point in the code.
-- `propagate_byte_to_linked_list`: Walks a singly linked list via a pointer in a register.
 - `frag_movem_movea_move_bra_10`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then copies the memory at an offset from a7 to d6, then jumps to another point in the code.
-- `walk_linked_list_and_call`: Walks a singly linked list via a pointer in a register and calls another routine if a byte at offset 21 matches a register value and a byte at offset 34 is zero.
 - `frag_movem_movea_move_bra_11`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then copies the memory at an offset from a7 to d6, then jumps to another point in the code.
-- `iterate_linked_list_update_short_values`: Loops through a linked list and, if a byte at offset 21 matches a register value, calls another routine, stores the result shifted right by 6 as a short at offset 36, calculates a second short at offset 38, and calls another routine with the next node.
 - `frag_movem_movea_move_bra_12`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then copies the memory at an offset from a7 to d6, then jumps to another point in the code.
 - `fetch_byte_from_list`: Searches a linked list for a matching byte and returns a byte from one of several possible offsets within the matching structure.
 - `frag_moveq_move_bra`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a3 to d0, then jumps to another point in the code.
@@ -32,24 +33,17 @@
 - `frag_jsr_rts_7`: Short code fragment that calls another routine, then returns.
 - `set_linked_object`: Obtains a pointer from another routine and, if non-zero, stores the input pointer and a field from it into the structure, links the structure back to the input, updates a back-link if present, and then calls another routine with the input, the structure and a byte parameter.
 - `frag_movem_movea_move_bra_13`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then jumps to another point in the code.
-- `iterate_linked_list_calling_routine`: Walks a singly linked list via a pointer in a register.
 - `traverse_linked_list_recursively_2_2`: Reads a pointer from offset 12 of a structure and, while that pointer is non-zero, calls another routine with that value as an argument; otherwise it returns.
 - `frag_movem_movea_move_bra_14`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then jumps to another point in the code.
-- `set_flag_on_matching_byte`: Walks a linked list via a pointer stored in each node.
 - `frag_move_movea_bra_3`: Short code fragment that copies a3 to the stack, then copies the memory at an offset from a7 to a3, then jumps to another point in the code.
-- `traverse_linked_list_3`: The routine walks a singly linked list via a pointer stored in a register.
 - `empty_stub_17`: Empty routine: returns to the caller immediately without doing anything.
 - `store_byte_and_clear_flag`: The routine stores a byte from a parameter into an offset of a structure pointed to by a second parameter and clears a byte at another offset of the same structure.
 - `empty_c_function_17`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `iterate_linked_list_and_call_3`: The routine walks a linked list via a pointer in each node and calls another routine with a value derived from the second argument for each node.
 - `frag_movem_movea_move_bra_15`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then jumps to another point in the code.
-- `traverse_linked_list_4`: The routine walks a singly linked list whose head pointer is in a register.
 - `empty_c_function_18`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `frag_movem_movea_move_bra_16`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then jumps to another point in the code.
-- `traverse_linked_list_and_call`: The routine walks a singly linked list via a pointer stored in a global variable.
 - `traverse_and_update_linked_list_4_2`: The routine links a new stack frame, saves registers to the stack, loads a byte from an offset of the stack into a register, subtracts a register from itself, stores the result at a negative offset of the stack, clears a register, and then branches to another routine.
-- `update_indexed_pointer`: Increments a global variable and wraps it at four, then uses it to index into a table to check a byte value against a local variable and update a pointer in a structure if a condition is met.
-- `traverse_and_update_linked_list_4`: Iterates through a table of four pointers using a wrapping global index to find a structure where a byte at offset 24 is greater than a stored byte, updates that stored byte, and links the structure into a list by writing its pointer to an offset 22 in another structure; it then calls reset_slot_state recursively if a non-zero pointer is found.
 - `reset_slot_state`: The routine calls another routine, then reads two values from a pointer argument and conditionally writes one into an offset of the other, updates a linked list by writing one pointer into the other’s next field, clears the head pointer, and returns the first value.
 - `initialize_palette_entry`: Writes a fixed header and several bytes copied from a source byte array into a 22-byte structure, computes a derived 16-bit value from the first byte of the source, and then calls another routine with the filled structure.
 - `calculate_complex_structure_values`: The routine performs several calculations including table lookups, signed arithmetic, and division to store a quotient, a remainder, and a sign flag into a structure.
@@ -77,26 +71,13 @@
 - `reset_game_state_table`: The routine increments a global counter and then iterates over a table of structures starting at a global variable.
 - `write_dma_control_table`: The routine writes four 16-bit values taken from a global table into the Amiga custom chip DMA control register, calling another routine before each write.
 - `setup_hardware_registers`: Sets a link address, saves registers to the stack, clears d5 and d7, loads the value a fixed address into a3, and branches to another routine.
-- `process_sprite_animation_frames`: Iterates through a list of data structures to update sprite position and frame indices based on incremental offsets.
-- `update_scrolling_and_process_sprites`: Updates scrolling offsets and sprite positions by adding values from a table to a structure, then iterates through a list of objects to decrement counters, update hardware registers, and call reset_animation_state when counters reach zero.
-- `process_dma_and_animation`: This routine loops through a table, decrements a 16-bit value at an offset of a pointer, and if that value reaches 2, it writes a value with bit 15 set to the DMACON register and calls another routine with a shifted value or a constant; if the value reaches 0, it copies a 32-bit value and a 16-bit value from a table into a structure, then increments the pointer by 42 and repeats the loop.
-- `process_complex_state_updates`: Performs nested loops to update hardware registers and memory locations based on values found in a table structure.
-- `process_animation_frame_counters`: Decrements a 16-bit value at an offset within a structure pointed to by a table entry and calls reset_animation_state when the value reaches two.
 - `update_object_animation_state_2`: Validates a parameter against a range and a table, updates a global structure with the value, and then performs a search through a table of sub-structures to find an index where a value falls between two 16-bit bounds.
-- `update_range_value`: Compares a 16-bit value from the stack against a range defined by two 16-bit words in a structure pointed to by a3; if the value is within range, it stores a 16-bit value from a memory location at offset -16 of a5 into a new location calculated by adding d4 to zero.
-- `update_object_animation_state`: Increments a counter in a structure and loops until it falls within a range defined by two 16-bit values in a table.
-- `execute_conditional_initialization`: Checks two values within a structure and calls two different pairs of initialization routines depending on those values.
-- `call_two_initialization_routines`: Calls two other routines sequentially and returns.
 - `reset_animation_state_2`: The routine clears a flag in a per-slot table and, if a condition is met, copies a value and a word from the table into a global structure, updates several fields in the table including a pointer to a global variable, and then conditionally calls another routine with a constant argument based on a value read through an indirection involving the global variable.
 - `lookup_and_store_value`: When a parameter field is less than four, it computes an address using a global variable and a table lookup, calls another routine with the computed arguments, and stores the returned word into a hardware register area indexed by the first parameter.
 - `set_sprite_frame_and_palette`: The routine stores half of a value into a short in a global table indexed by a small index, and then writes a byte taken from a global variable table using an offset derived from another short in the same table and the halved value into a hardware register.
 - `initialize_table_entry_2`: Writes a pointer to a global variable into a structure pointed to by a register and stores two 16-bit values into a fixed offset, then calls another routine.
-- `initialize_table_entry`: The routine writes a pointer to a global variable into a structure pointed to by a register, then stores two 16-bit values into fixed offsets of that structure.
 - `no_name_in_the_executable`: No further detail can be given from the listed facts.
 - `prepare_loop_parameters`: The routine saves registers to the stack, loads two values from the stack, performs a logical shift right on the first and a logical shift left on the second, stores the shifted first value on the stack, and branches to another routine.
-- `clamp_fixed_point_value`: Performs arithmetic operations involving loops to bound a value, then applies clamping logic to ensure the result stays within a specific range.
-- `compute_clamped_fixed_point`: Calculates a 32-bit fixed-point product and clamps the result by repeatedly doubling a value until it reaches a threshold or is capped.
-- `clamp_shifted_value`: The routine takes an uninitialized value, repeatedly doubles it while it stays negative and below a threshold, then caps the result at the maximum signed 16-bit value and returns it.
 - `reset_animation_state`: Clears a flag in a per-object state block and, when a parameter indicates a reset, writes a byte from a global table into a hardware register and initializes several short fields.
 - `store_three_parameters`: The routine copies the first two arguments into two global variables and copies a field from the third argument structure into a third global variable.
 - `return_constant_value`: Returns the constant 54 in the result register without reading or writing any memory or registers, and calls nothing.
@@ -195,3 +176,7 @@
 ### Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 01 of 11).adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `function_epilogue_42`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.

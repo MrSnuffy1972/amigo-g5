@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (9912320 top-level bytes in 47 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 1929 of 1929 named (0 author symbols), 1929 of 1929 described (676 by rule, 39 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 13330 of 13330 (100.00%) |
+| Bytes classified (9912384 top-level bytes in 48 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 19 of 19 units identical (bytes and relocations), 1 raw-word lines |
+| Functions named and described | pass, 1907 of 1907 named (0 author symbols), 1907 of 1907 described (732 by rule, 63 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 13465 of 13465 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 5925539 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 46880 of 46880 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 48745 of 48745 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1445888 |
-| code | 141938 |
-| data | 7875950 |
-| padding | 8736 |
+| code | 147134 |
+| data | 7870768 |
+| padding | 8786 |
 | unused | 439808 |
 
 ## Code units
@@ -33,8 +33,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | endcli | 2 | 182 | 3 |
 | echo | 2 | 241 | 10 |
 | iconx | 12 | 806 | 37 |
-| Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 01 of 11).adf:monkey2 | 30 | 44875 | 1859 |
+| Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 01 of 11).adf:monkey2 | 30 | 46738 | 1836 |
 | Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 01 of 11).adf:bootblock | 1 | 18 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 01 of 11).adf:monkey2.000 (raw code file, load address unknown) | 1 | 0 | 0 |
 | Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 01 of 11).adf:monkey2.001 (raw code file, load address unknown) | 1 | 0 | 0 |
 | Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 02 of 11).adf:monkey2.002 (raw code file, load address unknown) | 1 | 0 | 0 |
@@ -51,6 +52,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 03 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 03 of 11).adf: file monkey2.003 (header 668735 bytes, blocks hold 473360): its blocks are judged as raw blocks outside the filesystem
 - monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 08 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 08 of 11).adf: file monkey2.008 (header 647508 bytes, blocks hold 337208): its blocks are judged as raw blocks outside the filesystem
 - monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 09 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 09 of 11).adf:monkey2.009: high-entropy data file (7.62 bits/byte), classified as packed data
+- runtime segment an address (play-rs-m1500-unpk00): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 01 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 01 of 11).adf:monkey2.000: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 01 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 01 of 11).adf:monkey2.001: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 02 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 02 of 11).adf:monkey2.002: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
@@ -344,6 +346,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_conditional_handler`: Saves d7 to the stack, calls another routine, and if the result is not zero, calls a third routine before branching.
 - `frag_jsr_move_rts_2`: Short code fragment that calls another routine, then copies the top of the stack to d7, then returns.
 - `process_input_byte`: Stores a byte from a register into a global variable at offset 26386 of a structure in a4, then performs a switch based on the lower 5 bits of that byte to update various offsets in the same structure or call other routines.
+- `frag_move_clr_jsr_addq_bra`: Short code fragment that copies 1 to the memory at an offset from a4, then clears the stack, then calls copy_stream_data, then adds 2 to a7, then jumps to another point in the code.
 - `frag_clr_jsr_addq_bra`: Short code fragment that clears the memory at an offset from a4, then clears the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
 - `increment_and_store_values`: Increments a byte at offset 26497 of the structure in a4, calls another routine if the new value is greater than 1, and then stores the bytes from offsets 26497 and 26496 into 16-bit words at offsets 16654 and 16656 of the structure in a4.
 - `decrement_and_sync`: Decrements a byte and then copies that byte and another value into two word-sized locations.
@@ -379,6 +382,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_conditional_coordinates`: Fetches three values via sequential calls, then if the third value is zero, stores a word at an offset in a4; if the third value is one, stores a word and a byte at specific offsets in a4; finally, it writes a constant to a global word.
 - `store_coordinates_conditionally`: If a condition is met, stores two words into a table and sets a global word to one.
 - `dispatch_command_table`: Fetches a byte and stores it in a global variable, then calls another routine to get a word.
+- `frag_moveq_move_jsr_addq_bra_2`: Short code fragment that loads 127 into d0, then copies d0 to the stack, then copies d7 to the stack, then loads 4 into d1, then copies d1 to the stack, then calls frag_clr_jsr_addq_move_rts_2, then adds 6 to a7, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_bra_3`: Short code fragment that loads 127 into d0, then copies d0 to the stack, then copies d7 to the stack, then loads 2 into d1, then copies d1 to the stack, then calls frag_clr_jsr_addq_move_rts_2, then adds 6 to a7, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_bra_4`: Short code fragment that loads 127 into d0, then copies d0 to the stack, then copies d7 to the stack, then loads 3 into d1, then copies d1 to the stack, then calls frag_clr_jsr_addq_move_rts_2, then adds 6 to a7, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_bra_5`: Short code fragment that loads 127 into d0, then copies d0 to the stack, then copies d7 to the stack, then loads 1 into d1, then copies d1 to the stack, then calls frag_clr_jsr_addq_move_rts_2, then adds 6 to a7, then jumps to another point in the code.
+- `frag_move_jsr_addq_bra_3`: Short code fragment that copies d7 to the stack, then calls concatenate_string_segments_2, then adds 2 to a7, then jumps to another point in the code.
 - `process_event_and_return`: Calls a routine to process event data and then returns.
 - `execute_sequential_calls`: Pushes d7 to the stack, calls two different routines with 2 in d0, cleans up the stack, and then branches to another location.
 - `execute_sequential_calls_variant`: Pushes d7 to the stack, calls two different routines with 3 in d0, cleans up the stack, and then branches to another location.
@@ -404,6 +412,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_modified_word`: Calls a routine with the constant 128, calls another routine with that result, and then calls a third routine with the result of the second minus one bitwise-ORed with 32768.
 - `frag_jsr_unlk_rts`: Short code fragment that calls another routine (2 times in a row), then removes the stack frame held in a5, then returns.
 - `deserialize_object_property_stream`: Reads a stream of command bytes and populates a structure in a table by executing specific logic for each command, such as setting boolean flags, storing integer values, or copying string segments.
+- `frag_clr_move_jsr_addq_tst_bne_moveq_br`: Short code fragment that clears the stack, then copies d7 to the stack, then calls frag_jmp_17, then adds 4 to a7, then copies d0 to d6, then tests d6, then branches if the last result was not zero, then loads 1 into d6, then jumps to another point in the code.
+- `initialize_object_property`: Initializes object property data by setting various flags and counters based on a property value, then updates a global structure with the initialized values.
+- `frag_move_jsr_addq_bra_4`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls frag_jmp_18, then adds 2 to a7, then copies d0 to the memory at an offset from a3, then jumps to another point in the code.
+- `frag_move_bra_25`: Short code fragment that copies 1 to the memory at an offset from a3, then jumps to another point in the code.
 - `fetch_and_store_byte_offset_17`: Pushes a word onto the stack, calls another routine, and then stores the resulting byte from d0 into offset 17 of the structure in a3 before branching to another location.
 - `fetch_and_store_byte_offset_18`: Pushes a word onto the stack, calls another routine, and then stores the resulting byte from d0 into offset 18 of the structure in a3 before branching to another location.
 - `store_word_value_to_offset_20`: Pushes the constant 128 as a word onto the stack and calls a subroutine that returns a value in d0, then pops the argument and stores the low byte of d0 at offset 20 of the structure in a3.
@@ -417,6 +429,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_script_state`: Clears specific flags and resets script-related variables in a data structure, then performs a conditional traversal and list clearing operation based on a word-sized condition flag.
 - `dispatch_script_opcode_byte`: Reads the next opcode byte from a global script buffer and dispatches on its low five bits through a case table, updating a record pointed to by a3 and a global variable depending on the opcode.
 - `dispatch_script_opcode_table`: Reads one opcode byte from a global script buffer and dispatches on its low five bits through a switch with about twenty cases.
+- `load_object_property`: Loads object property data from a stream into a structure, updating various flags and counters based on the property value.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 - `dispatch_control_logic`: Calls another routine, stores the result in a global variable at an offset, and then executes different code paths based on the lower 5 bits of that result.
 - `push_and_call_routines`: Pushes the value 32768 and a constant 7 onto the stack, calls two different routines, and then restores the stack pointer before branching.
@@ -433,7 +446,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `iterate_table_with_callback`: Iterates a number of times determined by a counter and a limit, reading a word from a table and calling another routine with that value; if the call returns non-zero, it calls a second routine.
 - `parse_script_bytecode`: Reads a byte from a stream, stores it in a global structure, and executes a switch-case logic based on the lower five bits of that byte.
 - `dispatch_via_table`: Reads a byte from offset 26162 of a structure in a4, masks it, and if the resulting value is between 1 and 22, uses it to fetch an address from a table and jumps to it.
-- `store_and_check_byte`: Calls another routine, stores the result in a global variable at offset 24786 of a structure in a4, and if the result is not negative 255, continues; otherwise it restores registers, unlinks a5, and returns.
+- `frag_move_jsr_addq_moveq_lea_bra`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls frag_jmp_18, then adds 2 to a7, then loads 0 into d1, then copies d7 to d1, then loads the address of the memory at an offset from a4 into a0, then copies d0 to an indexed entry from a0, then jumps to another point in the code.
+- `frag_moveq_move_lea_clr_bra`: Short code fragment that loads 0 into d0, then copies d7 to d0, then loads the address of the memory at an offset from a4 into a0, then clears an indexed entry from a0, then jumps to another point in the code.
+- `update_object_flags`: Updates object flags in two tables based on a lookup table value, and conditionally calls another routine with parameters derived from object data.
+- `set_object_flag_and_update`: Sets a flag in a table at offset 19942 relative to a4, clears another flag in a table at offset 19955 relative to a4, and if a condition based on values in tables at offsets 19199 and 10816 relative to a4 is met, calls another routine with parameters from tables at offsets 19252 and 19226 relative to a4.
+- `frag_move_jsr_addq_bra_5`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls frag_jmp_18, then copies d0 to the stack, then copies d7 to the stack, then calls frag_jmp_64, then calls initialize_data_structure_2, then adds 6 to a7, then jumps to another point in the code.
+- `frag_move_jsr_addq_moveq_add_lea_bra`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls frag_jmp_18, then adds 2 to a7, then loads 0 into d1, then copies d7 to d1, then adds d1 to d1, then loads the address of the memory at an offset from a4 into a0, then copies d0 to an indexed entry from a0, then jumps to another point in the code.
+- `update_target_coordinates_via_script`: Fetches two conditional values from a data stream and calls frag_jmp_122 using the second value and a value stored in a stack-allocated buffer.
+- `frag_move_jsr_addq_moveq_lea_bra_2`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls frag_jmp_18, then adds 2 to a7, then loads 0 into d1, then copies d7 to d1, then loads the address of the memory at an offset from a4 into a0, then copies d0 to an indexed entry from a0, then jumps to another point in the code.
+- `update_object_flags_2`: Writes specific byte values to multiple global arrays indexed by a word register, then branches to a dispatch routine.
+- `frag_move_jsr_addq_moveq_lea_bra_3`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls frag_jmp_18, then adds 2 to a7, then loads 0 into d1, then copies d7 to d1, then loads the address of the memory at an offset from a4 into a0, then copies d0 to an indexed entry from a0, then jumps to another point in the code.
+- `frag_move_jsr_addq_moveq_lea_bra_4`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls frag_jmp_18, then adds 2 to a7, then loads 0 into d1, then copies d7 to d1, then loads the address of the memory at an offset from a4 into a0, then copies d0 to an indexed entry from a0, then jumps to another point in the code.
+- `frag_move_jsr_addq_moveq_lea_bra_5`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls frag_jmp_18, then adds 2 to a7, then loads 0 into d1, then copies d7 to d1, then loads the address of the memory at an offset from a4 into a0, then copies d0 to an indexed entry from a0, then jumps to another point in the code.
+- `frag_move_jsr_addq_moveq_lea_bra_6`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls frag_jmp_18, then adds 2 to a7, then loads 0 into d1, then copies d7 to d1, then loads the address of the memory at an offset from a4 into a0, then copies d0 to an indexed entry from a0, then jumps to another point in the code.
+- `clear_object_flag`: Clears a byte in a table at offset 19981 relative to a4 using the value in d7 as index, then stores the result of another routine into a table at offset 19968 relative to a4 using the same index.
+- `update_object_data_2`: Writes values from a global table to object attributes at two specific offsets, then continues processing object data.
+- `load_object_data`: Loads object data values from a table into a two-dimensional array, then processes script bytecode through a dispatch routine.
+- `frag_clr_move_jsr_addq_bra`: Short code fragment that clears the stack, then copies d7 to the stack, then calls reset_object_attributes, then adds 4 to a7, then jumps to another point in the code.
+- `update_object_flags_3`: Writes a word value from a register to a table at an offset calculated from another register, then writes constant bytes to three other tables using the same offset.
+- `update_object_flags_4`: Writes a byte value from a global variable to three different offsets in tables, using an index from another global variable to determine the position in each table.
+- `frag_clr_move_moveq_jsr_addq_bra`: Short code fragment that clears the stack, then copies d7 to the stack, then loads 9 into d0, then copies d0 to the stack, then calls copy_data_stream, then adds 8 to a7, then jumps to another point in the code.
+- `update_object_flags_5`: Writes specific byte values to multiple global arrays indexed by a word register, updating object state flags based on the index in the register.
+- `update_script_object_attribute`: Fetches two conditional values and calls frag_jmp_96, then stores a byte into a table at an offset calculated from a base address, a scaled index, and a constant, and finally sets a byte to one at a specific offset in a structure.
+- `frag_moveq_bra_3`: Short code fragment that loads 0 into d6, then jumps to another point in the code.
+- `initialize_object_table`: Initializes a table of object data by setting specific entries to negative one, then processes script bytecode through a dispatch routine.
+- `update_object_data`: Updates object data in a two-dimensional array using values from a table, then processes script bytecode through a dispatch routine.
 - `initialize_call_state_2`: The routine calls another routine to clear state, loads a constant into a register, obtains a value from another routine, combines it with the constant via another routine, passes the combined result with the earlier value to another routine, and finally calls another routine with no arguments.
 - `initialize_call_state_3`: The routine calls another routine to clear state, loads a constant into a register, obtains a value from another routine, combines it with the constant via another routine, passes the combined result with the earlier value to another routine, and finally calls another routine with no arguments.
 - `push_and_branch_indirect`: Saves registers d6 and d7 to the stack, pushes a word to the stack, calls another routine, adds two to the stack pointer, moves the result from d0 to d7, and branches to another routine.
@@ -522,6 +559,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_rts`: Short code fragment that copies the memory at an offset from a4 to d0, then returns.
 - `check_table_bounds_and_status`: Checks if an index is within a specific range and compares a value against a table entry to return a combined status word.
 - `check_flag_by_index`: Calls another routine with a derived argument and a field from its parameter, then switches on a field of the parameter to either call another routine or check a flag table.
+- `frag_move_bsr_addq_bra_3`: Short code fragment that copies d6 to the stack, then calls check_table_value, then adds 2 to a7, then jumps to another point in the code.
 - `frag_move_bsr_addq_bra`: Short code fragment that copies d6 to the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
 - `frag_move_bsr_addq_bra_2`: Short code fragment that copies d6 to the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
 - `frag_move_jsr_addq_bra_2`: Short code fragment that copies d6 to the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
@@ -741,6 +779,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_and_return_argument`: It forwards the value it received to another routine and then returns without modifying anything.
 - `format_numeric_string`: Converts a signed integer into a string of characters and stores them in a buffer.
 - `parse_script_control_tokens_2`: Parses a source string to populate a buffer, handling special control characters and multi-byte sequences.
+- `parse_text_stream`: Processes a text stream by traversing linked data nodes, handling special characters and formatting numeric values, while building a parsed output string.
+- `parse_text_stream_2`: Processes a text stream by traversing linked data nodes, extracting characters, handling special control codes, and writing parsed output to a destination buffer.
+- `parse_text_stream_3`: Processes a text stream by traversing linked data nodes and handling special characters, storing parsed results into a global buffer while managing control flow based on character codes.
 - `parse_script_token_stream`: Iterates through a data structure to extract characters and tokens into a string buffer.
 - `parse_tokenized_data_stream`: Recursively traverses a linked data structure to extract and store bytes into a destination buffer.
 - `call_subroutine_with_argument`: Pushes a word from the stack onto the stack, calls another routine, and if the return value in d0 is non-zero, sets d5 to one and branches; otherwise it sets d0 to zero and branches.
@@ -824,6 +865,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_jmp_147`: Short code fragment that jumps to another point in the code.
 - `interpolate_byte_values`: Calculates and stores a sequence of clamped byte values into a memory buffer based on a linear interpolation.
 - `calculate_bounding_box_offsets`: Recursively traverses a linked data structure to sum dimensions and calculate coordinate offsets.
+- `frag_jsr_bra`: Short code fragment that calls frag_jmp_148, then jumps to another point in the code.
+- `frag_jsr_bra_2`: Short code fragment that calls frag_jmp_153, then jumps to another point in the code.
+- `frag_jsr_bra_3`: Short code fragment that calls frag_jmp_150, then jumps to another point in the code.
+- `frag_jsr_bra_4`: Short code fragment that calls frag_jmp_149, then jumps to another point in the code.
+- `frag_jsr_bra_5`: Short code fragment that calls frag_jmp_152, then jumps to another point in the code.
+- `frag_jsr_moveq_movem_unlk_rts`: Short code fragment that calls another routine, then loads 2 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
 - `frag_jmp_148`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_149`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_150`: Short code fragment that jumps to another point in the code.
@@ -884,6 +931,27 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_c_string`: Copies a null-terminated byte string from a source pointer to a destination pointer, advancing both pointers until the terminating zero byte is written.
 - `process_script_data`: Parses data tokens, copies strings, and performs calculations based on values retrieved from a table.
 - `populate_ui_state_structure`: Retrieves a sequence of bytes and words from various routines to populate a large structure, then conditionally overwrites specific byte values within that structure based on the result of a subroutine call.
+- `frag_clr_bsr_move_bra`: Short code fragment that clears the memory at an offset from a4, then calls dispatch_script_state_logic, then copies 1 to the memory at an offset from a4, then calls initialize_ui_element_state, then calls populate_ui_state_structure, then jumps to another point in the code.
+- `update_timer_value`: Reads a timer value from a global structure, performs arithmetic operations on it including division, and stores the result back to the same location.
+- `frag_moveq_move_clr_bsr_bra`: Short code fragment that loads 0 into d0, then copies d0 to the memory at an offset from a4, then clears the memory at an offset from a4, then calls populate_ui_state_structure, then calls another routine, then jumps to another point in the code.
+- `update_cursor_position`: Updates a cursor position value based on screen coordinates and a counter, clamping the result to a maximum value of 90 before storing it back.
+- `frag_move_clr_bsr_bra`: Short code fragment that copies 90 to the memory at an offset from a4, then clears the memory at an offset from a4, then calls populate_ui_state_structure, then calls another routine, then jumps to another point in the code.
+- `frag_clr_bsr_move_bra_2`: Short code fragment that clears the memory at an offset from a4, then calls dispatch_script_state_logic, then copies 2 to the memory at an offset from a4, then calls initialize_ui_element_state, then calls populate_ui_state_structure, then jumps to another point in the code.
+- `update_script_state_2`: Processes script data and updates state variables based on conditional checks, then calls table update routines and returns.
+- `frag_jsr_move_bsr_addq_bra`: Short code fragment that calls frag_move_jsr_rts, then copies the memory at an offset from a4 to the stack, then calls process_script_data, then adds 4 to a7, then jumps to another point in the code.
+- `frag_move_bsr_addq_jsr_bra`: Short code fragment that copies the memory at an offset from a4 to the stack, then calls execute_state_updates_3, then adds 4 to a7, then calls populate_ui_state_structure, then jumps to another point in the code.
+- `process_script_update`: Updates script state and manages resource buffers, then processes script data and executes state updates.
+- `frag_jsr_move_bsr_addq_bra_2`: Short code fragment that calls execute_state_updates_3, then copies the memory at an offset from a4 to the stack, then calls frag_move_jsr_rts, then calls populate_ui_state_structure, then adds 4 to a7, then jumps to another point in the code.
+- `frag_move_bra_26`: Short code fragment that copies 1 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_clr_bsr_bra`: Short code fragment that clears the memory at an offset from a4, then calls dispatch_script_state_logic, then calls initialize_ui_element_state, then jumps to another point in the code.
+- `frag_jsr_bra_6`: Short code fragment that calls populate_ui_state_structure, then jumps to another point in the code.
+- `process_nibble_and_sync_data`: Calls resolve_indirect_nibble_sequence, reset_queue_indices, and copy_data_table, then copies a byte from a global variable to two consecutive locations, clears a word at a global offset, stores a word from the stack into a global variable, and calls sync_short_values.
+- `frag_link_movem_moveq_move_jsr_addq_lea`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then loads 255 into d0, then copies d0 to the stack, then calls format_and_cache_numeric_string, then adds 2 to a7, then loads 1 into d7, then loads the address of the memory at an offset from a4 into a3, then jumps to another point in the code.
+- `resolve_and_store_path_2`: Stores a word value from a register into a global variable at a specific offset and then branches to another routine based on a condition.
+- `update_animation_loop`: Increments a frame counter and updates animation data in a global structure, looping up to ten times before returning.
+- `update_animation_frame`: Increments a frame counter and updates animation data in a global structure, looping up to ten times before returning.
+- `frag_move_moveq_bra_3`: Short code fragment that copies d7 to the stack, then loads 1 into d7, then jumps to another point in the code.
+- `loop_script_tree_updates`: Increments a value in d7 and calls recursively_process_script_tree in a loop until d7 reaches 10, then calls execute_state_updates_3.
 - `update_scripted_state`: Iterates through a list of structures in memory, performing comparisons and conditional branches to call another routine when specific criteria are met.
 - `initialize_ui_element_state`: Sets a range of memory values to 65535 using a loop and performs conditional calls to update_scripted_state using various parameters derived from a data structure based on the value at a specific offset.
 - `dispatch_script_state_logic`: Evaluates a state variable from a data structure to execute specific sequences of subroutine calls.
@@ -968,6 +1036,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_script_byte_stream`: Dereferences a pointer to get a value, then enters a loop that writes bytes from a sequence into a destination buffer.
 - `write_script_bytes`: Writes a byte from a register through a pointer into a table, and when the byte equals 255, it writes three more bytes obtained from other routines into successive table entries.
 - `dispatch_opcode_based_data_operations`: Reads a value and uses its lower five bits to select a branch in a switch table.
+- `clamp_and_store_coordinates`: Executes conditional logic twice with specific parameters, compares results against limits, clamps values to a maximum of 160, and stores the final clamped values into two global word locations.
+- `frag_pea_jsr_addq_bra`: Short code fragment that pushes the address of the memory at an offset from a4 onto the stack, then calls execute_callback_chain_indirect, then adds 4 to a7, then jumps to another point in the code.
 - `execute_animation_sequence`: Calls another routine, then calls another routine with the result of the first, then calls another routine with both results, and finally calls another routine.
 - `execute_conditional_sequence_3`: Fetches a byte from a global structure, executes conditional logic, stores a 16-bit value into two consecutive bytes, stores a triplet of bytes into a table at an index, and executes a callback pointer from a table while updating a global offset.
 - `handle_conditional_flag`: Checks a conditional flag and either executes a command parameter processing routine or stores the flag's low and high bytes into two consecutive global byte locations.
@@ -1198,7 +1268,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compare_function_results`: Checks if a table entry is non-zero and then compares the results of two consecutive calls to a function pointer.
 - `dispatch_conditional_callback`: Checks a value in a global structure to either call a function pointer at a specific offset or store a value into a different offset.
 - `call_offset_function`: Calls a function pointer located at a specific offset from a base address stored in a global structure.
+- `frag_move_movem_rts`: Short code fragment that copies d6 to the memory at an offset from a4, then restores saved registers from the stack, then returns.
 - `get_status_value`: Returns a value based on a status field, either by calling a function or returning a value from a table.
+- `frag_move_ext_asl_lea_moveq_movea_jsr_b`: Short code fragment that copies d7 to d0, then sign-extends d0, then shifts d0 left by 2, then loads the address of the memory at an offset from a4 into a0, then copies an indexed entry from a0 to d1, then loads 0 into d2, then copies d2 to d3, then copies the memory at an offset from a4 to a6, then calls another routine, then jumps to another point in the code.
+- `function_epilogue_37`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `read_disk_data`: Performs a disk read operation and traverses a linked list structure.
 - `write_disk_data`: Performs a disk write operation and traverses a linked list structure.
 - `check_write_status`: Calls a function to check a status and updates a global two-byte variable if the result is negative.
@@ -1212,6 +1285,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `combine_two_shorts_into_word`: The routine calls another routine twice, takes the two short results and packs them into a single word by placing the first result in the high byte and the second result in the low byte, then returns that combined value.
 - `combine_two_word_results_2`: Calls another routine twice and returns a 32-bit value formed by placing the first 16-bit result in the high word and the second 16-bit result in the low word.
 - `dispatch_status_function`: Calls another routine based on the value of a two-byte status field.
+- `frag_moveq_move_bsr_lea_bra`: Short code fragment that loads 0 into d0, then copies d7 to d0, then copies d0 to the stack, then copies a3 to the stack, then copies the memory at an offset from a4 to the stack, then calls read_disk_data, then loads the address of the memory at an offset from a7 into a7, then jumps to another point in the code.
+- `frag_moveq_move_bsr_lea_movem_rts`: Short code fragment that loads 0 into d0, then copies d7 to d0, then copies d0 to the stack, then copies a3 to the stack, then copies the memory at an offset from a4 to the stack, then calls write_disk_data, then loads the address of the memory at an offset from a7 into a7, then loads 0 into d0, then restores saved registers from the stack, then returns.
 - `frag_jmp_233`: Short code fragment that jumps to another point in the code.
 - `frag_lea_move_rts`: Short code fragment that loads the address of the memory at an offset from a4 into a0, then copies a0 to d0, then returns.
 - `execute_callback_function`: Traverses a linked list and executes a function pointer if it is not null.
@@ -1252,6 +1327,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decode_bitstream_to_buffer_4`: Decodes a packed bitstream from a source buffer into a destination buffer using a control byte and a lookup table.
 - `decode_bitstream_to_buffer_5`: Decodes a packed bitstream from a source pointer into a destination buffer using a bit buffer and variable shift amounts.
 - `decode_bitstream_data`: Decodes a variable-length bitstream by reading bytes and updating a counter, then uses a loop to copy data from a source to a destination via a pointer incremented by 320.
+- `fill_screen_buffer`: Writes a byte value from a register to memory locations spaced 320 bytes apart, covering a total of 144 memory writes to a buffer, with each write offset by 320 bytes from the previous one.
 - `process_variable_length_data`: Iterates through a data stream, decoding values based on bit patterns, and performs a series of memory shifts and calls to a routine at an address calculated from a value and a constant.
 - `decompress_bitstream_data_2`: Reads a bitstream from a source buffer and performs bitwise extraction to write bytes into a destination buffer.
 - `empty_stub_15`: Empty routine: returns to the caller immediately without doing anything.
@@ -1262,8 +1338,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_sprite_attribute_bytes`: Iterates over a number of entries taken from a global variable.
 - `copy_bytes_with_stride`: Copies bytes from a source pointer to a destination pointer, advancing the destination by a fixed stride for each byte copied.
 - `dispatch_indirect_calls`: Checks various bits of three parameters to determine an offset and then calls a routine at an address calculated from that offset.
+- `copy_bytes`: Copies 128 bytes from the source address in a0 to the destination address in a1, advancing both pointers by one byte per iteration.
 - `call_indirect_handler_2`: Checks if a register is non-zero and, if so, calls a routine at an address stored in a jump table.
-- `copy_memory_block_8`: Copies a large block of data from a source memory location to a destination memory location using a series of word and longword move operations.
+- `copy_data_pattern`: Copies data from one memory location to another in a specific pattern of byte, long word, and word sized moves.
 - `call_indirect_handler`: Checks if a register is non-zero and, if so, calls a routine at an address stored in an unrecovered location.
 - `frag_move`: Short code fragment that copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1) (4 times in a row).
 - `frag_adda_dbra_movem_rts`: Short code fragment that adds d5 to a0, then adds d5 to a1, then loops back while counting down d7, then restores saved registers from the stack, then returns.
@@ -1547,7 +1624,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decode_and_write_bytes`: Uses a global variable as a loop count and a base pointer to iterate through a data stream, performing bitwise shifts and masks to derive lookup indices.
 - `dispatch_by_index`: The routine extracts an index from the first argument and uses it to look up a function pointer in a table of globals.
 - `dispatch_by_index_limited`: Checks a global flag and an index to call a function pointer from a table.
-- `call_game_logic_from_table`: Checks if an index is within bounds and if a corresponding entry in a global table is non-zero, then calls a function pointer located at an offset within that entry's structure.
 - `initialize_script_handler`: Initializes a structure pointed to by the first parameter by reading a 32-bit value from offset 4, writing the constant 3 to offset 14, and storing a pointer to a global variable at offset 16.
 - `aggregate_callback_flags_2`: Iterates over a table of pointers, calling a callback stored at an offset from each entry and accumulating the returned flags using a bitwise OR.
 - `aggregate_callback_flags`: The routine iterates over a table of pointers, calling a callback stored at an offset from each entry when present and accumulating the returned flags with a bitwise OR into a register.
@@ -1573,7 +1649,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_pointer_at_offset_40`: Checks if a pointer returned by another routine is zero or if the longword at offset 40 of that pointer is zero; if either is true, it returns negative one, otherwise it calls the routine at that offset.
 - `function_epilogue_31`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `frag_movem_lea_bra`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a3, then jumps to another point in the code.
-- `iterate_function_table`: Executes a sequence of functions from a table until a null pointer is encountered, then increments a global variable by a fixed amount.
 - `find_first_nonzero`: Iterates through a memory range starting from a global variable to find and return the first non-zero value.
 - `read_two_fields_from_pointer`: The routine reads a 32-bit value from offset 8 and a 16-bit value from offset 12 of the structure pointed to by its argument, stores them in local temporaries, and returns zero.
 - `return_constant_7`: Returns the constant an address in d0 to the caller without any other effect.
@@ -1583,10 +1658,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_pointer_value`: The routine receives a pointer to a 32-bit value and returns the value stored at that address.
 - `return_pointer_value_2`: The routine receives a pointer to a 16-bit value and returns the value it finds at that address.
 - `clamp_short_value`: Compares two short values and ensures the second value is at least as large as the first.
-- `clamp_short_to_minimum`: The routine compares two short values in registers and replaces the second with the first if the first is smaller, then returns the resulting value.
 - `frag_movem_move_bra`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to d7, then copies the memory at an offset from a7 to d6, then copies the memory at an offset from a7 to d5, then jumps to another point in the code.
-- `frag_addi_cmp_blt_bra`: Short code fragment that adds 12 to d7, then compares d7 with d6, then branches if the comparison was less, then jumps to another point in the code.
-- `decrement_until_condition`: The routine initializes two short values from registers and repeatedly subtracts 12 from one of them while comparing it to the other.
 - `frag_movem_movea_move_bra`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to a2, then copies the memory at an offset from a7 to d7, then jumps to another point in the code.
 - `copy_bytes_from_pointer`: The routine copies bytes from one memory area to another using two pointers and a word counter.
 - `frag_movem_movea_move_bra_2`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to a2, then copies the memory at an offset from a7 to d7, then jumps to another point in the code.
@@ -1635,15 +1707,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_flag_and_dispatch`: The routine receives a pointer to a structure, calls another routine four times with the pointer and with a field from the structure, then clears a byte at an offset within the structure.
 - `set_byte_and_propagate`: The routine stores a byte from the second argument into a byte field of the structure pointed to by the first argument and then calls another routine with a pointer taken from the structure and the same byte.
 - `scale_and_store_byte`: Stores a byte at an offset from a pointer, calculates a scaled value, and stores that result at another offset.
-- `write_byte_and_scaled_value`: The routine stores a byte from a register into a byte at an offset from a pointer in a register, calls another routine, scales the result with the stored byte and writes the scaled byte to another offset from the same pointer, then calls another routine with a pointer-based argument and a value built from a constant and the scaled byte.
 - `set_flag_and_propagate`: The routine stores a byte from the second argument into a byte field at offset 23 of the structure pointed to by the first argument, then calls another routine with a pointer taken from offset 12 of the structure and the same byte value.
 - `store_byte_conditionally_3`: The routine checks if a parameter is within a specific range and then either stores a byte into a structure or calls another routine to retrieve a value to store.
-- `frag_moveq_cmp_bls_bra`: Short code fragment that loads 1 into d0, then compares d7 with d0, then branches if the comparison was lower or same (unsigned), then loads 255 into d0, then jumps to another point in the code.
-- `store_byte_conditionally`: If a byte in a register is zero, it stores a byte from another register into a structure at an offset of 24 from a pointer in a3, otherwise it calls another routine and stores its result at that same offset.
-- `store_byte_and_call`: The routine stores a byte from a register into a byte at an offset from a pointer in a register, then calls another routine with a value from an offset of that pointer and a byte from a register, and returns zero.
 - `store_byte_and_forward`: The routine stores a byte from a parameter into a byte field of a structure pointed to by the first argument, then calls another routine with a pointer taken from the structure and the same byte value.
 - `update_animation_frames_2`: Iterates over eight entries in a table starting at a global variable, performing calculations and calling another routine for each entry.
 - `dispatch_via_offset`: Loads a structure pointer and two bytes from the stack, compares a byte to 24, and uses the result to jump to a location determined by a table.
+- `frag_moveq_move_bra_4`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_moveq_move_bra_5`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_moveq_bra_4`: Short code fragment that copies the memory at an offset from a3 to d0, then loads 0 into d1, then copies d0 to d1, then copies d1 to d0, then jumps to another point in the code.
+- `frag_move_moveq_bra_5`: Short code fragment that copies the memory at an offset from a3 to d0, then loads 0 into d1, then copies d0 to d1, then copies d1 to d0, then jumps to another point in the code.
+- `frag_move_moveq_bra_6`: Short code fragment that copies the memory at an offset from a3 to d0, then loads 0 into d1, then copies d0 to d1, then copies d1 to d0, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_bra_6`: Short code fragment that loads 0 into d0, then copies d7 to d0, then copies d0 to the stack, then copies the memory at a3 to the stack, then calls fetch_value_by_index, then adds 6 to a7, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_bra_7`: Short code fragment that loads 0 into d0, then copies d7 to d0, then loads 0 into d1, then copies d6 to d1, then copies d1 to the stack, then copies d0 to the stack, then copies the memory at an offset from a3 to the stack, then calls frag_movem_movea_move_bra_12, then adds 8 to a7, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_bra_8`: Short code fragment that loads 0 into d0, then copies d7 to d0, then loads 0 into d1, then copies d6 to d1, then copies d1 to the stack, then copies d0 to the stack, then copies the memory at an offset from a3 to the stack, then calls function_epilogue_35, then adds 8 to a7, then jumps to another point in the code.
 - `function_epilogue_35`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `frag_movem_move_lea_moveq_bra`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to d7, then loads the address of a fixed memory address into a3, then loads 0 into d6, then jumps to another point in the code.
 - `search_table_for_match`: Iterates through a table of structures, checking if a byte and a word at specific offsets match given values, up to a maximum of eight attempts.
@@ -1659,16 +1735,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `increment_counter_and_loop`: The routine increments a short counter at an offset from a base pointer, then decrements another short offset from the same base repeatedly until the second short reaches a threshold.
 - `clear_flag_and_set_global`: The routine stores a zero byte at an offset from a pointer passed in a register and then writes the value one to a global variable before returning.
 - `test_and_initialize_register`: Saves registers to the stack, tests a byte in a global variable, and if that byte is zero, loads a constant of sixteen into a register and branches to another routine; otherwise, it branches to another location.
-- `update_data_counters`: Updates several counters and values within a structure based on a conditional check and a data stream loop.
-- `update_and_process_list`: Enters a loop that increments values in a structure, checks several conditions including a comparison of values at offsets 11 and 32, and conditionally calls other routines while updating a global variable and a structure field.
-- `update_list_element_counters_2`: Iterates through a list of structures, updating a 32-bit value split across two fields by adding a value from an offset to the lower 16 bits, and calls other routines to decode integers, compare pointers, or execute bytecode.
 - `check_structure_byte`: Saves registers to the stack, loads a pointer from offset 8 of a structure in a5, and if the byte at offset 4 of that pointer is not zero, it branches to another location; otherwise, it sets d0 to 255 and branches elsewhere.
-- `execute_conditional_branch`: Pushes a 16-bit word from offset 6 of a structure in a3 onto the stack, calls another routine, and branches to another location if the return value in d0 is not zero, otherwise it sets d0 to 255 and branches elsewhere.
-- `push_and_call_routine_3`: Pushes two 16-bit words from a structure in a3 onto the stack, calls another routine, stores the result in a stack offset, and then branches based on whether the result is zero.
-- `process_variable_logic`: Increments a global variable, performs several comparisons involving a structure in a3 and values in d6 and d7, and enters a loop that calls other routines and updates structure fields until a condition is met.
-- `store_and_call_routine`: Stores a longword from a2 into a global variable at offset 8, pushes that address to the stack, calls another routine, increments a7 by 4, moves d0 to d4, and branches to another routine.
-- `evaluate_expression_and_decrement`: Pushes the address of a global variable to the stack, calls another routine, adjusts the stack pointer, and if the global variable is non-zero, decrements a byte at a global address and branches to another routine; otherwise it branches to a different location.
-- `process_variable_integer_loop`: Iterates through a loop that decodes a variable-length integer, updates a value at a global variable, and if a comparison between two pointers is met, updates several fields in a structure and sets a global variable to one.
 - `update_linked_list_node`: Iterates through a linked list to modify structure fields and update integer counters and pointers.
 - `execute_conditional_branch_2`: Pushes a 16-bit word from offset 6 of a structure in a3 onto the stack, calls another routine, and branches to another location if the return value in d0 is not zero, otherwise it sets d0 to 255 and branches elsewhere.
 - `update_structure_via_bytecode_loop`: Iterates through a loop by calling execute_bytecode_logic and decode_variable_length_integer to accumulate a value, then updates several fields in a structure pointed to by a3, including writing a value to offset 14, copying a word from offset 16 of another structure to offset 4 of the target structure, and storing the accumulated values at offsets 18, 22, and 26.
@@ -1677,7 +1744,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_byte_and_shifted_word`: Stores a byte from the second argument into offset 38 of a structure pointed to by the first argument, calls another routine, and stores the high part of the returned word into offset 40 of the structure.
 - `store_two_pointers_and_call`: Stores a 32-bit value into offset 30 of a structure pointed to by the first argument, calls another routine and stores its return value into offset 34 of the same structure, then calls another routine with the first argument truncated to a 16-bit value.
 - `store_state_into_object_2`: If the value at offset 2 of the second argument plus one is less than the value at offset 2 of the third argument, it updates several fields in the structure pointed to by the first argument using values from the second, third, and fourth arguments, then returns zero; otherwise it returns negative one.
-- `store_state_into_object`: The routine stores several register values into consecutive fields of a structure pointed to by a pointer, and writes a flag byte into the structure, returning zero.
 - `clear_word_at_offset`: The routine clears a 16-bit word at a fixed offset from a pointer passed in a register by writing zero to the computed address and then returns.
 - `fetch_value_by_index`: Returns a byte or a word from a structure based on a provided index value, or returns all bits set to one if the index is not recognized.
 - `sets_flags_then_branches`: Ors the constant 24 into the byte at a0, ors 36 into the byte at a6 with post-increment, ors 48 into a byte at offset 54 from a2, ors 66 into the condition code register, clears d0, loads the byte at offset 38 from a3 into d0, and branches to a shared exit that returns negative one.
@@ -1692,13 +1758,26 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `function_epilogue_36`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `decode_variable_length_integer`: The routine reads a variable-length integer from a byte stream pointed to by the argument pointer.
 - `calculate_absolute_difference_3`: Computes the absolute difference between two provided integers.
-- `subtract_two_registers`: Copies d6 into d0, subtracts d7 from d0, restores d6-d7 and a2-a3 from the stack, and returns the difference.
 - `compute_offset_into_table`: The routine computes an offset into a global table by multiplying the low 16 bits of the argument by a constant stride and adding it to the base of a global variable, then returns the resulting pointer.
 - `clear_multiple_buffers`: Sets two words to zero and then enters a loop that clears four bytes at specific offsets within a structure sixteen times, advancing the pointers in each iteration.
 - `clear_two_pointer_buffers`: The routine repeatedly clears two byte pointers stored in a structure and advances them.
 - `write_to_structured_buffer`: Writes a byte to a specific offset within a buffer based on a mode selected by a switch statement, supporting single byte, or block writes to various offsets.
+- `frag_move_bra_27`: Short code fragment that copies d6 to the memory at a3, then jumps to another point in the code.
+- `frag_move_bra_28`: Short code fragment that copies d6 to the memory at an offset from a3, then jumps to another point in the code.
+- `frag_moveq_cmp_bcc_move_bra`: Short code fragment that loads 16 into d0, then compares d5 with d0, then branches if the carry flag is clear, then loads 0 into d1, then copies d5 to d1, then copies d6 to an indexed entry from a3, then jumps to another point in the code.
+- `frag_cmp_bne_moveq_bra`: Short code fragment that compares d5 with d0, then branches if the last result was not zero, then loads 0 into d4, then jumps to another point in the code.
+- `frag_move_addq_moveq_cmp_blt_bra`: Short code fragment that copies d6 to an indexed entry from a3, then adds 1 to d4, then loads 16 into d0, then compares d4 with d0, then branches if the comparison was less, then jumps to another point in the code.
+- `frag_moveq_cmp_bcc_move_bra_2`: Short code fragment that loads 16 into d0, then compares d5 with d0, then branches if the carry flag is clear, then loads 0 into d1, then copies d5 to d1, then copies d6 to an indexed entry from a3, then jumps to another point in the code.
+- `frag_cmp_bne_moveq_bra_2`: Short code fragment that compares d5 with d0, then branches if the last result was not zero, then loads 0 into d4, then jumps to another point in the code.
+- `frag_move_addq_moveq_cmp_blt_bra_2`: Short code fragment that copies d6 to an indexed entry from a3, then adds 1 to d4, then loads 16 into d0, then compares d4 with d0, then branches if the comparison was less, then jumps to another point in the code.
+- `frag_moveq_cmp_bcc_move_bra_3`: Short code fragment that loads 16 into d0, then compares d5 with d0, then branches if the carry flag is clear, then loads 0 into d1, then copies d5 to d1, then copies d6 to an indexed entry from a3, then jumps to another point in the code.
+- `frag_cmp_bne_moveq_bra_3`: Short code fragment that compares d5 with d0, then branches if the last result was not zero, then loads 0 into d4, then jumps to another point in the code.
+- `frag_move_addq_moveq_cmp_blt_bra_3`: Short code fragment that copies d6 to an indexed entry from a3, then adds 1 to d4, then loads 16 into d0, then compares d4 with d0, then branches if the comparison was less, then jumps to another point in the code.
+- `frag_moveq_cmp_bcc_move_bra_4`: Short code fragment that loads 16 into d0, then compares d5 with d0, then branches if the carry flag is clear, then loads 0 into d1, then copies d5 to d1, then copies d6 to an indexed entry from a3, then jumps to another point in the code.
+- `frag_cmp_bne_moveq_bra_4`: Short code fragment that compares d5 with d0, then branches if the last result was not zero, then loads 0 into d4, then jumps to another point in the code.
+- `frag_move_addq_moveq_cmp_blt_bra_4`: Short code fragment that copies d6 to an indexed entry from a3, then adds 1 to d4, then loads 16 into d0, then compares d4 with d0, then branches if the comparison was less, then jumps to another point in the code.
 - `frag_moveq_bra_2`: Short code fragment that loads 255 into d0, then jumps to another point in the code.
-- `function_epilogue_37`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `function_epilogue_40`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `compare_and_recurse_strings`: The routine reads a byte from a pointer and compares it with a byte stored in a global variable.
 - `trim_string_at_match`: Reads a byte from a string pointer and compares it with a byte fetched from a table pointed to by a global variable.
 - `check_and_clear_flag`: The routine reads a byte from the second byte of a buffer and compares it with a byte fetched via an offset computed from the first byte of the buffer and a value from a table pointed to by the first parameter.
@@ -1706,30 +1785,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_flag_and_recurse`: Compares a byte from a buffer with a byte at a calculated memory location; if they match or the buffer byte is zero, it optionally clears the memory location and calls itself with a new pointer and the next byte from the buffer.
 - `update_byte_if_match`: The routine compares a byte from a parameter pointer with a byte at a calculated address.
 - `selects_byte_by_index`: Reads a selector from the high byte of the second argument and returns one byte from the buffer in the first argument, at a fixed offset of 0, 1, or a stored offset plus 2, 18, 34 or 50 depending on the selector.
+- `frag_moveq_move_bra_6`: Short code fragment that loads 0 into d0, then copies the memory at a3 to d0, then jumps to another point in the code.
+- `frag_moveq_move_bra_7`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_moveq_move_bra_8`: Short code fragment that loads 0 into d0, then copies d6 to d0, then loads 0 into d1, then copies an indexed entry from a3 to d1, then copies d1 to d0, then jumps to another point in the code.
+- `frag_moveq_move_bra_9`: Short code fragment that loads 0 into d0, then copies d6 to d0, then loads 0 into d1, then copies an indexed entry from a3 to d1, then copies d1 to d0, then jumps to another point in the code.
+- `frag_moveq_move_bra_10`: Short code fragment that loads 0 into d0, then copies d6 to d0, then loads 0 into d1, then copies an indexed entry from a3 to d1, then copies d1 to d0, then jumps to another point in the code.
+- `frag_moveq_move_bra_11`: Short code fragment that loads 0 into d0, then copies d6 to d0, then loads 0 into d1, then copies an indexed entry from a3 to d1, then copies d1 to d0, then jumps to another point in the code.
 - `function_epilogue_38`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `initialize_linked_list`: The routine clears three globals and then builds a singly linked list of 24 entries starting from a global variable.
 - `return_constant_10`: Returns the constant an address in d0 to the caller without any other effect.
 - `frag_movem_movea_bra`: Short code fragment that saves registers on the stack, then copies a fixed memory address to a3, then jumps to another point in the code.
-- `update_linked_list_nodes`: Updates 16-bit values at offsets 18 and 14 of a structure using values from a secondary structure, calls another routine with a pointer and a byte, and manages a linked list by updating pointers at offsets 2, 4, and 6.
-- `update_linked_list_pointers`: Stores a pointer from a2 into a global variable, updates a field in a structure pointed to by a3 using a value from a global variable, updates that global variable with the value from a3, and then either branches to another routine or restores registers and returns.
 - `update_bitmask_from_linked_list`: Clears a global table of 256 words, then iterates through a linked list of nodes to perform bitwise OR operations on the table entries using values extracted from the nodes.
-- `process_bitmask_update_stream`: Parses a variable-length integer stream to update a global bitmask table by performing bitwise OR operations from a linked list of nodes, then iterates through the stream again to perform bitwise AND-NOT operations on the table based on specific node criteria and removes matching nodes from the linked list.
-- `update_linked_list_bitmask`: Iterates through a linked list to perform bitwise OR operations on a global table using values from the nodes, then performs bitwise AND-NOT operations to remove specific entries from the list based on matching criteria.
-- `process_variable_length_stream`: Iterates through a stream by calling another routine to read a value, and if that value is two, it performs bitwise operations on values from a global variable and updates a linked list of structures.
-- `process_linked_list_nodes`: Iterates through a linked list, performing bitwise operations on a global variable using values from the current node, and manages the list pointers and a secondary list.
-- `process_linked_list_nodes_2`: Iterates through a linked list, performing bitwise operations on a global variable using values from the current node, and manages the list.
-- `frag_movea_bra`: Short code fragment that copies a fixed memory address to a2, then jumps to another point in the code.
-- `remove_head_from_linked_list`: Walks a singly linked list to find the last node, rewires the head pointer to the next node, clears the global head, and writes the removed node's address back through a pointer in a6.
 - `parse_tagged_data_stream`: Iterates through a data stream by interpreting marker bytes to perform specific actions.
-- `parse_variable_length_data_stream`: Reads a byte from a data stream and branches based on its high nibble to either increment a pointer, call another routine to add a value to a global variable, or load a 16-bit value from the stream into a global variable and update a pointer.
-- `pop_values_from_stack`: Retrieves two values from a global pointer-based stack, updates the stack pointer, and stores a masked version of a third argument into a global variable.
-- `parse_and_store_pointer`: Reads a value from a memory location, updates a global variable with it, and stores a pointer into another global variable.
-- `frag_moveq_bra_3`: Short code fragment that loads 1 into d0, then jumps to another point in the code.
-- `decode_variable_length_integer_2`: The routine loads a byte from offset c of the stack into d0, subtracts 240 from d0, and if the result is zero, branches to another routine; otherwise it subtracts seven from d0 and if the result is zero, branches to another routine; otherwise it subtracts eight from d0 and if the result is zero, branches to another routine; otherwise it branches to another routine.
-- `frag_pea_jsr_addq_add_bra`: Short code fragment that pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then adds d0 to a fixed memory address, then jumps to another point in the code.
-- `update_pointer_and_clear_globals`: Loads a pointer from a global variable into a0, reads a byte from the location pointed to by a0 into d0, sign-extends d0, updates the global variable with the incremented pointer, subtracts 2f from d0, and if d0 is not zero, clears two global variables at offsets 388 and 38a.
-- `frag_pea_jsr_addq_add_bra_2`: Short code fragment that pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then adds d0 to a fixed memory address, then jumps to another point in the code.
-- `reset_two_globals_and_store_pointer`: Clears two global variables to zero and stores a third global variable through a pointer in a3.
 - `clear_byte_table`: The routine clears a 256-byte area starting at a global variable by writing zero to each byte.
 - `merge_word_flags`: The routine reads two 16-bit entries from a global table using indices derived from the parameter and merges them with a bitwise OR, writing the result back to the entry indexed by the low byte of the parameter.
 - `clear_bits_from_table_entry`: The routine clears bits in a 16-bit entry of a global table.
@@ -1748,9 +1815,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `loop_structure_initialization`: The routine adds 18 to a2, increments d5, compares d5 to eight, and if d5 is less than eight, branches to another routine; otherwise it sets d0 to 255, restores registers from the stack, and returns.
 - `clear_entry_from_table`: The routine iterates over eight entries in a global table, each entry spaced by a fixed stride.
 - `frag_movem_tst_beq_addi_bra`: Short code fragment that saves registers on the stack, then tests a fixed memory address, then branches if the last result was zero, then adds 5500 to a fixed memory address, then jumps to another point in the code.
-- `frag_subi_lea_clr_moveq_bra`: Short code fragment that subtracts 16667 from a fixed memory address, then loads the address of a fixed memory address into a3, then clears a fixed memory address, then loads 0 into d7, then jumps to another point in the code.
-- `update_table_entries`: Iterates through a table of entries spaced by 18 bytes; for each non-zero entry, it updates a byte at offset 6 and a 16-bit value at offset 16 based on a byte at offset 14 and a 16-bit value at offset 8, then calls another routine with a pointer from offset 2; it also decrements a 16-bit value at offset 10 and clears the entry if it reaches zero.
-- `update_table_entries_2`: Iterates through a table of entries spaced by 18 bytes, decrementing a 16-bit value at offset 10 and clearing the entry if it reaches zero, otherwise it updates a byte at offset 6 and a 16-bit value at offset 16 based on values at offsets 12 and 14, then calls another routine using a pointer at offset 2.
 - `clear_global_state`: The routine sets a global variable to zero and clears three other global variables, then returns.
 - `return_constant_11`: Returns the constant an address in d0 to the caller without any other effect.
 - `initialize_data_table_2`: The routine writes several constants from a global table into a memory area pointed to by a parameter and includes a global byte.
@@ -1764,7 +1828,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `function_epilogue_39`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 - `clear_global_state_2`: The routine sets a global variable to zero and clears three other global variables, then returns.
 - `loop_through_table_entries`: Checks several conditions involving global variables and a structure, and if they match, decrements a global variable and enters a loop that increments a global variable up to 23, calling another routine with values from a table if a specific byte in the table is 1.
-- `function_epilogue_40`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `fetch_conditional_value`: Returns a word from a table or a specific constant based on a byte value and a comparison between two global variables.
 - `frag_move_bra_24`: Short code fragment that copies a fixed memory address to d0, then jumps to another point in the code.
 - `compare_words_and_set_d0`: Loads two words from global addresses 180 and 182 into d0 and d1, compares them, and if they are not equal, sets d0 to ff and branches to another location.
@@ -1780,54 +1843,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_rts_8`: Short code fragment that copies 1 to a fixed memory address, then returns.
 - `frag_clr_rts_5`: Short code fragment that clears a fixed memory address, then returns.
 - `execute_bytecode_stream`: Interprets a stream of variable-length instructions by reading a byte and branching to different subroutines based on its value.
-- `parse_bytecode_stream`: Interprets a stream of command bytes by branching on high nibble values to perform pointer increments, data fetches, or recursive calls.
-- `increment_and_call_list`: Increments a value at an offset of minus 12 from a pointer, then calls another routine using a pointer from that same location and a value from a structure, finally updating a pointer in a structure.
-- `process_table_data`: Loads a byte from the stack and a byte from a pointer at an offset of a structure, pushes both to the stack, calls another routine, and then branches back to an earlier instruction.
-- `update_pointer_and_call_2`: Increments a pointer at offset minus 12 of a structure in a5 by 2, then checks a global variable to decide whether to call another routine with various parameters before updating a structure at offset 12 of a5.
-- `dispatch_stack_parameters`: Loads a byte from the stack and a byte from register d0, pushes them to the stack along with a longword from an offset of a pointer in a3, calls another routine, and branches back to an earlier instruction.
-- `push_two_bytes_and_call`: If a byte in d1 is non-zero, it loads a byte from offset 30 of the stack into d1, pushes a byte from d0 and the value in d1 onto the stack, calls another routine, and branches to another location.
-- `push_parameters_and_call`: Loads a byte from the stack and a byte from register d0, pushes them to the stack, calls another routine, and branches back to an earlier instruction.
-- `frag_addq_bra`: Short code fragment that adds 2 to the memory at an offset from a5, then jumps to another point in the code.
-- `parse_encoded_byte_stream`: Reads a byte from a pointer at an offset of minus 12 from a5 and increments that pointer, then performs different actions including calling another routine based on whether the byte is 1, 7, 10, or 64.
-- `push_parameters_and_call_subroutine`: Reads a byte from the stack and a byte from a pointer stored at an offset of minus 12 from a structure, updates that pointer to the next byte in the sequence, pushes the two bytes and a 32-bit word from an offset of 12 from a3 onto the stack, and calls another routine.
-- `push_parameters_and_call_subroutine_2`: Reads a byte from the stack and a byte from a pointer stored at an offset of minus 12 from a structure, updates that pointer to the next byte in the sequence, pushes the two bytes and a 32-bit word from an offset of 12 from a3 onto the stack, and calls another routine.
-- `update_and_recurse_pointer`: Loads a byte from a pointer at an offset of a structure, increments that pointer, calls another routine with a longword from an offset of a3 and a modified byte, and then updates a longword at an offset of a structure with the original pointer value.
-- `load_and_call`: Loads a byte from a specific offset on the stack into d0, then loads another byte from a memory location pointed to by a5 into d1, and calls a routine with these values as parameters.
-- `load_and_invoke`: Loads a byte from a specific offset on the stack into d0, then loads another byte from a memory location pointed to by a5 into d1, and invokes a routine with these values as parameters.
-- `frag_addq_bra_2`: Short code fragment that adds 1 to the memory at an offset from a5, then jumps to another point in the code.
-- `update_list_pointer`: Increments a pointer at offset minus 12 of a5 twice, calls another routine with a calculated 16-bit value, and stores the resulting pointer at offset 12 of a5.
-- `decode_opcode_byte`: Reads a byte from the stack, subtracts 240 from it, and branches to different locations based on whether the result is zero, 7, or 8 after further subtractions.
-- `process_bytecode_stream`: Decodes a stream of data, performs conditional recursive calls based on a character match, and updates a pointer in a table with a calculated sum.
-- `frag_pea_jsr_addq_add_bra_3`: Short code fragment that pushes the address of the memory at an offset from a5 onto the stack, then calls another routine, then adds 4 to a7, then adds d0 to the memory at an offset from a5, then jumps to another point in the code.
-- `decode_stream_and_call`: Reads a byte from a pointer at an offset of minus 12 from a5 and increments that pointer; if the byte is a slash, it calls another routine, if it is a 'Q', it decodes a three-byte value and calls another routine, otherwise it decodes a variable-length integer and adds it to a value at an offset of 12 in a5.
-- `check_flag_and_call`: Tests a word at a global address, and if it is non-zero, pushes a pointer from a3 onto the stack, calls another routine, adjusts the stack pointer, clears a long value at offset minus 12 of a5, and branches to another routine.
-- `frag_pea_jsr_addq_add_bra_4`: Short code fragment that pushes the address of the memory at an offset from a5 onto the stack, then calls another routine, then adds 4 to a7, then adds d0 to the memory at an offset from a5, then jumps to another point in the code.
-- `reset_pointer_slot`: If a global variable is zero, it calls another routine, then clears a 32-bit word at offset minus 12 of a structure and writes that cleared value into a pointer table via an indirection at offset 12 of the structure.
 - `parse_bytecode_stream_2`: Recursively processes a stream of command bytes by interpreting opcodes to perform actions such as extracting nibbles, following pointers, or executing loops.
-- `extract_nibble_and_dispatch`: Stores the lower nibble of a byte from a buffer into a global variable and then calls two other routines.
-- `call_structure_handler`: Calls another routine using a pointer retrieved from an offset within a structure.
-- `frag_move_jsr_bra`: Short code fragment that copies a3 to the stack, then calls another routine, then jumps to another point in the code.
-- `process_linked_list_node`: Checks a byte at an offset in a node and recursively calls another routine using data from the node or a global variable.
-- `process_nested_data`: Checks a byte at an offset within a structure and, if it matches a specific value, recursively calls another routine with updated pointers.
-- `process_packed_data`: Traverses a linked list and executes another routine for every node that contains a specific byte at a fixed offset while processing packed values.
-- `compare_and_recurse_strings_2`: If a global variable is zero, it calls another routine with an incremented value and a pointer to a global variable, then calls another routine and returns.
-- `prepare_argument_stack`: Sets a pointer in a0 to offset 1 of a2, decrements d0 by 2, pushes the new d0 onto the stack, pushes a pointer in a0 onto the stack, pushes a pointer in a3 onto the stack, calls another routine, and branches to another location.
-- `extract_nibble_and_dispatch_2`: Stores the lower nibble of a byte from a buffer into a global variable and then calls two other routines.
-- `decode_and_validate`: Extracts the lower four bits of a byte from a2, stores it in a global variable, then calls two routines to decode and validate data using pointers and parameters.
-- `decode_and_clear`: Extracts the lower four bits of a byte from a2, stores it in a global variable, then calls two routines to decode data and clear a flag using pointers and parameters.
-- `decode_and_update`: Extracts the lower four bits of a byte from a2, stores it in a global variable, then calls two routines to decode data and update a byte value using pointers and parameters.
-- `frag_addq_subq_bra`: Short code fragment that adds 1 to a2, then subtracts 2 from d7, then jumps to another point in the code.
-- `loop_table_handler`: Loads a byte from a pointer in a2 into d0, pushes d1 and a3 onto the stack, calls another routine, restores the stack, and then loops by decrementing d7 and branching back to the start if d0 is not zero.
-- `fetch_and_pass_pointer_values`: Retrieves several 16-bit values from a global variable and a pointer via a series of calls, then passes these values and a pointer to another routine.
-- `invoke_pointer_handler`: Retrieves a pointer from a register and passes it as an argument to another routine.
 - `decode_two_byte_table_2`: Iterates over a source byte pair, writing the first byte shifted left by four bits followed by the second byte OR-ed into the same location, advancing a destination buffer as it goes.
-- `decode_two_byte_table`: Copies a two-byte table from a source pointer to a destination buffer using a base offset.
 - `evaluate_expression_recursive_2`: Reads a byte from a pointer, then either sets a pointer to zero, fetches a value from a table using a calculation based on a global variable, or calls itself recursively to process the stream.
-- `evaluate_expression_recursive`: Evaluates a value based on a byte in d0 by either fetching a value from a table, performing recursive addition via another routine, or clearing a 32-bit value.
-- `process_variable_integer`: Performs conditional logic based on the value of d1; it may call another routine to add a value to a 32-bit location derived from a6, or it may clear a 32-bit value at that location and store a pointer into it, finally storing a 32-bit value into a global variable.
-- `validate_and_store_byte`: Compares a byte in d1 to 255, and if they are not equal, branches to another routine; otherwise, it reads a byte from a1 and increments a1, stores a1 at an offset of -4 from a5, and if the byte is 47, clears a 32-bit value at the address stored at offset -4 of a5.
-- `frag_pea_jsr_addq_add_bra_5`: Short code fragment that pushes the address of the memory at an offset from a5 onto the stack, then calls another routine, then adds 4 to a7, then adds d0 to the memory at an offset from a5, then jumps to another point in the code.
-- `clear_and_copy_zero`: Clears a 32-bit value at an address derived from a register by subtracting 4 from a pointer in a6, then copies that zero through a pointer in a3.
 - `empty_c_function_7`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `empty_stub_16`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_c_function_8`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
@@ -1836,45 +1854,25 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `iterate_table_and_call_routine`: The routine iterates over a fixed-size table starting at a global variable, stepping by a constant stride, and calls another routine for each entry.
 - `frag_jsr_rts_6`: Short code fragment that calls another routine, then returns.
 - `initialize_structure_from_buffer`: Calls another routine twice, then if the second return value is non-zero, it populates a structure at offset 30 of a6 with various bytes and words from a parameter buffer, performs calculations to set a 16-bit value at offset 38, and calls another routine multiple times.
-- `initialize_structure_fields`: Sets multiple byte and word fields in a structure to specific values or copies them from another location.
 - `recursive_flag_check`: The routine returns a byte flag.
 - `traverse_linked_list_recursively_2`: Reads a pointer from offset 12 of a structure and, while that pointer is non-zero, calls another routine with that value as an argument; otherwise it returns.
 - `link_list_node`: The routine initializes a two-word node by storing a parameter into the first word and zeroing the second word, then reads a pointer from an offset in the first parameter, stores the node address into that location, and if the read pointer is non-zero, updates the next pointer in the referenced structure to point to the node.
 - `clear_linked_list_node`: The routine clears a linked list node pointed to by the argument.
 - `find_minimum_byte`: Iterates through a list of structures to find the entry containing the smallest byte value at a specific offset.
-- `frag_tst_bne_move_bra`: Short code fragment that tests the memory at a3, then branches if the last result was not zero, then copies a3 to d0, then jumps to another point in the code.
-- `find_minimum_byte_value_2`: Iterates through a list of pointers to find the entry containing the smallest byte at a specific offset.
 - `iterate_linked_list_conditional_call`: Traverses a singly linked list by following pointers stored at an eight-byte offset from the current node.
-- `traverse_list_and_call`: Walks a singly linked list and calls another routine with a node address and a byte if a byte at offset 21 matches a specific value and a byte at offset 22 is non-zero.
 - `frag_movem_movea_move_bra_3`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then copies the memory at an offset from a7 to d6, then jumps to another point in the code.
-- `traverse_list_and_call_2`: Walks a linked list and calls another routine for every node where a byte at a specific offset matches a given value.
-- `traverse_list_and_call_2_2`: Walks a singly linked list and calls another routine for every node where a byte at a fixed offset matches a target value and a second byte is non-zero.
 - `frag_move_movea_bra`: Short code fragment that copies a3 to the stack, then copies the memory at an offset from a7 to a3, then jumps to another point in the code.
 - `traverse_linked_list_5`: The routine walks a singly linked list by repeatedly calling another routine with the current node pointer and then following the next pointer stored eight bytes from the node until the next pointer is zero.
 - `frag_move_movea_bra_2`: Short code fragment that copies a3 to the stack, then copies the memory at an offset from a7 to a3, then jumps to another point in the code.
-- `clear_flag_and_traverse_list`: Walks a singly linked list and, if a byte at offset 34 is non-zero, clears that byte and calls another routine with a value from offset 12 of the node.
 - `frag_link_movem_movea_bra`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then copies the memory at an offset from a5 to a3, then jumps to another point in the code.
-- `frag_movea_bra_2`: Short code fragment that copies the memory at an offset from a3 to a2, then jumps to another point in the code.
-- `apply_bitmask_to_list`: Loops through a linked list, and for each node, calculates an offset based on a byte at offset 14, checks if a bitwise AND between a value from a global variable and a value at the calculated offset is 0, and if so, performs a bitwise OR to update that value and increments a value at offset 16 of a structure pointed to by a5.
 - `frag_movem_movea_move_bra_4`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then copies the memory at an offset from a7 to d6, then jumps to another point in the code.
-- `propagate_byte_through_linked_list`: Walks a linked list via a pointer in a register, and for each node it compares a byte at offset 21 to a byte in a register.
 - `frag_movem_movea_move_bra_5`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then copies the memory at an offset from a7 to a2, then jumps to another point in the code.
-- `iterate_linked_list_and_call`: Walks a singly linked list whose head pointer is in a register.
 - `call_on_byte_match`: Traverses a linked list and executes another routine for every node that contains a specific byte at a fixed offset.
-- `check_field_at_offset_0x15`: Iterates through a linked list and calls another routine for each structure where the byte at offset 21 matches a value in a register.
 - `frag_movem_movea_move_bra_6`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then copies the memory at an offset from a7 to d6, then jumps to another point in the code.
 - `update_linked_list_nodes_2`: Iterates through a linked list and updates specific byte offsets within each node based on a comparison with a value in the structure.
 - `update_list_node_values`: Loops through a linked list, and if a byte at offset 21 of a node matches a value in d7, stores a byte from d6 into offset 23 and calls another routine to store a byte at offset 24; it also continues the loop if d7 is 16, calling another routine to store a byte at offset 24 for subsequent nodes.
 - `iterate_linked_list_and_call_2`: Walks a linked list via a pointer in each node and calls another routine with a value derived from the second argument for each node.
 - `empty_c_function_9`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `check_parameter_bounds`: Saves registers d2, d5 through d7, and a3 to the stack, loads a pointer from offset 24 of the stack into a3, and loads bytes from offsets 29, 31, and 33 of the stack into d7, d6, and d5, then branches to another routine if d5 is greater than 24 or if d5 is between 232 and 234.
-- `update_list_node_status`: Iterates through a linked list and updates bytes at specific offsets within nodes based on comparisons and calls another routine to retrieve new values.
-- `traverse_linked_list_and_update`: Iterates through a linked list and updates bytes at specific offsets within nodes based on comparison results.
-- `update_list_node_status_2`: Iterates through a linked list and updates bytes at specific offsets within nodes based on comparisons and calls another routine to retrieve values.
-- `frag_movem_movea_move_bra_7`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then copies the memory at an offset from a7 to d6, then jumps to another point in the code.
-- `update_linked_list_values`: Loops through a linked list and, if a byte at offset 21 matches a register value, calls another routine to update a byte at offset 32 and calculates a new 16-bit value at offset 38 using a byte at offset 36 and the result of the call.
-- `update_list_values`: Iterates through a linked list and, if a byte at offset 21 matches a register value, updates a byte at offset 31 with a function call result, updates a byte at offset 32 with that result, calculates a new 16-bit value at offset 38 by adding a 16-bit value from offset 36 to the result, and calls another routine with a pointer from offset 12.
-- `frag_movem_movea_move_bra_8`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then copies the memory at an offset from a7 to d6, then jumps to another point in the code.
-- `walk_linked_list_and_call_on_match`: The routine walks a linked list via a pointer in a register.
 
 The function list continues in: g1384-recovery-functions-2.md.

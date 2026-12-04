@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (947238 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 77 raw-word lines |
 | Functions named and described | pass, 265 of 265 named (0 author symbols), 265 of 265 described (48 by rule, 79 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 5467 of 5467 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 5629 of 5629 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 9216 bytes, 7 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 9069 of 9082 instructions identical in start and length, 4 mismatches |
 
@@ -52,7 +52,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - extended reference run ignored: it does not re-execute 903 of the 903 PCs the canonical run logged (66202 PCs logged; the harness no longer reproduces the game), so its PCs and RAM are not used
 - reference run failed (Karl 4 Nov 2026): run ext slid through memory (an address: 4 64 KB pages each with >= 29491 distinct PCs executed, 65536 of its 66202 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - rick dangerous ii (1990)(micro style)[cr pdx]/Rick Dangerous II (1990)(Micro Style)[cr PDX].adf: the boot block reads 5632 bytes from disk offset 5632 to an address (found statically); recovered as a unit
-- runtime segment an address (play-lgpc01): 1208 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1370 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpc01): 4258 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - rick dangerous ii (1990)(micro style)[cr pdx]/Rick Dangerous II (1990)(Micro Style)[cr PDX].adf: bytes 11264-11776 look like code no run loaded: recovered position-independently (load address unknown)

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (922958 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 14 raw-word lines |
-| Functions named and described | pass, 283 of 283 named (0 author symbols), 283 of 283 described (68 by rule, 204 by the local model) |
+| Functions named and described | pass, 285 of 285 named (0 author symbols), 285 of 285 described (68 by rule, 206 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4691 of 4691 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 131946 bytes, 106 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 12902 of 12902 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 131946 bytes, 109 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 13791 of 13791 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 146980 |
-| code | 44318 |
-| data | 731657 |
+| code | 47072 |
+| data | 728903 |
 | padding | 3 |
 
 ## Code units
@@ -27,9 +27,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | game.slave | 1 | 216 | 13 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5938 | 142 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5970 | 141 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 39 | 22 |
-| Arkanoid_v1.7_NTSC_1136.hdf:Arkanoid.2#unpacked | 1 | 6709 | 106 |
+| Arkanoid_v1.7_NTSC_1136.hdf:Arkanoid.2#unpacked | 1 | 7566 | 109 |
 
 ## Cases handled
 
@@ -199,7 +199,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_dma_parameters_2`: Processes DMA transfer parameters by adding coordinate values, performing conditional checks on global variables, and calling a library routine with calculated parameters when certain conditions are met.
 - `process_dma_parameters`: Processes DMA transfer parameters by adding coordinate values, performing conditional checks on global variables, and calling a library routine to execute the transfer before looping back to process additional data.
 - `process_dma_transfer`: Processes DMA transfer parameters by adding coordinate values, performing conditional checks on global variables, and calling a library routine with updated parameters.
-- `function_epilogue_3`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `setup_blitter_pattern`: Configures blitter registers for pattern generation based on input coordinates and bitmasks, then performs multiple blitter operations to draw a pattern, updating DMA and interrupt control registers before returning.
 - `frag_mulu_andi_lsr_ext_add_rts`: Short code fragment that multiplies d1 by the memory at a0 (unsigned), then masks d0 with 65520, then shifts d0 right by 3, then sign-extends d0, then adds d1 to d0, then returns.
 - `setup_blitter_coordinates`: Sets up blitter coordinates and parameters by loading values from stack offsets, then calls another routine to perform blitter operations with these parameters.
@@ -271,6 +270,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_lea_bsr_move_clr_rts`: Short code fragment that loads the address of a location in the code into a0, then calls another routine, then copies 576 to d0, then clears a fixed memory address, then loads the address of a location in the code into a0, then calls another routine, then returns.
 - `setup_collision_handlers`: Prepares and invokes a collision handling routine twice with specific parameters, using addresses from predefined locations and a fixed value of -1 as the first argument.
 - `setup_dma_display`: Sets up DMA display by writing to hardware registers, calling another routine for pixel pattern copying, and performing conditional checks on vertical position values.
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_ori_movem_move_subq_bsr_bra`: Short code fragment that merges 32772 into the memory at an offset from a0, then saves registers on the stack, then copies d2 to d0, then copies d3 to d1, then subtracts 2 from d0, then calls another routine, then restores saved registers from the stack, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
 - `handle_brick_collision`: Tests brick collision properties and updates brick status when conditions are met, including horizontal and vertical distance checks against specific bit patterns.
 - `check_brick_collision_2`: Tests if a pixel in a brick pattern at given coordinates is set, and if so, sets a flag in a structure.
@@ -317,6 +317,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `calculate_checksum_2`: Calculates a checksum by summing bytes from a data structure and nested arrays, storing the result in two 32-bit registers before returning.
 - `update_game_objects`: Updates game object states including audio volumes, positions, and sprite attributes while managing object lifecycle and DMA configurations.
 - `update_game_object_2`: Updates game object data based on input parameters, storing values in tables referenced by global variables and handling conditional logic for different object states.
+- `allocate_and_initialize_slot`: Checks a global counter against 4, then scans two structures (pointed to by pointers from global variables) for the first slot whose bit is clear in a status byte at offset 310.
+- `deallocate_slot_and_decrement_count`: Takes a slot index in d0, checks it is less than 4, then verifies that bit at offset 310 is set in both structures pointed to by global pointers.
 - `update_brick_collision_3`: Updates brick collision detection state and manages projectile spawning based on game logic.
 - `update_brick_collision_4`: Processes brick collision detection for two brick rows, updates collision flags and decrementing a counter, then initializes new brick objects with specific properties.
 - `update_collision_mask_3_2`: Processes pixel collision data by reading from two source tables, combining bits with OR operations, inverting the result, and writing back.

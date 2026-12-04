@@ -8,10 +8,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (164250 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 14 raw-word lines |
-| Functions named and described | pass, 194 of 194 named (0 author symbols), 194 of 194 described (112 by rule, 71 by the local model) |
+| Functions named and described | pass, 204 of 204 named (0 author symbols), 204 of 204 described (115 by rule, 78 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1781 of 1781 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 176128 bytes, 42 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3689 of 3689 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 176128 bytes, 52 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 3966 of 3966 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | game.slave | 1 | 317 | 16 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1742 | 99 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 63 | 34 |
-| Jnroll#unpacked | 1 | 1466 | 42 |
+| Jnroll#unpacked | 1 | 1743 | 52 |
 
 ## Cases handled
 
@@ -257,6 +257,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_memory_blocks_2`: Clears multiple memory blocks of different sizes by setting each byte to zero in a loop, using precomputed address and count values.
 - `initialize_level_data_2`: Populates a memory buffer with structured data elements including coordinates, flags, and parameters for game objects.
 - `frag_move_addi_swap_rts_2`: Short code fragment that copies d0 to the memory at a0 (advancing a0), then adds 2 to d0, then swaps the halves of d1, then copies d1 to the memory at a0 (advancing a0), then copies d0 to the memory at a0 (advancing a0), then adds 2 to d0, then swaps the halves of d1, then copies d1 to the memory at a0 (advancing a0), then returns.
+- `initialize_cursor_and_compute_display`: Loads a global pointer into a6, stores it into two boundary globals, adds 15 to the upper bound, then computes a horizontal offset by subtracting a base address from the pointer, dividing by 20, multiplying by 16, and adding 38.
+- `process_joystick_input_and_update_cursor`: Reads the JOY1DAT hardware register every fourth call via a counter.
+- `frag_movea_move_bsr_addi_rts_2`: Short code fragment that copies a fixed memory address to a2, then copies a fixed memory address to a0, then copies 15 to d5, then calls another routine, then adds 640 to a fixed memory address, then adds 20 to a fixed memory address, then returns.
+- `frag_movea_move_bsr_lea_addi_rts_2`: Short code fragment that copies a fixed memory address to a2, then copies a fixed memory address to a3, then copies the memory at a3 to d5, then calls another routine, then copies 5 to d5, then loads the address of a fixed memory address into a0, then calls another routine, then adds 640 to a fixed memory address, then adds 20 to a fixed memory address, then returns.
+- `initialize_row_entry_and_find_empty_slot`: Compares a global value against a table head, and if greater, writes it into the first record followed by a sentinel of negative one and fourteen space characters.
+- `sort_adjacent_rows_in_table`: Uses nested loops to compare 32-bit values at entries spaced 20 bytes apart across a 9-by-8 grid of records.
+- `copy_character_glyphs_to_screen_buffer`: Reads a byte from a0, subtracts 32, multiplies by 8 to index into a font table, then copies 7 bytes per row for 7 rows into the destination pointed to by a2.
+- `convert_number_to_bcd_digits`: Extracts individual decimal digits from a 16-bit value in d5 by repeated division by 10000, 1000, 100, and 10.
+- `frag_lea_move_bsr_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 2 to d7, then copies a fixed memory address to d4, then copies a fixed memory address to d1, then calls another routine, then returns.
+- `pack_coordinates_into_word_pair`: Adds 48 to a value in d1, combines it with values from d4 and d7 using shifts and OR operations, and stores the resulting packed 16-bit words to the addresses pointed to by a0 and a1.
 - `frag_lea_move_dbra_adda_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 23999 to d6, then copies 3 to d7, then copies the memory at a0 to the memory at a1 (advancing a1), then loops back while counting down d7, then adds 2 to a0, then loops back while counting down d6, then returns.
 - `initialize_sprite_data_2`: Initializes sprite data structures by copying values from tables, performing arithmetic operations, and setting up hardware registers for DMA and interrupt handling.
 - `update_audio_channels_2`: Updates four audio channel parameters by decrementing counters and reading values from a table into memory.

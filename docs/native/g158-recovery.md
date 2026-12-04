@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901120 top-level bytes in 57 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 14 of 14 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 144 of 144 named (0 author symbols), 144 of 144 described (30 by rule, 0 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 110 of 110 (100.00%) |
+| Bytes classified (901142 top-level bytes in 58 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 15 of 15 units identical (bytes and relocations), 5 raw-word lines |
+| Functions named and described | pass, 129 of 129 named (0 author symbols), 129 of 129 described (30 by rule, 0 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 257 of 257 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 198296 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5311 of 5313 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5315 of 5317 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 348638 |
-| code | 20518 |
+| code | 20540 |
 | data | 274794 |
 | padding | 17042 |
 | unused | 240128 |
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run | 2 | 458 | 12 |
 | IffLoaderV2.0 | 3 | 218 | 5 |
 | execute | 2 | 117 | 2 |
-| Music | 2 | 498 | 34 |
+| Music | 2 | 498 | 18 |
 | cd | 2 | 282 | 5 |
 | Wait | 2 | 117 | 2 |
 | Amazed.adf:nomem | 2 | 33 | 1 |
@@ -41,6 +41,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Amazed.adf:sound1 (raw code file, load address unknown) | 1 | 0 | 0 |
 | Amazed.adf:CHAR (raw code file, load address unknown) | 1 | 0 | 0 |
 | Amazed.adf:SPACE (raw code file, load address unknown) | 1 | 2306 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 
 ## Cases handled
 
@@ -49,6 +50,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Amazed/Amazed.adf:CHAR: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - Amazed/Amazed.adf:SPACE: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 branch displacement
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 22 bytes, added as run-time units
 - 2 never-loaded region(s), 163840 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -87,7 +89,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### execute
 
-- `scan_list_and_build_frame`: Walks a linked list of entries to find the largest value in a field, then, when a result buffer is allocated, writes a header and a run of sequential words into it, sets up a stack frame, and copies sixteen words between a temporary area and a global buffer.
+- `find_max_and_prepare_buffer_2`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `copy_d1_and_branch`: Copies the value in d1 into d0 and then branches unconditionally to a location in another routine.
 
 ### Music
@@ -103,33 +105,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `zero_audio_volumes_and_clear_state`: Writes 65535 to a global variable, zeroes the four audio channel volume registers and a custom chip word at offset 0 from the custom base, then clears three longword and word globals used as state.
 - `zero_audio_volumes_and_set_dma_mask`: Clears one global word, zeroes the four audio channel volume registers and a custom chip word at offset 0 from the custom base, writes 15 to the DMA control register, and returns.
 - `increments_counter_and_calls_routine`: Saves all registers, adds 1 to a global word and compares it with 6, clearing it to zero when equal and otherwise branching past that step, then calls another routine via a relative call, restores all registers and returns.
-- `loops_over_four_audio_channels`: Loops four times with a counter starting at 3 and decrementing to zero, each pass calling a routine with the counter and the current pointer into the audio channel location registers, which advance by 4 bytes per pass.
 - `advance_and_clamp_word_pair`: Adds d0 to the word at offset 2 of the structure in a4 when the word at offset 0 is nonzero and not negative, then reads the limit at offset 4 and stores the smaller of the sum and that limit into d0, the word at offset 2 and the word at offset 6 of the structure in a5, and returns.
-- `add_offset_then_clamp_word`: Adds the word in d0 to the word at offset 2 of the structure in a4, then loads that sum into d0 and compares it with the word at offset 4 of the same structure, keeping the smaller value in d0.
-- `dispatch_or_store_table_entry`: Reads the low nibble of the byte at offset 1 of the structure in a6 and branches on values 1 to 4, 7 and 8: value 1 jumps through a global table indexed by a decremented word, values 2 adjusts a word by the high or low nibble of the byte at offset 3, value 3 sets bit 1 of the CIA-A port A register, value 4 clears it, and values 7 and 8 fill a 3-word structure in a4 from the table and nibbles.
-- `set_bit_one_of_cia_port_a`: Sets bit 1 of the CIA-A port A register by reading its current value and writing it back with bit 1 set, then returns.
-- `clear_cia_port_bit`: Reads the byte at the CIA-A port A register, clears bit 1 and writes it back, then returns.
-- `decode_table_entry_into_struct`: Clears the word at the start of the structure in a4 and copies the word from a6 into offset 2, then stores the low nibble of the byte at offset 3 of a6 as the first word.
-- `fetch_table_word_by_nibble`: Doubles the word in d2 and negates the offset when d4 is zero, then reads the word from the table at a0 at that offset and stores it at offset 4 of the structure in a4, then returns.
-- `store_d0_at_offset_four`: Stores the word in d0 at offset 4 of the structure in a4, then returns.
-- `stores_low_byte_then_branches`: Stores the byte in d4 through the address in a4 and then branches forward into the middle of another routine, so it has no return of its own.
-- `dispatch_through_indexed_pointer`: Loads a fixed global table base into a0, takes the word from a global variable, decrements it, scales it by four to index the table, and jumps to the code address fetched from that entry.
 - `lookup_word_from_nibble_table`: Doubles the index in d0 and reads a word from a fixed table at the offset given by that index, comparing it with the word at offset 16 of the structure in a6 and stepping through the table until a match is found.
 - `looks_up_nibble_table_word`: Clears the full d0 register, places the high nibble of the byte at offset 3 of the structure in a6 into d0, and then branches to the shared lookup routine, which searches a global variable table for the word at offset 16 of the structure in a6 and stores the matching table entry at offset 6 of the structure in a5.
 - `looks_up_low_nibble_table_word`: Clears the full d0 register, places the low nibble of the byte at offset 3 of the structure in a6 into d0, and then branches to the shared lookup routine, which searches a global variable table for the word at offset 16 of the structure in a6 and stores the matching table entry at offset 6 of the structure in a5.
 - `copy_word_offset_16_to_six`: Copies the word at offset 16 of the structure in a6 into offset 6 of the structure in a5, then returns.
-- `add_high_nibble_to_word`: Extracts the high four bits of the byte at offset 3 of the structure in a6, and if they are non-zero adds them to the word at the start of that structure.
-- `subtract_low_nibble_and_store`: Takes the low four bits of the byte at offset 3 of the structure in a6, and if they are non-zero subtracts them from the word at a6 and stores the result at offset 6 of the structure in a5; otherwise it returns.
 - `sets_audio_dma_and_copies_channel`: Clears a global word, calls another routine once for each of four channels, then writes the accumulated value OR'd with bit 15 to the DMA control register.
 - `unpack_channel_state_per_frame`: Clears two words of the structure in a6, copies a long word from the table indexed by d1 when a flag is set, and when the first word is not -3 it unpacks the high nibble of the byte at offset 2 into a table-selected channel record, updating words at offsets 4 through 18 and the volume word through a per-mode adjustment clamped to 0 to 64.
-- `update_channel_dma_state`: Adds a word from a table to the structure in a6 and updates the volume word at offset 4 with a per-channel adjustment clamped to 0-64 when the low nibble of the flag word is 5 or 6.
-- `updates_channel_state_and_dma`: Adds the byte at offset 3 of the structure in a6 to the word in d3, clamps the sum to a maximum of 64 and stores it at offset 2 of the structure in a5.
-- `start_dma_and_copy_channel_fields`: If the word at the start of the structure in a6 is non-zero, it clears the word at the structure in a4, copies a word into offset 16 and writes another word to the DMA control register, then waits a fixed delay loop.
-- `copy_fields_and_or_flag_word`: Copies the longword at offset 4 and the words at offsets 8 and 0 of the structure in a6 into the structure in a5, then ORs the word at offset 20 of a6 into a global variable and returns.
 
 ### cd
 
-- `find_max_and_build_block`: Walks a linked list of entries to find the largest value in a field, then, if the subsequent allocation call succeeds, writes that maximum and a run of sequential words into a newly obtained block, copies sixteen words from a temporary area into a global buffer and installs a function pointer.
+- `find_max_and_prepare_buffer_3`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `branch_into_maximum_search`: Copies d1 into d0 and branches into the middle of another routine, transferring control there.
 - `toggle_bit_and_dispatch`: Toggles one bit of the byte at the address in a3, selected by the low three bits of d0, then stores a0 and a1 values into the structure in a1 and the offset-indexed longwords at offsets 600 and 604 of the structure in a2, after several calls through the pointer in a5.
 - `dispatch_slot_and_store_value`: Calls a routine through the pointer in a5 several times, and when the longword indexed from the table in a0 is nonzero it stores the value in d1 at offset 600 of the structure in a2 and at offset 440 of the structure in a1 when d1 is zero or not.
@@ -137,7 +123,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Wait
 
-- `build_search_result_block`: Scans a linked list of entries for the largest value in a field, then if a pointer obtained from a call is non-null it writes that maximum as a header word followed by sequential words into a buffer, sets up a frame on the stack, and copies sixteen longwords between a temporary area and a global buffer.
+- `find_max_and_prepare_buffer_4`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `branch_into_maximum_search_2`: Copies d1 into d0 and branches into the middle of another routine, transferring control there.
 
 ### Amazed.adf:nomem
@@ -146,7 +132,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Amazed.adf:copy
 
-- `build_search_frame_and_call`: Finds the largest value in a linked list field and then, if the callee succeeds, writes a header, fills a block of sequential words, sets up a stack frame, and copies sixteen words between a temporary area and a global buffer before installing a function pointer.
+- `find_max_and_prepare_buffer_5`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `copy_d1_and_branch_2`: Copies the value in d1 into d0 and then branches to a fixed address inside another routine.
 - `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `set_counter_and_store_limit`: Sets the longword at offset 4 of the structure in a1 to 1, copies a longword from a fixed negative offset of a4 into offset 8 of that structure, and then branches forward into another routine.
@@ -173,7 +159,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Amazed.adf:cd
 
-- `build_list_maximum_table`: Walks a linked list of entries to find the largest value in a field, then if a buffer allocation succeeds it writes that maximum and a sequence of ascending words into a table, copies sixteen longwords between a stack area and a global buffer, stores a function pointer, and returns 0 on success or -1 otherwise.
+- `find_max_and_prepare_buffer_6`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `copy_d1_to_d0`: Copies the 32-bit value in register d1 into register d0, then branches unconditionally to a later point in the code, so control does not fall through to the routine's end.
 - `toggle_bit_then_init_structure`: Toggles one bit of the byte at the pointer in a3, using the low three bits of d0 as the bit number, and then writes zero and a pointer value into fields of the structure in a1 and a2.
 - `dispatch_indexed_entries_conditionally`: Calls through a function pointer in a5 several times, and when the longword at the indexed entry in the table at a0, selected by the value in a1, is nonzero it stores d1 at offset 608 of a2, sets d1 or a second value into offset 440 of a1 depending on d1 and a second value, and checks the signed longword at offset 120 plus a scaled index from a2 before finishing with a final call and a jump through a pointer.
@@ -230,7 +216,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `disables_interrupts_copies_block`: Writes the interrupt-enable register with bit 15 clear to disable interrupts, then increments a nesting byte in the system library base and, if the top byte of an interrupt vector entry is set, copies a global variable's bytes into a memory list header area and calls a library routine through the base in a6, returning its result.
 - `clears_counters_and_toggles_interrupts`: Clears two global counters, calls two other routines, then calls a library routine through the base in a6 and, on success, decrements a byte global variable at offset 294 of the structure in a6; when that byte is zero or less it writes the interrupt enable register with bit 14 set, and returns a 32-bit result of 0 on success or -1 on failure.
 - `enable_interrupts_then_disable`: Writes the INTENA register with bit 14 set, increments a byte global variable at offset 294 of the structure in a6, calls two routines through pointers stored in that structure and stores the results into 32-bit global variables, then decrements the byte, and re-enables interrupts through INTENA if the decremented value is not positive.
-- `initialize_node_and_call_library`: Writes a small self-referencing node into the data area, storing a marker word and pointers that point back to the node's own location, then stores the stack-pointer-independent global address into an offset of the structure in a6.
+- `build_self_linked_node`: Builds a small node in the data area with a marker word and pointer fields that refer back to its own location, then calls a library function with it and stores the result.
 - `disable_interrupts_then_checksum_copy`: Checks a flag at offset 44 of the structure in A1 and, if it is clear, may read the CIA port register B and port register A to test two fire-button bits, then disables interrupts through INTENA.
 - `dispatch_through_pointer_with_counter`: Checks two global variables for the value minus one and, if both match, increments a 32-bit global counter and calls another routine when the counter exceeds 20999.
 - `receive_keyboard_serial_sequence`: Disables interrupts and enables the DMA channel, then polls the CIA interrupt register for a serial keyboard byte, toggles the handshake bit in CIAA_CRA around a delay loop, and compares the decoded byte against a global byte table.
@@ -241,3 +227,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Amazed.adf:SPACE (raw code file, load address unknown)
 
 - `unavailable_raw_region_entry`: This is a 2306-instruction raw code region starting at the file beginning; it writes DMA control, interrupt enable and interrupt request registers, but its decompiled body could not be produced, so only its register accesses are known.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_tst_move_rte`: Short code fragment that tests a fixed memory address (2 times in a row), then copies 16271 to a fixed memory address, then returns from the exception.

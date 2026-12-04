@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (913760 top-level bytes in 17 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 320 of 320 named (0 author symbols), 320 of 320 described (66 by rule, 74 by the local model) |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 10 raw-word lines |
+| Functions named and described | pass, 318 of 318 named (0 author symbols), 318 of 318 described (65 by rule, 73 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2173 of 2173 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 16892 bytes, 89 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7329 of 7333 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7512 of 7518 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 34968 |
-| code | 25844 |
-| data | 453538 |
+| code | 26520 |
+| data | 452862 |
 | padding | 3122 |
 | unused | 396288 |
 
@@ -30,8 +30,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:WALKTRO | 4 | 2483 | 51 |
 | startup | 1 | 901 | 63 |
 | Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1129 | 35 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 861 | 81 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1290 | 33 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 885 | 81 |
 | code (raw code file, load address unknown) | 1 | 1949 | 89 |
 
 ## Cases handled
@@ -191,7 +191,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_and_store_data`: Loads three longwords from a memory location, stores the first one at offset 8, moves the second and third to the original location, then writes multiple values to global variables based on a bit test result.
 - `frag_lea_cmpi_bne_move_bra`: Short code fragment that loads the address of a fixed memory address into a1, then compares a fixed memory address with 7, then branches if the last result was not zero, then copies 1 to a fixed memory address, then jumps to another point in the code.
 - `calculate_and_copy_values`: Performs arithmetic operations on word values from tables, updates counters and accumulators, divides values, and copies calculated results into a structure through a loop with decrementing counter.
-- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 - `update_bitmasks_and_structure`: Sets a bit in a byte at offset 496 of a structure and in a global variable, clears specific bits in two words at offsets 0 and 1 of that structure, writes a value to a memory location, and then writes several values to a structure based on a bit test result.
 - `save_context`: Saves the processor context registers and state information to a structure, including program counter and stack pointer values, then waits for a specific bit in a control structure to clear before returning.
 - `transform_vector_matrix`: Calculates a 3x3 transformation matrix by performing cross-products and arithmetic on three 16-bit values retrieved from a table, then uses this matrix to transform a series of 3D vectors through multiplication and division, storing the resulting coordinates back into a table.
@@ -220,7 +219,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_rts`: Short code fragment that copies 27580 to a fixed memory address, then copies 1 to a fixed memory address, then returns.
 - `frag_move_not_add_lea_movea_jsr_bra`: Short code fragment that copies a0 to a fixed memory address, then inverts d0, then adds d0 to d0 (2 times in a row), then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to a0, then calls the routine whose address is in a0, then jumps to another point in the code.
 - `frag_move_rts_2`: Short code fragment that copies 0 to a fixed memory address, then returns.
-- `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -228,7 +226,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_lea_jsr_cmp_beq_tst_bne_rts`: Short code fragment that copies the memory at an offset from a4 to the memory at an offset from a5, then loads the address of a fixed memory address into a5, then calls another routine, then compares d0 with 31, then branches if the last result was zero, then tests d0, then branches if the last result was not zero, then calls another routine, then returns.
 - `frag_jsr_rts`: Short code fragment that calls another routine, then returns.
 - `copy_and_jump_to_routine`: Calls a routine and stores the result in a global variable, then if the result is zero, calls another routine, performs a byte-wise copy from a source at offset 108 of the structure in a5 to a destination at offset 116 of the structure in a5 using a loop, and finally jumps to the address at offset 112 of the structure in a5.
-- `frag_movea_moveq_rts`: Short code fragment that copies an address to a0, then loads 0 into d0, then returns.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `frag_ori_movea_moveq_rts`: Short code fragment that merges 0 into d0, then copies an address to a0, then loads 0 into d0, then returns (3 times in a row).
 - `clear_state_and_run_setup_2`: Clears 90 bytes starting at offset 40 of the structure in a5 using a loop, then executes a sequence of four helper routines that stop at the first non-zero result.
 - `call_library_function_if_flagged`: Calls three routines in sequence, then checks if bit 4 is set in a value at offset 36 of the structure pointed to by a5; if set, it calls a function via a pointer at offset 44 of that structure, then calls a final routine before returning.
 - `call_library_and_branch`: Calls a library function at an offset from a base pointer found in a structure, and if the result is zero, sets d0 to 33 and branches to another location; otherwise it sets d0 to 33 and branches to another location.
@@ -257,7 +256,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_moveq_movea_jsr_tst_bpl_bra`: Short code fragment that copies an address to d2, then loads 1 into d3, then copies the memory at an offset from a5 to d1, then copies the memory at an offset from a5 to a6, then calls another routine, then tests d0, then branches if the last result was not negative, then loads 24 into d0, then jumps to another point in the code.
 - `function_epilogue_3`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `store_return_address_and_call_intuition`: Saves the caller's registers, stores a value from a pointer in a structure and the current return address into two global variables, sets up arguments and calls a function via a vector at offset 68 in a structure pointed to by an offset of 44 in the structure pointed to by a5, then restores the registers and returns.
-- `call_library_function_with_parameters`: Saves registers, prepares parameters for a library function call, executes the function, and returns its result.
 - `frag_movem_tst_beq_bpl_moveq_bra`: Short code fragment that saves registers on the stack, then tests d0, then branches if the last result was zero, then branches if the last result was not negative, then loads 25 into d0, then jumps to another point in the code.
 - `calculate_and_call_library_function`: Performs arithmetic operations on input values to calculate an address offset, sets up parameters for a library function call, and executes the function.
 - `frag_movem_tst_beq_bpl_moveq_bra_2`: Short code fragment that saves registers on the stack, then tests d1, then branches if the last result was zero, then branches if the last result was not negative, then loads 21 into d0, then jumps to another point in the code.

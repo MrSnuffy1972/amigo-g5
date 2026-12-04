@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (855183 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 120 raw-word lines |
-| Functions named and described | pass, 205 of 205 named (0 author symbols), 205 of 205 described (30 by rule, 175 by the local model) |
+| Functions named and described | pass, 207 of 207 named (0 author symbols), 207 of 207 described (30 by rule, 177 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1101 of 1101 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 27392 bytes, 3 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4166 of 4166 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 27392 bytes, 5 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 7999 of 7999 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 26710 |
-| code | 36044 |
-| data | 721748 |
-| padding | 25 |
+| asset | 25255 |
+| code | 48204 |
+| data | 711049 |
+| padding | 19 |
 | unused | 70656 |
 
 ## Code units
@@ -29,17 +29,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | game.slave | 1 | 209 | 12 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3156 | 171 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3332 | 171 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 36 | 19 |
-| Disk.1 bytes 20224-20480 (code never loaded by a reference run) | 1 | 2 | 0 |
+| Disk.1 bytes 20224-20480 (code never loaded by a reference run) | 1 | 11 | 0 |
 | Disk.1 bytes 24832-25344 (code never loaded by a reference run) | 1 | 1 | 0 |
-| Disk.1 bytes 33792-46336 (code never loaded by a reference run) | 1 | 366 | 1 |
-| Disk.1 bytes 198400-198656 (code never loaded by a reference run) | 1 | 2 | 0 |
+| Disk.1 bytes 33792-46336 (code never loaded by a reference run) | 1 | 2178 | 2 |
+| Disk.1 bytes 198400-198656 (code never loaded by a reference run) | 1 | 11 | 0 |
 | Disk.1 bytes 203008-203520 (code never loaded by a reference run) | 1 | 1 | 0 |
-| Disk.1 bytes 206336-206592 (code never loaded by a reference run) | 1 | 0 | 0 |
+| Disk.1 bytes 206336-206592 (code never loaded by a reference run) | 1 | 15 | 0 |
 | Disk.1 bytes 206848-207104 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Disk.1 bytes 210432-210688 (code never loaded by a reference run) | 1 | 27 | 1 |
-| Disk.1 bytes 211968-224512 (code never loaded by a reference run) | 1 | 366 | 1 |
+| Disk.1 bytes 211968-224512 (code never loaded by a reference run) | 1 | 2178 | 2 |
 
 ## Cases handled
 
@@ -90,7 +90,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Mercenary_v1.2_0955/Mercenary_v1.2_0955_hdf/Mercenary/Disk.1: chunks 1298-1330 (bytes 332288-340736) outside the filesystem hold data, not code (opcode density 0.000, entropy 1.20)
 - Mercenary_v1.2_0955/Mercenary_v1.2_0955_hdf/Mercenary/Disk.1: chunks 1336-1363 (bytes 342016-349184) outside the filesystem hold data, not code (opcode density 0.000, entropy 4.76)
 - Mercenary_v1.2_0955/Mercenary_v1.2_0955_hdf/Mercenary/Disk.1: chunks 1384-1415 (bytes 354304-362496) outside the filesystem hold data, not code (opcode density 0.006, entropy 5.45)
-- 6 never-loaded region(s), 2048 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 3 never-loaded region(s), 1280 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -323,6 +323,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Disk.1 bytes 33792-46336 (code never loaded by a reference run)
 
+- `compute_fixed_point_differences`: Repeatedly reads pairs of 16-bit values from two indexed tables, combines them into fixed-point quantities, computes their difference, normalizes the result by shifting and wrapping at a threshold of eleven bits with sign-dependent bit tests, masks the final value to even, and stores it at offset 4160 in the structure pointed to by a0 along with a derived flag at offset 6976.
 - `initialize_data_blocks`: Initializes data blocks by copying values from a register to memory locations, with separate handling for high and low word portions of the register value, and stores results at fixed offsets.
 
 ### Disk.1 bytes 210432-210688 (code never loaded by a reference run)
@@ -331,4 +332,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Disk.1 bytes 211968-224512 (code never loaded by a reference run)
 
+- `compute_fixed_point_pair_average`: Reads two pairs of 16-bit values from tables indexed by offsets in registers d3, d4, and d5, sums each pair, looks up a value from a table at a6 using the lower bits as an index, then computes a fixed-point average or interpolation between the two looked-up values with bit-shifting and sign handling.
 - `fill_memory_blocks`: Fills memory blocks with data from registers and stores the results at specific offsets in two memory areas, using a loop that decrements a counter in register d0.

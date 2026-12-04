@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (4636062 top-level bytes in 57 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 15 of 15 units identical (bytes and relocations), 45 raw-word lines |
-| Functions named and described | pass, 494 of 494 named (0 author symbols), 494 of 494 described (153 by rule, 300 by the local model) |
+| Functions named and described | pass, 493 of 493 named (0 author symbols), 493 of 493 described (152 by rule, 300 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5545 of 5545 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 36840 bytes, 2 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8887 of 8887 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9008 of 9008 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 892175 |
-| code | 31194 |
-| data | 3712663 |
+| code | 31508 |
+| data | 3712349 |
 | padding | 30 |
 
 ## Code units
@@ -33,11 +33,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 665 | 9 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 666 | 9 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 57 | 30 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 3 |
-| D_03 (raw code file, load address unknown) | 1 | 170 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 2 |
+| D_03 (raw code file, load address unknown) | 1 | 259 | 2 |
 | D_07 (raw code file, load address unknown) | 1 | 3 | 0 |
 | D_11 (raw code file, load address unknown) | 1 | 0 | 0 |
 | D_15 (raw code file, load address unknown) | 1 | 0 | 0 |
@@ -557,7 +557,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `update_object_attribute_and_dma`: Checks a status byte at offset 2 of a structure in a6 to determine which attribute update routine to call, then performs a table lookup to update a 16-bit value at offset 16 of the structure.
+- `process_object_command_and_update`: Dispatches on the object type nibble at offset 2 of the structure in a6, calling attribute extraction or table-based update for certain types, then searches a sorted lookup table at a fixed address to resolve a sprite index from the low 12 bits of the first word and stores the result at offset 16.
 - `update_audio_and_dma_parameters`: Modifies audio or DMA-related registers and a global variable using a loop that checks a value against a table or a threshold.
 - `update_structure_attribute_value`: Reads a nibble from offset 2 of a structure in a6 to select a logic branch, then updates a 16-bit value at offset 16 of the structure using either table lookups, arithmetic based on a byte at offset 3, or direct addition/subtraction.
 - `update_attribute_from_table`: Calculates an offset using a byte from offset 18 of a structure in a6, searches a table for a value that satisfies a comparison against a 12-bit mask from offset 0, and writes the result to offset 24 of the structure in a6 while updating offset 22 based on a comparison with offset 16.
@@ -609,7 +609,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
-- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
 
 ### D_03 (raw code file, load address unknown)

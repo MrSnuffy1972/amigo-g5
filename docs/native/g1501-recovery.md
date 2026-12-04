@@ -8,10 +8,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (903056 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 39 of 39 named (0 author symbols), 39 of 39 described (2 by rule, 0 by the local model) |
+| Functions named and described | pass, 40 of 40 named (0 author symbols), 40 of 40 described (2 by rule, 1 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 107 of 107 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1092 of 1093 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1103 of 1104 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Dragon Breed (1989)(Activision)[cr SKR][t SKR].adf boot-block load | 1 | 514 | 25 |
 | logged disk load from Dragon Breed (1989)(Activision)[cr SKR][t SKR].adf boot-block load | 1 | 74 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 108 | 5 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 108 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 383 | 3 |
 
 ## Cases handled
@@ -147,6 +147,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `advance_bcd_timer_every_fifty`: When a flag byte is clear, it increments a frame counter and every fifty steps advances a packed decimal value by one unit with carry, adjusting the digits and capping the tens digit.
 - `perform_bit_manipulation`: Performs a series of bitwise operations and shifts on the contents of d0 and returns a 32-bit result.
 - `process_cia_interrupt_input`: Triggers a custom chip interrupt and checks the CIAA interrupt status register for bit 3.
+- `or_three_tables`: Performs a loop of 10973 iterations, executing a bitwise OR operation on corresponding longwords from three source tables and storing the result in a fourth table.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

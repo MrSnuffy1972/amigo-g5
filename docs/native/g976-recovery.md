@@ -7,20 +7,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (908180 top-level bytes in 51 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 53 of 53 units identical (bytes and relocations), 896 raw-word lines |
-| Functions named and described | pass, 72 of 72 named (0 author symbols), 72 of 72 described (15 by rule, 45 by the local model) |
+| Byte-identical reassembly with vasm | pass, 53 of 53 units identical (bytes and relocations), 915 raw-word lines |
+| Functions named and described | pass, 72 of 72 named (0 author symbols), 72 of 72 described (14 by rule, 46 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 700 of 702 (99.72%) |
 | Recovered without load address (counted in proof 1, flagged) | 1536 bytes, 4 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2271 of 2271 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2324 of 2325 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 1160 |
-| code | 7838 |
-| data | 876124 |
-| padding | 18 |
+| asset | 1121 |
+| code | 8028 |
+| data | 875970 |
+| padding | 21 |
 | unused | 23040 |
 
 ## Code units
@@ -31,45 +31,45 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Gainforce (1991)(Infernal Byte Systems)[f ATX][h Triton].adf boot-block load | 1 | 120 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 45 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 57 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 26 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 27 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
@@ -335,7 +335,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_jsr_movem_move_rte`: Short code fragment that calls another routine, then restores saved registers from the stack, then copies 32 to a fixed memory address, then returns from the exception.
+- `handle_interrupt_and_call_subroutine`: Checks a 16-bit value, calls another routine if non-zero, clears a bit in the interrupt request register, and then uses a structure to load registers before calling a second routine and incrementing a pointer in a global structure.
 - `frag_movea_bsr_movem_rts`: Short code fragment that copies a1 to a6, then calls another routine, then restores saved registers from the stack, then returns.
 - `handle_input_output`: Performs input/output operations using hardware registers related to joystick/mouse fire buttons and disk status, with multiple register accesses and potential conditional branches.
 
@@ -365,7 +365,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `update_graphics_flags_2`: Sets bit 2 of a byte at a specific offset, clears bit 2 if a condition is met, and performs a loop that modifies bits 0 and 1 of the same byte multiple times.
+- `synchronize_and_update_structure`: Sets bit 2 of a byte at a pointer in a3, then conditionally clears bit 1.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -373,7 +373,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_sprite_data`: When a condition is met, stores a word value at offset 156 of a pointer, sets word values at offsets 36 and 158, then processes a sequence of words until encountering a specific value, and finally sets bit 0 of a byte pointer.
+- `update_bit_via_search`: If a register is non-zero, it writes two words to a structure in a5, searches through a list pointed to by a1 for a specific word, and then sets bit 0 of a byte at a calculated address derived from a bit-manipulated value and a register.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -381,7 +381,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `setup_rendering_context`: Writes specific word values to memory locations at offsets 126, 32, 36, 36, and 156 of a pointer, waits for a condition involving bit 1 of a value at offset 30, then processes a sequence of words until encountering a specific value, and finally sets bit 0 of a byte pointer.
+- `wait_and_search_list`: Writes several values to a structure in a5, including a pointer from a1, then enters a loop that waits for bit 1 of a word at offset 30 of the structure to be set.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -389,23 +389,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_rendering_target`: Stores a pointer value at offset 32, writes specific word values to memory locations at offsets 36, 36, and 156 of a pointer, waits for a condition involving bit 1 of a value at offset 30, then processes a sequence of words until encountering a specific value, and finally sets bit 0 of a byte pointer.
+- `wait_and_search_list_alt`: Writes a pointer from a1 and several words to a structure in a5, waits for bit 1 of a word at offset 30 of the structure to be set, updates a word in the structure, writes two more words to the structure, searches through the list in a1 for a specific word, and sets bit 0 of a byte at a pointer in a2.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `setup_display_parameters`: Writes specific word values to memory locations at offsets 36 and 156 of a pointer, waits for a condition involving bit 1 of a value at offset 30, then processes a sequence of words until encountering a specific value, and finally sets bit 0 of a byte pointer.
+- `process_list_with_condition`: Writes a pointer from a6 and several words to a structure in a5, waits for bit 1 of a word at offset 30 of the structure to be set, updates a word in the structure, writes two more words to the structure, searches through the list in a6 for a specific word, and sets bit 0 of a byte at a pointer in a2.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `process_data_loop`: Processes data by reading words from a buffer until it finds a specific value, then modifies a global variable with a fixed bitmask.
+- `wait_and_search_and_modify`: Enters a loop that continues while a bitwise combination of a register and a constant is zero, then writes two words to a structure in a5, searches through a list in a1 for a specific word, and performs a bitwise OR on a longword at a pointer in a6.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `wait_for_flag`: Waits until a specific bit in a global variable is set, then copies that value to another location and sets two more global variables to fixed values.
+- `wait_and_search_list_fixed`: Writes a word to a structure in a5, waits for bit 1 of a word at offset 30 of the structure to be set, updates a word in the structure, writes two more words to the structure, searches through a list in a1 for a specific word, and sets bit 0 of a byte at a pointer in a2.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `process_data_loop`: Processes data by reading words from a buffer until it finds a specific value, then modifies a global variable with a fixed bitmask.
+- `wait_and_search_and_modify`: Enters a loop that continues while a bitwise combination of a register and a constant is zero, then writes two words to a structure in a5, searches through a list in a1 for a specific word, and performs a bitwise OR on a longword at a pointer in a6.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -413,7 +413,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `skip_and_process`: Skips data in a buffer and processes remaining data by reading words until it finds a specific value, then modifies a global variable with a fixed bitmask.
+- `search_and_modify_memory`: Waits for a specific bit condition in a byte, writes two values to offsets 156 and 36 of a structure, iterates through a memory range until a specific word is found, and then performs a bitwise OR operation on a value at a pointer.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -421,19 +421,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `set_bitmask`: Sets a specific bitmask in a global variable and does nothing else.
+- `modify_longword`: Performs a bitwise OR on a longword at a pointer in a6 using a constant value.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_and_shift_data`: Copies and shifts data from one memory location to another, performing bit manipulation operations on 32-bit values in a loop.
+- `search_and_interleave_bitplane_data`: Searches a memory buffer for a specific 16-bit marker, then calculates a destination address based on a bit-manipulation of two 16-bit words and performs a loop of 128 iterations to interleave bits from source words into the destination buffer.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `shift_and_store_pixels`: Processes pixel data by shifting bits in a pattern and storing results in memory locations, repeating this operation multiple times with varying offsets and counters.
+- `unpack_bitstream_to_memory`: Iteratively reads 16-bit words from a source buffer, extracts even and odd bits to reconstruct new 16-bit values, and writes them to a destination buffer calculated from a base address and an offset.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `unpack_pixel_data`: Expands packed pixel data from a source buffer into a destination buffer using bit manipulation operations, processing 128 elements per iteration.
+- `unpack_and_copy_bitstream`: Reads a bitstream from a source structure, performs bitwise interleaving to reconstruct values, and writes the results to a destination buffer.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -449,11 +449,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `render_scanline_pixels`: Renders pixel data for scanlines by performing bit manipulation operations on source data and storing results at calculated memory locations.
+- `process_bit_interleaved_data`: Loops through a source table to extract bits, interleaves them into a new pattern, and stores the result in a destination table calculated from a pointer and an offset.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_video_registers`: Initializes video register values by setting specific bits in a memory location, then returns immediately without further processing.
+- `process_initial_loop_head`: The routine is the first code of a unit and executes from a loop head, but the specific instructions are unavailable.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -479,21 +479,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `set_and_clear_bits`: Sets and clears specific bits in a memory location through a pointer, with conditional execution based on a loop counter that decrements from a register value.
+- `modify_byte_via_loop`: Decrements a 16-bit counter in a loop, conditionally performs bitwise operations on a byte through a pointer, and finally applies a series of bitwise masks and sets to that same byte.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `toggle_bits_with_loop`: Toggles specific bits in memory locations through a loop that decrements a register, with calls to other routines and multiple bit manipulation instructions.
+- `loop_conditional_bit_manipulation`: Iterates through a loop based on a 16-bit counter, performing bitwise operations on a byte through a pointer if a zero flag is set, and then applies a sequence of bitwise masks and sets to that byte before returning.
 - `frag_btst_bne_rts_2`: Short code fragment that tests bit 5 of the memory at a4, then branches if the last result was not zero, then returns.
 - `frag_moveq_bclr_bset_move_btst_beq_rts`: Short code fragment that loads 0 into d7, then clears bit d7 of the memory at a3, then sets bit d7 of the memory at a3, then copies 127 to the memory at an offset from a4, then copies 100 to the memory at an offset from a4, then copies 8 to the memory at an offset from a4, then tests bit d7 of the memory at an offset from a4, then branches if the last result was zero, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_and_check`: Initializes a global variable to zero, performs bit clearing and setting operations on memory locations, and includes a conditional branch based on bit test results.
+- `update_loop_head`: Executes a sequence of instructions at the start of a loop and then branches back to the beginning of the same routine.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_nop_rts_btst_bne`: Short code fragment that pauses for one no-operation step (4 times in a row), then returns, then tests bit 5 of the memory at a4, then branches if the last result was not zero, then returns.
+- `frag_bset_nop_rts_btst_bne`: Short code fragment that sets bit 3 of the memory at a3, then pauses for one no-operation step (4 times in a row), then returns, then tests bit 5 of the memory at a4, then branches if the last result was not zero, then returns.
 - `configure_and_wait`: Clears and sets bits in memory, writes specific byte values to memory addresses, and waits for a bit to become set before returning.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)

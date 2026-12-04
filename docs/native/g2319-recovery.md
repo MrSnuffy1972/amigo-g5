@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 1 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 18 raw-word lines |
-| Functions named and described | pass, 642 of 642 named (0 author symbols), 642 of 642 described (387 by rule, 168 by the local model) |
+| Functions named and described | pass, 644 of 644 named (0 author symbols), 644 of 644 described (389 by rule, 168 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 96 of 96 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8699 of 8699 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 8705 of 8705 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 317218 |
-| code | 26954 |
-| data | 509321 |
+| asset | 316939 |
+| code | 26974 |
+| data | 509580 |
 | padding | 11 |
 | unused | 47616 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Smash TV (1991)(Ocean)[cr FLT][t +4 Legend].adf:bootblock | 1 | 72 | 4 |
 | logged disk load from Smash TV (1991)(Ocean)[cr FLT][t +4 Legend].adf boot-block load | 1 | 92 | 2 |
 | logged disk load from Smash TV (1991)(Ocean)[cr FLT][t +4 Legend].adf boot-block load | 1 | 252 | 10 |
-| logged disk load from Smash TV (1991)(Ocean)[cr FLT][t +4 Legend].adf boot-block load | 1 | 8283 | 626 |
+| logged disk load from Smash TV (1991)(Ocean)[cr FLT][t +4 Legend].adf boot-block load | 1 | 8289 | 628 |
 
 ## Cases handled
 
@@ -574,6 +574,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `configure_blt_data`: Loads a pointer from a table, performs bit tests on d2, calls another routine, and if a byte at offset 13 of a6 is not zero, adds values from a table and branches to another routine.
 - `frag_move_bmi_ext_sub_bhi_clr_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then branches if the last result was negative, then copies 64 to the memory at a6, then copies 65391 to d0, then copies d0 to the memory at an offset from a6, then sign-extends d0, then subtracts a location in the code from d0, then branches if the comparison was higher (unsigned), then clears the memory at an offset from a6, then returns.
 - `update_table_via_blt_parameters`: Calls a routine to configure bitplane parameters, then performs a loop to clear a series of 32-bit words in a table and executes several loops to update table values using data from another table.
+- `frag_movem_addi_bsr_bra`: Short code fragment that copies several registers to or from memory, then adds 48 to d0, then calls configure_blt_parameters_4, then jumps to another point in the code.
+- `tiny_addq_rts_4`: Small routine of 2 instructions that adds 8 to a7, then returns.
 - `empty_stub_29`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_bra_62`: Short code fragment that jumps to another point in the code.
 - `frag_bra_63`: Short code fragment that jumps to another point in the code.

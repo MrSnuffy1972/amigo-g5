@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 81 of 81 named (0 author symbols), 81 of 81 described (10 by rule, 70 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2857 of 2857 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 18432 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5354 of 5354 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5875 of 5875 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| code | 22754 |
-| data | 895531 |
-| padding | 3 |
+| code | 24766 |
+| data | 893521 |
+| padding | 1 |
 | unused | 7168 |
 
 ## Code units
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4870 | 70 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 324 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 44 | 4 |
-| Gnome (1991)(Real Arcade)[cr].adf bytes 1024-19456 (code never loaded by a reference run) | 1 | 0 | 0 |
+| Gnome (1991)(Real Arcade)[cr].adf bytes 1024-19456 (code never loaded by a reference run) | 1 | 521 | 0 |
 
 ## Cases handled
 
@@ -45,7 +45,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - gnome (1991)(real arcade)[cr]/Gnome (1991)(Real Arcade)[cr].adf: blocks 39-372 (bytes 19968-190976) outside the filesystem hold data, not code (opcode density 0.006, entropy 4.57)
 - gnome (1991)(real arcade)[cr]/Gnome (1991)(Real Arcade)[cr].adf: blocks 386-569 (bytes 197632-291840) outside the filesystem hold data, not code (opcode density 0.001, entropy 3.99)
 - gnome (1991)(real arcade)[cr]/Gnome (1991)(Real Arcade)[cr].adf: blocks 571-1759 (bytes 292352-901120) outside the filesystem hold data, not code (opcode density 0.002, entropy 5.78)
-- 1 never-loaded region(s), 18432 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 

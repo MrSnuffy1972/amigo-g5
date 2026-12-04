@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (532276 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 21 raw-word lines |
-| Functions named and described | pass, 759 of 759 named (0 author symbols), 759 of 759 described (216 by rule, 324 by the local model) |
+| Functions named and described | pass, 757 of 757 named (0 author symbols), 757 of 757 described (215 by rule, 324 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5561 of 5561 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 15678 of 15678 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 16146 of 16146 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 458426 |
-| code | 51724 |
-| data | 21898 |
+| code | 53206 |
+| data | 20416 |
 | padding | 228 |
 
 ## Code units
@@ -31,13 +31,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 101 | 100 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 121 | 46 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 79 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 80 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 246 | 6 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6904 | 231 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6905 | 230 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 51 | 29 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 372 | 16 |
-| mathtrans.library:mathtrans.library#unpacked | 3 | 6689 | 247 |
+| mathtrans.library:mathtrans.library#unpacked | 3 | 7155 | 246 |
 
 ## Cases handled
 
@@ -419,7 +419,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `link_three_objects_in_cycle`: If three object pointers are set and a third check passes, it links the three objects into a cycle through their link fields and returns the check result.
 - `link_three_slots_into_cycle`: If three slot pointers are set and a third check passes, it links the three objects into a cycle through their link fields and returns the check result.
 - `dispatch_handler_by_record_code`: Calls library function at offset -372 to get a record, and if it is set searches a four-entry table keyed by the record's code and calls the matching unnamed handler.
-- `decrement_counter_then_forward`: Decrements a stored counter when it is positive and the mode equals one, then calls an unnamed routine with a value from the caller's frame.
 - `perform_logical_or_and_branch`: Performs a bitwise OR on register d0 with itself and then branches to another routine.
 - `clear_d1_and_branch`: Clears the least significant byte of d1 and branches to another routine.
 - `process_command_and_call`: Subtracts zero from d0, performs a bitwise OR on d2 with zero, loads a pointer from a structure in a5, moves a word from offset 24 of that pointer into d0, pushes d0 onto the stack, calls another routine, increments the stack pointer, and branches to another routine.
@@ -635,7 +634,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_object_state`: Checks object state through library calls, updates flags in a structure based on comparison results, and performs conditional operations including calling another routine when a specific condition is met.
 - `update_table_entry`: Processes entries in a table by checking conditions and updating pointers, then increments a counter before looping back to process the next entry.
 - `initialize_and_dispatch`: Initializes multiple variables to zero, performs bounds checking on an index, and uses that index to jump to one of several code paths based on a lookup table.
-- `frag_addq_bra`: Short code fragment that adds 1 to the memory at an offset from a5, then jumps to another point in the code.
 - `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 - `allocate_and_initialize_2`: Allocates memory blocks through library calls, initializes structure fields with computed values, and performs conditional operations before returning.
 - `render_and_transform`: Handles rendering operations by calculating coordinates, performing transformations, and calling graphics library functions to update display buffers.

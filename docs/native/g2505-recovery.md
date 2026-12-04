@@ -11,22 +11,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 63 of 63 named (0 author symbols), 63 of 63 described (2 by rule, 60 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 431 of 431 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1161 of 1161 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1384 of 1384 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 6162 |
-| code | 3374 |
-| data | 893008 |
+| asset | 5182 |
+| code | 4044 |
+| data | 893318 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Deliverance (1992)(21st Century)(Disk 1 of 3)[cr SCX][t +10 ATX].adf:bootblock | 1 | 64 | 2 |
-| logged disk load from Deliverance (1992)(21st Century)(Disk 1 of 3)[cr SCX][t +10 ATX].adf boot-block load | 1 | 409 | 31 |
+| logged disk load from Deliverance (1992)(21st Century)(Disk 1 of 3)[cr SCX][t +10 ATX].adf boot-block load | 1 | 632 | 31 |
 | logged disk load from Deliverance (1992)(21st Century)(Disk 1 of 3)[cr SCX][t +10 ATX].adf boot-block load | 1 | 135 | 2 |
 | logged disk load from Deliverance (1992)(21st Century)(Disk 1 of 3)[cr SCX][t +10 ATX].adf boot-block load | 1 | 163 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 390 | 25 |

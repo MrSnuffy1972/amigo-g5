@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1817040 top-level bytes in 17 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 35 raw-word lines |
-| Functions named and described | pass, 115 of 115 named (0 author symbols), 115 of 115 described (13 by rule, 15 by the local model) |
+| Functions named and described | pass, 116 of 116 named (0 author symbols), 116 of 116 described (14 by rule, 18 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1120 of 1120 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 7168 bytes, 6 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2881 of 2881 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 7168 bytes, 7 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 3541 of 3541 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 4704 |
-| code | 10906 |
-| data | 1784942 |
-| padding | 104 |
+| code | 13004 |
+| data | 1782847 |
+| padding | 101 |
 | unused | 16384 |
 
 ## Code units
@@ -31,20 +31,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf boot-block load | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1689 | 63 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 106 | 10 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 109 | 10 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 394 | 15 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 32 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 135 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
-| Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf bytes 1536-8704 (code never loaded by a reference run) | 1 | 272 | 6 |
+| Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf bytes 1536-8704 (code never loaded by a reference run) | 1 | 923 | 7 |
 
 ## Cases handled
 
@@ -207,15 +207,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `execute_trap_sequence_and_call_subroutine`: Executes a series of software interrupts and then calls another routine.
+- `setup_memory_and_load_code`: Loads a pointer to a data area at address 14a3a into a0 and issues trap calls to set up memory regions, allocating 200 bytes and clearing a 15-byte block at address 14a7c.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `set_and_call`: Sets a global variable to a specific constant value, calls another routine, and then executes a trap instruction.
+- `store_global_and_call_routines`: Stores the value a fixed address into a global variable, then calls two other routines in sequence separated by a trap call.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `execute_traps_and_update_global`: Performs several traps, calls another routine, adds 1024 to a value derived from a register and stores it in a global variable, then calls two more routines.
+- `clear_and_allocate_memory_regions`: Clears d0 and issues a trap call, then loads address 14a7c into a0, clears d2, sets d1 to 15 and d0 to 11 for another trap call to allocate or configure memory.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -231,7 +231,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `execute_trap_sequence`: Executes a sequence of traps and calls to other routines, including a loop that continues until a specific value is returned from a routine, and performs a busy-wait loop on a global variable.
+- `initialize_and_poll_loop`: Sets up system state via multiple trap calls, converts a digit to ASCII, loads data into memory at a fixed address, then loops eight times calling another routine to execute traps and load code, checking if the result equals one to break out.
 - `load_code_and_trap`: Loads the value 10 into d0, executes trap 3, and then returns when the value in d0 is not zero, otherwise it returns after the trap.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 - `convert_digit_to_ascii_and_trap`: Adds 48 to a byte in a register, stores the result in a global variable, executes four traps, and calls itself recursively.
@@ -288,9 +288,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf bytes 1536-8704 (code never loaded by a reference run)
 
+- `issue_disk_io_command`: Saves registers d0-d1 and a0-a1 on the stack, loads an IORequest pointer from a global variable into a1, sets its command field at offset 28 to four, then calls the exec DoIO entry point through the exec base in a6.
 - `tiny_move_rts`: Small routine of 2 instructions that copies a0 to d0, then returns.
-- `iterate_and_modify`: Performs nested iterations through multiple loops, modifies data at specific memory locations, and calls other routines during execution.
+- `decompress_and_apply_bitmask_data`: Reads a structured data block from a global pointer, parses offset fields at positions 2, 6, and 14 to locate sub-blocks, then processes compressed segments by reading control bytes that specify either skip offsets or bitmask operations.
 - `frag_addq_movea_jmp`: Short code fragment that adds 8 to a0, then copies 4574 to a6, then copies an indexed entry from a6 to a6, then jumps to the address in a6.
 - `copy_structured_data_2`: Copies longword values from one memory location to another at specific offsets, advancing both pointers after each copy operation.
-- `loop_and_update`: Executes nested looping structures with conditional branches, modifies memory values at specific offsets, and calls other routines during execution.
+- `frag_movea_jmp`: Short code fragment that copies 4984 to a6, then copies an indexed entry from a6 to a6, then jumps to the address in a6.
 - `copy_pattern_data`: Copies 128 bytes from a source buffer to specific offsets in a destination buffer, advancing both pointers after each copy operation.

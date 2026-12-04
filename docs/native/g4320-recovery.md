@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901216 top-level bytes in 77 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 30 of 30 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 1072 of 1072 named (6 author symbols), 1072 of 1072 described (440 by rule, 584 by the local model) |
+| Functions named and described | pass, 1079 of 1079 named (6 author symbols), 1079 of 1079 described (447 by rule, 584 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2335 of 2335 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 54424 bytes, 8 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 33141 of 33141 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 54424 bytes, 15 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 33281 of 33281 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 300014 |
-| code | 99468 |
-| data | 200409 |
+| code | 99846 |
+| data | 200031 |
 | padding | 21261 |
 | unused | 280064 |
 
@@ -35,7 +35,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | copy | 2 | 1277 | 51 |
 | ml.music | 2 | 1021 | 33 |
 | keytest | 3 | 1921 | 67 |
-| piclink | 2 | 1868 | 46 |
+| piclink | 2 | 1869 | 46 |
 | test | 2 | 1491 | 44 |
 | editor2 | 2 | 2216 | 58 |
 | magelore | 7 | 9410 | 239 |
@@ -48,15 +48,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | diskfont.library | 15 | 1040 | 50 |
 | Magelore (1990)(J. Podesta)[cr PNS].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 6 |
-| magelore.o (raw code file, load address unknown) | 1 | 0 | 0 |
+| magelore.o (raw code file, load address unknown) | 1 | 42 | 0 |
 | ml.guild.o (raw code file, load address unknown) | 1 | 0 | 0 |
 | piclink.o (raw code file, load address unknown) | 1 | 0 | 0 |
-| ml.disk.o (raw code file, load address unknown) | 1 | 0 | 0 |
-| ml.combat.o (raw code file, load address unknown) | 1 | 0 | 0 |
+| ml.disk.o (raw code file, load address unknown) | 1 | 35 | 0 |
+| ml.combat.o (raw code file, load address unknown) | 1 | 11 | 3 |
 | ml.global.o (raw code file, load address unknown) | 1 | 0 | 0 |
-| ml.inter.o (raw code file, load address unknown) | 1 | 346 | 8 |
-| ml.people.o (raw code file, load address unknown) | 1 | 0 | 0 |
-| ml.text.o (raw code file, load address unknown) | 1 | 0 | 0 |
+| ml.inter.o (raw code file, load address unknown) | 1 | 348 | 8 |
+| ml.people.o (raw code file, load address unknown) | 1 | 26 | 4 |
+| ml.text.o (raw code file, load address unknown) | 1 | 23 | 0 |
 
 ## Cases handled
 
@@ -1213,6 +1213,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_5`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_6`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 
+### ml.combat.o (raw code file, load address unknown)
+
+- `frag_move_movem_unlk_rts_2`: Short code fragment that copies the memory at an offset from a5 to the memory at an offset from a3 (2 times in a row), then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `function_epilogue_46`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `function_epilogue_47`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+
 ### ml.inter.o (raw code file, load address unknown)
 
 - `initialize_audio_channels`: Initializes audio channel registers by copying values from memory locations, clears several DMA control registers, and sets up sound buffer pointers for audio playback.
@@ -1223,3 +1229,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `manage_audio_playback`: Manages audio playback by setting up channel pointers, performing loop operations to initialize registers, and updating counters for audio sample processing.
 - `empty_stub_23`: Empty routine: returns to the caller immediately without doing anything.
 - `process_audio_sample_data`: Processes audio sample data by loading values from tables, performing calculations with multipliers, and storing results into audio channel registers for playback.
+
+### ml.people.o (raw code file, load address unknown)
+
+- `function_epilogue_48`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `frag_movem_unlk_rts_move_beq_cmp_movea`: Short code fragment that restores saved registers from the stack, then removes the stack frame held in a5, then returns, then copies a2 to d0, then branches if the last result was zero, then copies the memory at a2 to d0, then compares d0 with d7, then branches if the last result was zero, then copies the memory at an offset from a2 to a2, then jumps to another point in the code.
+- `function_epilogue_49`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `function_epilogue_50`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (903264 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 6 raw-word lines |
-| Functions named and described | pass, 83 of 83 named (0 author symbols), 83 of 83 described (28 by rule, 52 by the local model) |
+| Functions named and described | pass, 85 of 85 named (0 author symbols), 85 of 85 described (29 by rule, 53 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 213 of 213 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2095 of 2095 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2428 of 2428 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 47611 |
-| code | 8090 |
-| data | 843259 |
+| asset | 46744 |
+| code | 8818 |
+| data | 843398 |
 | padding | 720 |
 | unused | 3584 |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Iron Trackers (1989)(Microids).adf:bootblock | 1 | 93 | 1 |
-| logged disk load from Iron Trackers (1989)(Microids).adf boot-block load | 1 | 1666 | 65 |
+| logged disk load from Iron Trackers (1989)(Microids).adf boot-block load | 1 | 1999 | 67 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 316 | 16 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
 
@@ -124,7 +124,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_tracking_data_2`: Processes tracking information by copying a byte value from a register to memory, then calling another routine to handle the data, and finally updating a counter and memory location before branching back to the beginning.
 - `update_tracking_data`: Updates tracking information by copying a byte value from a register to memory, then calling another routine to process the data, and finally incrementing counters.
 - `frag_adda_neg_addq_bmi_move_dbra_subi_r`: Short code fragment that adds d7 to a5, then negates d7, then adds 7 to d7, then branches if the last result was negative, then copies 37 to the memory at a5 (advancing a5), then loops back while counting down d7, then subtracts 32000 from a fixed memory address, then returns.
+- `frag_move_clr_movea_jsr_subq_dbra_rts`: Short code fragment that copies 512 to the memory at an offset from a1, then clears the memory at an offset from a1, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a6, then subtracts 1 from d6, then copies the memory at a5 (advancing a5) to the memory at a6 (advancing a6), then loops back while counting down d6, then returns.
 - `translate_indexed_byte_and_call`: Reads a byte indexed by d0 through a6, adds one of two constants depending on a0, uses it to fetch a table byte into memory through a1, then calls another entry.
+- `unpack_nibbles_to_bitplane`: Reads 32-bit words from a source table pointed to by a6, extracts high and low nibbles using masks in d2 and d3, interleaves them via swap/shift/or operations, and writes the resulting bytes sequentially into a destination buffer pointed to by a5 using movep.l stores, advancing the destination pointer by 8 bytes for each pair of source words processed.
 - `merge_shifted_four_plane_rows`: Repeatedly reads groups of source words through a5, shifts four plane values by d5 and d6, clears covered destination bits, merges values through a4, adjusts pointers, and returns.
 - `merge_shifted_six_plane_rows`: Processes a larger sequence of source word groups through a5, shifts multiple plane values, masks and merges them into destination words through a4, advances rows, and returns.
 

@@ -7,20 +7,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (2074133 top-level bytes in 37 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 229 of 229 named (0 author symbols), 229 of 229 described (86 by rule, 139 by the local model) |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 16 raw-word lines |
+| Functions named and described | pass, 259 of 259 named (0 author symbols), 259 of 259 described (87 by rule, 158 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2610 of 2610 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 130816 bytes, 9 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6238 of 6238 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 130816 bytes, 39 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 12348 of 12348 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 781165 |
-| code | 30396 |
-| data | 1262555 |
-| padding | 17 |
+| code | 60024 |
+| data | 1232915 |
+| padding | 29 |
 
 ## Code units
 
@@ -32,7 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5713 | 172 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 38 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 44 | 23 |
-| aunt_arctic_adventure (raw code file, load address unknown) | 1 | 182 | 9 |
+| aunt_arctic_adventure (raw code file, load address unknown) | 1 | 6292 | 39 |
 
 ## Cases handled
 
@@ -43,7 +43,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 33 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - AuntArcticAdventure_v1.0/AuntArcticAdventure_v1.0_hdf/AuntArcticAdventure/data/aunt_arctic_adventure: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- 1 never-loaded region(s), 130816 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -305,3 +304,33 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `wait_for_raster_line`: Busy-waits by reading the beam position registers (VPOSR/VHPOSR) until the display beam reaches a given raster line, then returns.
 - `clear_memory_block`: Clears a block of memory by setting each byte to zero, iterating through a specific number of bytes and locations.
 - `copy_table_data`: Calculates an offset from a global table and copies several bytes from that table into a destination structure at specific intervals.
+- `validate_and_copy_compressed_table`: First checks for a magic constant at a0 and if absent calls another routine in a loop 64 times.
+- `initialize_state_structure_fields`: Calls another routine via bsr, then stores a2 into two longword fields at offsets 1190 and 1194 from a6, clears words at offsets 1210 and 1212, sets words at offsets 1178 and 1180 to -1, clears the word at offset 1176, and stores constants 6640 and 6656 at offsets 1174 and 1198 from a6.
+- `check_flag_bits_and_return`: Tests bit 14 of a byte at offset 1096 from a6 and branches back to itself if set, otherwise returns.
+- `open_libraries_and_set_up_main_loop`: Stores an initial value at offset 1264 from a6, clears a large block of memory starting near address a fixed address down to zero in word-sized steps, then reads joystick or mouse data from JOY0DAT and JOY1DAT registers.
+- `load_music_module_and_initialize`: Calls graphics.library BltBitMap via a library function pointer, then stores one of several module addresses into a global pointer depending on which path is taken.
+- `update_audio_channels_and_dispatch`: Increments a global frame counter and when it reaches 6, resets DMA control, clears audio channel length registers for all four channels if their flags are set, advances a pattern offset by 16 wrapping at 1024 to advance a song position, and checks whether the pattern index matches a target to signal completion.
+- `dispatch_command_from_structure`: Reads the low nibble of byte at offset 2 from a6 as a command code and branches to handle commands 0 through 15.
+- `update_audio_channel_parameters`: Checks a6 against several known addresses and returns early with a pointer in a4 if matched, otherwise computes an audio sample offset from a global index and byte at a table offset, then calls another routine four times to configure each of the four audio channels at hardware addresses starting at a fixed address.
+- `process_audio_channel_state`: Copies data from a source pointed to by a0 plus d1 into a structure, checks a nibble field shifted right by 4, and if nonzero indexes into tables using that value multiplied by 30 to load parameters.
+- `count_table_entries_and_convert`: Scans a table pointed to by a1 counting entries until a negative byte is found; if a match with d0 is found first, it converts the count to decimal digits and stores them as ASCII characters in a buffer.
+- `frag_lea_moveq_movem_bsr_rts`: Short code fragment that loads the address of a location in the code into a6, then loads the address of a location in the code into a0, then loads 0 into d0, then copies several registers to or from memory, then calls another routine (5 times in a row), then returns.
+- `count_and_hash_string`: Counts characters in a null-terminated string, calculates a hash value using multiplication, addition, and bit masking operations with a fixed divisor, then stores the result.
+- `load_sprite_data_from_source`: Tests a flag byte at offset 94 from a6 and returns if negative, otherwise calls another routine with d0 set to 880.
+- `validate_and_copy_track_data`: Looks up a track entry via a table indexed by a word at offset 92 of the structure in a6, retrieves a data block with a helper routine, and compares its header bytes against expected values from the structure.
+- `frag_cmpi_bcs_bhi_subi_rts`: Short code fragment that compares d2 with 97, then branches if the carry flag is set, then compares d2 with 122, then branches if the comparison was higher (unsigned), then subtracts 32 from d2, then returns.
+- `initialize_cia_ports_and_poll_disk_ready`: Sets DMACON to enable DMA channels, configures CIA-B data direction register B to output mode (value 3), sets CIA-B port B to all-ones, clears bit 7 of CIA-A port A, then reads CIA-B port B and clears a variable number of bits in it based on the word at offset 2 from a6 plus 3.
+- `frag_move_st_addq_bclr_ror_bset_rts`: Short code fragment that copies d0 to the stack, then sets the memory at a5 to all ones, then copies the memory at an offset from a6 to d0, then adds 3 to d0, then clears bit d0 of the memory at a5, then rotates d7 right by 8, then sets bit d0 of the memory at a5, then copies the top of the stack to d0, then returns.
+- `validate_and_load_track_data`: Validates that d0 is non-negative and does not exceed a boundary word at offset 90 from a6, divides d0 by 11, and compares the quotient with a word at offset 16; if they differ it stores the new value and calls several subroutines to search for valid data blocks.
+- `frag_move_st_bsr_rts`: Short code fragment that copies d0 to the stack, then sets the memory at an offset from a6 to all ones, then calls another routine (2 times in a row), then copies the top of the stack to d0, then returns.
+- `frag_tst_bpl_bset_btst_beq_bsr_bra_clr`: Short code fragment that tests the memory at an offset from a6, then branches if the last result was not negative, then sets bit 1 of the memory at a5, then tests bit 4 of the memory at an offset from a5, then branches if the last result was zero, then calls another routine, then jumps to another point in the code, then clears the memory at an offset from a6, then returns.
+- `update_direction_flags_from_position`: Reads a word at offset 16 from a6, shifts it right by 1, and sets or clears bit 2 of the byte at a5 based on whether the original value was odd.
+- `frag_move_bclr_ror_bset_dbra_st_rts`: Short code fragment that copies d7 to the stack, then clears bit 0 of the memory at a5, then rotates d7 right by 8, then sets bit 0 of the memory at a5, then copies the memory at an offset from a6 to d7, then loops back while counting down d7, then sets the memory at an offset from a6 to all ones, then copies the top of the stack to d7, then returns.
+- `frag_tst_beq_move_dbra_sf_rts`: Short code fragment that tests the memory at an offset from a6, then branches if the last result was zero, then copies d7 to the stack, then copies the memory at an offset from a6 to d7, then loops back while counting down d7, then clears the memory at an offset from a6, then copies the top of the stack to d7, then returns.
+- `search_and_load_track_data`: Loops up to 12 times calling two subroutines to configure and search for valid data; on success it stores a byte at offset 25 from a6, computes values by subtracting d1 from 12 and multiplying by 1088, storing results at offsets 34, 38, 32, and 36 from a6.
+- `configure_display_control_registers`: If d0 is nonzero, writes several word constants to offsets 36, 158, and 126 from a4, copies a0 into offset 32 from a4, then computes half of d0 plus 32769 and stores the result at offset 36 from a4 twice before returning.
+- `frag_move_btst_bne_subq_moveq_rts`: Short code fragment that copies 2 to the memory at an offset from a4, then copies an address to d0, then tests bit 1 of the memory at an offset from a4, then branches if the last result was not zero, then subtracts 1 from d0, then branches if the last result was not zero, then loads 253 into d0, then returns, then loads 0 into d0, then returns.
+- `frag_movea_moveq_clr_lea_dbra_rts`: Short code fragment that copies the memory at an offset from a6 to a0, then loads 10 into d0, then clears the memory at an offset from a0, then loads the address of the memory at an offset from a0 into a0, then loops back while counting down d0, then returns.
+- `process_multiple_data_blocks_with_xor`: Loops d7 times, each iteration calling a checksum routine, incrementing a counter at offset 25 from a6 (wrapping at 10), and comparing the result.
+- `verify_data_block_checksum`: XORs ten longwords read sequentially from a buffer pointed to by a1, masks the result with d5, calls another routine to compute an expected value, and compares them.
+- `frag_move_and_add_or_rts`: Short code fragment that copies the memory at a1 (advancing a1) to d0, then masks d0 with d5, then copies the memory at a1 (advancing a1) to d2, then masks d2 with d5, then adds d0 to d0, then merges d2 into d0, then returns.

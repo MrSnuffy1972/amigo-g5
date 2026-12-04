@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (860608 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 10 raw-word lines |
-| Functions named and described | pass, 47 of 47 named (0 author symbols), 47 of 47 described (11 by rule, 26 by the local model) |
+| Functions named and described | pass, 49 of 49 named (0 author symbols), 49 of 49 described (11 by rule, 26 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 102 of 102 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1013 of 1013 instructions identical in start and length, 0 mismatches |
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Distant Armies - A Playing History of Chess (1988)(Eagle Tree Software)[cr Band][a].adf:bootblock | 1 | 40 | 2 |
-| logged disk load from Distant Armies - A Playing History of Chess (1988)(Eagle Tree Software)[cr Band][a].adf boot-block load | 1 | 129 | 6 |
+| logged disk load from Distant Armies - A Playing History of Chess (1988)(Eagle Tree Software)[cr Band][a].adf boot-block load | 1 | 129 | 8 |
 | logged disk load from Distant Armies - A Playing History of Chess (1988)(Eagle Tree Software)[cr Band][a].adf boot-block load | 1 | 469 | 16 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 375 | 23 |
 
@@ -75,6 +75,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (sub.w) and then falls through into the code that follows, with no return of its own.
 - `append_copper_color_wait_chess`: Writes d0, a copper wait longword, and d1 through a2, advances the pointer, adds 256 to d0, and returns for the chess loader.
 - `append_color_register_pair_chess`: Calls the chess wait-entry writer, appends two colour-register words with d3, lowers d3 by 273, raises d0 by 512, and returns.
+- `allocate_chess_display_buffers`: Initializes two memory structures, invokes three operating-system library vectors, reads a byte table, and branches repeatedly to the chess copper builder.
+- `run_chess_display_until_button`: Clears four bytes, periodically builds copper entries, calls a graphics vector, updates spaced bytes, polls CIAA_PRA, restores registers, and returns.
 - `call_builder_adjust_d2_a2_chess`: Calls the adjacent chess builder, adds 384 to d2, subtracts d4 from a2, and falls through into the next code.
 - `invoke_two_os_operations_chess`: Passes a3, d2 and d3 to one library call, passes a2 and d4 to another, advances a2 by d4, and returns.
 

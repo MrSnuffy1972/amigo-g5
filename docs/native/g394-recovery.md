@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1844494 top-level bytes in 255 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 14 of 14 units identical (bytes and relocations), 139 raw-word lines |
-| Functions named and described | pass, 988 of 988 named (0 author symbols), 988 of 988 described (93 by rule, 546 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 5762 of 5763 (99.98%) |
+| Functions named and described | pass, 1027 of 1027 named (0 author symbols), 1027 of 1027 described (120 by rule, 555 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 6145 of 6146 (99.98%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 17283 of 17286 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 18052 of 18055 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 33216 |
-| code | 60308 |
-| data | 1412411 |
+| code | 62752 |
+| data | 1409967 |
 | padding | 26751 |
 | unused | 311808 |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Gloom (1995)(Black Magic)(AGA)[cr PSG](Disk 1 of 2).adf:Gloom->HD | 1 | 4983 | 372 |
-| Gloom (1995)(Black Magic)(AGA)[cr PSG](Disk 1 of 2).adf:Gloom | 1 | 9341 | 416 |
+| Gloom (1995)(Black Magic)(AGA)[cr PSG](Disk 1 of 2).adf:Gloom | 1 | 9968 | 455 |
 | Gloom (1995)(Black Magic)(AGA)[cr PSG](Disk 1 of 2).adf:setpatch | 2 | 1815 | 124 |
 | Gloom (1995)(Black Magic)(AGA)[cr PSG](Disk 1 of 2).adf:GLTRO.EXE | 3 | 160 | 5 |
 | Gloom (1995)(Black Magic)(AGA)[cr PSG](Disk 1 of 2).adf:bootblock | 1 | 18 | 1 |
@@ -37,8 +37,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 154 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 184 | 20 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 325 | 20 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 2 |
 | unit:u3#packproof-None#unpacked | 1 | 365 | 20 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 
@@ -159,7 +159,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - gloom (1995)(black magic)(aga)[cr psg](disk 2 of 2)/Gloom (1995)(Black Magic)(AGA)[cr PSG](Disk 2 of 2).adf:objs/phantom: CrunchMania Data (xfd)-packed, unpacked with ancient (11064 -> 100452 bytes)
 - gloom (1995)(black magic)(aga)[cr psg](disk 2 of 2)/Gloom (1995)(Black Magic)(AGA)[cr PSG](Disk 2 of 2).adf:objs/phantom2: CrunchMania Data (xfd)-packed, unpacked with ancient (1206 -> 3180 bytes)
 - gloom (1995)(black magic)(aga)[cr psg](disk 2 of 2)/Gloom (1995)(Black Magic)(AGA)[cr PSG](Disk 2 of 2).adf:objs/demon2: CrunchMania Data (xfd)-packed, unpacked with ancient (970 -> 2614 bytes)
-- 68 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- 102 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address (play-lgpc01): 115 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpc01): 147 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -938,6 +938,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_to_offset_23038`: Branches to the instruction at offset 23038.
 - `execute_multiple_subroutines`: Performs three different sequences of operations involving calling subroutines via pointers and writing values to global variables or memory locations.
 - `store_word_to_global_4`: Stores the word in d0 into a global variable and returns.
+- `frag_andi_mulu_lsr_rts`: Short code fragment that masks d0 with 255, then multiplies d0 by a location in the code (unsigned), then shifts d0 right by 6, then returns.
 - `process_resource_byte`: Pushes the value in a2 onto the stack, compares the byte at the address in a2 to 77, and if they are equal, calls two subroutines; otherwise it restores a0 from the stack and performs an unconditional branch.
 - `branch_to_address`: Performs a branch to a fixed address.
 - `relocate_pointer_table_entries`: Walks a chain of records and, for each active one, adds the record's base address to a run of longword fields starting at a fixed offset, using a count stored in the record.
@@ -950,11 +951,49 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `enable_dma_channel`: Calculates an offset into a table, checks a bit in a global variable, and if the bit is set and the index is less than 4, writes a value to the DMA controller register to enable a channel.
 - `loop_enable_dma`: Runs a loop 15 times, calling another routine during each iteration.
 - `update_sprite_dma_and_animation`: Checks a bitmask in a global variable and a pointer to determine if a DMA channel should be enabled via DMACON. It then calculates an animation frame index using a timer and sprite properties, updates a pointer in a structure at offset 78 of a5, and modifies sprite data based on the calculated frame.
-- `update_sprite_animation_state`: Calculates an animation frame index based on a timer and sprite properties, updates a pointer in a structure at offset 78 of a5, and modifies several values in a structure at offset 26 of a5 to manage frame timing and animation offsets.
-- `calculate_scaled_index`: Performs several arithmetic operations including division and multiplication using values from a0, a3, and a5 to calculate an index, then updates a value at offset 78 of a5 and stores a word from a table into a5.
-- `compare_and_set_d3`: Adds d0 to d2, compares d3 with 1, and if d3 is not higher than 1, sets d3 to 0 and branches.
-- `update_structure_fields_2`: Calculates a value using D2 and D3, compares it to D1, and then writes either the value or a derived value to a table and updates several fields in a structure in a5.
-- `update_structure_fields`: Stores d2 into a structure at offset 26 of a5, writes a 16-bit value derived from d3 and d0 to the address in a1, stores a value derived from d3 and d2 at offset 30 of a5, and stores d5 at offset 20 of a5.
+- `process_sprite_command_stream`: Decrements a frame-delay counter at offset 790 of the game state, resetting it to 4 when expired before advancing a level frame index and selecting a graphics sub-table.
+- `dispatch_command_byte`: Tests a command byte in d4 against values 240–255 and dispatches accordingly: stores a low value as a scaled parameter via calculate_scaled_value, copies d5 into the sprite structure at a5 and resets it, clears a word at offset 40 of a2 and disables DMA, reads a word from a table indexed by decremented d5 into offset 20 of a5, or enables a DMA channel using d7.
+- `frag_cmp_bgt_move_bra`: Short code fragment that compares d7 with 3, then branches if the comparison was greater, then copies d4 to the memory at an offset from a5, then jumps to another point in the code.
+- `compute_scroll_offset_from_input`: Reads a signed byte from d4; if negative, masks it with 127 and stores the result at offset 6 of a sprite entry indexed by the byte at offset 1 of the structure in a5 (shifted left by 3).
+- `frag_move_bra_2`: Short code fragment that copies d4 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_bra_3`: Short code fragment that copies d4 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_tst_bne_move_bra`: Short code fragment that tests d4, then branches if the last result was not zero, then copies the memory at an offset from a2 to the memory at an offset from a6, then jumps to another point in the code.
+- `frag_tst_beq_subq_bra`: Short code fragment that tests the memory at an offset from a6, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a6, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_move_addq_bra`: Short code fragment that copies d4 to the memory at an offset from a6, then copies the memory at an offset from a6 to d0, then adds 1 to d0, then copies d0 to the memory at an offset from a6, then jumps to another point in the code.
+- `frag_moveq_move_asl_bra`: Short code fragment that loads 0 into d1, then copies the memory at an offset from a5 to d1, then shifts d1 left by 3, then copies d4 to an indexed entry from a4, then jumps to another point in the code.
+- `frag_move_lsr_andi_bra`: Short code fragment that copies d4 to d0, then shifts d4 right by 4, then masks d0 with 15, then copies d4 to the memory at an offset from a5, then copies d0 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_lsl_move_bra`: Short code fragment that shifts d4 left by 8, then copies d4 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_st_bra`: Short code fragment that copies d4 to the memory at an offset from a2, then sets the memory at an offset from a6 to all ones, then jumps to another point in the code.
+- `frag_move_addq_bra_2`: Short code fragment that copies 511 to the memory at an offset from a6, then adds 1 to d4, then copies d4 to the memory at an offset from a6, then jumps to another point in the code.
+- `update_sprites_and_dma`: Updates sprite animation frames by indexing into a graphics table using a frame counter and a speed byte, then iterates through the sprite list to decrement timers and write new Y-coordinates to hardware registers via DMACON writes when vertical scroll or movement conditions are met.
+- `clamp_vertical_scroll_position`: Tests a flag byte in d3 and branches away if nonzero; otherwise tests bit 5 of a hardware register at offset 799 from a4, branching to another routine if set.
+- `frag_tst_bne_sub_move_bra`: Short code fragment that tests d3, then branches if the last result was not zero, then subtracts d4 from the memory at an offset from a5, then copies the memory at an offset from a5 to d5, then jumps to another point in the code.
+- `frag_tst_bne_btst_add_move_bra`: Short code fragment that tests d3, then branches if the last result was not zero, then tests bit 5 of the memory at an offset from a4, then branches if the last result was not zero, then adds d4 to the memory at an offset from a5, then copies the memory at an offset from a5 to d5, then jumps to another point in the code.
+- `frag_tst_bne_add_move_bra`: Short code fragment that tests d3, then branches if the last result was not zero, then adds d4 to the memory at an offset from a5, then copies the memory at an offset from a5 to d5, then jumps to another point in the code.
+- `compute_sprite_animation_frame`: Tests whether the sprite animation counter in d4 is zero and exits if so; otherwise divides a timer value in d3 by 3, uses the quotient to select between the low or high nibble of the counter byte, adds the base frame offset from the sprite structure at (a5), then indexes into a word table pointed to by offset 78 of that structure using the computed frame number doubled as an index, loading the result into d5.
+- `frag_move_bra_4`: Short code fragment that copies 6 to the memory at an offset from a5, then jumps to another point in the code.
+- `update_sprite_frame_and_offset`: Updates a sprite structure pointed to by a5: stores the low nibble of d4 as a speed or frame-rate value at offset 36, and the high nibble shifted right by three bits (masked to six bits) as a direction index at offset 35.
+- `frag_tst_bne_btst_bsr_bra`: Short code fragment that tests d3, then branches if the last result was not zero, then tests bit 5 of the memory at an offset from a4, then branches if the last result was not zero, then calls another routine, then jumps to another point in the code.
+- `update_sprite_scroll_offset`: Updates a sprite's scroll offset: stores the low nibble of d4 as a speed multiplier at offset 94 and the high nibble (shifted right by 2, masked to 62) as an increment at offset 96 of the structure in a5.
+- `frag_tst_bne_btst_bsr_bra_2`: Short code fragment that tests d3, then branches if the last result was not zero, then tests bit 5 of the memory at an offset from a4, then branches if the last result was not zero, then calls another routine, then jumps to another point in the code.
+- `frag_move_moveq_andi_bne_sub`: Short code fragment that copies d4 to d0, then loads 0 into d1, then copies the memory at an offset from a5 to d1, then masks d0 with 240, then branches if the last result was not zero, then subtracts d4 from d1.
+- `frag_bpl_moveq_bra_lsr_add`: Short code fragment that branches if the last result was not negative, then loads 0 into d1, then jumps to another point in the code, then shifts d0 right by 4, then adds d0 to d1.
+- `frag_cmp_ble_moveq_move_rts`: Short code fragment that compares d1 with 64, then branches if the comparison was less or equal, then loads 64 into d1, then copies d1 to the memory at an offset from a5, then returns.
+- `frag_tst_bne_move_add_bsr_bra`: Short code fragment that tests d3, then branches if the last result was not zero, then copies the memory at an offset from a5 to d1, then adds d4 to d1, then calls another routine, then jumps to another point in the code.
+- `frag_tst_bne_move_sub_bsr_bra`: Short code fragment that tests d3, then branches if the last result was not zero, then copies the memory at an offset from a5 to d1, then subtracts d4 from d1, then calls another routine, then jumps to another point in the code.
+- `frag_tst_bne_btst_bsr_bra_3`: Short code fragment that tests d3, then branches if the last result was not zero, then tests bit 5 of the memory at an offset from a4, then branches if the last result was not zero, then calls another routine, then jumps to another point in the code.
+- `clamp_offset_within_bounds`: Reads a 16-bit bound value from offset 32 of the structure in a5 and exits if it is zero, otherwise reads a 16-bit offset from offset 20 and a byte delta from offset 82.
+- `frag_sub_cmp_bgt_move_clr_bra`: Short code fragment that subtracts d4 from d1, then compares d1 with d0, then branches if the comparison was greater, then copies the memory at an offset from a5 to d1, then clears the memory at an offset from a5, then copies d1 to the memory at an offset from a5, then copies d1 to d5, then jumps to another point in the code.
+- `frag_move_cmp_bge_sub_bra`: Short code fragment that copies the memory at an offset from a5 to d5, then compares d3 with 3, then branches if the comparison was greater or equal, then subtracts d4 from d5, then jumps to another point in the code.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `frag_tst_bne_addq_move_bra`: Short code fragment that tests the memory at an offset from a6, then branches if the last result was not zero, then adds 1 to d4, then copies d4 to the memory at an offset from a6, then jumps to another point in the code.
+- `frag_cmp_bne_clr_bra`: Short code fragment that compares d3 with d4, then branches if the last result was not zero, then clears the memory at an offset from a5, then jumps to another point in the code.
+- `check_sprite_frame_divisor`: Copies d4 into d1, shifts d4 right by 4 bits, and if the result is nonzero compares it against d3; when equal it calls a helper routine.
+- `update_sprite_position_and_dma`: Reads the joystick register at a fixed address, tests bit d7 of the global word at 7280 as a per-sprite enable flag, and when set stores a 16-bit value from offset 20 of the structure in a5 into offset 6 of the object pointed to by offset 22 of a5, then calls a random-number routine to write a byte at offset 9 of that object based on either offset 97 or offset 2 of a5 depending on the sign of offset 97.
+- `enter_infinite_loop`: Checks if a hardware register value matches itself, otherwise it enters an infinite loop, and returns.
+- `write_pending_entry_and_shift`: Shifts an input flag value right by one bit.
+- `dispatch_input_and_toggle_fire`: Compares d4 against values 241, 242, and 243; for the first two it calls another routine only when d3 equals 3.
+- `update_sprite_scroll_and_dma`: Reads a byte flag from the structure in a5 and returns if zero, otherwise computes a scroll offset by adding d3 to the byte at offset 7 or replacing it with the byte at offset 8 when the current value is negative and that byte is nonzero.
 - `calculate_scaled_value`: Checks a bit in a structure pointed to by a value at offset 8 of a6; if the bit is clear, it calculates a value using a table lookup or division and stores the resulting two bytes at offsets 22 and 26 of the structure in a6; otherwise, it performs a different division using a value at offset 792 and stores the result.
 - `update_data_tables`: Calculates a series of values by multiplying a byte from a structure by a value at offset 786 and storing the results in a table starting at offset 18 of a structure; then, if another structure is valid, it copies bytes from that structure into a second table at offset 126 of a6.
 - `execute_conditional_subroutines`: Calls a subroutine, checks if the result in d0 is non-zero, and if so, calls another subroutine and sets d0 to 255 before returning; otherwise it returns.
@@ -1184,11 +1223,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `validate_and_process`: Checks text content against specific values and performs conditional operations based on a global variable, then calls external functions multiple times.
 - `frag_bsr_movem_rts`: Short code fragment that calls another routine, then restores saved registers from the stack, then returns.
 - `perform_mathematical_operations`: Performs mathematical calculations using library functions, handles conditional execution based on a global variable, and returns computed results.
-- `empty_stub_9`: Empty routine: returns to the caller immediately without doing anything.
+- `convert_bcd_to_scaled_masked_values`: Loops over a source table of 16-bit words, extracting three BCD nibbles from each word, summing them, clamping the total to 47 if it exceeds that value, dividing by 3, and replicating the quotient into all three nibble positions to form a 12-bit mask.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_clr_jsr_movem_rts`: Short code fragment that clears a fixed memory address, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_clr_jsr_rts`: Short code fragment that saves registers on the stack, then clears a fixed memory address, then calls another routine, then restores saved registers from the stack, then returns.
 - `frag_move_rts`: Short code fragment that copies d0 to a fixed memory address, then returns.
 
 ### unit:u3#packproof-None#unpacked

@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (902544 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 4 raw-word lines |
 | Functions named and described | pass, 63 of 63 named (0 author symbols), 63 of 63 described (2 by rule, 60 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 431 of 431 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 508 of 508 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1384 of 1384 instructions identical in start and length, 0 mismatches |
 
@@ -37,7 +37,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - deliverance (1992)(21st century)(disk 1 of 3)[cr scx][t +10 atx]/Deliverance (1992)(21st Century)(Disk 1 of 3)[cr SCX][t +10 ATX].adf: the boot block reads 4608 bytes from disk offset 1024 to an address (found statically); recovered as a unit
 - deliverance (1992)(21st century)(disk 1 of 3)[cr scx][t +10 atx]/Deliverance (1992)(21st Century)(Disk 1 of 3)[cr SCX][t +10 ATX].adf: the boot block reads 1536 bytes from disk offset 2560 to an address (found statically); recovered as a unit
 - deliverance (1992)(21st century)(disk 1 of 3)[cr scx][t +10 atx]/Deliverance (1992)(21st Century)(Disk 1 of 3)[cr SCX][t +10 ATX].adf: the boot block reads 4096 bytes from disk offset 890880 to an address (found statically); recovered as a unit
-- runtime segment an address: 259 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 336 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 jump target
 - deliverance (1992)(21st century)(disk 1 of 3)[cr scx][t +10 atx]/Deliverance (1992)(21st Century)(Disk 1 of 3)[cr SCX][t +10 ATX].adf: 3 logged loads cover 8704 bytes of the image
 - deliverance (1992)(21st century)(disk 1 of 3)[cr scx][t +10 atx]/Deliverance (1992)(21st Century)(Disk 1 of 3)[cr SCX][t +10 ATX].adf: blocks 1748-1759 (bytes 894976-901120) outside the filesystem hold data, not code (opcode density 0.000, entropy 3.70)

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1852224 top-level bytes in 112 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 29 of 29 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 2008 of 2008 named (0 author symbols), 2008 of 2008 described (116 by rule, 96 by the local model) |
+| Functions named and described | pass, 2037 of 2037 named (0 author symbols), 2037 of 2037 described (123 by rule, 96 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3742 of 3742 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 441707 bytes, 24 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 36906 of 36906 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 37327 of 37327 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 741985 |
-| code | 112162 |
-| data | 795347 |
+| code | 113222 |
+| data | 794287 |
 | padding | 28650 |
 | unused | 174080 |
 
@@ -36,7 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | endif | 1 | 2 | 1 |
 | if | 2 | 413 | 15 |
 | version | 11 | 574 | 18 |
-| D-Generation (1991)(Mindscape)[cr Nemesis][t +6 Legend](Disk 1 of 2).adf:dgen | 46 | 31979 | 1846 |
+| D-Generation (1991)(Mindscape)[cr Nemesis][t +6 Legend](Disk 1 of 2).adf:dgen | 46 | 32339 | 1875 |
 | D-Generation (1991)(Mindscape)[cr Nemesis][t +6 Legend](Disk 1 of 2).adf:FairLight | 2 | 267 | 8 |
 | D-Generation (1991)(Mindscape)[cr Nemesis][t +6 Legend](Disk 1 of 2).adf:bootblock | 1 | 18 | 1 |
 | D-Generation (1991)(Mindscape)[cr Nemesis][t +6 Legend](Disk 2 of 2).adf:bootblock | 1 | 10 | 1 |
@@ -1130,6 +1130,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_object_flags_2`: Checks the byte at offset 153 of the structure in a0 and returns immediately if it is zero.
 - `set_object_flags`: Writes one to offset 152, zero to offset 153, one to offset 157, and zero to offset 8 within the structure pointed to by a global variable.
 - `dispatch_via_table`: Saves d7 and a3 on the stack, copies d0 into d7, saves a0 into a3, sign-extends d0, and jumps into a dispatch table indexed by the value when it is not ten, otherwise it returns.
+- `frag_movea_bsr_bra`: Short code fragment that copies a3 to a0, then calls function_epilogue_17, then jumps to another point in the code.
+- `frag_bsr_moveq_bra`: Short code fragment that calls function_epilogue_17, then loads 1 into d0, then jumps to another point in the code.
 - `function_epilogue_17`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `process_active_entries`: Checks specific bytes in a structure and, if certain conditions are met, updates several bytes in that structure and calls another routine.
 - `store_a0_on_stack`: Stores the value from a0 onto the stack at an offset from a5 and returns.
@@ -1642,7 +1644,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_flag_and_set_bytes`: Calls a routine to obtain a value, and if that value equals 132 it sets the bytes at offsets 176 and 178 of the structure in a2 to 1, clears the byte at offset 161, and, when the byte at offset -32063 of the structure in a4 is nonzero, copies the byte at offset -32345 to offset 3 of the structure in a2; otherwise it returns.
 - `handle_struct_copy_dispatch`: Copies the byte at offset 3 of the first structure to a global variable and sets the byte at offset 168 of the second structure to 255.
 - `copy_structure_and_count`: Copies four bytes from a source structure to a destination structure and increments a global counter byte.
-- `set_flag_and_branch_on`: Writes the byte 1 to the location 161 bytes past the address in a2, then branches to a shared tail at another routine's address.
-- `set_flag_byte_and_branch`: Writes the byte 1 to the location 178 bytes past the address in a2, then branches to a shared tail at another routine's address.
 
 The function list continues in: g1812-recovery-functions-2.md.

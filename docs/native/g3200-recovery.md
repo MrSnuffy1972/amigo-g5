@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (918720 top-level bytes in 100 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 196 raw-word lines |
 | Functions named and described | pass, 191 of 191 named (0 author symbols), 191 of 191 described (80 by rule, 88 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2546 of 2546 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 2550 of 2550 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 5426 of 5426 instructions identical in start and length, 0 mismatches |
 
@@ -44,12 +44,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - 3 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address (play-rs-m1500): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 494 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500-unpk00): 31 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 284 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - contact (1990)(double density)[m bootblock]/Contact (1990)(Double Density)[m Bootblock].adf:cascade: crunched executable decrunched by XFDMaster (PowerPacker 2.3 (xfd), 36216 -> 57252 bytes), 25 of 25 windows confirmed in reference RAM: recovered as a hunk executable
 - self-modifying code at an address (8 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: runtime segment an address (play-rs-m1500-unpk00) +3A, runtime segment an address (play-rs-m1500-unpk00) +50, runtime segment an address (play-rs-m1500-unpk00) +14
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 8 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 4 immediate, 2 immediate+displacement, 1 jump target, 1 immediate+address

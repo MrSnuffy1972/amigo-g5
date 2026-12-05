@@ -6,105 +6,111 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (3165856 top-level bytes in 153 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 45 raw-word lines |
-| Functions named and described | pass, 130 of 130 named (0 author symbols), 130 of 130 described (25 by rule, 100 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 0 of 0 (0.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 137122 bytes, 129 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6613 of 6641 instructions identical in start and length, 0 mismatches |
+| Bytes classified (3194288 top-level bytes in 155 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 131 raw-word lines |
+| Functions named and described | pass, 472 of 472 named (0 author symbols), 472 of 472 described (172 by rule, 288 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3945 of 3945 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 137122 bytes, 260 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 13982 of 14012 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 10527 |
-| code | 4 |
-| data | 3155325 |
+| asset | 14020 |
+| code | 21576 |
+| data | 3158665 |
+| padding | 27 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| game.slave | 1 | 2 | 1 |
-| LAH.RNC#unpacked (raw code file, load address unknown) | 1 | 6639 | 129 |
+| game.slave | 1 | 272 | 12 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5292 | 182 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 34 | 18 |
+| LAH.RNC#unpacked (raw code file, load address unknown) | 1 | 8414 | 260 |
 
 ## Cases handled
 
 - LastActionHero_v1.1/LastActionHero_v1.1.hdf: hard-disk image (AmigaDOS OFS, 3552 blocks): its filesystem parses and all 78 files in it are byte-identical to the extracted tree LastActionHero_v1.1_hdf, which is recovered file by file; no block outside the filesystem holds data
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/AGAMEBY.BIN: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (10824 -> 40960 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BADMAN.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (33971 -> 44218 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BENEDICT.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (24275 -> 82198 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BIN.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (2134 -> 6202 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BLOOD.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (255 -> 2470 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOLO.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (21442 -> 57740 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS1.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (11562 -> 54400 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS1.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (2712 -> 51200 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS2.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (1890 -> 10720 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS2.MAP: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (239 -> 680 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS2.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (3619 -> 51200 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS3.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (3534 -> 20320 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS3.MAP: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (365 -> 680 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS3.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (1930 -> 51200 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS4.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (6791 -> 28480 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS4.MAP: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (430 -> 680 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS4.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (2463 -> 51200 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS5.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (8611 -> 46240 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS5.MAP: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (641 -> 680 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS5.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (4569 -> 51200 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/CHAIR.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (1993 -> 6132 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/CRATE.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (2170 -> 6162 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/DANIM.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (24239 -> 44866 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/DEALER.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (5874 -> 13884 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/FIRE.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (968 -> 2160 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/FIREMAN.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (12849 -> 30272 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/FLASH.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (330 -> 2450 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/FONT8.BIN: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (389 -> 768 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/FRANCO.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (12345 -> 29738 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/GINELLI.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (19527 -> 51792 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/HOCKEY.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (26729 -> 63290 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/ICE.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (13093 -> 31990 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/ILLBEBAK.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (11881 -> 22086 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/INGAME1.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (31357 -> 43980 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/INGAME2.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (43490 -> 57368 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/INGAME3.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (30412 -> 45180 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/INGAME4.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (32205 -> 56096 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/INGAME5.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (31182 -> 52370 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/JET.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (15240 -> 33522 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LAH.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (81192 -> 137122 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LAH_INTV.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (250947 -> 489566 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL1.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (21195 -> 72320 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL1.MAP: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (1588 -> 4080 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL2.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (12771 -> 54720 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL2.MAP: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (1719 -> 4080 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL3.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (13935 -> 67040 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL3.MAP: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (1279 -> 4080 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL4.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (25988 -> 126240 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL4.MAP: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (2052 -> 4080 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL5.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (6311 -> 25440 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL5.MAP: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (417 -> 680 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LIFTBRIK.BIN: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (106 -> 5440 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/METAL.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (15861 -> 38404 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/OPTIONSC.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (10252 -> 51200 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/OUT1.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (27558 -> 52602 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/OUT2.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (151650 -> 230644 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/POLE.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (295 -> 1800 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/POWERUPS.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (1350 -> 4022 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/PSYLOGO.BIN: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (4807 -> 40960 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/RIPPER.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (28593 -> 79738 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/SLATER.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (49221 -> 102912 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/STARK.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (13303 -> 33538 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TABLE.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (2668 -> 10112 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TITLE.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (51521 -> 60110 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TITLEPIC.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (25966 -> 51200 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TONI.GFX: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (15648 -> 43530 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TWEEN1.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (5252 -> 51200 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TWEEN2.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (6661 -> 51200 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TWEEN3.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (6249 -> 51200 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TWEEN4.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (4988 -> 51200 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TWEEN5.RNC: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (5802 -> 51200 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/WANDD.LBM: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (4177 -> 8288 bytes)
-- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/WINANIM.BMF: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (25089 -> 158400 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/AGAMEBY.BIN: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (10824 -> 40960 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BADMAN.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (33971 -> 44218 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BENEDICT.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (24275 -> 82198 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BIN.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (2134 -> 6202 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BLOOD.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (255 -> 2470 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOLO.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (21442 -> 57740 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS1.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (11562 -> 54400 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS1.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (2712 -> 51200 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS2.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (1890 -> 10720 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS2.MAP: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (239 -> 680 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS2.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (3619 -> 51200 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS3.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (3534 -> 20320 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS3.MAP: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (365 -> 680 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS3.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (1930 -> 51200 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS4.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (6791 -> 28480 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS4.MAP: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (430 -> 680 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS4.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (2463 -> 51200 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS5.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (8611 -> 46240 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS5.MAP: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (641 -> 680 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/BOSS5.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (4569 -> 51200 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/CHAIR.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (1993 -> 6132 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/CRATE.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (2170 -> 6162 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/DANIM.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (24239 -> 44866 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/DEALER.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (5874 -> 13884 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/FIRE.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (968 -> 2160 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/FIREMAN.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (12849 -> 30272 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/FLASH.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (330 -> 2450 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/FONT8.BIN: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (389 -> 768 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/FRANCO.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (12345 -> 29738 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/GINELLI.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (19527 -> 51792 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/HOCKEY.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (26729 -> 63290 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/ICE.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (13093 -> 31990 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/ILLBEBAK.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (11881 -> 22086 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/INGAME1.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (31357 -> 43980 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/INGAME2.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (43490 -> 57368 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/INGAME3.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (30412 -> 45180 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/INGAME4.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (32205 -> 56096 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/INGAME5.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (31182 -> 52370 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/JET.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (15240 -> 33522 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LAH.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (81192 -> 137122 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LAH_INTV.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (250947 -> 489566 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL1.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (21195 -> 72320 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL1.MAP: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (1588 -> 4080 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL2.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (12771 -> 54720 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL2.MAP: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (1719 -> 4080 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL3.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (13935 -> 67040 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL3.MAP: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (1279 -> 4080 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL4.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (25988 -> 126240 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL4.MAP: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (2052 -> 4080 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL5.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (6311 -> 25440 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LEVEL5.MAP: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (417 -> 680 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LIFTBRIK.BIN: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (106 -> 5440 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/METAL.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (15861 -> 38404 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/OPTIONSC.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (10252 -> 51200 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/OUT1.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (27558 -> 52602 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/OUT2.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (151650 -> 230644 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/POLE.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (295 -> 1800 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/POWERUPS.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (1350 -> 4022 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/PSYLOGO.BIN: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (4807 -> 40960 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/RIPPER.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (28593 -> 79738 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/SLATER.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (49221 -> 102912 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/STARK.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (13303 -> 33538 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TABLE.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (2668 -> 10112 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TITLE.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (51521 -> 60110 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TITLEPIC.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (25966 -> 51200 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TONI.GFX: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (15648 -> 43530 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TWEEN1.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (5252 -> 51200 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TWEEN2.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (6661 -> 51200 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TWEEN3.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (6249 -> 51200 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TWEEN4.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (4988 -> 51200 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TWEEN5.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (5802 -> 51200 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/WANDD.LBM: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (4177 -> 8288 bytes)
+- LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/WINANIM.BMF: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (25089 -> 158400 bytes)
+- runtime segment an address: 3684 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LAH.RNC#unpacked: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate, 1 address
 
 ## Cracktros (kept, not protection)
 
@@ -125,6 +131,223 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### game.slave
 
 - `tiny_moveq_rts`: Small routine of 2 instructions that loads 255 into d0, then returns.
+- `patch_trap_handlers_and_jump`: Saves the incoming pointer in a0 to a global variable, calls a function through offset 28 of that structure, then patches multiple chip-memory addresses with RTS instructions (opcode 4E75) and JSR instructions (opcode 4EF9).
+- `frag_move_and_movea_cmpi_rts`: Short code fragment that copies a0 to d0, then masks d0 with an address, then copies d0 to a0, then copies the memory at a0 to d0, then compares d0 with an address, then returns.
+- `frag_move_and_movea_rts`: Short code fragment that copies a fixed memory address to d0, then masks d0 with an address, then copies d0 to a0, then returns.
+- `decode_compressed_chunk`: The routine validates a data header signature and processes a compressed data stream using a stack-based algorithm.
+- `parse_bit_table`: Scans a table of words for a matching condition, then calculates a bit mask based on byte values and register contents.
+- `frag_and_sub_bge_bsr_lsr_rts_2`: Short code fragment that masks d0 with d6, then subtracts d1 from d7, then branches if the comparison was greater or equal, then calls another routine, then shifts d6 right by d1, then returns.
+- `refill_bit_buffer_from_a3_stream`: Adds d1 back into d7, shifts d6 right by d7, swaps d6, advances a3 by four and loads two bytes backwards into d6 with a byte swap, then resets d7 to sixteen minus d1.
+- `frag_moveq_lsl_move_dbra_rts_2`: Short code fragment that loads 3 into d1, then shifts d0 left by 8, then copies the memory at a0 (advancing a0) to d0, then loops back while counting down d1, then returns.
+- `build_huffman_tree_nodes`: Iterates over a buffer to match bytes against a running value, writing masks, shifted values, and node properties into a destination array to build a tree structure.
+- `save_registers_and_call_subroutines`: Saves all data and address registers on the stack, calls another routine, loads a global pointer into a0 and a global pointer into a1 along with a table entry into a2, then calls through offset 8 of that table entry.
+- `frag_moveq_move_cmp_beq_dbra_rts`: Short code fragment that loads 8 into d0, then copies d0 to the stack, then copies a fixed memory address to d0, then compares d0 with a fixed memory address, then branches if the last result was zero, then copies the top of the stack to d0, then loops back while counting down d0, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `reset_animation_frame_state`: Clears the word at offset 50 and byte at offset 86 of the structure pointed to by a0, then reads a long from a table at offset 44 indexed by the value at offset 60 doubled twice.
+- `advance_animation_frame_timer`: Checks if the byte at offset 86 of the structure in a0 is nonzero; if so it clears that byte and offset 92, decrements the word at offset 78, and conditionally increments the index at offset 60 when the byte at offset 106 is set.
+- `update_fragment_state_machine`: Advances a per-fragment state machine stored at offset 44 of the structure in a0, handling movement with velocity clamping, countdown timers at offset 97, and transitions to other states by calling fragment allocation or sprite deactivation routines.
+- `select_animation_data_by_flags`: Reads a flag byte at offset 88 of the structure in a0 and tests bits 0, 2, 4, 8, and 16 in sequence.
+- `read_next_animation_frame_value`: Loads a pointer from the table at offset 44 indexed by the doubled word at offset 60, then dereferences it to get a sub-table.
+- `frag_move_addq_andi_lea_movea_rts`: Short code fragment that copies a0 to the stack, then adds 1 to a fixed memory address, then masks a fixed memory address with 511, then copies a fixed memory address to d0, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to d0, then masks d0 with 255, then copies the top of the stack to a0, then returns.
+- `frag_move_addq_andi_lea_movea_rts_2`: Short code fragment that copies a0 to the stack, then adds 2 to a fixed memory address, then masks a fixed memory address with 511, then copies a fixed memory address to d0, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to d0, then masks d0 with 511, then copies the top of the stack to a0, then returns.
+- `update_object_list_positions`: Iterates through a linked list of objects, adjusting each object's position fields at offsets relative to its base.
+- `animate_scrolling_background_tiles`: Tests a global flag byte; if nonzero, increments two global position counters (one masked to 7 bits, one to 8 bits) and calls a sprite/tile blit routine three times with different source offsets (96, 240, and 136) into two different destination tile buffers.
+- `allocate_and_initialize_fragment_slot`: Searches a table of up to four fragment pointers for one whose status word at offset 6 is negative, then scans up to sixteen entries in a linked list for a null terminator; if found, zeroes fifty-four words of the new slot and copies position, velocity, dimensions, and other fields from the source structure passed in a0.
+- `allocate_object_from_free_pool`: Searches through a table of 3 entries starting at a global address for one whose byte at offset 14 is zero, then searches a second table of 16 entries for a null slot.
+- `frag_move_moveq_lea_tst_beq_dbra_movea`: Short code fragment that copies a2 to the stack, then loads 15 into d7, then loads the address of a fixed memory address into a2, then tests the memory at a2 (advancing a2), then branches if the last result was zero, then loops back while counting down d7, then copies the top of the stack to a2, then returns.
+- `initialize_object_with_parameters`: Pushes a1 onto the stack pointed to by a2, shifts d0 left by 4 bits and stores it at offset 0 of the object in a1, copies d1, d2, d3, d4, and d5 into offsets 2, 4, 8, 10, and 12.
+- `deactivate_sprite_slot_by_index`: Increments the incoming d0 by one, then loops up to 16 times through a table of pointers looking for an entry whose word at offset 6 is zero and whose word at offset 62 matches the incremented index.
+- `check_object_pair_interactions`: Iterates over two tables of 16 object pointers using nested loops, comparing type fields at offset 6 and a global pointer to decide which interaction handler to call via bsr for each valid pair.
+- `process_object_proximity_interaction`: Checks whether two objects passed in a0 and a1 are within a proximity threshold (50 units on one axis, 6 on another), validates their type identifiers against three specific constants to allow or block interaction, then looks up a weapon or attack entry from the first object's data table.
+- `check_proximity_and_trigger_contact`: Tests a byte flag at offset 48 of the structure in a0, then verifies that the object in a1 matches a global pointer, has certain bits clear at offset 88, and is not one of three specific long values at offset 28.
+- `evaluate_facing_proximity_for_interaction`: Loads a pointer from offset 44 of the structure in a0 using an index from offset 60 doubled twice, checks that a word at offset 8 of the result is greater than 1, then verifies vertical distance within minus-6 to plus-6.
+- `allocate_object_from_pool`: Saves registers d0 through d2 on the stack, loads a word from offset 0 of the structure in a1 into d0, a word from offset 4 into d2, and a word from offset 8 of the structure in a2 into d1.
+- `mark_matching_objects_active`: Compares a1 against a global pointer; if they match it sets a global byte to nonzero, then loops through 16 entries in a table.
+- `run_four_subcalls_then_reset_state`: Loops four times, each iteration pushing a zero on the stack and calling two subroutines.
+- `check_proximity_then_invoke_handler`: Compares the horizontal difference between two objects (via pointers in a2 and a3) against a threshold of plus or minus 10, and the vertical difference against plus or minus 7.
+- `clamp_object_scroll_offset`: Reads a 16-bit value at offset 32 of the structure pointed to by a0, adds 32 to it, and stores the result back.
+- `dispatch_object_action_handlers`: Calls a lookup routine that returns an index in d1; if the index is negative, it clears a byte at offset d0 in a global table and returns.
+- `frag_ori`: Short code fragment that merges 206 into d0, then merges 6 into d0, then merges 62 into d0, then merges 172 into d0, then merges 184 into d0, then merges 126 into d0, then merges 196 into d0.
+- `look_up_object_data_by_index`: Uses d0 as an index into a byte table; if the byte at that index is nonzero it doubles d0 twice to compute a word offset, adds 8 to the value stored there, uses the result as a pointer into a second table, and loads two longs from offsets 0 and 4 of the pointed-to structure into d1 and d2.
+- `look_up_entry_by_index`: Tests a byte at an index from d0 in a global table; if nonzero, doubles d0 twice to form a word offset into a second table, loads a pointer from it, and returns the two 32-bit values at offsets 0 and 4 of that structure in d1 and d2.
+- `frag_moveq_tst_sne_rts`: Short code fragment that loads 0 into d1, then tests a fixed memory address, then sets d1 if the last result was not zero, then returns.
+- `frag_moveq_lea_tst_seq_rts`: Short code fragment that loads 0 into d1, then loads the address of a fixed memory address into a0, then tests a fixed memory address, then sets d1 if the last result was zero, then sets an indexed entry from a0 if the last result was zero, then returns.
+- `find_and_activate_matching_fragment`: Calls an allocation routine with a slot index incremented by one, then scans up to 16 entries in a global table of fragment pointers.
+- `frag_move_moveq_rts`: Short code fragment that copies the top of the stack to d0, then copies 1 to the memory at an offset from a1, then loads 0 into d1, then returns.
+- `activate_fragment_by_type`: Increments the fragment type counter in d0, saves it on the stack, calls another routine with the incremented value, then scans a table of up to sixteen fragment pointers at a global address for one whose status word at offset 6 is zero and whose type field at offset 62 matches the incremented value.
+- `search_slot_table_for_match`: Loops up to 16 times over a global pointer table, loading each entry into d1 and testing whether it is nonzero.
+- `frag_move_moveq_rts_2`: Short code fragment that copies the top of the stack to d0, then copies 1 to the memory at an offset from a1, then loads 0 into d1, then returns.
+- `frag_nop_move_bra`: Short code fragment that pauses for one no-operation step, then copies 4095 to a fixed memory address, then copies 0 to a fixed memory address, then jumps to another point in the code.
+- `find_inactive_slot_by_index`: Loops through a table of 16 object pointers looking for an entry whose word at offset 6 is zero and whose word at offset 62 matches the input value incremented by one, then tests bit 5 at offset 88 before conditionally calling another routine.
+- `frag_add_lea_tst_bmi_beq_subq_moveq_rts`: Short code fragment that adds d0 to d0, then loads the address of a fixed memory address into a0, then tests an indexed entry from a0, then branches if the last result was negative, then branches if the last result was zero, then subtracts 1 from an indexed entry from a0, then loads 255 into d1, then returns.
+- `frag_move_moveq_rts_3`: Short code fragment that copies 65535 to an indexed entry from a0, then loads 0 into d1, then returns.
+- `frag_move_moveq_rts_4`: Short code fragment that copies d2 to an indexed entry from a0, then loads 255 into d1, then returns.
+- `compare_positions_across_slots`: Loops 16 times over a global pointer table, checking each entry for a nonzero pointer, a zero word at offset 6, a nonzero word at offset 62, and a byte value of 4 at offset 98.
+- `refresh_level_display_data`: Calls a helper routine, then copies two 32-bit words from a pointer table indexed by a level number into eight consecutive rows of a display buffer at a fixed stride.
+- `double_bcd_value_in_place`: Stores d0 into a global variable, then performs four successive abcd (add decimal with carry) operations on that same 32-bit location against itself using pre-decrement addressing from two pointers set to the end of the variable.
+- `adjust_counters_toward_targets`: Loops 16 times over a global pointer table, skipping null entries and those with a nonzero word at offset 6.
+- `sort_object_list_by_priority`: Copies 16 long entries from one global table to another, clears the first table, then compacts nonzero entries forward.
+- `toggle_sprite_visibility_flag`: Checks bit 4 of a byte at offset 88 of the structure in a0; if set, it complements the byte at offset 89 and if the result is zero it returns with d0 masked to have its low byte equal to 254.
+- `compute_bitmap_offset_from_structure`: Loads a base pointer from a global into a5, then extracts word values at offsets 0, 2, 4, and 44 of the structure in a0, performing arithmetic shifts and additions to compute a combined offset in d1.
+- `frag_movea_move_bsr_rts`: Short code fragment that copies the memory at an offset from a0 to a1, then copies the memory at an offset from a0 to a0, then copies an indexed entry from a1 to d2, then copies the memory at a5 to a1, then calls another routine, then returns.
+- `prepare_sprite_from_descriptor`: Loads a pointer from a global variable into a5, reads x and y coordinates from words at offsets 0 and 2 of the descriptor in a0, adds a global horizontal offset from address 16a00 and another word from offset 4 to compute d1, reads a sprite number from word offset 12 into d2, loads a data pointer from offset 8 into a0, dereferences a5 into a1, then calls the sprite render preparation routine.
+- `prepare_sprite_with_direction_check`: Loads a pointer from a global variable into a5, reads byte at offset 36 of the descriptor in a0; if it is non-negative or its bit 0 is clear the routine skips ahead.
+- `prepare_sprite_render_entry_2`: Reads X, Y, width and height fields from a sprite descriptor in a0, adds a global offset to the Y coordinate, then loads a destination pointer from a global variable and calls a sprite rendering routine with the updated descriptor.
+- `blit_sprite_rows_to_bitplane`: Decrements a global countdown counter and selects one of two alternating word-pair entries from a table at offset 38 into two output globals, returning early if a flag is set or another condition holds.
+- `update_scroll_position_entries`: Increments a global counter and returns early if below 2 or if a chip-req flag is set.
+- `prepare_sprite_render_entry`: Resolves a sprite pointer via an indexed table lookup, copies sprite data into a temporary buffer if the address exceeds chip memory, then computes screen-clipped position and dimensions (bounded by 368 and 272 pixels) with overflow offsets.
+- `setup_copper_blt_sprite`: Validates width and height fields of a structure in a0, computes blitter source and destination addresses from a global pointer and a jump table, then programs five sequential blit operations by writing to the blitter control, modulo, path, and size registers while waiting for DMA readiness between each.
+- `set_display_enable_bits_in_plane`: Computes row and column counts from fields in the structure pointed to by a0, then looks up a base address from a jump table indexed by a field at offset 8.
+- `blit_sprite_tiles_with_copper_waits`: Computes the visible portion of a sprite by clipping its position against screen boundaries, then sets blitter mode bits on each tile row in chip memory via a loop.
+- `clamp_camera_and_process_inactive`: Clamps the horizontal coordinate stored at a global variable to a range defined by another global value and an offset of 320, then iterates over up to 16 entity pointers in a table, calling two subroutines on each entity whose word at offset 6 is zero.
+- `clamp_and_resolve_entity_collisions`: Clamps the horizontal position at offset 4 and vertical position at offset 82 of the structure in a0 against a global boundary table, then iterates over collision rectangles starting two words into that table, testing overlap with the entity's bounding box.
+- `resolve_linked_object_collisions`: Walks a linked list starting from a global pointer, comparing the x-position at offset 0 and y-position at offset 4 of the structure in a0 against each node's coordinates with a threshold of 5.
+- `mark_active_fragments_and_allocate_slots`: Iterates over entries pointed to by a1, and for each non-null entry with status zero at offset 6 and a nonzero word at offset 62, stores a byte value of 255 into a table indexed by that word minus one.
+- `mark_active_objects_in_buffer`: Loops over a table of pointers using d7 as a counter, loading each pointer from a1 and checking that offset 6 is zero and offset 62 is nonzero.
+- `mark_active_fragments_and_allocate_2`: Tests a global byte and if zero, clears a long at a fixed address, then iterates over 16 entries in a fragment pointer table marking active slots by storing 255 into a local buffer indexed by the entry's field at offset 62 minus one.
+- `reset_linked_list_node_fields`: Iterates over a linked list via the pointer at offset 12 of each node.
+- `find_free_slot_in_table`: Scans up to 16 longword entries in a global table starting at a fixed address, looking for a null slot.
+- `remove_entry_from_table`: Searches up to 16 longword entries in a global table for a match with the pointer in a0.
+- `process_linked_entity_screen_bounds`: Walks a linked list of entities via the pointer at offset 12, checking whether each entity's horizontal coordinate at offset 8 exceeds another global value plus 320 or its vertical coordinate at offset 10 falls below that same global value, and calls different subroutines depending on whether the byte flag at offset 37 is set or clear.
+- `advance_animation_frame_counters`: Walks a linked list from a global head pointer.
+- `handle_timer_and_reset_objects_2`: Checks a global flag byte; if set, increments a global word counter and compares it against thresholds of 25 and 50 to select different sets.
+- `handle_timer_and_reset_objects`: Checks a global flag byte, and if set increments a global word counter, comparing it against thresholds of 25 and 50 to select different sets of values written to a block of globals starting at an address near a fixed address.
+- `run_title_screen_sequence`: Disables sprites, loads a coprocessor list, clears palettes, then enters a state loop that displays title and options screens by copying bitmap data to chip memory, rendering menu strings from OptionSc.RNC, and waiting for blitter interrupts between transitions.
+- `handle_menu_option_navigation`: Reads flags from a structure in a5 to select between incrementing or decrementing a global option index, then adjusts sub-index counters and copies four bytes from a lookup table before calling string-update routines.
+- `frag_move_or_bne_rts_2`: Short code fragment that copies the memory at an offset from a5 to d0, then merges the memory at an offset from a5 into d0, then branches if the last result was not zero, then returns.
+- `initialize_menu_string_buffers`: Calls a string-parsing subroutine three times with different character codes (175, 199, and 223) and source buffer addresses to populate three separate menu-related string buffers.
+- `frag_move_bsr_rts_2`: Short code fragment that copies a fixed memory address to a fixed memory address, then calls another routine (6 times in a row), then returns.
+- `frag_moveq_move_jsr_dbra_rts_2`: Short code fragment that loads 15 into d0, then copies d0 to the stack, then calls another routine (3 times in a row), then copies the top of the stack to d0, then loops back while counting down d0, then returns.
+- `frag_lea_move_moveq_dbra_adda_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then copies 256 to d1, then loads 0 into d7, then loads 9 into d0, then copies d7 to the memory at a0 (advancing a0), then loops back while counting down d0, then adds 160 to a0, then loops back while counting down d1, then returns.
+- `clear_map_tile_buffer_region`: Computes an offset from a global word value multiplied by 24, adds a base of 168, then multiplies by 200 to index into a buffer at a fixed address.
+- `wait_for_blitter_interrupt`: Saves d0 and a6, loads the custom chip base into a6, then reads INTENAR at offset 28.
+- `clear_color_registers_and_palette`: Loops 16 times, writing zero to successive longwords in a global table starting at 31620 and simultaneously writing zero to successive longwords starting at the custom chip COLOR00 register (a fixed address), effectively clearing both the palette data and all hardware color registers.
+- `frag_moveq_lea_jsr_addi_cmpi_bne_rts_2`: Short code fragment that loads 0 into d0, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then calls another routine, then adds 2 to d0, then compares d0 with 64, then branches if the last result was not zero, then returns.
+- `frag_lea_moveq_move_dbra_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then loads 15 into d0, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
+- `frag_lea_moveq_move_dbra_rts_3`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then loads 15 into d0, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
+- `approach_target_by_nibble`: Compares the low nibble, middle nibble, and high nibble of a word at offset d0 in the buffer pointed to by a0 against the corresponding nibbles of a word at the same offset in the buffer pointed to by a1, then increments or decrements the a0 word by 1, 16, or 256 respectively to move it toward the target value.
+- `frag_lea_move_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 31 to d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+- `clear_palette_and_enable_dma`: Clears color registers and palette via a helper call, then copies 31 words from a source buffer into a global table using a loop.
+- `frag_jsr_rts_2`: Short code fragment that calls another routine (2 times in a row), then returns.
+- `frag_movem_moveq_lea_move_dbra_rts_2`: Short code fragment that saves registers on the stack, then loads 0 into d0, then loads 15 into d7, then loads the address of a fixed memory address into a0, then copies d0 to the memory at a0 (advancing a0), then loops back while counting down d7, then restores saved registers from the stack, then returns.
+- `frag_btst_bne_beq_rts`: Short code fragment that tests bit 7 of a fixed memory address, then branches if the last result was not zero, then tests bit 7 of a fixed memory address, then branches if the last result was zero, then returns.
+- `parse_character_string_into_values`: Clears a global word, then loops reading bytes from the buffer in a1.
+- `clear_sprite_entry_blocks`: Loops eight times, copying forty bytes from a source table into eight consecutive two-hundred-byte entries in a global array indexed by the low word of d0 and the low byte of d1 scaled by two hundred.
+- `initialize_display_and_audio_subsystems`: Tests a global flag and if nonzero, enables DMA and interrupts by writing to the custom chip DMACON and INTENA registers, sets the COP1LCH register to point to a coprocessor instruction table, resets the COPJMP1 register, initializes two global variables to 50 and 9, then calls several sub-routines for font decompression, sprite copying, and fire-button waiting.
+- `frag_move_moveq_lea_dbra_rts_2`: Short code fragment that copies 0 to the memory at an offset from a6, then copies 2559 to d7, then loads 0 into d0, then loads the address of a fixed memory address into a1, then copies d0 to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+- `decompress_font_into_bitmap`: Reads characters from a null-terminated string at a global address, subtracts 32 from each to index an 8-byte-per-character font table loaded via a global pointer, and writes the 8 bytes of each glyph into a destination buffer at 40-byte row spacing, producing a planar bitmap layout.
+- `frag_move_addi_lea_movea_bra`: Short code fragment that copies a fixed memory address to d0, then adds 48 to d0, then copies d0 to a fixed memory address, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies a fixed memory address to a2, then jumps to another point in the code.
+- `copy_sprite_rows_to_display`: Reads a global index, masks it with 15 (wrapping to 9 if negative), then loops 16 times copying a 16-bit word from a source table at stride 60 into a destination buffer at stride 40, selecting the starting row based on the masked index.
+- `frag_move_moveq_bsr_addi_dbra_rts_2`: Short code fragment that copies 0 to d1, then loads 15 into d7, then calls another routine, then copies d1 to the memory at an offset from a6, then adds 273 to d1, then loops back while counting down d7, then returns.
+- `wait_for_fire_button_release`: Calls a blitter-wait routine each iteration while decrementing a global frame counter; when the counter reaches zero it reloads it with 50 and decrements a second global variable, returning negative one if that variable goes below zero.
+- `frag_move_moveq_bsr_subi_dbra_rts_2`: Short code fragment that copies 4095 to d1, then loads 15 into d7, then calls another routine, then copies d1 to the memory at an offset from a6, then subtracts 273 from d1, then loops back while counting down d7, then returns.
+- `initialize_custom_chips_and_sprites`: Loads the custom chip base into a6, disables DMA by writing 32767 to DMACON and INTENA, then zeroes all eight sprite control registers at offsets 322 through 378.
+- `frag_move_moveq_lea_dbra_rts_3`: Short code fragment that copies 0 to the memory at an offset from a6, then copies 2559 to d7, then loads 0 into d0, then loads the address of a fixed memory address into a1, then copies d0 to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+- `decompress_disk_prompt_text`: Reads characters from a null-terminated string associated with the text 'PLEASE INSERT OTHER DISK', subtracts 32 to index an 8-byte-per-character font table, and writes each glyph's 8 bytes into a destination buffer at 40-byte row spacing in planar bitmap format.
+- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_lea_movea_bra_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies a fixed memory address to a2, then jumps to another point in the code.
+- `frag_movea_lea_bra_2`: Short code fragment that copies a fixed memory address to a0, then loads the address of a fixed memory address into a1, then copies a fixed memory address to a2, then jumps to another point in the code.
+- `frag_move_moveq_bsr_addi_dbra_rts_3`: Short code fragment that copies 0 to d1, then loads 15 into d7, then calls another routine, then copies d1 to the memory at an offset from a6, then adds 273 to d1, then loops back while counting down d7, then returns.
+- `frag_btst_bne_rts_2`: Short code fragment that tests bit 7 of a fixed memory address, then branches if the last result was not zero, then returns.
+- `frag_move_moveq_bsr_subi_dbra_rts_3`: Short code fragment that copies 4095 to d1, then loads 15 into d7, then calls another routine, then copies d1 to the memory at an offset from a6, then subtracts 273 from d1, then loops back while counting down d7, then returns.
+- `manipulate_hardware_registers`: Performs a bitwise AND with value 23 on the byte at address a0, ORs immediate value 49 into a fixed absolute address, tests bit 4 of a longword indexed by a1 and d0, adds 2905 to d4, and toggles bit 5 of a byte at an absolute address indexed by a3.
+- `frag_move_bra`: Short code fragment that copies 2 to a fixed memory address, then copies a7 to a fixed memory address, then copies 20992 to a fixed memory address, then copies 5 to a fixed memory address, then jumps to another point in the code.
+- `frag_move_bra_2`: Short code fragment that copies 1 to a fixed memory address, then copies a7 to a fixed memory address, then copies 20992 to a fixed memory address, then copies 5 to a fixed memory address, then jumps to another point in the code.
+- `initialize_game_state_and_main_loop`: Clears a global mode flag, saves the stack pointer, sets initial values in two globals, then branches to another routine.
+- `run_level_frame_loop`: Checks a global state variable for value 2 to branch to an alternate path; otherwise it loads a data pointer from a global, calls the chunk-parsing routine, clears counters, and calls another routine.
+- `parse_iff_chunks_and_load_sprites`: Initializes a table of 256 entries with stride 40 in a global buffer, then walks through an IFF-formatted data file by reading chunk tags: 'FORM' dispatches to a sub-parser, 'CMAP' calls a color-map handler, 'BODY' calls a body handler, and 'DLTA' triggers a second pass that iterates over animation chunks calling two external routines to decompress sprite data and load it into memory.
+- `decompress_run_length_sprite_data`: Decodes RLE-compressed sprite data from a source buffer: for each of 256 sprites across a number of frames, it reads a count byte; if positive it copies that many literal bytes, if negative it repeats the next byte that many times, writing into a destination at 40-byte row stride and advancing by 10240 bytes per frame.
+- `frag_cmpi_bne_move_rts`: Short code fragment that compares the memory at an offset from a0 with an address, then branches if the last result was not zero, then copies the memory at an offset from a0 to a fixed memory address, then returns.
+- `decode_packed_color_indices`: Loops 32 times reading three bytes from a source buffer, combines them into a single 16-bit word by shifting the first byte left 4 bits, shifting the third byte right 4 bits, and adding the second byte, then stores the result as a word into a destination table.
+- `decompress_tile_columns_to_bitmap`: Loads a destination bitmap pointer from a global variable and computes a source offset by doubling a global index twice, then looks up the compressed data address from a table.
+- `decompress_variable_length_tile_data`: Decodes compressed tile data for 40 columns: each column has a row count followed by commands that either copy literal bytes vertically at stride 40, repeat a single byte vertically, or look up an offset from a jump table to skip ahead in the output.
+- `validate_chunks_and_init_copper_display`: Loops downward from a count in a global variable, indexing into a table of chunk pointers to check each for the four-character tag 'DLTA'; if any chunk lacks that tag it enters an infinite loop writing the value 3840 to the color register.
+- `frag_movem_move_btst_beq_bsr_rte`: Short code fragment that saves registers on the stack, then copies a fixed memory address to d0, then tests bit 3 of d0, then branches if the last result was zero, then calls another routine, then copies 8 to a fixed memory address, then restores saved registers from the stack, then returns from the exception.
+- `service_vblank_and_vertical_interrupt`: Checks bits 5 and 4 of the custom interrupt request register to distinguish vertical blank from other interrupts, acknowledges them via the interrupt request register, then calls subroutines for timing, audio, and state updates before returning from exception.
+- `frag_lea_move_dbra_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 31 to d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+- `process_nibbles_via_lookup`: Loops 4 times, extracting each nibble of d0 (low first, then high), using it as an index into a small lookup table at a fixed address to load a byte into d0, and calling another routine with that value; advances the source pointer by 4 bytes per iteration.
+- `frag_cmpi_bne_clr_rts`: Short code fragment that compares d0 with 254, then branches if the last result was not zero, then clears a fixed memory address, then clears d0, then returns.
+- `frag_cmpi_bne_move_clr_rts`: Short code fragment that compares d0 with 255, then branches if the last result was not zero, then copies 255 to a fixed memory address, then clears d0, then returns.
+- `xor_decode_sprite_planes`: Loops over a number of frames from a global counter, and for each frame XORs 7 bytes read sequentially from a compressed source table (indexed by d0 shifted left 3) with a global mask byte, writing the results into a destination buffer at 40-byte row stride, then advances the destination by 9920 bytes per frame.
+- `blit_sprite_rows_with_source_dest`: Configures the blitter for a source-to-destination transfer with first-word masks of all ones and control word 2544, then loops over a count read from a global variable at an offset computed from d0.
+- `blit_rows_to_single_destination`: Configures the blitter with first-word masks of all ones, control word 2304, and zero source modulo, then loops over a count from a global variable.
+- `frag_move_andi_bne_rts`: Short code fragment that copies d0 to the stack, then copies a fixed memory address to d0, then masks d0 with 16384, then branches if the last result was not zero, then copies the top of the stack to d0, then returns.
+- `frag_move_cmp_beq_rts`: Short code fragment that copies d0 to the stack, then copies a fixed memory address to d0, then compares d0 with a fixed memory address, then branches if the last result was zero, then copies the top of the stack to d0, then returns.
+- `read_keyboard_and_toggle_keymap`: Reads the CIAA keyboard serial data register, rotates it right by one bit and inverts it, storing the result in a global variable.
+- `frag_lea_move_dbra_rts_3`: Short code fragment that loads the address of a fixed memory address into a0, then copies 63 to d0, then copies 65535 to the memory at a0 (advancing a0), then loops back while counting down d0, then returns.
+- `distribute_pointer_table_entries`: Checks whether a global pointer is nonzero; if so, loads it into d0 and iterates over a count from a global variable minus one.
+- `frag_move_lsr_cmp_beq_dbra_rts_2`: Short code fragment that copies a fixed memory address to d1, then shifts d1 right by 8, then copies d1 to d2, then copies a fixed memory address to d1, then shifts d1 right by 8, then compares d2 with d1, then branches if the last result was zero, then loops back while counting down d0, then returns.
+- `frag_move_btst_beq_bset_rts`: Short code fragment that copies a fixed memory address to d0, then tests bit 7 of a fixed memory address, then branches if the last result was zero, then sets bit 15 of d0, then returns.
+- `frag_bclr_rts`: Short code fragment that clears bit 15 of d0, then returns.
+- `set_copper_wait_and_jump_address`: Stores 65535 into a global word, copies the next word from that location into an adjacent global, then zeros the original.
+- `frag_movea_rts`: Short code fragment that copies a fixed memory address to a7, then returns.
+- `advance_intro_frame_counter`: Increments a global frame counter and dispatches on its value at thresholds 1, 200, 300, 500, 600, 800, and 900.
+- `frag_lea_moveq_move_dbra_rts_4`: Short code fragment that loads the address of a fixed memory address into a0, then loads 31 into d0, then copies 0 to the memory at a0 (advancing a0), then loops back while counting down d0, then returns.
+- `frag_jsr_moveq_move_dbra_rts`: Short code fragment that calls another routine, then loads 15 into d0, then calls another routine (2 times in a row), then copies d0 to the stack, then calls another routine, then copies the top of the stack to d0, then loops back while counting down d0, then returns.
+- `run_timed_fragment_loop`: Calls another routine, then repeatedly calls a second routine four times and a third routine once per iteration of a sixteen-iteration outer loop.
+- `frag_moveq_lea_move_dbra_rts`: Short code fragment that loads 15 into d0, then loads the address of a fixed memory address into a3, then loads the address of a fixed memory address into a5, then loads the address of a fixed memory address into a4, then copies the memory at a2 (advancing a2) to the memory at a3 (advancing a3), then loops back while counting down d0, then returns.
+- `frag_moveq_lea_move_dbra_rts_2`: Short code fragment that loads 15 into d0, then loads 0 into d1, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies d1 to the memory at a0 (advancing a0), then copies d1 to the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
+- `frag_moveq_lea_jsr_addi_cmpi_bne_rts_3`: Short code fragment that loads 0 into d0, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then calls another routine, then adds 2 to d0, then compares d0 with 64, then branches if the last result was not zero, then returns.
+- `step_color_nibbles_toward_target`: Reads the low nibble at offset d0 from two 16-bit source words pointed to by a0 and a1, compares them, and if they differ increments or decrements the value in a0 by one.
+- `scale_color_table_upward`: Calls a blitter-wait routine once, then loops 16 rows by 16 columns reading 16-bit words from a source table and writing scaled results to a destination table.
+- `scale_color_table_downward_and_init`: Calls a blitter-wait routine once, then loops 8 rows by 16 columns scaling each nibble of source words by a multiplier that starts at 16 and decrements each row, writing scaled 16-bit results to the destination table.
+- `render_text_string_to_bitmap`: Reads characters from a null-terminated string pointed to by a global pointer, converts each non-space character into an 8-byte font glyph index, and writes the eight bytes of that glyph into eight separate rows spaced 200 bytes apart in a screen buffer.
+- `convert_score_and_render_text`: Reads a 32-bit score from a global variable, converts it into five ASCII digit characters stored at a buffer address, then iterates over a null-terminated message string converting each character into an 8-byte font glyph written to eight rows spaced 200 bytes apart in a screen buffer.
+- `display_score_with_raster_sync`: Converts a global 32-bit score value into five ASCII digit characters at a buffer, then renders a null-terminated message string by writing each character's 8-byte font glyph into eight rows spaced 200 bytes apart in a screen buffer.
+- `wait_for_raster_line`: Busy-waits by reading the beam position registers (VPOSR/VHPOSR) until the display beam reaches a given raster line, then returns.
+- `reset_audio_channel_state`: Silences audio channel three by writing zero to its volume register, sets the DMA control register to eight, then clears several global audio state variables.
+- `process_music_command_stream_2`: Processes a byte-oriented command stream pointed to by a global pointer, dispatching on opcodes 0 through 10 and 33964 to set audio period and volume parameters, trigger sub-calls for sound effects and random number generation, manage a repeat counter, and stop playback by writing zero to the third audio channel volume register.
+- `start_audio_dma_playback`: Writes 8 to the DMA control register, reads a word from the address in a0 and shifts it left by 2 to use as an index into a table at a fixed global address.
+- `reset_audio_dma_and_synchronize`: Waits in a loop until the low byte of the VHPOSR register matches a value in d1, then writes 33288 to DMACON to enable audio DMA with bit 15 set.
+- `generate_pseudo_random_values`: Loops 16 times, each iteration computing a new value from a global seed by multiplying it by 3 and adding the high word masked to 2 bits shifted right by 2, then masking the result to 30 bits.
+- `frag_cmp_cmpa_muls_adda_asr_ori`: Short code fragment that compares d2 with a fixed memory address, then compares d2 with a location in the code, then compares a5 with an indexed entry from a4, then multiplies d1 by the memory at an offset from a4 (signed), then adds a location in the code to a3, then shifts d2 right by d2, then merges 142 into d0, then merges 128 into d1, then merges 100 into d1, then merges 162 into d1.
+- `initialize_level_data_structures`: Loads a base pointer from a global variable, scans 127 bytes at offset 952 to find the highest byte value, then uses that value to compute an offset into the structure.
+- `frag_clr_tst_beq_move_rts`: Short code fragment that clears a fixed memory address (3 times in a row), then tests a fixed memory address, then branches if the last result was zero, then clears a fixed memory address, then copies 15 to a fixed memory address, then copies 7 to a fixed memory address, then returns.
+- `increment_frame_counter_and_dispatch`: Increments a global byte counter, compares it against another global byte, clears the counter on carry, then conditionally calls an audio or timing subroutine based on a flag before branching to one of two distant code paths.
+- `dispatch_audio_channel_events`: Sets up pointers to four hardware audio DMA register blocks and corresponding data structures, then calls a subroutine for each of the first three channels.
+- `process_channel_event_entry`: Processes one channel event entry by extracting a combined command index from the high nibbles of bytes at offsets 0 and 1, looking up a descriptor table to populate fields in the event structure (including audio pointer, length, loop parameters, and note period via a table search), then dispatching to sub-handlers based on the low nibble of byte 1.
+- `update_audio_playback_state`: Waits for the beam position to advance by 5, then writes a music pattern value with bit 15 set to the DMA control register.
+- `dispatch_on_low_nibble`: Calls another routine, then reads a word from offset 2 of the structure in a6 and masks it to 16 bits.
+- `copy_word_between_structures`: Reads a 16-bit word from offset 16 of the structure pointed to by a6 and writes it to offset 6 of the structure pointed to by a5, then returns.
+- `select_note_period_from_table`: Searches a table of 37 words for the first entry whose value does not exceed a masked note value from the structure in a6.
+- `frag_move_beq_clr`: Short code fragment that copies the memory at an offset from a6 to d0, then branches if the last result was zero, then copies d0 to the memory at an offset from a6, then clears the memory at an offset from a6.
+- `update_counter_and_lookup`: Updates a 16-bit counter at offset 16 of the structure in a6 by adding or subtracting a byte from offset 23 based on a sign flag at offset 22, clamping it against a bound at offset 24.
+- `merge_nibbles_and_compute_offset`: Merges the low and high nibbles from the byte at offset 3 into corresponding nibbles of the byte at offset 26, then computes a signed displacement using a table lookup or arithmetic based on bits in offsets 27 and 30, scales it by the low nibble of offset 26, adds it to the counter at offset 16, stores the sum at offset 6 of a5, and increments the byte at offset 27.
+- `calculate_modulated_value`: Uses table lookup or arithmetic operations based on bytes in a6 to compute a value, stores result at offset 6 of a5, and increments a byte at offset 27 of a6.
+- `frag_bsr_bra`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_bsr_bra_2`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `compute_scaled_sprite_scroll_offset`: Copies a 16-bit word from offset 16 of the structure in a6 to offset 6 of the structure in a5, then merges the low and high nibbles of the byte at offset 3 into the byte at offset 28 using bitwise masking and OR.
+- `frag_tst_bpl_move_sub_bra`: Short code fragment that tests the memory at an offset from a6, then branches if the last result was not negative, then copies 255 to d2, then subtracts d0 from d2, then jumps to another point in the code.
+- `frag_move_bra_3`: Short code fragment that copies d0 to d2, then jumps to another point in the code.
+- `compute_scaled_offset_value`: Reads a byte from the buffer in a4 indexed by d0, multiplies it by the low nibble of the byte at offset 28 of the structure in a6, and shifts the product right by 6.
+- `clamp_value_and_advance_counter`: Clamps a computed difference between d0 and d2 to the range zero through 64 (further bounded by a global variable), stores the result at offset 8 of a5, then extracts bits from the byte at offset 28 of the structure in a6, shifts them right by 2, masks with decimal 60, and adds the result to the byte at offset 29.
+- `adjust_byte_counter_from_nibbles`: Copies the word at offset 16 of the structure in a6 to offset 6 of a5, then adjusts a byte counter at offset 19 by adding the high nibble or subtracting the low nibble of the byte at offset 3, clamping it between zero and 64 (or a global limit), and stores the final value at offset 8 of a5.
+- `dispatch_command_nibble_handlers`: Calls another routine, then reads the low nibble of the command byte at offset 2 of the structure in a6 and branches to one of several handlers for values 9 through 15; if the value does not match, it falls through to a second dispatcher that reads the high nibble of the byte at offset 3 and routes to further sub-handlers.
+- `dispatch_structure_command_handler`: A large multi-case dispatcher that reads the low nibble of the byte at offset 3 of the structure in a6 and branches to one of many handlers.
+- `advance_pointer_and_invert_byte_2`: When the high nibble of the byte at offset 31 is nonzero, adds a table value to a counter at offset 35.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_2`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_3`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_4`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_5`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_6`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_7`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_8`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_9`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_10`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_11`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_12`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_13`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_14`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_15`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_16`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 
 ### LAH.RNC#unpacked (raw code file, load address unknown)
 
@@ -148,10 +371,28 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `handle_table_operations`: Handles table operations by reading from indexed memory locations, comparing values, and copying data between tables based on conditional checks and loop iterations.
 - `interleave_bit_pairs`: Interleaves bit pairs from two memory locations by performing bitwise AND operations with a mask, left-shifting one value, ORing the results, and storing the combined value in another location.
 - `sum_memory_values`: Iterates through a table of 256 values, accumulating their sum with carry, then returns the bitwise NOT of the final sum.
+- `frag_addi_andi_rts`: Short code fragment that adds 1 to a fixed memory address, then masks a fixed memory address with 1, then returns.
 - `update_game_state`: Updates multiple global variables with values from memory locations, processes input data through a routine, sets a bit in a hardware register, and handles conditional logic for different game states.
 - `update_timer_data`: Loads a value from a global word to an address register, copies it to another global location, calls a routine with the value, updates a global pointer, and returns immediately.
 - `update_and_clear_structure`: Updates two global variables with values from registers, clears a block of memory starting at a computed address, and writes structured data to offsets within a parameter, then sets a status byte.
 - `copy_and_transform_data`: Copies data from one memory location to another, processes the copied data by performing arithmetic operations and table lookups, and stores transformed values in a destination buffer.
+- `compare_nibble_fields_with_mask`: Reads two 16-bit words from separate global buffers, extracts three nibble fields (bits 8-11, bits 4-7, and bits 0-3) from each, then compares corresponding fields between the two words guided by a mask byte loaded from a global flag.
+- `frag_btst_bne_cmp_beq_bgt_bra`: Short code fragment that tests bit 1 of d3, then branches if the last result was not zero, then compares d5 with d1, then branches if the last result was zero, then branches if the comparison was greater, then jumps to another point in the code.
+- `frag_btst_bne_cmp_beq_bgt_bra_2`: Short code fragment that tests bit 0 of d3, then branches if the last result was not zero, then compares d6 with d2, then branches if the last result was zero, then branches if the comparison was greater, then jumps to another point in the code.
+- `accumulate_word_pairs_into_buffer`: Adds d1 and d2 to d0, stores the sum as a word at the pointer in a0, then advances a0 by 4 and a1 by 2.
+- `frag_addi_bra`: Short code fragment that adds 256 to d0, then jumps to another point in the code.
+- `frag_subi_bra`: Short code fragment that subtracts 256 from d0, then jumps to another point in the code.
+- `frag_addi_bra_2`: Short code fragment that adds 16 to d1, then jumps to another point in the code.
+- `frag_subi_bra_2`: Short code fragment that subtracts 16 from d1, then jumps to another point in the code.
+- `frag_addq_bra`: Short code fragment that adds 1 to d2, then jumps to another point in the code.
+- `frag_subq_bra`: Short code fragment that subtracts 1 from d2, then jumps to another point in the code.
+- `handle_keyboard_interrupt_event`: Saves registers, checks bit 3 of the CIAA interrupt control register for a keyboard event.
+- `toggle_display_and_poll_cia`: When the byte pointed to by a0 is zero, inverts a global flag and writes decimal 3912 to the COLOR00 register.
+- `fill_chip_memory_bitmaps`: Loads two destination addresses into a0 and a1 with initial offsets of 44 and 52, sets d7 to 20, and calls another routine to fill chip memory.
+- `frag_st_move_movem_rte`: Short code fragment that sets a fixed memory address to all ones, then copies 16 to the memory at an offset from a6, then restores saved registers from the stack, then returns from the exception.
+- `process_vblank_interrupt_handler`: Saves all registers, loads the custom chip base into a6, calls two subroutines for input reading and music processing.
+- `read_joystick_fire_buttons`: Reads the word at offset 12 of the structure in a6, extracts four directional or button bits using masks decimal 512, 2, 256, and 1, computes two XOR-based combinations, and stores six boolean results (0 or -1) into consecutive bytes starting at offset 128 of a global array.
+- `combine_chip_memory_longs`: Saves registers d0 through d2 and a0 on the stack, quadruples each of d0, d1, and d2 by shifting left twice, then reads one 32-bit long from each of three chip memory regions at offsets computed from those values (base addresses decimal an address, an address, and an address), ORs the three longs together into d3, restores the saved registers, and returns.
 - `initialize_game_state`: Initializes various game state variables and data structures, including input handling, graphics buffers, and animation tables.
 - `setup_blitter_dma`: Configures blitter registers for DMA transfer operations and performs multiple blitter operations using data from tables, with checks on DMA status before each operation.
 - `decode_rnc_packed_block_to_buffer`: Saves all registers, allocates 384 bytes on the stack, verifies the RNC signature, unpacks the compressed block into the destination buffer using bit-stream reads, then restores registers and returns.
@@ -177,6 +418,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_animation_frame`: Loads animation frame data into an object structure based on bit flags and performs related initialization operations for animation playback.
 - `update_frame_sequence`: Updates frame sequence by comparing current and next frame values, setting flags, and managing frame counter with boundary checks.
 - `generate_random_value`: Generates random values by incrementing counters, masking with bitmasks, and indexing into lookup tables to produce output values.
+- `frag_move_addq_andi_lea_movea_rts_3`: Short code fragment that copies a0 to the stack, then adds 2 to a fixed memory address, then masks a fixed memory address with 511, then copies a fixed memory address to d0, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to d0, then masks d0 with 511, then copies the top of the stack to a0, then returns.
 - `update_animation_state`: Updates animation frame counters and flags based on conditional checks against global variables and structure data, then calls another routine to process changes.
 - `update_sprite_coordinates`: Updates two global variables with incremented values, masks them with hexadecimal constants, and invokes a rendering routine three times with different parameters.
 - `update_sprite_data`: Writes sprite coordinates and properties from a source structure to a target structure, updates global variables with calculated values, and performs conditional adjustments based on frame data.
@@ -194,6 +436,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_and_clear_entries`: Processes a sequence of entries by calling functions at calculated addresses, updating a global table entry with zero when a condition is met, and returning an index value.
 - `update_counter_value`: Updates a counter value in a table based on a lookup index, incrementing the value at an offset calculated from the index and returning the updated value.
 - `lookup_object_data`: Looks up object data in a table using an index and returns the data pointer or -1 if the entry is empty.
+- `search_table_and_call_handler`: Loops up to 16 times through a table of pointers starting at a global address, checking each entry for a nonzero pointer whose field at offset 6 is zero and whose field at offset 62 matches the input d0 plus one.
 - `compare_positions`: Compares positions of objects against a reference point, setting flags in global variables based on whether the comparison results in positive or negative differences.
 - `initialize_render_data`: Initializes multiple data structures with values from a lookup table and performs bit manipulation on global variables before copying sprite data from one location to another.
 - `add_bcd_values`: Performs binary-coded decimal addition on a 32-bit value stored in a global variable, updating multiple bytes with carry propagation and BCD adjustment.
@@ -207,6 +450,53 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_boundary_values`: Updates boundary values based on comparisons with another structure's data and modifies related counters.
 - `update_collision_bounds`: Adjusts collision boundary values based on comparisons with another structure's data and updates related counters.
 - `update_collision_data`: Updates position and velocity data based on collision detection with another object, modifying coordinates and counters according to directional comparisons and threshold checks.
+- `dispatch_object_action_by_id`: Reads a status byte at offset 88 of a global structure, masks it with 252, and exits early if nonzero or if another global flag is set.
+- `copy_structure_with_offset_adjustment`: Sets a global flag, loads a destination pointer from a global variable, clears bytes at offsets 86 through 88 of the destination, and inverts byte 84 from the source into the destination.
+- `copy_structure_and_adjust_offsets`: Copies a word from offset 0 of the source in a0 to offset 0 of the destination in a1 and adds decimal 10, copies the word at offset 4 and subtracts 1, sets offset 2 to decimal -20, then reads two table entries indexed by the word at offset 48 minus 16 (doubled as an index), subtracts the first from offset 0 and adds the second to offset 2 of the destination, and finally sets byte 96 of the destination to 1.
+- `frag_cmpi_blt_sf_rts`: Short code fragment that compares the memory at an offset from a0 with 6, then branches if the comparison was less, then clears a fixed memory address, then returns.
+- `decrement_countdown_and_reset_animation`: Tests a global word counter, branching to another routine if it is zero or if a second global byte equals one.
+- `check_all_slots_occupied_flag`: Clears a long at a global address, then loops 16 times over a table of pointers.
+- `frag_cmpi_beq_clr_move_bsr_rts`: Short code fragment that compares a fixed memory address with 2, then branches if the last result was zero, then clears a fixed memory address, then clears the memory at an offset from a0 (2 times in a row), then copies an address to the memory at an offset from a0, then clears the memory at an offset from a0, then calls reset_animation_frame, then returns.
+- `update_velocity_and_check_bounds`: Adjusts the velocity word at offset 4 of the object in a0 by one-sixteenth of itself, then updates two global accumulator variables and stores a derived speed value into offset 2.
+- `frag_lea_move_tst_bne_bsr_rts`: Short code fragment that loads the address of a fixed memory address into a2, then copies the memory at a2 to the memory at a1, then copies a0 to the memory at a2, then tests a fixed memory address, then branches if the last result was not zero, then copies 160 to the memory at a0, then calls another routine, then returns.
+- `frag_cmpi_beq_subi_blt_bra`: Short code fragment that compares the memory at an offset from a0 with 0, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a0, then compares the memory at a0 with 160, then branches if the last result was zero, then branches if the comparison was less, then subtracts 1 from the memory at a0, then jumps to another point in the code.
+- `tiny_addi_rts`: Small routine of 2 instructions that adds 1 to (a0), then returns.
+- `update_speed_from_accumulator`: Updates two global accumulator variables by adding a value to one and incrementing the other by 3, then computes a speed as the negative of the first accumulator shifted right by 2 and stores it into offset 2 of the object in a0.
+- `frag_movea_move_sub_cmpi_blt_bgt_bra`: Short code fragment that copies a fixed memory address to a1, then copies the memory at a1 to d0, then subtracts the memory at a0 from d0, then compares d0 with 65386, then branches if the comparison was less, then compares d0 with 150, then branches if the comparison was greater, then jumps to another point in the code.
+- `frag_move_sub_cmpi_blt_bgt_bsr_andi_beq`: Short code fragment that copies the memory at an offset from a1 to d0, then subtracts the memory at an offset from a0 from d0, then compares d0 with 65526, then branches if the comparison was less, then compares d0 with 10, then branches if the comparison was greater, then calls generate_random_value, then masks d0 with 31, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_move_clr_bsr_bra`: Short code fragment that copies an address to the memory at an offset from a0, then clears the memory at an offset from a0, then calls reset_animation_frame, then copies 20 to the memory at an offset from a0, then copies 4 to the memory at an offset from a0, then clears the memory at an offset from a0, then jumps to another point in the code.
+- `check_state_and_reset_animation`: Compares the word at offset 50 of the object in a0 against 22 and branches if less.
+- `frag_tst_bne_subi_rts`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was not zero, then subtracts 10 from the memory at a0, then returns.
+- `tiny_addi_rts_2`: Small routine of 2 instructions that adds 10 to (a0), then returns.
+- `scan_objects_and_spawn_sprites`: Clears a 4-byte global flag area, then loops over 16 entries in a linked list starting from a global head pointer, marking a byte in the flag area for each object whose offset 6 is zero and offset 62 is nonzero.
+- `update_vehicle_approach_physics_2`: Updates vehicle approach physics by checking flags at offset 44 of the structure in a0, transitioning to a specific state if conditions are met, resetting animation via a call to reset_animation_frame, and adjusting position values based on comparisons against thresholds such as 114 and 240.
+- `frag_addi_cmpi_bgt_rts`: Short code fragment that adds 2 to the memory at a0, then compares the memory at a0 with 360, then branches if the comparison was greater, then returns.
+- `frag_move_rts`: Short code fragment that copies 32 to the memory at an offset from a0, then returns.
+- `update_vehicle_approach_physics`: Updates the vehicle's state by checking flags at offset 88, transitioning to a specific state if conditions are met, and resetting animation frames for both the vehicle and a linked object.
+- `adjust_velocity_and_approach_target_speed`: Arithmetically shifts d0 right by four bits, clamps it to a minimum of negative four, and subtracts it from the word at offset 0 of the structure in a0.
+- `approach_target_position_smoothly`: Increments a word counter at offset 4 of the structure in a0, then reads the word at offset 0 of the global target structure and subtracts decimal 240.
+- `adjust_position_and_approach_target`: Shifts d0 right by 4 bits, clamps it to a minimum of -4, and subtracts it from the word at offset 0 pointed to by a2.
+- `frag_addq_bsr_or_bne_st_move_rts`: Short code fragment that adds 1 to the memory at an offset from a2, then calls another routine (2 times in a row), then merges d5 into d6, then branches if the last result was not zero, then sets a fixed memory address to all ones, then copies 128 to the memory at an offset from a0, then returns.
+- `frag_move_rts_2`: Short code fragment that copies 32 to the memory at an offset from a0, then returns.
+- `frag_tst_bne_movea_move_cmp_beq_clr_bsr`: Short code fragment that tests d6, then branches if the last result was not zero, then copies the memory at an offset from a0 to a1, then copies the memory at a1 to d0, then compares d0 with the memory at an offset from a0, then branches if the last result was zero, then clears the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then calls reset_animation_frame, then returns.
+- `sync_animation_pointer_if_flag_clear`: Tests d5 and returns immediately if nonzero.
+- `check_proximity_to_object`: Tests a global flag and branches away if set, then loads an object pointer from a table and computes the Y and X coordinate differences between the object in a0 and that reference object.
+- `spawn_object_from_table`: Tests a byte at offset 88 of the structure in a1, generates a random value masked to 6 bits, and checks two global flags; if all conditions pass and a third global equals 5, it scans a table of 16 longword entries for a specific value, and if no match is found stores that value at offset 44 of the object in a0, clears the word at offset 60, calls reset_animation_frame, and sets a global flag to nonzero.
+- `store_object_with_directional_offset`: Checks whether a global state byte equals five; if not, branches away.
+- `check_object_table_match`: Tests a global byte counter; if nonzero, scans a table of 16 longword entries for a specific value, and if no match is found stores a new object pointer at offset 44 of the structure in a0, clears the word at offset 60, calls reset_animation_frame, sets another global flag to -1, and decrements the counter.
+- `store_object_and_trigger_event`: Clears a global byte, then reads the x-coordinate from offset 0 of the structure in a0 and a y-offset constant of negative 80 into d1.
+- `frag_movea_tst_bne_cmpi_beq_bra`: Short code fragment that copies a fixed memory address to a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then compares the memory at an offset from a0 with an address, then branches if the last result was zero, then compares the memory at an offset from a0 with an address, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_bsr_andi_bne_movea_move_clr_rts`: Short code fragment that calls generate_random_value, then masks d0 with 15, then branches if the last result was not zero, then copies the memory at an offset from a0 to a1, then copies the memory at an offset from a1 to the memory at an offset from a0, then clears the memory at an offset from a0, then calls reset_animation_frame, then returns.
+- `update_npc_escort_state`: Calls three sub-routines with indices 1 through 3, then checks two global sentinel bytes; if either equals negative one it branches to companion routines for slot scanning or sprite spawning.
+- `update_object_facing_and_position`: Computes the horizontal difference between a global coordinate and the structure's x-position at offset 0, setting two direction flags at offsets 94 and 84 based on the sign.
+- `frag_addi_cmpi_bgt_rts_2`: Short code fragment that adds 4 to the memory at a0, then compares the memory at a0 with 380, then branches if the comparison was greater, then returns.
+- `frag_move_rts_3`: Short code fragment that copies 1 to a fixed memory address, then returns.
+- `check_proximity_and_trigger_state`: Compares the y-coordinates (offset 4) of a global reference object and the structure in a0, requiring them to be within 5 units.
+- `scan_slots_for_full_occupancy`: Clears a 16-byte buffer in chip RAM and loops 16 times over a table of pointers.
+- `spawn_sprites_into_empty_slots`: First checks a global flag and returns if set, then performs the same 16-slot occupancy scan as a companion routine.
+- `update_object_state_2_2`: Processes an object state machine using a bitmask at offset 49, handling movement towards a target position, animation frame resets, and random value generation based on the current state flags.
+- `frag_addi_cmpi_bgt_rts_3`: Short code fragment that adds 2 to the memory at a0, then compares the memory at a0 with 360, then branches if the comparison was greater, then returns.
+- `frag_move_rts_4`: Short code fragment that copies 32 to the memory at an offset from a0, then returns.
 - `update_object_data`: Copies a value from a global memory location to another global word, processes a linked list of structures by calling a routine for each node, clears a field in each structure, and updates a global pointer.
 - `store_active_entry`: Finds the first empty slot in a global array and stores a pointer to it, then initializes two word values at specific offsets from that pointer.
 - `clear_active_entry`: Searches through a global array for a matching pointer value and clears that entry by setting it to zero.
@@ -231,6 +521,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_jsr_rts`: Short code fragment that calls another routine (2 times in a row), then returns.
 - `clear_input_table`: Initializes a table of 16 long words to zero values, then checks bit 7 of a hardware register and returns.
 - `convert_and_process_char`: Converts character data from a source buffer into numeric values, calls a function for specific characters, and updates a counter.
+- `reset_sprite_flags_and_update_2`: Decrements a global counter by one, then loops over four pointers from a table writing the value 65535 at offset 6 of each pointed-to struct.
+- `reset_sprite_flags_and_update`: Decrements a global counter by one, then loops over four pointers from a table writing the value 65535 at offset 6 of each pointed-to structure.
+- `initialize_display_and_peripherals`: Tests a global word and if nonzero enables DMA and interrupts by writing to the custom chip DMACON and INTENA registers, sets COP1LCH and triggers COPJMP1, initializes two global words at offsets 8032 and 8034 to 50 and 9 respectively, calls several sub-routines for font and sprite setup, then re-enables DMA and interrupts before returning.
+- `frag_move_moveq_lea_dbra_rts_4`: Short code fragment that copies 0 to the memory at an offset from a6, then copies 2559 to d7, then loads 0 into d0, then loads the address of a fixed memory address into a1, then copies d0 to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+- `decompress_font_bitmaps_from_source`: Reads bytes from a source buffer in a0; for each nonzero byte it subtracts 32, multiplies by 8, and uses the result as an offset into a character data table in a2.
+- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+- `initialize_font_decompression_setup`: Reads a word from a global variable, adds 48 to it, and stores the result as a byte in another global.
+- `copy_hardware_sprite_positions`: Reads a value from a global variable, masks it with 15, subtracts 1, and if negative uses 9 instead to compute an offset into a source table.
+- `frag_move_moveq_bsr_addi_dbra_rts_4`: Short code fragment that copies 0 to d1, then loads 15 into d7, then calls check_interrupt_status, then copies d1 to the memory at an offset from a6, then adds 273 to d1, then loops back while counting down d7, then returns.
+- `run_frame_tick_with_input_check`: Calls a hardware sprite position copy routine, decrements a global countdown word at offset 8032, and reloads it with 50 when it reaches zero.
+- `tiny_moveq_rts_2`: Small routine of 2 instructions that loads 255 into d0, then returns.
+- `frag_move_moveq_bsr_subi_dbra_rts_4`: Short code fragment that copies 4095 to d1, then loads 15 into d7, then calls check_interrupt_status, then copies d1 to the memory at an offset from a6, then subtracts 273 from d1, then loops back while counting down d7, then returns.
 - `setup_graphics_registers`: Initializes multiple graphics hardware registers including DMA control, interrupt enable, sprite controls, and coprocessor settings.
 - `frag_move_moveq_lea_dbra_rts`: Short code fragment that copies 0 to the memory at an offset from a6, then copies 2559 to d7, then loads 0 into d0, then loads the address of a fixed memory address into a1, then copies d0 to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
 - `copy_tile_data`: Reads character values from a source buffer, uses them as offsets into another data table, and copies 8 bytes from that table to a destination buffer.
@@ -239,13 +541,65 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_moveq_bsr_addi_dbra_rts`: Short code fragment that copies 0 to d1, then loads 15 into d7, then calls another routine, then copies d1 to the memory at an offset from a6, then adds 273 to d1, then loops back while counting down d7, then returns.
 - `frag_btst_bne_rts`: Short code fragment that tests bit 7 of a fixed memory address, then branches if the last result was not zero, then returns.
 - `frag_move_moveq_bsr_subi_dbra_rts`: Short code fragment that copies 4095 to d1, then loads 15 into d7, then calls another routine, then copies d1 to the memory at an offset from a6, then subtracts 273 from d1, then loops back while counting down d7, then returns.
+- `parse_ilbm_chunk_table`: Initializes a 256-entry table with stride-40 offsets, then parses an IFF file by scanning for FORM, CAMG, BODY, and DLTA chunks.
+- `decompress_run_length_encoded_data_2`: Reads a source buffer pointed to by a0 starting at offset 8 and decodes run-length encoded data into a destination buffer from a global pointer.
+- `decompress_run_length_encoded_data`: Reads bytes from a source buffer pointed to by a0 and writes them into a destination buffer at a2 using a run-length decoding scheme.
+- `frag_cmpi_bne_move_rts_2`: Short code fragment that compares the memory at an offset from a0 with an address, then branches if the last result was not zero, then copies the memory at an offset from a0 to a fixed memory address, then returns.
+- `decode_packed_color_data_words`: Loops 32 times reading three bytes at a time from a source pointer in a0.
+- `load_tile_map_rows_from_resource`: Loads a base pointer from a global variable, indexes into a resource table using a global index doubled twice (multiplied by 4), and adds 8 to get the data offset.
+- `parse_variable_length_tile_map_data`: Loads a pointer from a0, adds a global offset to get a2, then loops over 40 entries reading a count byte and a control byte.
+- `frag_moveq_move_subq_addi_dbra_bra`: Short code fragment that loads 0 into d5, then copies the memory at a2 (advancing a2) to d5, then copies the memory at a2 (advancing a2) to d4, then subtracts 1 from d5, then copies d4 to an indexed entry from a1, then adds 40 to d0, then loops back while counting down d5, then jumps to another point in the code.
+- `frag_add_lea_bra`: Short code fragment that adds d5 to d5, then loads the address of a fixed memory address into a3, then adds an indexed entry from a3 to d0, then jumps to another point in the code.
+- `frag_andi_subq_move_addi_dbra_lea_rts`: Short code fragment that masks d5 with 127, then subtracts 1 from d5, then copies the memory at a2 (advancing a2) to an indexed entry from a1, then adds 40 to d0, then loops back while counting down d5, then loops back while counting down d6, then loads the address of the memory at an offset from a1 into a1, then loops back while counting down d7, then returns.
+- `validate_chunk_header_and_set_color`: Reads a global count into d7, decrements it, computes an offset by doubling twice, loads a pointer from a table of pointers using that offset, then compares the longword at that pointer against the four-character tag 'DLTA'. If the tag does not match, it writes 3840 to the Amiga COLOR00 register and loops back.
+- `frag_dbra_rts`: Short code fragment that loops back while counting down d7, then returns.
+- `frag_movem_move_btst_beq_bsr_rte_2`: Short code fragment that saves registers on the stack, then copies a fixed memory address to d0, then tests bit 3 of d0, then branches if the last result was zero, then calls another routine, then copies 8 to a fixed memory address, then restores saved registers from the stack, then returns from the exception.
+- `frag_btst_beq_move_bra`: Short code fragment that tests bit 5 of a fixed memory address, then branches if the last result was zero, then copies 32 to a fixed memory address, then jumps to another point in the code.
+- `frag_btst_beq_move_bra_2`: Short code fragment that tests bit 4 of a fixed memory address, then branches if the last result was zero, then copies 16 to a fixed memory address, then jumps to another point in the code.
+- `tiny_rte`: Small routine of 1 instruction that returns from the exception.
+- `tiny_rte_2`: Small routine of 1 instruction that returns from the exception.
+- `execute_interrupt_frame_handler`: Saves all registers, calls a sprite distribution routine, increments a global byte counter at offset 8224, then calls an audio frame counter routine.
+- `frag_lea_move_dbra_rts_4`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 31 to d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+- `apply_palette_entries_from_table`: Loops three times, each iteration saving d0 on the stack, masking d0 with 15 to index into a byte table in a1, loading that byte into d0, calling another routine at a fixed address, then restoring d0 and shifting it right by 4 bits for the next nibble.
+- `frag_cmpi_bne_clr_rts_2`: Short code fragment that compares d0 with 254, then branches if the last result was not zero, then clears a fixed memory address, then clears d0, then returns.
+- `frag_cmpi_bne_move_clr_rts_2`: Short code fragment that compares d0 with 255, then branches if the last result was not zero, then copies 255 to a fixed memory address, then clears d0, then returns.
+- `deobfuscate_bitmap_with_xor_mask`: Computes an offset from d0 shifted left by 3 into a table, loads a single-byte XOR key from a global variable, then loops over rows (count from a global minus one) and within each row over 7 bytes.
+- `blit_two_bitmaps_via_copper`: Sets up the Amiga custom blitter registers for a copy operation with BLTCON0 set to 2544, first-mask and last-mask both 65535, and modulo zero.
+- `blit_single_bitmap_via_copper`: Configures the Amiga blitter with BLTCON0 set to 2304, first-mask and last-mask both 65535, and modulo zero.
+- `frag_move_andi_bne_rts_2`: Short code fragment that copies d0 to the stack, then copies a fixed memory address to d0, then masks d0 with 16384, then branches if the last result was not zero, then copies the top of the stack to d0, then returns.
+- `frag_move_cmp_beq_rts_2`: Short code fragment that copies d0 to the stack, then copies a fixed memory address to d0, then compares d0 with a fixed memory address, then branches if the last result was zero, then copies the top of the stack to d0, then returns.
+- `read_keyboard_and_lookup_keymap`: Reads the CIAA keyboard serial data register, rotates and inverts it to store into a global variable, then configures CIAA timer and control registers and calls another routine with d0 equal to 5.
+- `frag_clr_move_andi_lea_cmpi_beq_rts`: Short code fragment that clears d1, then copies 255 to a fixed memory address, then masks d0 with 127, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to d1, then compares d1 with 255, then branches if the last result was zero, then loads the address of a fixed memory address into a0, then copies 255 to an indexed entry from a0, then returns.
+- `frag_lea_move_dbra_rts_5`: Short code fragment that loads the address of a fixed memory address into a0, then copies 63 to d0, then copies 65535 to the memory at a0 (advancing a0), then loops back while counting down d0, then returns.
+- `distribute_sprite_pointers_by_count`: If a global pointer is nonzero, loads it into d0, reads a count from a global word at offset 8136 minus 1, then loops that many times storing the low and high words of d0 as two consecutive words in a table starting at address 8e7c, advancing by 10240 each iteration.
+- `frag_move_btst_beq_bset_rts_2`: Short code fragment that copies a fixed memory address to d0, then tests bit 7 of a fixed memory address, then branches if the last result was zero, then sets bit 15 of d0, then returns.
+- `frag_bclr_rts_2`: Short code fragment that clears bit 15 of d0, then returns.
+- `frag_move_tst_beq_rts`: Short code fragment that copies 65535 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then copies 0 to a fixed memory address, then tests a fixed memory address, then branches if the last result was zero, then copies an address to a fixed memory address, then copies a fixed memory address to a fixed memory address, then returns.
+- `frag_move_rts_5`: Short code fragment that copies an address to a fixed memory address, then returns.
+- `copy_chip_data_with_zero_padding`: Contains multiple code paths: one ORs d7 into memory at a0, another stores a fixed source address into a global word then calls another routine to copy 39 longwords from chip RAM to a destination block followed by 10 zero longwords repeated 255 times.
+- `copy_words_from_source_to_global`: Copies 16 consecutive words from the buffer pointed to by a2 into a global table starting at address 8f5a, using post-increment addressing on both pointers and a dbra loop controlled by d0 initialized to 15.
+- `clear_color_table_entries`: Loops sixteen times, writing zero as a longword into consecutive entries of a global table and simultaneously writing zero to consecutive Amiga copper color registers starting from the first color register, effectively clearing both the table and the hardware palette colors.
+- `frag_moveq_lea_jsr_addi_cmpi_bne_rts_4`: Short code fragment that loads 0 into d0, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then calls another routine, then adds 2 to d0, then compares d0 with 64, then branches if the last result was not zero, then returns.
+- `frag_move_andi_cmp_beq_bmi_addi_bra`: Short code fragment that copies an indexed entry from a0 to d1, then masks d1 with 15, then copies an indexed entry from a1 to d2, then masks d2 with 15, then compares d2 with d1, then branches if the last result was zero, then branches if the last result was negative, then adds 1 to an indexed entry from a0, then jumps to another point in the code.
+- `frag_subi_move_andi_cmp_beq_bmi_addi_br`: Short code fragment that subtracts 1 from an indexed entry from a0, then copies an indexed entry from a0 to d1, then masks d1 with 240, then copies an indexed entry from a1 to d2, then masks d2 with 240, then compares d2 with d1, then branches if the last result was zero, then branches if the last result was negative, then adds 16 to an indexed entry from a0, then jumps to another point in the code.
+- `frag_subi_move_andi_cmp_beq_bmi_addi_br_2`: Short code fragment that subtracts 16 from an indexed entry from a0, then copies an indexed entry from a0 to d1, then masks d1 with 3840, then copies an indexed entry from a1 to d2, then masks d2 with 3840, then compares d2 with d1, then branches if the last result was zero, then branches if the last result was negative, then adds 256 to an indexed entry from a0, then jumps to another point in the code.
+- `initialize_display_and_clear_buffers`: Stores fixed values into two global words, calls an external routine through a jump table, then copies a block of longwords from a source table into a display buffer area using nested loops (39 inner iterations of 4-byte copies with a 40-byte row stride, repeated 256 times).
+- `scale_nibbles_by_incrementing_factor`: Loops 16 times with an outer counter d7 from 15 down to 0 and a multiplier d6 starting at 0 incrementing each pass.
+- `scale_nibbles_by_decrementing_factor`: Loops 8 times with an outer counter d7 from 7 down to 0 and a multiplier d6 starting at 16 decrementing each pass.
+- `configure_display_during_vblank_wait`: Tests a global word counter; if zero it calls a setup routine and stores 16 into that counter.
+- `expand_char_codes_to_bitplanes`: Reads bytes from a source string pointer stored in a global variable; for each byte that is not zero and not equal to 32, it subtracts 32, multiplies by 8 to index into a character data table, then scatters the 8 bytes of character data into eight bitplane columns at offsets 0, 200, 400, 600, 800, 1000, 1200, and 1400 from a running destination pointer.
+- `frag_tst_bpl_lea_move_rts`: Short code fragment that tests the memory at a0, then branches if the last result was not negative, then loads the address of a fixed memory address into a0, then copies a0 to a fixed memory address, then returns.
 - `convert_hex_to_ascii`: Converts a 32-bit value into a 5-character ASCII hex string and stores it at a memory location.
+- `convert_number_to_digits_and_expand_chars`: First converts a global longword into five ASCII digit characters by repeatedly rotating left and extracting nibbles, storing each plus 48 into a buffer at address 992f.
+- `wait_for_raster_line_2`: Busy-waits by reading the beam position registers (VPOSR/VHPOSR) until the display beam reaches a given raster line, then returns.
 - `configure_audio_dma`: Configures audio DMA channels by setting up register values for audio playback, including channel enable bits and sample addresses, then synchronizes with vertical position changes.
+- `process_music_command_stream`: Reads a command stream pointed to by a global pointer, dispatching on opcodes (3, 4, 7, 2, 8, 33964, A, 5, 6, 1, 0) to set playback parameters such as tempo, volume, and pattern data in global variables.
 - `setup_audio_dma`: Configures audio DMA channels by setting up register values for audio playback, including channel enable bits and sample addresses.
 - `synchronize_vertical_position`: Waits for a vertical position value to change, then sets up DMA control registers with specific values before returning.
 - `update_random_seed`: Updates a sequence of 16 random seeds using a linear congruential generator algorithm with bit manipulation operations.
 - `clear_and_setup`: Clears memory areas and sets up data structures while configuring hardware registers, then returns.
 - `reset_audio_volumes`: Clears volume registers for four audio channels, checks a global flag, clears a fifth volume register if the flag is set, sets specific values to a hardware control register, and returns immediately.
+- `increment_audio_frame_counter`: Increments a global byte counter, compares it against a threshold byte, and resets the counter to zero if the value has reached or exceeded that threshold.
 - `update_audio_channels`: Configures four audio channels by setting up pointers to data structures and calling a routine with different channel parameters.
 - `process_input_data`: Processes input data from a structure, updates velocity components and direction flags based on table lookups, and performs conditional operations including DMA configuration and bit flag clearing.
 - `configure_audio_channels`: Sets up audio channel parameters including sample addresses and lengths, configures DMA control registers, and manages audio playback timing.

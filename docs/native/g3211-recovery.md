@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (4896675 top-level bytes in 60 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 166 of 166 named (0 author symbols), 166 of 166 described (75 by rule, 83 by the local model) |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 9 raw-word lines |
+| Functions named and described | pass, 168 of 168 named (0 author symbols), 168 of 168 described (75 by rule, 85 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1232 of 1232 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 65408 bytes, 12 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9196 of 9196 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9838 of 12142 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2501918 |
-| code | 50506 |
-| data | 1154029 |
+| code | 50896 |
+| data | 1153639 |
 | padding | 16718 |
 | unused | 1173504 |
 
@@ -31,9 +31,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Cortex (Europe).ipf#adf:LOADER | 2 | 465 | 43 |
 | Cortex (Europe).adf:bootblock | 1 | 93 | 1 |
 | Cortex (Europe).ipf#adf:bootblock | 1 | 93 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2862 | 66 |
-| Cortex (Europe).adf:SPACE (raw code file, load address unknown) | 1 | 4031 | 6 |
-| Cortex (Europe).ipf#adf:SPACE (raw code file, load address unknown) | 1 | 4031 | 6 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2890 | 68 |
+| Cortex (Europe).adf:SPACE (raw code file, load address unknown) | 1 | 4068 | 6 |
+| Cortex (Europe).ipf#adf:SPACE (raw code file, load address unknown) | 1 | 4068 | 6 |
 
 ## Cases handled
 
@@ -169,6 +169,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_table_entries`: Iterates through a table of entries, checking conditions based on entry values and global variables, then updates global flags and calls other routines when conditions are met.
 - `frag_movea_move_cmpi_beq_lea_dbra_rts`: Short code fragment that copies an address to a0, then copies 15 to d7, then compares the memory at a0 with 65535, then branches if the last result was zero, then copies 255 to the memory at a0, then loads the address of the memory at an offset from a0 into a0, then loops back while counting down d7, then returns.
 - `process_entry_data`: Updates entry counters and status flags based on conditional checks, then processes table entries by copying data and modifying fields according to computed values.
+- `process_entry_state_machine`: Reads a state word at offset 6 of the structure in a0 and branches through multiple states, updating sub-state counters at offsets 10, 58, and 60, calling compute_direction to compare against the current direction, and selecting animation frame tables by shifting a counter left by 3 bits before passing the table pointer to iterate_tile_entries.
 - `update_entry_counter`: Increments a counter at offset 10 in a structure, checks if it reaches 6, and updates another field at offset 12.
 - `increment_and_process`: Increments a counter at offset 10 in a structure, checks if it reached 8, and updates a status flag at offset 12.
 - `initialize_and_process_entries`: Initializes an entry in a table to -1, then iterates through entries, processing data from a source table and updating destination entries with specific values.
@@ -191,6 +192,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_sub_bne_rts`: Short code fragment that copies an address to d0, then subtracts 1 from d0, then branches if the last result was not zero, then returns.
 - `update_linked_list`: Updates a linked list by traversing nodes and copying data from one location to another until reaching a specific value, then returns.
 - `copy_tile_data`: Copies tile data from one memory location to another in a grid pattern, handling multiple rows and columns of data.
+- `copy_and_blend_screen_tiles`: Sets specific bits in tile control words via A1 and A6, then copies 16 groups of 16 rows of five-word tile data from a source table at a fixed address into a screen buffer at a fixed address using interleaved row offsets.
 - `update_screen_data`: Processes screen data by copying and combining bitmaps from multiple source addresses into destination addresses, handling 16 rows of data with specific memory offsets.
 - `copy_screen_data`: Copies screen data from a source table to multiple destination addresses using indexed offsets, processing 16 rows of data with specific memory layout.
 - `process_sprite_data`: Processes sprite transformation data by calculating screen positions, copying transformed coordinates, and performing bit rotation operations on sprite data arrays.

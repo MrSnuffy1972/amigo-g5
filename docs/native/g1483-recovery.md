@@ -11,7 +11,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 535 of 535 named (51 author symbols), 535 of 535 described (110 by rule, 424 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1508 of 1508 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 11812 of 11812 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 14329 of 14329 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -39,6 +39,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | icon.library | 10 | 1424 | 110 |
 | diskfont.library | 15 | 1040 | 76 |
 | Defender (1994)(Ratsoft)[a].adf:bootblock | 1 | 18 | 1 |
+
+## Cases handled
+
+- 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 
 ## Cracktros (kept, not protection)
 

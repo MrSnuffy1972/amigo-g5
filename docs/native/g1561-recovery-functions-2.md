@@ -5,12 +5,34 @@
 ### Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(Sp)[cr Crucial](Disk 01 of 11).adf:monkey2
 (continued)
 
+- `initialize_data_table`: It writes several words from a global table into a memory area pointed to by an uninitialized pointer, stores a byte from a global variable into two positions, calls another routine with the offset pointer and the global variable, and returns a constant.
+- `copy_struct_to_globals`: It copies six consecutive words from the pointed-to structure into temporary registers and a global variable, then calls another routine with the global variable and the remainder of the structure.
+- `store_value_in_ring_buffer`: It stores a constant and the two halves of an incoming value into a global table entry, increments a rotating index, and returns either a sentinel or a cleared flag depending on whether the buffer is full.
+- `set_globals_from_registers`: It stores a constant in a global variable, copies a word from an incoming register into a global table entry, and stores a byte from another register into a global variable, then returns zero.
+- `store_into_ring_buffer_2`: Detects a full rotating buffer by comparing two indices and returns an error when they coincide.
+- `store_into_ring_buffer`: It increments a rotating index when a flag is negative, otherwise it stores a flag and several words into a ring buffer table, wraps the index, and returns one when the index catches up with another counter.
+- `store_multiple_in_ring_buffer`: It stores a flag, several incoming words, and a run of words from a pointed-to structure into a global table entry, advances a rotating index, and returns either a sentinel or a cleared flag when the buffer is full.
+- `check_other_routine_return`: It consists of four instructions that unconditionally return the constant zero without accessing memory or calling other code.
+- `clear_global_state_2`: It clears a global variable to zero and then zeroes three other global variables before returning.
+- `dispatch_indexed_callback_2`: It compares several global counters and structure fields, and when they match it decrements a counter and walks a rotating index while calling an indexed callback for each active entry.
+- `select_indexed_table_value`: Reads a one-byte selector and returns a value selected from several cases, using a global counter to index a table offset by sixteen times that counter.
+- `return_global_byte`: It returns the byte stored in a global variable without touching any other data.
+- `combine_table_word_and_counter`: Compares two global counters and, when they differ, multiplies one by sixteen, shifts it right by sixteen bits, and combines that with a word from a table indexed by the same counter.
+- `return_table_word`: It shifts a global counter, indexes a table with the result, and returns the two halves of the located word.
+- `fetch_shifted_table_word`: Compares two global values and, when they differ, reads a word from a fixed base address offset by sixteen times one of those values, returning either the constant two hundred and fifty-five or that fetched word.
+- `combine_shifted_and_table_word`: Multiplies a global short by sixteen and combines the high byte of the product with a two-byte value read from a fixed base address plus sixteen, returning them as a single 32-bit word.
+- `return_negative_one_8`: It unconditionally returns the constant value negative one without accessing memory, registers, or calling other code.
+- `scan_tables_for_matching_entry`: Walks a twenty-four-entry global table looking for an entry equal to one and eight while a fixed-base table entry matches a passed word, wrapping the counter around.
+- `scan_table_for_matching_entries`: Walks a table of sixteen-bit entries in a looping counter, resetting the counter when it exceeds twenty-three, and returns two when a matching entry and a fixed table value are found, otherwise returns zero.
+- `scan_tables_for_match`: Loops a counter from zero to twenty-three, wrapping it when exceeded, and for each index checks a global table entry alongside a fixed-base table entry, returning two when both conditions match.
+- `clear_short_and_call_routine`: Writes zero into a global short and then calls another routine before returning.
+- `empty_routine_13`: This routine performs no operations and returns immediately without reading or writing any data.
+- `set_global_to_one`: It stores the value one into a global variable and returns.
+- `set_global_to_zero`: It stores the value zero into a global variable and returns.
+- `decode_and_dispatch_command_stream`: Reads a byte from a command stream and advances a pointer, then dispatches the command to another routine based on its value while updating a running counter.
+- `dispatch_byte_handler_2`: Reads a control byte and dispatches to a handler based on its value, extracting the low nibble of a following byte into a global variable and advancing through a buffer.
+- `decode_two_byte_table_2`: Iterates over a source byte pair, writing the first byte shifted left by four bits followed by the second byte OR-ed into the same location, advancing a destination buffer as it goes.
 - `decode_byte_dispatch_2`: It dispatches on a byte value, storing a pointer offset derived from the byte or accumulating a decoded integer from another routine, then writing the result back through the argument pointer.
-- `decode_byte_dispatch`: Dispatches on a byte value, storing a pointer offset derived from the byte or accumulating a decoded integer from another routine, then writes the result through a pointer.
-- `decode_variable_length_integer_2`: Reads a byte from a stream when a register holds negative one, advancing the pointer and either zeroing a stored integer or adding a decoded value to it.
-- `read_add_store_stream`: When a register byte is negative one, it reads a byte from a stream, advances the pointer, and either zeroes the stored integer or adds a decoded value to it, then writes the result through another pointer.
-- `read_add_and_store_integer`: Reads a variable-length integer from a byte stream, adds it to the value already stored at that address, and writes the sum back through a separate pointer.
-- `clear_and_copy_zero`: It stores zero into a word at an address derived from a register, then copies that zero through a pointer to another location.
 - `empty_routine_6`: It is empty and simply returns.
 - `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_c_function_3`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
@@ -19,52 +41,33 @@
 - `iterate_table_and_call_routine`: It iterates over a fixed-size table starting at a global variable, stepping by a constant stride, and calls another routine for each entry.
 - `empty_return_routine_15`: It executes two instructions and returns without performing any operation or modifying any data.
 - `initialize_record_from_source`: Finds a record and populates its fields from a source sequence, copying bytes, masking a flag bit, and computing a shifted value from a counter.
-- `initialize_structure_fields`: Sets several byte and word fields in a structure to specific values or copies them from another location.
 - `recursive_flag_check`: It returns a byte flag.
 - `traverse_linked_list_recursively_2`: It receives a pointer in a register.
 - `link_list_node`: It initializes a two-word node by storing a parameter into the first word and zeroing the second word, then reads a pointer from an offset in the first parameter, stores the node address into that location, and if the read pointer is non-zero, updates the next pointer in the referenced structure to point to the node.
 - `clear_linked_list_node`: It clears a linked list node pointed to by the argument.
 - `find_record_with_smallest_byte_3`: Scans a sequence of ten-byte records and returns the pointer to the one with the smallest non-zero byte at a fixed offset, or a null pointer when none qualify.
-- `find_record_with_smallest_byte`: Scans a sequence of ten-byte records, tracking the record with the smallest non-zero sixth byte, and returns that record pointer after calling another routine with it when found.
-- `find_record_with_smallest_byte_2`: It scans a sequence of ten-byte records, tracking the record with the smallest non-zero sixth byte, and returns that record pointer after calling another routine on it.
 - `traverse_list_by_flag`: Walks a singly linked list by following next pointers, and for each node whose flag byte matches a value and whose adjacent byte is non-zero, it calls another routine with the node and a passed value.
-- `traverse_list_and_call`: Walks a singly linked list and calls another routine with a node address and a byte when a flag byte matches a value and a terminator byte is non-zero.
 - `walk_list_and_call_matching`: Walks a linked list using the pointer stored in each node and invokes another routine for each node whose flag byte matches a passed value and whose terminator byte is non-zero.
-- `walk_list_set_flag`: Walks a linked list using the pointer stored in each node, and for each node whose byte at a fixed offset matches a passed byte and whose neighbor is non-zero, it invokes a routine through the node's child pointer.
-- `clear_flag_and_walk_list`: Walks a linked list using the pointer stored in each node and, for each node whose byte at a fixed offset matches a passed byte and whose following byte is zero, clears a byte at another fixed offset and calls another routine with a value from the node.
 - `walk_list_call_each_node`: Walks a singly linked list by repeatedly calling another routine with the current node pointer and then following the next pointer stored at a fixed offset until the pointer is zero.
 - `traverse_linked_list_2`: It walks a singly linked list by repeatedly calling another routine with the current node pointer and then following the next pointer stored eight bytes from the node until the next pointer is zero.
 - `clear_flag_and_traverse_list_2`: Walks a linked list using the pointer stored in each node and clears a flag byte for each node whose flag is set before following the next pointer.
-- `clear_flag_and_traverse_list`: Walks a singly linked list using a pointer kept in a global variable and, for each node whose byte at a fixed offset is non-zero, clears that byte and calls another routine with a value from a fixed offset in the node.
 - `process_list_set_bit_2`: Walks a nested linked list and, when a masked table bit combined with a fetched word is zero, sets that bit in a structure while incrementing a counter.
-- `process_linked_list_nodes`: Walks a linked list of nodes, inspecting their child entries and flipping a bit in a shared table when a condition is unmet, incrementing a counter along the way.
-- `process_list_set_bit`: Walks a linked list while descending into child nodes, and when a masked table bit combined with a fetched word is zero, it sets that bit and increments a value stored through another pointer.
 - `propagate_byte_match`: Walks a linked list using the pointer stored in each node, and for each node whose byte at a fixed offset matches a passed byte it stores a value at a later offset before recursing into the node's next pointer.
-- `propagate_byte_through_linked_list`: It walks a linked list using the pointer stored in each node, and for every node whose byte at a fixed offset matches a byte in a register it stores another register's byte at a fixed offset and then calls another routine passing the node pointer and a value loaded from the node.
 - `iterate_list_call_match`: Walks a singly linked list using the pointer stored in each node, and for each node whose byte at a fixed offset matches a passed byte it invokes a routine with that node's address.
-- `iterate_linked_list_and_call`: It walks a singly linked list whose head pointer is in a register, and for each node whose byte at a fixed offset matches a byte in a register it calls another routine passing the node pointer.
 - `iterate_list_call_match_offset`: Walks a linked list using the pointer stored in each node, and for each node whose byte at a fixed offset matches a passed byte it invokes a routine with that node's address.
-- `iterate_linked_list_and_call_2`: It walks a linked list using the pointer stored in each node, and for each node whose byte at a fixed offset matches a byte in a register it calls another routine passing the node pointer.
 - `store_matching_node_bytes`: Walks a singly linked list of structures and, for nodes whose byte at a fixed offset matches a register value, writes a byte and a byte from the register into two fields of the node.
 - `process_matching_nodes`: Walks a singly linked list of structures, and for each node whose byte at a fixed offset matches a register value it stores a byte and a word into that node.
 - `process_matching_nodes_2`: Walks a singly linked list of structures, storing a byte and a word into nodes whose offset byte matches a register value.
 - `update_list_node_fields_3`: It walks a singly linked list and, for nodes matching a register value, writes a byte into one field, computes a shifted product of a byte and another value into a neighboring field, then recurses into a node pointer.
 - `copy_global_value_4`: It loads a value from a global variable and stores it back through a pointer.
 - `update_nodes_by_value`: Checks a passed value against a small range, then walks a linked list skipping nodes with a specific flag.
-- `adjust_short_and_update_nodes`: Repeatedly adjusts a short by a constant while it stays below a second value, then subtracts that same constant until it drops below, and walks a linked list updating node fields based on byte comparisons.
-- `process_linked_list_nodes_2`: Walks a linked list of structures, and for each node whose byte at a fixed offset matches a register value it stores a byte and a word into the node, then advances to the next node until the list ends.
-- `update_nodes_and_walk_list`: Writes a byte to a node field, then walks a linked list calling another routine for each node, skipping nodes with a specific flag value and stopping when a terminator byte is absent.
 - `accumulate_node_values`: Walks a linked list and, for nodes matching a passed value, stores a clamped result into a byte field, adds it to a short field, and follows the next pointer.
 - `clamp_short_and_update_list`: Clamps a short against a minimum value, then walks a linked list and, for matching nodes, stores a byte, adds a value to a short field, and calls another routine with a value from the node.
 - `update_node_and_walk_list`: Writes a byte and a computed value to a node field, adds that value to a short field, and follows the next pointer, stopping when a terminator byte is absent.
 - `walk_list_call_on_match`: Walks a linked list using a pointer in a register and, for each node whose byte at a fixed offset matches a register value and whose following byte is zero, calls another routine with the node pointer.
-- `walk_linked_list_and_call_on_match`: It follows a linked list using a pointer in a register, and for each node compares a byte at a fixed offset to a register value while storing another register byte at a different offset, then calls another routine if the stored byte is zero and the comparison matches.
 - `propagate_to_matching_nodes`: Walks a singly linked list and, for each node whose byte at a fixed offset matches a register value, stores a byte and recurses into the node's linked child.
-- `propagate_byte_to_linked_list`: It walks a singly linked list via a pointer in a register, and for each node whose byte at a fixed offset matches a byte in a register it stores a byte from another register at a fixed offset in the node and calls another routine with a pointer loaded from the node.
 - `update_list_nodes_on_match`: Walks a singly linked list using a node pointer and, for each node whose byte at a fixed offset matches a register value, stores that same byte at another fixed offset and then calls another routine using the pointer stored in the node.
-- `walk_list_and_call_on_match`: Walks a singly linked list via a pointer in a global variable and, for each node whose byte at a fixed offset matches a register value and whose byte at another offset is zero, calls another routine with a value from the node.
 - `shift_and_store_list_results`: Walks a linked list and, for each node whose byte at a fixed offset matches a register value, calls another routine, stores the shifted result as a short at a fixed offset, and writes the sum of a node byte and that shifted value at the next offset.
-- `iterate_list_update_shorts`: Walks a linked list and, if a byte field matches a register value, calls another routine, stores a shifted result as a short, and calculates a second short into the node.
 - `load_node_byte_by_offset_2`: Walks a linked list until a node's byte at a fixed offset matches a register value, then returns a byte from that node selected by the register value, or a fixed value when no node matches.
 - `find_and_load_node_byte`: Walks a singly linked list until a node's byte at a fixed offset matches a register value, then returns a byte from that node selected by a register value.
 - `load_byte_from_offset`: It loads a single byte from a fixed offset of the structure pointed to by a register and returns it.
@@ -86,24 +89,17 @@
 - `call_two_routines_2`: It calls two other routines in sequence and returns a fixed value.
 - `set_linked_object`: Obtains a pointer from another routine and, if non-zero, stores the input pointer and a field from it into the structure, links the structure back to the input, updates a back-link if present, and then calls another routine with the input, the structure and a byte parameter, returning its result.
 - `iterate_linked_list_calling_routine_2`: It walks a singly linked list via a pointer stored in a global variable, testing a byte at a fixed offset against a register value and calling another routine when the test matches.
-- `iterate_linked_list_calling_routine`: It walks a singly linked list via a pointer stored in a global variable, testing a byte at a fixed offset against a register value and calling another routine with the node pointer when they match.
 - `traverse_linked_list_recursively`: It reads a field at a fixed offset from a pointer argument and, while that field is non-zero, follows each value as a pointer to call another routine with it.
 - `set_flag_on_matching_byte_2`: It walks a linked list through the pointer stored in each node, and for every node whose byte at a fixed offset matches a passed byte it writes the value one to a fixed offset of that node.
-- `set_flag_on_matching_byte`: It walks a linked list through the pointer stored in each node, and for every node writes a byte value to a fixed offset when a byte at another fixed offset matches a register value, then returns zero.
 - `traverse_linked_list_3`: It walks a singly linked list using a pointer kept in a global variable, calling another routine for each node whose byte at a fixed offset is non-zero.
-- `traverse_linked_list`: It walks a singly linked list using a pointer kept in a global variable.
 - `do_nothing_return_3`: It performs no operations and returns immediately without touching any data or registers.
 - `store_byte_and_clear_flag`: It stores a byte from a parameter into an offset of a structure pointed to by a second parameter and clears a byte at another offset of the same structure.
 - `empty_code_gap`: It contains no instructions, only a gap that disassembles as code.
-- `invoke_for_each_node`: Walks a singly linked list and calls another routine once for each node using a register value.
+- `iterate_linked_list_and_call_3`: The routine walks a linked list via a pointer in each node and calls another routine with a value derived from the second argument for each node.
 - `traverse_linked_list_and_call_2`: It walks a singly linked list whose head pointer is in a register, and for each node calls another routine with a value formed by adding a register byte to a byte at a fixed offset of the node.
-- `traverse_linked_list_and_call`: It walks a singly linked list whose head pointer is in a register.
 - `empty_routine_8`: This routine contains no instructions and simply returns without performing any work.
 - `traverse_linked_list_add_bytes_2`: It walks a singly linked list via a pointer stored in a global variable, and for each node calls another routine with a value formed by adding a byte at an offset of the node to a byte at a fixed offset of the node pointer itself.
-- `traverse_linked_list_add_bytes`: It walks a singly linked list via a pointer stored in a global variable.
 - `find_slot_with_min_byte_2`: It scans a set of slot structures, tracking the entry with the smallest value at a fixed offset and storing its pointer, while advancing a global counter that wraps around, and finally calls another routine with the selected slot before returning its pointer.
-- `scan_table_for_min_byte`: It increments a global counter up to three before resetting it, then walks a table of pointers while tracking the entry with the smallest stored byte.
-- `find_slot_with_min_byte`: It scans a set of slot structures, tracking the entry with the smallest value at a fixed offset and storing its pointer.
 - `reset_slot_state`: Reads two values from a pointer argument, conditionally writes one into an offset of the other, updates a linked list by writing one pointer into the other's next field, clears the head pointer, and returns the first value.
 - `initialize_palette_entry`: Writes a fixed header and several bytes copied from a source byte array into a 22-byte structure, computes a derived 16-bit value from the first byte of the source, and then calls another routine with the filled structure.
 - `store_division_result_2`: It computes a divisor from a byte and a table indexed by the structure, forcing it non-zero, then derives a value from the structure with conditional adjustments.
@@ -131,26 +127,13 @@
 - `reset_game_state_table`: It increments a global counter and then iterates over a table of structures starting at a global variable.
 - `write_dma_control_table`: Writes four 16-bit values taken from a global table into the Amiga custom chip DMA control register, calling another routine before each write.
 - `advance_slot_animations`: Advances four animation slots by copying their data into a destination buffer and decrementing per-slot counters, then updates a shared flag and calls another routine when a slot's state changes or its timer expires.
-- `advance_and_decrement_tables`: Walks a table of four entries, copying fields from each entry into a destination buffer and advancing pointers, then decrements a per-entry counter and invokes another routine based on the resulting state.
-- `update_slot_animation_states_4`: Updates slot animation bookkeeping by copying animation data into a destination buffer and decrementing per-slot counters.
-- `update_slot_animation_states_2`: Iterates over a set of slots, decrementing a counter per slot, writing values into a global structure, setting DMA control bits in the custom chip register, and calling other routines based on the slot state.
-- `update_slot_animation_states`: Iterates over a set of slots while decrementing a counter per slot, writes values into a global structure, sets DMA control bits, and calls another routine for each active slot until all slots are exhausted.
-- `update_slot_animation_states_3`: It iterates over a set of slots, decrementing a counter per slot and writing values into a global structure.
 - `clamp_and_split_time_range`: Clamps a per-object time value into a valid range, stores it, and looks up which time-range entry it falls into.
-- `advance_time_range_loop`: Walks through a list of time-range entries, skipping any whose range contains the current value, then computes a delta from a stored baseline and hands the result to another routine.
-- `advance_time_range_loop_2`: Increments a per-object counter and advances a pointer while walking a table of time-range entries, storing the resulting value both into the object and through a hardware register when the range is exceeded, then branches on a state field to update animation timing and palette data via other routines.
-- `call_initialization_routines`: Checks a field in a structure and, depending on whether another field is zero, calls two initialization routines in sequence.
-- `call_two_initialization_routines`: Calls two other routines sequentially and returns.
 - `reset_animation_state_2`: Clears a flag in a per-slot table and, if a condition is met, copies a value and a word from the table into a global structure, updates several fields in the table including a pointer to a global variable, and then conditionally calls another routine with a constant argument based on a value read through an indirection involving the global variable.
 - `lookup_and_store_value`: Checks whether the first parameter is less than four and, when it is, computes two arguments from that parameter and a second value, calls another routine with them, and stores the returned word into a hardware register area indexed by the first parameter.
 - `set_sprite_frame_and_palette`: It stores half of a value into a short in a global table indexed by a small index, then writes a byte taken from a global variable table into a hardware register.
 - `fill_table_entry`: Fills a table entry by storing a pointer to a global variable into a structure pointed to by a register, then writes two 16-bit values into fixed offsets of that structure.
-- `initialize_table_entry`: It writes a pointer to a global variable into a structure pointed to by a register, then stores two 16-bit values into fixed offsets of that structure.
 - `no_name_in_the_executable`: This routine consists of sixteen instructions and is entered from three other routines via a pointer in the data section.
 - `clamp_table_value`: Advances through a table of short values by a fixed step until the shifted input falls outside the range, then combines several computed values and clamps the result into a bounded range.
-- `clamp_computed_value`: Advances through a table of short values, then combines several computed values, clamps the result into a bounded range, and returns it.
-- `clamp_shifted_value_2`: Loops through a table, doubling a value while it stays negative and below a threshold, then clamps the result into a bounded range before returning it.
-- `clamp_shifted_value`: It takes an uninitialized value, repeatedly doubles it while it stays negative and below a threshold, then caps the result at the maximum signed 16-bit value and returns it.
 - `reset_animation_state`: Clears a flag in a per-object state block and, when a parameter indicates a reset, writes a byte from a global table into a hardware register and initializes several short fields.
 - `store_three_parameters`: It stores its first argument into a global variable, its second argument into the next global variable, and the low 16 bits of its third argument into a third global variable, then returns.
 - `return_constant_value_2`: It returns the constant value fifty-four without reading memory, registers or calling any other routine.
@@ -184,8 +167,8 @@
 - `decompress_text_stream`: Walks through a compressed text buffer, decoding a byte-oriented compression scheme by advancing a pointer and handling several byte categories.
 - `decode_compressed_stream_flags`: Decodes a compressed data stream by reading byte-run markers and branching on special codes to set flag bits in a global bitmap and advance through the buffer.
 - `initialize_imuse_timer_resources`: Invokes a handler through a pointer derived from a global variable and returns an error code when it fails.
-- `reset_flag_and_helpers`: Resets a global variable to zero, calls another routine, and if a flag byte in a global variable is non-zero it clears that flag and calls another routine with a global value and the constant two, then returns zero.
-- `set_flag_and_store_derived_bytes`: Reads a global variable and calls two routines via offsets into it, sets a flag bit in a global byte, and if another global flag is set it invokes a routine and stores derived results into three fixed offsets of a structure.
+- `reset_flag_and_call_helpers`: The routine clears a byte in a global variable, calls another routine, and if a flag byte in a global variable is non-zero it clears the flag and calls another routine with a constant, a pointer to a global variable and an immediate value.
+- `set_atlantis_flag_and_write_bytes`: The routine reads a global variable and calls two routines via a table, sets a flag in a global byte and a global flag variable, then if a global flag is non-zero it calls another routine, stores a byte derived from its result into two locations pointed to by a register, writes a constant byte to another location pointed to by the same register, and calls another routine with a global variable and a constant.
 - `clear_flag_and_reset_state`: It checks a global variable and, if non-zero, calls another routine with a global value and the constant two, then clears another global variable.
 - `call_cause`: Library stub: loads its arguments and the exec library base, calls Cause and returns its result to the caller.
 - `set_flag_and_call_twice`: Sets a global flag, invokes another routine twice, and then clears that flag while a second global variable indicates pending work.
@@ -212,25 +195,25 @@
 - `copy_string_to_buffer`: It locates the terminating zero byte of a destination buffer and then copies bytes from a source string into that location, continuing until the terminator is copied.
 - `skip_characters_by_table`: It advances a pointer through a byte sequence as long as a specific bit is set in a global lookup table indexed by the current byte value.
 - `loads_stack_word_and_branches`: Clears d0 with a value of 97, then reads a 16-bit word from the stack parameter area into the low half of d0 and branches to a shared routine.
-- `store_reversed_decimal_string`: Repeatedly divides a value by ten, storing each decimal digit as an ASCII character into a stack buffer, then reverses that buffer in place and terminates it with a null byte, returning the number of characters written.
+- `reverse_engineer`: Repeatedly calls another routine, stores a byte from a register through a pointer, and then reverses a 12-byte buffer in place before terminating it with a null byte.
 - `loads_stack_word_as_long`: Clears all of d0 and reads a 16-bit word from the stack parameter area into its low half, then branches to a shared routine.
 - `convert_number_to_ascii`: It converts an integer into ASCII decimal digits using a temporary stack buffer, appending one digit per iteration.
 - `reverse_nibbles_from_table`: It expands a packed value nibble by nibble using a global lookup table, writing each expanded result into a temporary location.
 - `parse_signed_integer_string_2`: Skips an optional leading plus or minus sign, accumulates the remaining ASCII digits by multiplying by ten, applies the sign, stores the result, and returns the number of characters consumed.
 - `increment_and_store_pointer`: Increments a 16-bit value stored at a fixed offset in a global structure and stores a byte from a parameter into the location pointed to by a pointer held at an adjacent offset, then advances that pointer.
-- `init_and_format_store`: Initializes two adjacent fields in a global structure and then invokes another routine to parse a format string, storing a value into the location pointed to by a parameter while updating the global structure.
+- `format_and_store_string`: Sets a 16-bit value at offset 7748 of a structure to zero, stores a 32-bit value at offset 7744 of that structure, calls a routine to parse a format string and store a value into a location pointed to by a parameter, clears the byte at the location pointed to by the value at offset 7744, and returns the 16-bit value from offset 7748.
 - `store_registers_to_pointer`: Copies the caller's integer registers and stack value into successive 32-bit slots of a pointer passed as an argument, then returns.
 - `set_first_element_and_return_concat`: Reads a field from the second argument, forcing it to one when it is zero, stores the first word of the first argument into an element of that argument, and returns a 32-bit value formed by combining the adjusted field with the read word.
 - `insert_into_sorted_list`: Aligns a requested size, walks a sorted linked list of memory blocks, inserts or merges a new node at the correct position, updates a global usage counter, and reports success or failure.
 - `copy_memory_block_2`: Copies a block of bytes from one memory area to another using a count argument, copying backwards when the source is at or before the destination to handle overlap, otherwise copying forwards.
 - `free_linked_list_elements`: Walks a linked list calling a function pointer for each element to release memory, then clears the head and tail pointers of the list.
-- `free_and_allocate_block`: Frees a previously allocated block tracked in a global structure and then allocates a new block of the requested size, storing its address and returning a pointer offset by two bytes.
+- `traverse_and_update_linked_list`: Checks a global pointer for a non-zero value, calls another routine with the pointer and its contents, and clears the global pointer.
 - `traverse_resource_tree`: Calls a routine through a pointer stored in a structure and returns a value, or returns a sentinel when the pointer is null or a flag field is set.
 - `allocate_and_link_node`: Allocates memory for a new node, initializes its fields, and links it into global list pointers, then returns a pointer past the header.
 - `absolutize_signed_integer`: Receives a signed integer and returns its absolute value, negating it only when it is negative and performing no other operations.
 - `manage_sorted_memory_list`: Aligns a requested size, walks a sorted linked list of memory blocks to find or split a matching node, and otherwise allocates a new node and links it into the global list.
 - `traverse_resource_tree_recursive`: Recursively traverses a linked list of resource structures by checking specific bitmask flags and comparing two short integer values within each entry.
-- `process_resource_callback`: Runs a callback routine through a function pointer stored in a global structure, clearing a flag field afterward.
+- `execute_resource_callback`: Recursively checks a bitmask and executes a function through a pointer stored in a global structure.
 - `seek_resource_data`: Runs a callback routine through a function pointer stored in a global structure, clearing a flag field afterward.
 - `close_resource_and_call_function`: Checks a global variable to decide whether to call another routine, then invokes a function pointer located in a structure and returns zero.
 - `compute_fixed_point_product`: Takes two 32-bit fixed-point values from registers and returns their product as a 32-bit fixed-point value by combining the high and low 16-bit parts of each input.
@@ -249,3 +232,7 @@
 ### Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(Sp)[cr Crucial](Disk 01 of 11).adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `function_epilogue_4`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.

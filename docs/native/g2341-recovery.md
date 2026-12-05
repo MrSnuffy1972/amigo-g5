@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (927376 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 39 raw-word lines |
-| Functions named and described | pass, 276 of 276 named (0 author symbols), 276 of 276 described (92 by rule, 4 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3238 of 3238 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 13824 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7409 of 7409 instructions identical in start and length, 0 mismatches |
+| Functions named and described | pass, 295 of 295 named (0 author symbols), 295 of 295 described (100 by rule, 4 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3575 of 3575 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 13824 bytes, 22 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 7785 of 7785 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 14610 |
-| code | 49796 |
-| data | 830193 |
+| code | 51050 |
+| data | 828939 |
 | padding | 9 |
 | unused | 32768 |
 
@@ -32,9 +32,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Blades of Steel (1990)(Novotrade)[cr PNA][a].adf boot-block load | 1 | 0 | 0 |
 | logged disk load from Blades of Steel (1990)(Novotrade)[cr PNA][a].adf boot-block load | 1 | 424 | 21 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 241 | 5 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1650 | 55 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1650 | 53 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4974 | 191 |
-| Blades of Steel (1990)(Novotrade)[cr PNA][a].adf bytes 11264-25088 (code never loaded by a reference run) | 1 | 4 | 1 |
+| Blades of Steel (1990)(Novotrade)[cr PNA][a].adf bytes 11264-25088 (code never loaded by a reference run) | 1 | 380 | 22 |
 
 ## Cases handled
 
@@ -43,8 +43,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - blades of steel (1990)(novotrade)[cr pna][a]/Blades of Steel (1990)(Novotrade)[cr PNA][a].adf: the boot block reads 1024 bytes from disk offset 1024 to an address (found statically); recovered as a unit
 - blades of steel (1990)(novotrade)[cr pna][a]/Blades of Steel (1990)(Novotrade)[cr PNA][a].adf: the boot block reads 4096 bytes from disk offset 2048 to an address (found statically); recovered as a unit
 - runtime segment an address: 131 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 1030 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 2077 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1357 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2087 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - blades of steel (1990)(novotrade)[cr pna][a]/Blades of Steel (1990)(Novotrade)[cr PNA][a].adf: bytes 11264-25088 look like code no run loaded: recovered position-independently (load address unknown)
 - blades of steel (1990)(novotrade)[cr pna][a]/Blades of Steel (1990)(Novotrade)[cr PNA][a].adf: 4 logged loads cover 30208 bytes of the image
 - blades of steel (1990)(novotrade)[cr pna][a]/Blades of Steel (1990)(Novotrade)[cr PNA][a].adf: 49 track-loaded blocks found in recovered runtime segments and classified through them
@@ -70,7 +70,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - blades of steel (1990)(novotrade)[cr pna][a]/Blades of Steel (1990)(Novotrade)[cr PNA][a].adf: blocks 1149-1168 (bytes 588288-598528) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.04)
 - blades of steel (1990)(novotrade)[cr pna][a]/Blades of Steel (1990)(Novotrade)[cr PNA][a].adf: blocks 1178-1183 (bytes 603136-606208) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.06)
 - blades of steel (1990)(novotrade)[cr pna][a]/Blades of Steel (1990)(Novotrade)[cr PNA][a].adf: blocks 1193-1737 (bytes 610816-889856) outside the filesystem hold data, not code (opcode density 0.000, entropy 5.00)
-- 1 never-loaded region(s), 13824 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -139,7 +138,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_jsr_move_bra`: Short code fragment that calls another routine, then copies 65535 to the memory at an offset from a4, then jumps to another point in the code.
 - `frag_move_jsr_addq_bra_4`: Short code fragment that copies 3 to the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
 - `increment_character_state`: Increments a 16-bit counter in a global structure and performs a jump table dispatch based on the counter's value.
-- `update_character_state`: Increments a 16-bit counter in a global structure and performs a jump table dispatch based on the counter's value.
 - `update_structure_state_and_dispatch`: Increments a 16-bit counter in a structure and uses its value to perform a jump table dispatch.
 - `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (addq.b) and then falls through into the code that follows, with no return of its own.
 - `fall_through_entry_2`: Entry point part-way through straight-line code: runs one instruction (subq.b) and then falls through into the code that follows, with no return of its own.
@@ -156,7 +154,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `fall_through_entry_10`: Entry point part-way through straight-line code: runs one instruction (subq.b) and then falls through into the code that follows, with no return of its own.
 - `parse_and_store_string_data_2`: Calculates an offset into a data table using a parameter, retrieves four 16-bit values, and stores two modified values and two raw values into a global structure.
 - `initialize_shuffle`: Initializes a shuffle sequence by setting up a table with sequential values and updating global variables based on a random seed.
-- `shuffle_bytes`: Shuffles bytes in a table using indices derived from a global word value, then updates multiple global variables with computed results based on bitwise operations.
 - `update_fragment_state`: Increments a counter in a structure and updates status flags based on bitwise manipulations of input bytes.
 - `fall_through_entry_11`: Entry point part-way through straight-line code: runs one instruction (subq.b) and then falls through into the code that follows, with no return of its own.
 - `fall_through_entry_12`: Entry point part-way through straight-line code: runs one instruction (addq.b) and then falls through into the code that follows, with no return of its own.
@@ -380,3 +377,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Blades of Steel (1990)(Novotrade)[cr PNA][a].adf bytes 11264-25088 (code never loaded by a reference run)
 
 - `frag_ori_jmp`: Short code fragment that merges 0 into d0, then merges 132 into d1, then merges 0 into d0, then jumps to another point in the code.
+- `update_puck_timer_and_direction`: Updates a global timer by calling a pseudorandom number generator twice, adding the second result to a stored value, and stores the first result separately.
+- `frag_move_and_cmp_bne_bra`: Short code fragment that copies d4 to d0, then masks d0 with 1, then compares d0 with the memory at an offset from a4, then branches if the last result was not zero, then copies 1 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_ext_bra`: Short code fragment that copies 2 to the memory at an offset from a4, then copies the memory at an offset from a4 to d0, then sign-extends d0, then jumps to another point in the code.
+- `frag_cmp_bcc_asl_move_jmp`: Short code fragment that compares d0 with 4, then branches if the carry flag is clear, then shifts d0 left by 1, then copies a location in the code to d0, then jumps to another point in the code.
+- `frag_bra_3`: Short code fragment that jumps to another point in the code.
+- `frag_lea_move_ext_bra`: Short code fragment that loads the address of the memory at an offset from a4 into a0, then copies an indexed entry from a0 to d0, then sign-extends d0 (2 times in a row), then jumps to another point in the code.
+- `update_timer_and_set_direction_byte`: Increments a byte counter indexed by d4, then reads a signed byte from a table at offset -31828 from a4; if non-positive it computes a direction byte using bit tests on a global word and stores the result into an indexed entry of the buffer in a2, otherwise it selects between two values based on bit 6 of another global word.
+- `frag_moveq_move_bra`: Short code fragment that loads 1 into d0, then copies d0 to an indexed entry from a2, then jumps to another point in the code.
+- `mask_table_and_compute_byte`: Reads a word from a table indexed by a global index, ANDs it with another global word, and branches if the result is zero.
+- `frag_btst_beq_moveq_sub_bra`: Short code fragment that tests bit 0 of the memory at an offset from a4, then branches if the last result was zero, then loads 2 into d0, then subtracts the memory at an offset from a4 from d0, then jumps to another point in the code.
+- `increment_counter_and_test_threshold`: Stores 1 into a byte at the indexed position in a2, then reads a global word masked to bit 0 and adds it to that same byte.
+- `frag_move_lea_clr_bra`: Short code fragment that copies 40 to an indexed entry from a3, then loads the address of the memory at an offset from a4 into a0, then clears an indexed entry from a0, then jumps to another point in the code.
+- `frag_tst_beq_subq_movem_unlk_rts`: Short code fragment that tests d0, then branches if the last result was zero, then subtracts 1 from d0, then branches if the last result was zero, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `store_direction_and_dispatch_by_sign`: Stores a byte from d0 into a table at offset -31726 from a4 indexed by d4, then reads a signed byte from another table at offset -31742, masks it with 240, shifts left by one, and writes the result to a third table at offset -31710.
+- `advance_frame_counter_and_compute_offsets`: Increments a byte counter indexed by a global index, masks it with seven to wrap at eight, then uses the result as an offset into a table selected by another global word scaled by eight.
+- `copy_word_and_compute_scaled_offset`: Copies a 16-bit word from one global table indexed by a global counter (scaled by two) into another global table indexed by the routine's parameter (also scaled by two).
+- `compute_scaled_offset_sum`: Reads a global word masked to the low 5 bits and multiplies it by 1.
+- `generate_pseudorandom_bit_sequence`: When a global state equals 1, calls another routine twice with values derived from two accumulators, sums the results, looks up a word in a table by that sum, computes a bitmask as (1 shifted left by the second result) minus 1, and stores these values.
+- `shift_accumulator_and_add_values`: Shifts a 32-bit global value right by 1 bit and writes it back.
+- `frag_link_movem_move_tst_beq_lsr_addq_b`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then copies the memory at an offset from a5 to d4, then tests d4, then branches if the last result was zero, then shifts d4 right by 1, then adds 1 to d5, then jumps to another point in the code.
+- `function_epilogue_3`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.

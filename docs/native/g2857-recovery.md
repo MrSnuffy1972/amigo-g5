@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (3372980 top-level bytes in 18 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 16 of 16 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 320 of 320 named (0 author symbols), 320 of 320 described (145 by rule, 169 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 5135 of 5135 (100.00%) |
+| Bytes classified (3373600 top-level bytes in 22 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 20 of 20 units identical (bytes and relocations), 3 raw-word lines |
+| Functions named and described | pass, 326 of 326 named (0 author symbols), 326 of 326 described (150 by rule, 170 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 5244 of 5244 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 463190 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10723 of 10723 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10751 of 10751 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 133829 |
-| code | 45092 |
-| data | 3193539 |
+| code | 45194 |
+| data | 3194057 |
 | padding | 8 |
 | unused | 512 |
 
@@ -43,6 +43,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | BehindTheIronGate (raw code file, load address unknown) | 1 | 0 | 0 |
 | OSEmu.400 (raw code file, load address unknown) | 1 | 0 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 2 |
 
 ## Cases handled
 
@@ -51,7 +55,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - 5 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - 4 logged WHDLoad disk loads recovered as units built from the disk image bytes
-- runtime segment an address: 3962 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 4071 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 541 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - BehindTheIronGate_v1.0/BehindTheIronGate_v1.0.hdf: 7 executed PCs whose RAM was overwritten before any snapshot match its bytes 663808-663984: recovered as a unit run at an address
@@ -60,6 +64,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - BehindTheIronGate_v1.0/BehindTheIronGate_v1.0_hdf/BehindTheIronGate/data/OSEmu.400: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 620 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 620 displacement
 - BehindTheIronGate_v1.0/BehindTheIronGate_v1.0_hdf/BehindTheIronGate/data/Disk.1: 4 logged loads cover 91648 bytes of the image
+- RAMSCAN: 4 confirmed routine segment(s) from the run-end RAM image, 620 bytes, added as run-time units
 - 2 never-loaded region(s), 463190 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 - 3 packed track region(s), 890880 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
@@ -425,3 +430,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_clr_jmp`: Short code fragment that clears a fixed memory address, then jumps to another point in the code.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_swap_rts`: Short code fragment that copies d1 to a fixed memory address, then swaps the halves of d1, then copies d1 to a fixed memory address, then copies d2 to a fixed memory address, then swaps the halves of d2, then copies d2 to a fixed memory address, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_9`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_10`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_ext_or_rts`: Short code fragment that sign-extends d0, then merges d0 into a fixed memory address, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `compare_and_store`: Compares values from a table with registers, updates a global variable with a constant if all comparisons pass, then returns.
+- `frag_addq_dbra_rts`: Short code fragment that adds 1 to d2, then adds 8 to a1, then loops back while counting down d7, then returns.

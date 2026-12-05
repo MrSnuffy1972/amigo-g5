@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901184 top-level bytes in 45 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 31 raw-word lines |
-| Functions named and described | pass, 491 of 491 named (17 author symbols), 491 of 491 described (57 by rule, 35 by the local model) |
+| Bytes classified (901228 top-level bytes in 47 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 31 raw-word lines |
+| Functions named and described | pass, 493 of 493 named (17 author symbols), 493 of 493 described (58 by rule, 35 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3768 of 3768 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 5632 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9071 of 9076 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9084 of 9089 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 592339 |
-| code | 34512 |
-| data | 132029 |
+| code | 34554 |
+| data | 132031 |
 | padding | 11232 |
 | unused | 131072 |
 
@@ -37,6 +37,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Grid Start (1987)(Anco)[cr A-Ha].adf:bootblock | 1 | 180 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | Grid Start (1987)(Anco)[cr A-Ha].adf bytes 5632-11264 (code never loaded by a reference run) | 1 | 0 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
 
 ## Cases handled
 
@@ -46,6 +48,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - grid start (1987)(anco)[cr a-ha]/Grid Start (1987)(Anco)[cr A-Ha].adf: bytes 5632-11264 look like code no run loaded: recovered position-independently (load address unknown)
 - grid start (1987)(anco)[cr a-ha]/Grid Start (1987)(Anco)[cr A-Ha].adf: 1 logged loads cover 5632 bytes of the image
+- RAMSCAN: 2 confirmed routine segment(s) from the run-end RAM image, 44 bytes, added as run-time units
 - 1 never-loaded region(s), 5632 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -584,3 +587,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_jsr_addq_rts`: Short code fragment that copies d2 to the stack, then copies the memory at an offset from a7 to d2, then copies d2 to the stack, then calls another routine, then adds 4 to a7, then copies the top of the stack to d2, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `call_library_vector_198_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.

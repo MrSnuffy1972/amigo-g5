@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (3577457 top-level bytes in 185 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 34 raw-word lines |
-| Functions named and described | pass, 887 of 887 named (0 author symbols), 887 of 887 described (94 by rule, 718 by the local model) |
+| Functions named and described | pass, 895 of 895 named (0 author symbols), 895 of 895 described (98 by rule, 722 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 15379 of 15379 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 14024 bytes, 55 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 24832 of 25078 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 14024 bytes, 63 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 25856 of 26102 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 931164 |
-| code | 87662 |
-| data | 2558605 |
+| code | 88082 |
+| data | 2558185 |
 | padding | 26 |
 
 ## Code units
@@ -33,7 +33,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 91 | 89 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 50 | 28 |
-| OSEMUMODULE400.BIN (raw code file, load address unknown) | 1 | 897 | 55 |
+| OSEMUMODULE400.BIN (raw code file, load address unknown) | 1 | 1024 | 63 |
 
 ## Cases handled
 
@@ -985,6 +985,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_data_structure`: Processes a data structure by calling routines to handle memory operations and update values in the structure, then stores a computed result back into the structure.
 - `frag_movea_move_bsr_rts`: Short code fragment that copies d1 to a1, then copies the memory at a1 to d0, then calls another routine, then returns.
 - `update_range_limits`: Updates range limits in a data structure by comparing values with accumulated totals, then calls routines to process memory operations based on the comparison results.
+- `parse_string_and_allocate_block`: Scans a null-terminated string pointed to by d1 byte-by-byte, counting its length in d4 starting at 16, then aligns the size down to an 8-byte boundary.
+- `frag_lea_movea_jsr_move_tst_beq_movem_r`: Short code fragment that loads the address of the memory at an offset from a3 into a0, then copies a location in the code to a1, then calls another routine, then copies d0 to the memory at an offset from a3, then tests d0, then branches if the last result was zero, then copies a3 to d0, then restores saved registers from the stack, then returns.
+- `frag_moveq_bra_2`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
+- `allocate_and_initialize_block`: Calls a bit-field processing routine with values from a3, then requests a memory allocation of 4096 bytes with alignment 65536.
+- `frag_moveq_move_bsr_bra`: Short code fragment that loads 0 into d0, then copies d0 to d5, then copies the memory at a3 to d0, then copies a3 to d1, then calls process_bit_field_operations, then copies d5 to d0, then jumps to another point in the code.
+- `initialize_device_from_descriptor`: Checks whether byte at offset 16 of the structure in d1 equals colon (decimal 58).
+- `initialize_device_via_dispatch_table`: Loads the address at offset 16 from a3 into a0, fetches a dispatch table from a global pointer, and calls the function at offset 36 of that table.
+- `frag_pea_bra_2`: Short code fragment that pushes the address of a fixed memory address onto the stack (2 times in a row), then jumps to another point in the code.
 - `frag_move_movea_lea_beq_bsr_addq_bra`: Short code fragment that copies a2 to the stack, then copies the memory at a0 to a1, then loads the address of a location in the code into a2, then copies the memory at a2 (advancing a2) to a0, then copies a0 to d0, then branches if the last result was zero, then calls another routine, then branches if the last result was zero, then adds 4 to a2, then jumps to another point in the code.
 - `function_epilogue_3`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `handle_collision_detection`: Performs collision detection calculations by comparing object properties with accumulated totals, updating memory locations based on bit operations and conditional checks.

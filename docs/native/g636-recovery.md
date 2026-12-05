@@ -6,33 +6,33 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (4111716 top-level bytes in 15 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 364 of 364 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 758 of 758 named (0 author symbols), 758 of 758 described (85 by rule, 671 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 8094 of 8410 (96.24%) |
+| Bytes classified (4133688 top-level bytes in 19 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 368 of 368 units identical (bytes and relocations), 85 raw-word lines |
+| Functions named and described | pass, 1458 of 1458 named (0 author symbols), 1458 of 1458 described (385 by rule, 1019 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 9448 of 9448 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 16772 of 16772 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 18857 of 18857 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 138963 |
-| code | 53810 |
-| data | 3856629 |
-| padding | 1898 |
+| code | 60104 |
+| data | 3872311 |
+| padding | 1894 |
 | unused | 60416 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| EndCLI | 2 | 117 | 2 |
-| Disk.1:RR | 6 | 15697 | 701 |
-| game.slave | 1 | 517 | 53 |
+| EndCLI | 2 | 151 | 2 |
+| Disk.1:RR | 6 | 16436 | 763 |
+| game.slave | 1 | 538 | 54 |
 | Disk.1:bootblock | 1 | 10 | 1 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
+| logged disk load from Disk.1 | 1 | 10 | 0 |
+| logged disk load from Disk.1 | 1 | 10 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
@@ -44,6 +44,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.2 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
+| logged disk load from Disk.1 | 1 | 11 | 1 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
@@ -62,6 +63,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
+| logged disk load from Disk.1 | 1 | 78 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
@@ -74,9 +76,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
+| logged disk load from Disk.1 | 1 | 56 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
@@ -99,6 +99,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
+| logged disk load from Disk.1 | 1 | 81 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
@@ -112,8 +113,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
+| logged disk load from Disk.1 | 1 | 3 | 1 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
+| logged disk load from Disk.1 | 1 | 112 | 7 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
@@ -141,6 +144,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
+| logged disk load from Disk.1 | 1 | 80 | 2 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
@@ -176,15 +180,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
+| logged disk load from Disk.1 | 1 | 10 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
+| logged disk load from Disk.1 | 1 | 163 | 1 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
+| logged disk load from Disk.1 | 1 | 128 | 4 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
+| logged disk load from Disk.1 | 1 | 101 | 12 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
+| logged disk load from Disk.1 | 1 | 117 | 2 |
+| logged disk load from Disk.1 | 1 | 35 | 1 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
@@ -255,16 +265,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.2 | 1 | 0 | 0 |
 | logged disk load from Disk.2 | 1 | 0 | 0 |
 | logged disk load from Disk.2 | 1 | 0 | 0 |
@@ -391,6 +391,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.2 | 1 | 0 | 0 |
 | logged disk load from Disk.2 | 1 | 0 | 0 |
 | logged disk load from Disk.2 | 1 | 0 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 490 | 408 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 163 | 163 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 63 | 34 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 
 ## Cases handled
 
@@ -399,8 +403,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - RocketRanger_v1.5b_1641/RocketRanger_v1.5b_1641_hdf/RocketRanger/Disk.2: file KBlocks.0 (header 438719 bytes, blocks hold 0): its blocks are judged as raw blocks outside the filesystem
 - RocketRanger_v1.5b_1641/RocketRanger_v1.5b_1641_hdf/RocketRanger/Disk.2: file KBlocks.1 (header 438201 bytes, blocks hold 0): its blocks are judged as raw blocks outside the filesystem
 - RocketRanger_v1.5b_1641/RocketRanger_v1.5b_1641.hdf: hard-disk image (AmigaDOS OFS, 4416 blocks): its filesystem parses and all 7 files in it are byte-identical to the extracted tree RocketRanger_v1.5b_1641_hdf, which is recovered file by file; no block outside the filesystem holds data
-- 5 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- 7 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - 360 logged WHDLoad disk loads recovered as units built from the disk image bytes
+- runtime segment an address: 234 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 107 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 2 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 0 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - RocketRanger_v1.5b_1641/RocketRanger_v1.5b_1641_hdf/RocketRanger/Disk.1: 231 logged loads cover 35840 bytes of the image
 - RocketRanger_v1.5b_1641/RocketRanger_v1.5b_1641_hdf/RocketRanger/Disk.1: blocks 23-28 (bytes 11776-14848) outside the filesystem hold data, not code (opcode density 0.003, entropy 4.51)
 - RocketRanger_v1.5b_1641/RocketRanger_v1.5b_1641_hdf/RocketRanger/Disk.1: blocks 80-671 (bytes 40960-344064) outside the filesystem hold data, not code (opcode density 0.004, entropy 6.22)
@@ -513,6 +521,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `empty_c_function`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `compare_function_results`: Iterates through a null-terminated string and calls a function via a pointer for each character, breaking if the returned values differ.
 - `return_immediately`: The routine is empty and immediately returns to its caller.
+- `empty_c_function_2`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_3`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_4`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_5`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_6`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `allocate_and_initialize_structure_2`: Allocates a memory block, sets several multi-byte values within that block, and updates a pointer to link it to another structure.
 - `find_list_node`: Iterates through a linked list using a comparison function to locate a specific node.
 - `return_from_subroutine`: This routine is empty and performs no operations before returning.
@@ -528,8 +541,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_list_pointer`: Traverses a linked list and sets the pointer of a specific list head to zero.
 - `update_list_node_data`: Searches for a node in a list and, if found, copies two multi-byte values from a source structure into the node and clears two other fields.
 - `initialize_object_properties`: Calls a function to obtain an object pointer and then populates several fields within that object using values returned by other routines.
+- `set_object_position`: Sets position coordinates of an object from stack values and returns immediately without additional processing.
+- `update_counter`: Shifts a 32-bit value right by 4 bits, stores it in a global word variable, and sets a bit in that variable if the result is zero.
 - `update_object_high_word`: Extracts the upper 16 bits from a 32-bit value and stores them into a specific offset of an object, then clears a global variable.
 - `calculate_value_difference`: Compares a 16-bit value derived from a 32-bit source against a global variable and, if they differ, stores the difference into an object field and clears a global variable.
+- `frag_movea_bset_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then sets bit 1 of the memory at an offset from a0, then jumps to another point in the code.
+- `frag_movea_bclr_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then clears bit 1 of the memory at an offset from a0, then jumps to another point in the code.
 - `execute_conditional_logic`: Checks a bit in a byte, then conditionally calls another routine with either one or two arguments and sets two global variables.
 - `update_conditional_state`: Checks a bit in a byte and, if set, calls another routine and updates several global variables and two object fields with high-word values.
 - `set_object_field_max`: Stores the value 65535 into a specific offset of an object.
@@ -537,7 +554,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_32bit_value`: Calls a function to obtain an object pointer and then stores a 32-bit value into a field within that object.
 - `update_object_status_word`: Calls a function to obtain an object pointer and stores a 16-bit value into an object field, setting it to one if the value is zero.
 - `store_dual_high_words`: Calls a function to obtain an object pointer and stores the upper 16 bits of two different 32-bit values into consecutive fields of that object.
+- `load_and_compare_value_2`: Loads a byte from offset 15 of a5 into d0, pushes it onto the stack, loads a long from offset 10 of a5, calculates an address using a4 and offset -20068, loads a long from offset 44 of that location, calls another routine with parameters, then compares a value loaded from a1 with a shifted value from a5.
+- `load_and_compare_8`: Loads a word value from a memory location derived from a5, stores it at offset 52 of a2, then compares another word value from a different location with a right-shifted value from a5 and branches if the second value is greater or equal.
+- `frag_movea_moveq_move_bra`: Short code fragment that copies the memory at an offset from a5 to a6, then copies the memory at an offset from a6 to a1, then loads 0 into d0, then copies the memory at an offset from a1 to d0, then copies d0 to the memory at an offset from a2, then jumps to another point in the code.
 - `set_global_byte`: Sets a single byte in a global memory location to one.
+- `frag_clr_bra`: Short code fragment that clears the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_moveq_asr_subq_movea_bra`: Short code fragment that copies the memory at an offset from a5 to d0, then loads 16 into d1, then shifts d0 right by d1, then subtracts 1 from d0, then copies the memory at an offset from a4 to a0, then copies d0 to the memory at an offset from a0, then jumps to another point in the code.
+- `copy_data_loop`: Loops 32 times to copy 16-bit values from a structure in a5 to a table at an offset in a4, then calls another routine and modifies two values in a4.
+- `copy_and_set_counters`: Loops 32 times to copy 16-bit values from a structure in a5 to a table at an offset in a4, then writes two 16-bit values to a4 and two 16-bit values derived from a5 into a4.
+- `swap_table_entries`: Calculates indices using values from a5, then swaps two 16-bit values within a table at an offset in a4 and writes a 16-bit value to an offset in a4.
+- `frag_move_moveq_asr_asl_lea_bra`: Short code fragment that copies the memory at an offset from a5 to d0, then loads 16 into d1, then shifts d0 right by d1, then shifts d0 left by 1, then loads the address of the memory at an offset from a4 into a0, then copies the memory at an offset from a5 to an indexed entry from a0, then copies 1 to the memory at an offset from a4, then jumps to another point in the code.
+- `execute_indexed_function`: Checks if a byte at offset 15 of a structure in a5 is less than 16 and if a pointer at a calculated offset in a4 is non-zero, then pushes several values from the structure onto the stack and calls the pointer in a1.
 - `recurse_unconditionally`: The routine immediately calls itself, creating an infinite recursion loop.
 - `set_global_byte_via_pointer_2`: Sets a single byte in a global memory location to one using a pointer retrieved from a data structure.
 - `set_global_flag_via_pointer`: Sets a single byte in a global memory location to one using a pointer retrieved from a data table.
@@ -570,12 +597,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_status_table`: Calls a routine to clear a specific byte in a table.
 - `zero_memory_block`: Sets several individual bytes and a word in a memory area to zero.
 - `update_status_values`: Stores a byte from a parameter into a global variable and updates two other global bytes based on the value of that byte and the result of another routine.
-- `increment_status_byte`: Calls a routine and stores the result incremented by one into a global byte.
 - `update_status_byte`: Stores a byte from a parameter into a global variable and updates two other global bytes based on that value.
 - `update_state_and_callback`: Stores a parameter into a data structure, increments a byte in memory, and executes a function through a pointer.
 - `process_status_changes`: Decrements a byte in memory if certain conditions are met and updates a global byte based on another byte's value.
-- `call_conditional_pointer`: Checks if a byte matches a specific value or has a specific bit set before calling a subroutine via a pointer.
-- `execute_conditional_callback_4`: Checks a bit in a byte and, if set, calls a subroutine using a pointer retrieved from a data structure.
 - `execute_six_instructions`: A routine consisting of six instructions that is called by three other routines.
 - `accumulate_and_reset_value`: Adds the value from one memory location to another and then clears the source location.
 - `copy_memory_word`: Copies a word from one memory location to another.
@@ -583,6 +607,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_moveq_unlk_rts`: Small routine of 3 instructions that loads 0 into d0, then removes the stack frame held in a5, then returns.
 - `update_entity_state_machine_2`: Manages an entity's state by checking a status field and executing a switch-based logic branch.
 - `update_entity_state_machine`: Increments a state variable within an entity structure and executes specific logic branches based on the current state.
+- `calculate_and_store_values_2`: Performs arithmetic operations on values from tables, stores results in memory locations, and updates structure fields with calculated values.
+- `complex_parameter_setup_and_call`: Sets up multiple parameters on the stack, calls several functions with different argument counts, stores results in memory locations, performs arithmetic operations, and branches to a fixed address.
 - `tiny_unlk_rts`: Small routine of 2 instructions that removes the stack frame held in a5, then returns.
 - `update_entity_state_and_position`: Processes entity logic through a switch-based state machine that updates coordinate values, modifies timer or counter variables, and calls routines to handle sprite or object positioning and rendering.
 - `increment_and_call_function`: Increments a short value at a memory location and then calls a function using parameters retrieved from a pointer.
@@ -611,8 +637,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_object_pointers`: Retrieves an object and sequentially updates three of its internal pointer fields by calling another routine for each.
 - `execute_and_clear_pointers`: Checks three consecutive memory locations for non-zero pointers, calls the functions they point to, and then clears those locations.
 - `fetch_offset_data`: Checks a calculated offset against a limit and returns either a 32-bit value from a table or a constant.
-- `calculate_offset_value_3`: Calculates a 32-bit value by combining a table entry with an offset derived from multiple bytes and a word.
-- `get_offset_value`: Calculates an offset using a global word and returns a 32-bit value composed of that offset and a word from a table.
 - `calculate_offset_value_4`: Calculates a value by combining bytes from a table using a multiplier and stores the result in a memory location.
 - `call_wrapper_routine`: Calls another routine and returns.
 - `calculate_offset_value_2`: Sets a word to zero, calls another routine, and then calculates a new word value using a combination of three bytes from memory.
@@ -679,6 +703,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `recursively_clear_nested_pointers`: Checks two specific offsets within a structure for non-zero values and calls itself recursively if they are found.
 - `return_immediately_2`: The routine performs no operations and returns.
 - `return_immediately_3`: This routine is empty and performs no actions.
+- `empty_c_function_7`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `return_constant_2`: The routine returns a constant value.
 - `check_status_condition`: Performs a loop to check memory values and returns a constant based on a byte comparison.
 - `evaluate_state_loop_2`: Iterates through a loop checking memory values and returns specific constant values based on byte comparisons.
@@ -703,6 +728,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_object_state_and_graphics`: Updates object properties and status flags within a data structure, performs conditional checks against a memory-resident list, and synchronizes visual or positional data through several subroutines.
 - `process_callback_and_object_list`: Iterates through a list of function pointers and executes them, followed by a cleanup or notification routine.
 - `tiny_move_unlk_rts`: Small routine of 3 instructions that copies (a7)+ to d4, then removes the stack frame held in a5, then returns.
+- `jump_to_reset_and_initialize_block`: Jump stub: passes control straight on to reset_and_initialize_block.
+- `validate_and_process_string_2`: Validates that a string is not empty, calculates its length, and prepares for further processing by setting up registers and stack pointers.
 - `allocate_block_with_size_header`: Allocates a memory block through the system allocator and, if the allocation succeeds, writes the first argument plus four into the block's first longword.
 - `free_block_if_nonnull`: Frees the memory block at the pointer argument through the system FreeMem routine, doing nothing when the pointer is null.
 - `reset_and_initialize_block`: Clears bits in a byte, fills a memory block with zeros, and calls a routine via a pointer.
@@ -710,6 +737,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `reset_state_and_call_subroutine`: Sets a short value to zero, calls another routine, and then conditionally calls another routine based on a bitwise check of a byte.
 - `manage_object_state_and_callback`: Checks a status flag in a structure; if zero, it executes a function via a global pointer, calls itself recursively, and then executes another function via a pointer.
 - `tiny_clr_rts`: Small routine of 2 instructions that clears d0, then returns.
+- `tiny_move_rts`: Small routine of 2 instructions that copies a6 to d0, then returns.
+- `frag_move_jsr_movea_rts`: Short code fragment that copies a0 to the stack, then calls manage_dynamic_callback_chain, then copies a0 to d0, then copies the top of the stack to a0, then returns.
+- `frag_move_jsr_movea_rts_2`: Short code fragment that copies a0 to the stack, then calls allocate_block_with_size_header, then copies a0 to d0, then copies the top of the stack to a0, then returns.
+- `jump_to_free_block_if_nonnull`: Jump stub: passes control straight on to free_block_if_nonnull.
+- `execute_signal_sequence`: Calls a sequence of three different functions from a global table, passing an argument to one, and returns a value formed by masking an input register with the result of a table call.
+- `initialize_task_data`: Clears a 32-bit value at offset 1078 of a structure and initializes another 32-bit value at offset 1082 with a register value, then calls a system function using the structure's base address as a parameter.
 - `allocate_block_with_size_header_2`: Allocates a memory block through the system allocator and, if the allocation succeeds, writes the first argument plus four into the block's header.
 - `execute_and_reset_globals`: Executes a routine through a pointer, resets a global variable to zero, and clears another global variable.
 - `compare_strings_case_insensitive`: The routine compares two byte strings character by character, converting lowercase letters to uppercase before comparison, and advances both pointers until a mismatch or a zero terminator is found.
@@ -721,6 +754,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_conditional_callback`: Checks if a function pointer stored in a table is null.
 - `execute_conditional_callback_2`: Checks if a function pointer stored in a table is null.
 - `execute_indirect_routine`: Executes a routine through a pointer stored at an offset from a global variable.
+- `lock_file_handle`: Calls the Lock library routine with parameters passed in registers d0 and a0, storing the result in register d2.
+- `call_un_lock_2`: Library stub: loads its arguments and the dos library base, calls UnLock and returns its result to the caller.
+- `examine_file_entry`: Calls the Examine library routine with parameters passed in registers d0 and a0, storing the result in register d1.
 - `call_indirect_pointer_2`: Checks if a pointer at a specific offset from a global variable is null, then either calls a routine through a pointer at a different offset from that same global variable or calls a routine through a pointer stored at the offset of the first global variable.
 - `parse_and_initialize_resource_header`: Parses a data structure by checking for specific magic constants and iterates through a linked list of nodes.
 - `call_other_routine_and_return_zero`: the routine calls another routine and then returns zero.
@@ -753,6 +789,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `reset_status_loop`: Checks if a global variable is non-zero, resets it and a table entry, and then enters a loop calling another routine until it returns zero.
 - `check_routine_result`: Calls another routine and returns a value based on whether the result is zero.
 - `conditional_routine_execution`: Calls a routine and, if the result meets certain criteria, executes further routines and checks a value in a structure.
+- `jump_to_process_dma_transfer`: Jump stub: passes control straight on to process_dma_transfer.
 - `update_sprite_animation_state`: Updates animation frame counters and sprite data based on a control byte and a lookup table.
 - `copy_buffer_metadata`: Copies a block of data from a source structure to a destination structure if a counter is less than four.
 - `execute_empty_routine`: An empty routine that performs no operations and returns immediately.
@@ -762,6 +799,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `manage_linked_list_and_decompress_data`: Iterates through a linked list to find and replace a specific object, updating reference counts and pointers.
 - `update_global_status`: Stores a value from a register into a global variable and sets a local variable based on whether that value is zero.
 - `update_node_data`: Traverses a list to find a node matching a specific pointer, then updates a value in a structure or increments a counter in a linked element.
+- `jump_to_decrement_and_free_block`: Jump stub: passes control straight on to decrement_and_free_block.
 - `process_sprite_command_buffer`: Parses a command structure to calculate sprite positioning, scaling, and memory offsets.
 - `update_resource_pointer`: Decrements a counter in a structure and, if it reaches zero, copies data from a table into a destination.
 - `allocate_memory_and_enable_dma`: Allocates a memory block with a size header and enables a DMA channel by writing to a hardware register.
@@ -769,10 +807,30 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decrement_and_free_block`: Decrements a value at an offset within a memory block and frees the block if the value reaches zero.
 - `process_routine_result`: Calls another routine and stores its return value into a global variable, then returns a combined value based on whether that result was zero.
 - `call_and_nullify_pointer`: Executes another routine and then stores zero into the memory location pointed to by a register.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `frag_bra_3`: Short code fragment that jumps to another point in the code.
+- `jump_to_update_resource_pointer_varian`: Jump stub: passes control straight on to update_resource_pointer_variant.
 - `return_immediately_4`: This routine performs no operations and returns to the caller immediately.
 - `update_resource_pointer_variant`: Decrements a counter in a structure and, if it reaches zero, copies data from a table into a destination using a different offset calculation.
 - `copy_table_data`: Calculates an offset into a table to copy several words of data from one location to another.
+- `frag_cmpi_blt_clr_rts`: Short code fragment that compares d7 with 4, then branches if the comparison was less, then clears d0, then returns.
+- `calculate_and_store_coordinates_4`: Calculates coordinate values based on input parameters, performs arithmetic operations including multiplication and division, then stores results at specific offsets of a structure.
+- `calculate_and_setup_audio_dma`: Performs arithmetic operations on input values, calculates coordinates and velocity components, sets up DMA channels for audio output, and configures audio registers with specific values.
+- `frag_cmpi_bne_clr_bra`: Short code fragment that compares d0 with 2, then branches if the last result was not zero, then clears the memory at an offset from a2, then jumps to another point in the code.
+- `setup_dma_channels`: Sets up DMA channels by configuring specific bits in a hardware register and updating memory locations.
+- `calculate_audio_parameters_alt`: Calculates two 16-bit values using subtraction, multiplication, and bit shifts to store them in a1 at offsets 18 and 20, and calls allocate_block_with_size_header if a specific condition is met.
 - `nullify_pointer`: Calls another routine and then stores zero into the memory location pointed to by a register.
+- `allocate_and_setup_block_2`: Allocates a memory block using the system allocator, reads data from a file, and performs validation checks on the data before returning.
+- `update_memory_pointers`: Loads an address from a structure and calls another routine with that address.
+- `allocate_and_setup_block`: Checks if specific memory locations are zero or non-zero, and branches to another routine if so.
+- `process_and_store_value`: Tests a value in a structure for zero, and if not zero, processes three values through bit operations and arithmetic, then stores a computed result at another offset in the same structure.
+- `frag_movea_bsr_suba_bra`: Short code fragment that copies a4 to a7, then copies a3 to a0, then calls another routine, then subtracts a0 from a0, then jumps to another point in the code.
+- `copy_memory_block_16`: Adjusts the stack pointer, loads an address from the stack, sets up a counter, calls another routine to copy data, and then returns the result from the stack.
+- `copy_memory_block_short`: Adjusts the stack pointer, loads an address from the stack, sets up a two-byte counter, calls another routine to copy data, and then returns a two-byte value from the stack.
+- `copy_and_decrement_3`: Copies data between memory locations while decrementing counters and branches back to continue copying.
+- `compare_and_return_3`: Compares two long values and returns immediately if they are not equal, otherwise restores registers and returns from the routine.
+- `free_two_blocks_and_return`: Saves all general-purpose and address registers on the stack, loads two pointers from offsets within a structure, calls a system routine to free each block, then restores all registers and returns.
 - `tiny_ori`: Small routine of 1 instruction that merges 0 into d0.
 - `call_indirect_pointer`: calls a routine through a pointer stored at an offset from a global variable.
 - `execute_indirect_function`: Fetches a function pointer from a global variable and executes it.
@@ -788,8 +846,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `reset_audio_channel_tables`: Checks a table value and, if non-zero, resets a global variable and table entries before iterating through a list to reset channels and update them.
 - `trigger_channel_table_reset`: Checks a value within a table and, if non-zero, resets a global variable and a table entry before iterating through a list to reset a channel.
 - `execute_recursive_call_4`: The routine performs a self-referential call to itself.
+- `execute_recursive_call_5`: This routine performs a direct recursive call to itself before returning.
+- `frag_movem_movea_jsr_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a4 to a6, then calls another routine, then restores saved registers from the stack, then returns.
+- `call_data_sequence`: Saves a2 and a6 to the stack, loads a0, a1, a2, and a6 from various offsets and stack locations, calls another routine, and then restores a2 and a6 before returning.
+- `frag_movem_movea_jsr_rts_4`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a0, then copies the memory at an offset from a4 to a6, then calls decrement_and_callback, then restores saved registers from the stack, then returns.
+- `frag_movem_movea_jsr_rts_2`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a4 to a6, then calls another routine, then restores saved registers from the stack, then returns.
+- `process_table_updates`: Loads several values from the stack into a0, d0, d1, and d2, loads a pointer from an offset of minus 20124 from a4 into a6, and calls another routine.
+- `reset_channel_status_and_return`: Saves two address registers on the stack, loads a value from the stack, calculates an address from another register, calls a system routine to reset channel status, then restores the saved registers and returns.
+- `reset_channel_status_and_return_2`: Saves two address registers on the stack, loads a value from the stack, calculates an address from another register, calls a system routine to reset channel status, then restores the saved registers and returns.
 - `reset_status_and_loop`: Checks if a global variable is non-zero, resets that variable and a value in a table, then repeatedly calls another routine until it returns zero.
 - `reset_and_loop_status`: Checks a global variable, resets it and a table entry, and then executes a loop that calls another routine until it returns zero.
+- `frag_movem_movea_jsr_rts_3`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a4 to a6, then calls another routine, then restores saved registers from the stack, then returns.
+- `call_dynamic_function_2`: Saves specific registers, loads parameters from the stack, calls a function through a pointer, restores registers, and returns with the result in a data register.
+- `save_and_allocate`: Saves registers on the stack, loads two long values from the stack, loads an address from a structure, calls a system routine to allocate memory, restores the registers, and returns.
+- `frag_movem_movea_jsr_rts_5`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a0, then copies the memory at an offset from a4 to a6, then calls another routine, then restores saved registers from the stack, then returns.
+- `save_and_allocate_2`: Saves registers on the stack, loads two long values from the stack, loads an address from a structure, calls a system routine to allocate memory, restores the registers, and returns.
+- `frag_movem_move_movea_jsr_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to d0, then copies the memory at an offset from a7 to d1, then copies the memory at an offset from a4 to a6, then calls another routine, then restores saved registers from the stack, then returns.
 - `decrement_table_values`: checks a global variable, and if non-zero, decrements a value in a table by seven and calls another routine in a loop up to thirty-seven times.
 - `clear_recursive_memory_offsets`: Performs a direct recursive call to itself before clearing three specific memory locations using offsets from a register.
 - `recursively_update_resource_state`: Compares a passed parameter against a global short and performs recursive calls.
@@ -819,9 +891,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_ui_progress_bars_2`: Updates the visual state of progress bar elements by calculating coordinate offsets and scaling values.
 - `dispatch_event_handler`: Calls another routine and returns the constant value seventeen.
 - `initialize_and_update_object_state`: Initializes a block of state data and performs conditional updates to object properties based on a state counter.
-- `initialize_sprite_attribute_table`: Sets up a block of data containing sprite properties and calls several routines to update sprite attributes and positions.
-- `return_one`: Returns the integer value one.
-- `update_sprite_attribute_data`: Initializes a block of sprite property data and updates specific attribute values based on a state variable.
 - `initialize_and_update_object_state_2`: Initializes an object's data structure with specific bitmasks and dimensions, then updates its position and state based on values retrieved.
 - `update_sprite_attributes`: Initializes a data structure with specific bitmasks and dimensions, then retrieves values from a table to update sprite or object properties.
 - `return_constant_one`: The routine returns the integer value one to its caller.
@@ -888,6 +957,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_four`: Returns the constant value four.
 - `dispatch_indirect_call_2`: Sets a global word to zero, calls a subroutine through a pointer, and executes a subroutine based on the returned value.
 - `return_constant_fifteen`: Calls another routine and returns the constant value fifteen.
+- `frag_move_jsr_addq_bra`: Short code fragment that copies 46 to the stack, then calls dispatch_entity_event, then adds 2 to a7, then jumps to another point in the code.
+- `frag_move_jsr_addq_bra_2`: Short code fragment that copies 47 to the stack, then calls dispatch_entity_event, then adds 2 to a7, then jumps to another point in the code.
 - `return_constant_fifteen_2`: Loads the value fifteen into a data register and returns from the subroutine.
 - `return_constant_fifteen_3`: Executes a subroutine through a switch statement and returns a constant byte value.
 - `tiny_moveq_unlk_rts_3`: Small routine of 3 instructions that loads 15 into d0, then removes the stack frame held in a5, then returns.
@@ -1034,7 +1105,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_via_pointer`: Calls another routine using a pointer provided in a parameter.
 - `initialize_data_structure`: If the first parameter is non-zero, it calls a function to allocate or retrieve a structure and populates its fields with provided values.
 - `initialize_structure_defaults`: Sets a byte and two longwords to specific values within a structure and then calls another routine.
-- `set_structure_defaults`: Sets specific byte and longword values within a structure and then calls another routine.
 - `call_library_function`: Calls a function through a pointer retrieved from a library base address.
 - `initialize_and_process_chain`: Copies a block of data from a table, calls a routine with that data, and if successful, updates a structure and calls several other routines.
 - `pass_parameter_to_routine`: Calls another routine using a single parameter.
@@ -1151,6 +1221,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `nop_placeholder_routine`: This routine is empty and performs no operations before returning to the caller.
 - `copy_list_elements`: Allocates a new structure and copies elements from one list to another using a function call to validate entries.
 - `call_library_vector_30`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `frag_movea_move_andi_rte`: Short code fragment that copies a0 to a5, then copies d1 to the memory at an offset from a7, then masks the top of the stack with 57343, then returns from the exception.
 - `find_node_by_string`: Iterates through a linked list and returns a pointer to a node if a string stored within the node matches a provided input string.
 - `store_register_to_global`: The routine copies the value from D0 into a global variable.
 - `call_indirect_via_global`: Loads a value from a global variable and performs an indirect call to that address.
@@ -1165,8 +1236,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compute_and_store_byte_logic`: Calls a function pointer from a global structure and combines its result with register values using bitwise logic.
 - `compare_input_to_one`: The routine returns a negative short when the input value is greater than one and zero otherwise.
 - `rotate_and_compare_byte`: Performs a bitwise rotation on a byte and compares the result to a global variable.
-- `nop_padding_sequence_9`: This routine is empty and consists of two instructions that serve as padding within the executable.
-- `conditionally_update_global`: Checks a byte value and, if non-zero, stores a word from the stack into a global variable before returning.
+- `wait_for_vposr_change`: Compares a byte from a global variable with a byte from the custom chip vertical position register in a loop, then clears bit 5 of the CIAA control register A and returns.
 - `calculate_table_offset`: Reads values from a global table and performs arithmetic operations including division, multiplication, and addition.
 - `process_disk_status`: Evaluates status flags from a structure and a global variable to update a byte in a structure and potentially call a function or convert a value to a character string.
 - `toggle_byte_flag`: Flips the top bit of the byte at offset 65 in the structure addressed by A3.
@@ -1191,6 +1261,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `enter_infinite_loop`: Executes an unconditional infinite loop.
 - `enter_infinite_loop_2`: The routine enters a loop that never terminates.
 - `halt_infinite_loop`: Executes an unconditional infinite loop without modifying hardware registers.
+- `frag_pea_move_addq_rts`: Short code fragment that pushes the address of a fixed memory address onto the stack, then copies a location in the code to the stack, then adds 4 to the top of the stack, then returns.
 
 ### Disk.1:bootblock
 
@@ -1198,4 +1269,680 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### logged disk load from Disk.1
 
+- `load_constants_and_jump`: Clears registers d6, d0, and d5 using ori instructions, stores a longword from absolute address zero into the stack at offset minus 80 relative to a7 indexed by d1, then builds a value in d0 through a sequence of ori operations before jumping unconditionally to an absolute address.
+
+### logged disk load from Disk.1
+
 - `calculate_offset_value`: performs bitwise operations and arithmetic on a value retrieved from a table using an index and a base pointer.
+
+### logged disk load from Disk.1
+
+- `frag_move_rts`: Short code fragment that copies the memory at an offset from a1 to the memory at an offset from a2 (2 times in a row), then returns.
+
+### logged disk load from Disk.1
+
+- `frag_move_rts_2`: Short code fragment that copies the memory at an offset from a1 to the memory at an offset from a2 (2 times in a row), then returns.
+- `frag_cmpi_blt_clr_rts_2`: Short code fragment that compares d7 with 4, then branches if the comparison was less, then clears d0, then returns.
+- `update_audio_channel_state`: Reads a state byte from offset 0 of the structure in a1 and branches on its value (zero, one, two, or three), computing an audio period from a lookup table indexed by a byte at offset 3 divided by twelve multiplied by a constant, storing it at offset 6 of the per-channel entry derived from d7 times ten.
+- `initialize_audio_channel_playback`: Compares a byte at offset 82 of the structure in a3 against d2 and if less, computes a shifted position from two longwords at offsets 68 and 72 of that structure, stores the resulting pointer into offset 12 of the structure in a1 and half its value into offset 16.
+- `frag_cmpi_bne_clr_bra_2`: Short code fragment that compares d0 with 2, then branches if the last result was not zero, then clears the memory at an offset from a2, then jumps to another point in the code.
+- `setup_dma_channels_2`: Sets up DMA channels by configuring specific bits in a hardware register and updating memory locations.
+- `calculate_velocity`: Calculates velocity components based on input values and stores results at offsets 18 and 20 of a structure pointed to by a1.
+
+### logged disk load from Disk.1
+
+- `frag_clr_unlk_rts`: Short code fragment that clears the memory at an offset from a0, then removes the stack frame held in a5, then returns.
+- `clear_word_at_offset_four`: Stores a zero word at offset 4 from the pointer in a0, then returns.
+
+### logged disk load from Disk.1
+
+- `dispatch_math_and_sprite_calls`: Contains a 64-bit unsigned division routine that shifts and subtracts over 16 iterations when the divisor is too large, or uses divu for 32-bit cases, followed by a string-length helper that returns the count of bytes before a null terminator.
+
+### logged disk load from Disk.1
+
+- `call_library_vector_240_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 240 of that base, returning its result to the caller.
+- `call_library_vector_282_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 282 of that base, returning its result to the caller.
+- `dispatch_graphics_library_calls`: A jump-table dispatcher that forwards calls to multiple graphics.library routines by loading the library base from offset -20444 of a4 into a6 and tail-jumping or calling through negative offsets including -222, -294, -132, -210, -336, and -372.
+- `initialize_node_and_dispatch_calls`: The first entry initializes a linked-list node by storing the pointer value at offset 0, adding 4 to it and storing the result at offset 0 again, clearing the word at offset 4, and storing the original pointer at offset 8.
+
+### logged disk load from Disk.1
+
+- `frag_addi_movea_jsr_movem_rts`: Short code fragment that adds 17 to an indexed entry from a4, then copies the memory at an offset from a4 to a6, then calls another routine, then restores saved registers from the stack, then returns.
+- `call_library_vector_66_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
+- `call_library_vector_72_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 72 of that base, returning its result to the caller.
+- `call_library_vector_78_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
+- `call_library_vector_84_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 84 of that base, returning its result to the caller.
+- `call_library_vector_408_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 408 of that base, returning its result to the caller.
+- `call_library_vector_198_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_204_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 204 of that base, returning its result to the caller.
+- `call_library_vector_210_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_390_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 390 of that base, returning its result to the caller.
+- `call_library_vector_246_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 246 of that base, returning its result to the caller.
+- `dispatch_audio_and_graphics_calls`: A jump-table dispatcher that forwards calls through two different library bases: one loaded from offset -31402 of a4 (referenced as mathffp.library) for offsets -252, -342, and -384, and another from offset -20444 for graphics operations at -168 and -108.
+
+### logged disk load from Disk.1
+
+- `find_max_and_prepare_buffer_2`: Walks a linked list of entries starting from a global pointer, tracking the maximum value at a given field offset.
+- `frag_move_bra`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+
+### logged disk load from Disk.1
+
+- `decrement_counter_and_dispatch`: Decrements a byte at offset minus one of the pointer in a1 by 27, sets a global variable at offset 580 to minus one, then conditionally calls through a function pointer if a flag at offset 576 is nonzero.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `enter_infinite_loop_3`: The routine performs a continuous loop that does not return.
+- `nop_padding`: This routine is empty and consists of a single instruction that does not perform any operation.
+- `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_4`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_5`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `halt_on_bad_data`: This routine encounters bad instruction data and cannot be executed.
+- `enter_infinite_loop_4`: The routine enters a loop that repeats indefinitely.
+- `enter_infinite_loop_5`: The routine executes a do-while loop that never exits.
+- `execute_infinite_loop`: This routine enters an infinite loop that prevents further execution of the program flow.
+- `enter_infinite_loop_6`: Enters a loop that never terminates.
+- `enter_infinite_loop_7`: Executes a continuous loop without exit.
+- `enter_infinite_loop_21`: Triggers an infinite loop that performs no further operations.
+- `null_routine`: This routine is empty and contains no executable instructions.
+- `jump_vector_entry_6`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_7`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_8`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_3`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_9`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `enter_infinite_loop_8`: Traps execution in an endless loop.
+- `enter_infinite_loop_9`: Runs a loop that repeats indefinitely.
+- `enter_infinite_loop_10`: Stalls execution via an infinite loop.
+- `execute_invalid_instruction`: Contains data that does not form valid instructions.
+- `execute_invalid_instruction_2`: Consists of undecodable instruction data.
+- `null_routine_2`: The routine is empty and contains no executable instructions.
+- `empty_routine`: This routine contains no valid instructions and performs no operations.
+- `execute_infinite_loop_2`: The routine enters an endless loop that prevents further code execution.
+- `enter_infinite_loop_22`: Executes a routine that performs no operations and enters an infinite loop.
+- `enter_infinite_loop_23`: Triggers an infinite loop that prevents further execution of the current code path.
+- `perform_empty_return`: The routine performs no operations and immediately returns to its caller.
+- `loop_indefinitely`: Enters a continuous loop that never terminates.
+- `run_infinite_loop`: Executes a loop that repeats indefinitely.
+- `empty_routine_2`: This routine contains no executable instructions.
+- `execute_infinite_loop_85`: This routine enters an infinite loop that performs no other operations.
+- `trap_infinite_loop`: Enters a loop that repeats without end.
+- `return_from_subroutine_34`: Performs a single return from a subroutine.
+- `execute_infinite_loop_3`: This routine enters an unconditional infinite loop that prevents further execution of the calling thread.
+- `empty_routine_8`: the routine contains no executable instructions.
+- `undecodable_bytes_4`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `loop_forever`: Performs a continuous, non-terminating loop.
+- `nop_instruction`: This routine consists of a single instruction that performs no operation.
+- `execute_infinite_loop_4`: Enters an infinite loop that performs no operations.
+- `execute_infinite_loop_5`: The routine enters an infinite loop that prevents further execution.
+- `execute_infinite_loop_6`: The routine enters an unconditional infinite loop that prevents further execution of the calling code.
+- `execute_infinite_loop_7`: The routine enters an endless loop that prevents further execution.
+- `undecodable_bytes_5`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `execute_infinite_loop_8`: The routine enters an endless loop that prevents further execution of the current thread.
+- `execute_infinite_loop_9`: The routine enters an unconditional infinite loop that prevents further execution.
+- `execute_infinite_loop_10`: This routine enters an infinite loop that prevents further execution.
+- `execute_infinite_loop_11`: The routine enters an unconditional infinite loop that prevents further execution of the calling thread.
+- `execute_infinite_loop_12`: The routine enters an unending loop that prevents further execution.
+- `empty_routine_3`: This routine contains no executable instructions and performs no operations.
+- `execute_infinite_loop_13`: Enters an unconditional infinite loop that prevents further execution of the current thread.
+- `execute_infinite_loop_14`: This routine enters an infinite loop that prevents further execution of the calling code.
+- `execute_infinite_loop_15`: This routine enters an unconditional infinite loop that prevents further execution.
+- `enter_infinite_loop_11`: Traps execution in an infinite loop.
+- `nop_instruction_6`: The routine contains a single instruction that does not alter the state of any registers or memory.
+- `execute_infinite_loop_16`: The routine enters an unconditional infinite loop that prevents further execution of the current thread.
+- `null_routine_3`: The routine is empty and contains no valid instructions.
+- `return_empty_routine`: the routine contains no executable instructions and performs no operations.
+- `enter_infinite_loop_12`: Enters a loop that repeats forever.
+- `enter_infinite_loop_13`: Performs a loop that does not end.
+- `execute_infinite_loop_17`: This routine enters an infinite loop that prevents further code execution.
+- `execute_infinite_loop_18`: The routine enters an unconditional infinite loop that prevents further execution of the program flow.
+- `execute_infinite_loop_19`: An empty routine that enters an infinite loop without performing any operations.
+- `nop_instruction_2`: This routine contains a single instruction that performs no operation.
+- `execute_infinite_loop_20`: The routine consists of an unconditional jump or loop that prevents further execution flow.
+- `execute_infinite_loop_21`: This routine enters an unconditional infinite loop that prevents further code execution.
+- `execute_infinite_loop_22`: This routine performs an endless loop that prevents further execution.
+- `execute_infinite_loop_86`: The routine enters an infinite loop that performs no other operations.
+- `enter_infinite_loop_14`: Enters a state of perpetual looping.
+- `jump_vector_entry_10`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_11`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_12`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `enter_infinite_loop_15`: Cycles endlessly within a loop.
+- `execute_invalid_instruction_3`: Contains data that cannot be decoded as a valid instruction.
+- `execute_infinite_loop_23`: The routine enters an endless loop that prevents further instruction execution.
+- `jump_vector_entry_13`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_6`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `execute_infinite_loop_24`: The routine enters an unconditional infinite loop that prevents further code execution.
+- `no_op_sequence`: The routine contains no valid executable instructions and terminates or executes a no-op-like state if reached.
+- `execute_invalid_instruction_4`: Contains data that does not form a valid instruction.
+- `execute_infinite_loop_25`: Runs a continuous loop without exit.
+- `nop_padding_byte`: This routine consists of a single byte of data that does not form a valid instruction.
+- `undecodable_bytes_7`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `execute_infinite_loop_26`: Traps the processor in an infinite loop.
+- `execute_infinite_loop_27`: Enters a loop that repeats indefinitely.
+- `execute_invalid_instruction_5`: Contains data that results in a bad instruction.
+- `enter_infinite_loop_16`: The routine executes an infinite loop that prevents further instruction execution.
+- `execute_infinite_loop_28`: The routine enters an unconditional infinite loop that prevents further instruction execution.
+- `execute_infinite_loop_29`: An infinite loop that prevents further execution by repeatedly jumping to itself.
+- `undecodable_bytes_8`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `nop_padding_2`: The routine contains a single instruction that does not perform any operation or change the state of the processor.
+- `execute_infinite_loop_30`: The routine enters an unconditional infinite loop that prevents further execution of the calling sequence.
+- `execute_infinite_loop_31`: Enters an infinite loop that prevents further execution.
+- `null_routine_4`: This routine is empty and contains no valid instructions.
+- `execute_infinite_loop_32`: This routine enters an infinite loop that prevents further instruction execution.
+- `empty_routine_9`: The routine contains no executable instructions and performs no operations.
+- `execute_infinite_loop_33`: This routine consists of an infinite loop that prevents further execution.
+- `jump_vector_entry_14`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_15`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_infinite_loop_87`: The routine enters an infinite loop that prevents further code execution.
+- `undecodable_bytes_9`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `execute_infinite_loop_34`: This routine enters an infinite loop that prevents further execution of the current thread.
+- `empty_routine_4`: The routine contains no executable instructions.
+- `no_op_equivalent`: the routine contains invalid or non-executable instruction data that causes a break in the instruction stream.
+- `nop_padding_gap`: This routine is an empty gap in the executable containing no valid instructions.
+- `execute_infinite_loop_35`: This routine enters an unconditional infinite loop that prevents further execution of the calling code.
+- `empty_routine_10`: The routine contains no executable instructions and performs no operations before returning.
+- `nop_padding_12`: an empty routine consisting of a single non-executing instruction acting as a gap in the instruction stream.
+- `execute_infinite_loop_36`: This routine enters an infinite loop that prevents further execution of subsequent instructions.
+- `execute_infinite_loop_37`: The routine enters an endless loop that prevents further execution of the calling code.
+- `execute_infinite_loop_38`: This routine enters an infinite loop that prevents further execution of subsequent code.
+- `nop_padding_3`: This routine is empty as it consists of a single non-instructional byte used for alignment or as a gap in the executable.
+- `undecodable_bytes_10`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_16`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_11`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_12`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_17`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_13`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_14`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `execute_infinite_loop_39`: Performs an endless loop of execution.
+- `nop_padding_4`: This routine is empty and consists of a single instruction that serves as padding within the executable segment.
+- `jump_vector_entry_18`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_19`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_15`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_16`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_20`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_21`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_22`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_23`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_24`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_25`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_26`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_infinite_loop_40`: The routine enters an endless loop that performs no operations.
+- `execute_infinite_loop_41`: This routine performs an infinite loop that prevents further execution of the program flow.
+- `execute_infinite_loop_42`: This routine performs an infinite loop that prevents further execution of the calling code.
+- `contain_invalid_data`: Contains data that does not decode as valid instructions.
+- `undecodable_bytes_17`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_18`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_19`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `execute_infinite_loop_43`: The routine enters an unconditional loop that prevents further execution of subsequent instructions.
+- `skip_routine`: This routine is empty as it contains no valid instructions.
+- `jump_vector_entry_27`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_28`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_29`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_30`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_infinite_loop_44`: Enters an endless loop that never returns.
+- `perform_infinite_loop`: Repeats a single operation indefinitely.
+- `run_infinite_loop_2`: Traps the processor in a continuous loop.
+- `jump_vector_entry_31`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_32`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_33`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_20`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `empty_routine_5`: The routine contains no valid instructions and performs no operations.
+- `nop_padding_sequence_2`: This routine is empty and consists of a single non-instruction byte used for alignment or padding within the executable segment.
+- `execute_infinite_loop_45`: This routine enters an unconditional infinite loop that prevents further execution of the calling sequence.
+- `enter_infinite_loop_17`: Starts a loop that repeats forever.
+- `jump_vector_entry_34`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_35`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_36`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_21`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `maintain_infinite_loop`: Stays in a permanent loop state.
+- `trap_infinite_loop_2`: Executes a loop that does not terminate.
+- `jump_vector_entry_37`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_empty_loop`: The routine performs an infinite loop without executing any instructions.
+- `execute_empty_loop_2`: This routine consists of an infinite loop that performs no operations.
+- `execute_empty_loop_3`: The routine enters an endless loop and does not perform any tasks.
+- `jump_vector_entry_38`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_empty_loop_4`: This routine is an infinite loop that contains no functional code.
+- `execute_empty_loop_5`: The routine executes an infinite loop without any side effects.
+- `execute_empty_loop_6`: This routine performs an infinite loop and contains no instructions.
+- `execute_invalid_instruction_10`: The routine attempts to execute an invalid or undefined instruction, causing the control flow to terminate or enter an error state.
+- `halt_on_invalid_data`: This routine stops execution due to the presence of bad instruction data.
+- `execute_empty_loop_7`: The routine is an infinite loop that does not modify any data.
+- `execute_empty_loop_8`: This routine consists of a single infinite loop with no operations.
+- `nop_padding_sequence_3`: This routine is empty and consists of a single instruction that performs no operation.
+- `execute_infinite_loop_46`: The routine enters an unconditional loop that prevents further execution of the current thread.
+- `undecodable_bytes_22`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `empty_routine_6`: This routine contains no valid instructions.
+- `execute_infinite_loop_47`: This routine enters an endless loop that prevents further code execution.
+- `execute_infinite_loop_48`: The routine enters an infinite loop that does not perform any operations.
+- `execute_infinite_loop_49`: This routine enters an unconditional infinite loop that prevents further execution of the current thread.
+- `execute_infinite_loop_50`: The routine enters an infinite loop that prevents further execution of the calling code.
+- `nop_instruction_3`: The routine contains a single instruction that does not perform any operation.
+- `execute_infinite_loop_51`: This routine consists of an infinite loop that prevents further execution of the current thread.
+- `nop_padding_sequence_4`: This routine is empty and consists of a single instruction that performs no operation, serving as a gap or padding within the executable segment.
+- `jump_vector_entry_39`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_40`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_41`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_infinite_loop_52`: This routine consists of an infinite loop that prevents further execution of the program flow.
+- `execute_infinite_loop_53`: The routine enters an unconditional loop that prevents further code execution.
+- `execute_infinite_loop_54`: This routine enters an infinite loop that performs no operations.
+- `nop_padding_sequence_5`: This routine is empty and consists of a single instruction that performs no operation, serving as a gap in the executable code.
+- `execute_infinite_loop_55`: The routine enters an infinite loop that performs no operations.
+- `null_routine_5`: The routine is empty and performs no operations.
+- `jump_vector_entry_42`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_infinite_loop_56`: This routine enters an unconditional loop that prevents further instruction execution.
+- `nop_padding_11`: This routine is empty and consists of a single non-instruction byte used for alignment or padding.
+- `jump_vector_entry_43`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_44`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_infinite_loop_57`: The routine enters an infinite loop that prevents further execution of subsequent code.
+- `execute_infinite_loop_58`: This routine enters an unconditional infinite loop that prevents further execution of the current code path.
+- `perform_empty_loop`: This routine contains no instructions.
+- `perform_empty_loop_2`: The routine performs no operations.
+- `perform_empty_loop_3`: This is an empty routine.
+- `enter_infinite_loop_18`: An empty routine that executes an infinite loop.
+- `execute_infinite_loop_59`: This routine enters an infinite loop that prevents further execution of the instruction stream.
+- `perform_empty_loop_4`: No instructions are present in this routine.
+- `perform_empty_loop_5`: The routine contains no executable code.
+- `execute_infinite_loop_89`: Enters an infinite loop that repeats indefinitely.
+- `jump_vector_entry_45`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_46`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_23`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_47`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_24`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_48`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_49`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_25`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_26`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_50`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_51`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `null_routine_7`: the routine is empty and performs no operations.
+- `nop_instruction_placeholder`: This routine contains a single instruction that does not perform any operation or data manipulation.
+- `no_op_padding`: The routine contains a single non-executable instruction acting as a code gap.
+- `execute_infinite_loop_60`: This routine enters an endless loop that prevents further execution of the subsequent code.
+- `undefined_instruction_trap`: the routine contains an invalid or illegal instruction that causes execution to terminate or trigger an exception.
+- `execute_infinite_loop_61`: The routine enters an endless loop that prevents further execution of subsequent code.
+- `execute_infinite_loop_62`: This routine enters an endless loop that prevents further execution of the current thread.
+- `nop_padding_sequence_6`: The routine is empty and consists of a single instruction that performs no operation.
+- `jump_vector_entry_52`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `abort_execution`: terminates any further instruction processing.
+- `return_from_subroutine_35`: performs a return-from-subroutine instruction to exit the current routine.
+- `nop_padding_gap_2`: This routine is empty and consists of unreachable code used as padding between functional segments.
+- `jump_vector_entry_53`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_54`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_infinite_loop_63`: This routine enters an endless loop that prevents further execution of the calling code.
+- `execute_infinite_loop_64`: The routine enters a continuous loop that never exits.
+- `execute_infinite_loop_65`: Contains an infinite loop structure.
+- `undecodable_bytes_27`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_28`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `execute_infinite_loop_66`: This routine enters an endless loop that prevents further execution of the program flow.
+- `execute_infinite_loop_67`: This routine enters an unconditional loop that prevents further execution of the current thread.
+- `nop_padding_gap_3`: This routine is empty and consists of a single instruction that does not perform any operations.
+- `undecodable_bytes_29`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_30`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `execute_infinite_loop_68`: Performs a loop that does not break.
+- `jump_vector_entry_55`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `null_instruction_sequence`: The routine contains no valid instructions and executes no operations before returning.
+- `execute_invalid_instruction_6`: Attempts to execute bad instruction data.
+- `undecodable_bytes_31`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `execute_invalid_instruction_7`: Encounters data that cannot be processed as a valid instruction.
+- `execute_infinite_loop_69`: The routine performs an endless loop that prevents further instruction execution.
+- `frag_ori_jmp`: Short code fragment that merges 196 into an indexed entry from a6, then merges 0 into d0, then jumps to another point in the code.
+- `execute_infinite_loop_70`: This routine enters an unconditional infinite loop that prevents further execution flow.
+- `nop_padding_gap_4`: This routine is empty as it consists of a single instruction gap within the executable segment.
+- `undecodable_bytes_32`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_33`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `perform_infinite_loop_2`: Runs a loop that never terminates.
+- `execute_infinite_loop_71`: This routine enters an infinite loop that prevents further execution of the current code flow.
+- `perform_infinite_loop_3`: Contains a loop that repeats indefinitely.
+- `undecodable_bytes_34`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_35`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `nop_placeholder`: This routine contains no valid executable instructions.
+- `execute_invalid_instruction_8`: Encounters bad instruction data during execution.
+- `nop_padding_5`: This routine is empty and consists of a single non-operational instruction used as padding between functional code blocks.
+- `jump_vector_entry_56`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_invalid_instruction_9`: Contains data that cannot be decoded as instructions.
+- `skip_instruction`: The routine contains a single instruction that is never reached during normal execution.
+- `undecodable_bytes_36`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `execute_invalid_data`: The routine executes a single instruction that results in invalid control flow.
+- `skip_instruction_2`: The routine consists of a single instruction that is not reached during execution.
+- `jump_vector_entry_57`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_single_instruction`: The routine performs a single instruction when entered from an external source.
+- `skip_instruction_3`: The routine contains one instruction that is not part of the static execution flow.
+- `undecodable_bytes_37`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_38`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_58`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_39`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_40`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_59`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_60`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_61`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_62`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_41`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_63`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_single_instruction_2`: The routine executes a single instruction upon being called.
+- `execute_invalid_data_2`: The routine processes a single instruction that triggers a control flow error.
+- `skip_instruction_4`: The routine is an unreached single instruction.
+- `jump_vector_entry_64`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_65`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_single_instruction_3`: The routine performs one instruction when called from outside the static flow.
+- `execute_single_instruction_4`: The routine executes a single instruction during runtime.
+- `execute_infinite_loop_88`: This routine performs an infinite loop that prevents further execution.
+- `nop_padding_gap_5`: This routine is empty and consists of a single instruction that serves as a gap in the executable code.
+- `execute_infinite_loop_72`: This routine performs an infinite loop that prevents further execution of the current thread.
+- `execute_infinite_loop_90`: Runs an unconditional loop that does not terminate.
+- `undecodable_bytes_42`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_43`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `execute_infinite_loop_73`: The routine enters an endless loop that prevents further execution of the calling sequence.
+- `terminate_execution`: The routine contains no valid instructions and immediately stops further code execution.
+- `nop_padding_instruction`: The routine contains no executable instructions and serves as a data gap within the executable segment.
+- `jump_vector_entry_66`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `empty_routine_7`: This routine contains no executable instructions and performs no actions.
+- `null_instruction_sequence_2`: The routine contains no valid executable instructions.
+- `undecodable_bytes_44`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_67`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_68`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_45`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_69`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_70`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_71`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_46`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_47`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_72`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_48`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_73`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_74`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_75`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_49`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_50`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_51`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_52`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_76`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_53`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_54`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_77`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_55`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_78`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_79`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_56`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_80`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_57`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_58`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_59`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_81`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_infinite_loop_74`: This routine enters an unconditional infinite loop that prevents further instruction execution.
+- `execute_infinite_loop_75`: The routine enters an unconditional loop that prevents further execution of the calling sequence.
+- `empty_routine_11`: this routine contains no executable instructions.
+- `undecodable_bytes_60`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_82`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_83`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_61`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_84`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_62`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_85`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_63`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_64`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_86`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_65`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `terminate_execution_2`: The routine contains no valid instructions and causes the processor to stop.
+- `execute_infinite_loop_76`: This routine performs an infinite loop that prevents further execution of subsequent code.
+- `execute_infinite_loop_77`: The routine enters an infinite loop that never terminates.
+- `jump_vector_entry_87`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_88`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_89`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_90`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_66`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_91`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_92`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_67`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_68`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `return_empty_routine_2`: the routine is empty and contains no executable instructions.
+- `execute_infinite_loop_78`: This routine enters an infinite loop that prevents further execution of the current code path.
+- `increment_word_at_offset_2`: The routine increments a 16-bit value located at an offset of 32 from a pointer held in a register.
+- `execute_indirect_call_6`: Loads a function pointer from a memory location and executes it.
+- `frag_moveq_bra`: Short code fragment that loads 232 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_2`: Short code fragment that loads 233 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_3`: Short code fragment that loads 234 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_4`: Short code fragment that loads 235 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_5`: Short code fragment that loads 236 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_6`: Short code fragment that loads 82 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_7`: Short code fragment that loads 237 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_8`: Short code fragment that loads 2 into d0, then jumps to another point in the code.
+- `call_external_function`: Executes a function pointer stored in memory and returns the result.
+- `execute_indirect_call_7`: Loads a function address from a memory location and executes it.
+- `call_external_function_2`: Executes a function pointer stored in memory.
+- `execute_indirect_call_8`: Loads an address from a memory location and jumps to it.
+- `frag_moveq_bra_9`: Short code fragment that loads 242 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_10`: Short code fragment that loads 243 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_11`: Short code fragment that loads 244 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_12`: Short code fragment that loads 113 into d0, then jumps to another point in the code.
+- `increment_word_at_offset_3`: Increments a 16-bit value located at an offset of 32 from a base pointer held in a register.
+- `execute_indirect_call_9`: Loads an address from a memory location and jumps to it.
+- `execute_indirect_call_10`: Calls a routine through a pointer stored in memory.
+- `frag_moveq_bra_13`: Short code fragment that loads 247 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_14`: Short code fragment that loads 248 into d0, then jumps to another point in the code.
+- `call_external_function_3`: Executes a function pointer stored in memory.
+- `call_external_function_4`: Executes a function via a pointer stored in memory.
+- `call_indirect_function_12`: Executes a function through a pointer stored in memory.
+- `frag_moveq_bra_15`: Short code fragment that loads 253 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_16`: Short code fragment that loads 93 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_17`: Short code fragment that loads 255 into d0, then jumps to another point in the code.
+- `frag_nop_bra`: Short code fragment that pauses for one no-operation step, then jumps to another point in the code.
+- `frag_nop_bra_2`: Short code fragment that pauses for one no-operation step, then jumps to another point in the code.
+- `decrement_word_at_offset`: Decrements a 16-bit value located at an offset of 32 from a base pointer held in a register.
+- `increment_word_at_offset`: Adds one to the 16-bit value at offset 32 from the base pointer in A6.
+- `execute_infinite_loop_79`: An empty routine that enters an unconditional infinite loop.
+- `undecodable_bytes_69`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `return_empty_routine_3`: The routine contains no valid executable instructions and performs no operations before returning.
+- `enter_infinite_loop_19`: Performs an infinite loop that never exits.
+- `execute_infinite_loop_84`: Enters an infinite loop that performs no other operations.
+- `return_from_subroutine_33`: Performs a single return from a subroutine.
+- `empty_return_routine`: The routine performs no operations other than returning to the caller.
+- `tiny_movea_rts`: Small routine of 2 instructions that copies (a7)+ to a5, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `execute_infinite_loop_80`: This routine enters an endless loop that prevents further execution.
+- `execute_infinite_loop_81`: The routine enters a continuous loop that does not exit.
+- `nop_padding_byte_2`: This routine consists of a single instruction that serves as padding between other executable blocks.
+- `jump_vector_entry_93`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_94`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `null_instruction_sequence_3`: This routine contains no valid executable instructions and consists of data that cannot be parsed as code.
+- `empty_routine_12`: the routine contains no executable instructions or valid instruction data.
+- `jump_vector_entry_95`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_infinite_loop_82`: The routine enters an unconditional loop that prevents further execution of the calling code.
+- `nop_instruction_4`: This routine contains a single instruction that does not perform any operation.
+- `nop_padding_sequence_7`: This routine is empty and consists of a single non-functional instruction used as padding within the executable segment.
+- `jump_vector_entry_96`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_97`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_98`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `nop_padding_6`: This routine consists of a single instruction that performs no operation, likely serving as padding or an alignment marker.
+- `nop_padding_gap_6`: This is an empty routine consisting of a single instruction within an unreached code gap.
+- `execute_empty_loop_9`: This routine consists of an infinite loop that performs no operations and never returns.
+- `void_padding_nop`: The routine contains a single non-executable instruction that acts as a gap in the instruction stream.
+- `jump_vector_entry_99`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_100`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `return_empty_routine_4`: The routine contains no valid executable instructions and performs no operations.
+- `empty_routine_13`: the routine contains no executable instructions or valid operations.
+- `nop_padding_instruction_4`: executes a single no-operation instruction acting as a gap between executable blocks.
+- `execute_infinite_loop_83`: This routine enters an unconditional loop that prevents further execution of the calling code.
+- `abort_execution_2`: terminates the current execution flow due to an invalid or unexpected instruction.
+- `nop_padding_instruction_5`: the routine contains a single invalid or non-executable instruction that acts as a gap in the instruction stream.
+- `jump_vector_entry_101`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_102`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_infinite_loop_91`: The routine performs an infinite loop that never exits.
+- `jump_vector_entry_103`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_104`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_105`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_106`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_107`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_108`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_109`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_110`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_111`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_112`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_113`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_single_instruction_5`: Consists of a single instruction.
+- `null_operation_padding`: This routine contains a single instruction and is located within an unreached gap in the executable.
+- `execute_single_instruction_6`: This routine consists of a single instruction executed upon entry from an external source.
+- `execute_single_instruction_7`: This routine consists of a single instruction and returns immediately.
+- `execute_single_instruction_8`: This routine consists of a single instruction and is entered from outside the static code flow.
+- `execute_single_instruction_9`: This routine executes a single instruction.
+- `skip_instruction_5`: This routine contains a single instruction and is unreached during static analysis.
+- `execute_instruction`: This routine contains a single instruction and is entered from outside the static flow.
+- `perform_single_operation`: This routine consists of one instruction and is executed during a reference run.
+- `skip_instruction_6`: This routine is unreached and contains only one instruction.
+- `execute_single_instruction_10`: This routine contains one instruction and is called from outside the static flow.
+- `run_instruction`: This routine is executed during a reference run and contains a single instruction.
+- `skip_instruction_7`: This routine is unreached and consists of a single instruction.
+- `jump_vector_entry_114`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `execute_instruction_2`: This routine contains one instruction and is entered from outside the static flow.
+- `null_operation_padding_2`: This routine is empty and contains a single instruction that does not perform any data processing or subroutine calls.
+- `perform_instruction`: This routine consists of a single instruction and is executed during a reference run.
+- `execute_single_instruction_11`: This routine consists of a single instruction and is entered from outside the static flow.
+- `execute_single_instruction_12`: This routine contains one instruction and is executed during a reference run.
+- `execute_single_instruction_13`: This routine contains a single instruction located within a gap that decodes as code.
+- `execute_single_instruction_14`: This routine is a single instruction entered from outside the static flow.
+- `execute_single_instruction_15`: This routine consists of one instruction and is marked as unreached.
+- `jump_vector_entry_115`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `nop_instruction_execution`: The routine consists of a single no-operation instruction.
+- `return_from_subroutine_5`: The routine consists of a single instruction that returns control to the caller.
+- `execute_single_instruction_16`: This routine consists of one instruction found in a gap that decodes as code.
+- `terminate_execution_3`: The routine contains a single instruction that stops the processor execution.
+- `execute_single_instruction_17`: This routine is a single instruction that is currently unreached.
+- `execute_single_instruction_18`: This routine consists of a single instruction.
+- `execute_single_instruction_19`: This routine consists of a single instruction executed upon entry.
+- `execute_single_instruction_20`: This routine consists of a single instruction and returns immediately.
+- `null_routine_placeholder`: This routine contains a single instruction and is located within an unreached code gap.
+- `store_register_to_memory`: The routine stores the contents of a single data register into a memory location pointed to by another register.
+- `null_instruction_padding`: This routine consists of a single instruction located within an unreached code gap.
+- `execute_single_instruction_21`: The routine consists of a single instruction and returns immediately after execution.
+- `nop_padding_instruction_2`: The routine contains a single instruction that performs no operation.
+- `execute_single_instruction_22`: This routine consists of a single instruction and returns.
+- `nop_instruction_padding`: The routine consists of a single instruction that performs no operation.
+- `jump_vector_entry_116`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_117`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `store_byte_via_pointer`: The routine stores a single byte from a register into a memory location pointed to by another register.
+- `execute_single_instruction_23`: This routine consists of a single instruction and returns immediately.
+- `execute_single_instruction_24`: This routine consists of a single instruction and is unreached during execution.
+- `jump_vector_entry_118`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `store_register_to_memory_2`: The routine performs a single instruction that writes the contents of a data register into a memory location pointed to by another register.
+- `execute_single_instruction_25`: This routine executes exactly one instruction.
+- `execute_single_instruction_26`: This routine executes exactly one instruction.
+- `execute_single_instruction_27`: This routine executes exactly one instruction.
+- `execute_single_instruction_28`: This routine consists of a single instruction that is reached via an external jump.
+- `null_operation_padding_3`: This routine consists of a single instruction and is located within an unreached gap in the executable.
+- `execute_single_instruction_29`: This routine consists of a single instruction.
+- `nop_instruction_execution_2`: This routine consists of a single no-operation instruction.
+- `execute_unreached_instruction`: Executes a single instruction that is located in an unreached code gap.
+- `execute_single_instruction_alt`: Performs one instruction during execution.
+- `execute_unreached_instruction_alt`: Performs one instruction located in an unreached code gap.
+- `update_timer_counter`: Decrements a value stored at a memory location pointed to by a register.
+- `clear_memory_block`: fills a specified range of memory with zeros using a loop.
+- `update_timer_counter_2`: Decrements a value stored at a memory location pointed to by a register.
+- `update_sprite_attribute`: Writes a byte from a register into a memory location pointed to by a value stored in another register.
+- `clear_memory_block_2`: Fills a specified range of memory with zeros.
+- `update_timer_value`: Decrements a value stored at a memory location pointed to by a register.
+- `return_from_subroutine_6`: Performs a return from a subroutine.
+- `clear_memory_block_3`: fills a specified range of memory with zeros using a loop.
+- `nop_padding_7`: This routine is empty and consists of a single no-operation instruction used for memory alignment or padding.
+- `jump_vector_entry_119`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_120`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `clear_memory_block_4`: fills a specified range of memory with zeros using a loop.
+- `return_from_subroutine_7`: Ends the current subroutine execution.
+- `return_from_subroutine_8`: Uses a return instruction to exit.
+- `nop_padding_8`: The routine is empty and consists of a single no-operation instruction.
+- `jump_vector_entry_121`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_122`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_123`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `return_from_subroutine_9`: Returns control to another routine.
+- `return_from_subroutine_10`: Executes a single return instruction.
+- `update_timer_counter_3`: Decrements a value stored at a memory location pointed to by a register.
+- `store_byte_via_pointer_2`: Stores a single byte from a data register into a memory location pointed to by an address held in another register.
+- `update_timer_counter_4`: Decrements a value stored at a memory location pointed to by a register.
+- `nop_padding_9`: The routine consists of a single no-operation instruction and serves as padding within the executable segment.
+- `clear_memory_block_5`: fills a specified range of memory with zeros.
+- `update_timer_value_2`: Decrements a value stored in a memory location pointed to by a register.
+- `store_byte_to_memory`: Stores a single byte from a data register into a memory location pointed to by an address held in an address register.
+- `store_byte_via_pointer_3`: Copies a single byte from a data register into a memory location specified by a pointer held in another register.
+- `update_timer_register`: decrements a value stored in a memory location and writes the result to a hardware register.
+- `nop_padding_10`: This routine is empty and consists of a single no-operation instruction.
+- `jump_vector_entry_124`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_125`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `nop_instruction_5`: This routine consists of a single no-operation instruction and performs no functional task.
+- `return_from_subroutine_11`: The routine performs a single instruction to return from a subroutine call.
+- `return_from_subroutine_12`: This routine executes a single instruction to exit a subroutine.
+- `return_from_subroutine_13`: A single instruction is executed to return to a caller.
+- `return_from_subroutine_14`: This routine consists of one instruction that returns from a subroutine.
+- `return_from_subroutine_15`: The routine contains a single instruction used to return from a subroutine.
+- `return_from_subroutine_16`: This is a one-instruction routine that returns from a subroutine.
+- `return_from_subroutine_17`: The routine executes a single instruction to return to the previous execution context.
+- `return_from_subroutine_18`: A single instruction is used here to return from a subroutine.
+- `return_from_subroutine_19`: This routine performs a single instruction to exit the current subroutine.
+- `return_from_subroutine_20`: The routine consists of a single instruction that returns from a subroutine.
+- `jump_vector_entry_126`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `clear_memory_block_6`: fills a specified range of memory with zeros using a loop.
+- `nop_padding_instruction_3`: The routine consists of a single no-operation instruction and performs no actions.
+- `return_from_subroutine_21`: The routine executes a single instruction to exit a subroutine.
+- `return_from_subroutine_22`: This routine consists of a single instruction that returns from a call.
+- `return_from_subroutine_23`: The routine performs a single return instruction.
+- `return_from_subroutine_24`: This routine contains one instruction to return to a caller.
+- `return_from_subroutine_25`: The routine executes a single instruction to end the current subroutine.
+- `return_from_subroutine_26`: This routine is a single instruction that returns from a subroutine.
+- `return_from_subroutine_27`: The routine performs a single instruction to return to the previous execution context.
+- `skip_instruction_8`: The routine consists of a single instruction that advances the program counter.
+- `jump_vector_entry_127`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_128`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_129`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `update_timer_value_3`: Decrements a byte stored at a memory location pointed to by a register.
+- `return_from_subroutine_28`: Executes a return instruction to exit the routine.
+- `return_from_subroutine_29`: Returns to the caller via a return instruction.
+- `return_from_subroutine_30`: Ends the routine by returning to the previous execution context.
+- `return_from_subroutine_31`: Uses a return instruction to exit the current function.
+- `clear_memory_block_7`: fills a specified range of memory with zeros using a loop.
+- `jump_vector_entry_130`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_131`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_132`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_133`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `return_from_subroutine_32`: Exits the routine using a return instruction.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_13`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_14`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_15`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_16`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_17`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_routine_14`: The routine contains no instructions and is empty.
+- `nop_padding_18`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `no_op_stub_entry`: The routine consists of a single instruction and performs no work, as the decompiled body is empty.
+- `nop_padding_19`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_20`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `return_no_op_2`: The routine consists of a single instruction and no decompiled body, so it performs no work beyond returning to its caller.
+- `nop_padding_21`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_22`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_23`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_24`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_25`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_26`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_27`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_28`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_29`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_30`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_31`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `return_no_op`: The routine contains a single instruction and no decompiled body, so it performs no computation of its own.
+- `nop_padding_32`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_33`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_34`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_35`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_36`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_37`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_38`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_39`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_40`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_41`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `return_constant_3`: Returns the constant an address in d0 to the caller without any other effect.

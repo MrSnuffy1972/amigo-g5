@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (905440 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 52 of 52 named (0 author symbols), 52 of 52 described (10 by rule, 10 by the local model) |
+| Functions named and described | pass, 55 of 55 named (0 author symbols), 55 of 55 described (11 by rule, 12 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 100 of 100 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 501 of 501 instructions identical in start and length, 0 mismatches |
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Golden Axe (1990)(Virgin)[cr Angels - Genesis - Defjam][t +2 Angels].adf:bootblock | 1 | 6 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 393 | 40 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 102 | 11 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 102 | 14 |
 
 ## Cases handled
 
@@ -115,9 +115,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_intreq_and_return_2`: Writes the value 8192 to a hardware register and returns from an interrupt.
 - `frag_move_cmp_beq_rts`: Short code fragment that copies a fixed memory address to d0, then compares d0 with a location in the code, then branches if the last result was zero, then returns.
 - `xor_obfuscate_coppper_jmp_table`: Loads a 5-word table via PC-relative addressing and applies XOR-based transformations across its entries using values from offsets 0, 4, 8, 12, 16, and 20.
+- `xor_table_values_write_cop1lch`: Loads a 32-bit value from offset 0 of a table pointed to by a0 and XORs it into the longwords at offsets 8, 16, 4 (via d0), 12, and 20 of that table.
 - `frag_or_ori_moveq_lea_clr_dbra_rts`: Short code fragment that merges d0 into d0, then merges 120 into d4, then merges 0 into d7, then merges 164 into d4, then loads 31 into d0, then loads the address of a fixed memory address into a1, then clears the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
 - `frag_moveq_lea_move_dbra_rts`: Short code fragment that loads 15 into d0, then loads the address of a fixed memory address into a1, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
 - `frag_moveq_move_add_bra`: Short code fragment that loads 15 into d0, then copies the memory at a0 to d1, then adds d1 to d1, then jumps to another point in the code.
 - `unreached_gap_fragment`: Unreached code in a data gap with no instruction listing available; its callers are short fragments that load constants and perform arithmetic on registers d0, d1, d5, and a1.
+- `copy_bytes_loop_jump_table`: Loads a jump address from a table at pc-relative offset 3f0 into a2, sets d3 to 199, d4 to 3, and d5 to 39.
+- `frag_move_neg_sub_dbra`: Short code fragment that copies the memory at a0 (advancing a0) to d2, then negates d1, then subtracts d1 from d5, then copies d2 to the memory at a1 (advancing a1), then loops back while counting down d1.
 - `frag_subq_bpl_adda_lea_dbra_suba_rts`: Short code fragment that subtracts 1 from d5, then branches if the last result was not negative, then adds 8000 to a1, then loads the address of the memory at an offset from a1 into a1, then loops back while counting down d4, then subtracts 32000 from a1, then loads the address of the memory at an offset from a1 into a1, then loops back while counting down d3, then returns.
 - `clear_intreq_and_return`: Decrements a 16-bit value in a global variable, masks bit 15 of a hardware register, writes the result to another hardware register, and returns from an interrupt.

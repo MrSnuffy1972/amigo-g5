@@ -6,35 +6,37 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (9912320 top-level bytes in 59 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 20 of 20 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 1818 of 1818 named (0 author symbols), 1818 of 1818 described (43 by rule, 1767 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 15063 of 15063 (100.00%) |
+| Bytes classified (9912448 top-level bytes in 61 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 22 of 22 units identical (bytes and relocations), 3 raw-word lines |
+| Functions named and described | pass, 1874 of 1874 named (0 author symbols), 1874 of 1874 described (155 by rule, 1669 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 15176 of 15176 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 7818700 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 46327 of 46438 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 49271 of 49382 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1070606 |
-| code | 140598 |
-| data | 8479479 |
-| padding | 11717 |
+| code | 149176 |
+| data | 8470956 |
+| padding | 11790 |
 | unused | 209920 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| run | 2 | 117 | 2 |
+| run | 2 | 458 | 12 |
 | stack | 2 | 117 | 2 |
-| ask | 2 | 117 | 2 |
-| endcli | 2 | 117 | 2 |
-| echo | 2 | 117 | 2 |
+| ask | 2 | 183 | 5 |
+| endcli | 2 | 182 | 3 |
+| echo | 2 | 241 | 10 |
 | iconx | 12 | 806 | 37 |
-| Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 01 of 11).adf:atlantis | 30 | 45029 | 1770 |
+| Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 01 of 11).adf:atlantis | 30 | 47374 | 1802 |
 | Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 01 of 11).adf:bootblock | 1 | 18 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 01 of 11).adf:atlantis.000 (raw code file, load address unknown) | 1 | 0 | 0 |
 | Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 01 of 11).adf:atlantis.001 (raw code file, load address unknown) | 1 | 0 | 0 |
 | Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 02 of 11).adf:atlantis.002 (raw code file, load address unknown) | 1 | 0 | 0 |
@@ -50,6 +52,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
+- 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
+- 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500-unpk00): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - indiana jones and the fate of atlantis (1992)(lucasarts)(sp)(disk 01 of 11)/Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 01 of 11).adf:atlantis.000: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - indiana jones and the fate of atlantis (1992)(lucasarts)(sp)(disk 01 of 11)/Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 01 of 11).adf:atlantis.001: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - indiana jones and the fate of atlantis (1992)(lucasarts)(sp)(disk 02 of 11)/Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 02 of 11).adf:atlantis.002: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
@@ -62,6 +68,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - indiana jones and the fate of atlantis (1992)(lucasarts)(sp)(disk 09 of 11)/Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 09 of 11).adf:atlantis.009: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - indiana jones and the fate of atlantis (1992)(lucasarts)(sp)(disk 10 of 11)/Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 10 of 11).adf:atlantis.010: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - indiana jones and the fate of atlantis (1992)(lucasarts)(sp)(disk 11 of 11)/Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 11 of 11).adf:atlantis.011: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 5 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 5 immediate
 - indiana jones and the fate of atlantis (1992)(lucasarts)(sp)(disk 02 of 11)/Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 02 of 11).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
 - indiana jones and the fate of atlantis (1992)(lucasarts)(sp)(disk 03 of 11)/Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 03 of 11).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
 - indiana jones and the fate of atlantis (1992)(lucasarts)(sp)(disk 04 of 11)/Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 04 of 11).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
@@ -89,36 +96,58 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `copy_block_and_call`: Copies sixteen words from a fixed offset in a global structure to a stack pointer if the pointer is valid, then invokes a function pointer stored in a register.
+- `update_table_and_state_2`: Fetches a byte from a table using a scaled index from a1, stores it at offset 20 of a1, increments a value at offset 24 of a1, and calls another routine.
+- `update_table_and_state`: Fetches a byte from a table using a scaled index from a1, stores it at offset 20 of a1, increments a value at offset 24 of a1, calls another routine using a value from offset 20 of a1, and then calls another routine using a pointer from a2 and a value from a1 before storing a modified value into offset 12 of a1.
+- `update_table_values_5`: Updates several values in a table at a0 using offsets derived from a1 and a loop-like branch at the end.
+- `update_table_and_call_routine`: Performs multiple shifts and stores using offsets from a1 and a0 to update a table, calls a routine at an address from a5 using a pointer from a2, and updates several fields in a1 based on the return value in d1.
+- `frag_moveq_add_bra`: Short code fragment that loads 1 into d1, then adds the memory at an offset from a1 to d1, then jumps to another point in the code.
+- `frag_tst_bne_bra`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was not zero, then jumps to another point in the code.
+- `modify_bitmask_field`: Performs a bitwise AND between d1 and offset 48 of a1, and if the result is not zero, it performs a bitwise OR on offset 48 of a1 with a specific value before branching.
+- `update_table_entries`: Copies a longword from offset 64 of a structure to offset 108 of the same structure, calls a routine via a5 with d0 set to 92 and a4 pointing to a value from a structure in a2, and then stores the resulting d1 into offset 28 of the structure in a1.
+- `initialize_table_entries`: Calls a routine via a5, clears several entries in a table at a0 using indices from a1, and copies several values from a1 to new offsets.
+- `update_game_state`: Calls several routines using values from a structure in a2 and a1, performs conditional pointer arithmetic on a table in a0, and modifies bytes at calculated offsets based on values in a1.
 
 ### stack
 
-- `allocate_and_setup_buffer`: Calculates the maximum size required by iterating through a linked list, allocates a buffer with a specific header structure, and initializes it by copying data from global memory regions.
+- `find_max_and_prepare_buffer_2`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `copy_header_and_call`: Copies a fixed number of words from a global offset to a stack pointer if the pointer is valid, then invokes a routine via a function pointer.
 
 ### ask
 
 - `allocate_and_setup_buffer_2`: The routine calculates the maximum size required by iterating through a linked list, allocates a buffer with a specific header structure, and initializes data fields by copying values from global memory locations.
 - `copy_header_and_call_2`: Copies a block of data from a global offset to a stack pointer if the pointer is valid, then invokes a routine address stored in a register.
+- `update_indexed_table`: Performs bitwise operations on d6, calculates two new longwords based on a1 and an offset of 364, stores them in a1 and at offset 328 of a1, clears offset 588 of a1, and then performs two calls via a5 using addresses derived from a2 and a3.
+- `execute_indexed_function_calls`: Calculates an index by shifting a longword from a1, checks a table at a0 using that index, and if non-zero, calls a routine twice using pointers from offsets 296 and 312 of a2 with different parameters.
+- `execute_conditional_calls`: Checks a value in a table using an index from a1, and if non-zero, calls a routine twice with different parameters before jumping to another routine.
 
 ### endcli
 
 - `allocate_and_setup_buffer_3`: Calculates the maximum size required by iterating through a linked list, allocates a buffer with a specific header structure, and initializes data fields by copying values from global memory locations.
 - `copy_header_and_jump`: Copies a fixed number of words from a global buffer to a stack pointer if the pointer is valid, then jumps to a code address stored in a register.
+- `update_structure_and_call_handlers`: Modifies a structure in a2, performs several calls to a routine via a5 with various parameters, and updates several offsets in a0 and a1 based on calculated values.
 
 ### echo
 
 - `allocate_and_setup_buffer_4`: Calculates the maximum size required by iterating through a linked list, then allocates a buffer and initializes its header fields.
 - `copy_header_block`: Copies a fixed-size block of data from a global structure to a stack buffer if the buffer pointer is valid.
+- `update_and_dispatch_pointers`: Shifts d1 right by two, stores it in a location pointed to by a1, and calls a routine via a5 twice using different offsets from a2 and different values in d0, with a conditional branch between calls.
+- `dispatch_and_update_offsets`: Uses a pointer in a1 to index into a table, calls a routine via a5 twice with different constants, and then performs calculations involving bytes from a table to update longword offsets in the structure at a1.
+- `frag_move_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `validate_and_calculate_offset`: Sets a longword to one at offset 328 of a structure, checks if a value at a table offset is non-zero and if a longword at offset 332 is non-zero, then compares the sum of values at offsets 328 and 332 against a value at offset 336 to determine a branch or a calculated offset.
+- `frag_move_bra_2`: Short code fragment that copies the memory at an offset from a1 to d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `dispatch_table_byte`: Moves longwords within a1, compares a longword at offset 328 of a1 with a longword at offset 340 of a1, and if the first is not greater, it uses a value from a1 to index into a table at a0, loads a byte from that table, and calls a routine via a5 with d0 set to 360.
+- `dispatch_conditional_messages_2`: Shifts d1 left by two, checks a byte at an offset in a table using the shifted value, and if non-zero, calls a routine via a5 with d0 set to ten and a4 pointing to a value from a table, otherwise it branches to another location.
+- `dispatch_conditional_messages`: Checks a value in a2, and if non-zero, calls a routine via a5 three times with specific constants in d0 and different addresses in a4.
 
 ### iconx
 
 - `parse_command_line_args`: Initializes the icon library and parses the program's command line arguments, handling quoted strings and escape sequences like newline and escape characters.
 - `restore_patch_state`: Restores a saved patch state by writing an incoming pointer into a saved slot and invoking a series of cleanup callbacks stored in a global table based on flags.
-- `initialize_icon_library`: Initializes the icon.library by setting up function entries and processing a pointer.
-- `handle_iconx_request`: The routine processes an icon request by initializing a buffer, looking up a handler from a table, and invoking another routine to obtain a handler result.
-- `initialize_icon_library_functions`: The routine initializes a library by calling another routine to process a pointer, then creates function entries using library stubs.
-- `parse_icon_path_string`: Iterates through a linked list of string nodes to locate a specific entry, then processes the associated path string by replacing the first slash character with a colon.
-- `calculate_string_lengths`: The routine calculates the length of three null-terminated strings passed as parameters and stores the results in memory locations derived from those pointers.
+- `dispatch_cli_or_workbench_start`: Chooses between a command-line start and a Workbench start by checking a parameter and a byte in a structure, then proceeds to allocate memory, parse decimal values, and perform various library calls including icon and exec functions.
+- `build_wait_and_endcli_command`: Builds a command string from a template and the given name, including a wait command with a long timeout and an endcli redirected to NIL, after checking whether the name starts with a dot.
+- `install_library_functions`: Creates and installs a library from a descriptor: it makes the library structure, sets up its function table, and returns the result.
+- `scan_ram_entries_for_names`: Allocates a buffer, walks a linked list of entries, copies entries with name bytes above 31 into the buffer using various helper routines, performs string replacements, and returns a value.
+- `concatenate_strings_and_call_helper`: Copies a null-terminated string into a destination buffer, appends a second null-terminated string to that buffer, and then calls another routine with the buffer pointer and the total length of the combined strings.
 - `count_string_length`: Calculates the length of a null-terminated byte string by iterating through characters until the terminator is found.
 - `copy_null_terminated_string`: Copies bytes from a source pointer to a destination pointer until a null terminator is encountered.
 - `skip_to_null_terminator_and_recurse`: The routine advances a pointer through a zero-terminated byte string until the terminating zero byte is found, then calls another routine with the pointer positioned at the terminator and the original second argument unchanged.
@@ -145,7 +174,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_library_vector_78`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
 - `call_library_vector_90`: Library stub: loads a library base from a global variable and calls the library function at offset minus 90 of that base, returning its result to the caller.
 - `call_library_vector_96`: Library stub: loads a library base from a global variable and calls the library function at offset minus 96 of that base, returning its result to the caller.
-- `check_string_checksum`: Computes a rolling checksum over a stack buffer and conditionally calls another routine with the buffer and checksum if the result is non-zero.
+- `call_global_and_checksum_buffer`: Invokes a function pointer stored in a global variable, then computes a rolling checksum over a stack buffer until a null terminator is found.
 - `tiny_move_rts`: Small routine of 2 instructions that copies d0 to (a3)+, then returns.
 - `invoke_table_entry`: The routine calls a function pointer taken from an offset within a global variable, effectively invoking an entry from a table of handlers.
 - `store_byte_via_pointer`: The routine stores a byte value from a register into a memory location pointed to by an uninitialized pointer.
@@ -161,7 +190,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_character_byte`: The routine checks a flag byte in a global variable and, if clear, obtains a value from another routine and optionally indexes a table returned by another routine using an offset from a global table.
 - `copy_string_with_fill`: The routine copies a 32-byte block from a source table into a destination buffer, using a length stored in a global variable.
 - `update_character_state_fields`: The routine updates multiple fields in a character structure using an index, including swapping word values and setting flags.
-- `compare_table_bytes_loop`: The routine loops through a range of indices, comparing a byte from a table with a byte from a global variable.
+- `compare_byte_table`: The routine loops over a range of indices and compares a byte from a table with a byte from a global variable.
 - `sort_and_process_items`: Collects indices of objects matching a marker from a table, sorts the indices by a value table, then for each index it copies several fields from multiple tables into a shared structure, clamps a byte field with a global limit, optionally overrides a byte field, invokes another routine multiple times, and writes back two bytes from tables.
 - `process_item_flags`: Checks two flag bytes from a global table using an index from the parameter.
 - `clear_event_flags`: Checks a byte in a table indexed by an argument; if non-zero, it optionally recurses, then clears several bytes in three tables and sets one byte to one.
@@ -179,7 +208,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clamp_and_update_position`: The routine calculates the absolute difference between a stored value and an input parameter, then conditionally updates the stored value if the difference exceeds a threshold.
 - `clear_flags_and_check_byte_2`: Clears two global variables and a word flag, reads a short index from a global variable, and if the index is non-zero and less than a limit, checks a byte in a table against a global value.
 - `update_item_state`: The routine updates a set of item-related flags and tables for a given item index, resolves a few item identifiers from tables, and then conditionally clears and sets status bytes, writes a pointer derived from a string reference, and updates a global pointer and word.
-- `process_inventory_slot_flags`: The routine iterates through bits of a mask to process an inventory slot index.
+- `process_inventory_slot_2`: The routine processes an inventory slot index using a global variable and a table.
 - `propagate_flags_recursive`: Checks a byte in a global variable indexed by a field of its argument.
 - `clear_animation_frame_table`: The routine clears a 16-entry table of 16-bit words by writing zero to the first entry and then writing a constant to four offsets within each entry, effectively zeroing the table.
 - `add_to_global_offset`: The routine calls another routine, adds the returned short value to a global variable at a fixed offset from a base pointer, and stores the sum back to that global variable.
@@ -205,13 +234,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `read_word_from_global_and_call_routine`: The routine calls another routine, reads a 16-bit word from an offset within a global variable, calls another routine twice, then calls another routine with the read word as argument, and calls another routine before returning.
 - `evaluate_expression_branch`: The routine calls another routine, then evaluates an expression node to obtain a short value.
 - `evaluate_expression_branch_alt`: The routine calls another routine, then evaluates an expression node to obtain a short value.
-- `compare_shorts_and_branch_less`: The routine obtains two short values from helper calls and compares them.
+- `compare_and_branch_words`: Reads a little-endian word from a byte pointer, compares two decoded values, and branches to one of two routines depending on which is smaller.
 - `compare_shorts_and_branch_greater`: The routine obtains two short values from helper calls and compares them.
 - `invoke_helper_twice`: Calls a specific helper routine two times in immediate succession and then returns to the caller.
-- `compare_and_branch_on_result`: The routine evaluates two values by calling helper routines and compares them.
-- `compare_and_branch_on_values`: The routine retrieves two short values from the data stream and compares them.
-- `compare_shorts_and_branch_equal`: The routine obtains two short values from helper calls and compares them.
-- `compare_stream_values_and_branch`: Reads two short values from a data stream and compares them.
+- `compare_and_dispatch_words`: Reads two little-endian words from memory and compares them, then invokes one of two stored routines depending on whether the first value is greater than or equal to the second.
+- `resolve_nested_data_structure`: Recursively resolves values from a complex data structure by performing bitwise evaluations, table lookups, and arithmetic operations.
+- `compare_and_branch_equal`: Fetches two values and calls another routine if they are equal, otherwise calls a different routine.
+- `compare_then_branch_value`: This routine compares two 16-bit values and then performs one of two different dependent routine invocations depending on whether the values are equal, using the result of the first comparison to decide which branch executes.
 - `initialize_global_flag`: The routine sets a global variable to a constant value and then calls another routine twice, once with no argument and once passing the stored value.
 - `dispatch_entity_action_3`: The routine reads a byte from a table indexed by a global variable and dispatches to a subroutine if the byte is two or three.
 - `initialize_input_buffer`: The routine clears a 32-byte stack buffer, calls another routine to obtain a 16-bit value, then passes that value together with the buffer to another routine, and finally calls another routine with the low byte of the value, a zero, and the buffer.
@@ -241,20 +270,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `parse_script_command_stream_2`: Reads bytes from a data stream and executes specific logic based on the byte value.
 - `parse_script_command_stream_3`: Reads bytes from a data stream and executes specific logic based on the command value.
 - `parse_script_command_stream_4`: Reads bytes from a data stream to execute conditional logic, flag checks, and stack operations.
+- `frag_move_jsr_addq_movea_bra`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls check_flag_and_branch_2, then adds 2 to a7, then copies the memory at an offset from a7 to a0, then copies d0 to the memory at a0, then jumps to another point in the code.
+- `frag_move_jsr_moveq_addq_bra`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls check_flag_and_branch_2, then loads 64 into d0, then copies d0 to the stack, then calls dispatch_script_command, then adds 4 to a7, then jumps to another point in the code.
 - `dispatch_script_command`: Saves a value from one memory location to another and then executes a routine based on the value of a byte, which can involve parsing dialogue, processing script commands, or storing a stack pointer.
 - `copy_state_and_process`: The routine copies a byte from a global variable to a specific offset in a structure.
 - `store_byte_from_call`: The routine calls another routine, stores the returned byte into a byte at an offset from a pointer in A4, then calls another routine again.
-- `call_sequence_with_return_values`: The routine invokes another routine and stores its result in a local variable, then calls another routine with a constant and stores the result, then calls another routine with those two values, and finally calls another routine with no arguments.
-- `find_minimum_in_range`: The routine initializes a loop counter and a minimum value holder.
+- `initialize_call_state`: The routine calls another routine to clear state, loads a constant into a register, obtains a value from another routine, combines it with the constant via another routine, passes the combined result with the earlier value to another routine, and finally calls another routine with no arguments.
+- `find_minimum_value`: The routine calls another routine twice, then reads a short from a global variable and a short from a global variable.
 - `call_handlers_with_flag`: The routine calls another routine, loads a constant into a register, calls another routine, calls another routine with that register as an argument, and finally calls another routine again.
-- `invoke_sequence_with_constant`: The routine calls another routine, loads a constant into a 16-bit temporary, calls another routine, and then calls another routine with the temporary as an argument.
+- `set_flag_and_call_handlers_2`: The routine calls another routine, loads a constant into a 16-bit temporary, calls another routine, and then calls another routine with the temporary as argument.
 - `branch_on_return_value`: The routine calls another routine and stores the result.
 - `self_recursive_call`: The routine calls another routine and then returns.
 - `search_table_for_match`: The routine iterates through a table of entries, checking if a specific short field matches a value and if byte fields match specific constants.
 - `search_table_for_entry_3`: The routine iterates through a table using a counter, checking specific byte and word fields of entries against constants.
 - `search_table_for_entry_4`: The routine iterates through a table using a counter, checking specific byte and word fields of entries against constants, and calls another routine when a match is found or the limit is reached.
 - `store_table_entry`: The routine reads a byte from a global variable and calls another routine to obtain a 16-bit value.
-- `assemble_color_entry`: The routine reads a byte index from a global variable and uses it to locate a 32-bit entry in a table.
+- `set_color_components`: The routine reads a byte from a global variable and uses it as an index into a table of 32-bit entries.
 - `set_global_and_call`: The routine sets a global variable to a constant value, calls another routine with no arguments, then calls the same routine passing the variable as an argument.
 - `invoke_global_callback_2`: Checks a global function pointer and invokes it if it is non-zero.
 - `copy_words_to_global_table`: The routine initializes a stack buffer with zeros, calls another routine to populate it, and if the first element is not -1, it increments a global counter and copies words from the stack buffer to a global table.
@@ -265,12 +296,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_flag_and_invoke_handlers`: Sets a global byte flag to a specific constant value.
 - `check_status_and_return`: The routine sets a global variable, calls another routine, and checks the return value.
 - `update_structure_fields`: The routine sets a global variable, calls another routine, and checks the return value.
-- `write_word_values_and_call`: The routine stores two specific word constants into a structure pointed to by a global pointer.
+- `write_two_word_values`: The routine stores two word values into a structure pointed to by a pointer and then calls another routine with those values and a byte taken from a table indexed by a word register.
 - `calculate_animation_offset_2`: The routine compares bytes from global tables and performs arithmetic operations to compute a value.
 - `calculate_animation_offset`: The routine compares bytes from global tables and performs arithmetic operations to compute a value, storing the result in a global variable.
 - `compute_animation_offset_2`: The routine reads a byte from a stream and calculates a value based on table lookups and arithmetic operations.
 - `compute_animation_offset`: Calculates the difference between two word values and stores the result in a global variable.
-- `propagate_state_values`: The routine loads a constant and calls another routine with it, then calls another routine with the result and the constant, and finally calls another routine with the result and a constant and the first result.
+- `propagate_values_between_helpers`: The routine loads a constant and calls another routine with it, then calls another routine with the result and the constant, and finally calls another routine with the result and a constant and the first result.
 - `store_two_word_values`: The routine obtains a word from another routine, uses it as an index into a byte table, and calls another routine with the indexed byte and a word from memory.
 - `store_byte_from_table_2`: The routine reads a short value from another routine and a byte value from another routine using a constant, then conditionally calls another routine if a byte from a global table indexed by the short, a byte from a global variable, and a short from a global variable match.
 - `invoke_handler_chain`: The routine calls another routine, loads a constant into a register, calls another routine and stores its result, calls another routine with the constant and stores its result, then calls another routine with the two results, and finally calls another routine.
@@ -290,8 +321,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_inventory_selection_one`: Sets a byte in a global variable to one, calls another routine, and then updates two word-sized global variables using byte values.
 - `set_inventory_selection_zero`: Sets a byte in a global variable to zero, calls another routine, and then updates two word-sized global variables using byte values.
 - `increment_inventory_selection`: Increments a byte in a global variable, potentially calls another routine if a threshold is exceeded, and then updates two word-sized global variables.
+- `frag_move_subq_clr_jsr_addq_bra`: Short code fragment that copies the memory at an offset from a4 to d0, then subtracts 1 from d0, then copies d0 to the memory at an offset from a4, then clears the stack, then calls populate_word_table, then adds 2 to a7, then jumps to another point in the code.
 - `set_selection_state_one`: Sets a byte in a global variable to one and updates two word-sized global variables using byte values from a table.
 - `set_selection_state_zero`: Sets a byte in a global variable to zero and updates two word-sized global variables using byte values from a table.
+- `frag_move_addq_bra`: Short code fragment that copies the memory at an offset from a4 to d0, then adds 1 to d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_subq_bra`: Short code fragment that copies the memory at an offset from a4 to d0, then subtracts 1 from d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `initialize_and_call`: Loads a word value of 128 into register d0, pushes it onto the stack twice, calls a routine with the first copy, loads another word value of 64 into register d1, pushes it onto the stack, stores the value from d0 at offset 12 of the stack, calls the same routine again, then pushes the value from d0 onto the stack and calls another routine with that value.
+- `populate_flag_table`: Reads flag values through a routine and stores pairs of words to a table using another routine, updating global variables with values from specific offsets.
+- `frag_move_jsr_addq_bra`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls check_flag_and_return_byte, then copies d0 to the stack, then calls copy_palette_data_2, then adds 4 to a7, then jumps to another point in the code.
 - `update_selection_via_lookup`: Performs a flag check and a table lookup before updating two word-sized global variables with byte values.
 - `populate_word_table`: Populates a table with values from a source, copies those values into two different destination locations, and then updates two global words using values from a global structure.
 - `set_flag_and_call_helpers`: The routine calls another routine, loads a constant into a register, calls another routine, then calls another routine with the register value.
@@ -313,10 +350,25 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_values_set_flag`: Conditionally stores 16-bit values into structure fields and sets a global flag to one.
 - `conditional_store_and_flag_set`: The routine conditionally stores two 16-bit values from registers into two consecutive words of a structure pointed to by a pointer, when a flag register equals one, and then unconditionally writes a 16-bit constant to another word of the same structure.
 - `dispatch_stream_commands`: Reads a byte from a data stream and stores it in a global variable, then branches to different sub-routines based on the lower five bits of that byte.
+- `frag_moveq_move_jsr_addq_bra`: Short code fragment that loads 127 into d0, then copies d0 to the stack, then copies d7 to the stack, then loads 4 into d1, then copies d1 to the stack, then calls chain_three_calls, then adds 6 to a7, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_bra_2`: Short code fragment that loads 127 into d0, then copies d0 to the stack, then copies d7 to the stack, then loads 2 into d1, then copies d1 to the stack, then calls chain_three_calls, then adds 6 to a7, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_bra_3`: Short code fragment that loads 127 into d0, then copies d0 to the stack, then copies d7 to the stack, then loads 3 into d1, then copies d1 to the stack, then calls chain_three_calls, then adds 6 to a7, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_bra_4`: Short code fragment that loads 127 into d0, then copies d0 to the stack, then copies d7 to the stack, then loads 1 into d1, then copies d1 to the stack, then calls chain_three_calls, then adds 6 to a7, then jumps to another point in the code.
+- `frag_move_jsr_addq_bra_2`: Short code fragment that copies d7 to the stack, then calls call_two_helpers, then adds 2 to a7, then jumps to another point in the code.
 - `decode_and_return`: Calls a routine to decode and dispatch data and then immediately returns.
 - `decode_and_return_alt`: Executes a decoding and dispatch routine followed by a return stub.
+- `frag_move_moveq_jsr_addq_bra`: Short code fragment that copies d7 to the stack, then loads 3 into d0, then copies d0 to the stack, then calls chain_three_calls, then calls decode_and_dispatch, then adds 4 to a7, then jumps to another point in the code.
+- `frag_move_moveq_jsr_addq_bra_2`: Short code fragment that copies d7 to the stack, then loads 1 into d0, then copies d0 to the stack, then calls chain_three_calls, then calls decode_and_dispatch, then adds 4 to a7, then jumps to another point in the code.
+- `frag_move_jsr_addq_bra_3`: Short code fragment that copies d7 to the stack, then calls chain_three_calls, then calls copy_byte_table, then adds 2 to a7, then jumps to another point in the code.
 - `set_flag_and_return`: Sets a flag byte and returns.
 - `compare_and_set_flag`: Compares a 16-bit value against a byte stored at a memory location offset from a pointer, then calls a routine to set a flag if the comparison is true.
+- `frag_move_moveq_jsr_addq_bra_3`: Short code fragment that copies d7 to the stack, then loads 3 into d0, then copies d0 to the stack, then calls chain_three_calls, then adds 4 to a7, then jumps to another point in the code.
+- `load_flag_value`: Loads a byte from a table using the value in a register as index, then stores the result in another register.
+- `frag_moveq_move_jsr_addq_bra_5`: Short code fragment that loads 64 into d0, then copies d0 to the stack, then calls chain_three_calls, then copies d7 to the stack, then copies d0 to the stack, then calls check_flag_and_branch_2, then adds 6 to a7, then jumps to another point in the code.
+- `frag_move_moveq_jsr_addq_bra_4`: Short code fragment that copies d7 to the stack, then loads 4 into d0, then copies d0 to the stack, then calls chain_three_calls, then adds 4 to a7, then jumps to another point in the code.
+- `frag_moveq_move_cmp_bcc_jsr_addq_bra`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a4 to d0, then compares d7 with d0, then branches if the carry flag is clear, then copies d7 to the stack, then loads 2 into d0, then copies d0 to the stack, then calls chain_three_calls, then adds 4 to a7, then jumps to another point in the code.
+- `frag_move_moveq_jsr_addq_bra_5`: Short code fragment that copies d7 to the stack, then loads 3 into d0, then copies d0 to the stack, then calls chain_three_calls, then adds 4 to a7, then jumps to another point in the code.
+- `load_flag_byte`: Loads a byte from a global table using the value in a register as index, then clears a flag byte using that loaded value.
 - `chain_three_calls`: Executes a straight-line sequence of three subroutine calls and then returns.
 - `handle_simple_commands`: The routine reads a byte from a stream and checks its value.
 - `clear_inventory_slot_3`: The routine invokes a helper to clear a byte in a table pointed to by a global variable and updates a related entry using values read from that table.
@@ -342,27 +394,46 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_inventory_script_opcode_11`: Reads a byte from a data stream and executes a series of operations based on its value.
 - `execute_script_opcode_stream_2`: Reads a byte from a data stream and executes a series of operations based on the opcode.
 - `execute_script_opcode_stream`: Reads a byte from a data stream and executes a corresponding action by updating a state structure or branching based on game flags.
+- `initialize_script_execution`: Reads a byte from the script stream and stores it in a global variable, then processes a block chain loop if a condition is met, and finally updates a status byte in a structure.
 - `execute_inventory_script_opcode`: Reads a byte from a data stream and executes a specific action based on its value.
+- `read_and_process_byte`: Reads a byte from the script stream and stores it in a global variable.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 - `process_script_opcode`: Reads a byte from the input stream and dispatches to a handler based on the lower five bits.
 - `allocate_string_data`: Retrieves a byte from a flag check and uses it to allocate string data.
 - `allocate_conditional_string`: Retrieves two bytes from flag checks, clears a handler entry, and allocates string data using a value from a table if the lookup is non-zero.
 - `store_byte_via_table`: Retrieves two bytes from flag checks and uses a table lookup to store a third byte into a memory location calculated from the second byte and the table value.
 - `update_state_via_flag_and_table`: Evaluates a tagged addition and checks a flag to retrieve a byte, then uses a table lookup to determine whether to dispatch to a subroutine or store a value in a table entry.
+- `clear_object_entries`: Clears object entries in a table by setting each entry to zero, based on a count retrieved from a flag check, then returns.
+- `frag_clr_addq_cmp_bcs_jsr_movem_unlk_rt`: Short code fragment that clears the memory at a3 (advancing a3), then adds 1 to d6, then compares d6 with d5, then branches if the carry flag is set, then calls return_immediately_stub, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
 - `process_dialogue_table_commands`: Reads a command byte and iterates through a range of indices to update, clear, or process entries in a dialogue table based on the command type.
 - `parse_inventory_item_stream_2`: Reads a command byte from a data stream and uses a switch statement to update specific fields within a per-item data structure based on the command type.
 - `populate_inventory_item_structure`: Reads a stream of data to populate an inventory item structure.
 - `deserialize_inventory_item_stream`: Parses a data stream to populate an inventory item structure by executing a series of opcode-driven commands.
+- `update_inventory_item`: Writes a byte value to a table at offset 19687 of a4, then reads bytes from a stream and processes them based on their values, updating variables in tables at offsets 19518 and 19544 of a4.
 - `parse_inventory_item_stream_3`: Reads a stream of data and uses a command byte to populate various fields within an inventory item structure.
 - `parse_inventory_item_stream_4`: Reads a data stream to populate an inventory item structure by executing various commands.
 - `populate_inventory_item_structure_2`: Iterates through a data stream to initialize various fields within an inventory item structure.
+- `populate_inventory_item_2`: Writes a byte value to a table at offset 19687 of a4, then reads bytes from a stream and processes them based on their values, updating variables in the inventory structure.
+- `frag_move_jsr_addq_moveq_lea_bra`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls check_flag_and_return_byte, then adds 2 to a7, then loads 0 into d1, then copies d7 to d1, then loads the address of the memory at an offset from a4 into a0, then copies d0 to an indexed entry from a0, then jumps to another point in the code.
+- `update_inventory_flags_2`: Writes byte values to tables at offsets 19687, 19688, 20325 and 20338 relative to a4, using a register value as an index, then branches to a global variable handler.
+- `write_inventory_byte`: Writes a byte value to a table at offset 19687 of a4, then reads bytes from a stream and processes them based on their values, updating variables.
+- `store_item_flag`: Stores a byte value from a register through a pointer to a table at offset 19687 of a4, then reads bytes from a stream and processes them based on their values, updating variables.
+- `update_inventory_entry`: Writes a byte value to a table at offset 19687 of a4, then reads bytes from a stream and processes them based on their values, updating variables.
 - `populate_inventory_item_structure_3`: Iterates through a data stream and uses a command byte to determine how to initialize various fields within an inventory item structure.
 - `populate_inventory_item_structure_4`: Iterates through a data stream using a command-based switch statement to initialize various fields of an inventory item structure.
+- `update_inventory_table`: Writes a byte value from a stream to a table at offset 19687 of a4, then reads bytes from a stream and processes them based on their values, updating variables in two tables at offsets 20455 and 20468 of a4.
+- `write_byte_values`: Writes the values 128, 64, and 32 to the stack, then pops them after each write, and finally branches to an address.
 - `deserialize_inventory_item_stream_2`: Reads a stream of data and uses a command-based switch to populate an inventory item structure.
 - `populate_inventory_item_structure_5`: Reads a stream of opcode-based data to initialize various fields within an inventory item structure.
+- `update_inventory_item_2`: Writes a byte value from a global table to a memory location based on a register value, then reads bytes from a data stream and processes them to update inventory item states.
 - `parse_inventory_item_stream`: Reads a stream of data to populate an inventory item structure.
-- `process_tagged_addition_sequence`: Invokes a routine to check a global flag, then reads a tagged value from a data stream and adds it to a global accumulator.
-- `process_tagged_tile_data`: The routine evaluates a tagged addition from a data stream and stores the result in a global accumulator.
+- `initialize_inventory_flags`: Writes fixed byte values to specific offsets in tables based on a register index, then branches to another routine.
+- `update_inventory_item_3`: Writes a byte value to a table at offset 19687 of a4, then reads bytes from a stream and processes them based on their values, updating variables in the inventory item structure.
+- `frag_moveq_bra`: Short code fragment that loads 0 into d6, then jumps to another point in the code.
+- `initialize_inventory_table`: Initializes a table entry by setting a word value to 255, then processes a stream of bytes to update inventory-related data based on parsed values.
+- `populate_inventory_item`: Writes a byte value to a table at offset 19687 of a4, then reads bytes from a stream and processes them based on their values, updating various global variables and tables.
+- `initialize_call_state_2`: The routine calls another routine to clear state, loads a constant into a register, obtains a value from another routine, combines it with the constant via another routine, passes the combined result with the earlier value to another routine, and finally calls another routine with no arguments.
+- `initialize_call_state_3`: The routine calls another routine to clear state, loads a constant into a register, obtains a value from another routine, combines it with the constant via another routine, passes the combined result with the earlier value to another routine, and finally calls another routine with no arguments.
 - `decode_stream_into_buffer_2`: The routine reads bytes from a stream pointer and processes them in a loop.
 - `validate_stream_sequence`: The routine reads bytes from a stream and checks their values against specific conditions involving bitwise masks.
 - `add_to_global_offset_2`: The routine calls another routine, adds the returned short value to a global variable at a fixed offset from a base pointer, and stores the result.
@@ -375,8 +446,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `iterate_flag_table_and_call_2`: The routine iterates over a table of 16-bit flags indexed by a counter, and calls another routine for each non-zero entry and once more after the loop.
 - `iterate_flag_table_and_call`: The routine iterates over a table of 16-bit flags indexed by a counter, and calls another routine for each non-zero entry and once more after the loop.
 - `update_tile_animation_frame_2_2`: The routine computes a table offset from a global index, reads short values from a table entry, clamps fields of a parameter structure, and iteratively updates animation data.
-- `increment_index_store_word`: The routine reads a byte from a global variable, increments it, and writes it back.
-- `decrement_index_fetch_word`: The routine reads a byte from a global variable, decrements it, and writes the decremented value back.
+- `increment_indexed_table_entry`: The routine reads a byte from a global variable, increments it, writes it back, and stores a 16-bit value from the argument into a table indexed by the original byte value.
+- `decrement_index_and_fetch_word`: The routine reads a byte from a global variable, decrements it, writes the decremented value back, and returns the word from a table indexed by that byte.
 - `dispatch_event_handlers_3`: The routine enters a loop that reads bytes from a global variable to select event handlers.
 - `empty_stub_2`: The routine is empty and returns immediately without performing any operations.
 - `call_sub_with_offset`: Calls another routine with an address calculated by adding an offset to a base pointer.
@@ -408,6 +479,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_single_helper_routine_2`: The routine calls another routine once and then returns immediately.
 - `update_dialogue_entry_2`: The routine updates a dialogue entry in a table using an index from its parameter.
 - `store_value_in_table_entry`: The routine examines bits in a global word to determine the storage method.
+- `jump_to_decode_bitmask_data_2_2_2`: Jump stub: passes control straight on to decode_bitmask_data_2_2_2.
 - `read_high_nibble_byte`: The routine calculates a memory address using a global pointer and the high word of a parameter.
 - `store_delta_from_table_2`: Checks if a global byte flag is not a sentinel value; if so, it computes the difference between two global integers and stores the result in a table at an offset derived from the flag.
 - `increment_counter_store_byte_3`: The routine increments a counter byte stored in a global variable and stores an incoming byte into a table indexed by the previous counter value.
@@ -435,21 +507,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `allocate_and_clear_buffer_2`: The routine contains 57 instructions.
 - `lookup_table_entry_value_3`: The routine checks a character in a global string array and a value in a table indexed by the argument.
 - `store_object_reference`: The routine computes an index from the high word of the first argument and uses it to read from a global table.
-- `retry_operation_with_flags`: The routine clears two global bytes, then repeatedly calls another routine with a parameter and a second routine until a condition is met or a non-zero result is returned.
+- `clear_attempt_flags_and_retry`: The routine clears two bytes in a global variable, then repeatedly calls another routine with a parameter and a second routine until a condition is met or a non-zero result is returned.
 - `clear_handler_entry_2`: The routine uses the high and low halves of a parameter as indices into a global table of pointers.
-- `clear_bits_or_byte`: The routine clears the low seven bits of a byte addressed through a pointer derived from a table and a base pointer, then ORs the byte with a value from the second argument.
+- `clear_bit_and_or_byte`: The routine clears the low seven bits of a byte addressed through a pointer derived from a table and a base pointer, then ORs the byte with a value from the second argument.
 - `scan_bit_patterns`: Iterates through a range of indices, checking if a byte at a calculated address has specific bit patterns.
 - `store_byte_and_loop`: The routine stores a byte from the first argument into a global variable and then repeatedly calls another routine until it returns zero.
 - `select_best_item`: The routine scans a table of items and picks the one with the highest priority value that is present and passes a set of checks, storing the chosen item and its category on the stack.
 - `allocate_copy_string_data`: Calculates the length of a null-terminated string, accounting for multi-byte escape sequences.
 - `return_without_effect_3`: The routine consists of a single return instruction and performs no operations, reads no registers, and makes no library calls.
+- `frag_move_rts`: Short code fragment that copies the memory at an offset from a4 to d0, then returns.
 - `check_item_flag`: The routine checks a global table indexed by a small index field of the parameter structure.
 - `check_flag_by_index`: Calls another routine with a computed index and a field from its parameter, then switches on a field of the parameter.
+- `frag_move_bsr_addq_bra`: Short code fragment that copies d6 to the stack, then calls check_table_byte, then adds 2 to a7, then jumps to another point in the code.
 - `search_short_table`: Returns the result of a comparison between zero and a byte retrieved from a table using an index and an offset.
 - `scan_entry_table_3`: Scans an entry table and returns a comparison result against a byte retrieved from a table using an index and an offset.
+- `frag_move_jsr_addq_bra_4`: Short code fragment that copies d6 to the stack, then calls check_item_in_list_2, then adds 2 to a7, then jumps to another point in the code.
 - `check_table_byte`: The routine returns the result of a comparison between zero and a byte retrieved from a table using two values as an index and an offset.
 - `compare_param_byte_global`: The routine compares a byte field from the parameter structure with a byte stored in a global variable and returns true if they are equal.
-- `search_table_for_short`: The routine scans a table located at an offset from a global variable, stepping through entries.
+- `search_table_for_short_value`: The routine scans a table located at an offset from a global variable, stepping through entries.
 - `scan_entry_table_2_2`: Iterates through a table of entries, comparing character and byte fields against global values, returning success if a match is found within the table bounds.
 - `scan_entry_table`: Iterates through a table of entries, comparing character and byte fields against global values, returning success if a match is found within a limit or failure otherwise.
 - `scan_entry_table_2`: Iterates through a table of entries, comparing character and byte fields against global values, returning success if a match is found within the loop limit, otherwise returning failure.
@@ -469,7 +544,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `validate_room_object_flags_2`: The routine reads a count from a global byte and iterates that many times over a table of structures.
 - `set_flag_and_trigger_subroutines`: The routine clears a global variable, computes an index from a parameter and a global offset, sets a bit in a table entry, stores the index and a zero in globals, copies a byte from a global to another global, and conditionally calls another routine with a computed address and a global value, then calls another routine with a value loaded from a global and another routine with a sum of a global and a returned value.
 - `update_room_object_state`: The routine iterates through a table of indices to update fields in a per-room structure based on parameters and values from another routine.
-- `decode_script_command_byte`: Reads a byte from a global pointer and advances it, then dispatches based on the value.
+- `decode_script_byte`: The routine reads a byte from a pointer stored in a global variable, advances the pointer, and dispatches based on the byte value.
 - `clear_global_word`: The routine stores a zero value into a specific word-sized offset within a global data structure pointed to by a register.
 - `return_immediately_20`: This routine performs no operations and immediately returns control to the caller.
 - `decode_run_length_data`: Decodes a run-length encoded stream from a source pointer to a destination pointer with a fixed stride, handling both literal copy and repeat commands based on sign bits.
@@ -493,13 +568,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_dispatch_routine`: Calculates an address by adding an offset to a base pointer and passes it to a dispatch routine.
 - `update_state_flags`: Sets two global flags to a constant value and updates a field in the passed structure by calling another routine depending on the current value of that field, otherwise adjusting the field by a constant offset.
 - `reset_state_and_handle_input`: Clears a flag in a global variable and, if a condition on another global variable and a parameter is true, computes a value from a global table and a call result, stores it in a global variable, and calls another routine with that value.
-- `render_background_tile_stripes`: Loads tile data into a local buffer and iteratively renders groups of four entries into two global byte planes while updating the tile table with offsets.
+- `draw_atlantis_background_tiles`: The routine initializes a small tile table from two global tables using an index derived from the parameter, then repeatedly renders four groups of four entries into two global byte planes while updating the tile table with an offset table, and waits on a global word while a global flag is clear.
 - `shuffle_and_process_table`: The routine fills a short table with values from another routine, builds an index table, and shuffles it using values from another routine.
-- `initialize_room_transition`: Copies state values from a source structure to a destination structure and conditionally sets a flag based on a character field.
+- `initialize_atlantis_room`: The routine copies several values from a global structure to another, then repeatedly calls another routine with two short arguments derived from table offsets, and conditionally repeats the calls.
 - `reset_animation_state_2`: The routine initializes global structure fields and clears state flags, then performs two sets of five calls to a rendering routine with computed offsets derived from a table indexed by a byte flag.
-- `process_animation_state`: The routine updates global animation state variables and checks a table for mismatches to trigger buffer updates.
+- `update_animation_state`: The routine copies fields from a global structure to another area, checks a flag and a byte-indexed table entry, and if a mismatch is found it calls another routine repeatedly with derived offsets.
 - `reset_animation_state_3`: The routine initializes fields in a global structure and conditionally updates table entries using a byte index.
-- `update_tile_visibility_masks`: The routine shuffles an index array and iterates through it to read bitmasks from a global table.
+- `shuffle_index_and_update_masks`: The routine builds a 320-byte mask table from another routine, creates an index array sized from a global variable and shuffles it with a random value when a flag in the argument is clear.
 - `sync_state_flags_2`: Compares two pairs of short values stored in a global structure and, if they differ, updates a set of flags and copies values between fields.
 - `process_object_animation_data`: The routine checks a flag in a per-object table and, if set, copies several fields from that entry into global state variables.
 - `draw_alternate_tile_sprite_2`: Calculates two memory offsets based on a global byte index and a base address, then invokes an indirect handler to render a sprite using those offsets and parameters from its argument.
@@ -515,12 +590,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `toggle_animation_frame_2`: Calculates two memory offsets based on a global byte value and its bitwise inverse, then passes them to a routine along with derived height and width parameters.
 - `update_animation_frame_bounds_2`: Checks a global variable and, if it is below a threshold, updates two global 16-bit values that bound a range, clamps the upper bound to a maximum, and calculates a memory address.
 - `update_state_table_entries`: Checks a flag in a global variable and, if set, clears it and iterates over sixty-four entries.
-- `compute_line_endpoint`: Calculates the intersection of a line segment with a vertical or horizontal axis, or selects the nearest endpoint based on dominant axis differences.
-- `select_closest_palette_entry`: The routine iterates through four entries in a global structure, calculating a metric for each and retaining the entry with the smallest value.
+- `clamp_line_endpoint_to_segment`: The routine computes the intersection of two points and writes the resulting coordinates into a global variable.
+- `select_minimum_entry`: The routine calls another routine four times with values taken from a global variable and the parameters, keeps the smallest returned value and copies the corresponding four bytes from the returned pointer into a fixed-size buffer in a global structure, then returns the address of that buffer.
 - `check_coordinate_limits`: The routine compares derived values from its parameters against four threshold values stored in a global structure.
 - `resolve_palette_entry_data`: The routine determines a palette entry by either copying data directly if a flag is set or iterating through a search table to find the best match based on specific bit conditions.
 - `compute_squared_distance`: The routine computes the absolute difference of two 16-bit components from each argument, checks that both differences are below a threshold, and if so forms a 32-bit value whose low 16 bits hold the sum of the squares of the differences and whose high 16 bits hold the square of the first difference shifted.
-- `check_point_in_quad`: Tests whether a point lies within the bounds of a quadrilateral defined by four vertices in a global table.
+- `test_rectangle_overlap_chain`: The routine tests whether two axis-aligned rectangles overlap by comparing their edges against four stored limits in a global table and, if they overlap, checks for a degenerate case or verifies a four-edge chain using another routine.
 - `orientation_test`: The routine takes three points and returns true when the signed 16-bit cross product of the vectors from the first point to the second and to the third is less than or equal to zero.
 - `compute_scaled_offset`: The routine calls another routine with a constant argument, then calls another routine with a value derived from an argument field and a global variable, and returns a scaled value from the argument field plus the result from the first call and a constant.
 - `adjust_pointer_for_flag`: The routine calls another routine with a constant argument, then checks a byte at an offset from the returned pointer.
@@ -537,10 +612,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `divide_fixed_point_values`: Performs a 32-bit fixed-point division by normalizing the divisor and adjusting the dividend accordingly.
 - `compute_absolute_value`: Takes a signed integer parameter and returns its absolute value by negating it if it is negative.
 - `clear_flag_and_poll_loop`: The routine clears a global word flag and then repeatedly calls another routine while polling two global short flags.
-- `process_game_state_machine`: The routine updates global state flags and counters, clamps a delta value, and drives a state machine based on a global state variable.
+- `update_game_state_flags`: The routine updates a set of game state flags and counters stored in a global structure, clamps a delta value to a range, and then processes a state machine driven by a global state variable.
 - `copy_string_to_buffer_2`: Copies a null-terminated string from a source pointer to a destination buffer located at a fixed offset from a base pointer.
 - `wait_for_timer_or_flag`: Reads a short from a global variable, clears another global word, and if a third global short is zero it loops while a global short stays within a value derived from the parameter and an initial snapshot and a global word remains zero, repeatedly calling another routine and storing its 16-bit result into the global word.
-- `draw_sprite_with_state_restore`: The routine saves several bytes and words from a global structure, computes sprite position values from its parameters and a global table, draws a sprite using another routine with those coordinates, then restores the saved bytes and words and conditionally calls another routine based on a flag in its second parameter.
+- `restore_screen_state_and_draw_sprite`: The routine saves several bytes and words from a global structure, computes sprite position values from its parameters and a global table, draws a sprite using another routine with those coordinates, then restores the saved bytes and words and conditionally calls another routine based on a flag in its second parameter.
 - `process_game_state_flag`: The routine checks a flag in a global variable and, if set, clears it and updates another global variable with a sum derived from a global table entry and a value returned by another routine.
 - `clear_inventory_slot_2`: The routine clears a byte in a table pointed to by a global variable and updates a related entry using values read from that table.
 - `clear_inventory_slot`: The routine clears a byte in a table pointed to by a global variable and updates a related short value.
@@ -558,7 +633,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `empty_stub_6`: The routine is empty, containing only a return instruction and performing no operations.
 - `set_element_and_return_pair`: Stores the first word of a structure into an element at a specific offset, ensures a second parameter is non-zero, and returns a combined 32-bit value.
 - `invoke_handler_pointer`: Checks if a function pointer stored at a specific offset in a global structure is non-null, and if so, calls the function without returning a value.
-- `accumulate_values_and_check_threshold`: The routine reads a global integer, adds a parameter field to it and two other global fields, then calls another routine if a short global field is less than the updated short field.
+- `accumulate_and_check_threshold`: The routine reads a global variable, adds a field from the argument to two global fields and adds the same field to a short field, then if a short global field is less than another short global field it calls another routine with a fixed offset from a base pointer.
 - `increment_counter_and_store_byte_2`: The routine reads a short counter from a global variable, increments it, and if the counter is below a threshold it recursively calls another routine with an offset argument.
 - `compute_tile_adjacency_matrix`: The routine initializes a two-dimensional array representing tile relationships, setting diagonal entries to zero and off-diagonal entries based on connectivity checks.
 - `compute_pathfinding_costs`: Iterates through a grid to calculate movement costs and predecessors for pathfinding, likely implementing a variant of Dijkstra's or A* algorithm by updating distance tables and tracking parent nodes.
@@ -591,14 +666,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_and_reset_table`: The routine calls another routine with a constant argument, stores the returned value into a global variable and clears a following word in the same global structure.
 - `manage_node_pointer_chain_2`: The routine checks a pointer field in a structure; if null, it allocates or initializes a new node and stores it.
 - `manage_node_pointer_chain`: Checks a pointer field in a structure; if null, it allocates or initializes a new node and stores it.
-- `store_result_and_link_node`: The routine calls another routine, stores its result through a pointer derived from a stack argument, links a node by writing a pointer into a structure and updating a back-reference, then returns the original pointer.
+- `set_return_and_link_node`: The routine calls another routine, stores its result through a pointer derived from a stack argument, links a node by writing a pointer into a structure and updating a back-reference, then returns the original pointer.
 - `update_linked_list_pointers_2`: The routine updates pointers within a linked list structure by swapping values between nodes based on conditional checks.
 - `update_linked_list_pointers`: The routine updates pointers within a linked list structure by swapping values between nodes based on conditional checks.
 - `store_value_and_return_pointer`: The routine stores a register value into a global variable and conditionally writes data to memory locations derived from pointers in registers.
 - `return_pointer_from_table`: The routine stores a value from a register into a global variable and then returns a pointer taken from a table.
 - `dispatch_to_subroutine`: The routine passes parameters and an offset address to another routine multiple times.
 - `initialize_dialogue_system`: The routine initializes the dialogue system by allocating buffers, filling tables, and setting up handler contexts.
-- `initialize_game_state`: The routine clears multiple global memory regions and initializes various byte and word fields with constant values.
+- `clear_game_state`: The routine clears several byte and word fields in a global structure, writes constant values to a number of global words and bytes, and initializes a table of fixed-size entries by writing constant bytes and words into each entry.
 - `copy_state_fields`: The routine copies several word-sized fields from a global variable area to another area using an offset base, calls another routine and stores its word result into the destination area, then returns.
 - `reset_and_accumulate_counters`: The routine clears a global variable, calls another routine ten times with two arguments, copies the accumulated value from the global variable to another global variable and clears it again, then calls another routine ten times with no arguments and another routine ten times with one argument, copies the accumulated value to a third global variable, and finally calls another routine with two arguments.
 - `reset_item_state_fields`: The routine clears multiple byte and word fields in a global structure using an index derived from the parameter.
@@ -607,7 +682,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_animation_sequence`: The routine loops three times calling another routine with incrementing indices, then checks a value returned by another routine.
 - `initialize_animation_frame`: The routine writes several fields into a per-frame entry of a global table, scaling an index by a constant stride, and then recursively invokes another routine with derived parameters.
 - `fill_sprite_attribute_table`: The routine iterates over a fixed number of entries and writes a byte derived from the first argument and a byte from the second argument into two offsets of each entry in a table addressed by a global variable plus an offset.
-- `find_interval_entry`: The routine iterates through a table of interval structures stored in a global variable.
+- `find_entry_in_interval_table`: The routine searches a table of intervals stored in a global structure.
 - `check_routine_result_zero`: The routine calls another routine and returns true if the returned short value is zero, otherwise it returns false.
 - `fill_two_byte_tables_2`: Fills two 256-byte tables pointed to by a global variable with a repeating byte pattern, writing the first sixteen values sequentially and then cycling through a modulo pattern for the remainder.
 - `setup_script_handler_context`: The routine initializes a global structure by writing specific fields and installing a handler pointer to itself.
@@ -621,17 +696,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_string_table_entries_3`: The routine iterates through a table of structures, checking specific byte fields for values one, three, or four.
 - `initialize_game_state_and_inventory`: The routine resets global flags and clears inventory slot data structures.
 - `initialize_level_data_offsets`: Calculates relative offsets for various data chunks (MR, IX, NE, OB, CS, SL) by subtracting a base pointer from their absolute addresses.
-- `initialize_display_palette_offsets`: The routine computes a palette index from a global variable, stores the result in another global variable, and writes four computed offsets into a table.
+- `set_display_palette`: The routine computes a palette index from a global variable, stores the result in another global variable, and writes four computed offsets into a table.
 - `check_character_match_loop`: The routine iterates over a range of indices, comparing a byte from a table at a calculated offset with a byte from another fixed offset.
 - `parse_animation_block_data`: The routine reads a count from a global variable and iterates through a table of structures, calling helper routines to resolve pointers and copy metadata fields such as offsets and flags.
-- `set_inventory_slot_data`: The routine checks two global flags and calls another routine if they are set.
+- `set_inventory_slot`: The routine checks two global flags and calls another routine if they are set.
 - `set_inventory_slot_flags`: The routine checks two global flags and calls another routine if they are set.
-- `format_index_and_lookup_value`: The routine caches an input index and, upon change, formats it as a three-digit decimal string into a buffer.
-- `clear_table_entries`: The routine checks a flag in a global variable.
+- `format_number_and_lookup`: The routine caches an index in a global variable and, when the index changes, looks up a value from a table and writes it to a global variable.
+- `reset_table_entries`: The routine checks a flag in a global variable.
 - `clear_inventory_slots`: The routine checks a global flag and, if set, iterates over a count returned by another routine.
-- `increment_counter_and_dispatch`: The routine increments a short counter stored in a global variable and branches based on whether the value is less than five.
+- `increment_and_dispatch`: The routine increments a counter stored in a global variable and then calls other routines with pointers derived from a base pointer, using the counter to choose between two different sets of calls.
 - `select_dialog_option`: The routine branches based on two global flags to call another routine with varying arguments, then updates a global word with results from subsequent calls, returning whether the final result is not -1.
-- `allocate_and_clear_buffer`: If a pointer argument is zero, the routine obtains a new pointer from another routine and stores it.
+- `initialize_buffer`: The routine checks a pointer argument and, if it is zero, obtains a pointer from another routine, stores it, and optionally calls another routine.
 - `decode_dialogue_blocks`: Iterates over dialogue blocks in a global structure, dispatching each by a four-byte tag to handle decompression or other operations.
 - `process_dialogue_data`: The routine reads a short value from another routine and uses it as a count.
 - `decode_and_dispatch`: The routine decodes a byte field of a structure using a global lookup table and then conditionally calls another routine with the decoded value.
@@ -656,9 +731,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `called_routine_with_two_calls`: The routine contains 119 instructions.
 - `store_stack_pointer_into_global`: The routine stores the address of a 100-byte stack buffer into a global variable and then calls another routine with a value taken from a global variable, writing the returned value back to that same global variable.
 - `update_state_and_parse_stream`: Saves a pointer to a local buffer into a global structure, calls another routine to process data at a specific offset, and updates that offset with the returned value.
-- `process_dialogue_script`: The routine copies a script buffer to the stack, loads dialogue parameters from a table indexed by the argument, and scans for spaces to terminate lines.
+- `parse_dialogue_script_2`: The routine copies a script buffer onto the stack, updates a global script pointer, loads dialogue parameters from a table indexed by the incoming parameter, and then scans the buffer for a space to terminate a line.
 - `decode_script_command_state`: The routine updates global state variables and checks flags to determine a command index.
-- `update_animation_timing_and_palette`: The routine calculates and clamps animation timing values based on global state and table lookups, then copies palette data and triggers conditional sub-routines for further animation processing.
+- `set_animation_frame_data`: The routine copies and clamps animation timing and frame values from a table indexed by a global variable into several global variables, updates palette-related bytes from a table, and conditionally copies additional animation parameters and triggers another routine based on flags in global variables.
 - `set_pointer_and_call`: Stores a calculated address into a global variable at a specific offset.
 - `clear_flags_and_check_byte`: The routine clears two global variables and a word flag, reads a short index from a global variable, and if the index is non-zero and less than 128 it compares a byte from a table indexed by that value with a byte from another global variable, calling another routine on a match and then clearing the index.
 - `clear_flag_and_copy_values`: The routine clears a byte in a global variable, and if a short flag is not -1 it calls another routine with two word arguments from global variables, then clears two word globals and sets the flag to -1.
@@ -667,9 +742,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decode_script_string`: Copies a null-terminated input string into a global buffer, expanding escape sequences and control codes.
 - `parse_script_token_stream_2`: Iterates through a data stream to extract characters and execute commands based on specific opcode values.
 - `parse_script_token_stream`: Iterates through a data stream to extract characters and execute commands based on specific opcode values.
+- `decode_script_buffer`: Processes script tokens from a buffer, writing decoded characters to a global output location while handling special control codes and subroutines.
+- `decode_script_buffer_2`: Processes script tokens from a buffer, writing decoded characters to a global output location while handling special control codes and subroutines.
+- `decode_script_token`: Processes script tokens from a buffer, writing decoded characters to a global output location while handling special control codes and subroutine calls.
 - `evaluate_script_condition`: Evaluates an expression and searches a table for a matching entry based on the result.
 - `decode_script_entry`: Iterates through a table to find a matching entry and then decodes a script string from a specific location.
 - `search_script_table`: Iterates through a table to find an entry matching a specific value and then decodes a script string.
+- `execute_conditional_calls_7`: Loads a word from offset 12 of the stack, calls a routine, and if the returned value in d6 is non-zero, calls another routine and then calls a third routine via a branch to subroutine.
+- `frag_pea_bsr_addq_movem_rts`: Short code fragment that pushes the address of the memory at an offset from a4 onto the stack, then calls another routine, then adds 4 to a7, then restores saved registers from the stack, then returns.
+- `call_with_parameter_3`: Checks if a word from the stack is non-zero, calls another routine with a value from the stack, and if the result is non-zero, calls another routine with the result.
+- `frag_pea_bsr_addq_move_rts`: Short code fragment that pushes the address of the memory at an offset from a4 onto the stack, then calls decode_script_string, then adds 4 to a7, then copies the top of the stack to d7, then returns.
 - `build_32bit_value_from_array_2`: Constructs a 32-bit value by concatenating four bytes taken from an array pointed to by the argument.
 - `update_item_state_flags`: The routine updates item-related flags and tables based on an index, resolving identifiers from global tables.
 - `scan_string_for_match_3`: Iterates through a string in memory, checking for specific character conditions.
@@ -729,7 +811,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_dword_at_pointer_2`: Receives a pointer in a register and returns the 32-bit value stored at that address.
 - `clear_byte_flag`: The routine stores a zero byte into a specific offset within a global variable structure.
 - `increment_counter_and_store_byte_3`: The routine increments a counter byte stored in a global variable and stores an incoming byte into a table indexed by the previous counter value.
-- `copy_offset_table`: The routine checks a count byte in a global variable.
+- `copy_table_entries`: The routine copies a byte from a table of offsets into a destination table.
 - `check_flag_via_tables_2_2_2`: The routine loops through an index, checking bitwise flags in a global table and comparing values against other global byte arrays.
 - `find_valid_tile_entry_3`: The routine iterates through a table of tile structures, checking flags and coordinate bounds.
 - `validate_room_object_flags`: The routine reads a count from a global byte and iterates that many times over a table of structures.
@@ -738,31 +820,40 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_room_object_positions`: The routine calculates new coordinates for objects within a room by iterating through a table and updating fields in a per-room structure.
 - `search_block_for_pattern_2`: The routine iterates through variable-length blocks, comparing a 32-bit parameter against the first four bytes of each block.
 - `search_block_for_string_id_2`: The routine iterates through a variable-length block structure to find an entry matching a specific four-byte identifier.
-- `generate_gradient_bytes`: The routine computes a pointer from another routine, then loops 200 times to calculate a short value based on input parameters, clamps it between 1 and 255, and stores it as a byte at the pointer.
+- `interpolate_byte_values`: Calculates and stores a sequence of clamped byte values into a memory buffer based on a linear interpolation.
 - `compute_actor_screen_coords`: The routine reads a pointer from a global variable, copies bytes from it into global variables, and uses another routine to compute short offsets that are added to other globals.
 - `decode_tilemap_data_2`: Decodes tilemap data and returns the constant value two.
 - `call_expansion_routine`: Calls another routine and returns the constant value two.
+- `frag_jsr_bra`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_jsr_bra_2`: Short code fragment that calls jump_to_decode_rle_tilemap_data_5, then jumps to another point in the code.
+- `frag_jsr_bra_3`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_jsr_moveq_movem_unlk_rts`: Short code fragment that calls another routine, then loads 2 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
 - `decode_tilemap_data_27`: Iterates through a source buffer to decompress tilemap data into a destination buffer.
 - `jump_to_decode_rle_tilemap_data_5`: Jump stub: passes control straight on to decode_rle_tilemap_data_5.
+- `jump_to_decode_bitmask_image_data_4_3`: Jump stub: passes control straight on to decode_bitmask_image_data_4_3.
+- `jump_to_decode_tilemap_layer_data_6`: Jump stub: passes control straight on to decode_tilemap_layer_data_6.
+- `jump_to_decompress_tilemap_layer_data`: Jump stub: passes control straight on to decompress_tilemap_layer_data.
 - `jump_to_decode_tilemap_bitmask_stream_`: Jump stub: passes control straight on to decode_tilemap_bitmask_stream_4.
 - `skip_empty_tile_rows_2`: Computes a memory address based on structure parameters and scans a block of memory for non-zero entries.
-- `load_animation_frame_data`: The routine retrieves a frame descriptor from a table using an index derived from a parameter and a global value, stores the descriptor pointer and several of its bytes into global variables, and updates bounding box minima and maxima in global variables based on the frame’s offset and size fields.
+- `update_animation_frame`: The routine loads a frame descriptor from a table using an index derived from a parameter and a global value, stores the descriptor pointer and several of its bytes into global variables, and updates bounding box minima and maxima in global variables based on the frame’s offset and size fields.
 - `draw_textured_tile_row`: The routine validates and clamps tile coordinate ranges, computes memory offsets using global tables, and iteratively calls helper routines to render a row of textured tiles or update associated data structures.
-- `check_bounds_collision`: The routine compares two rectangle parameters against a set of global bounds.
-- `update_tile_animation_frame`: The routine computes a table offset from a global index, reads short values from a table entry, clamps fields of a parameter structure, updates global accumulators, and iterates calling helper routines while advancing an accumulator by a fixed step.
+- `check_collision_bounds`: The routine compares two rectangles against a set of global bounds.
+- `update_animation_frame_2`: The routine computes a table offset from a global index, reads a pair of short values from a table entry, clamps two short fields of a parameter structure, updates a global short and a global 32-bit accumulator, calls another routine with the computed index and a signed short, and then iterates calling another routine while advancing the accumulator by a fixed step.
 - `write_tile_data_bytes`: The routine validates coordinate parameters and calculates memory offsets using global table indices.
 - `store_tile_byte_from_table`: The routine checks a byte flag in a global table, reads a byte from a memory location indexed by a register, and writes that byte to a destination address derived from a table lookup and a stack value.
 - `store_byte_from_table`: The routine reads a byte from a global table using an index derived from a short value and an integer, then writes that byte to the location pointed to by a pointer.
+- `calculate_and_push_differences`: Sets up the stack frame, saves registers, loads words from offsets 8, 10, 12, and 14 of a5 into d7, d6, d5, and d4, performs several arithmetic operations involving words from a4 and the registers, pushes five words onto the stack, calls another routine, restores registers, and returns.
 - `adjust_tile_coordinates_loop_3`: The routine calculates the absolute differences between two coordinate pairs and determines the maximum distance.
 - `adjust_tile_coordinates_loop_2`: The routine initializes stack variables for coordinate tracking and enters a loop that adjusts X and Y values based on a limit.
 - `adjust_tile_coordinates_loop`: The routine initializes stack variables for coordinate tracking and enters a loop that adjusts X and Y values based on a limit.
 - `adjust_coordinate_loop`: The routine executes a loop that adds values to stack-stored coordinates, compares them against limits, adjusts offsets based on signs, and calls another routine if adjustments occur.
 - `adjust_coordinates_loop`: Executes a loop that adjusts coordinate values stored on the stack based on comparisons and signs.
 - `adjust_coordinates_loop_2`: Executes a nested loop that decrements a stack variable and adjusts coordinate values on the stack.
+- `call_event_handler`: Pushes two values onto the stack, calls another routine, calculates a difference between two words in a4, pushes that difference and zero onto the stack, calls another routine, and returns.
 - `decode_tile_layer_data_2`: Iterates through a global count to decode compressed tile data into a buffer.
 - `fill_memory_block`: Writes a repeated 32-bit value into a memory block pointed to by the first argument, iterating based on a count derived from the second argument.
 - `write_constants_to_globals`: The routine stores two specific 32-bit constant values into consecutive global memory locations.
-- `update_word_fields_parity`: The routine iterates through two word-sized fields in a structure, updating each by doubling its value and adding a parity bit derived from specific bits of the associated byte.
+- `process_two_word_fields`: The routine repeatedly processes two word-sized fields stored in a structure pointed to by an argument register.
 - `compute_fixed_product`: Takes two 32-bit fixed-point values in registers and returns their product as a 32-bit fixed-point value.
 - `process_dialogue_state_2`: The routine updates a global state variable from a table lookup and then iterates over a set of dialogue tables, invoking another routine for each entry under certain byte-flag conditions.
 - `check_and_recurse_flags`: The routine checks a flag table entry for the given object type and, if the entry is set, it reads an index from a table and recursively calls another routine with the high and low parts of that index.
@@ -772,8 +863,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `iterate_table_with_conditional_calls`: The routine walks a short table of sixteen entries and, for each entry, checks a byte in a parallel table.
 - `compare_global_state_values`: The routine calls another routine and then compares a short value from a global variable with a computed value derived from another global short.
 - `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
-- `compute_and_dispatch_state`: The routine reads a short from a global variable, multiplies it by a constant, adds another constant, and stores the result into a different global variable.
-- `initialize_script_offsets`: Checks a condition involving fields of a global structure and, if true, calls another routine repeatedly with many offsets derived from the structure base, effectively initializing or decoding a large script resource.
+- `compute_and_copy_short_values`: The routine reads a short from a global variable, multiplies it by a constant and adds a constant, then stores the result into another global variable.
+- `decode_script_resource`: The routine checks a condition involving two fields of a global structure and, if true, calls another routine repeatedly with many offsets derived from the structure base and a short field, effectively decoding or initializing a large script resource.
 - `invoke_triple_then_param`: Calls another routine three times without arguments, then calls it a fourth time passing the routine's input parameter.
 - `combine_two_word_results_3`: The routine calls another routine twice, takes the first 16-bit result and the second 16-bit result, and returns a 32-bit value formed by placing the second result in the high word and the first in the low word.
 - `dispatch_state_handler`: Reads a 16-bit value from an offset in a global structure and dispatches to another routine based on its value.
@@ -799,10 +890,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_c_string`: The routine copies a null-terminated byte string from a source pointer to a destination pointer, advancing both pointers until the terminating zero byte is written.
 - `process_dialogue_and_update`: Copies a script buffer to the stack and processes dialogue parameters.
 - `initialize_screen_palette_data`: The routine retrieves color values from another routine and stores them into a global buffer.
+- `frag_clr_bsr_move_bra`: Short code fragment that clears the memory at an offset from a4, then calls clear_table_and_draw_sprites, then copies 1 to the memory at an offset from a4, then calls configure_screen_mode_and_palette, then calls initialize_screen_palette_data, then jumps to another point in the code.
+- `update_camera_height`: Updates a camera height value based on screen coordinates and a global counter, clamping the result to zero if it would become negative.
+- `frag_moveq_move_clr_bsr_bra`: Short code fragment that loads 0 into d0, then copies d0 to the memory at an offset from a4, then clears the memory at an offset from a4, then calls initialize_screen_palette_data, then calls another routine, then jumps to another point in the code.
+- `update_dialog_state`: Updates a dialog state counter based on input conditions and resets it to 90 when exceeding 90.
+- `frag_move_clr_bsr_bra`: Short code fragment that copies 90 to the memory at an offset from a4, then clears the memory at an offset from a4, then calls initialize_screen_palette_data, then calls another routine, then jumps to another point in the code.
+- `frag_clr_bsr_move_bra_2`: Short code fragment that clears the memory at an offset from a4, then calls clear_table_and_draw_sprites, then copies 2 to the memory at an offset from a4, then calls configure_screen_mode_and_palette, then calls initialize_screen_palette_data, then jumps to another point in the code.
+- `process_dialogue_sequence_2`: Processes dialogue script data by calculating offsets, copying strings, and updating state flags based on script results.
+- `frag_jsr_move_bsr_addq_bra`: Short code fragment that calls process_dialogue_and_update, then copies the memory at an offset from a4 to the stack, then calls set_state_flag, then adds 4 to a7, then jumps to another point in the code.
+- `frag_move_bsr_addq_jsr_bra`: Short code fragment that copies the memory at an offset from a4 to the stack, then calls initialize_screen_palette_data, then adds 4 to a7, then calls process_dialogue_and_update, then jumps to another point in the code.
+- `process_dialogue_sequence`: Processes dialogue script data by calculating offsets, copying strings, and updating state flags based on script results.
+- `frag_jsr_move_bsr_addq_bra_2`: Short code fragment that calls initialize_screen_palette_data, then copies the memory at an offset from a4 to the stack, then calls process_dialogue_and_update, then calls set_state_flag, then adds 4 to a7, then jumps to another point in the code.
+- `frag_move_bra_3`: Short code fragment that copies 1 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_clr_bsr_bra`: Short code fragment that clears the memory at an offset from a4, then calls clear_table_and_draw_sprites, then calls configure_screen_mode_and_palette, then jumps to another point in the code.
+- `frag_jsr_bra_4`: Short code fragment that calls clear_inventory_slot, then jumps to another point in the code.
+- `update_palette_and_flags`: Reads two bytes from a structure and pushes them as words onto the stack before calling multiple routines.
+- `frag_link_movem_moveq_move_jsr_addq_lea`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then loads 255 into d0, then copies d0 to the stack, then calls format_number_and_lookup, then adds 2 to a7, then loads 1 into d7, then loads the address of the memory at an offset from a4 into a3, then jumps to another point in the code.
+- `initialize_handler`: Prepares handler parameters, checks a global state flag, and either allocates a table entry or performs allocation based on the state before calling a handler function.
+- `update_table_entry`: Allocates a table entry, stores the result in a global variable, and processes a series of handler operations based on comparison results until a counter reaches nine.
+- `update_handler_flags`: Updates a global variable with a value from a table, increments a counter, and loops through a series of operations until the counter reaches nine.
+- `frag_move_moveq_bra`: Short code fragment that copies d7 to the stack, then loads 1 into d7, then jumps to another point in the code.
+- `loop_script_tree_updates`: Increments a counter in a register and recursively calls a dialog tree handler in a loop until the counter reaches ten, then calls a state synchronization routine.
 - `process_data_routine`: The decompiler timed out, so no further operations, registers, text, or library calls can be described from the available information.
-- `clear_table_and_dispatch_draw_calls`: The routine initializes a global table with a constant value and then invokes another routine multiple times using parameters derived from a global structure.
-- `set_atlantis_screen_mode`: The routine selects a screen mode based on a global flag and then sets up a palette and a tile table.
-- `process_dialogue_node`: The routine reads fields from a dialogue tree table entry indexed by a parameter, performs arithmetic on node indices, and updates global state variables.
+- `clear_table_and_draw_sprites`: The routine clears a small table in a global structure to a constant value and then calls another routine multiple times with values taken from fields of that structure, using a flag field to choose between two different sets of calls.
+- `configure_screen_mode_and_palette`: The routine calls several other routines with fixed arguments depending on the value of a global short flag, loops calling a routine with shifted values, and conditionally calls other routines with values read from global variables, then calls another routine.
+- `recurse_dialog_tree`: The routine walks a dialog tree stored in a global table, recursing into child nodes and building arguments from node fields.
 - `find_entry_in_range_table`: The routine searches a table of paired short limits for a first and second value, checking each entry’s first range and a second range stored 30 entries later.
 - `process_dialogue_script_2`: The routine copies a script buffer to the stack, loads dialogue parameters from a table indexed by the argument, and scans for spaces to terminate strings.
 - `adjust_coordinate_differences`: The routine calculates absolute differences between coordinate pairs and determines maximum distances.
@@ -834,7 +946,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `count_table_entries`: The routine iterates through a table of records spaced by a fixed stride, counting entries until it finds one with a zero marker byte.
 - `increment_object_counters_2`: The routine iterates through a table of object structures, setting a high bit and incrementing a counter for entries meeting specific conditions.
 - `increment_object_counters`: Iterates through a table of object structures, setting a high bit and incrementing a counter for entries meeting specific conditions.
-- `increment_bytes_and_clear_flag`: The routine increments six consecutive bytes in a global buffer starting at an offset from a base pointer.
+- `increment_flag_bytes`: The routine increments six consecutive bytes in a global buffer starting at an offset from a base pointer, then if a flag word at another offset from the base pointer is not set to a sentinel value, it clears a bit in a byte and zeroes a following byte in a table indexed by the flag word.
 - `decrement_object_counters_2`: The routine iterates through a table of object structures, decrementing a counter and clearing a high bit when the counter reaches zero.
 - `decrement_object_counters`: Iterates through a table of object structures, decrementing a counter and clearing a high bit when the counter reaches zero.
 - `decrement_six_byte_counter`: The routine decrements six consecutive bytes starting at an address formed from a global variable, an offset, and a constant base.
@@ -855,11 +967,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `search_table_for_id`: Scans a table of structures starting from a global base address, comparing a short field in each entry against a provided parameter.
 - `update_dialogue_entry`: The routine updates a dialogue entry in a table using an index from its parameter.
 - `process_event_entry`: The routine computes an index from a parameter field to address a global table.
-- `loop_call_update_routine`: The routine reads a short value from a global variable and loops that many times, calling another routine each iteration, then calls the same routine once more before returning.
+- `loop_call_other_routine`: The routine reads a short value from a global variable and loops that many times, calling another routine each iteration, then calls the same routine once more before returning.
 - `find_active_entry_in_table`: The routine scans a table of entries indexed by a global counter, checking flags and bounds against a parameter structure.
 - `update_inventory_state_2`: The routine checks a global short against a parameter field.
 - `search_table_for_param_bytes`: Iterates through a list of structures using a global base pointer and a limit counter.
-- `clear_object_status_flags`: The routine clears two flag bytes and a status byte in a per-object structure indexed from a global table, then calls another routine and conditionally calls two other routines based on a status byte, and finally clears the status byte again.
+- `clear_object_flags`: The routine clears two flag bytes and a status byte in a per-object structure indexed from a global table, then calls another routine and conditionally calls two other routines based on a status byte, and finally clears the status byte again.
 - `clear_handler_entry_3`: The routine uses the high and low halves of a parameter as indices into a global table of pointers.
 - `update_character_state_flags`: The routine updates character state data by comparing current values against stored tables and global variables.
 - `update_point_and_flags_2`: The routine retrieves point data from global variables, compares it against existing values in tables and registers, and updates specific by.
@@ -867,12 +979,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_palette_entry`: The routine copies a structure from a stack area and compares its values against global data.
 - `copy_struct_from_stack`: The routine copies a small fixed-size structure from a stack area into a location pointed to by a global variable.
 - `process_inventory_slot`: The routine updates per-slot state flags and synchronizes a byte from a global structure into per-slot storage.
-- `compute_collision_deltas`: Checks input coordinates against a table; if they differ, it calculates signed fixed-point deltas using table multipliers and stores the coordinates and deltas in a global record.
-- `update_actor_position_state`: Computes absolute differences between current and stored position coordinates to determine movement deltas and direction flags.
-- `test_rectangle_intersection`: The routine loads bounds from a global structure, normalizes them by swapping if out of order, and iterates over a fixed set of entries.
+- `update_collision_record`: The routine checks two short values from a table against the inputs and returns zero if they match.
+- `update_actor_position_and_flags`: The routine sets two flag bytes for the actor index, computes a direction byte from the absolute differences of two global position words and stores it, then updates a per-actor byte from another routine and refreshes a flag if the stored byte changes.
+- `test_palette_rectangle_overlap`: The routine loads eight short values from a global structure into stack slots, normalizes two pairs of bounds by swapping them when out of order, and then iterates over a small fixed set of entries.
 - `decode_dialogue_state`: The routine reads a global flag byte for an index and two byte tables, combines them with global variables and the result of another routine, then selects a value from a table using the combined index and returns a packed 32-bit value containing the selected byte and a modified flag word.
 - `set_flag_and_store_param`: The routine stores a byte value into a global variable at an offset derived from a field of the parameter.
-- `update_inventory_state`: Compares input values against a table indexed by a parameter and updates the table entries if they differ.
+- `update_inventory_flags`: The routine compares two short values from a table indexed by a parameter against stored values and updates them if they differ.
 - `get_byte_from_offset_2`: The routine calls another routine to obtain a pointer, adds a fixed offset to it, and returns the byte stored at that computed address.
 - `store_character_byte_2`: The routine checks a flag byte in a global variable and, if clear, obtains a value from another routine and optionally indexes a table returning a byte which is then stored into two global variables.
 - `skip_table_entries_and_find_value_2`: The routine skips a number of entries in a byte table obtained from another routine, then scans the remaining entries for a range that contains a target value, returning an associated byte if found.
@@ -883,16 +995,30 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `write_script_bytes_loop`: The routine checks conditions against global values, then loops calling another routine to fetch bytes and storing them into a table via a pointer until a null byte is encountered, handling special cases for negative values and boundary checks.
 - `write_script_bytes`: The routine writes bytes from a register through a pointer into a table.
 - `dispatch_game_event`: Reads a command byte from a global variable and executes a switch-case routine based on its value.
+- `clamp_and_store_coordinates`: Evaluates two expressions and clamps their values to a maximum of 160 before storing them as words in a global structure, using bit shifts and comparisons to determine final values.
+- `frag_pea_jsr_addq_bra`: Short code fragment that pushes the address of the memory at an offset from a4 onto the stack, then calls process_complex_event, then adds 4 to a7, then jumps to another point in the code.
 - `initialize_animation_sequence_3`: Evaluates expressions to obtain values and uses them to initialize an animation sequence.
 - `process_complex_event_2`: Evaluates multiple expressions, fetches a byte via an adjusted pointer to store in a global variable, and stores a transformed byte from a table.
 - `store_expression_result`: Evaluates an expression and either updates state flags or stores the resulting word into a global memory location.
 - `transform_palette_range`: Evaluates multiple byte values and passes them to a routine that performs a palette transformation.
+- `decode_and_fade_colors`: Processes byte data through multiple testing routines, stores a fetched byte in a global variable, and then calls a color fading routine with parameters from the stack while adjusting the stack pointer.
+- `decode_and_fade_colors_2`: Processes byte data through multiple testing routines, stores a fetched byte in a global variable, and then calls a color fading routine with parameters from the stack while adjusting the stack pointer.
+- `calculate_and_store_value`: Calculates a value using multiplication and division operations, stores the result at a memory location pointed to by a3 register, and then branches to another code location based on a conditional test.
+- `frag_clr_bra`: Short code fragment that clears the memory at a3, then jumps to another point in the code.
+- `process_byte_sequence`: Processes a sequence of bytes by calling helper routines to fetch and test data, storing results in memory locations while managing stack pointers and conditional execution paths.
+- `frag_moveq_move_jsr_addq_bra_6`: Short code fragment that loads 1 into d0, then copies d0 to the stack, then calls process_complex_event, then adds 2 to a7, then jumps to another point in the code.
+- `frag_clr_jsr_addq_bra`: Short code fragment that clears the stack, then calls process_complex_event, then adds 2 to a7, then jumps to another point in the code.
+- `frag_move_jsr_moveq_addq_clr_bra`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls evaluate_expression_byte, then copies d0 to the memory at an offset from a4, then loads 64 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then clears the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_jsr_addq_moveq_bra`: Short code fragment that copies 128 to d0, then copies d0 to the stack, then calls evaluate_expression_byte, then adds 2 to a7, then loads 0 into d4, then copies d0 to the memory at an offset from a7, then jumps to another point in the code.
+- `process_state_flags_loop_2`: Reads bytes from a table, writes them to memory, and calls multiple routines including a sprite renderer and state flag processor in a loop until a null byte is encountered.
+- `process_state_flags_loop`: Processes state flags in a loop by reading bytes from a table, calling a handler routine, incrementing an index, and continuing until the index reaches a specified limit, then clears a flag and updates a global value.
 - `process_complex_event`: Fetches a byte, iterates through a sequence to populate a buffer with bytes from a pointer, calls several routines to manage table entries and object allocation, and performs sprite rendering based on a global state.
 - `process_game_state_flag_2`: The routine checks a global flag; if set, it clears the flag and updates another global variable with a sum derived from a global table.
 - `return_dword_at_pointer_3`: Takes a pointer as an argument and returns the 32-bit value stored at the memory address specified by that pointer.
 - `initialize_animation_sequence_2`: This routine loops three times, calling other routines with incrementing indices to set up a sequence.
 - `allocate_object_entry`: The routine computes an index from the high word of the first argument, checks bounds, calls another routine to obtain a pointer, stores the argument bytes at that pointer, and updates a global table with the result.
 - `loop_until_nonzero_return`: The routine repeatedly calls another routine in a loop until the returned short value is non-zero.
+- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
 - `clear_event_flag_and_report`: The routine calls another routine, reads a short from a global variable, and compares it with another global short.
 - `check_state_and_set_flag`: The routine checks a short value and a byte condition in global variables.
 - `do_nothing_stub_2`: The routine is empty and immediately returns without performing any operations.
@@ -903,8 +1029,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_state_flag`: The routine stores a one value into a specific offset of a global data structure and then calls another routine.
 - `update_animation_frame_index`: The routine updates a global variable that holds an animation frame index.
 - `handle_object_state_flags`: The routine updates a set of flag fields in an object structure based on a code value passed in a parameter block.
-- `process_event_queue`: Loops up to a fixed count, calling a routine to fetch events from a global queue.
-- `fetch_and_translate_message`: Retrieves a message from the system queue and copies its fields into a caller-supplied buffer.
+- `iterate_event_table`: The routine reads a global variable to obtain a pointer to a table and repeatedly calls another routine with that table and a fixed offset.
+- `process_message_and_map_id`: The routine fetches a message structure from a global table, copies selected fields into a caller-supplied buffer and rewrites the message identifier according to a series of range checks and flags, updating a few global timestamps when specific identifiers are seen.
 - `copy_palette_entry`: The routine copies a byte from a table indexed by a field of the parameter into a global variable, stores the high byte of the parameter into another global variable, and then writes ten 16-bit values built from consecutive bytes of the same table entry into a table pointed to by a global variable.
 - `store_byte_pair_to_table`: The routine writes a byte from the first parameter into a global variable table at an offset derived from a field of the first parameter, and writes a byte from the second parameter into the following byte of the same table.
 - `decode_bitmask_data_2_2_2`: Iterates through a loop, manipulating bits in local variables to process data from a source pointer into a destination buffer, clearing bytes and setting bits based on source data.
@@ -924,7 +1050,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_flag_and_branch`: The routine reads a byte from a global variable and compares it with one.
 - `lookup_table_entry_value`: The routine calculates an index from a parameter, checks a byte flag and a table entry, and returns a value derived from the table entry or zero.
 - `set_flag_and_update_short`: The routine writes a constant to a global variable, normalizes a field of the argument to zero when it is -1, stores that field into two global short variables, and conditionally calls another routine when the field is zero.
-- `invoke_callback_pair`: The routine invokes a callback through a function pointer stored in a global variable, then conditionally invokes a second callback based on a flag in a global variable and a field of the parameter, and updates a global flag and a related counter before calling another routine.
+- `update_flag_and_callback`: The routine calls a callback through a function pointer from a global variable, conditionally calls a second callback based on a flag in a global variable and a field of its parameter, updates a global flag and a related counter, and then calls another routine.
 - `sync_state_flags_sequence`: The routine calls a series of helper routines to clear and set state flags, synchronize state values, and update display buffers.
 - `set_word_to_one`: The routine stores the value one into a 16-bit field of a global variable structure.
 - `set_word_to_zero`: The routine stores the value zero into a 16-bit field of a global variable structure.
@@ -939,17 +1065,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `empty_stub_return`: An empty routine that performs no operations and immediately returns to the caller.
 - `return_immediately_6`: The routine is empty and returns control to the caller immediately without performing any operations or modifying data.
 - `draw_tile_pair_a`: The routine computes two tile indices from a byte in a global variable and calls another routine with those indices plus fields from its parameter, passing size and colour mask arguments.
-- `draw_adjacent_tile_pair`: Calculates two memory offsets based on a global byte index and calls a handler to render two adjacent tiles with specific size and color mask parameters.
+- `draw_two_tiles`: The routine computes two tile indices from a byte in a global variable and calls another routine with those indices plus fields from its parameter, passing size and colour mask arguments.
 - `draw_alternate_tile_sprite`: Calculates two distinct memory offsets based on a global index and a base address, then invokes an indirect handler to render a sprite using those calculated positions and dimensions.
 - `toggle_animation_frame`: Calculates two memory offsets based on a global byte value and its bitwise inverse.
 - `execute_blitter_copy_loop_2`: The routine programs the Amiga blitter hardware registers to perform a series of copy operations, iterating through source and destination pointers while adjusting offsets and waiting for completion.
 - `call_indirect_handler_3`: The routine loads a handler address from a global variable table and calls the handler indirectly.
 - `return_immediately_7`: The routine executes a return instruction to exit the current context.
+- `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
 - `store_constant_to_global`: Writes a specific 16-bit constant value into a global variable located at a fixed offset from the A4 base pointer.
 - `fill_two_byte_tables`: Fills two 256-byte tables pointed to by a global variable with a repeating byte pattern, writing the first sixteen values sequentially and then repeating a 32-byte cycle for the remaining entries, then calls another routine twice.
 - `do_nothing_stub_3`: An empty routine that returns immediately without performing any operations or modifying data.
 - `return_immediately_8`: The routine executes a return instruction to exit the current call frame.
-- `initialize_state_table`: The routine sets a flag in a global variable and clears a table of 64 entries by storing a constant value in each entry.
+- `initialize_global_state`: The routine writes a flag to a global variable and then clears a table of 64 entries by storing a constant value in each entry.
 - `call_three_routines`: The routine calls another routine three times with different constant arguments and then returns.
 - `extract_three_byte_nibble_key`: Reads three consecutive bytes from a provided pointer, shifts each right by four bits to keep the high nibble, and packs those three nibbles into a 24-bit value returned to the caller.
 - `check_and_update_state_table`: The routine checks a flag in a global variable and, if set, clears it and iterates over sixty-four entries.
@@ -976,7 +1103,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `parse_tile_collision_data`: Iterates through a data stream to populate global arrays with tile properties, including vertical bounds and collision flags.
 - `process_scale_tables`: Iterates over a set of scale tables, decrementing counters and removing expired entries by shifting data within the tables.
 - `set_two_byte_flags`: The routine stores the value 1 into a byte at a specific offset from a base pointer and stores 0 into the preceding byte.
-- `clear_inventory_slot_data`: The routine clears a flag in a global table for either all inventory slots or a specific one, depending on the input parameter.
+- `reset_inventory_slots`: The routine clears inventory slot flags and then, for each slot, fills a small range of bytes in two tables with the slot index and a zero byte.
 - `find_best_node_index`: Iterates through two ranges of indices to calculate cumulative path costs using absolute differences and stored values.
 - `initialize_tile_palette_data_2`: The routine initializes tile state arrays and checks color threshold flags in a data structure to determine the initialization mode.
 - `lookup_table_entry_value_5`: The routine calculates an index from a parameter, checks a byte flag and a table entry, and returns a value derived from the table entry or calls another routine if the flag is zero.
@@ -987,15 +1114,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `fill_sprite_attribute_table_2`: Iterates a fixed number of times to write specific bytes from two arguments into designated offsets within a series of memory structures.
 - `load_dword_from_pointer`: Takes a memory address as an argument and returns the 32-bit value stored at that location.
 - `render_sprite_loop`: The routine calls another routine with two pointers, then loops a number of times determined by a global short.
-- `loop_render_sprites`: Increments a counter in a loop until it reaches a limit stored in a global variable, calling sprite rendering and string length routines with varying arguments each iteration.
+- `increment_loop_with_calls`: The routine runs a loop that increments a short counter until it reaches a limit stored in a global variable, calling another routine several times with different arguments each iteration.
 - `build_pointer_table_entries`: The routine loops through a range of indices, reading bytes from the current index to compute an offset into a global table.
 - `compute_max_child_sum`: The routine walks a table of linked lists stored via a global variable.
 - `copy_with_offset_or_store`: The routine copies a value from a source pointer into a destination pointer or into a global variable, using an offset computed by another routine.
 - `process_linked_list`: The routine walks a linked list pointed to by the first argument and repeatedly calls other routines to compute offsets and update the list nodes, effectively re-linking and adjusting the pointers in place.
-- `resolve_interval_lookup`: The routine checks a global variable and walks a table of interval pairs using a global count, updating a global pointer and following a linked chain returned by another routine.
-- `allocate_aligned_memory_block`: The routine checks a global pointer to a linked list, aligns an input size to an 8-byte boundary, and iterates through the list nodes.
+- `resolve_intervals_and_lookup`: The routine checks a global variable and walks a table of interval pairs using a global count, updating a global pointer and following a linked chain returned by another routine.
+- `check_linked_list_and_insert`: The routine checks a global linked list through a global variable, aligns the input to an 8-byte boundary, and walks the list calling another routine on each node to obtain a size.
 - `insert_linked_list_node`: The routine calls another routine three times to compute a value, stores the result in the second word of a node, then walks a linked list held in a global variable to find the insertion point before the node and links the node into the list.
-- `sort_dialogue_entries`: The routine builds a table of up to ten dialogue entries by repeatedly calling another routine to obtain pointers and lengths, storing them in a global buffer.
+- `build_and_sort_entry_table`: The routine builds a small table of dialogue entries by repeatedly calling another routine to obtain a length and a pointer, storing up to ten entries in a global table, then sorts the entries by the length field using an insertion sort and accumulates a cumulative value for each entry.
 - `execute_function_pointer_loop`: Repeats a call to a routine specified by a function pointer stored in a global variable, iterating a number of times defined by another global counter.
 - `loop_call_function_pointer`: The routine repeatedly calls another routine through a function pointer stored in a global variable and increments a counter until the counter reaches a limit stored in memory.
 - `calculate_string_length_3`: Advances a pointer through a byte array until a null terminator is found, then returns the total number of bytes traversed.
@@ -1005,7 +1132,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_string_to_offset`: The routine copies a null-terminated string from a source pointer to a destination buffer located at a fixed offset within a global structure, then clears the next two bytes and calls another routine.
 - `clear_two_bytes_in_table`: The routine clears two consecutive bytes in a table pointed to by a global variable, using an index from a register, then calls another routine via a function pointer stored in a global variable.
 - `setup_dialogue_box`: The routine initializes fields in a structure pointed to by an argument register, clamps four short values derived from the stack to fixed ranges, and invokes another routine.
-- `dispatch_table_entry`: The routine checks if a parameter value is within a specific range.
+- `check_range_and_dispatch`: The routine checks a field of its parameter and, if the value is in range, it indexes a global table of function pointers and calls the selected entry.
 - `process_dialogue_entry_loop`: Iterates through dialogue table entries, invoking callback routines and copying strings based on flags and indices.
 - `process_dialogue_table_loop`: Iterates through a dialogue table, invoking callback routines based on flags and indices, and copies strings to a buffer.
 - `process_dialogue_loop_2`: Iterates through a table of values, invoking callback routines based on flags and indices.
@@ -1029,7 +1156,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_condition_and_call`: The routine checks a word value at an offset from a pointer stored in a global variable.
 - `call_set_function`: Library stub: loads its arguments and the exec library base, calls SetFunction and returns its result to the caller.
 - `self_calling_stub`: The routine performs a self call with the same routine as argument twice and then returns.
-- `open_device_and_configure`: The routine calls indirect functions to open a device and a library, storing the results in global pointers.
+- `identify_device_and_open_library`: The routine calls two indirect functions from a global table, stores their return values into fields of a structure pointed to by an argument, and then conditionally writes small constants into two word fields of the same structure before invoking a third indirect function and copying a dword field into another field, returning a flag.
 - `close_device_and_library`: The routine conditionally calls an indirect function if a specific global pointer is non-zero.
 - `check_and_update_state_3`: Reads a value from a global variable, calls a function through a table twice, and stores the result into two fields of a structure pointed to by a register.
 - `update_position_table`: The routine updates two global variables by adding twice a short field from its parameter to existing values.
@@ -1037,10 +1164,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_interrupt_server`: The routine writes a small interrupt server descriptor into memory using a base pointer, then invokes a function through a global variable pointer.
 - `call_rem_int_server`: Library stub: loads its arguments and the exec library base, calls RemIntServer and returns its result to the caller.
 - `check_other_routine_result`: The routine calls another routine and returns true if the returned short equals zero, otherwise false.
-- `check_directory_state`: The routine reads a short flag from a global structure.
+- `check_flag_and_update_state_2`: The routine reads a short flag from a global variable and, if it is -1, calls another routine twice via a function pointer stored in a global table, then calls a second function pointer from the same table.
 - `copy_string_table_entries`: The routine disables multitasking, iterates over a linked list of structures, and copies null-terminated strings from a table into destination buffers for entries matching specific criteria.
-- `validate_save_slot`: The routine calls an indirect function and checks its return value.
-- `check_path_and_open_files`: The routine checks if a path ends with a colon or is relative, attempting to open it via a helper.
+- `check_save_slot_validity`: The routine reads a global variable and calls another routine through a pointer derived from it.
+- `open_files_for_path`: The routine checks whether the supplied path ends with a colon or is a relative path and, if so, attempts to open it via a helper.
+- `empty_c_function_2`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `return_constant_3`: Returns the constant an address in d0 to the caller without any other effect.
+- `return_constant_4`: Returns the constant an address in d0 to the caller without any other effect.
+- `process_and_store_byte`: Compares a word from a structure in a5 against a value, calls another routine, and if certain conditions are met, stores a byte in a structure at a calculated offset.
+- `clear_byte_at_pointer`: Clears a byte at the address held in a pointer and then returns.
+- `return_constant_5`: Returns the constant an address in d0 to the caller without any other effect.
 - `lookup_and_format_index_value`: Checks if an input index has changed, and if so, retrieves a corresponding value from a table.
 - `copy_string_to_buffer_2_2`: The routine copies a null-terminated string from a source pointer to a destination buffer located at a fixed offset from a base pointer.
 - `append_string_to_buffer`: The routine finds the terminating zero byte of the destination buffer pointed to by the first parameter and then copies bytes from the source pointer until the source null terminator is reached.
@@ -1075,7 +1208,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_value_and_call_callback`: The routine copies a 32-bit value from one global location to an offset in a structure pointed to by another global variable.
 - `initialize_screen_palette`: Sets up screen-related globals and palette entries from a table pointer stored in a global structure, then invokes several callbacks from a function table to prepare the display.
 - `copy_memory_from_table`: The routine calls an indirect function, copies a 32-bit value from a global variable to an offset in a structure pointed to by another global variable, and then calls a second indirect function.
-- `set_flags_and_copy_value`: The routine sets a word in a global structure to zero or one based on a field of its parameter, sets another word to one, and copies a long value from one global offset to another.
+- `set_flag_and_copy_value`: The routine stores a flag in a global variable based on a field of its parameter and then writes a constant flag to another global variable.
 - `wait_for_state_change`: The routine loops until a long value at one offset in a global structure differs from a long value at another offset, then returns without modifying memory.
 - `store_word_in_table`: The routine stores a 16-bit value from the argument into a global table indexed by a 16-bit field of the argument, handling indices below a threshold differently from larger indices, and invokes a function pointer if the index is zero.
 - `call_indirect_via_global_table`: The routine loads an address from a global variable, adds a constant offset, and calls the resulting routine through an indirect pointer.
@@ -1084,11 +1217,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compute_palette_indices`: The routine reads short values from a global structure, computes derived short values using arithmetic and overflow checks, writes the results back to fixed offsets, and sets a flag byte by OR-ing in a constant.
 - `update_display_buffer`: The routine updates word fields in a global structure based on an index and a flag, copies values between fields under certain conditions, and fills ten pairs of word entries in a table by combining base offsets, strides, and global offsets.
 - `clamp_byte_and_store`: The routine clamps a byte field of the passed structure to a range between six and twenty and stores the clamped value into a byte at a fixed offset from a global address.
-- `update_scale_table`: The routine updates a scale table in memory and copies scale values into a global variable.
+- `process_scale_table`: The routine updates a scale table in memory and copies scale values into a global variable.
 - `compute_fixed_point_product_2`: Calculates the product of two 32-bit fixed-point values passed in registers.
 - `manage_table_entry_allocation`: The routine scans a table of integers to find an empty slot, then uses a switch statement on a parameter to call another routine and store the result in the found slot.
 - `store_table_entry_from_call_2`: The routine checks if a register value is less than ten, and if so, calls another routine and stores the returned value into a table at an offset calculated from the register value.
-- `store_table_entry_from_call`: The routine stores the result of calling another routine into a table.
+- `store_table_entry_2`: The routine stores the result of calling another routine into a table.
+- `return_zero_or_minus_one`: Sets d0 to zero, or branches to set it to minus one, then restores saved registers and returns that value.
 - `clear_nonzero_flags`: The routine iterates over a block of a global variable and for each non-zero entry it calls another routine via a function pointer stored in a global variable and then clears the entry to zero.
 - `clear_handler_flag`: The routine checks a global variable and a parameter index into a table of handler pointers.
 - `read_word_from_table`: The routine reads a 16-bit value from a table using an index stored in a register.
@@ -1096,7 +1230,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compare_two_calls`: The routine checks a global table entry for the supplied index and returns true if the index is invalid or the entry is zero.
 - `call_indirect_via_table_2`: Loads a function pointer from a global variable table and calls another routine indirectly.
 - `call_indirect_via_table`: The routine loads a function pointer from a global variable table and calls another routine indirectly.
+- `frag_move_movem_rts`: Short code fragment that copies d6 to the memory at an offset from a4, then restores saved registers from the stack, then returns.
 - `decode_state_value`: The routine reads a short from a global variable, decrements it, and returns the result.
+- `frag_move_ext_asl_lea_moveq_movea_jsr_b`: Short code fragment that copies d7 to d0, then sign-extends d0, then shifts d0 left by 2, then loads the address of the memory at an offset from a4 into a0, then copies an indexed entry from a0 to d1, then loads 0 into d2, then copies d2 to d3, then copies the memory at an offset from a4 to a6, then calls another routine, then jumps to another point in the code.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `read_input_from_dos`: The routine calls the Amiga DOS library to read data and uses a helper to look up values in a table based on an index and flag.
 - `write_output_to_dos`: The routine calls the Amiga DOS library to write data and uses a helper to look up values in a table based on an index and flag.
 - `check_and_extract_high_byte`: The routine checks a flag in a global variable and, if clear, calls another routine via a function pointer stored in a global table.
@@ -1110,11 +1247,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `combine_two_shorts_into_word`: Calls another routine twice, takes the two short results and packs them into a single word by placing the first result in the high byte and the second result in the low byte, then returns that combined value.
 - `combine_two_word_results_2`: The routine calls another routine twice, stores the two 16-bit results, and returns a 32-bit value formed by placing the first result in the high word and the second result in the low word.
 - `check_state_and_call_handler`: The routine reads a 16-bit value from an offset in a global structure and dispatches to another routine based on its value.
+- `frag_moveq_move_bsr_lea_bra`: Short code fragment that loads 0 into d0, then copies d7 to d0, then copies d0 to the stack, then copies a3 to the stack, then copies the memory at an offset from a4 to the stack, then calls read_input_from_dos, then loads the address of the memory at an offset from a7 into a7, then jumps to another point in the code.
+- `frag_moveq_move_bsr_lea_movem_rts`: Short code fragment that loads 0 into d0, then copies d7 to d0, then copies d0 to the stack, then copies a3 to the stack, then copies the memory at an offset from a4 to the stack, then calls write_output_to_dos, then loads the address of the memory at an offset from a7 into a7, then loads 0 into d0, then restores saved registers from the stack, then returns.
 - `normalize_fixed_point_divide_3`: The routine performs a 32-bit division using a normalized fixed-point method, handling sign checks and bit shifting to compute the quotient.
 - `return_base_offset_value`: The routine adds a fixed constant to a base pointer value and returns the resulting sum.
 - `call_optional_callback_4`: The routine calls another routine and then checks a global variable that holds a pointer to code.
 - `clear_matching_table_bytes_2`: Iterates through ten entries in a table, comparing each byte to a specific value.
-- `clear_matching_table_bytes`: The routine iterates through ten entries in a table, comparing each byte to a specific value.
+- `clear_matching_bytes_in_table`: The routine iterates ten entries in a table pointed to by a pointer and clears each byte that matches a given value.
 - `invoke_callback_and_recurse`: Checks a global variable for a non-zero function pointer and calls the pointed-to routine if present, then calls another routine and recurses into itself.
 - `call_optional_callback`: Checks if a function pointer stored in a global variable is non-zero.
 - `empty_stub_4`: The routine is empty and returns immediately without performing any operations or accessing memory.
@@ -1131,34 +1270,38 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_flag_and_dispatch`: Clears a word-sized global variable and then calls another routine.
 - `call_optional_callback_3`: The routine checks if a function pointer stored at a specific offset in a global data structure is non-null.
 - `invoke_conditional_handler`: This routine verifies whether a function pointer located in a global variable is non-zero.
-- `call_handler_return_result`: The routine reads a function pointer from a global variable and checks if it is non-zero.
-- `execute_optional_function`: This routine retrieves a function pointer from a global variable and determines if it is non-null.
+- `call_optional_handler`: The routine reads a function pointer from a global variable and, if the pointer is non-zero, calls the referenced routine and returns its result.
+- `call_optional_handler_2`: The routine reads a function pointer from a global variable and, if it is non-null, calls the pointed-to routine and returns its result; otherwise it returns zero.
 - `search_table_match_value`: The routine iterates through a table using an index, comparing values retrieved from helper routines against a target.
 - `check_item_flag_2`: Checks a global table indexed by a small index field of the parameter structure.
 - `set_active_object_state_2`: The routine checks a flag in a per-object table and, if set, copies several fields from that entry into global state variables, optionally calling other routines to update state, and finally sets the flag to one.
 - `set_object_state_flag`: The routine calls another routine twice to update object state and then stores the value one into a byte located at a specific offset from a base address in a register.
 - `copy_byte_from_offset`: The routine copies a single byte from one memory location to another adjacent location within a global data structure.
+- `toggle_byte_flag_field`: Reads the byte at offset 6894 of the structure in a4, exclusive-ORs it with 1 and stores the result into the byte at offset 6895 of the same structure, then returns.
 - `set_active_object_state`: The routine checks a flag in a per-object table and, if set, copies several fields from that entry into global state variables, optionally adjusting a counter and invoking another routine.
 - `update_animation_frame_bounds`: Checks a global variable and, if it is below a threshold, updates two global 16-bit values that bound a range, clamps the upper bound to a maximum.
 - `update_pathfinding_costs_2`: The routine updates two pairs of per-entry minimum cost tables using sums of two short fields from a global structure, selecting the table set based on a mode flag and a bit flag.
 - `decode_tile_pattern_data`: The routine iterates through a buffer, using a global variable as a bitstream source to determine values for an output array.
 - `decode_bitstream_to_buffer`: The routine decodes a packed bitstream from a global variable into a destination buffer using a bit mask and a byte offset, updating the mask and offset as it consumes bits.
 - `decode_bitstream_to_buffer_2`: The routine decodes a bitstream from a table using a bit buffer and writes bytes into a destination buffer.
-- `decode_tilemap_bitstream`: Decodes a bit-packed stream from a global source into a destination buffer, using a lookup table to resolve tile indices and handling run-length encoding for repeated values.
-- `decode_bitmask_table`: The routine iterates through a source table using a bitmask to determine which entries to process.
+- `decode_bitstream_to_buffer_4`: The routine decodes a bit-packed stream from a global variable into a destination buffer pointed to by another global variable.
+- `copy_bytes_with_bitmask`: The routine copies bytes from a table addressed by a handler pointer into a destination buffer using a bitmask-driven loop.
 - `decode_tile_block`: Copies eight bytes at a time from a source table into a destination buffer using an index derived from the source bytes.
-- `decode_huffman_bitstream`: Decodes a compressed bitstream from a global source buffer into a destination buffer using a variable-length code table.
+- `decode_bitstream_to_buffer_5`: The routine decodes a packed bitstream stored in a global variable into a destination buffer, using a global variable as a control byte and a table selected by a global variable.
 - `decode_huffman_bitstream_2`: Decodes a compressed bitstream from a global source buffer into a destination buffer using a variable-length code table.
 - `decode_tile_command_stream`: Parses a byte stream to extract tile indices and counts, copying data into a buffer with a fixed stride, then dispatches to a function pointer based on the decoded command.
+- `fill_screen_buffer`: Writes a byte value from a register to memory locations spaced 320 bytes apart, covering a total of 144 writes to sequential addresses starting at a pointer.
 - `decode_and_dispatch_tile_data`: Parses a byte stream to extract tile indices and counts, copying data into a buffer with a fixed stride, then dispatches to a function pointer table based on the decoded tile type.
 - `decode_tile_pattern_data_2`: Iterates through a buffer using a global variable as a bitstream source to determine values for an output array.
 - `empty_routine_2`: This routine is empty and performs no operations before returning.
-- `copy_structured_fields`: Copies a fixed sequence of 32-bit word pairs from a source structure to a destination structure.
+- `calculate_jump_target`: Saves registers, loads two pointers from global variables, calculates a value based on a global variable and a constant, and jumps to a calculated address.
+- `copy_struct_fields`: The routine copies a fixed sequence of 32-bit fields from a source structure pointed to by a register to a destination structure pointed to by another register, advancing both pointers by a stride derived from a word-sized offset in a register plus eight bytes for each pair of fields.
 - `copy_structs_by_mask`: The routine copies 80-byte structures from a source table to a destination table, controlled by a 40-byte mask table.
 - `clear_table_entries_2`: The routine clears a table pointed to by a global variable by repeatedly writing zeros to two consecutive 32-bit entries.
 - `clear_sprite_attribute_bytes`: The routine iterates over entries defined by a global variable count, reading a byte from a mask table.
 - `copy_bytes_with_stride`: The routine copies bytes from a source pointer to a destination pointer, advancing the destination by a fixed stride of 40 bytes for each byte copied.
 - `dispatch_handler_via_jumptable_3`: The routine checks bit flags in its parameters to determine which jumptable to use.
+- `copy_bytes`: Copies 128 bytes from the source address in a0 to the destination address in a1, incrementing both pointers after each byte copy.
 - `dispatch_handler_via_jumptable_2`: Checks a global variable for zero and returns if empty; otherwise, performs an indirect jump to a routine address retrieved from a jumptable.
 - `dispatch_handler_via_jumptable`: Checks a register value for zero and returns if empty; otherwise, performs an indirect jump to a routine address retrieved from a jumptable.
 - `copy_memory_block_and_jump`: Copies a large block of data from a source address to a destination address using a series of longword transfers, then performs an indirect jump to a location specified by a value within the copied data.
@@ -1373,10 +1516,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_stack_value_22`: Returns the value located at the top of the stack without performing any other operations or memory accesses.
 - `update_scale_and_counter`: The routine calls a helper routine, adds a global variable to a table entry and stores the result back, increments a global counter, and calls the helper routine twice before returning.
 - `recursive_call_stub`: The routine consists of a single call to another routine and then returns.
-- `empty_stub_routine`: The routine is empty and contains no instructions.
+- `call_self_and_return`: The routine calls another routine and then returns.
 - `select_scale_table_entry`: Increments a global counter and checks if it is a multiple of eight.
 - `update_scale_tables`: Iterates over a set of scale tables, decrementing counters and removing expired entries by shifting data within the tables.
-- `find_best_table_match`: Iterates through a data table and a null-terminated string to calculate a score based on absolute differences between record bytes and input parameters.
+- `find_minimum_weighted_sum`: Iterates through two structured data tables to calculate the sum of three weighted values retrieved from a global lookup table.
 - `fill_memory_with_value`: The routine writes a repeated 32-bit value into a memory block pointed to by the first argument.
 - `copy_bytes_from_source`: The routine copies a number of bytes from a source pointer to a destination pointer.
 - `copy_struct_array_then_tail_bytes`: The routine copies a block of structures from a source pointer to a destination pointer and then copies a trailing byte tail.
@@ -1385,25 +1528,27 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `build_32bit_value_from_array`: The routine constructs a 32-bit value by concatenating four bytes taken from an array pointed to by the argument.
 - `return_dword_at_pointer`: The routine receives a pointer in a register and returns the 32-bit value stored at that address.
 - `return_word_at_pointer`: The routine receives a pointer to a 16-bit value and returns the contents of that memory location unchanged.
+- `reorder_bytes`: Reorders four bytes within a structure by reading them into registers and writing them back to different offsets.
 - `tiny_ori_ori`: Small routine of 2 instructions that merges 0 into d0, then merges 0 into d0.
-- `extract_bytes_to_globals`: The routine extracts bytes from a 32-bit parameter and stores them into a global variable and two RAM locations, then calls another routine with the high word of the parameter and returns the address of the global variable.
+- `extract_word_from_word`: The routine extracts bytes from a 32-bit parameter and stores them into a global variable and two RAM locations, then calls another routine with the high word of the parameter and returns the address of the global variable.
 - `return_parameter_unchanged`: The routine returns the 32-bit value passed in its first parameter without modification.
 - `swap_bytes_in_words`: The routine takes a 32-bit value and swaps the bytes within the low 16-bit word and within the high 16-bit word, returning the transformed 32-bit value.
-- `search_block_for_pattern`: The routine iterates through variable-length blocks, comparing a 32-bit parameter against the first four bytes of each block.
+- `frag_move_rts_2`: Short code fragment that copies the memory at an offset from a7 to d0, then returns.
+- `frag_move_ror_rts`: Short code fragment that copies the memory at an offset from a7 to d0, then rotates d0 right by 8, then returns.
+- `find_string_in_block`: The routine searches a series of variable-length blocks for a 4-byte pattern, updating three global variables with the current block pointer and its bounds.
 - `search_linked_list_entry`: The routine iterates through a linked list structure, comparing a 32-bit key against entries.
 - `search_string_table_entry`: Iterates through a linked list of string structures to find an entry matching a specific four-byte identifier.
 - `search_node_by_id`: Traverses a linked list of nodes starting from a global pointer or a provided address, comparing a 32-bit identifier in each node against a target value.
-- `search_block_for_string_id`: Iterates through a variable-length block structure to find an entry matching a specific four-byte identifier.
+- `find_string_in_block_2`: The routine searches a series of variable-length blocks for a 4-byte pattern, updating three global variables with the current block pointer and its bounds.
 - `skip_empty_tile_rows`: The routine computes a width from two structures and a base pointer, then scans a block of memory for empty entries.
-- `execute_blitter_copy_loop`: Programs the Amiga blitter hardware registers to perform a series of copy operations.
+- `set_blitter_copy_parameters`: The routine writes fixed values to Amiga custom chip registers for blitter control and mask, then for each pair of shorts from two tables it computes a size from their difference, programs source and destination pointer registers with an offset derived from the first short and the two integer parameters, sets blitter size, triggers the blitter by writing DMACON to enable DMA, and repeats a fixed number of times.
 - `update_structure_and_wait`: The routine writes calculated values into specific offsets of a structure pointed to by a register.
 - `wait_for_flag_bit`: Polls a byte at an offset from a pointer in register A0 until a specific bit is set.
 - `propagate_table_entries_2`: The routine calls another routine three times with arguments derived from an uninitialized register value and the routine's parameters.
 - `decode_atlantis_tile_data`: Decodes a compressed data stream into a tile buffer by reading bitmasks and source pointers from a global variable.
-- `decode_tile_layer_data`: Iterates through a global count to decode compressed tile data into a buffer.
-- `dispatch_indexed_handler`: The routine checks a global flag and uses an index from the first argument to look up a function pointer in a global table.
+- `decode_and_write_bytes_2`: The routine uses a global variable as a loop count and as a base pointer, and for each iteration it updates a global pointer table entry and writes a byte derived from a table lookup into memory addressed by the pointer.
+- `dispatch_by_index`: The routine extracts an index from the first argument and uses it to look up a function pointer in a table of globals.
 - `call_table_entry_logic_2`: The routine verifies a global flag and uses an index to select a function pointer from a global table.
-- `call_table_entry_logic`: The routine checks an index against bounds and verifies a global table entry is non-zero.
 - `initialize_script_handler`: The routine initializes a handler structure by setting fields and global flags, then iterates through a table of function pointers to execute initialization callbacks.
 - `aggregate_callback_flags_2`: Iterates over a table of pointers, calling a callback stored at an offset from each entry and accumulating the returned flags with a bitwise OR operation.
 - `aggregate_callback_flags`: The routine iterates over a table of pointers, calling a callback stored at an offset from each entry and accumulating the returned flags with a bitwise OR. It then calls two other routines, ORs their results with the accumulated flags, clears a global variable, and returns the final OR result.
@@ -1434,31 +1579,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_handler_at_offset_28`: The routine calls another routine to obtain a pointer, checks if the pointer and a function pointer at offset 40 are non-zero, and if so, calls the function at that offset.
 - `return_constant_minus_one`: Returns the value a fixed address.
 - `execute_function_list`: The routine iterates through a list of function pointers, calling each one until a null pointer is encountered.
-- `call_function_table_loop`: The routine iterates through a table of function pointers, calling each one until a null pointer is encountered.
 - `find_valid_table_entry_3`: The routine scans a table of integers, incrementing a pointer and checking against a limit.
 - `find_valid_table_entry`: The routine scans a table of integers, calling another routine to validate each entry.
 - `find_valid_table_entry_2`: The routine scans a table of integers, incrementing a pointer and checking against a limit.
 - `read_structure_fields`: The routine reads a 32-bit value from offset 8 and a 16-bit value from offset 12 of the structure pointed to by its argument.
 - `tiny_moveq_rts`: Small routine of 2 instructions that loads 0 into d0, then returns.
 - `parse_character_sequence_2`: The routine parses a data stream by comparing characters against a reference table and tracking state variables.
-- `parse_character_sequence_loop`: The routine parses a data stream by comparing characters against a reference table and tracking state variables.
-- `parse_nested_data_structure`: Iterates through a data structure, comparing characters against a reference table and updating internal state variables.
-- `parse_data_structure`: The routine iterates through a data structure, comparing characters and updating internal state variables.
-- `parse_character_sequence`: The routine parses a data stream by comparing characters against a reference table and tracking state variables.
-- `fill_pattern_and_clear_buffer`: The routine fills a 128-byte region of a global variable with a repeating byte pattern derived from loop indices.
+- `fill_pattern_table_and_clear_buffer`: The routine fills a 128-byte region of a global variable with a repeating byte pattern derived from the index, then clears a larger region starting at the same global variable up to a fixed address.
 - `return_zero_stub`: The routine is empty and simply returns zero without performing any other operations.
-- `fetch_dword_from_pointer`: The routine receives a pointer to a 32-bit value and returns the value stored at that address.
+- `return_pointer_value`: The routine receives a pointer to a 32-bit value and returns the value stored at that address.
 - `fetch_word_from_pointer`: The routine receives a pointer to a 16-bit value and returns the value found at that address.
 - `clamp_short_values`: The routine compares two short values and replaces the second with the first if the first is smaller, then returns the modified value.
-- `clamp_short_to_minimum`: The routine compares two short values in registers and replaces the second with the first if the first is smaller.
 - `adjust_loop_counter_2`: Initializes a counter and repeatedly adds a constant until it exceeds a limit, then subtracts the constant until it falls below the limit.
-- `adjust_loop_counter`: The routine initializes a counter and repeatedly adds a constant until it exceeds a limit, then subtracts the constant until it falls below the limit, returning the final value.
-- `decrement_until_condition`: The routine initializes two short values from registers and repeatedly subtracts a constant from one of them while comparing it to the other.
 - `copy_byte_block_2`: The routine copies bytes from a source pointer to a destination pointer, decrementing a word counter until it reaches zero.
 - `copy_bytes_loop_2`: The routine copies bytes from one memory area to another using two pointers and a word counter.
 - `copy_bytes_word_loop`: Copies a specified number of bytes from a source address to a destination address.
 - `copy_bytes_loop_3`: Copies bytes from a source pointer to a destination pointer, decrementing a word counter until it reaches zero.
-- `check_sequence_and_reset`: The routine repeatedly calls another routine, checking its short result for zero, and on the first non-zero result it returns a failure code.
+- `check_and_reset_flags`: The routine repeatedly calls another routine, checking its short result for zero, and on the first non-zero result it returns a failure code.
 - `set_flags_and_or_results`: The routine sets two global variables to one and then calls another routine eight times, collecting each return value.
 - `set_flag_to_one`: The routine sets a specific byte within a global data structure to the value 1.
 - `clear_flag_to_zero`: The routine sets a specific byte within a global data structure to the value 0.
@@ -1502,23 +1639,28 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_flag_and_dispatch_3`: The routine receives a pointer to a structure, calls another routine four times with the pointer and with a field from the structure, then clears a byte at an offset within the structure.
 - `set_byte_and_propagate`: The routine stores a byte from the second argument into a byte field of the structure pointed to by the first argument and then calls another routine with a pointer taken from the structure and the same byte.
 - `scale_and_store_byte_value`: Checks if a byte parameter is less than 128; if so, stores it in a structure, calculates a scaled value using a helper routine, stores the result, and calls another routine with the scaled value.
-- `store_and_scale_byte_value`: The routine stores a byte into a structure, calculates a scaled value using that byte and a result from another routine, stores the scaled value, and calls another routine with a pointer and the scaled value.
 - `set_flag_and_propagate`: The routine stores a byte from the second argument into a byte field of the structure pointed to by the first argument, then calls another routine with a pointer taken from the structure and the same byte value.
 - `validate_and_store_byte`: The routine validates a byte parameter against a range and a sub-field limit, then stores the value or a transformed value into a structure field at a fixed offset before calling another routine.
-- `store_byte_conditionally_2`: The routine checks a global byte flag; if it is less than two, it stores a byte into a structure field at a fixed offset, potentially after calling another routine.
-- `store_byte_conditionally`: The routine checks a global byte flag.
-- `store_byte_and_call`: The routine stores a byte from a register into a byte field at a fixed offset from a pointer in a register.
 - `store_byte_and_forward`: The routine stores a byte from a parameter into a byte field of a structure pointed to by the first argument.
 - `iterate_and_update_animation_table`: Iterates eight times over a table of structures with a fixed stride.
 - `update_animation_frames`: The routine iterates eight times over a table of structures.
 - `query_structure_field`: The routine switches on a byte parameter to read a specific byte field from a structure pointer, or calls other routines with structure fields as arguments, returning the result or -1.
+- `frag_moveq_move_bra`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_moveq_move_bra_2`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_moveq_bra_2`: Short code fragment that copies the memory at an offset from a3 to d0, then loads 0 into d1, then copies d0 to d1, then copies d1 to d0, then jumps to another point in the code.
+- `frag_move_moveq_bra_3`: Short code fragment that copies the memory at an offset from a3 to d0, then loads 0 into d1, then copies d0 to d1, then copies d1 to d0, then jumps to another point in the code.
+- `frag_move_moveq_bra_4`: Short code fragment that copies the memory at an offset from a3 to d0, then loads 0 into d1, then copies d0 to d1, then copies d1 to d0, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_bra_7`: Short code fragment that loads 0 into d0, then copies d7 to d0, then copies d0 to the stack, then copies the memory at a3 to the stack, then calls fetch_field_by_index, then adds 6 to a7, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_bra_8`: Short code fragment that loads 0 into d0, then copies d7 to d0, then loads 0 into d1, then copies d6 to d1, then copies d1 to the stack, then copies d0 to the stack, then copies the memory at an offset from a3 to the stack, then calls lookup_node_field_value_2, then adds 8 to a7, then jumps to another point in the code.
+- `frag_moveq_move_jsr_addq_bra_9`: Short code fragment that loads 0 into d0, then copies d7 to d0, then loads 0 into d1, then copies d6 to d1, then copies d1 to the stack, then copies d0 to the stack, then copies the memory at an offset from a3 to the stack, then calls return_minus_one_2, then adds 8 to a7, then jumps to another point in the code.
 - `return_minus_one_2`: The routine returns a constant value of a fixed address, which represents -1 in signed arithmetic.
 - `search_table_for_entry_2_2`: The routine iterates through a table of structures by incrementing a pointer and a counter, checking specific byte and word fields against a parameter value.
 - `search_table_for_entry`: Iterates through a table of structures by incrementing a pointer and a counter, checking specific byte and word fields against register values.
 - `search_table_for_entry_2`: The routine iterates through a table of structures by incrementing a pointer and a counter, checking specific byte and word fields against register values.
 - `tiny_moveq_rts_2`: Small routine of 2 instructions that loads 255 into d0, then returns.
 - `return_constant_negative_one`: The routine returns the value a fixed address without performing any other operations or accessing memory.
-- `clear_table_and_reset_globals`: The routine iterates through a table of eight entries, writing zero to a specific offset in each entry, and then resets two global variables to zero.
+- `return_constant_6`: Returns the constant an address in d0 to the caller without any other effect.
+- `clear_table_entries`: The routine iterates over eight entries of a table, writing zero to the same offset in each entry, then writes a constant to a global variable and clears another global variable before returning.
 - `set_global_to_hundred`: The routine assigns the value 100 to a global variable and returns.
 - `compute_table_entry_pointer`: The routine calculates a pointer into a global table by multiplying the low word of the parameter by a constant stride and adding it to the base address.
 - `initialize_track_structure`: The routine initializes fields in a structure pointed to by the first argument, including setting counters and flags.
@@ -1526,16 +1668,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `increment_counter_and_loop`: The routine increments a short counter at an offset from a base pointer, then decrements another short offset from the same base repeatedly until the second short reaches a threshold.
 - `clear_byte_and_set_flag`: The routine stores a zero byte at an offset from a passed pointer and sets a global variable to one.
 - `process_track_loop_iteration_2`: The routine processes a structure by calling another routine to update counters, then iterates through a linked list of nodes.
-- `process_track_loop_2`: Iterates through a structure, updating counters and calling other routines based on conditions involving fields within the structure.
-- `process_track_loop`: The routine iterates through a structure, updating counters and calling other routines based on conditions involving fields within the structure.
-- `process_track_loop_iteration`: The routine processes a structure by calling another routine to update counters, then iterates through a linked list of nodes.
 - `parse_and_update_stream`: Checks a character field and calls parsing routines to update state variables, then loops to process stream data while updating global counters and structure fields.
-- `parse_track_data_2`: The routine parses a data stream by comparing characters against a reference table and tracking state variables, then loops while a global variable is non-zero, calling a helper to parse a stream and accumulating a count.
-- `parse_track_data`: The routine parses a data stream by comparing characters against a reference table and tracking state variables, then loops while a global variable is non-zero, calling a helper to parse a stream and accumulating a count.
-- `process_stream_loop`: The routine increments a global counter, calculates limits using helper routines, and loops while a condition holds, calling helpers and updating structure fields until a limit is reached or an error occurs.
-- `decode_stream_loop`: The routine loops while a global variable is non-zero, calling a helper to parse a stream and accumulating a count.
-- `parse_stream_and_update_state`: The routine processes a byte stream by calling another routine to parse values, accumulating a count, and updating global variables and structure fields based on the parsed results and a threshold comparison.
-- `parse_stream_loop`: The routine loops while a global variable is non-zero, calling a helper to parse a stream and accumulating a count.
 - `allocate_and_setup_track`: Checks a flag in the input structure and calls helper routines to initialize track data.
 - `initialize_track_structure_5`: The routine initializes a structure by calling another routine to set up data, then updates several fields within the structure including offsets and counters, while referencing the text 'MTrk'.
 - `initialize_track_structure_4`: Increments a global counter, initializes a structure with data from a linked list and fixed-point calculations, and updates fields within the structure based on loop conditions.
@@ -1544,55 +1677,66 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_byte_and_shifted_word`: Stores a byte from the second argument into an offset within the structure pointed to by the first argument, calls another routine, and stores the high part of its returned word into another offset within the same structure.
 - `store_two_pointers_and_call`: Writes a value to a field in a structure pointed to by the first argument, calls another routine and stores its return value into a second field of the same structure, then calls another routine with the first argument truncated to a short.
 - `validate_and_store_state`: Checks if a word value incremented by one is less than another word value; if so, it stores several fields from the arguments into consecutive offsets of a target structure and returns zero.
-- `store_state_into_structure`: The routine stores several register values and a copied word from another structure into consecutive fields of a target structure, setting a flag if it was zero.
 - `clear_word_at_offset`: The routine writes zero to a 16-bit word located at a fixed offset from a pointer passed in a register.
 - `fetch_field_by_index`: Selects a value from a structure based on an index provided in the second argument, retrieving bytes or words from specific offsets.
+- `modify_memory_and_branch`: Sets bits 3 and 4 of a byte at a0, increments a6 and sets a byte at offset 54 of a2 to 36, sets the carry and overflow bits in the status register, and branches to another routine.
+- `frag_move_bra_4`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_bra_5`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_bra_6`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_bra_7`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_bra_8`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_bra_9`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_bra_10`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_bra_11`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
 - `return_constant_minus_one_2`: Returns the value -1 (a fixed address) to the caller.
 - `decode_variable_length_integer`: The routine reads a variable-length integer from a byte stream using a base-128 continuation format, advances the stream pointer, and returns the decoded value.
 - `compute_absolute_difference`: Calculates the absolute difference between two unsigned integer arguments by subtracting the smaller from the larger.
-- `subtract_two_registers`: The routine returns the difference between two register values without accessing memory or calling other routines.
 - `compute_table_offset`: The routine calculates a pointer by multiplying the low 16 bits of the argument by a constant stride and adding it to the base address of a global variable.
 - `clear_buffer_regions`: Zeros out specific byte locations in a buffer pointed to by the argument, including the first two bytes and four sets of bytes at fixed offsets, iterating sixteen times to clear each set.
-- `clear_pointer_buffers`: The routine iterates sixteen times, writing zero to two byte locations pointed to by auxiliary pointers and to two byte locations dereferenced from pointers stored in a structure.
+- `clear_two_pointer_buffers`: The routine repeatedly clears two byte pointers stored in a structure and advances them.
 - `write_byte_to_buffer_region`: Uses a switch statement on a command byte to determine where to write a byte value in a buffer.
+- `frag_move_bra_12`: Short code fragment that copies d6 to the memory at a3, then jumps to another point in the code.
+- `frag_move_bra_13`: Short code fragment that copies d6 to the memory at an offset from a3, then jumps to another point in the code.
+- `frag_moveq_cmp_bcc_move_bra`: Short code fragment that loads 16 into d0, then compares d5 with d0, then branches if the carry flag is clear, then loads 0 into d1, then copies d5 to d1, then copies d6 to an indexed entry from a3, then jumps to another point in the code.
+- `frag_cmp_bne_moveq_bra`: Short code fragment that compares d5 with d0, then branches if the last result was not zero, then loads 0 into d4, then jumps to another point in the code.
+- `frag_move_addq_moveq_cmp_blt_bra`: Short code fragment that copies d6 to an indexed entry from a3, then adds 1 to d4, then loads 16 into d0, then compares d4 with d0, then branches if the comparison was less, then jumps to another point in the code.
+- `frag_moveq_cmp_bcc_move_bra_2`: Short code fragment that loads 16 into d0, then compares d5 with d0, then branches if the carry flag is clear, then loads 0 into d1, then copies d5 to d1, then copies d6 to an indexed entry from a3, then jumps to another point in the code.
+- `frag_cmp_bne_moveq_bra_2`: Short code fragment that compares d5 with d0, then branches if the last result was not zero, then loads 0 into d4, then jumps to another point in the code.
+- `frag_move_addq_moveq_cmp_blt_bra_2`: Short code fragment that copies d6 to an indexed entry from a3, then adds 1 to d4, then loads 16 into d0, then compares d4 with d0, then branches if the comparison was less, then jumps to another point in the code.
+- `frag_moveq_cmp_bcc_move_bra_3`: Short code fragment that loads 16 into d0, then compares d5 with d0, then branches if the carry flag is clear, then loads 0 into d1, then copies d5 to d1, then copies d6 to an indexed entry from a3, then jumps to another point in the code.
+- `frag_cmp_bne_moveq_bra_3`: Short code fragment that compares d5 with d0, then branches if the last result was not zero, then loads 0 into d4, then jumps to another point in the code.
+- `frag_move_addq_moveq_cmp_blt_bra_3`: Short code fragment that copies d6 to an indexed entry from a3, then adds 1 to d4, then loads 16 into d0, then compares d4 with d0, then branches if the comparison was less, then jumps to another point in the code.
+- `frag_moveq_cmp_bcc_move_bra_4`: Short code fragment that loads 16 into d0, then compares d5 with d0, then branches if the carry flag is clear, then loads 0 into d1, then copies d5 to d1, then copies d6 to an indexed entry from a3, then jumps to another point in the code.
+- `frag_cmp_bne_moveq_bra_4`: Short code fragment that compares d5 with d0, then branches if the last result was not zero, then loads 0 into d4, then jumps to another point in the code.
+- `frag_move_addq_moveq_cmp_blt_bra_4`: Short code fragment that copies d6 to an indexed entry from a3, then adds 1 to d4, then loads 16 into d0, then compares d4 with d0, then branches if the comparison was less, then jumps to another point in the code.
 - `return_constant_minus_one_3`: Returns the value -1 immediately without performing any operations or modifying any data.
-- `empty_stub_5`: The routine is empty and returns immediately without performing any operations or modifying any data.
+- `function_epilogue_2`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `compare_and_recurse_strings`: The routine reads a byte from a pointer and compares it with a byte stored in a global variable.
 - `trim_string_at_match`: The routine reads a byte from a string pointer and compares it with a byte fetched from a table pointed to by a global variable.
 - `check_and_clear_flag`: The routine reads a byte from the second byte of a buffer and compares it with a byte fetched via an offset computed from the first byte of the buffer and a value from a table pointed to by the first parameter.
 - `check_and_clear_byte_field`: The routine checks if a byte in a structure matches a value at a calculated offset.
 - `clear_flag_and_recurse`: The routine reads a byte from an argument buffer and compares it with a byte from a table indexed by the buffer's first byte and a structure offset.
 - `update_byte_if_match`: The routine compares a byte from a parameter pointer with a byte at a calculated address derived from another structure.
+- `dispatch_via_table_5`: Subtracts 18 from a byte retrieved from the stack, and if the result is between 0 and 5, uses it to index into a table to perform a jump to a new address.
+- `frag_moveq_move_bra_3`: Short code fragment that loads 0 into d0, then copies the memory at a3 to d0, then jumps to another point in the code.
+- `frag_moveq_move_bra_4`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_moveq_move_bra_5`: Short code fragment that loads 0 into d0, then copies d6 to d0, then loads 0 into d1, then copies an indexed entry from a3 to d1, then copies d1 to d0, then jumps to another point in the code.
+- `frag_moveq_move_bra_6`: Short code fragment that loads 0 into d0, then copies d6 to d0, then loads 0 into d1, then copies an indexed entry from a3 to d1, then copies d1 to d0, then jumps to another point in the code.
+- `frag_moveq_move_bra_7`: Short code fragment that loads 0 into d0, then copies d6 to d0, then loads 0 into d1, then copies an indexed entry from a3 to d1, then copies d1 to d0, then jumps to another point in the code.
+- `frag_moveq_move_bra_8`: Short code fragment that loads 0 into d0, then copies d6 to d0, then loads 0 into d1, then copies an indexed entry from a3 to d1, then copies d1 to d0, then jumps to another point in the code.
+- `function_epilogue_3`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `initialize_linked_list`: The routine clears three global variables and then constructs a singly linked list of twenty-four entries starting from a global variable.
 - `return_zero_stub_3`: The routine returns zero immediately without performing any other operations or accessing any data.
 - `process_linked_list_nodes_3`: The routine traverses a linked list starting from a global pointer.
-- `process_linked_list_nodes`: Traverses a linked list, updating integer fields within each node structure.
-- `process_linked_list_nodes_2`: The routine traverses a linked list, updating integer fields within each node structure by adding values from other offsets.
 - `process_trigger_list_2`: Iterates through a linked list of trigger structures to update global state flags and check conditions.
-- `process_trigger_conditions`: Iterates through a linked list of trigger structures to update global state flags and check conditions.
-- `process_trigger_list`: Iterates through a linked list of trigger structures to update global state flags and check conditions.
-- `process_stream_and_update_list`: The routine processes a byte stream, checking for specific control codes.
-- `manage_linked_list_nodes`: Iterates through a linked list of structures, checking conditions on global variables and structure fields.
-- `decode_stream_and_build_list`: Reads variable-length integers from a byte stream to process control codes and data.
-- `append_node_to_list`: Walks a singly linked list stored in a global variable to find the last node, then appends a new node pointer to the end of the list.
-- `remove_list_head`: The routine walks a singly linked list stored in a global variable to find the last node.
 - `decode_stream_value_2_2`: The routine processes a byte stream by checking for specific control codes and updates global variables based on the decoded values.
-- `decode_stream_value_2`: The routine processes a byte stream by checking for specific control codes.
-- `update_global_pointers`: Increments a global pointer variable, copies values from memory locations pointed to by the old and new pointers into global variables, and stores the new pointer value through an uninitialized pointer.
-- `parse_byte_and_return_code`: The routine increments a global pointer, reads a byte from the pointed-to memory, and checks its lower nibble.
-- `return_constant_one_4`: The routine unconditionally returns the integer value one.
-- `decode_stream_value`: The routine processes a byte stream by checking for specific control codes.
-- `decode_and_accumulate_value`: The routine reads a variable-length integer from a byte stream, adds it to a global accumulator, and stores the result through a pointer.
-- `skip_slash_or_decode_value`: The routine checks if the current byte pointed to by a global pointer is a slash character.
-- `add_decoded_value_to_global`: Reads a variable-length integer from a data stream and adds it to a specific global accumulator.
-- `reset_globals_store_value`: The routine clears two global variables to zero and stores the value of a third global variable through an uninitialized pointer.
 - `clear_byte_table_2`: The routine clears a 256-byte area starting at a global variable by writing zero to each byte.
 - `merge_word_flags`: The routine reads two 16-bit entries from a global table using indices derived from the parameter and merges them with a bitwise OR. It writes the result back to the entry indexed by the low byte of the parameter.
-- `clear_bits_from_entry`: The routine clears bits in a 16-bit entry of a global table by computing offsets from the argument.
+- `clear_bits_from_table_entry`: The routine clears bits in a 16-bit entry of a global table.
 - `iterate_flag_table_entries_2`: The routine iterates through a global table of word-sized flags.
 - `process_flag_table_entries`: The routine iterates through a table of word-sized flags, checking for overlaps with other entries.
 - `iterate_flag_table_entries`: Iterates through a global table of word-sized flags, checking for overlaps and calling a handler routine when specific bit conditions are met.
-- `clear_table_and_globals`: The routine iterates over a fixed range of memory starting at a global variable, writing zeros to each entry spaced by a specific stride.
+- `clear_global_table`: The routine attempts to clear a small table of bytes by writing zeros to each entry and then resets two global variables to zero.
 - `reset_single_global`: The routine sets a specific global variable to zero and returns zero.
 - `check_threshold_and_call`: The routine checks if a parameter value is below a specific threshold.
 - `call_routine_and_return_constant`: The routine calls another routine and then returns a constant value.
@@ -1602,11 +1746,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `find_and_fill_structure_entry`: The routine iterates through a table of structures, looking for an entry with a zero byte at the start.
 - `initialize_struct_fields`: The routine sets specific bytes and words within a memory structure pointed to by a register.
 - `fill_structure_entry`: The routine searches a table of structures for an empty entry, then populates it with data including a status byte, calculated differences, and modulo results.
-- `clear_matching_table_entry`: The routine iterates over eight entries in a global table, checking a flag byte and a 32-bit field for each.
+- `clear_entry_from_table`: The routine iterates over eight entries in a global table, each entry spaced by a fixed stride.
 - `update_entity_timers_loop_2`: Iterates through a linked list of structures, decrementing timer fields and updating state bytes based on arithmetic conditions, removing nodes when timers expire.
-- `update_entity_state_loop`: The routine iterates through a list of structures, updating their internal counters and flags based on arithmetic conditions.
-- `update_table_entry_timers`: Iterates through a global table of structures, updating byte and short fields based on internal counters and calling handlers when conditions are met.
-- `update_entity_timers_loop`: Iterates through a linked list of structures, decrementing a timer field and updating state bytes based on arithmetic conditions.
 - `clear_multiple_globals`: The routine sets a global variable to zero and clears three other global variables.
 - `return_zero_constant`: The routine returns zero immediately without accessing memory or performing any other operations.
 - `initialize_data_table_2`: The routine checks if a parameter meets a minimum size requirement.
@@ -1620,7 +1761,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_zero_statically`: The routine consists of instructions that unconditionally return zero.
 - `clear_global_state`: The routine sets a global variable to zero and clears three other global variables, then returns.
 - `process_queue_entries`: The routine verifies conditions involving global counters and table entries.
-- `does_nothing`: This routine is empty and performs no operations.
 - `fetch_table_entry_by_index`: Selects a global variable or a word from a data table based on an input parameter and index counters.
 - `return_global_word`: The routine returns the value of a specific global variable without modification.
 - `construct_pointer_from_index_2`: The routine compares two global counters.
@@ -1636,108 +1776,44 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_global_flag_true`: The routine sets a specific global variable to one.
 - `set_global_flag_false`: The routine sets the same global variable used by another routine to zero.
 - `decode_script_opcode_stream_2`: Reads a byte from a data stream and dispatches execution based on its high nibble value, handling specific opcodes by updating global counters or calling other routines with structure pointers.
-- `decode_script_opcode_stream`: Reads a byte from a data stream and dispatches execution based on its high nibble value, handling specific opcodes by updating global counters or calling other routines.
-- `decrement_pointer_and_call_2`: The routine increments a pointer stored on the stack.
-- `decrement_pointer_and_call`: Decrements a pointer stored on the stack, calls a routine with the dereferenced value, and updates a global pointer slot.
-- `process_byte_stream`: The routine reads bytes from a buffer pointed to by a local pointer, advancing the pointer after each read.
-- `call_handler_with_byte`: Calls a handler routine with a byte argument and a pointer from a structure, then updates a global pointer slot.
-- `call_routine_with_byte_2`: The routine checks a global byte flag.
-- `call_routine_with_byte`: Calls a routine with a byte argument and updates a global pointer slot.
-- `increment_stack_pointer`: Increments a value on the stack by two and updates a global pointer slot.
-- `increment_byte_and_call_2`: The routine reads a byte from the stack, increments the stack pointer, and checks the byte value.
-- `increment_byte_and_call`: Increments a byte value on the stack, calls a routine with the new value, and updates a global pointer slot.
-- `increment_and_dispatch_pointer`: Increments a pointer stored in a local structure and passes its previous value to another routine.
-- `adjust_byte_and_call`: Reads a byte from the stack, subtracts a constant, calls a routine with the result, and updates a global pointer slot.
-- `increment_pointer_and_dispatch`: Reads a value from a pointer stored in a register offset, increments that pointer, and passes the original value to another routine.
-- `read_byte_from_stream`: The routine reads a single byte from a data stream pointed to by a register, increments the stream pointer, and passes the byte value to another routine.
-- `read_word_from_stream`: The routine reads a 16-bit word from a data stream pointed to by a register, increments the stream pointer by two bytes, and passes the word value to another routine.
-- `read_signed_word_from_stream`: The routine reads two bytes from a data stream, combines them into a signed 16-bit integer, and passes this value to another routine.
-- `process_script_opcode_stream`: The routine reads a byte from a stream and dispatches execution based on its value, handling specific opcodes by updating global counters or calling other routines.
-- `process_script_stream_data`: Reads a variable-length integer from a data stream, updates global counters, and dispatches execution based on script opcodes.
-- `read_variable_integer_from_stream`: The routine calls a helper to decode a variable-length integer from the current stream position, advances the stream pointer by the number of bytes consumed, and passes the decoded integer to another routine.
-- `store_two_pointers_and_call_2`: The routine reads a byte from the stack and increments the stack pointer.
-- `check_flag_and_clear_pointer`: The routine checks a global flag variable; if it is zero, it calls another routine.
-- `add_decoded_int_to_offset`: Reads a variable-length integer from a stream and adds it to a local offset value.
-- `reset_pointer_slot`: Checks a global variable and calls another routine if it is zero.
 - `dispatch_script_opcodes`: Reads an opcode byte from a data stream and branches to specific handling logic based on its value.
-- `extract_nibble_and_dispatch`: The routine reads a byte from a source buffer, masks the lower four bits to obtain a nibble, and passes this nibble along with an incremented buffer pointer to another routine.
-- `call_handler_from_offset`: Retrieves a pointer from a fixed offset in a register-held address and passes it to another routine.
-- `invoke_linked_handler`: Calls another routine that traverses a linked list recursively.
-- `process_data_pointer_chain`: Checks a byte at a pointer location and conditionally calls other routines with modified pointers and global variables.
-- `process_data_structure_recursively`: Checks a byte at an offset in a data structure; if it equals 1, it reads a byte from the next offset and calls another routine with adjusted pointers.
-- `decode_and_invoke_handler`: Reads bytes from a pointer, combines them into a value, and passes this value along with a global variable to another routine.
-- `compare_and_recurse_strings_2`: Reads a byte from a pointer and compares it with a byte stored in a global variable, then invokes a pointer handler and decodes packed bytes.
-- `trim_string_at_match_2`: The routine reads a byte from a string pointer and compares it with a byte fetched from a table pointed to by a global variable.
-- `decode_packed_byte_flag`: Extracts the lower four bits of a byte from a buffer into a global variable.
-- `extract_nibble_and_invoke_handler`: Extracts the lower four bits of a byte from a global pointer into a global variable.
-- `clear_flag_and_recurse_2`: The routine reads a byte from an argument buffer and compares it with a byte from a table indexed by the buffer's first byte and a structure.
-- `extract_nibble_and_dispatch_2`: The routine masks the lower four bits of a byte pointed to by a register and stores the result in a global variable.
-- `loop_while_counter_nonzero_2`: The routine repeatedly calls another routine in a loop while a short counter variable is non-zero.
-- `loop_while_counter_nonzero`: Repeatedly calls another routine in a loop while a short counter variable is non-zero.
-- `validate_and_store_state_fields`: Calls a routine to process a pointer, then retrieves several word values from a global variable.
-- `invoke_pointer_handler`: Retrieves a pointer from a register and passes it as an argument to another routine.
 - `decode_packed_bytes`: Iterates through a source buffer, reading two bytes at a time.
-- `decode_two_byte_table`: The routine copies a two-byte table from a source pointer to a destination buffer using a base offset.
 - `parse_stream_with_slash_check_2_2`: The routine processes a byte stream by checking for specific negative values or a slash character and updates a pointer to the current position in the stream.
-- `parse_stream_with_slash_check_2`: The routine processes a byte stream by checking for specific negative values or a slash character.
-- `parse_stream_with_slash_check`: Processes a byte stream by checking for specific negative values or a slash character.
-- `update_stream_offset_on_slash`: Checks a byte value; if it is -1, it reads a character from a stream pointer.
-- `update_stream_offset`: Calls a routine to read a variable-length integer from a stream pointer.
-- `clear_and_copy_zero`: The routine stores zero into a word at an address derived from a register, then copies that zero through a pointer to another location.
 - `return_immediately_12`: The routine executes a return instruction to exit the current function context.
+- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_c_function_3`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `return_constant_value_3`: The routine is empty and returns a constant value.
 - `clear_table_entries_4`: The routine clears a block of a global variable by zeroing four consecutive long words for each of twenty-four iterations, advancing the pointer by forty bytes each time.
 - `iterate_table_and_call_routine`: Walks through a fixed-size table starting at a global variable, stepping by a constant stride, and calls another routine for each entry.
 - `call_empty_stub`: Calls another routine that contains no instructions and returns immediately.
 - `initialize_structure_fields_2`: Allocates or retrieves a structure pointer and initializes multiple byte and word fields within it using values from a source buffer and calculated constants.
-- `initialize_structure_fields`: Sets multiple byte and word fields in a structure to specific values or copies them from another location.
 - `recursive_flag_check`: Returns a byte flag.
 - `traverse_linked_list_recursively_2`: Receives a pointer in a register.
 - `link_list_node`: The routine initializes a linked list node by storing a parameter into the first word of a target buffer and zeroing the second word.
 - `clear_linked_list_node`: The routine clears a linked list node by recursively processing the next node, updating pointers in associated structures based on field values, and then zeroing the node's fields.
 - `find_min_byte_entry`: Iterates through a table of structures to find the entry with the smallest byte value at a specific offset, then calls a handler on that entry.
-- `find_min_value_entry`: Iterates through a linked list of structures, checking for null entries and comparing a byte field at a fixed offset.
-- `find_min_value_entry_2`: Iterates through a linked list of structures, checking for null entries and comparing a byte field at a fixed offset.
 - `traverse_list_check_flags_2`: Walks a singly linked list of structures, checking if a specific byte field matches a given value and another field is non-zero.
-- `traverse_list_check_flags`: Walks a singly linked list, checking byte flags at fixed offsets, and calls a handler if the flags match specific values.
 - `traverse_list_call_handler`: Iterates through a linked list, checking byte fields, and calls a handler routine based on the state of a specific flag byte.
-- `traverse_list_and_call_handler`: Iterates through a linked list of structures.
-- `traverse_list_and_call_handler_2`: Iterates through a linked list of structures.
 - `walk_list_check_byte_call_2`: Walks a singly linked list via a pointer passed as a parameter.
 - `traverse_linked_list_3`: The routine walks a singly linked list by repeatedly calling another routine with the current node pointer and following the next pointer stored eight bytes from the node until the next pointer is zero.
 - `clear_flag_and_call_handler_2`: Walks a linked list, clears a specific byte flag if it is set, and calls a handler routine for each matching node.
-- `clear_flag_and_traverse_list`: The routine walks a singly linked list via a pointer in a register.
 - `update_flag_bits_in_list`: Traverses a linked list of structures and updates bit flags in a target table based on byte fields in the list nodes.
-- `update_flag_bits`: Traverses a linked list of structures, using byte fields to index into a global table and a local structure.
-- `update_flag_bits_in_table`: Traverses a linked list of structures, using byte fields to index into a global table and a local structure.
 - `propagate_byte_through_list_2`: Iterates through a linked list, comparing a byte at offset 21 in each node to a register value.
-- `propagate_byte_through_list`: The routine iterates through a linked list, comparing a byte at a fixed offset in each node to a register value.
 - `iterate_list_and_call_on_match`: Walks a singly linked list, comparing a byte at offset 21 in each node to a register value.
-- `iterate_list_and_call`: The routine walks a singly linked list, comparing a byte at a fixed offset in each node to a register value.
 - `check_field_at_offset_0x15_2`: Iterates through a linked list of structures using a pointer at offset 8.
-- `check_field_at_offset_0x15`: Iterates through a linked list of structures using a pointer at offset 8.
 - `update_node_flags_by_type_2`: Iterates through a linked list and updates byte fields in nodes based on a comparison with a register value.
 - `update_list_node_flags`: Iterates through a linked list of structures, checking specific byte fields against constant values or other fields.
 - `update_node_flags_by_type`: Iterates through a linked list and updates byte fields in nodes based on a comparison with a register value.
 - `calculate_and_store_byte_values_2_2`: The routine loops through a linked list and calculates byte values based on arithmetic operations involving node fields, storing the results in specific offsets.
-- `calculate_and_store_byte_values`: Loops through a linked list and calculates byte values based on arithmetic operations involving node fields.
-- `calculate_and_store_byte_values_2`: Loops through a linked list and calculates byte values based on arithmetic operations involving node fields.
 - `return_immediately_23`: The routine performs no operations and returns to its caller immediately.
 - `update_list_node_bytes_2`: Iterates through a linked list, modifying byte fields at fixed offsets based on register values.
-- `traverse_list_set_flags_2`: The routine iterates through a linked list of structures, checking specific byte fields against register values.
-- `traverse_list_set_flags`: Iterates through a linked list of structures, checking specific byte fields against register values.
-- `update_list_node_bytes`: Iterates through a linked list, modifying byte fields at fixed offsets based on register values and calling handlers for each node.
 - `update_list_node_offsets_2`: Walks a linked list, updating byte and short fields at fixed offsets by adding calculated values.
 - `walk_list_add_offsets_call_2`: The routine iterates through a singly linked list using a pointer passed as a parameter.
 - `update_list_node_offsets`: Walks a linked list, updating byte and short fields at fixed offsets by adding calculated values, and calls a handler for each node.
 - `walk_list_set_byte_call_2`: The routine iterates through a linked list using a pointer in a register.
-- `walk_list_set_byte_call`: The routine iterates through a linked list using a pointer in a register.
 - `propagate_byte_to_matching_nodes`: Traverses a linked list and compares a byte at a fixed offset in each node against a parameter.
-- `propagate_byte_to_list`: The routine iterates through a linked list, comparing a byte at a fixed offset in each node to a register value.
 - `clear_flag_in_list_nodes`: Iterates through a linked list and checks if a specific byte field matches a given value.
-- `walk_linked_list_and_call`: The routine walks a singly linked list via a pointer stored in a global variable.
 - `update_position_from_child`: Traverses a linked list and identifies nodes matching a specific byte field.
-- `iterate_linked_list_update_short_values`: The routine walks a linked list via a pointer in a global variable.
 - `lookup_node_field_value_2`: Searches a linked list for a node matching a specific byte value in a designated field.
 - `lookup_node_field_by_type`: Searches a linked list for a node matching a specific byte value.
 - `load_byte_from_offset`: The routine loads a byte from a fixed offset relative to a pointer held in a register and returns it.
@@ -1755,35 +1831,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `do_nothing_2`: The routine is empty and performs no operations before returning.
 - `return_immediately_14`: The routine executes three instructions to return control to the caller without performing any data manipulation or hardware access.
 - `return_from_call_2`: The routine executes a standard return sequence consisting of popping the return address and jumping to it.
-- `initialize_table_entries`: The routine iterates four times, zeroing three fields of a table entry, storing the loop index as a byte, and setting two pointer fields to offsets within the table before advancing to the next entry.
+- `initialize_global_table_2`: The routine clears a global variable and then iterates four times, zeroing fields of a table entry, storing the loop index as a byte, and setting two pointer fields to offsets within the table before advancing to the next entry.
 - `copy_table_and_clear_flag_2_2`: The routine copies four 16-bit values from a global table into a hardware register and then, if a global flag is non-zero, calls another routine.
 - `set_linked_object`: The routine allocates or retrieves a structure, initializes its fields with input parameters and link pointers, and links it into a list.
 - `walk_list_check_byte_call`: The routine walks a singly linked list via a pointer passed as a parameter.
-- `iterate_linked_list_calling_routine`: The routine walks a singly linked list via a pointer stored in a global variable.
 - `traverse_linked_list_recursively`: The routine receives a pointer in a register.
 - `set_flag_on_match`: The routine iterates through a linked list, comparing a byte at a fixed offset in each node to a byte from a parameter.
-- `set_flag_on_matching_byte`: The routine walks a linked list via a pointer stored in each node.
 - `walk_list_check_nonzero_call`: The routine iterates through a singly linked list using a pointer passed as a parameter.
-- `traverse_linked_list`: The routine walks a singly linked list via a pointer stored in a global variable.
 - `do_nothing_stub_5`: The routine contains no instructions and returns immediately.
-- `store_byte_clear_flag_call`: The routine stores a byte from a parameter into offset 14 of a structure pointed to by a second parameter and clears the byte at offset 17.
+- `store_byte_and_clear_flag`: The routine stores a byte from a parameter into an offset of a structure pointed to by a second parameter and clears a byte at another offset of the same structure.
 - `return_immediately_15`: The routine executes a return instruction to exit the current stack frame.
 - `iterate_list_and_call_sub`: Loops through a linked list of structures.
-- `iterate_pointer_table`: The routine repeatedly calls another routine with an input from a register and then advances an integer pointer by eight bytes using a global variable, looping until the pointer reaches zero.
 - `walk_list_add_byte_call`: The routine walks a singly linked list using a pointer passed as a parameter.
-- `traverse_linked_list_2`: The routine walks a singly linked list whose head pointer is in a register.
 - `return_without_action_3`: The routine has three 68000 instructions, but the supplied Ghidra pseudo-code shows only an immediate return, so the body could not be recovered from the decompiled view.
 - `walk_list_add_offsets_call`: The routine iterates through a singly linked list using a pointer passed as a parameter.
-- `traverse_linked_list_and_call`: The routine walks a singly linked list via a pointer stored in a global variable.
 - `search_table_find_best_slot`: The routine iterates through a global table of structures, checking for null pointers and comparing a byte field at offset 24 against a parameter value.
-- `search_struct_table`: The routine iterates through a global table of structures, checking for null pointers and comparing a byte field against a register value.
-- `search_and_reset_slot`: The routine iterates through a global table of structures, checking for null pointers and comparing a byte field against a register value.
 - `reset_slot_state_2`: Clears a flag in a per-slot table and, if a condition is met, copies a value and a word from the table into a global structure.
 - `initialize_palette_entry`: The routine writes a fixed header and several bytes copied from a source byte array into a 22-byte structure, computes a derived 16-bit value from the first byte of the source, and then calls another routine with the filled structure.
 - `compute_tile_movement_values`: The routine calculates signed remainder and quotient values for a structure, storing results at offsets 22, 24, 26, 30, 28, 32, and 33.
 - `compute_signed_remainder_and_quotient`: Calculates the difference between a register value and a short field in a structure.
 - `clear_structure_fields`: The routine writes zero and one to specific offsets within a structure pointed to by a register, effectively resetting several fields including a short division result and a byte flag.
 - `set_flag_and_modulo`: The routine writes a byte value to an offset in a structure pointed to by a pointer, stores the remainder of a division of two short values from registers into another offset in the same structure, and clears a word at a further offset in the structure.
+- `decrement_and_clear_structure_byte`: Restores registers from the stack, loads a pointer from offset twenty of the stack into a3 and another into a2, then decrements a word at offset four of the structure in a3 by seventeen if it is greater than zero, otherwise it clears the byte at that offset.
+- `process_structure_data`: Performs arithmetic on values from a structure, conditionally updates a byte at offset 32, calls another routine with two words on the stack, and enters a loop that increments a byte at offset 1 of a structure and conditionally sets a bit in d6.
+- `frag_clr_move_bra`: Short code fragment that clears the memory at a3, then copies d6 to d0, then jumps to another point in the code.
+- `call_wrapper`: Pushes a pointer from a3 onto the stack, calls another routine, and returns the value from d6 in d0.
 - `lookup_tile_palette_index`: Computes an index into a global byte table using signed parameters and a stride, handling sign extensions and boundary checks.
 - `index_signed_byte_table_2`: Computes an index into a global byte table using two signed parameters and a stride.
 - `index_signed_byte_table`: Computes an index into a global byte table using two signed parameters and a stride.
@@ -1799,28 +1871,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_immediately_24`: This routine performs no operations and returns immediately to its caller.
 - `initialize_global_table`: Calls another routine to obtain a value and returns a failure code if the result is zero.
 - `reset_game_state_table`: The routine increments a global counter and then iterates over a table of structures starting at a global variable.
-- `copy_table_and_clear_flag`: Copies four 16-bit values from a global table into a hardware register and then, if a global flag is non-zero, calls another routine with the flag and a second global value and clears the flag.
+- `write_dma_control_table`: The routine writes four 16-bit values taken from a global table into the Amiga custom chip DMA control register, calling another routine before each write.
 - `update_sprite_animations`: Iterates through four sprite structures to update their vertical positions and animation frames based on collision states.
-- `update_entity_physics`: Iterates through a list of entity structures, updating their positions and velocities based on acceleration and collision checks.
-- `process_collision_effects`: Iterates through a list of entity structures to update positions and check for collisions.
-- `process_slot_animation_data_2`: Iterates through a loop updating pointers and counters, calling another routine with shifted values.
-- `process_slot_animation_data`: Iterates through a loop updating pointers and counters, calling another routine with shifted values.
-- `process_slot_animation_data_3`: The routine iterates through a loop updating pointers and counters, calling another routine with shifted values.
 - `configure_sprite_dma_entry_2`: Iterates through a sprite data table to find an entry within a specific range, then initializes the corresponding DMA channel configuration.
-- `search_and_render_sprite`: Iterates through a table of sprite data to find an entry within a specific range, then calculates coordinates and calls another routine to draw the sprite based on its type.
-- `configure_sprite_dma_entry`: Iterates through a sprite data table to find an entry within a specific range, then initializes the corresponding DMA channel configuration and animation state.
-- `conditional_table_initialization`: Checks two short and integer fields in a structure pointed to by a register.
-- `call_two_initialization_routines`: Calls two other routines sequentially and returns.
-- `reset_slot_state`: Clears a flag in a per-slot table and, if a condition is met, copies a value and a word from the table into a global structure, updates several fields in the table including a pointer to a global variable, and then conditionally calls another routine with a constant argument based on a value read through an indirection involving the global variable.
+- `reset_animation_state_4`: The routine clears a flag in a per-slot table and, if a condition is met, copies a value and a word from the table into a global structure, updates several fields in the table including a pointer to a global variable, and then conditionally calls another routine with a constant argument based on a value read through an indirection involving the global variable.
 - `lookup_and_store_value`: Checks a condition on a parameter and, if met, calculates an address using a global variable and a table lookup.
 - `set_sprite_frame_and_palette`: The routine stores half of a value into a short in a global table indexed by a small index, and then writes a byte taken from a global variable table using an offset derived from another short in the same table and the halved value into a hardware register.
 - `initialize_table_entry_2`: Writes a pointer to a global variable into a structure pointed to by a register, then stores two 16-bit values into fixed offsets within that structure.
-- `initialize_table_entry`: The routine writes a pointer to a global variable into a structure pointed to by a register, then stores two 16-bit values into fixed offsets of that structure.
 - `no_name_in_the_executable`: No further detail can be given from the listed facts.
 - `compute_clamped_power_of_two_2`: Adjusts a value on the stack, calls another routine, and processes the result.
-- `compute_clamped_power_of_two`: Adjusts a value on the stack, calls another routine, and processes the result.
-- `compute_clamped_fixed_product`: Calculates a 32-bit fixed-point product of two values, adjusts the result based on a flag and a loop condition, and clamps the final value between zero and a maximum threshold.
-- `clamp_shifted_value`: The routine takes an uninitialized value, repeatedly doubles it while it stays negative and below a threshold, then caps the result at the maximum signed 16-bit value and returns it.
 - `reset_animation_state`: Clears a flag in a per-object state block.
 - `store_three_parameters`: The routine stores the first two arguments into two global variables and copies a field from the third argument structure into a third global variable.
 - `return_constant_value_4`: The routine is empty except for returning a constant value.
@@ -1840,89 +1899,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_tile_table_entries_2`: Iterates through a table of entries using a global offset, updating pointers and calling another routine based on offset calculations.
 - `process_table_entries_loop_2`: Iterates through a table of entries, updating pointers and calling another routine based on offset calculations.
 - `process_table_entries_loop`: Iterates through a table of entries, updating pointers and calling another routine based on offset calculations.
-- `process_tile_data_loop_2`: Iterates through a data structure using a global table offset by 38, updating pointers and checking conditions against stack variables.
-- `process_tile_table_entries`: Iterates through a table of entries using a global offset, updating pointers and calling another routine based on offset calculations.
-- `check_bitmask_table_2`: The routine iterates over 128 bit positions using a counter and an index, merging bytes from a source buffer into a local buffer using bitwise OR if a flag is set, and calling another routine for each set bit.
-- `merge_bits_and_dispatch`: The routine clears a local buffer, merges bytes from a source buffer into the local buffer using bitwise OR if a flag is set, and then iterates over 128 bit positions calling another routine for each set bit.
-- `merge_byte_arrays_and_call`: Merges bytes from a source buffer into a destination buffer using bitwise OR if a flag is set, then iterates through bits to call another routine when specific bits are active.
-- `merge_and_check_bits`: The routine merges bytes from a source buffer into a destination buffer using bitwise OR if a flag is set.
-- `check_bitmask_table`: The routine iterates over 128 bit positions using a counter and an index.
-- `parse_script_bitfield_stream_3`: Initializes a bitfield table and recursively parses a bytecode stream to update flag states based on conditional opcodes and variable-length integers.
-- `parse_script_bitfield_stream_2`: Iterates through a bytecode stream to interpret opcodes that manipulate a global bitfield table, handling conditional flags and recursive calls.
-- `parse_script_bitfield_stream`: Iterates through a bytecode stream to interpret opcodes that manipulate a global bitfield table, handling conditional flags and recursive calls to sub-routines.
-- `parse_script_bytecode`: Iterates through a bytecode stream, interpreting opcodes to manipulate a bitfield state and control flow.
-- `decode_script_byte_stream`: Parses a byte stream using a pointer offset, interpreting opcodes to manipulate a bitfield table or recurse into sub-routines.
-- `parse_script_bytecode_2`: Iterates through a bytecode stream, interpreting opcodes to manipulate bitmasks in a global table and recursively calling another routine for nested structures.
-- `parse_script_opcodes`: Iterates through a byte stream to decode script opcodes, handling variable-length integers and conditional flags.
-- `decode_script_stream`: Iterates through a byte stream to parse script opcodes, handling variable-length integers and conditional flags.
-- `parse_script_commands`: Iterates through a script buffer, interpreting opcodes to manipulate state flags and control flow.
-- `decode_script_byte_stream_2`: Parses a byte stream using a variable-length integer decoder, interpreting opcodes to manipulate a global bitfield or advance the stream pointer.
-- `decode_tilemap_data_19`: Parses a compressed data stream using a pointer offset by 12, interpreting opcodes to populate a global tilemap buffer.
-- `decode_script_bitfield_stream`: Parses a bytecode stream to update a global bitfield table, handling variable-length integers, conditional flags, and recursive calls.
-- `initialize_imuse_timer_resources`: The routine attempts to open the ciab.resource via Exec.OpenResource and, on success, configures two Imuse Amiga timer structures by writing values into global variables and storing pointers to them and to another routine.
-- `clear_flag_and_call_helpers`: The routine clears a byte in a global variable, calls another routine, and if a flag byte in a global variable is non-zero it clears the flag and calls another routine with a constant, a pointer to a global variable and an immediate value.
-- `set_atlantis_flag_and_write_bytes`: The routine calls two functions via a global table, sets a bit in a global byte and flag variable, and conditionally calls another routine to derive a byte value.
-- `clear_flag_and_reset_state`: The routine checks a global variable and, if non-zero, calls another routine with two arguments and clears a global variable.
-- `call_cause`: Library stub: loads its arguments and the exec library base, calls Cause and returns its result to the caller.
-- `check_scale_table_flag`: The routine checks two global variables; if the first is non-zero and the second is zero, it sets the second variable, calls another routine twice, and then clears the flag.
-- `tiny_moveq_rts_3`: Small routine of 2 instructions that loads 1 into d0, then returns.
-- `return_immediately_17`: The routine is empty and returns immediately without executing any instructions or modifying any data.
-- `return_without_effect`: The routine consists of a single return instruction and performs no work.
-- `do_nothing_stub_6`: The routine is empty and performs no operations.
-- `copy_byte_to_table_and_increment`: The routine copies a byte from an input structure at a fixed offset into a global circular table indexed by a global counter, writes a constant word value into another field of the input structure, then increments the global counter with wrap-around at a fixed limit.
-- `call_indirect_handler`: The routine loads a handler address from a global variable table and calls the handler indirectly.
-- `do_nothing_stub_7`: The routine is empty and performs no operations.
-- `return_immediately_18`: This routine is empty and returns immediately without performing any operations or modifying data.
-- `fetch_resource_pointer`: The routine calls another routine to obtain a pointer, checks a flag byte in the pointed structure and conditionally calls another routine, then calls another routine with a short value taken from the structure.
-- `parse_format_string_arguments`: The routine scans a format string for flags, width, and precision markers, then reads variable arguments from a pointer stack.
-- `parse_format_string`: The routine iterates through a format string character by character until a null terminator is found.
-- `check_and_update_state`: The routine calls a function pointer stored in a global variable and, if the call returns zero, it calls a second function pointer from the same global variable, stores the returned word into two locations in a global structure and writes a constant word into another location in that structure, then returns a constant.
-- `process_item_table`: The routine reads a count from a global variable and iterates backward through a table of entries.
-- `parse_command_line_tokens`: The routine tokenizes a text buffer by splitting it at whitespace or quotes, storing up to 32 token pointers in a stack array.
-- `dispatch_interrupt_handlers`: Checks a function pointer in a structure and invokes it if present, then calls several other routines based on flags in the structure.
-- `invoke_game_state_update`: Calls the main game state update handler routine.
-- `convert_string_case`: The routine walks through a null-terminated byte string pointed to by its argument and modifies each character in place.
-- `compare_two_byte_arrays`: The routine compares two byte arrays byte by byte while a counter is non-zero, returning the signed difference of the first mismatching bytes.
-- `calculate_string_length`: The routine receives a pointer to a zero-terminated byte string and advances a pointer until it finds the terminating zero byte.
-- `copy_c_string_2`: The routine copies bytes from a source pointer to a destination pointer until a zero byte is encountered, writing the terminating zero byte as well.
-- `copy_string_to_buffer`: The routine finds the terminating zero byte of the destination buffer pointed to by param_1 and then copies bytes from the source pointer param_2 into that location until a zero byte is copied, returning the original destination pointer.
-- `skip_flagged_bytes`: The routine increments a byte pointer while the byte at a global table offset by the pointed value has bit 3 set.
-- `reverse_integer_string_buffer`: The routine repeatedly calls another routine to generate digits, storing them as ASCII characters into a local buffer.
-- `reverse_engineer`: The routine repeatedly calls another routine, stores a byte from a register through a pointer, and then reverses a 12-byte buffer in place before terminating it with a null byte.
-- `convert_number_to_ascii_2`: The routine converts an integer parameter into ASCII decimal digits by repeatedly extracting base-128 digits and writing them into a temporary buffer.
-- `convert_number_to_ascii`: The routine converts an integer parameter into ASCII decimal digits by repeatedly extracting base-128 digits and writing them into a temporary stack buffer, then copies the digits in reverse order into the caller-supplied buffer and terminates the string with a null byte.
-- `parse_nibble_or_ascii_integer`: The routine checks a condition to decide between two parsing methods.
-- `reverse_nibbles_from_table`: The routine expands a packed nibble value using a global lookup table and reverses the resulting bytes in place.
-- `parse_ascii_to_integer_2`: The routine iterates through a null-terminated ASCII string, converting digit characters into an integer value by accumulating the result.
-- `parse_ascii_to_integer`: The routine iterates through a null-terminated ASCII string, converting each digit character into an integer value by accumulating the result.
-- `increment_counter_store_byte`: The routine increments a 16-bit counter stored in a global variable and then stores a byte from the argument through a pointer held in another global variable.
-- `clear_and_fetch_handler`: The routine clears a two-byte field in a global variable, stores a four-byte argument into another field of the same global variable, calls another routine with the argument and a stack slot, then clears the four-byte field and returns the two-byte field.
-- `store_registers_to_pointer`: The routine copies the contents of D1, D2, D3, D4, D5, D6, D7, A1, A2, A3, A4, A5 and A6 and the value from the stack into successive entries of the pointer passed in A0, and then returns.
-- `set_first_element_and_return_concat`: The routine reads a field from the second argument, forces a zero value to one, stores the first word of the first argument into an element of the first argument, and returns a 32-bit value formed by concatenating the adjusted field with the read word.
-- `insert_memory_block`: The routine inserts a memory block into a linked list of blocks managed via a global variable and a global size counter.
-- `copy_memory_block_2`: The routine copies a block of bytes from one memory area to another using the count in the third argument.
-- `clear_handler_chain`: The routine walks a linked list of handler pointers stored via a global variable and calls another routine for each entry until the list is empty.
-- `clear_handler_and_allocate_block`: Clears a pending handler pointer stored in a global variable by calling another routine and zeroing the global.
-- `check_flag_and_return_value`: The routine calls another routine and checks its result; if zero, it returns all bits set.
-- `link_list_nodes`: This routine calls another routine to obtain a pointer and, if non-null, initializes fields of the returned block, links it into lists referenced via a global variable and a register-based base address, and returns a pointer offset from the block.
-- `absolutize_signed_integer`: The routine receives a signed integer parameter and, if it is negative, replaces it with its negation before returning it.
-- `allocate_memory_block`: The routine searches a linked list of memory blocks for one that fits the requested size.
-- `iterate_linked_list_and_call`: The routine walks a linked list via a pointer stored in a global variable.
-- `check_flag_and_call_pointer`: The routine checks a global flag and calls a function pointer if set.
-- `adjust_offset_with_pointer_call`: The routine clears a global flag and calls a function through a global pointer.
-- `check_flag_and_call_handler`: The routine checks a global variable and, if it is non-zero, calls another routine.
-- `compute_fixed_point_product`: The routine takes two 32-bit fixed-point values in registers and returns their product as a 32-bit fixed-point value.
-- `normalize_fixed_point_divide_2`: The routine divides a 32-bit dividend in d0 by a 32-bit divisor in d1 using a normalized fixed-point method.
-- `normalize_fixed_point_divide`: The routine divides a 32-bit dividend in d0 by a 32-bit divisor in d1 using a normalized fixed-point method.
-- `clear_flag_and_lookup_entry`: The routine clears a global word and checks a parameter against a global short and a table entry.
-- `check_signal_and_process`: The routine checks for specific signal bits and a non-zero pointer in a global variable, calls a function through that pointer, and if the result is non-zero, clears the pointer and calls another routine.
-- `parse_integer_from_pointer`: Checks if its integer parameter is zero and returns zero if so.
-- `call_indirect_table_entry`: The routine calls a function pointer obtained from a global variable table.
-- `call_indirect_handler_2`: The routine calls a function pointer taken from a global variable table.
-- `call_library_vector_18`: Library stub: loads a library base from a global variable and calls the library function at offset minus 18 of that base, returning its result to the caller.
-- `call_library_vector_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 6 of that base, returning its result to the caller.
-- `call_library_vector_12`: Library stub: loads a library base from a global variable and calls the library function at offset minus 12 of that base, returning its result to the caller.
 
-### Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(Sp)(Disk 01 of 11).adf:bootblock
-
-- `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+The function list continues in: g1911-recovery-functions-2.md.

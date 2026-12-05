@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (902112 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 16 of 16 named (0 author symbols), 16 of 16 described (5 by rule, 1 by the local model) |
+| Functions named and described | pass, 17 of 17 named (0 author symbols), 17 of 17 described (5 by rule, 2 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 140 of 140 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 382 of 382 instructions identical in start and length, 0 mismatches |
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Kick Off 2 - Return to Europe v2.1e (1991)(Anco)[cr QTX][f Abandon].adf boot-block load | 1 | 16 | 0 |
 | logged disk load from Kick Off 2 - Return to Europe v2.1e (1991)(Anco)[cr QTX][f Abandon].adf boot-block load | 1 | 88 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 215 | 8 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 215 | 9 |
 
 ## Cases handled
 
@@ -78,6 +78,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `process_input_state`: Calls a function through a global pointer, updates that pointer with a value derived from bitwise operations on a memory location, and performs multiple lookups in a table based on bits from hardware registers to determine a final value.
+- `update_pointer_arithmetic`: Calculates a new pointer address based on a global variable and updates two consecutive word-sized values in memory using bitwise shifts and additions.
 - `clear_keyboard_buffer`: Clears a 16-bit value and a 32-bit value in global variables, then writes specific values to CIA registers to manage keyboard input, including setting a serial data register and interrupt control registers.
 - `frag_move_bsr_beq_rts`: Short code fragment that copies d0 to the stack, then calls another routine, then branches if the last result was zero, then calls another routine, then copies the top of the stack to d0, then returns.
 - `frag_move_beq_moveq_rts`: Short code fragment that copies a fixed memory address to d0, then branches if the last result was zero, then loads 255 into d0, then returns.

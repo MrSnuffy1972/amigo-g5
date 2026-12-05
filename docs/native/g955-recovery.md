@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (5328977 top-level bytes in 67 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 227 of 227 named (13 author symbols), 227 of 227 described (34 by rule, 180 by the local model) |
+| Functions named and described | pass, 228 of 228 named (13 author symbols), 228 of 228 described (34 by rule, 181 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 797 of 797 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 4669440 bytes, 38 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9292 of 9292 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9299 of 9299 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 320964 |
-| code | 27454 |
-| data | 4980392 |
+| code | 27478 |
+| data | 4980368 |
 | padding | 167 |
 
 ## Code units
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Crunch | 1 | 473 | 13 |
-| Display | 2 | 6813 | 176 |
+| Display | 2 | 6820 | 177 |
 | HiredGuns_v1.0_1MB_1114.hdf (raw code file, load address unknown) | 1 | 1992 | 38 |
 
 ## Cases handled
@@ -127,6 +127,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_and_call_callback`: The routine checks two fields of a structure pointed to by a register and, if both are non-zero, calls a function pointer stored in the structure.
 - `select_display_mode`: The routine selects a display mode based on an input parameter and returns a pointer derived from a global variable.
 - `resolve_display_parameter`: The routine maps a small integer parameter to a display routine address or a global variable address.
+- `set_display_flag_lookup_callback`: Sets bit 1 (value 10) in a byte at offset 24 of a display parameter structure indexed by d0, then looks up a callback by an identifier string from one of two tables depending on a branch condition.
 - `lookup_callback_by_id`: The routine walks a table pointed to by a4 plus an offset, comparing each entry with param_1.
 - `call_indirect_via_table_3`: The routine receives a pointer in a0 and calls the routine stored at an offset from that pointer.
 - `execute_conditional_draw`: Checks for a specific string in memory and calls a routine to draw a block if a condition is met.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1379106 top-level bytes in 196 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 13 raw-word lines |
-| Functions named and described | pass, 670 of 670 named (0 author symbols), 670 of 670 described (146 by rule, 521 by the local model) |
+| Functions named and described | pass, 682 of 682 named (0 author symbols), 682 of 682 described (152 by rule, 527 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 10851 of 10851 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 14912 bytes, 57 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 21896 of 21897 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 14912 bytes, 69 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 24221 of 24222 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 94127 |
-| code | 83064 |
-| data | 1201780 |
+| code | 83596 |
+| data | 1201248 |
 | padding | 135 |
 
 ## Code units
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | PushOver.slave | 1 | 133 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1744 | 75 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 51 | 28 |
-| OSEMUMODULE400.BIN (raw code file, load address unknown) | 1 | 998 | 57 |
+| OSEMUMODULE400.BIN (raw code file, load address unknown) | 1 | 1161 | 69 |
 
 ## Cases handled
 
@@ -779,6 +779,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_btst_beq_pea_movea_move_rts_3`: Short code fragment that tests bit 10 of d6, then branches if the last result was zero, then pushes the address of a location in the code onto the stack, then copies a fixed memory address to a1, then copies the memory at an offset from a1 to the stack, then copies the memory at an offset from a1 to a1, then returns.
 - `return_from_interrupt`: Restores registers from the stack, executes an interrupt return, and then performs a sequence of operations that includes checking a bit in the interrupt status register and, if set, pushes a pointer and two values from a structure into the stack before returning.
 - `handle_interrupt_and_buffer`: Sets the INTREQ register, performs an RTE, and then executes a complex sequence of calls to other routines to manipulate buffers and update a global pointer.
+- `invoke_graphics_library_method`: Loads the address of a global structure into a0, reads a long from offset 24 of a1, adds 49 to it, and stores the result as a byte at offset 5 of that structure.
 - `fetch_and_process_pointer`: Loads a pointer from a table using d1, retrieves a value from that pointer, and calls another routine before returning.
 - `allocate_and_initialize_structure`: Checks a byte in a table, calculates an aligned address, calls another routine, and then writes several values into a new structure.
 - `frag_cmpi_beq_lea_movea_jsr_move_movem`: Short code fragment that compares d2 with 1006, then branches if the last result was zero, then loads the address of the memory at an offset from a3 into a0, then copies a location in the code to a1, then calls another routine, then copies d0 to the memory at an offset from a3, then copies a3 to d0, then restores saved registers from the stack, then returns.
@@ -788,6 +789,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_multiple_routines`: Retrieves values from a structure in a3, calls a routine using an address from a global variable, and then calls another routine using a different address from a global variable.
 - `frag_movea_move_bsr_rts`: Short code fragment that copies d1 to a1, then copies the memory at a1 to d0, then calls another routine, then returns.
 - `update_structure_values_2`: Performs conditional updates to a longword at an offset in a structure based on comparisons with d2 and d3, and calls another routine twice.
+- `parse_string_and_allocate_node`: Counts the length of a null-terminated string pointed to by d1 starting at 16 bytes, rounds the size up to an 8-byte boundary, then calls an allocation routine requesting 65536 bytes.
+- `frag_lea_movea_jsr_move_tst_beq_movem_r`: Short code fragment that loads the address of the memory at an offset from a3 into a0, then copies a location in the code to a1, then calls another routine, then copies d0 to the memory at an offset from a3, then tests d0, then branches if the last result was zero, then copies a3 to d0, then restores saved registers from the stack, then returns.
+- `frag_moveq_bra_4`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
+- `allocate_and_initialize_node`: Marks a node via a bitfield update call, then allocates a new block of size 65536 through another allocation routine.
+- `frag_moveq_move_bsr_bra`: Short code fragment that loads 0 into d0, then copies d0 to d5, then copies the memory at a3 to d0, then copies a3 to d1, then calls set_bits_in_buffer, then copies d5 to d0, then jumps to another point in the code.
+- `copy_bytes_into_allocated_block`: If the input pointer in d1 is nonzero, it reads a size from offset 0 of that structure, allocates a block of 65536 bytes via an allocation routine, and if successful copies the source bytes one by one into the new block using a byte loop driven by dbra.
+- `return_constant_8`: Returns the constant an address in d0 to the caller without any other effect.
+- `frag_moveq_move_bsr_tst_beq_movea_rts`: Short code fragment that loads 20 into d0, then copies 65536 to d1, then calls process_bitfield_logic_2, then tests d0, then branches if the last result was zero, then copies d0 to a0, then copies 20 to the memory at a0, then returns.
+- `load_resource_and_copy_name_2`: Checks whether the byte at offset 16 of the structure in d1 equals a colon; if so, clears 1017 long-words at offset 32, calls a function at offset 20 of a dispatch table pointed to by a global variable with a fixed size value and a buffer pointer, stores the returned word at offset 6, then calls a function at offset 36 of the same dispatch table.
+- `load_resource_and_copy_name`: Calls a function at offset 36 of a dispatch table pointed to by a global variable, passing a pointer from offset 16 of a3.
+- `frag_pea_bra_4`: Short code fragment that pushes the address of a fixed memory address onto the stack (2 times in a row), then jumps to another point in the code.
 - `frag_move_movea_lea_beq_bsr_addq_bra`: Short code fragment that copies a2 to the stack, then copies the memory at a0 to a1, then loads the address of a location in the code into a2, then copies the memory at a2 (advancing a2) to a0, then copies a0 to d0, then branches if the last result was zero, then calls another routine, then branches if the last result was zero, then adds 4 to a2, then jumps to another point in the code.
 - `function_epilogue_4`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `process_bitfield_logic`: Uses a loop to iterate through a bitfield, performing bitwise operations and arithmetic based on values in a structure to update a destination memory area.

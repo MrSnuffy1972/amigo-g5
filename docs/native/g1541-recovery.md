@@ -7,8 +7,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (905440 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 45 of 45 named (0 author symbols), 45 of 45 described (5 by rule, 8 by the local model) |
+| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 3 raw-word lines |
+| Functions named and described | pass, 52 of 52 named (0 author symbols), 52 of 52 described (10 by rule, 10 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 100 of 100 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 433 of 433 instructions identical in start and length, 0 mismatches |
@@ -17,9 +17,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | class | bytes |
 |---|---|
-| asset | 2888 |
-| code | 1390 |
-| data | 896554 |
+| asset | 2634 |
+| code | 1606 |
+| data | 896592 |
 | unused | 4608 |
 
 ## Code units
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Golden Axe (1990)(Virgin)[cr Angels - Genesis - Defjam][t +2 Angels].adf:bootblock | 1 | 6 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 393 | 40 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 34 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 102 | 11 |
 
 ## Cases handled
 
@@ -113,4 +113,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `handle_cia_interrupt`: Checks bit 0 of a value read from a hardware register; if bit 0 is clear and bit 3 is set, it performs bitwise operations on a value from a hardware register, stores the result in a global variable, and modifies two other hardware registers before returning from an interrupt; otherwise, it clears bit 6 of a hardware register, stores a value in a global variable, and returns from an interrupt.
 - `set_intreq_and_return`: Writes the value 7168 to a hardware register and returns from an interrupt.
 - `set_intreq_and_return_2`: Writes the value 8192 to a hardware register and returns from an interrupt.
+- `frag_move_cmp_beq_rts`: Short code fragment that copies a fixed memory address to d0, then compares d0 with a location in the code, then branches if the last result was zero, then returns.
+- `xor_obfuscate_coppper_jmp_table`: Loads a 5-word table via PC-relative addressing and applies XOR-based transformations across its entries using values from offsets 0, 4, 8, 12, 16, and 20.
+- `frag_or_ori_moveq_lea_clr_dbra_rts`: Short code fragment that merges d0 into d0, then merges 120 into d4, then merges 0 into d7, then merges 164 into d4, then loads 31 into d0, then loads the address of a fixed memory address into a1, then clears the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
+- `frag_moveq_lea_move_dbra_rts`: Short code fragment that loads 15 into d0, then loads the address of a fixed memory address into a1, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
+- `frag_moveq_move_add_bra`: Short code fragment that loads 15 into d0, then copies the memory at a0 to d1, then adds d1 to d1, then jumps to another point in the code.
+- `unreached_gap_fragment`: Unreached code in a data gap with no instruction listing available; its callers are short fragments that load constants and perform arithmetic on registers d0, d1, d5, and a1.
+- `frag_subq_bpl_adda_lea_dbra_suba_rts`: Short code fragment that subtracts 1 from d5, then branches if the last result was not negative, then adds 8000 to a1, then loads the address of the memory at an offset from a1 into a1, then loops back while counting down d4, then subtracts 32000 from a1, then loads the address of the memory at an offset from a1 into a1, then loops back while counting down d3, then returns.
 - `clear_intreq_and_return`: Decrements a 16-bit value in a global variable, masks bit 15 of a hardware register, writes the result to another hardware register, and returns from an interrupt.

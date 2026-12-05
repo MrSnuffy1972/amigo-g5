@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (1649672 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 46 raw-word lines |
 | Functions named and described | pass, 98 of 98 named (0 author symbols), 98 of 98 described (33 by rule, 63 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2361 of 2361 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 2368 of 2368 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 3374 of 3374 instructions identical in start and length, 0 mismatches |
 
@@ -37,7 +37,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- runtime segment an address (play-k3r1s0): 1419 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k3r1s0): 1426 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-k3r1s0): 485 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-k3r1s0): 193 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-k3r1s0): 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered

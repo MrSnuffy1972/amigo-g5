@@ -11,7 +11,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 227 of 227 named (13 author symbols), 227 of 227 described (34 by rule, 180 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 797 of 797 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 4669440 bytes, 38 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8349 of 8349 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9292 of 9292 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -32,17 +32,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos00.sfx: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (9562 -> 15320 bytes)
-- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos01.sfx: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (17244 -> 19686 bytes)
-- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos02.sfx: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (4348 -> 11686 bytes)
-- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos03.sfx: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (16919 -> 19702 bytes)
-- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos04.sfx: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (13440 -> 19908 bytes)
-- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos05.sfx: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (10129 -> 19218 bytes)
-- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos06.sfx: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (10888 -> 15068 bytes)
-- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos07.sfx: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (14783 -> 19386 bytes)
-- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Water.sfx: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (11854 -> 19148 bytes)
-- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/ChSelect/ChSelect.dat: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (135407 -> 230272 bytes)
-- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/ChSelect/Characters.dat: ProPack (RNC) Data (xfd)-packed, unpacked with ancient (2267 -> 16320 bytes)
+- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos00.sfx: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (9562 -> 15320 bytes)
+- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos01.sfx: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (17244 -> 19686 bytes)
+- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos02.sfx: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (4348 -> 11686 bytes)
+- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos03.sfx: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (16919 -> 19702 bytes)
+- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos04.sfx: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (13440 -> 19908 bytes)
+- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos05.sfx: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (10129 -> 19218 bytes)
+- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos06.sfx: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (10888 -> 15068 bytes)
+- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Atmos07.sfx: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (14783 -> 19386 bytes)
+- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/Atmos/Water.sfx: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (11854 -> 19148 bytes)
+- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/ChSelect/ChSelect.dat: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (135407 -> 230272 bytes)
+- HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114_hdf/HiredGuns1MB/game/ChSelect/Characters.dat: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (2267 -> 16320 bytes)
 - HiredGuns_v1.0_1MB_1114/HiredGuns_v1.0_1MB_1114.hdf: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - 1 never-loaded region(s), 4669440 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 

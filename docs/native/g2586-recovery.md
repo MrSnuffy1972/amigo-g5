@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1806256 top-level bytes in 185 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 55 raw-word lines |
-| Functions named and described | pass, 820 of 820 named (0 author symbols), 820 of 820 described (362 by rule, 432 by the local model) |
+| Bytes classified (1806284 top-level bytes in 186 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 55 raw-word lines |
+| Functions named and described | pass, 825 of 825 named (0 author symbols), 825 of 825 described (364 by rule, 434 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2815 of 2815 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 65774 bytes, 27 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 15251 of 15253 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 15257 of 15259 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 55808 |
-| code | 28020 |
+| code | 28048 |
 | data | 1627149 |
 | padding | 25135 |
 | unused | 70144 |
@@ -30,10 +30,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | intro | 2 | 85 | 4 |
 | 3dwsmem | 2 | 26 | 1 |
 | 3DWSCode#unpacked | 1 | 6904 | 470 |
-| 3dws | 3 | 6013 | 283 |
+| 3dws | 3 | 6013 | 287 |
 | 3D World Soccer (1992)(Simulmondo)(M4)[cr Ministry](Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1111 | 34 |
 | intro#unpacked | 1 | 1105 | 27 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
 
 ## Cases handled
 
@@ -125,6 +126,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 3d world soccer (1992)(simulmondo)(m4)[cr ministry](disk 1 of 2)/3D World Soccer (1992)(Simulmondo)(M4)[cr Ministry](Disk 1 of 2).adf:s/intro: crunched executable unpacked with ancient scan (ByteKiller 1.3 (xfd), 12384 -> 65774 bytes), 10 of 10 windows confirmed in reference RAM, loaded at an address: recovered as u6
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 jump target
 - 3d world soccer (1992)(simulmondo)(m4)[cr ministry](disk 2 of 2)/3D World Soccer (1992)(Simulmondo)(M4)[cr Ministry](Disk 2 of 2).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 28 bytes, added as run-time units
 
 ## Cracktros (kept, not protection)
 
@@ -839,7 +841,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `convert_to_ascii_digits`: Divides a value by another value using unsigned division, then writes the quotient and remainder as ASCII digit characters into a memory area starting at a calculated address.
 - `frag_movem_lea_move_subi_cmpi_bne_bsr_d`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a0, then copies d7 to d5, then subtracts 2 from d7, then compares the memory at a0 with 48, then branches if the last result was not zero, then calls another routine, then loops back while counting down d7, then restores saved registers from the stack, then returns.
 - `frag_move_lea_dbra_rts`: Short code fragment that copies d5 to d6, then loads the address of a location in the code into a1, then copies the memory at an offset from a1 to the memory at a1 (advancing a1), then loops back while counting down d6, then returns.
+- `clear_buffer_and_process_input`: Initializes a buffer with zeros using a decrementing loop, then handles keyboard input events to either clear the buffer or update it with new data based on specific key presses.
+- `validate_data_loop_2`: Processes input data by validating and storing bytes into a buffer at offset 0 of a pointer, with conditional updates based on comparison results from another global variable.
+- `frag_tst_beq_movem_rts`: Short code fragment that tests d5, then branches if the last result was zero, then restores saved registers from the stack, then returns.
 - `validate_data_loop`: Reads bytes from a global variable through a pointer, checks for zero values, advances the pointer, and loops back to validate the next byte.
+- `frag_move_swap_rts`: Short code fragment that copies the memory at an offset from a3 to d2, then swaps the halves of d2, then copies the memory at an offset from a3 to d2, then returns.
 - `manage_dma_state`: Sets and clears bit flags in a global variable based on conditional tests, updates pointer values in memory locations, and calls routines to configure DMA settings.
 - `frag_tst_ble_subi_bra`: Short code fragment that tests a fixed memory address, then branches if the comparison was less or equal, then subtracts 1 from a fixed memory address, then jumps to another point in the code.
 - `process_data_loop`: Processes data in a loop by setting bit flags, copying pointers between memory locations, and calling routines multiple times while incrementing a counter until it reaches zero.
@@ -978,3 +984,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_input_byte_5`: Reads a byte from a structure, extracts its lower nibble, stores it in another location, and returns immediately.
 - `negate_and_advance_string_2`: The routine updates a signed byte field using a nibble from a byte at offset 1F and a table of values, then clears the field if its high bit is set.
 - `frag_moveq_move_cmp_beq_dbra_rts`: Short code fragment that loads 3 into d0, then copies a fixed memory address to d1, then compares d1 with a fixed memory address, then branches if the last result was zero, then loops back while counting down d0, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `return_constant`: Returns the constant -1 in d0 to the caller without any other effect.

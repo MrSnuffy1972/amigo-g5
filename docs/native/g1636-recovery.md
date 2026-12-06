@@ -11,16 +11,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 91 of 91 named (0 author symbols), 91 of 91 described (20 by rule, 9 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 721 of 721 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 512 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1357 of 1357 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1385 of 1385 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1536 |
-| code | 5392 |
-| data | 542432 |
-| padding | 48 |
+| code | 5522 |
+| data | 542198 |
+| padding | 152 |
 | unused | 358912 |
 
 ## Code units
@@ -34,11 +34,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 33 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 77 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 583 | 48 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 592 | 48 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 89 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 137 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
-| Robocop (1987)(Ocean)[cr QTX][t +1 Freestyle].adf bytes 2048-2560 (code never loaded by a reference run) | 1 | 0 | 0 |
+| Robocop (1987)(Ocean)[cr QTX][t +1 Freestyle].adf bytes 2048-2560 (code never loaded by a reference run) | 1 | 19 | 0 |
 
 ## Cases handled
 
@@ -122,7 +122,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - robocop (1987)(ocean)[cr qtx][t +1 freestyle]/Robocop (1987)(Ocean)[cr QTX][t +1 Freestyle].adf: blocks 1452-1464 (bytes 743424-750080) outside the filesystem hold data, not code (opcode density 0.006, entropy 6.92)
 - robocop (1987)(ocean)[cr qtx][t +1 freestyle]/Robocop (1987)(Ocean)[cr QTX][t +1 Freestyle].adf: blocks 1474-1486 (bytes 754688-761344) outside the filesystem hold data, not code (opcode density 0.006, entropy 6.88)
 - robocop (1987)(ocean)[cr qtx][t +1 freestyle]/Robocop (1987)(Ocean)[cr QTX][t +1 Freestyle].adf: blocks 1496-1508 (bytes 765952-772608) outside the filesystem hold data, not code (opcode density 0.000, entropy 3.78)
-- 1 never-loaded region(s), 512 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 - 4 packed track region(s), 140800 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)

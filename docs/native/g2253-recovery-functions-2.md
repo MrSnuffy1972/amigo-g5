@@ -5,6 +5,128 @@
 ### Railroad Tycoon (1990)(MicroProse)[cr CSL](Disk 1 of 2)[a].adf:game
 (continued)
 
+- `process_message_queue_5`: Iterates through a queue by calling a routine to retrieve messages, extracts data from each message into global variables, updates flags based on specific integer values, and updates a 32-bit value using data from a table before returning it.
+- `update_state_machine_parameters_7`: Uses an input value to index into a jump table to perform various assignments to a memory block, checking specific bits in a global variable before writing constant values to offsets within that block and calling itself.
+- `jump_to_string_handler_5`: Redirects execution to another routine that copies a null-terminated string to a destination buffer and updates global flags.
+- `dispatch_jump_instruction`: Performs a long jump to the address stored in the current program counter.
+- `execute_function_pointer_loop_2`: Decrements a 16-bit value in a register and repeatedly calls a function pointer located at an offset from a global variable until the register reaches zero.
+- `validate_pointer_2`: Calls a routine that checks if a pointer or a value within a structure matches a specific constant, returning the pointer if it matches or zero otherwise.
+- `clip_rectangle_area_3`: Clamps two values against limits, calculates a new width and height, updates two pointers in a global structure using offsets from a base address, and calls a function pointer with the resulting dimensions.
+- `jump_to_subroutine_3`: Performs an indirect jump to a location stored at a specific memory address.
+- `populate_resource_metadata_array`: Calculates a series of values based on data from a structure and calls initialize_resource_string_table in several loops to store the results into a global array.
+- `dispatch_to_update_button_state_6`: Performs a jump to the update_button_state routine.
+- `process_handler_list`: Iterates through a table of 32 short integers, and if an entry is positive and its corresponding pointer in a global structure is non-zero, it clears that pointer, clears the table entry, and calls a routine via a pointer found at an offset in that global structure.
+- `dispatch_conditional_routine`: Checks a global variable and calls another routine with different arguments based on whether that variable is 1, 2, 3, or 4.
+- `tail_jump_to_add_table_element_2`: Contains a single unconditional jump to a fixed target, so it acts as a trampoline: it transfers control to the add_to_table_element routine, which subtracts a 16-bit value from a global variable and adds the same value to a 16-bit table element selected by an offset.
+- `calculate_sprite_clipping_parameters`: Copies a sequence of 16-bit values from a table into a global structure, calculates the intersection of a sprite's bounding box with a viewport to determine visible dimensions and offsets, and updates several global variables with the resulting clipping coordinates and dimensions.
+- `jump_to_clamp_string_bounds`: Immediately jumps to the clamp_string_bounds routine.
+- `jump_to__waittof`: Jump stub: passes control straight on to _WaitTOF.
+- `jump_to_string_copy_4`: Transfers execution to a routine that copies a null-terminated string from a source pointer to a destination pointer with a maximum length limit.
+- `dispatch_resource_attribute_flags`: Reads a 16-bit value from a table using an index derived from a parameter, then performs a series of conditional calls to other routines based on the state of specific bits within a secondary attribute bitmask located at an offset from a base address.
+- `apply_graphics_attributes_7`: Updates a pointer in a structure using an offset from a global variable, calls two function pointers, modifies a byte at offset 27 of a structure, sets bit 3 of a byte at offset 33 of that structure, and calls two more function pointers.
+- `compute_absolute_value_4`: Checks if a signed integer parameter is negative and, if so, negates it before calling another routine.
+- `update_hashed_index_and_fetch_value`: Calls a routine to calculate a hash-based offset, stores a bit-shifted portion of the result into a structure at offset 948, and returns a 32-bit value composed of the upper bits of the result and a 16-bit value fetched from a table using a masked index.
+- `jump_to_address_23`: Performs an indirect jump to a long address.
+- `jump_to_hardware_register`: Performs a long jump to a specific hardware register address.
+- `jump_to_string_copy_19`: Returns immediately by jumping to another routine that copies a null-terminated string from a source pointer to a destination pointer.
+- `iterate_and_branch_2`: Performs a loop that calls itself with modified parameters based on a byte value from a table, then performs two conditional calls using values derived from a pointer-referenced structure, and finally increments a global variable.
+- `format_train_report_string`: Iterates through a table of train or route data to format a report string, calculating string or numeric bounds and appending a delimiter.
+- `update_attribute_flags_and_clamp_2`: Clamps rectangle dimensions using a routine, writes a constant value to an offset of 14 in a structure, and conditionally calls a routine twice based on the first and second bits of a global variable.
+- `process_message_queue_11`: Loops through a queue by calling a function to retrieve messages, extracts values from offsets 20, 28, and 26 of each message, updates global flags based on the value at offset 28, and updates a 32-bit value by concatenating bytes from a table based on values at offsets 20 and 26.
+- `jump_to_string_copy_15`: Performs a jump to another routine that copies bytes from a source string to a destination until a null terminator is encountered.
+- `dispatch_jump_instruction_2`: Performs an indirect jump to an address stored at a specific location in memory.
+- `rotate_nibble_loop_2`: Calls another routine eight times to rotate bits in d0.
+- `calculate_string_length_8`: Iterates through a null-terminated string using a pointer in a register, incrementing a counter until a zero byte is encountered, and returns the total byte count.
+- `dispatch_string_copy_task_2`: Checks if a global byte is not negative one, then iterates through a table to call a routine that copies strings or bytes from a source to a global location.
+- `toggle_global_flag_via_jump_10`: Sets a 16-bit value at offset 10 of a global structure to zero, calls another routine, sets that same value to one, and returns via a long jump.
+- `execute_callback_table_4`: Calculates an offset into a global table using a provided parameter and executes three function pointers stored within the resulting structure.
+- `validate_pointer_constant_2`: Checks a pointer within a structure at an offset of 86 and returns it if the word at offset 20 of the pointed-to location is 1024, otherwise it returns zero.
+- `clip_and_update_rect`: Clamps a rectangle's dimensions, updates two pointers in a structure based on a table offset, and calls a function pointer with the resulting dimensions.
+- `draw_clamped_sprite_grid`: Calculates screen coordinates based on a comparison of a value in a table and then calls apply_clamped_graphics to draw a base element followed by a loop of elements whose positions are derived from a byte array.
+- `remap_message_id_2`: Calls a routine to retrieve a mapped value and then applies a secondary set of conditional transformations to that value.
+- `sync_button_state_data_3`: If two global variables are non-zero, it calls update_button_state, copies two 16-bit values from a table at offsets 16 and 18 into global variables, and stores those values into two other global variables; otherwise, it clears three global variables and returns.
+- `loop_until_global_zero`: Saves a 16-bit value from a global variable, executes another routine in a loop while that global variable is not zero, and then restores the original value to the global variable.
+- `dispatch_state_callback`: Checks a global variable and calls another routine with different arguments based on whether the value is 1, 2, 3, or 4.
+- `copy_string_with_limit_17`: Calculates the length of a null-terminated string and then copies it to a destination buffer, stopping if a limit of 32766 bytes is reached or a null terminator is encountered.
+- `apply_graphics_attributes_12`: Sets a pointer in a structure to an entry in a table, calls two function pointers, sets a byte at offset 27, sets bit 3 of a byte at offset 33, and calls two more function pointers.
+- `format_numeric_string_with_commas_3`: Checks if a value is within a specific range and calls handle_numeric_range_and_copy to populate a global buffer with a formatted string, inserting thousands separators based on the magnitude of the value.
+- `select_maximum_value_9`: Compares two 16-bit values and returns the larger of the two by updating the first parameter if it is smaller than the second, or updating it again if the second parameter is smaller than the current value.
+- `jump_to_string_modification_routine`: Performs a long jump to a routine that modifies a string and assigns a parameter to a global structure.
+- `jump_to_string_copy_routine_3`: Transfers execution to another routine that copies bytes from a source pointer to a destination pointer until a null terminator is encountered.
+- `format_financial_report_string`: Constructs a formatted text report by iterating through a table of financial labels and numeric values, converting numbers to strings and appending them or calculating running totals for a summary or receipt-style output.
+- `update_structure_attributes`: Calls another routine with various parameters, sets a 16-bit value at offset 14 of a structure, conditionally calls another routine twice based on bits in a global variable, clears that global variable, sets a global variable to 1, and calls another routine.
+- `jump_to_bit_rotation_routine_8`: Calls a routine that performs eight bit rotations on the contents of register d0.
+- `recurse_with_incremented_parameter_3`: Performs a jump to a long address.
+- `perform_indirect_jump`: Performs an indirect jump to an address held in a memory location.
+- `clip_blit_rect_7`: Clamps a rectangle's coordinates within specific bounds, updates two pointers in a structure using offsets from a global variable, and calls a function pointer with the resulting dimensions.
+- `execute_loop_until_zero_6`: Saves a global variable, repeatedly calls another routine while that global variable is non-zero, and then restores the original value to the global variable.
+- `jump_to_numeric_formatter`: Performs a long jump to the routine that converts a numeric value into a string or masked string.
+- `jump_to_string_copy_11`: Transfers execution to a routine that copies a null-terminated string to a destination buffer with a maximum length limit.
+- `apply_graphics_attributes_11`: Updates a pointer in a structure using an offset from a global variable, calls two function pointers, sets a byte at offset 27 of the structure to a parameter value, sets bit 3 of a byte at offset 33 of the structure, and calls two more function pointers.
+- `execute_conditional_jump`: Calls another routine, then conditionally calls another routine with a concatenated 32-bit value if a global variable equals 24, and finally calls another routine.
+- `format_numeric_string_with_commas_2`: Converts a numeric value into a string representation by checking its magnitude and calling handle_numeric_range_and_copy to insert specific characters or separators into a global buffer based on the value's scale and decimal position.
+- `jump_to_string_modifier_2`: Performs a long jump to the routine that modifies a string and assigns a parameter.
+- `copy_null_terminated_string_14`: Copies bytes from a source pointer to a destination pointer in a loop until a zero byte is encountered, including the zero byte in the destination.
+- `format_locomotive_statistics_string`: Constructs a formatted string containing locomotive specifications like speed, power, and price by calculating string offsets and appending extensions or numeric conversions.
+- `modify_path_string`: Calls another routine using a global variable and a value from a table, then calls another routine using a pointer derived from a global variable and a parameter.
+- `jump_to_null_address`: Performs an unconditional jump to address zero.
+- `jump_to_rotate_nibble_loop_2`: Calls a routine that rotates bits in a register eight times and then jumps to another routine.
+- `count_null_terminated_string_length`: Iterates through a null-terminated string pointed to by a parameter, incrementing a counter for each byte until the null terminator is reached, and returns the total byte count.
+- `toggle_global_flag_and_call_3`: Sets a byte at offset 10 of a global structure to zero, calls another routine, sets the same byte to one, and returns.
+- `clip_rectangle_area_2`: Clamps a rectangle's dimensions within specific bounds, updates a pointer in a structure using a value from a table, and calls another routine with the resulting dimensions.
+- `dispatch_state_driven_jump`: Checks a global variable and performs a jump to another routine, potentially passing a calculated 32-bit parameter based on values stored in other global variables.
+- `jump_to_string_copy_3`: Performs a jump to a routine that copies a null-terminated string from a source pointer to a destination pointer with a maximum length limit.
+- `update_graphics_attributes`: Calculates an address by adding an offset to a global table based on a parameter, stores this address in a structure, calls four function pointers via a global variable, modifies a byte at offset 27 and sets bit 3 of a byte at offset 33 within the structure, and then calls two more function pointers.
+- `jump_to_conditional_loop_handler`: Performs a long jump to another routine that executes a series of conditional loops based on the state of global variables.
+- `find_maximum_of_three`: Compares two parameters against a third value and returns the largest of the three.
+- `jump_to_sub_3a`: Performs an unconditional long jump to a routine located at a different memory segment.
+- `copy_null_terminated_string_10`: Copies bytes from a source pointer to a destination pointer until a zero byte is encountered, including the terminator, then returns.
+- `update_global_array`: Updates a range of a global array with a specific value if certain conditions related to a parameter and a global variable are met.
+- `update_accomplishment_text_display`: Iterates through a list of data structures to find entries matching a specific identifier, then calls format_currency_string and update_clamped_rectangle_attributes to update text and display dimensions for each match found.
+- `load_address_and_branch`: Clears register d7, loads a pointer into register a3, and performs a short branch to another routine.
+- `search_and_format_revenue_string_2`: Iterates through a table of data using nested loops to find a specific value, then calls search_and_format_revenue_string to format the result, jump_to_rotate_nibble, set_flag_and_restore, dispatch_string_copy_via_jump, and copy_string_with_limit_30.
+- `format_revenue_string_table`: Iterates through multiple nested loops to search a table of data for a specific value, then calls search_and_format_revenue_string to format and copy a string related to revenue into a destination buffer.
+- `search_and_format_revenue_string`: Iterates through a table of data to find a specific value, then uses a series of routines to format and copy a string related to revenue into a destination buffer.
+- `format_currency_string`: Iterates through a table of values to find matches for a specific numeric identifier, then performs a series of string manipulations and formatting operations to construct a text representation of a monetary value.
+- `process_history_text_list_data_2`: Iterates through a list of structures, performing division and modulo operations by 200 on values to derive new parameters for subsequent function calls.
+- `process_history_text_list_data`: Iterates through a list of structures, performing division and modulo operations by 200 on values to derive new parameters for subsequent function calls.
+- `process_nested_list_structures_2`: Iterates through a list of structures, performing division and modulo operations by 200 on values to derive new parameters for subsequent function calls.
+- `process_nested_list_structures`: Iterates through a list of structures, performing division and modulo operations by 200 on values to derive new parameters for subsequent function calls.
+- `process_list_elements_and_update_graphics`: Iterates through a list of structures, performing calculations based on values in a table and calling execute_indirect_function_calls_3 to update graphics attributes and structure members.
+- `format_connection_string`: Uses the strings "connects" and "to" to construct a message, calling copy_string_with_limit_30, populate_table_entry_from_index, and modify_global_structure.
+- `execute_indirect_function_calls_3`: This routine is called via a pointer in data and is invoked by format_connection_string, sort_and_process_list_elements_2, modify_global_structure, swap_and_call_global_pointer, execute_repeated_function_calls, apply_graphics_attributes_17, and store_hashed_index_value.
+- `sort_and_process_list_elements_2`: Performs an insertion sort on a list of elements stored in a global table and then iterates through the sorted results to call another routine multiple times with various calculated offsets and values.
+- `clear_and_branch`: Clears a 16-bit word at an offset from a5, sets d7 to zero, and branches to another routine.
+- `update_structure_values`: Copies a word from a memory location at an offset of minus 36 from a5 to minus 36 from a5, compares a byte at a2 to 255, and if not equal, sets a byte at minus 36 from a5 to 255, then compares a word at offset minus 52 from a5 with d0, and if greater than, sets a word at offset minus 26 from a5 to 3 and d6 to 6 before branching.
+- `update_list_elements`: Copies two 16-bit words from a structure to another location, decrements a counter, and loops while the counter is greater than a value from a structure, otherwise it copies two more words and branches to another routine.
+- `sort_and_process_list_elements`: Increments a counter at offset 22 of a structure and performs a comparison-based sort on a list of elements.
+- `process_history_text_list`: Iterates through a list of structures, performing division and modulo operations by 200 on values to derive new parameters for subsequent function calls.
+- `modify_global_structure`: Sets a 16-bit value at offset 16 of a structure to 4, then checks a global variable; if it is zero, it calls three other routines with various arguments, calls another routine with a pointer and a limit, and if the return value is greater than 41, sets a global variable to zero.
+- `update_clamped_rectangle_attributes`: Calls clamp_and_modify_attributes to set dimensions, writes a constant value to an offset of 14 in a structure, and conditionally calls clamp_and_modify_attributes twice based on the first and second bits of a global variable.
+- `swap_and_call_global_pointer`: Saves the current value of a global word to a local variable, updates that global word with a new value provided in a parameter, calls another routine, and then restores the original value to the global word.
+- `jump_to_rotate_nibble`: Jumps to a routine that rotates bits in d0 eight times.
+- `count_string_bytes_6`: Calculates the number of bytes in a null-terminated string.
+- `dispatch_string_copy_via_jump_3`: Performs a long jump to another routine.
+- `set_flag_and_restore`: Sets a 16-bit value at an offset of 10 from a global variable to zero, calls another routine, and then sets that same offset to one.
+- `jump_to_callback_executor`: Jumps to a routine that executes three function pointers from a structure calculated using a parameter and a global table.
+- `execute_repeated_function_calls`: Decrements a 16-bit value in a register and calls a function pointer stored at an offset within a structure in memory until the value reaches zero.
+- `get_valid_pointer_7`: Retrieves a pointer from a structure and returns it if the 16-bit word at offset 20 of the pointed-to structure equals 1024, otherwise it returns zero.
+- `clamp_and_dispatch_rect_3`: Clamps a rectangle's coordinates to a maximum width of 319 and height of 199, updates two pointers in a global structure to point to elements within a table based on provided indices, and calls clip_blit_rect with the resulting dimensions.
+- `dispatch_string_copy_via_jump`: Performs a jump to another routine.
+- `populate_table_entry_from_index`: Calls a routine to copy a string into a destination buffer, then uses an index from a parameter to fetch a 20-byte entry from a table and store it at a specific offset in a global variable.
+- `jump_to_address_31`: Redirects to the long address 288.
+- `dispatch_event_stream_handler`: Acts as a jump table entry that transfers execution to another routine.
+- `copy_string_with_limit_30`: Calculates the length of a null-terminated string and copies its contents to a destination buffer until a null terminator is reached or a limit of 32766 bytes is exceeded.
+- `apply_graphics_attributes_17`: Sets a pointer in a structure, calls two function pointers, updates a byte at offset 27 and sets bit 3 of a byte at offset 33 in a structure, and calls two more function pointers.
+- `jump_to_offset_340`: Performs a jump to address 340.
+- `store_hashed_index_value`: Calls another routine, masks the result, stores a shifted version of the masked value into a global variable at an offset, and returns a concatenated value using a table lookup.
+- `jump_to_target_routine_4`: Performs a long jump to a target address stored in a data pointer.
+- `prepare_sprite_blitter_parameters_5`: Calculates blitter destination coordinates and dimensions based on input parameters, writes these values to a structure in chip RAM, and performs a series of calls to configure the blitter and handle transparency masking via a loop that checks bits in a source table.
+- `jump_to_maximum_finder`: Jumps to another routine that compares two 16-bit values and returns the larger of the two.
+- `copy_null_terminated_string_20`: Copies bytes from a source pointer to a destination pointer until a zero byte is encountered, including the terminator, and then calls copy_string_to_buffer_2.
+- `modify_global_table`: Iterates through a table to clear certain bits of a value and potentially swap bits, then clears a range of a global buffer and resets several global variables.
+- `jump_to_string_handler_12`: Performs a long jump to a routine that copies a null-terminated string to a destination buffer and updates global flags based on a provided value.
+- `jump_to_rotate_nibble_loop_13`: Calls the rotate_nibble_loop routine via a long jump.
 - `populate_global_string_table`: Checks if a global flag is not negative one, then iterates through a table to call a routine that copies strings or bytes from a source to a global location, updating a pointer and a counter during the process.
 - `copy_string_with_limit_27`: Calculates the length of a null-terminated string and copies it to a destination buffer, stopping if a limit of 32766 bytes is reached or the null terminator is encountered.
 - `jump_to_string_copy_26`: Jumps to another routine that copies a null-terminated string from a source pointer to a destination buffer.

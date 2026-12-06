@@ -5,6 +5,52 @@
 ### atlantis
 (continued)
 
+- `process_scale_tables_2`: The routine iterates over a set of scale tables and, when a table entry is active, decrements a counter and removes the corresponding entry.
+- `find_best_phonetic_match_2`: The routine iterates over a table of 16-bit entries and a byte string, computing a distance metric for each entry using three byte values and a global variable table.
+- `copy_struct_array`: The routine copies a fixed-size structure from a source pointer to a destination pointer using a repeat count stored in the second field of the source structure.
+- `copy_bytes_from_source`: The routine copies a number of bytes from a source pointer to a destination pointer.
+- `copy_struct_array_then_tail_bytes`: The routine copies a block of structures from a source pointer to a destination pointer and then copies a trailing byte tail.
+- `return_byte_from_pointer`: The routine returns the byte pointed to by the argument without performing any other operation.
+- `combine_two_bytes`: The routine reads a byte from the first element of a byte pointer and a byte from the second element, then returns a 16-bit value formed by concatenating the second byte as the high byte and the first byte as the low byte.
+- `build_32bit_value_from_array`: The routine constructs a 32-bit value by concatenating four bytes taken from an array pointed to by the argument.
+- `return_pointer_dereferenced_value`: The routine receives a pointer in a register and returns the 32-bit value stored at that address.
+- `return_pointed_value`: The routine receives a pointer to a 16-bit value and returns the contents of that memory location unchanged.
+- `swaps_structure_bytes_pairwise`: Reads the structure address from the stack and exchanges the byte at offset 0 with the byte at offset 3, and the byte at offset 1 with the byte at offset 2, then returns.
+- `tiny_ori_ori`: Small routine of 2 instructions that merges 0 into d0, then merges 0 into d0.
+- `extract_word_from_word`: The routine extracts bytes from a 32-bit parameter and stores them into a global variable and two RAM locations, then calls another routine with the high word of the parameter and returns the address of the global variable.
+- `return_parameter_unchanged`: The routine receives a 32-bit value and returns it unchanged.
+- `swap_bytes_in_word_and_high_word`: The routine takes a 32-bit value and swaps the bytes within the low 16-bit word and within the high 16-bit word, returning the transformed 32-bit value.
+- `frag_move_rts_2`: Short code fragment that copies the memory at an offset from a7 to d0, then returns.
+- `frag_move_ror_rts`: Short code fragment that copies the memory at an offset from a7 to d0, then rotates d0 right by 8, then returns.
+- `find_string_in_block`: The routine searches a series of variable-length blocks for a 4-byte pattern, updating three global variables with the current block pointer and its bounds.
+- `empty_routine_18`: The routine contains no instructions.
+- `find_resource_entry`: The routine searches a resource table for an entry whose identifier matches a given value.
+- `search_table_entry_by_hash`: The routine walks a linked table of variable-length entries using a global base pointer and size fields.
+- `find_string_in_block_2`: The routine searches a series of variable-length blocks for a 4-byte pattern, updating three global variables with the current block pointer and its bounds.
+- `skip_empty_tile_rows`: The routine computes a width from two structures and a base pointer, then scans a block of memory for empty entries.
+- `set_blitter_copy_parameters`: The routine writes fixed values to Amiga custom chip registers for blitter control and mask, then for each pair of shorts from two tables it computes a size from their difference, programs source and destination pointer registers with an offset derived from the first short and the two integer parameters, sets blitter size, triggers the blitter by writing DMACON to enable DMA, and repeats a fixed number of times.
+- `store_offsets_and_wait_flag`: The routine stores the sum of a short and two registers into two 32-bit fields of a structure pointed to by a register, stores a 16-bit value into another field of the same structure, then loops until a flag bit in the structure clears.
+- `wait_for_flag_clear`: The routine receives a pointer in a0 and repeatedly checks the byte at offset two from that pointer.
+- `propagate_table_entries_5_2`: The routine calls another routine three times with arguments derived from an uninitialized register value and the routine's parameters.
+- `decode_message_block`: The routine uses a global variable as a length and as a base pointer, and for each block it walks a table of byte values derived from a shifting bitstream.
+- `decode_and_write_bytes_3`: The routine uses a global variable as a loop count and as a base pointer, and for each iteration it updates a global pointer table entry and writes a byte derived from a table lookup into memory addressed by the pointer.
+- `dispatch_by_index_2`: The routine extracts an index from the first argument and uses it to look up a function pointer in a table of globals.
+- `dispatch_by_index`: The routine checks a global flag and a high byte of the first argument to select a handler from a table of function pointers or from a table of structures containing a function pointer at offset 48.
+- `initialize_script_handler`: The routine initializes a script handler structure pointed to by its parameter, sets a global flag and a global variable, then calls another routine and processes a small table of function pointers stored in the global variable.
+- `aggregate_callback_flags_2`: The routine calls another routine, then iterates over a table of pointers and for each non-zero entry calls a callback located at a fixed offset and ORs the returned value into an accumulator.
+- `aggregate_callback_flags`: The routine iterates over a table of pointers, calling a callback stored at an offset from each entry when present and accumulating the returned flags with a bitwise OR into a register.
+- `aggregate_callback_results_2`: The routine walks a table of pointers in memory until a global variable marks the end.
+- `aggregate_callback_results`: The routine walks a table of pointers in memory until a global variable marks the end.
+- `aggregate_flags_from_table_2`: The routine iterates over a table of pointers referenced by a global variable and, for each non-zero entry, loads a code pointer from an offset within the pointed-to structure, calls the referenced routine, and ORs the returned 16-bit value into an accumulator which is returned.
+- `aggregate_flags_from_table`: The routine walks a table of pointers in memory until a global variable marks the end.
+- `accumulate_callback_results_4`: The routine initializes a small argument block on the stack and then walks a table of pointers stored in a global variable.
+- `accumulate_callback_results_3`: The routine builds a small argument block on the stack and walks a table of pointers stored in a global variable.
+- `accumulate_callback_results`: The routine walks a table of pointers and for each non-zero entry calls a callback at a fixed offset with an accumulated value.
+- `accumulate_callback_results_2`: The routine walks a table of pointers and for each non-zero entry calls a callback at a fixed offset with an accumulated value.
+- `process_message_with_callbacks`: The routine checks a four-byte pattern in the argument and, if it matches, walks a table of pointers and for each non-zero entry calls a callback at a fixed offset with an offset into the argument, accumulating the offset.
+- `accumulate_table_offsets_2`: The routine walks a table of pointers in memory until a global variable marks the end.
+- `accumulate_table_offsets`: The routine walks a table of pointers in memory until a global variable marks the end.
+- `dispatch_callbacks_by_byte`: The routine stores a byte from the argument into a global variable and, if the byte is below a threshold, walks a table of pointers and calls a callback at a fixed offset for each non-zero entry.
 - `iterate_callback_table_2`: The routine stores a byte from a register into a global variable and then walks a table of pointers in memory until a global variable marks the end.
 - `iterate_callback_table`: The routine walks a table of pointers in memory until a global variable marks the end.
 - `return_global_byte`: The routine returns the contents of a global variable as a byte.
@@ -14,7 +60,6 @@
 - `return_all_bits_set`: The routine returns a constant value with all bits set.
 - `return_constant_value`: The routine is empty and returns a constant value.
 - `aggregate_callback_results_offset_24_2`: The routine iterates over a table of pointers referenced by a global variable and, for each non-zero entry, loads a function pointer located at a fixed offset from the entry, calls it, and ORs the returned 16-bit value into an accumulator which is returned.
-- `aggregate_callback_results_offset_24`: The routine walks a table of pointers in memory until a global variable marks the end.
 - `find_first_nonzero_callback_3`: The routine scans a table of pointers stored in a global variable and increments a counter while the current entry is zero or the called routine returns zero.
 - `find_first_nonzero_callback`: The routine increments a counter while the current table entry is zero or the called routine returns zero, advancing the table pointer each iteration, and returns the counter or zero if the limit is exceeded.
 - `find_first_nonzero_callback_2`: The routine increments a counter while the current table entry is zero or the called routine returns zero, advancing the table pointer each iteration, and returns the counter when a non-zero result is found or zero after the limit.
@@ -93,6 +138,7 @@
 - `search_global_table_3`: The routine loops over a small range of indices, comparing a byte and a short field from a structure against fixed values.
 - `return_negative_one_2`: The routine is empty except for returning a constant value.
 - `return_negative_one_3`: The routine contains no instructions and returns a constant negative one value.
+- `return_constant_7`: Returns the constant an address in d0 to the caller without any other effect.
 - `clear_table_entries_2`: The routine iterates over eight entries of a table, writing zero to the same offset in each entry, then writes a constant to a global variable and clears another global variable before returning.
 - `set_global_to_constant`: The routine stores the constant 100 into a global variable and then returns.
 - `compute_table_offset`: The routine computes an offset into a global variable by multiplying the low word of the parameter by a constant and adding it to the base of the global variable, then returns a pointer to the resulting location.
@@ -112,6 +158,15 @@
 - `conditionally_store_fields`: The routine checks a condition involving two parameters and, if true, writes several fields from the parameters into a structure pointed to by the first parameter; otherwise it returns minus one.
 - `clear_word_at_offset`: The routine clears a 16-bit word at a fixed offset from a pointer passed in a register by writing zero to the computed address and then returns.
 - `get_field_by_index_2`: The routine returns a byte or word field from the structure pointed to by the first argument based on the second argument, or returns all ones for unsupported indices.
+- `frag_ori_moveq_move_bra`: Short code fragment that merges 24 into the memory at a0, then merges 36 into the memory at a6 (advancing a6), then merges 48 into the memory at an offset from a2, then merges 66 into the condition codes, then loads 0 into d0, then copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_bra_7`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_bra_8`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_bra_9`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_bra_10`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_bra_11`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_bra_12`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_bra_13`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
+- `frag_move_bra_14`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
 - `return_negative_one_4`: The routine contains no instructions and is effectively empty.
 - `decode_variable_length_integer`: The routine reads a variable-length integer from a byte stream pointed to by the argument pointer.
 - `compute_absolute_difference`: The routine returns the absolute difference between two unsigned arguments.
@@ -127,6 +182,8 @@
 - `check_and_clear_byte_field`: The routine checks if a byte in a structure matches a value at a calculated offset.
 - `clear_flag_and_recurse`: The routine reads a byte from the argument buffer and compares it with a byte from a table indexed by the first byte of the buffer plus an offset from a structure.
 - `update_byte_if_match`: The routine compares a byte from a parameter pointer with a byte at a calculated address.
+- `dispatch_byte_offset_read`: Reads a selector byte from the stack arguments, subtracts 18, and if the result is between 0 and 5 inclusive, jumps through a jump table to one of six cases that each return a single byte read from the pointer in a3 at different offsets.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `initialize_linked_list`: The routine clears three globals and then builds a singly linked list of 24 entries starting from a global variable.
 - `return_zero_4`: The routine returns the constant zero.
 - `update_linked_list_timers`: The routine walks a linked list starting at a global pointer, updating two fields of each node by adding a value and splitting the result into high and low parts.
@@ -182,6 +239,8 @@
 - `decode_byte_pairs`: The routine iterates over a count derived from a parameter and writes two bytes from a source pointer into a destination buffer offset by an index, combining nibbles to form each output byte.
 - `advance_byte_pointer`: The routine examines a leading byte and, depending on its value, advances a pointer through a byte stream using a table lookup or a variable-length integer decoder, then writes the updated pointer back.
 - `empty_routine_20`: The routine contains three instructions that perform no observable work and then return.
+- `empty_stub_11`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_c_function_3`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `return_constant_value_2`: The routine returns a constant all-ones value without accessing memory or calling other routines.
 - `clear_table_entries_4`: The routine clears a block of a global variable by zeroing four consecutive long words for each of twenty-four iterations, advancing the pointer by forty bytes each time, and stores the result of another routine into the fifth long word of each entry.
 - `iterate_table_and_call_routine`: The routine iterates over a fixed-size table starting at a global variable, stepping by a constant stride, and calls another routine for each entry.
@@ -252,6 +311,10 @@
 - `initialize_structure_fields_2_2`: Computes a difference between an uninitialized short and a field in a structure pointed to by an uninitialized pointer, stores the division and remainder of that difference by another uninitialized short into fields, writes a sign byte, and clears a word field.
 - `initialize_structure_fields_2`: The routine writes a zero divided by an uninitialized short to a short field, stores a constant byte, stores zero modulo the uninitialized short to another short field, and clears a word field in a structure pointed to by an uninitialized pointer.
 - `set_flag_and_modulo`: The routine writes a byte value to an offset in a structure pointed to by a pointer, stores the remainder of a division of two short values from registers into another offset in the same structure, and clears a word at a further offset in the structure.
+- `check_and_zero_structure_field`: Saves registers d6-d7 and a2-a3 on the stack, retrieves two pointers from the caller's frame, zeroes d6, then reads a word at offset 4 of the structure in a3; if that word is nonzero and less than or equal to 17 it subtracts 17 from it, clears the first byte of the structure, sets d0 to zero, and branches to an exit point.
+- `advance_animation_frame_counter`: Updates a frame position field at offset 2 of the structure in a3 by adding deltas from offsets 26 and 28, wraps an accumulated value at offset 32 against a threshold at offset 22, and when the frame changes calls another routine with the new frame index to look up a result stored through a global pointer.
+- `frag_clr_move_bra`: Short code fragment that clears the memory at a3, then copies d6 to d0, then jumps to another point in the code.
+- `saves_calls_helper_and_returns_d6`: Pushes a3 onto the stack, calls a helper routine, removes the pushed value from the stack, and moves d6 into d0.
 - `conditional_index_table_2`: The routine returns a value derived from the parameter, or indexes a global variable with a computed offset based on parts of the parameter when certain range checks pass, otherwise it calls another routine and shifts the result.
 - `conditional_index_table`: The routine checks two uninitialized values against constants and, if the condition is true, calls another routine.
 - `index_global_table_and_negate_2_2`: The routine indexes a global variable as a table using an offset formed from an uninitialized byte and an uninitialized short, with sign handling that may negate the result, and returns the byte at that offset.
@@ -343,8 +406,9 @@
 - `copy_string_to_buffer_2`: The routine finds the terminating zero byte of the destination buffer and copies bytes from the source pointer into that location until a zero byte is copied.
 - `skip_flagged_bytes`: The routine increments a byte pointer while the byte at a global table offset by the pointed value has bit 3 set.
 - `convert_number_to_ascii_2_2`: The routine repeatedly calls another routine, stores a byte from a register through a pointer, and then reverses a 12-byte buffer in place before returning the length of the resulting string.
+- `frag_moveq_clr_move_bra`: Short code fragment that loads 97 into d0, then clears d0, then copies the memory at an offset from a7 to d0, then jumps to another point in the code.
 - `convert_number_to_ascii_2`: The routine repeatedly calls another routine, stores a byte from a register through a pointer, and then reverses a 12-byte buffer in place before terminating it with a null byte.
-- `convert_number_to_ascii_3`: The routine converts an integer into ASCII decimal digits using a temporary stack buffer and copies them in reverse order to a buffer.
+- `frag_clr_move_bra_2`: Short code fragment that clears d0, then copies the memory at an offset from a7 to d0, then jumps to another point in the code.
 - `convert_number_to_ascii`: The routine converts an integer into ASCII decimal digits using a temporary stack buffer and copies them in reverse order to a buffer.
 - `reverse_nibbles_from_table_2`: The routine expands a packed nibble value using a global lookup table and writes the resulting bytes in reverse order to a destination, then parses ASCII digits from a pointer, builds a value in a register, handles a sign byte, stores the result into a short pointed to, and returns the number of characters consumed.
 - `reverse_nibbles_from_table`: The routine expands a packed nibble value using a global lookup table and writes the resulting bytes in reverse order to a destination.
@@ -371,7 +435,8 @@
 - `normalize_fixed_point_divide`: The routine divides a 32-bit dividend in d0 by a 32-bit divisor in d1 using a normalized fixed-point method.
 - `clear_flag_and_lookup_entry`: The routine clears a global flag and then checks a global short against a parameter and a table entry.
 - `check_signal_and_process`: The routine obtains a signal mask by calling a function through a pointer derived from a global variable and, if specific bits are set and a pointer in a global variable is non-zero, it calls a function through that pointer.
-- `recursive_undefined_handler`: The routine checks if its integer parameter is zero and returns a zero word in that case.
+- `call_check_signal_and_process`: Call stub: calls check_signal_and_process, then returns to its own caller.
+- `handle_recursive_undefined`: Returns a zero word when its integer parameter is zero, otherwise calls another routine with the parameter, passes the result to a second routine along with a stack slot, and returns the word stored in that slot.
 - `call_library_vector_198`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
 - `call_library_vector_210`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 - `call_library_vector_18`: Library stub: loads a library base from a global variable and calls the library function at offset minus 18 of that base, returning its result to the caller.
@@ -388,6 +453,13 @@
 - `halt_bad_data`: The routine contains no valid instructions and the disassembler stops at the first bad instruction, so it performs no observable operations.
 - `unreachable_single_instruction`: The routine has one instruction and the decompiler timed out, so no pseudo-code is available.
 - `halt_on_bad_data_2`: The routine contains a single instruction that Ghidra flags as bad instruction data.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_3`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_4`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_5`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_6`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_7`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `handle_bad_data_2`: The routine contains no valid instructions and ends because the disassembler encounters bad instruction data.
 - `unreachable_gap_decode`: The routine is empty and contains no executable instructions.
 - `empty_routine_26`: The routine contains no usable instructions; Ghidra truncates control flow due to bad instruction data and the routine ends immediately.
@@ -404,14 +476,17 @@
 - `handle_bad_instruction_5`: The routine contains an unrecognized opcode so Ghidra cannot decode further instructions.
 - `single_instruction_stub`: The routine has one instruction.
 - `unreached_single_instruction`: The routine has one instruction and is marked as unreached because it is a gap decoded as code.
+- `undecodable_bytes_8`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `empty_routine_28`: The routine contains no usable instructions and the decompiler truncates control flow because of bad instruction data.
 - `decode_unreachable_bytes_2`: The routine consists of a single instruction that the disassembler cannot decode, so control flow is truncated immediately.
+- `undecodable_bytes_9`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `handle_bad_data_4`: The routine contains no valid instructions and the decompiler stops control flow because of bad instruction data.
 - `handle_bad_instruction_6`: The routine contains no usable instructions; the disassembly ends immediately with a bad instruction marker, so it performs no observable operations.
 - `handle_bad_instruction_7`: The routine contains no valid instructions and ends immediately due to bad instruction data.
 - `decode_unreachable_bytes_3`: The routine contains no valid instructions and is therefore empty.
 - `given_routine`: The routine contains no usable instructions; the disassembly is truncated due to bad instruction data.
 - `decode_unreachable_bytes_4`: The routine contains no valid instructions and the disassembly ends immediately.
+- `undecodable_bytes_10`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_bad_instruction_data`: The routine contains no usable instructions.
 - `handle_bad_instruction_8`: The routine contains no valid instructions and the decompiler truncates control flow because of bad instruction data.
 - `handle_bad_data_5`: The routine contains no valid instructions; the decompiler truncates control flow because the bytes at the entry are not a recognized 68000 instruction.
@@ -430,31 +505,43 @@
 - `halt_on_bad_data_7`: The routine contains no usable instructions; the disassembler stops at an invalid opcode and the control flow is truncated.
 - `empty_routine_31`: The routine contains no usable instructions; the disassembler stops immediately with a bad instruction and the routine is empty.
 - `unreachable_stub`: The routine contains no valid instructions and is therefore empty.
+- `undecodable_bytes_11`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_12`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_13`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `describe_bad_data_path`: The routine contains an unrecognized instruction sequence and the decompiler inserts a stop in the control flow.
 - `unreachable_code_stub`: The routine is an empty stub that is never reached by the program.
 - `empty_routine_32`: The routine contains no usable instructions and is empty.
 - `decode_unreachable_gap_5`: The routine contains no valid instructions; the disassembly ends immediately with a bad instruction marker.
+- `undecodable_bytes_14`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `handle_bad_instruction_10`: The routine contains no valid instructions and ends immediately.
 - `unreachable_truncated_routine`: The routine is unreachable and contains no valid instructions; Ghidra detects bad instruction data and truncates control flow immediately.
 - `handle_bad_instruction_11`: The routine contains no recoverable instructions; the disassembly ends with a bad instruction marker and no further code is present.
 - `handle_bad_instruction_data_2`: The routine contains no recoverable instructions; the decompiler truncates control flow because the bytes at the entry cannot be decoded as valid 68000 opcodes.
 - `decode_unreachable_bytes_6`: The routine consists of a single instruction that the disassembler cannot decode, so control flow is truncated.
+- `undecodable_bytes_15`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_16`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `truncated_control_flow`: The routine contains no usable instructions in the current disassembly; control flow is truncated due to bad instruction data, so no observable operations on registers, memory or a global variable are present.
 - `handle_bad_instruction_data_3`: The routine contains no valid instructions.
 - `handle_bad_instruction_data_4`: The routine contains no valid instructions; the decompiler truncates control flow because the bytes at the entry point are not a recognizable 68000 instruction.
 - `trap_on_undecodable_bytes`: The routine consists of a single instruction that Ghidra could not decode, so the decompiler truncated control flow at that point.
 - `decode_unreachable_gap_6`: The routine is a single instruction that the disassembler cannot decode, so control flow is truncated.
+- `undecodable_bytes_17`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `decode_bad_data`: The routine contains no usable instructions and the disassembler stops because the instruction stream is invalid.
 - `decode_unreachable_bytes_7`: The routine consists of a single bad instruction that the disassembler cannot decode, so the control flow is truncated.
+- `undecodable_bytes_18`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `truncate_control_flow_2`: The routine contains no valid instructions and the decompiler inserts a control-flow truncation.
 - `handle_bad_data_6`: The routine contains no usable instructions; the disassembly ends with a bad instruction and the control flow is truncated.
 - `decode_unreachable_bytes_8`: The routine contains no valid instructions; the disassembly is truncated because the bytes do not form a recognized opcode sequence.
+- `undecodable_bytes_19`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_20`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `handle_bad_data_7`: The routine contains no valid instructions and the disassembler truncates control flow because of bad instruction data.
 - `empty_routine_33`: The routine contains no usable instructions and the disassembly ends with a bad instruction marker.
 - `halt_on_bad_data_8`: The routine contains a single bad instruction and Ghidra truncates control flow there.
 - `handle_bad_data_8`: The routine contains no valid instructions and the decompiler stops the control flow.
 - `handle_bad_instruction_12`: The routine contains no usable instructions; the decompiler truncates control flow because the bytes at the entry point are not valid 68000 opcodes.
 - `empty_unreached_routine`: The routine is empty and contains no executable instructions.
+- `undecodable_bytes_21`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_22`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `empty_routine_34`: The routine contains no usable instructions; the disassembler stops immediately with a bad instruction, so it performs no observable operations on registers, memory, or a global variable.
 - `execute_bad_data`: The routine contains an instruction that the disassembler cannot decode, so the decompiled control flow stops at that point.
 - `empty_routine_35`: The routine contains no usable instructions; the disassembler stops immediately with a bad instruction and the control flow is truncated.
@@ -465,25 +552,47 @@
 - `empty_routine_38`: The routine contains no usable instructions; the disassembler stops at bad instruction data and the routine is empty.
 - `unknown_routine`: The routine contains no usable instructions; the disassembler stops because the instruction stream is invalid.
 - `unreachable_stub_2`: The routine contains no valid instructions and is never reached by the program.
+- `undecodable_bytes_23`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_24`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_25`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_26`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_27`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_28`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_29`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_30`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_31`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_32`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_33`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `handle_bad_data_9`: The routine contains no valid instructions and the decompiler stops the control flow because of bad instruction data.
 - `halt_bad_data_2`: The routine contains a single instruction that the decompiler cannot decode.
 - `empty_routine_39`: The routine contains no usable instructions; Ghidra reports bad instruction data and truncates control flow, so it performs no observable operations on registers or memory.
 - `truncated_bad_data_routine`: The routine contains no valid instructions and the control flow is truncated because the bytes at its entry cannot be decoded as 68000 opcodes.
 - `decode_and_store_byte`: The routine appears to be truncated by the disassembler due to bad instruction data, so no reliable control flow can be recovered.
 - `halt_on_bad_data_10`: The routine contains no usable instructions; the disassembly ends immediately with a bad instruction marker.
+- `undecodable_bytes_34`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_35`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `handle_bad_data_10`: The routine contains no valid instructions and ends immediately.
 - `handle_bad_instruction_13`: The routine contains no valid instructions; the decompiler truncates control flow because the bytes at the entry point are not a recognized 68000 instruction.
 - `empty_unreached_routine_2`: The routine contains no reachable instructions; it is empty and never executed.
+- `undecodable_bytes_36`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_37`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_38`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_39`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `handle_bad_instruction_14`: The routine contains no valid instructions and is truncated by the disassembler.
 - `unreachable_truncated_routine_2`: The routine is unreachable and the disassembly ends with a bad instruction, so control flow is truncated.
 - `bad_data_truncating_routine`: The routine contains no valid decoded instructions in the provided view; the decompiler stops decoding and the control flow is truncated.
 - `handle_bad_data_11`: The routine contains no valid instructions and ends immediately.
 - `truncated_control_flow_2`: The routine contains a single instruction that the disassembler cannot decode, so control flow is truncated at the entry point.
+- `undecodable_bytes_40`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_41`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_42`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `empty_routine_40`: The routine contains no usable instructions; the decompiler truncates control flow because of bad instruction data.
 - `decode_unreachable_gap_7`: The routine is a single unreachable block that the disassembler marks as containing bad instruction data, so it performs no observable operations and ends immediately.
+- `undecodable_bytes_43`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_bad_data_11`: The routine contains no valid instructions and is described as bad instruction data.
 - `halt_routine`: The routine is empty, containing no disassemblable instructions, so it performs no observable work.
 - `halt_on_bad_data_12`: The routine contains no valid instructions and is described as bad instruction data.
+- `undecodable_bytes_44`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `empty_routine_41`: The routine contains no usable instructions; the disassembly is truncated due to bad instruction data and the control flow ends immediately.
 - `empty_routine_42`: The routine contains no usable instructions; the disassembly ends immediately with a bad instruction and the control flow is truncated.
 - `halt_on_bad_data_13`: The routine contains no valid instructions; the disassembler stops at bad instruction data and the control flow is truncated.
@@ -491,6 +600,7 @@
 - `unreached_gap_decode`: The routine is reached only via an unreached code gap and contains no valid instructions.
 - `handle_bad_instruction_data_5`: The routine contains no usable instructions and the disassembler truncates control flow because of bad instruction data.
 - `halt_on_bad_data_14`: The routine contains no valid instructions and the decompiler reports bad instruction data, so control flow is truncated.
+- `undecodable_bytes_45`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_bad_data_15`: The routine contains no valid 68000 instructions and is truncated by the disassembler.
 - `halt_on_bad_data_16`: The routine contains no valid 68000 instructions and is truncated by the disassembler.
 - `unknown_one_instruction_routine`: The routine consists of a single instruction that the disassembler cannot decode, so control flow is truncated at entry.
@@ -501,13 +611,22 @@
 - `bad_instruction_handler`: The routine contains no usable instructions and the decompiler stops with a bad instruction warning.
 - `parse_and_decompress_data`: The routine contains no valid 68000 instructions and therefore performs no observable operations.
 - `unreachable_truncated_routine_3`: The routine contains no valid instructions and is truncated by the disassembler, so it performs no observable operations.
+- `undecodable_bytes_46`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_47`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_48`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `halt_on_bad_data_17`: The routine contains a single bad instruction and is described as empty by the disassembler.
 - `empty_truncated_routine`: The routine contains no usable instructions; control flow is truncated because the instruction stream is invalid.
 - `halt_on_bad_data_18`: The routine contains a single bad instruction and is described as empty by the disassembler.
+- `undecodable_bytes_49`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `empty_routine_44`: The routine contains no usable instructions; the disassembler stops immediately with a bad instruction, so it performs no observable operations on registers or memory.
 - `empty_unreachable_routine`: The routine contains no valid instructions and is never reached by the program.
+- `undecodable_bytes_50`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `handle_bad_instruction_15`: The routine contains an instruction that the disassembler cannot decode, so control flow is truncated and the routine effectively does nothing observable.
 - `empty_unreachable_routine_2`: The routine contains no reachable instructions; control flow is truncated immediately because the bytes at its entry are not a valid instruction.
+- `undecodable_bytes_51`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_52`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_53`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_54`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `handle_bad_data_12`: The routine contains no usable instructions; the disassembly ends immediately with a bad instruction marker.
 - `halt_bad_data_3`: The routine starts and then reaches an instruction that the decompiler cannot decode, so control flow is truncated.
 - `halt_on_bad_data_19`: The routine contains no usable instructions.
@@ -517,84 +636,220 @@
 - `handle_bad_instruction_16`: The routine contains no usable instructions; the decompiler stops at a bad instruction and the control flow is truncated.
 - `empty_routine_56`: This routine contains no executable instructions.
 - `decode_gap_as_code`: The routine is a single unreached block that Ghidra cannot decode and therefore truncates control flow.
+- `undecodable_bytes_55`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_56`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_57`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_4`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_5`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_6`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_7`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_8`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_9`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `truncate_on_bad_data`: The routine begins execution and immediately encounters an instruction the disassembler cannot decode, so control flow is truncated and the routine effectively does nothing.
 - `handle_bad_instruction_17`: The routine contains no usable instructions; the disassembly is truncated because the bytes at the entry point are not valid 68000 opcodes.
 - `unreached_truncated_code`: The routine is unreached and the disassembly ends with a bad instruction, so control flow is truncated.
 - `handle_bad_data_14`: The routine contains no valid instructions and ends immediately.
 - `parse_and_store_pointer`: The routine appears to be empty or truncated in the recovered disassembly, with no observable reads or writes to registers, memory, or a global variable.
 - `unreached_gap_decode_2`: The routine is disassembled from a gap in the runtime segment and contains no valid instructions.
+- `jump_vector_entry_10`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_11`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_12`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_13`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `truncated_control_flow_3`: The routine contains no recoverable instructions; the decompiler truncates control flow because the instruction stream is invalid.
 - `decode_unreachable_bytes_9`: The routine contains no valid 68000 instructions and is therefore empty.
+- `jump_vector_entry_14`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_15`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `handle_bad_instruction_18`: The routine contains no valid instructions and the decompiler stops with a bad instruction warning.
 - `handle_bad_data_15`: The routine contains no usable instructions and the disassembly ends with a bad instruction marker, so it performs no observable operations on registers or memory.
 - `decode_gap_as_code_2`: The routine contains no valid instructions and ends immediately.
+- `jump_vector_entry_16`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_17`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `describe_control_flow_truncation`: The routine is not present in the recovered disassembly.
 - `stop_on_bad_instruction_data`: The routine contains no usable instructions; the decompiler truncates control flow because of bad instruction data.
 - `decode_invalid_bytes`: The routine contains no valid 68000 instructions and the disassembly ends immediately.
+- `jump_vector_entry_18`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_19`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `halt_on_bad_data_20`: The routine contains no valid instructions and is described as empty by the disassembler.
 - `halt_on_bad_data_21`: The routine contains no usable instructions.
 - `halt_on_bad_data_22`: The routine contains no valid instructions and is described as empty by the disassembler.
+- `jump_vector_entry_20`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_21`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `null_routine_2`: The routine is empty and contains no executable instructions.
+- `frag_ori_andi_jmp`: Short code fragment that merges 196 into the top of the stack, then masks an indexed entry from a6 with 0, then jumps to another point in the code.
 - `halt_on_bad_data_23`: The recovered fragment contains no usable instructions and the decompiler stops control flow because of bad instruction data.
 - `unreached_routine`: The routine is empty and contains no executable instructions.
+- `jump_vector_entry_22`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_23`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `decode_data_block`: The routine contains no valid instructions and the disassembly ends immediately with a bad instruction marker.
 - `bad_data_truncation`: The routine contains an instruction the disassembler cannot decode, so the decompiler truncates control flow at that point.
 - `halt_on_bad_data_24`: The routine contains no usable instructions.
+- `jump_vector_entry_24`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `bad_instruction_handler_2`: The routine contains no valid instructions; control flow is truncated because the bytes at the entry point are not a recognizable 68000 opcode, so the disassembler stops and the routine does nothing.
 - `halt_on_bad_data_25`: The routine contains a single bad instruction and Ghidra truncates control flow there.
+- `jump_vector_entry_25`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `halt_on_bad_data_26`: The routine contains a single bad instruction and Ghidra truncates control flow there.
 - `unreachable_stub_3`: The routine contains no valid instructions and is never reached from the program.
+- `jump_vector_entry_26`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `null_routine_3`: The routine is empty and contains no valid executable instructions.
 - `decode_unreachable_block`: The routine contains no valid 68000 instructions and therefore does not perform any operation.
+- `jump_vector_entry_27`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_28`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_29`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_30`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `handle_bad_instruction_19`: The routine contains no valid instructions and the disassembler stops control flow because of bad instruction data.
 - `check_bad_instruction`: The routine contains no valid instructions and is truncated by the decompiler.
 - `unreached_gap_code`: The routine is an unreached gap that decodes as code but contains no valid instructions.
+- `jump_vector_entry_31`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_32`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `empty_routine_45`: The routine contains no usable instructions; the disassembler stops immediately because the bytes at the entry point are not valid 68000 opcodes.
 - `unreachable_code_fragment`: The routine contains no valid instructions and is not reachable from the rest of the program.
+- `jump_vector_entry_33`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `handle_bad_data_16`: The routine contains no usable instructions and ends immediately.
 - `truncate_control_flow_on_bad_data`: The routine contains no analyzable instructions.
 - `unreached_gap_routine`: The routine is unreached and contains no valid instructions; Ghidra truncates control flow immediately and reports bad instruction data.
+- `jump_vector_entry_34`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_35`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `decode_entry_guard`: Routine appears empty with control flow truncated by a bad instruction.
 - `return_empty_routine`: This routine is empty and performs no operations before returning.
 - `truncate_due_to_bad_instruction`: The routine contains a single instruction that the disassembler cannot decode; the control flow is truncated at that point.
+- `jump_vector_entry_36`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_37`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_38`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_39`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `handle_corrupted_instruction_flow`: The routine contains no valid instructions and terminates immediately due to bad instruction data.
 - `handle_bad_instruction_data_7`: The routine contains no recoverable instructions; decompilation stops because the instruction stream is invalid.
 - `unreachable_code_stub_2`: The routine contains no valid instructions and is therefore empty.
+- `jump_vector_entry_40`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_41`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_42`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_43`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_44`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_45`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_46`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_47`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_48`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `empty_routine_46`: The routine contains no usable instructions; the disassembler stops immediately with a bad instruction and the control flow is truncated.
 - `decode_unreachable_block_2`: The routine contains no valid instructions and therefore performs no operations.
+- `jump_vector_entry_49`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_50`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_51`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_52`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_53`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `unknown_routine_with_bad_data`: The routine contains no valid instructions that can be interpreted by the disassembler.
 - `decode_unreachable_block_3`: The routine contains no valid instructions and the disassembly ends immediately.
 - `handle_bad_instruction_20`: The routine contains no valid instructions and ends immediately.
 - `empty_routine_47`: The routine contains no usable instructions; the disassembly ends immediately with a bad instruction marker.
+- `jump_vector_entry_54`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_55`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_56`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_57`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_58`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_59`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_60`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_61`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_62`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `empty_routine_48`: The routine contains no valid instructions and is truncated by the decompiler.
 - `handle_bad_instruction_21`: The routine is a single instruction that the disassembler cannot decode, so control flow is truncated and the routine appears empty.
 - `detect_bad_data`: The routine contains no valid 68000 instructions that can be decoded; the decompiler stops because the bytes do not form recognizable opcodes.
+- `jump_vector_entry_63`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_64`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_65`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_66`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_67`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_68`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_69`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_70`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_71`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `bad_instruction_truncation`: The routine contains data that the disassembler cannot decode as valid 68000 instructions, so control flow is truncated and no further code is analyzed.
 - `handle_bad_instruction_data_8`: The routine contains no valid instructions and is truncated by the disassembler.
+- `jump_vector_entry_72`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_73`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_74`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_75`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_76`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_77`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_78`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `halt_on_bad_data_27`: The routine contains no valid instructions and the disassembly is truncated, so it ends immediately without performing any observable operations.
 - `decode_unreachable_gap_8`: The routine is a single unreachable block in a gap between code sections.
+- `jump_vector_entry_79`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_80`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_81`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_82`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_83`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_84`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_85`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_86`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_87`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_88`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `handle_bad_instruction_data_9`: The routine contains no usable instructions; the decompiler truncates control flow because the bytes at the entry are not valid 68000 opcodes.
 - `single_instruction_stub_2`: The routine consists of one instruction.
 - `store_byte_via_pointer`: The routine receives a pointer in a register and a byte value in another register.
 - `five_instruction_stub`: The routine consists of five instructions.
+- `frag_jsr_jmp`: Short code fragment that calls another routine (9 times in a row), then jumps to another point in the code.
+- `frag_jsr_jmp_2`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_jsr_jmp_3`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_jsr_jmp_4`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_jsr_jmp_5`: Short code fragment that calls another routine (6 times in a row), then jumps to another point in the code.
+- `call_dispatch_sixteen_times`: Calls the same absolute-address routine at a fixed library vector sixteen times in sequence with no arguments set up between calls, then jumps to another fixed library address to return.
+- `jump_vector_entry_89`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_90`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_91`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `store_byte_from_register`: Routine receives a pointer in a register and a byte value in another register, stores the byte through the pointer into a global variable location, and returns.
 - `single_instruction_stub_3`: The routine consists of one instruction.
+- `frag_jsr_jmp_6`: Short code fragment that calls another routine (2 times in a row), then jumps to another point in the code.
+- `frag_jsr_jmp_7`: Short code fragment that calls another routine (2 times in a row), then jumps to another point in the code.
 - `execute_single_instruction`: The routine contains one instruction and does nothing observable.
 - `two_instruction_stub`: The routine consists of two instructions.
+- `jump_vector_entry_92`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `execute_single_instruction_stub`: The routine contains one instruction and is entered from outside the static flow during the reference run.
 - `store_byte_via_pointer_2`: The routine stores a byte from a register through a pointer.
 - `decode_as_unreachable_code`: The routine contains one instruction and is marked as unreached because it lies in a gap that decodes as code.
+- `jump_vector_entry_93`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_94`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_95`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_96`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `frag_jsr_jmp_8`: Short code fragment that calls another routine, then jumps to another point in the code.
 - `execute_single_instruction_2`: The routine contains a single instruction and then returns.
 - `unreached_gap_code_2`: The routine is an unreached gap decode with one instruction.
+- `jump_vector_entry_97`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_98`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `execute_one_instruction`: The routine contains a single instruction.
 - `empty_routine_49`: The routine contains a single instruction and performs no observable work.
 - `store_byte_from_register_2`: The routine stores a byte from a register through a pointer.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `frag_jsr_bra_3`: Short code fragment that calls another routine, then jumps to another point in the code.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `empty_routine_50`: The routine contains no instructions and performs no operation.
 - `empty_routine_51`: The routine contains no instructions and returns immediately.
+- `nop_padding`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_2`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_3`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `return_immediately_17`: This routine is empty and performs no operations before returning to the caller.
+- `nop_padding_4`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_5`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_6`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_7`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_8`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `empty_routine_52`: The routine contains no instructions and performs no operations.
+- `nop_padding_9`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_10`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_11`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_12`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `do_nothing_5`: The routine contains no instructions and returns immediately.
 - `do_nothing_6`: The routine is empty.
+- `nop_padding_13`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_14`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_15`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_16`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_17`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_18`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_19`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_20`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_21`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_22`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.

@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 37 of 37 named (0 author symbols), 37 of 37 described (5 by rule, 14 by the local model) |
+| Functions named and described | pass, 49 of 49 named (0 author symbols), 49 of 49 described (10 by rule, 21 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 20 of 20 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1281 of 1281 instructions identical in start and length, 0 mismatches |
@@ -28,8 +28,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Rick Dangerous (1989)(Micro Style)[cr QTX].adf:rickdangrous | 2 | 165 | 8 |
-| Run | 2 | 687 | 14 |
-| Type | 2 | 188 | 2 |
+| Run | 2 | 687 | 23 |
+| Type | 2 | 188 | 5 |
 | Rick Dangerous (1989)(Micro Style)[cr QTX].adf:VIRUS | 2 | 24 | 4 |
 | Rick Dangerous (1989)(Micro Style)[cr QTX].adf:rick | 2 | 207 | 8 |
 | Rick Dangerous (1989)(Micro Style)[cr QTX].adf:bootblock | 1 | 10 | 1 |
@@ -87,13 +87,25 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_object_data_2`: Writes data values to memory locations based on calculated offsets, clears several fields in a structure, and sets up initial state values for an object.
 - `initialize_object_data`: Writes data values to memory locations based on calculated offsets, clears several fields in a structure, and sets up initial state values for an object.
 - `process_data_and_jump`: Processes multiple data values from memory locations, performs conditional jumps based on test results, and executes several function calls through a jump table before ending with an unconditional jump.
+- `update_entity_data_2`: Updates entity structure fields based on calculated offsets and performs bit operations on a global data table, then calls a jump table routine.
+- `frag_move_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then jumps to the address in a6.
 - `check_and_modify_flag`: Tests a bit in a global variable using a register value, toggles another byte in memory, loads a constant into a register, and performs conditional branching based on the result of that constant comparison.
 - `update_entity_data`: Processes entity data by loading values from tables based on an index, storing results in local structure fields, and performing conditional updates to memory locations.
+- `frag_move_lsl_tst_bne_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then copies 1000 to d1, then jumps to another point in the code.
+- `frag_move_lsl_tst_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `update_object_properties`: Calls a routine with parameters, updates several entries in a global table with values from registers, performs a loop that copies bytes between memory locations based on indices from the global table, and then jumps to an indirect address.
+- `copy_byte_sequence`: Reads a byte from a buffer using an index from a global table, stores it in another global table location, then performs a loop that copies bytes between memory locations based on indices from the global table.
+- `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
+- `frag_clr_moveq_add_lsr_move_bra`: Short code fragment that clears the memory at an offset from a1, then loads 4 into d2, then adds a1 to d2, then shifts d2 right by 2, then copies d2 to the memory at an offset from a1, then jumps to another point in the code.
+- `update_linked_list_entries`: Updates linked list pointers by reassigning entries in a data structure and clearing memory locations based on values from registers and pointers.
 
 ### Type
 
 - `find_max_and_prepare_buffer_2`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `copy_table_block`: Copies a fixed 16-word block from a source table into a destination buffer pointed to by an argument, then invokes another routine.
+- `process_input_and_update`: Checks if a global variable is non-zero, calls routines with parameters, stores a value in a global table, and then performs a loop that validates input values before jumping to an indirect address.
+- `validate_and_increment_counter`: Calls a routine with parameters, compares a value from a global table with specific constants, and if it matches any of them, increments a counter in another global variable before jumping to an indirect address.
+- `execute_rendering_calls`: Checks if certain global variables are non-zero, and if so, calls routines with specific parameters multiple times, then jumps to an indirect address.
 
 ### Rick Dangerous (1989)(Micro Style)[cr QTX].adf:VIRUS
 

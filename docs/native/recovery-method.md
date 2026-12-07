@@ -144,7 +144,7 @@ names, adds register notes (keyboard vs joystick, interrupt enable bits) and lib
 or keyboard/joystick contradictions; every v1 model text is re-asked. A 40-routine check of game 336 under v2 found 0%
 wrong, 22% vague, 78% correct.
 
-## Queue (`queue.py`)
+## Queue (`recqueue.py`, named queue.py until 7 Dec 2026)
 
 A background process (setsid/nohup, not a unit, timer or cron job) works through the G5 games, then top-list titles
 with a project at G3 or above (best project per title first), then the rest of the top list, then every other project

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1803530 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 17 of 17 units identical (bytes and relocations), 34 raw-word lines |
-| Functions named and described | pass, 287 of 287 named (0 author symbols), 287 of 287 described (32 by rule, 146 by the local model) |
+| Functions named and described | pass, 288 of 288 named (0 author symbols), 288 of 288 described (33 by rule, 146 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2532 of 2573 (98.41%) |
 | Recovered without load address (counted in proof 1, flagged) | 29696 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6018 of 6019 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6025 of 6026 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 32319 |
-| code | 22672 |
-| data | 1522140 |
+| asset | 32274 |
+| code | 22748 |
+| data | 1522109 |
 | padding | 95 |
 | unused | 226304 |
 
@@ -35,7 +35,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 130 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | logged disk load from Chase H.Q. II - Special Criminal Investigation (1990)(Ocean)[cr SKR - Valhalla][t +3 SKR](Disk 1 of 2).adf | 1 | 379 | 17 |
-| logged disk load from Chase H.Q. II - Special Criminal Investigation (1990)(Ocean)[cr SKR - Valhalla][t +3 SKR](Disk 1 of 2).adf | 1 | 2968 | 169 |
+| logged disk load from Chase H.Q. II - Special Criminal Investigation (1990)(Ocean)[cr SKR - Valhalla][t +3 SKR](Disk 1 of 2).adf | 1 | 2975 | 170 |
 | logged disk load from Chase H.Q. II - Special Criminal Investigation (1990)(Ocean)[cr SKR - Valhalla][t +3 SKR](Disk 1 of 2).adf | 1 | 1569 | 33 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 66 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 3 |
@@ -43,7 +43,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 64 | 4 |
 | Chase H.Q. II - Special Criminal Investigation (1990)(Ocean)[cr SKR - Valhalla][t +3 SKR](Disk 1 of 2).adf bytes 41984-42496 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Chase H.Q. II - Special Criminal Investigation (1990)(Ocean)[cr SKR - Valhalla][t +3 SKR](Disk 1 of 2).adf bytes 46080-75264 (code never loaded by a reference run) | 1 | 0 | 0 |
+| Chase H.Q. II - Special Criminal Investigation (1990)(Ocean)[cr SKR - Valhalla][t +3 SKR](Disk 1 of 2).adf bytes 46080-75264 (code never loaded by a reference run) | 1 | 11 | 0 |
 
 ## Cases handled
 
@@ -55,6 +55,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - chase h.q. ii - special criminal investigation (1990)(ocean)[cr skr - valhalla][t +3 skr](disk 1 of 2)/Chase H.Q. II - Special Criminal Investigation (1990)(Ocean)[cr SKR - Valhalla][t +3 SKR](Disk 1 of 2).adf: the boot block reads 28672 bytes from disk offset 11264 to an address (found statically); recovered as a unit
 - chase h.q. ii - special criminal investigation (1990)(ocean)[cr skr - valhalla][t +3 skr](disk 1 of 2)/Chase H.Q. II - Special Criminal Investigation (1990)(Ocean)[cr SKR - Valhalla][t +3 SKR](Disk 1 of 2).adf: the boot block reads 1536 bytes from disk offset 1024 to an address (found statically); recovered as a unit
 - 4 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- prefix run f1000 ignored: it logged 24 PCs the canonical run never executed (not a prefix of it)
+- prefix run f2000 ignored: it logged 24 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address (play-rs-m1500): 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500): 89 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -218,6 +220,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_byte_and_branch`: Clears a byte at a global address and branches to another location.
 - `calculate_and_reset_object_index`: Calculates a new index based on a scaled value from a global variable and, if the result is negative, clears several global variables and resets specific memory locations to 160 before branching to another routine.
 - `initialize_table_pointer`: Clears registers d0, d4, d6, and d7, loads a word from a global variable into d5, shifts d5 right by 2, and loads the address of a global variable into a6 before branching to another routine.
+- `frag_st_lea_moveq_clr_adda_dbra_rts`: Short code fragment that sets a fixed memory address to all ones, then loads the address of a fixed memory address into a0, then loads 9 into d0, then clears the memory at a0, then adds 10 to a0, then loops back while counting down d0, then returns.
 - `fill_division_table_bytes`: Calls two helpers, then walks a table of 8-byte entries until it reaches a negative entry.
 - `store_division_table_values`: Walks a table of 8-byte entries from the address in A0 until it reaches a negative entry, without calling any helper.
 - `convert_bcd_loop`: If a global variable is zero and a counter in d2 is non-negative, it breaks a 32-bit value into bytes and uses BCD arithmetic to add them to a table in a loop.

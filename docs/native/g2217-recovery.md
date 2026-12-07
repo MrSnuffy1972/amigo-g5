@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 211 of 211 named (0 author symbols), 211 of 211 described (41 by rule, 90 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 26 of 26 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 26537 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5671 of 5671 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6064 of 6064 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 357278 |
-| code | 18264 |
-| data | 1074730 |
+| code | 19558 |
+| data | 1073436 |
 | padding | 9584 |
 | unused | 342528 |
 
@@ -29,10 +29,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | More | 19 | 2321 | 79 |
 | Assign | 2 | 435 | 7 |
-| Dir | 2 | 419 | 11 |
+| Dir | 2 | 638 | 11 |
 | Lab | 1 | 2 | 1 |
 | Execute | 2 | 117 | 2 |
-| Copy | 2 | 601 | 42 |
+| Copy | 2 | 775 | 42 |
 | Makedir | 2 | 211 | 4 |
 | CD | 2 | 282 | 5 |
 | EndIf | 1 | 2 | 1 |

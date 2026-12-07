@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 181 of 181 named (0 author symbols), 181 of 181 described (48 by rule, 126 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 921 of 921 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 18064 bytes, 15 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 12626 of 12626 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 12642 of 12642 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1436705 |
-| code | 45712 |
-| data | 151506 |
+| code | 45764 |
+| data | 151454 |
 | padding | 20301 |
 | unused | 150016 |
 
@@ -32,7 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Dan Wilder (1994)(Mirage)(Pl)(Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 325 | 34 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
-| Dan Wilder (1994)(Mirage)(Pl)(Disk 1 of 2).adf:lib (raw code file, load address unknown) | 1 | 0 | 0 |
+| Dan Wilder (1994)(Mirage)(Pl)(Disk 1 of 2).adf:lib (raw code file, load address unknown) | 1 | 16 | 0 |
 | Dan Wilder (1994)(Mirage)(Pl)(Disk 1 of 2).adf:PTPL (raw code file, load address unknown) | 1 | 922 | 15 |
 
 ## Cases handled

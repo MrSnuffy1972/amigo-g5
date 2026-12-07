@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901264 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 140 of 140 named (0 author symbols), 140 of 140 described (41 by rule, 91 by the local model) |
+| Functions named and described | pass, 143 of 143 named (0 author symbols), 143 of 143 described (41 by rule, 94 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 640 of 640 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 2975 of 2975 instructions identical in start and length, 0 mismatches |
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | SetMap | 3 | 223 | 6 |
-| type | 2 | 188 | 2 |
+| type | 2 | 188 | 5 |
 | cls | 2 | 20 | 1 |
 | border | 3 | 1800 | 114 |
 | DISK-VALIDATOR | 1 | 386 | 1 |
@@ -72,6 +72,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `move_and_branch`: Moves a longword from d1 to d0 and then branches to a new location.
+- `handle_input_and_update_state`: Tests a global variable and if non-zero, calls a routine through a function pointer table.
+- `validate_and_increment_counter`: Compares a value from memory with constants 16, 13, and 10, and if none match, it jumps to an early exit.
+- `process_input_events`: Checks two global variables for non-zero values and calls a routine through a function pointer table with specific parameters when they are non-zero.
 
 ### cls
 

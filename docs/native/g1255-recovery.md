@@ -6,21 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1802342 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 41 of 41 named (0 author symbols), 41 of 41 described (2 by rule, 39 by the local model) |
+| Bytes classified (1802400 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 2 raw-word lines |
+| Functions named and described | pass, 43 of 43 named (0 author symbols), 43 of 43 described (3 by rule, 38 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 294 of 294 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 810 of 816 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 832 of 832 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1147 |
-| code | 3226 |
-| data | 1278799 |
-| padding | 2 |
+| code | 3254 |
+| data | 1278831 |
 | unused | 519168 |
 
 ## Code units
@@ -29,14 +28,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Power Drift (1989)(Activision)(Disk 1 of 2).adf:bootblock | 1 | 44 | 2 |
 | logged disk load from Power Drift (1989)(Activision)(Disk 1 of 2).adf boot-block load | 1 | 746 | 38 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 26 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 42 | 3 |
 
 ## Cases handled
 
 - power drift (1989)(activision)(disk 1 of 2)/Power Drift (1989)(Activision)(Disk 1 of 2).adf: custom-format (non-DOS) disk, 934 non-empty blocks: matched against track-loaded segments
 - power drift (1989)(activision)(disk 2 of 2)/Power Drift (1989)(Activision)(Disk 2 of 2).adf: custom-format (non-DOS) disk, 1566 non-empty blocks: matched against track-loaded segments
 - power drift (1989)(activision)(disk 1 of 2)/Power Drift (1989)(Activision)(Disk 1 of 2).adf: the boot block reads 4608 bytes from disk offset 1024 to an address (found statically); recovered as a unit
-- 3 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 94 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
+- runtime segment an address (play-lgpwide): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - power drift (1989)(activision)(disk 1 of 2)/Power Drift (1989)(Activision)(Disk 1 of 2).adf: 1 logged loads cover 4608 bytes of the image
 - power drift (1989)(activision)(disk 1 of 2)/Power Drift (1989)(Activision)(Disk 1 of 2).adf: blocks 33-524 (bytes 16896-268800) outside the filesystem hold data, not code (opcode density 0.010, entropy 5.23)
 - power drift (1989)(activision)(disk 1 of 2)/Power Drift (1989)(Activision)(Disk 1 of 2).adf: blocks 528-538 (bytes 270336-275968) outside the filesystem hold data, not code (opcode density 0.001, entropy 4.67)
@@ -146,4 +145,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `load_and_test_flag`: Loads a signed byte from a global table, tests if it is positive, and returns immediately without modifying the value.
+- `decode_changed_value_digits`: When an enable byte is negative, extracts bytes from a stored longword, calls conversion entries for changed fields and decimal digits, stores the longword, restores registers, and returns.
+- `split_decimal_tens_and_units`: Divides d0 by ten, saves the quotient in d1, swaps the remainder into the low word, calls another entry, then restores the quotient to d0.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.

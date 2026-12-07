@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 254 of 254 named (0 author symbols), 254 of 254 described (82 by rule, 66 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2355 of 2355 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 256 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6273 of 6273 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6274 of 6274 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 362625 |
-| code | 29026 |
-| data | 547926 |
+| code | 29028 |
+| data | 547924 |
 | padding | 93 |
 | unused | 1026 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | game.slave | 1 | 163 | 11 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 4554 | 117 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1503 | 104 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1504 | 104 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 41 | 22 |
 | Disk.1 bytes 0-256 (code never loaded by a reference run) | 1 | 12 | 0 |
 

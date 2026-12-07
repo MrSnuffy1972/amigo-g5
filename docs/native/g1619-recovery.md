@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 302 of 302 named (0 author symbols), 302 of 302 described (22 by rule, 271 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4100 of 4100 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9150 of 9151 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9175 of 9176 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 37471 |
-| code | 34978 |
-| data | 415815 |
+| code | 35106 |
+| data | 415687 |
 | padding | 74 |
 | unused | 414208 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Rick Dangerous II (1990)(Micro Style)[cr FAS][t FAS].adf:bootblock | 1 | 39 | 1 |
 | logged disk load from Rick Dangerous II (1990)(Micro Style)[cr FAS][t FAS].adf boot-block load | 1 | 94 | 4 |
 | logged disk load from Rick Dangerous II (1990)(Micro Style)[cr FAS][t FAS].adf boot-block load | 1 | 88 | 3 |
-| logged disk load from Rick Dangerous II (1990)(Micro Style)[cr FAS][t FAS].adf boot-block load | 1 | 617 | 39 |
+| logged disk load from Rick Dangerous II (1990)(Micro Style)[cr FAS][t FAS].adf boot-block load | 1 | 642 | 39 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 91 | 5 |
 | logged disk load from Rick Dangerous II (1990)(Micro Style)[cr FAS][t FAS].adf | 1 | 8204 | 240 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |

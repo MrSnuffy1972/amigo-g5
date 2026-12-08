@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901708 top-level bytes in 22 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 400 of 400 named (0 author symbols), 400 of 400 described (120 by rule, 100 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2585 of 2585 (100.00%) |
+| Bytes classified (901788 top-level bytes in 23 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 14 of 14 units identical (bytes and relocations), 5 raw-word lines |
+| Functions named and described | pass, 420 of 420 named (0 author symbols), 420 of 420 described (130 by rule, 110 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2604 of 2604 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 14679 of 14679 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 14686 of 14686 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 406927 |
-| code | 47822 |
-| data | 67587 |
+| code | 47856 |
+| data | 67633 |
 | padding | 4588 |
 | unused | 374784 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Abyss (1991)(Free Spirit Software)[cr SKR].adf:Run | 2 | 687 | 5 |
+| Abyss (1991)(Free Spirit Software)[cr SKR].adf:Run | 2 | 687 | 23 |
 | Abyss (1991)(Free Spirit Software)[cr SKR].adf:Main | 3 | 12271 | 271 |
 | Disk-Validator | 1 | 386 | 1 |
 | SKID_ROW | 2 | 24 | 4 |
@@ -37,18 +37,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Abyss (1991)(Free Spirit Software)[cr SKR].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 42 | 40 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
 
 ## Cases handled
 
+- 2 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - 3 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 29 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 30 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 jump target
 
 ## Cracktros (kept, not protection)
@@ -67,8 +71,26 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `copy_sixteen_longs_then_call`: Copies sixteen longwords from a fixed offset in a source block to a destination pointer when that pointer is non-null, then calls an indirect routine.
 - `initialize_object_data_2`: Reads a byte from a table using an index from a structure, stores it in the structure, then calculates and stores several derived values.
+- `load_object_data`: Reads a byte from a table using an index from a structure, stores it in the structure, then calculates and stores several derived values including offsets and counters.
+- `update_object_data_2`: Writes fixed values to memory locations calculated from offsets in a structure, then performs conditional updates based on comparison result.
+- `update_object_data`: Writes fixed values to memory locations calculated from offsets in a structure, then performs conditional updates based on comparison results and calls another routine.
+- `frag_moveq_add_bra`: Short code fragment that loads 1 into d1, then adds the memory at an offset from a1 to d1, then jumps to another point in the code.
+- `frag_tst_bne_bra`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was not zero, then jumps to another point in the code.
+- `frag_move_and_tst_beq_ori_moveq_cmp_blt`: Short code fragment that copies 128 to d1, then masks d1 with the memory at an offset from a1, then tests d1, then branches if the last result was zero, then merges an address into the memory at an offset from a1, then loads 133 into d1, then compares d1 with the memory at an offset from a1, then branches if the comparison was less, then jumps to another point in the code.
+- `load_object_parameters`: Loads object parameters from specific offsets into registers, performs arithmetic operations, and stores results at fixed locations.
+- `initialize_object_data`: Loads object parameters from specific offsets into registers, performs arithmetic operations, and stores results at fixed locations.
+- `initialize_object`: Initializes object data by loading values from specific offsets into registers, performing arithmetic operations, and storing results at fixed offsets relative to a base pointer.
+- `allocate_and_link_object`: Allocates two memory blocks into offsets 12 and 16 of the structure in a1, then checks a flag at offset 40 of the table indexed by the object index in a0.
+- `frag_move_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then jumps to the address in a6.
 - `check_and_modify_flags`: Tests a bit in a global variable, toggles a byte at a fixed offset from another global variable, loads a constant into a register, and branches based on the comparison of that register with zero.
 - `load_and_process_data`: Loads data from a table using an index from a global variable, stores the result at multiple offsets in another structure, and performs several conditional operations based on the loaded values.
+- `frag_move_lsl_tst_bne_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then copies 1000 to d1, then jumps to another point in the code.
+- `frag_move_lsl_tst_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `initialize_node_and_copy_two_buffers`: Calls an allocation routine with size code 36 using a base pointer at offset 360 of a4, stores the result at offset 24 of the structure in a1, then initializes multiple fields of the node in the buffer at a0 (offsets 48, 56, 20 set to constant 10, and offset 52 from offset 20 of the descriptor).
+- `copy_bytes_between_buffers`: Reads a byte count from offset 28 of the structure in a1 by indexing into the buffer at a0 using the index at offset 16, then loops from zero to that count copying bytes one at a time from the source region (indexed via the pointer at offset 0 of the structure) to the destination region (indexed via the pointer at offset 4), incrementing a counter at offset 32 each iteration.
+- `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
+- `frag_clr_moveq_add_lsr_move_bra`: Short code fragment that clears the memory at an offset from a1, then loads 4 into d2, then adds a1 to d2, then shifts d2 right by 2, then copies d2 to the memory at an offset from a1, then jumps to another point in the code.
+- `allocate_and_link_free_list_nodes`: Calls an allocation routine twice in a loop: first allocating with size code 24 and storing the result at offset 12 of the structure in a1, then allocating with size code 28 using a different base pointer from offset 452 of a2.
 
 ### Abyss (1991)(Free Spirit Software)[cr SKR].adf:Main
 
@@ -483,6 +505,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `return_minus_one_constant`: Returns minus one with no other work.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_movem_rts`: Short code fragment that copies an address to a fixed memory address, then copies several registers to or from memory, then returns.
+- `undecodable_bytes_3`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

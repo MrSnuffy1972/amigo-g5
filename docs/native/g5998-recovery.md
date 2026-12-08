@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901872 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 10 raw-word lines |
-| Functions named and described | pass, 24 of 24 named (0 author symbols), 24 of 24 described (11 by rule, 11 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 6 of 6 (100.00%) |
+| Bytes classified (901120 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 2 raw-word lines |
+| Functions named and described | pass, 17 of 17 named (0 author symbols), 17 of 17 described (7 by rule, 8 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 8 of 8 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 349 of 349 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 266 of 266 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| code | 1266 |
-| data | 287124 |
-| padding | 618 |
+| code | 912 |
+| data | 286729 |
+| padding | 615 |
 | unused | 612864 |
 
 ## Code units
@@ -28,12 +28,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Quartz (1989)(Firebird)[cr FLT].adf:quartz.flt | 2 | 212 | 16 |
 | Quartz (1989)(Firebird)[cr FLT].adf:bootblock | 1 | 54 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 83 | 7 |
 
 ## Cases handled
 
-- runtime segment an address: 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 address
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 address
 - Quartz (1989)(Firebird)[cr FLT]/Quartz (1989)(Firebird)[cr FLT].adf:quartz.flt: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 
 ## Cracktros (kept, not protection)
@@ -69,13 +67,3 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Quartz (1989)(Firebird)[cr FLT].adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `open_graphics_library_and_init`: Calls exec.OldOpenLibrary with a reference to the string 'graphics.library' to open the graphics library.
-- `copy_copler_and_enable_dma_runtime`: Copies 145 bytes from a global variable at address a fixed address in the runtime segment to chip RAM at a fixed address using a byte loop, then sets the COP1 jump high register to that address, triggers the COP1 jump, enables DMA channels via DMACON with bit 15 set, and enables interrupts via INTENA with bit 15 set.
-- `frag_lea_clr_bsr_movem_rts_2`: Short code fragment that loads the address of a fixed memory address into a5, then clears d0, then loads the address of a fixed memory address into a1, then calls another routine, then copies several registers to or from memory, then returns.
-- `frag_movea_move_adda_rts_2`: Short code fragment that copies a1 to a2, then copies the memory at a5 (advancing a5) to d0, then adds d0 to a2, then returns.
-- `parse_token_advance_pointer`: Reads bytes from a string pointer stored at offset 12 of a structure in a6, advancing past any byte equal to -1 while calling another routine for each skip.
-- `frag_lea_cmpi_beq_adda_bra_bne_suba_mov`: Short code fragment that loads the address of a fixed memory address into a0, then compares the memory at a0 with an address, then branches if the last result was zero, then adds 2 to a0, then jumps to another point in the code, then compares the memory at an offset from a0 with an address, then branches if the last result was not zero, then subtracts 32 from a0, then copies a0 to a fixed memory address, then returns.
-- `frag_bclr_ori`: Short code fragment that clears bit d0 of d0, then merges 0 into d0, then merges 32 into d0, then merges 34 into d0, then merges 36 into d0, then merges 38 into d0.

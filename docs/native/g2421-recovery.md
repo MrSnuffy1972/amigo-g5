@@ -6,52 +6,70 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (908528 top-level bytes in 21 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 15 of 15 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 467 of 467 named (0 author symbols), 467 of 467 described (75 by rule, 139 by the local model) |
+| Bytes classified (1809648 top-level bytes in 111 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 30 of 30 units identical (bytes and relocations), 15 raw-word lines |
+| Functions named and described | pass, 640 of 640 named (1 author symbols), 640 of 640 described (159 by rule, 228 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1563 of 1563 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8127 of 8163 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9452 of 9492 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 3352 |
-| code | 24764 |
-| data | 68545 |
-| padding | 5467 |
-| unused | 806400 |
+| asset | 526862 |
+| code | 34200 |
+| data | 290605 |
+| padding | 32797 |
+| unused | 925184 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Caesar Deluxe (1993)(Impressions)[cr ATX](Disk 1 of 2)[a][HD].adf:installto | 2 | 117 | 2 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX](Disk 1 of 2)[a][HD].adf:installto | 2 | 477 | 2 |
 | ram-handler | 2 | 10 | 1 |
-| Caesar Deluxe (1993)(Impressions)[cr ATX](Disk 1 of 2)[a][HD].adf:assign | 2 | 117 | 2 |
-| Caesar Deluxe (1993)(Impressions)[cr ATX](Disk 1 of 2)[a][HD].adf:echo | 2 | 117 | 2 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX](Disk 1 of 2)[a][HD].adf:assign | 2 | 375 | 2 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX](Disk 1 of 2)[a][HD].adf:echo | 2 | 161 | 2 |
 | Caesar Deluxe (1993)(Impressions)[cr ATX](Disk 1 of 2)[a][HD].adf:Anthrox | 6 | 251 | 6 |
 | Caesar Deluxe (1993)(Impressions)[cr ATX](Disk 1 of 2)[a][HD].adf:cd | 2 | 294 | 5 |
-| installto | 2 | 117 | 2 |
-| assign | 2 | 117 | 2 |
-| echo | 2 | 117 | 2 |
+| installto | 2 | 477 | 2 |
+| assign | 2 | 375 | 2 |
+| echo | 2 | 161 | 2 |
 | cd | 2 | 294 | 5 |
 | install.exe | 3 | 1608 | 140 |
 | Caesar Deluxe (1993)(Impressions)[cr ATX](Disk 1 of 2)[a][HD].adf:INSTALL.EXE | 3 | 1649 | 140 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:trainer | 3 | 182 | 9 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:play | 2 | 117 | 2 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:assign | 2 | 117 | 2 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:echo | 2 | 117 | 2 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:lab | 1 | 2 | 1 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:skip | 2 | 117 | 2 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:csr.exe | 8 | 228 | 17 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:failat | 2 | 117 | 2 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:Anthrox | 6 | 250 | 17 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:cd | 2 | 294 | 5 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:endif | 1 | 2 | 1 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:caesar.boot | 1 | 31 | 1 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:if | 2 | 117 | 2 |
 | Caesar Deluxe (1993)(Impressions)[cr ATX](Disk 1 of 2)[a][HD].adf:bootblock | 1 | 10 | 1 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1675 | 48 |
-| Caesar Deluxe (1993)(Impressions)[cr ATX](Disk 1 of 2)[a][HD].adf:Anthrox#unpacked | 2 | 1670 | 109 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX](Disk 1 of 2)[a][HD].adf:Anthrox#unpacked | 2 | 1675 | 109 |
+| Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:Anthrox#unpacked | 2 | 1670 | 109 |
 
 ## Cases handled
 
 - runtime segment an address: 1314 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - caesar deluxe (1993)(impressions)[cr atx](disk 1 of 2)[a][hd]/Caesar Deluxe (1993)(Impressions)[cr ATX](Disk 1 of 2)[a][HD].adf:Anthrox: crunched executable decrunched by XFDMaster (Imploder (xfd), 12208 -> 25784 bytes), 10 of 11 windows confirmed in reference RAM: recovered as a hunk executable
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 28 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 28 immediate
+- caesar deluxe (1993)(impressions)[cr atx][a](disk 2 of 2)[fd]/Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:csr.exe: Imploder (xfd) stream found by ancient scan (113624 -> 261180 bytes) but only 0 of 114 sampled windows are in reference RAM: not used
+- caesar deluxe (1993)(impressions)[cr atx][a](disk 2 of 2)[fd]/Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:Anthrox: crunched executable decrunched by XFDMaster (Imploder (xfd), 12208 -> 25784 bytes), 10 of 11 windows confirmed in reference RAM: recovered as a hunk executable
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 29 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 28 immediate, 1 address
+- caesar deluxe (1993)(impressions)[cr atx][a](disk 2 of 2)[fd]/Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:csr.exe: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 
 ## Cracktros (kept, not protection)
 
-- none
+- Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:trainer
 
 ## Copy protection found
 
@@ -406,9 +424,115 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `close_dos_file_handle_b`: Calls the dos library Close function through the library base with the handle already in place and returns; the evidence also lists the color register touched nearby.
 - `drain_pending_input_bytes`: Repeatedly waits for input on a file handle, and while input is pending sets the input flag and reads a byte to discard it, stopping once no further input is waiting.
 
+### Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:trainer
+
+- `initialize_hardware_and_copy_font`: Saves all registers, opens graphics.library via a function pointer from the system variable at absolute address 4, stores two pointers from offset 38 and 50 of the library structure into global variables, then closes the library.
+- `converts_font_bytes_to_display_buffer`: Reads bytes from a source buffer pointed to by a2, subtracting 32 for normal characters or advancing the destination pointer by 320 bytes for special codes (254 and 255), then copies 8 bytes of font data from a table into the destination buffer in a1 with a stride of 40 bytes per row.
+- `frag_addi_cmpi_beq_move_dbra_bra`: Short code fragment that adds 273 to a fixed memory address, then compares a fixed memory address with 4095, then branches if the last result was zero, then copies 32768 to d0, then loops back while counting down d0, then jumps to another point in the code.
+- `frag_subi_cmpi_beq_move_dbra_bra`: Short code fragment that subtracts 273 from a fixed memory address, then compares a fixed memory address with 0, then branches if the last result was zero, then copies 32768 to d0, then loops back while counting down d0, then jumps to another point in the code.
+- `clear_chip_memory_block`: Clears 10240 bytes starting at absolute address a fixed address by writing zero bytes in a loop using a 16-bit counter and DBRA, then returns.
+- `frag_move_adda_dbra_bra`: Short code fragment that copies 78 to the memory at an offset from a2, then copies 32 to the memory at an offset from a2, then copies 0 to the memory at a4 (advancing a4), then adds 37 to a2, then loops back while counting down d0, then jumps to another point in the code.
+- `frag_move_adda_dbra_bra_2`: Short code fragment that copies 70 to the memory at an offset from a2 (2 times in a row), then copies 1 to the memory at a4 (advancing a4), then adds 37 to a2, then loops back while counting down d0, then jumps to another point in the code.
+- `frag_btst_beq_bne_rts`: Short code fragment that tests bit 0 of the memory at an offset from a6, then branches if the last result was zero, then tests bit 0 of the memory at an offset from a6, then branches if the last result was not zero, then returns.
+- `initializes_coprocessor_jump_table`: Stores a1 into the stack frame at offset 60, restores registers from the stack, then checks a global flag; if zero it writes null values into seven global pointer slots and adds fixed offsets to each, then writes a repeated longword pattern followed by a word into eight consecutive memory locations via absolute addresses.
+
+### Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:play
+
+- `initialize_hardware_and_copy_font_2`: Calls a library routine via a5 with function number 12 to open graphics.library, then searches a linked list for an entry matching key 149.
+- `frag_move_bra_9`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+
+### Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:assign
+
+- `initialize_hardware_and_copy_font_3`: Calls a library routine via a5 with function number 12 to open graphics.library, then searches a linked list for an entry matching key 149.
+- `frag_move_bra_10`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+
+### Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:echo
+
+- `allocate_and_initialize_memory_block`: Calls a dispatch function pointer (offset 356 in a2) to allocate memory of a given size, then calls another dispatch (offset 116) for a second allocation and walks a linked list searching for a matching entry.
+- `frag_move_bra_11`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+
+### Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:lab
+
+- `tiny_eor_rts`: Small routine of 2 instructions that exclusive-ors d0 into d0, then returns.
+
+### Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:skip
+
+- `allocate_and_initialize_memory_block_2`: Allocates memory via an offset-356 function pointer call, searches a linked list for a matching entry, then allocates additional blocks and copies 16 longs into the structure at offset 536 of the main data block.
+- `frag_move_bra_12`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+
+### Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:csr.exe
+
+- `loads_and_frees_memory_blocks`: Saves all registers, calls a helper routine with size 4 to build an allocation block on the stack, jumps through the resulting address, then builds another block of size 6, extracts a value from it, loads the Exec base, and calls FreeMem.
+- `frag_move_lea_movea_adda_dbra_addq_rts`: Short code fragment that copies d6 to d7, then loads the address of a location in the code into a1, then copies the memory at a1 to a1, then adds a1 to a1 (2 times in a row), then loops back while counting down d7, then adds 4 to a1, then returns.
+- `iterate_four_callback_configurations`: Loops up to 4 times using an index in d5, incrementing a counter in d6 and calling through a function pointer in a4 three times per iteration while adjusting a1 by a fixed offset of an address bytes between calls.
+- `accumulate_indexed_longword_values`: Doubles d0 and branches if non-negative; otherwise reads a count via subroutine call into d1, reads a word into d6, calls through a4, then loops reading values from another subroutine and adding each to the longword at offset (a3 + d2) while accumulating d2 as a byte offset.
+- `frag_beq_movea_bsr_bra`: Short code fragment that branches if the last result was zero, then copies a3 to a1, then calls another routine, then jumps to another point in the code.
+- `fall_through_entry_3`: Entry point part-way through straight-line code: runs two instructions (lea.l, moveq) and then falls through into the code that follows, with no return of its own.
+- `frag_cmpa_beq_move_subq_bne_rts`: Short code fragment that compares a2 with a6, then branches if the last result was zero, then copies the memory just below a2 (moving a2 down) to the memory at a1 (advancing a1) (4 times in a row), then subtracts 2 from d0, then branches if the last result was not zero, then copies the memory just below a1 (moving a1 down) to d0, then returns.
+- `decode_variable_length_bitstream_tokens_3`: Saves registers d0-d3 and d5-d6 plus a3-a4, then reads a two-byte count and two control bytes from a table pointed to by a4.
+- `frag_moveq_add_bne_move_addx_dbra_addq`: Short code fragment that loads 2 into d7, then adds d1 to d1, then branches if the last result was not zero, then copies the memory just below a0 (moving a0 down) to d1, then adds d1 and the extend flag to d1, then adds d0 and the extend flag to d0, then loops back while counting down d7, then adds 6 to d0, then loads 3 into d7, then jumps to another point in the code.
+- `frag_moveq_bra_3`: Short code fragment that loads 5 into d0, then loads 3 into d7, then jumps to another point in the code.
+- `frag_moveq_bra_4`: Short code fragment that loads 4 into d0, then loads 2 into d7, then jumps to another point in the code.
+- `frag_moveq_bra_5`: Short code fragment that loads 3 into d0, then loads 1 into d7, then jumps to another point in the code.
+- `decode_variable_length_bitstream_tokens_2`: Initializes d0 to 2 and d7 to 0, then shifts d1 left and pulls bytes from the buffer pointed to by a0 (decrementing a0) while testing carry, using addx to extend the shift count.
+- `frag_add_bne_move_addx_bra`: Short code fragment that adds d1 to d1, then branches if the last result was not zero, then copies the memory just below a0 (moving a0 down) to d1, then adds d1 and the extend flag to d1, then adds d2 and the extend flag to d2, then jumps to another point in the code.
+- `decode_variable_length_bitstream_tokens`: Reads a bit count from a PC-relative table indexed by d7, then enters a loop that shifts d1 left and pulls bytes from a0 to build up multi-byte values in d2 and d6 over a variable number of iterations controlled by d7.
+- `decode_bitstream_into_output_buffer`: Reads a PC-relative word from a table indexed by d3 into a5, then decodes a variable-length bit count from inline data at a0 using nibble-based shifts and extends.
+- `frag_move_movem_bra`: Short code fragment that copies d0 to the memory just below a4 (moving a4 down), then copies d1 to the memory just below a4 (moving a4 down), then copies d2 to the memory just below a4 (moving a4 down), then restores saved registers from the stack, then jumps to another point in the code.
+
+### Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:failat
+
+- `allocate_and_initialize_object`: Allocates memory via a dispatch function pointer at offset 356 of the structure in a2, searches a linked list for an entry matching key value 149 using a backward-traversal loop, then allocates additional blocks and writes a header word with value a fixed address into the new buffer.
+- `frag_move_bra_13`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+
+### Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:Anthrox
+
+- `allocate_and_patch_dos_node`: Saves all registers, calls a helper routine twice to build blocks on the stack (sizes 2 and 0), jumps through the first block's address, then builds another size-4 block and frees it via the Exec FreeMem function.
+- `frag_move_lea_movea_adda_dbra_addq_rts_2`: Short code fragment that copies d6 to d7, then loads the address of a location in the code into a1, then copies the memory at a1 to a1, then adds a1 to a1 (2 times in a row), then loops back while counting down d7, then adds 4 to a1, then returns.
+- `iterate_two_callback_configurations`: Loops up to 2 times using an index in d5, incrementing a counter in d6 and calling through a function pointer in a4 three times per iteration while adjusting a1 by a fixed offset of 11457 bytes between calls.
+- `accumulate_values_via_callback`: Doubles a value in d0 and branches if non-negative, otherwise reads two values via a helper routine (one as a full long into d1, one as a word into d6) and calls a function pointer in a4.
+- `frag_beq_movea_bsr_bra_2`: Short code fragment that branches if the last result was zero, then copies a3 to a1, then calls another routine, then jumps to another point in the code.
+- `fall_through_entry_4`: Entry point part-way through straight-line code: runs two instructions (lea.l, moveq) and then falls through into the code that follows, with no return of its own.
+- `copy_bytes_downward_with_loop`: Compares a2 against a6 and branches away if equal.
+- `decompress_bitpacked_token_stream`: Copies literal bytes downward from a0 to a3 for a count read from a table pointed to by a4, then decodes variable-length bit-packed tokens by repeatedly shifting d1 left and pulling bytes downward from a0 with addx.
+- `decode_single_bitpacked_value`: Sets d7 to 2, then shifts d1 left and pulls a byte from the stream at a0 downward, using addx on both d1 and d0 across three iterations of a dbra loop.
+- `frag_moveq_bra_6`: Short code fragment that loads 5 into d0, then loads 3 into d7, then jumps to another point in the code.
+- `frag_moveq_bra_7`: Short code fragment that loads 4 into d0, then loads 2 into d7, then jumps to another point in the code.
+- `frag_moveq_bra_8`: Short code fragment that loads 3 into d0, then loads 1 into d7, then jumps to another point in the code.
+- `read_bitpacked_value_with_shift_count`: Reads a variable-length bit-packed value from the stream at a0 by shifting d1 left and pulling bytes downward, using up to two rounds of shift-and-fetch with carry extension.
+- `frag_add_bne_move_addx_bra_2`: Short code fragment that adds d1 to d1, then branches if the last result was not zero, then copies the memory just below a0 (moving a0 down) to d1, then adds d1 and the extend flag to d1, then adds d2 and the extend flag to d2, then jumps to another point in the code.
+- `decode_bitpacked_stream_tokens`: Reads a bit count from a PC-relative table indexed by d7, then enters a loop that shifts d1 left and pulls bytes from a0 to build multi-byte values in d2 and d6 over iterations controlled by d7.
+- `decompresses_bitpacked_stream`: Decodes a bitpacked compressed stream from a0 into a destination buffer at a3, using a table-driven scheme where each token specifies either a literal byte or a run-length match.
+- `frag_move_movem_bra_2`: Short code fragment that copies d0 to the memory just below a4 (moving a4 down), then copies d1 to the memory just below a4 (moving a4 down), then copies d2 to the memory just below a4 (moving a4 down), then restores saved registers from the stack, then jumps to another point in the code.
+
+### Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:cd
+
+- `allocate_and_initialize_game_state`: Allocates memory via a function pointer at offset 12 of the dispatch table in a5, searches a linked list for an entry matching value 149, then allocates additional buffers and writes a marker word (value a fixed address) into the allocated block.
+- `frag_move_bra_14`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+- `calls_blit_command_sender`: A 79-instruction routine that is unreached by any other code in the binary.
+- `send_blit_commands_for_display`: Sends multiple blit commands with code 720 through a function pointer in a5: first blits from offset 580 of a structure to a destination at offset 292, then clears the destination at offset 336.
+- `sends_blit_command_sequences`: Makes repeated calls through a5 with command code 720 in d0, passing various source addresses from offsets within structures pointed to by a2 and a4, along with parameters loaded into d1-d4.
+
+### Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:endif
+
+- `tiny_eor_rts_2`: Small routine of 2 instructions that exclusive-ors d0 into d0, then returns.
+
+### Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:caesar.boot
+
+- `ProgStart`: Opens graphics.library and intuition.library via OpenLibrary, storing both handles in global variables.
+
+### Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:if
+
+- `allocate_and_initialize_memory_block_3`: Saves all registers, opens graphics.library via the system variable at absolute address 4, then walks a linked list of memory descriptors to find a block whose size is at least 149 longwords.
+- `frag_move_bra_15`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+
 ### Caesar Deluxe (1993)(Impressions)[cr ATX](Disk 1 of 2)[a][HD].adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:bootblock
+
+- `boot_entry_2`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -572,3 +696,115 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `increment_and_store_counter`: Loads a byte value from memory, performs bitwise AND operation, increments the value, and stores it back to another memory location.
 - `frag_lea_tst_bne_move_andi_lsl_or_beq`: Short code fragment that loads the address of a location in the code into a4, then tests the memory at a4, then branches if the last result was not zero, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then shifts d0 left by 4, then masks the memory at an offset from a6 with 15, then merges d0 into the memory at an offset from a6, then tests d0, then branches if the last result was zero.
 - `update_sprite_entry`: Reads a nibble from a byte in a structure, uses it as an index into a table, adds the result to another byte in the same structure, checks if the resulting byte has its high bit set, and if so, clears that byte and updates a pointer.
+
+### Caesar Deluxe (1993)(Impressions)[cr ATX][a](Disk 2 of 2)[FD].adf:Anthrox#unpacked
+
+- `initialize_hardware_and_copy_font_4`: Saves all registers, opens graphics.library via the system variable at absolute address 4, checks bit 0 of a word at offset 296 of that library and conditionally calls an entry point.
+- `initialize_display_and_swap_pointers`: Calls two subroutines for dimension computation and blitter dispatch, reads two global words at offsets 2230 and 2232 as width and height parameters, then stores a computed size (global value minus 2 plus 160) as split high and low words into a global structure at offset 2860.
+- `dispatch_action_by_global_index`: Reads a word from a global variable at offset 85C; if zero it returns immediately.
+- `compute_size_and_swap_global_pair`: Calls two subroutines to compute blitter dimensions from a global structure, then stores a derived size (global value minus 2) as split high and low words into a different global structure at offset 2592.
+- `looks_up_entry_in_jump_table`: Reads a word from a global variable, masks it with 15, doubles it twice to form a four-byte index, loads a longword from a local offset table at that index, adds a base address to produce an absolute pointer, and then calls another routine with that pointer in a0 and a second data address in a1.
+- `compute_blit_dimensions_from_structure`: Calls a helper subroutine twice with different source structures: first with the structure at offset 8BA into a destination word at offset 8B6, then with the structure at offset 8CA into a destination word at offset 8B8.
+- `computes_blit_size_from_offsets`: Loads two longwords from offsets 8 and 12 of the structure in a5, adds them to the values at offsets 0 and 4 of that same structure, masks both results with 65534, then uses each as an index into a word table pointed to by a6.
+- `frag_movea_suba_bra_2`: Short code fragment that copies a location in the code to a0, then subtracts 4096 from a0, then jumps to another point in the code.
+- `sets_blit_with_full_mask`: Loads a pointer from a PC-relative address into a0, sets a6 to the Custom chip base at a fixed address, calls a helper routine, then writes all-ones to BLTAFWM (offset 68), sets BLTCON0 to mode 1 (offset 64), clears BLTDPTH (offset 102), loads a0 into BLTDMOD (offset 84), and writes 32408 to BLTSIZE (offset 88) before returning.
+- `check_disk_change_and_init`: Saves all registers, reads the disk change signal from a hardware register at offset 30 of the custom chip region, and if bit 5 is set calls another routine then stores the result into a global word.
+- `frag_bsr_movem_move_rte_2`: Short code fragment that calls another routine, then restores saved registers from the stack, then copies 32 to a fixed memory address, then returns from the exception.
+- `process_mirrored_row_pairs_cyclically`: Reads a counter from a global word at offset 85A, uses it multiplied by 184 as an index into a table at offset 892, and calls a subroutine on that address.
+- `sets_blit_with_word_mask`: Sets a6 to the Custom chip base at a fixed address, calls a helper routine, then writes all-ones to BLTAFWM (offset 68), sets BLTCON0 to mode 1 (offset 64), clears BLTDPTH (offset 102), loads a0 into BLTDMOD (offset 84), and writes 151 to BLTSIZE (offset 88) before returning.
+- `frag_subq_bne_bra_2`: Short code fragment that subtracts 1 from the memory at a0, then branches if the last result was not zero, then jumps to another point in the code.
+- `wait_for_raster_line_3`: Busy-waits by reading the beam position registers (VPOSR/VHPOSR) until the display beam reaches a given raster line, then returns.
+- `frag_btst_bne_rts`: Short code fragment that tests bit 6 of the memory at an offset from a6 (2 times in a row), then branches if the last result was not zero, then returns.
+- `frag_lea_adda_move_rts_2`: Short code fragment that loads the address of a location in the code into a0, then adds 5916 to a0, then loads the address of a location in the code into a1, then copies a0 to the memory at a1, then copies 0 to the memory at an offset from a1, then copies 1 to the memory at an offset from a1, then copies 0 to the memory at an offset from a1, then returns.
+- `configure_display_from_mode_byte`: Reads a byte from a global pointer at offset 850 and dispatches on its value: zero branches to one handler, one to another, thirteen to a third.
+- `frag_lea_move_addq_cmpi_beq_bra_2`: Short code fragment that loads the address of a location in the code into a1, then copies a0 to the memory at a1, then loads the address of a location in the code into a5, then adds 1 to the memory at a5, then compares the memory at a5 with 41, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_lea_clr_addq_bra_2`: Short code fragment that loads the address of a location in the code into a5, then clears the memory at a5, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_lea_addq_tst_beq_move_rts_2`: Short code fragment that loads the address of a location in the code into a1, then adds 1 to a0, then tests the memory at a0, then branches if the last result was zero, then copies a0 to the memory at a1, then loads the address of a location in the code into a0, then copies 450 to the memory at a0, then returns.
+- `frag_lea_adda_move_rts_3`: Short code fragment that loads the address of a location in the code into a0, then adds 5916 to a0, then loads the address of a location in the code into a1, then copies a0 to the memory at a1, then loads the address of a location in the code into a0, then copies 450 to the memory at a0, then returns.
+- `frag_lea_move_addq_rts_2`: Short code fragment that loads the address of a location in the code into a5, then copies 0 to the memory at a5, then adds 1 to the memory at an offset from a5, then loads the address of a location in the code into a1, then copies a0 to the memory at a1, then returns.
+- `initialize_blitter_display_configuration`: Calls another routine to set up the hardware base, then writes initial values into a custom chip register block via a6: sets several word fields at offsets 112 through 116 to -1, stores a long mask and control value, copies pointer arguments from a1 and a3 into blitter path registers at offsets 72, 76, 80, and 84, and sets modulo and size words.
+- `frag_move_btst_bne_rts_2`: Short code fragment that copies an address to the memory at an offset from a6, then tests bit 0 of d1, then branches if the last result was not zero, then copies 32768 to the memory at an offset from a6, then copies 1994 to the memory at an offset from a6, then copies 2050 to the memory at an offset from a6, then returns.
+- `frag_lea_movea_adda_bra_2`: Short code fragment that loads the address of a location in the code into a0, then copies a location in the code to a1, then adds 1280 to a1, then jumps to another point in the code.
+- `frag_lea_movea_adda_bsr_2`: Short code fragment that loads the address of a location in the code into a0, then copies a location in the code to a1, then adds 1280 to a1, then calls another routine, then loads the address of a location in the code into a0, then copies a location in the code to a1, then adds 1792 to a1.
+- `copy_data_blocks_with_stride`: Writes two fixed long constants to memory at a1 and a1+256, then loops 64 times copying 16-bit words from the buffer pointed to by a0 into two interleaved destinations in the buffer at a1, advancing a0 by 12 bytes each iteration and a1 by 2 or 4 bytes depending on which word is written.
+- `populate_coordinate_descriptor_fields`: Reads a global base address from a table entry, adds offsets of 1280, 1536, 1792, and 2048 to it, and stores the resulting values as split high and low 16-bit words into word fields at offsets 2 and 6 of several descriptor structures.
+- `compute_blitter_control_parameters`: Reads two global 16-bit values, derives width and height parameters by halving and adding constants, masks them with 255 and 1, then reads a third global value to compute shifted and masked sub-fields.
+- `frag_bra_6`: Short code fragment that jumps to another point in the code.
+- `frag_bra_7`: Short code fragment that jumps to another point in the code.
+- `dispatch_blitter_and_toggle_flag`: Contains three code paths: one stores a pointer from a0 into a global variable and computes an offset-scaled address into another global; one toggles bit 0 of a global byte then returns; one stores two word arguments d0 and d1 into a global pair, saves pointers, and calls three subroutines before returning.
+- `frag_btst_bne_rts_2`: Short code fragment that tests bit 14 of the memory at an offset from a6 (2 times in a row), then branches if the last result was not zero, then returns.
+- `configure_blitter_for_single_plane`: Selects one of three descriptor tables by testing bit 0 of a global flag, computes a source address from the input pointer in d0 scaled by a width field multiplied by 44, calculates blitter size and modulo values from descriptor fields, calls another routine to set up custom registers, then writes mask, control, path pointer, and size words into the blitter register block.
+- `configure_blitter_for_dual_planes`: Similar to the single-plane variant but loads a different base address from a global variable and tests bit 0 of a flag to choose between two descriptor tables.
+- `transform_coordinate_pairs_with_scaling`: Calls a boundary-reset subroutine, then loops over a count read from a descriptor table.
+- `process_blitter_copy_pairs`: Loads a count from a pointer table, then loops that many times reading two pairs of 16-bit source coordinates from a lookup table indexed by values from the parameter list.
+- `reset_descriptor_boundary_values`: Tests bit 0 of a global flag to select one of three descriptor table addresses, then writes fixed values of 160 into the first two words and 128 into the next two words at offsets 0, 2, 4, and 6 of the selected descriptor structure.
+- `clamp_coordinates_to_descriptor_bounds`: Saves registers d0 through d3 and a0 on the stack, selects one of three descriptor tables by testing bit 0 of a global flag, then compares each of four input values in d0 and d1 against the corresponding word fields at offsets 0 through 6 of the descriptor.
+- `set_blitter_for_rotated_copy`: Calls another routine to initialize custom chip registers, then computes a source address by multiplying a width parameter by 44 and adding it to a base pointer.
+- `frag_bra_8`: Short code fragment that jumps to another point in the code.
+- `frag_bra_9`: Short code fragment that jumps to another point in the code.
+- `frag_bra_10`: Short code fragment that jumps to another point in the code.
+- `setup_music_data_and_reset_audio`: Begins with an unconditional branch to another routine.
+- `advance_music_track_index`: Saves registers d0 through d4 and a0 through a6, clears a word at a global variable, then increments a byte counter at another global variable.
+- `frag_bsr_bra_6`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `process_four_audio_channel_tables`: Loads the addresses of four audio channel length registers (AUD0LCH through AUD3LCH at offsets 160, 176, 192, 208 from the Custom chip base) into a5, sets a6 to successive PC-relative data table addresses, and calls the same command dispatch routine four times in sequence, once for each audio channel.
+- `initialize_four_audio_channels`: Sets up pointers into descriptor tables using a byte index multiplied by 8 plus an offset, then clears a word in a global variable.
+- `initialize_audio_channel_descriptor`: If the long at offset 0 of the structure in a6 is zero, it calls another routine to fetch a descriptor pointer, stores it at (a6), and advances d1 by 4.
+- `configure_dma_and_dispatch_command`: Adds d3 to the long at offset 4 of the structure in a6 and stores the result at offsets 10 and 36.
+- `frag_bsr_bra_7`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_bsr_bra_8`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `lookup_table_and_configure_dma`: Saves registers, reads a 12-bit value from offset 0 of the structure in a6 and searches a sorted table of 37 word entries via a dbra loop to find its index, then uses that index with a byte at offset 18 multiplied by 72 to look up a word stored back into offset 16.
+- `update_audio_playback_state`: Waits using two delay loops of 300 iterations each, then copies four sets of long and word values from descriptor tables into audio channel length and control registers in the custom chip block via a5.
+- `dispatch_low_nibble_command_codes`: Calls a helper subroutine, then reads the low nibble of byte at offset 2 in the structure pointed to by a6 and branches through a chain of comparisons against values 1 through 6, 8, 14, 7, and 10, jumping to different handler subroutines for each match.
+- `frag_move_rts_4`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a5, then returns.
+- `dispatch_input_event_handler`: Reads a global byte, divides it by 3, and branches based on whether the high word of the result is zero or two.
+- `frag_moveq_move_andi_bra_2`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then jumps to another point in the code.
+- `frag_move_bra_16`: Short code fragment that copies the memory at an offset from a6 to d2, then jumps to another point in the code.
+- `scan_table_for_threshold_match`: Computes an offset from the byte at offset 18 of the structure in a6 multiplied by 72 to index into a global table, then loops up to 36 times comparing each word entry against the value at offset 16 of the structure.
+- `frag_move_rts_5`: Short code fragment that copies d2 to the memory at an offset from a5, then returns.
+- `decrement_scroll_position_clamped`: Checks a global flag byte and exits if nonzero, otherwise masks the low nibble of the byte at offset 3 in a6, subtracts it from the word at offset 16 in a6, and clamps the result so that if the low 12 bits are below 113 they are replaced by 113.
+- `increment_scroll_position_clamped`: Checks a global flag byte and exits if nonzero, otherwise masks the low nibble of the byte at offset 3 in a6, adds it to the word at offset 16 in a6, and clamps the result so that if the low 12 bits exceed 856 they are replaced by 856.
+- `search_scroll_table_and_update_position`: Masks the word at offset 0 of the structure in a6 to 12 bits, then uses the byte at offset 18 multiplied by 74 as an index into a table of sorted word entries.
+- `frag_clr_rts_2`: Short code fragment that clears the memory at an offset from a6, then returns.
+- `frag_move_beq_clr_2`: Short code fragment that copies the memory at an offset from a6 to d0, then branches if the last result was zero, then copies d0 to the memory at an offset from a6, then clears the memory at an offset from a6.
+- `apply_scroll_offset_to_position`: Returns immediately if the word at offset 24 of the structure in a6 is zero.
+- `update_and_search_scroll_position`: Subtracts d0 from the word at offset 16 of the structure in a6, clamps it against the value at offset 24 (resetting that field to zero when exceeded), then scans up to 36 word entries in a table indexed by the byte at offset 18 multiplied by 72.
+- `merge_nibbles_into_control_byte`: Reads the byte at offset 3 of the structure in a6 and exits if zero; otherwise reads the byte at offset 26 into d2, then selectively ORs the low nibble of offset 3 into the high nibble of d2 (if nonzero) and the high nibble of offset 3 into the low nibble of d2 (if nonzero), writing the merged result back to offset 26.
+- `compute_scaled_scroll_offset_2`: Reads the byte at offset 27 in a6, shifts it right by 2 and masks to 5 bits as an index into a table loaded via a4.
+- `frag_tst_bpl_move_sub_bra_3`: Short code fragment that tests the memory at an offset from a6, then branches if the last result was not negative, then copies 255 to d2, then subtracts d0 from d2, then jumps to another point in the code.
+- `frag_move_bra_17`: Short code fragment that copies d0 to d2, then jumps to another point in the code.
+- `compute_scaled_scroll_offset`: Reads a byte from the table in a4 indexed by d0 into d2, multiplies it by the masked low nibble of the byte at offset 26 of the structure in a6, then shifts right by 7 to scale the result.
+- `frag_sub_move_lsr_andi_add_rts`: Short code fragment that subtracts d2 from d0, then copies d0 to the memory at an offset from a5, then copies the memory at an offset from a6 to d0, then shifts d0 right by 2, then masks d0 with 60, then adds d0 to the memory at an offset from a6, then returns.
+- `frag_bsr_bra_9`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_bsr_bra_10`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `merge_nibbles_compute_scroll_offset`: Reads the byte at offset 3 of the structure in a6 and exits if zero; otherwise merges its low and high nibbles into the byte at offset 28 by combining them with the existing nibbles there.
+- `frag_tst_bpl_move_sub_bra_4`: Short code fragment that tests the memory at an offset from a6, then branches if the last result was not negative, then copies 255 to d2, then subtracts d0 from d2, then jumps to another point in the code.
+- `frag_move_bra_18`: Short code fragment that copies d0 to d2, then jumps to another point in the code.
+- `compute_vertical_scroll_delta`: Reads a byte from a table indexed by d0 into d2, multiplies it by the low nibble of the byte at offset 28 in a6, then shifts right by 6.
+- `clamp_scroll_and_adjust_frame`: Subtracts d2 from d0, clamps the result to zero if negative or to 64 if above 64, then stores it at offset 8 of the structure in a5.
+- `decrement_vertical_scroll_counter`: Reads the byte at offset 3 of the structure in a6 and exits if zero; otherwise stores it at offset 32, shifts left by 7, and compares against the word at offset 8.
+- `frag_move_rts_6`: Short code fragment that copies 1 to the memory at an offset from a6, then returns.
+- `advance_horizontal_scroll_position`: Reads the byte at offset 3 of the structure in a6, shifts right by 4 to extract the high nibble, and exits if zero.
+- `frag_moveq_move_andi_sub_bpl_clr_rts`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then subtracts d0 from the memory at an offset from a6, then branches if the last result was not negative, then clears the memory at an offset from a6, then copies the memory at an offset from a6 to d0, then copies d0 to the memory at an offset from a5, then returns.
+- `set_three_global_flag_bytes`: Reads the byte at offset 3 of the structure in a6, decrements by 1, and stores it into a global byte.
+- `frag_moveq_move_cmp_bls_rts_2`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a6 to d0, then compares d0 with 64, then branches if the comparison was lower or same (unsigned), then loads 64 into d0, then copies d0 to the memory at an offset from a6, then copies d0 to the memory at an offset from a5, then returns.
+- `convert_packed_byte_to_decimal`: Reads the byte at offset 3 in a6, splits it into high and low nibbles, multiplies the high nibble by 10, adds the low nibble, and compares the result to 63.
+- `frag_move_beq_lea_clr_rts_2`: Short code fragment that copies the memory at an offset from a6 to d0, then branches if the last result was zero, then loads the address of a location in the code into a4, then clears the memory at a4, then loads the address of a location in the code into a4, then copies d0 to the memory at a4, then returns.
+- `dispatch_high_nibble_command_codes`: Calls a helper subroutine, then reads the low nibble of byte at offset 2 in the structure pointed to by a6 and compares it against values 8, 9, 11, 13, 14, 15, and 12, branching to different handler subroutines for each match.
+- `frag_moveq_move_lea_movea_rts_2`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a6 to d0, then copies a6 to the stack, then loads the address of a location in the code into a6, then copies d0 to the memory at a6, then copies the top of the stack to a6, then returns.
+- `dispatch_high_nibble_command`: Reads the byte at offset 3 of the structure in a6, masks it with the high nibble mask (zero-f-zero), shifts right by 4 to isolate the command value, then branches to one of many handler routines based on that value.
+- `frag_bset_rts_2`: Short code fragment that sets bit 1 of a fixed memory address, then returns.
+- `frag_move_andi_or_rts_2`: Short code fragment that copies the memory at an offset from a6 to d0, then masks d0 with 15, then masks the memory at an offset from a6 with 240, then merges d0 into the memory at an offset from a6, then returns.
+- `frag_move_andi_or_rts_3`: Short code fragment that copies the memory at an offset from a6 to d0, then masks d0 with 15, then masks the memory at an offset from a6 with 240, then merges d0 into the memory at an offset from a6, then returns.
+- `frag_move_andi_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then masks d0 with 15, then copies d0 to the memory at an offset from a6, then returns.
+- `decrement_countdown_and_store`: Checks a global flag byte and exits if nonzero, then reads the low nibble of the byte at offset 3 in a6 and exits if zero.
+- `frag_move_bra_19`: Short code fragment that copies d0 to the memory at an offset from a6, then jumps to another point in the code.
+- `frag_move_lsr_rts_2`: Short code fragment that copies a location in the code to d0, then shifts d0 right by 4, then copies d0 to the memory at an offset from a6, then returns.
+- `frag_move_andi_lsl_or_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then masks d0 with 15, then shifts d0 left by 4, then masks the memory at an offset from a6 with 15, then merges d0 into the memory at an offset from a6, then returns.
+- `validate_and_write_dmacon`: Checks the low nibble of the byte at offset 3 in a6 and performs a division-based check against a global flag byte before proceeding.
+- `frag_lea_tst_bne_moveq_move_andi_bra_3`: Short code fragment that loads the address of a location in the code into a4, then tests the memory at a4, then branches if the last result was not zero, then loads 0 into d0, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then jumps to another point in the code.
+- `frag_lea_tst_bne_moveq_move_andi_bra_4`: Short code fragment that loads the address of a location in the code into a4, then tests the memory at a4, then branches if the last result was not zero, then loads 0 into d0, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then jumps to another point in the code.
+- `frag_moveq_move_andi_cmp_bne_clr_rts_2`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then compares d0 with a location in the code, then branches if the last result was not zero, then clears the memory at an offset from a6, then copies 0 to the memory at an offset from a5, then returns.
+- `validate_input_and_save_registers`: Reads the low nibble of the byte at offset 3 in a6 and compares it to a global byte, exiting if they differ.
+- `increment_global_counter_byte`: Checks two separate global flag bytes and exits from either check if nonzero.
+- `merge_joystick_nibbles_into_byte`: Tests a global flag at a PC-relative address and branches away if nonzero; otherwise reads the byte at offset 3 of the structure in a6, masks it to the low nibble, shifts it left by 4 bits, and ORs it into the byte at offset 31 of that structure after masking off its high nibble.
+- `advance_scroll_buffer_pointer`: Reads the high nibble of the byte at offset 31 in a6, looks up a value from a small table indexed by that nibble, and adds it to the byte at offset 35.

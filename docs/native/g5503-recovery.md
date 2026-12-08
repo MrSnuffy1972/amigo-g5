@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (903584 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
 | Functions named and described | pass, 14 of 14 named (0 author symbols), 14 of 14 described (6 by rule, 8 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 277 of 277 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 284 of 284 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 4608 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 596 of 596 instructions identical in start and length, 0 mismatches |
 
@@ -38,7 +38,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Speedball 2 - Brutal Deluxe v1.00 (1991-01-07)(Image Works)[cr CSL][f NTSC][t +1 Decay]/Speedball 2 - Brutal Deluxe v1.00 (1991-01-07)(Image Works)[cr CSL][f NTSC][t +1 Decay].adf: custom-format (non-DOS) disk, 1747 non-empty blocks: matched against track-loaded segments
 - Speedball 2 - Brutal Deluxe v1.00 (1991-01-07)(Image Works)[cr CSL][f NTSC][t +1 Decay]/Speedball 2 - Brutal Deluxe v1.00 (1991-01-07)(Image Works)[cr CSL][f NTSC][t +1 Decay].adf: the boot block reads 3072 bytes from disk offset 889856 to an address (found statically); recovered as a unit
 - Speedball 2 - Brutal Deluxe v1.00 (1991-01-07)(Image Works)[cr CSL][f NTSC][t +1 Decay]/Speedball 2 - Brutal Deluxe v1.00 (1991-01-07)(Image Works)[cr CSL][f NTSC][t +1 Decay].adf: the boot block reads 11264 bytes from disk offset 33792 to an address (found statically); recovered as a unit
-- runtime segment an address: 277 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 284 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Speedball 2 - Brutal Deluxe v1.00 (1991-01-07)(Image Works)[cr CSL][f NTSC][t +1 Decay]/Speedball 2 - Brutal Deluxe v1.00 (1991-01-07)(Image Works)[cr CSL][f NTSC][t +1 Decay].adf: bytes 1024-5632 look like code no run loaded: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 jump target
 - Speedball 2 - Brutal Deluxe v1.00 (1991-01-07)(Image Works)[cr CSL][f NTSC][t +1 Decay]/Speedball 2 - Brutal Deluxe v1.00 (1991-01-07)(Image Works)[cr CSL][f NTSC][t +1 Decay].adf: 3 logged loads cover 18944 bytes of the image

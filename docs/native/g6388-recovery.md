@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (903040 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
 | Functions named and described | pass, 14 of 14 named (0 author symbols), 14 of 14 described (2 by rule, 10 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 474 of 474 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 497 of 497 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 491420 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 683 of 683 instructions identical in start and length, 0 mismatches |
 
@@ -35,8 +35,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- runtime segment an address (play-rs-m1500): 95 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 207 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 95 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 230 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - pick'n pile (1990)(ubi soft)[cr]/Pick'n Pile (1990)(UBI Soft)[cr].adf:load: crunched executable unpacked with ancient scan (DefJam Cruncher 3.2 Pro (xfd), 249172 -> 491420 bytes), 156 of 156 windows confirmed in reference RAM, loaded at an address: recovered as u4
 - pick'n pile (1990)(ubi soft)[cr]/Pick'n Pile (1990)(UBI Soft)[cr].adf:load: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 - 1 never-loaded region(s), 491420 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
@@ -67,13 +67,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `init_blt_list_and_score_display`: Calls another routine, sets BltApth to a chip address and BltSize/Bltdmod for a blit, then writes three groups of six-byte entries (address, stride 400, word from a template table) into a list at a fixed address terminated by -2.
+- `init_blt_list_and_sort_entries`: Calls another routine, sets BltApth to a chip address and BltSize/Bltdmod for a 1024x80 bitmapped display, then builds a linked list of 280 entries in a table at a fixed address with incrementing bitplane pointers and word values from a source table.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `init_music_sample_table`: Searches a byte table for the smallest value, then builds a pointer table by linking zeroed entries to sample start addresses indexed from a second table.
+- `init_music_sample_table`: Searches a 127-byte table for the smallest value, then builds a pointer table of 30 zeroed entries linked to sample start addresses indexed from a second table.
 - `frag_clr_move_rts`: Short code fragment that clears a fixed memory address (4 times in a row), then copies 15 to a fixed memory address, then returns.
-- `update_audio_channels_scroll`: Increments a global frame counter and wraps it at a limit, then selects one of four audio channels based on the counter divided by three modulo three.
-- `process_display_command_entry`: Processes a display command entry by extracting a 12-bit value from two nibbles, looking up a descriptor from a table indexed by that value, computing scroll positions and dimensions into the entry structure, then writing DMA setup words to the custom chip registers at offsets 144 and 96.
+- `advance_lgpwide_playback_tick`: Increments a global tick counter, resetting it to zero on overflow, then selects one of four audio channels based on the counter value modulo three and extracts a 12-bit type field from a command entry table.
+- `process_lgpwide_command_entry`: Reads a 4-byte command entry from a table indexed by a counter, extracts a 12-bit type field from the high nibbles of bytes 0 and 2, looks up a descriptor from a table at offset 84 using that type, and populates fields in the entry structure including pointer, width, and height values from a secondary data table.
 - `mask_and_compare_word`: The routine reads a word from a pointer, masks it to twelve bits, stores the masked value into an offset of the same structure and clears a byte at another offset.
-- `dispatch_scroll_command`: Reads a command nibble from offset 2 of the structure in a6 and dispatches on it: commands 1 through 4 adjust a 12-bit scroll position at offset 16 (clamped between 113 and 856) or a secondary counter at offset 18 (clamped to 0–64), writing results to offsets 6 and 8 of the output structure in a5.
+- `dispatch_lgpwide_subcommand`: Reads a 12-bit field at offset 2 of the structure in a6; if zero it copies the word at offset 16 to offset 6 of the output structure in a5, otherwise it dispatches on the low nibble of that field through cases 0 to 4 and B to F.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (903342 top-level bytes in 17 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 12 raw-word lines |
-| Functions named and described | pass, 60 of 60 named (0 author symbols), 60 of 60 described (14 by rule, 39 by the local model) |
+| Functions named and described | pass, 60 of 60 named (0 author symbols), 60 of 60 described (14 by rule, 40 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 343 of 343 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 117388 bytes, 24 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2352 of 2352 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2353 of 2353 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 184168 |
-| code | 8478 |
-| data | 328049 |
+| code | 8482 |
+| data | 328045 |
 | padding | 2743 |
 | unused | 379904 |
 
@@ -35,7 +35,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 260 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 33 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 34 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 81 | 5 |
 | Castle Master II - The Crypt (1991)(Domark)[cr QTX].adf:intro (raw code file, load address unknown) | 1 | 1415 | 24 |
 
@@ -43,7 +43,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - castle master ii - the crypt (1991)(domark)[cr qtx]/Castle Master II - The Crypt (1991)(Domark)[cr QTX].adf:crypt.com: high-entropy data file (7.95 bits/byte), classified as packed data
 - runtime segment an address: 159 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - RAM snapshot an address: 24 executed PCs whose RAM was overwritten before any snapshot match its bytes 525232-525360: recovered as a unit run at an address
 - 52 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 96 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
@@ -109,7 +109,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `runtime_segment_data_table`: The sixteen decoded instructions are treated as a data table entered from outside static flow, not as reliable executable code.
+- `process_small_data_block`: A short routine of sixteen instructions that processes a small block of data, likely reading or writing a few bytes through a pointer register and performing arithmetic on values before returning.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -117,7 +117,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `load_coprocessor_data`: Loads data from a global variable into the coprocessor register COP1LCH and then returns.
+- `configure_coprocessor_jump_loop`: A 34-instruction routine that writes to the COP1JMP hardware register, typically used to set a new address for the Coprocessor to branch to.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

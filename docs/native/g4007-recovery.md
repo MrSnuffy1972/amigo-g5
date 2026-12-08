@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1828480 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 55 raw-word lines |
-| Functions named and described | pass, 145 of 145 named (0 author symbols), 145 of 145 described (63 by rule, 79 by the local model) |
+| Functions named and described | pass, 144 of 144 named (0 author symbols), 144 of 144 described (62 by rule, 79 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2504 of 2504 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 2560 bytes, 4 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4457 of 4457 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 2560 bytes, 3 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 4558 of 4558 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 22032 |
-| code | 25082 |
-| data | 1694944 |
+| code | 25108 |
+| data | 1694918 |
 | padding | 918 |
 | unused | 85504 |
 
@@ -36,7 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1915 | 24 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 86 | 4 |
 | Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 762880-763392 (code never loaded by a reference run) | 1 | 42 | 1 |
-| Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 764416-765440 (code never loaded by a reference run) | 1 | 37 | 3 |
+| Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 764416-765440 (code never loaded by a reference run) | 1 | 41 | 2 |
 | Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 772096-773120 (code never loaded by a reference run) | 1 | 160 | 0 |
 
 ## Cases handled
@@ -257,5 +257,4 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 764416-765440 (code never loaded by a reference run)
 
 - `setup_audio_channel`: Configures audio hardware registers for a sound channel, sets up volume and period values, and calls another routine to handle audio data movement.
-- `tiny_move_rts`: Small routine of 2 instructions that copies 0 to (a0), then returns.
 - `configure_interrupts`: Reads values from a global memory location, performs bit manipulation on one of them, and writes several computed values to specific hardware registers related to interrupts.

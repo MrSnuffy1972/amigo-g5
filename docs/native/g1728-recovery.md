@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (905984 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 17 of 17 units identical (bytes and relocations), 30 raw-word lines |
-| Functions named and described | pass, 95 of 95 named (0 author symbols), 95 of 95 described (15 by rule, 49 by the local model) |
+| Byte-identical reassembly with vasm | pass, 17 of 17 units identical (bytes and relocations), 31 raw-word lines |
+| Functions named and described | pass, 109 of 109 named (0 author symbols), 109 of 109 described (18 by rule, 59 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1250 of 1250 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 13824 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2103 of 2103 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 13824 bytes, 11 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 2415 of 2415 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 7736 |
-| code | 7576 |
-| data | 420646 |
+| asset | 7243 |
+| code | 10296 |
+| data | 418419 |
 | padding | 10 |
 | unused | 470016 |
 
@@ -28,22 +28,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Vroom (1991)(Lankhor)[a2].adf:bootblock | 1 | 15 | 1 |
-| logged disk load from Vroom (1991)(Lankhor)[a2].adf boot-block load | 1 | 924 | 32 |
+| logged disk load from Vroom (1991)(Lankhor)[a2].adf boot-block load | 1 | 1003 | 34 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 306 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 369 | 29 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 50 | 8 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 78 | 10 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 289 | 17 |
-| Vroom (1991)(Lankhor)[a2].adf bytes 819200-820224 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Vroom (1991)(Lankhor)[a2].adf bytes 824832-826368 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Vroom (1991)(Lankhor)[a2].adf bytes 830976-832000 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Vroom (1991)(Lankhor)[a2].adf bytes 836608-838144 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Vroom (1991)(Lankhor)[a2].adf bytes 848384-849408 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Vroom (1991)(Lankhor)[a2].adf bytes 854016-855552 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Vroom (1991)(Lankhor)[a2].adf bytes 860160-861184 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Vroom (1991)(Lankhor)[a2].adf bytes 865792-867328 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Vroom (1991)(Lankhor)[a2].adf bytes 877568-878592 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Vroom (1991)(Lankhor)[a2].adf bytes 883200-884736 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Vroom (1991)(Lankhor)[a2].adf blocks 1602-1603 (bytes 820224-821248) (code never loaded by a reference run, load address unknown) | 1 | 150 | 1 |
+| Vroom (1991)(Lankhor)[a2].adf bytes 819200-820224 (code never loaded by a reference run) | 1 | 35 | 1 |
+| Vroom (1991)(Lankhor)[a2].adf bytes 824832-826368 (code never loaded by a reference run) | 1 | 35 | 1 |
+| Vroom (1991)(Lankhor)[a2].adf bytes 830976-832000 (code never loaded by a reference run) | 1 | 35 | 1 |
+| Vroom (1991)(Lankhor)[a2].adf bytes 836608-838144 (code never loaded by a reference run) | 1 | 171 | 1 |
+| Vroom (1991)(Lankhor)[a2].adf bytes 848384-849408 (code never loaded by a reference run) | 1 | 46 | 1 |
+| Vroom (1991)(Lankhor)[a2].adf bytes 854016-855552 (code never loaded by a reference run) | 1 | 35 | 1 |
+| Vroom (1991)(Lankhor)[a2].adf bytes 860160-861184 (code never loaded by a reference run) | 1 | 35 | 1 |
+| Vroom (1991)(Lankhor)[a2].adf bytes 865792-867328 (code never loaded by a reference run) | 1 | 35 | 1 |
+| Vroom (1991)(Lankhor)[a2].adf bytes 877568-878592 (code never loaded by a reference run) | 1 | 35 | 1 |
+| Vroom (1991)(Lankhor)[a2].adf bytes 883200-884736 (code never loaded by a reference run) | 1 | 35 | 1 |
+| Vroom (1991)(Lankhor)[a2].adf blocks 1602-1603 (bytes 820224-821248) (code never loaded by a reference run, load address unknown) | 1 | 289 | 1 |
 
 ## Cases handled
 
@@ -69,7 +69,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 call target
 - vroom (1991)(lankhor)[a2]/Vroom (1991)(Lankhor)[a2].adf: 11 logged loads cover 24576 bytes of the image
 - vroom (1991)(lankhor)[a2]/Vroom (1991)(Lankhor)[a2].adf: blocks 913-913 (bytes 467456-467968) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.02)
-- Vroom (1991)(Lankhor)[a2].adf blocks 1602-1603 (bytes 820224-821248) (code never loaded by a reference run, load address unknown): never-loaded code-like bytes recovered position-independently (load address unknown, 466 of 1024 bytes decode)
+- Vroom (1991)(Lankhor)[a2].adf blocks 1602-1603 (bytes 820224-821248) (code never loaded by a reference run, load address unknown): never-loaded code-like bytes recovered position-independently (load address unknown, 858 of 1024 bytes decode)
 - vroom (1991)(lankhor)[a2]/Vroom (1991)(Lankhor)[a2].adf: blocks 1614-1615 (bytes 826368-827392) outside the filesystem hold data, not code (opcode density 0.037, entropy 5.03)
 - vroom (1991)(lankhor)[a2]/Vroom (1991)(Lankhor)[a2].adf: blocks 1625-1626 (bytes 832000-833024) outside the filesystem hold data, not code (opcode density 0.057, entropy 6.06)
 - vroom (1991)(lankhor)[a2]/Vroom (1991)(Lankhor)[a2].adf: blocks 1637-1638 (bytes 838144-839168) outside the filesystem hold data, not code (opcode density 0.035, entropy 4.51)
@@ -82,7 +82,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - vroom (1991)(lankhor)[a2]/Vroom (1991)(Lankhor)[a2].adf: blocks 1716-1718 (bytes 878592-880128) outside the filesystem hold data, not code (opcode density 0.044, entropy 5.13)
 - vroom (1991)(lankhor)[a2]/Vroom (1991)(Lankhor)[a2].adf: blocks 1728-1729 (bytes 884736-885760) outside the filesystem hold data, not code (opcode density 0.037, entropy 5.45)
 - vroom (1991)(lankhor)[a2]/Vroom (1991)(Lankhor)[a2].adf: blocks 1737-1737 (bytes 889344-889856) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.12)
-- 10 never-loaded region(s), 12800 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 4 never-loaded region(s), 6144 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 - 1 packed track region(s), 391168 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -94,7 +94,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `step_disk_head_to_track` (Vroom (1991)(Lankhor)[a2].adf boot-block load +an address to an address (11776 bytes)): Moves the disk head toward a requested track one step at a time, updating disk control port bits between steps, and then waits for a status bit to clear. Kind: disk head/track synchronization check. Pass path: the loop where bVar2 == bVar5 (the target track/head is reached) and the subsequent do-while loop completes without a hardware error/interrupt.
 - `process_symbol_table_data` (Vroom (1991)(Lankhor)[a2].adf boot-block load +an address to an address (11776 bytes)): Checks bits 4 and 5 of a byte at an offset from a pointer in a0, and if bit 4 is set, calls another routine to modify a bit at a pointer, then enters a loop that compares two values and calls either another routine or a routine that clears a bit at a pointer based on the comparison results. Kind: disk hardware/track validation. Pass path: the instructions immediately following the call (sub_1846 -> sub_17DE), which proceed to configure hardware registers (d7=an address, a5=an address) for subsequent loading/execution..
 - `write_disk_dma_length` (Vroom (1991)(Lankhor)[a2].adf boot-block load +an address to an address (11776 bytes)): The decompiler produced no pseudo-code, so this follows only the listed facts: the routine writes the disk length register, makes seven unnamed calls, and is called from two unnamed routines. Kind: disk hardware/track length check. Pass path: the branch at an address (bne.b an address) is skipped, proceeding to moveq #an address, d0.
+- `frag_ori_move_bclr_beq` (runtime segment an address (play-rs-m1500)): Short code fragment that merges 6 into a fixed memory address, then copies a location in the code to d0, then clears bit 0 of d0, then branches if the last result was zero, then clears bit 2 of a fixed memory address, then copies a location in the code to d1. Kind: disk hardware check. Pass path: branch taken when (uRam0001d92c & 1) == 0, i.e., when the check condition fails and bclr instruction is not executed.
 - `initialize_system_state` (runtime segment an address (play-rs-m1500)): Disables interrupts, sets a byte at a memory location, calls two unnamed routines, clears a range of memory using a loop, fills two tables with pointers and zeros using loops, updates two global pointers, and finally copies a string of bytes to a memory location before returning. Kind: disk hardware/sync check. Pass path: execution continues to the next instruction after the u4__sub_0112() call.
+- `frag_movem_bclr_bset_move_nop_dbra_rts` (Vroom (1991)(Lankhor)[a2].adf bytes 819200-820224 (code never loaded by a reference run)): Short code fragment that saves registers on the stack, then clears bit 0 of a fixed memory address, then sets bit 0 of a fixed memory address, then copies 31 to d1, then copies a fixed memory address to d0, then pauses for one no-operation step, then loops back while counting down d0, then loops back while counting down d1, then restores saved registers from the stack, then returns. Kind: disk track/checksum verification. Pass path: The routine checks disk integrity by reading from CIAB_PRB (port B) and performing bit operations on data. When the check passes, execution continues to the branch after the call that loads data from an address(pc) into an address.l, indicating succes.
+- `configure_io_port` (Vroom (1991)(Lankhor)[a2].adf bytes 824832-826368 (code never loaded by a reference run)): Clears and sets a specific bit in a hardware register, reads a value from another register, and uses two decrementing loops to configure input/output operations. Kind: disk track check. Pass path: branch taken when disk checksum/track verification passes.
+- `initialize_io_handler` (Vroom (1991)(Lankhor)[a2].adf bytes 830976-832000 (code never loaded by a reference run)): Clears and sets a bit in a hardware register, reads a value from another register, and executes two decrementing loops to initialize input/output handling. Kind: disk track check. Pass path: bra.b an address (branch taken when check passes).
+- `process_io_data` (Vroom (1991)(Lankhor)[a2].adf bytes 836608-838144 (code never loaded by a reference run)): Performs multiple operations on data from memory locations, including bitwise AND, XOR, and OR operations, then returns after processing the data. Kind: disk hardware check. Pass path: clr.w an address.l.
+- `handle_input_event` (Vroom (1991)(Lankhor)[a2].adf bytes 848384-849408 (code never loaded by a reference run)): Manages input handling by clearing and setting a specific bit in a hardware register, reads a value from another register, and uses a loop to process data with a decrementing counter. Kind: disk hardware check. Pass path: clr.w an address.l.
+- `toggle_hardware_bit` (Vroom (1991)(Lankhor)[a2].adf bytes 854016-855552 (code never loaded by a reference run)): Toggles a specific bit in a hardware register using clear and set operations, then executes a pair of loops with decrementing counters to process data. Kind: disk hardware check. Pass path: branch taken when CIAB_PRB check passes, continues execution normally.
+- `process_input_signal` (Vroom (1991)(Lankhor)[a2].adf bytes 860160-861184 (code never loaded by a reference run)): Clears and sets a bit in a hardware register, reads a value from another register, and uses two decrementing loops to process data before returning. Kind: disk hardware check. Pass path: clr.w an address.l.
+- `manage_io_control` (Vroom (1991)(Lankhor)[a2].adf bytes 865792-867328 (code never loaded by a reference run)): Controls a hardware bit by clearing and setting it, then executes two loops with decrementing counters to manage input/output operations. Kind: disk track check. Pass path: bra.b an address (unconditional branch to skip protection code).
+- `control_hardware_flag` (Vroom (1991)(Lankhor)[a2].adf bytes 877568-878592 (code never loaded by a reference run)): Clears and sets a specific bit in a hardware register, reads a value from another register, and uses two decrementing loops to process data. Kind: disk hardware check. Pass path: bra.b an address (first call site) or dbra d0, an address (second call site) - both branches continue execution after the check passes.
+- `update_io_state` (Vroom (1991)(Lankhor)[a2].adf bytes 883200-884736 (code never loaded by a reference run)): Toggles a bit in a hardware register, reads a value from another register, and executes two decrementing loops to manage input/output processing. Kind: disk hardware check. Pass path: bra.b an address (branch taken when check passes).
 
 ## Functions
 
@@ -117,6 +128,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `wait_until_status_bit_clear`: Loops while the busy flag in the byte at the address register stays set, then returns.
 - `set_control_bit_then_halt`: Clears the two low bits of the byte at the address register, sets bit 0, and then loops forever without returning.
 - `set_bit_pair_then_halt`: Sets bit 1, clears bit 0 and sets bit 0 of the byte at the address register, then loops forever without returning.
+- `frag_lea_bsr_movea_rts`: Short code fragment that loads the address of the memory at an offset from a3 into a4, then calls another routine, then copies a4 to a3, then returns.
+- `clear_and_set_bit`: Clears bit 0 of a hardware register and sets it again, then performs a series of bitwise operations on data from two memory locations and returns.
 - `decode_packed_stream_bits`: No pseudo-code is available.
 - `bk_refill_bit_buffer`: Depacker bit reader refill: fetches the previous longword of the packed stream, folds it into the checksum and shifts out its lowest bit with a marker bit entering at the top.
 - `bk_read_bits`: Depacker bit reader: collects the number of bits given in D1 from the bit buffer into D2, most significant first, refilling from the packed stream whenever the buffer runs empty.
@@ -189,7 +202,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_port_value`: Calls another routine and then writes 65535 to a port at offset 58.
 - `call_another_routine`: Calls another routine and then returns.
 - `call_routine_and_set_global_flag`: Calls another routine and then stores 65535 into a global variable before returning.
+- `execute_nested_loops`: loads a value from a global variable into d0 and a constant into d1, then executes nested loops that decrement these values until they reach negative one.
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_ori_move_bclr_beq`: Short code fragment that merges 6 into a fixed memory address, then copies a location in the code to d0, then clears bit 0 of d0, then branches if the last result was zero, then clears bit 2 of a fixed memory address, then copies a location in the code to d1.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -210,6 +225,46 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_string_and_format_numbers`: Updates a counter in a global variable based on a value in a table, performing bitwise operations and conditional increments, then iterates through a table to convert numeric values into ASCII digit strings stored in a global buffer and calls another routine for each character.
 - `fall_through_entry_2`: Entry point part-way through straight-line code: runs one instruction (bclr.b) and then falls through into the code that follows, with no return of its own.
 - `tiny_ori_2`: Small routine of 1 instruction that merges 230 into d5.
+
+### Vroom (1991)(Lankhor)[a2].adf bytes 819200-820224 (code never loaded by a reference run)
+
+- `frag_movem_bclr_bset_move_nop_dbra_rts`: Short code fragment that saves registers on the stack, then clears bit 0 of a fixed memory address, then sets bit 0 of a fixed memory address, then copies 31 to d1, then copies a fixed memory address to d0, then pauses for one no-operation step, then loops back while counting down d0, then loops back while counting down d1, then restores saved registers from the stack, then returns.
+
+### Vroom (1991)(Lankhor)[a2].adf bytes 824832-826368 (code never loaded by a reference run)
+
+- `configure_io_port`: Clears and sets a specific bit in a hardware register, reads a value from another register, and uses two decrementing loops to configure input/output operations.
+
+### Vroom (1991)(Lankhor)[a2].adf bytes 830976-832000 (code never loaded by a reference run)
+
+- `initialize_io_handler`: Clears and sets a bit in a hardware register, reads a value from another register, and executes two decrementing loops to initialize input/output handling.
+
+### Vroom (1991)(Lankhor)[a2].adf bytes 836608-838144 (code never loaded by a reference run)
+
+- `process_io_data`: Performs multiple operations on data from memory locations, including bitwise AND, XOR, and OR operations, then returns after processing the data.
+
+### Vroom (1991)(Lankhor)[a2].adf bytes 848384-849408 (code never loaded by a reference run)
+
+- `handle_input_event`: Manages input handling by clearing and setting a specific bit in a hardware register, reads a value from another register, and uses a loop to process data with a decrementing counter.
+
+### Vroom (1991)(Lankhor)[a2].adf bytes 854016-855552 (code never loaded by a reference run)
+
+- `toggle_hardware_bit`: Toggles a specific bit in a hardware register using clear and set operations, then executes a pair of loops with decrementing counters to process data.
+
+### Vroom (1991)(Lankhor)[a2].adf bytes 860160-861184 (code never loaded by a reference run)
+
+- `process_input_signal`: Clears and sets a bit in a hardware register, reads a value from another register, and uses two decrementing loops to process data before returning.
+
+### Vroom (1991)(Lankhor)[a2].adf bytes 865792-867328 (code never loaded by a reference run)
+
+- `manage_io_control`: Controls a hardware bit by clearing and setting it, then executes two loops with decrementing counters to manage input/output operations.
+
+### Vroom (1991)(Lankhor)[a2].adf bytes 877568-878592 (code never loaded by a reference run)
+
+- `control_hardware_flag`: Clears and sets a specific bit in a hardware register, reads a value from another register, and uses two decrementing loops to process data.
+
+### Vroom (1991)(Lankhor)[a2].adf bytes 883200-884736 (code never loaded by a reference run)
+
+- `update_io_state`: Toggles a bit in a hardware register, reads a value from another register, and executes two decrementing loops to manage input/output processing.
 
 ### Vroom (1991)(Lankhor)[a2].adf blocks 1602-1603 (bytes 820224-821248) (code never loaded by a reference run, load address unknown)
 

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901824 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 986 of 986 named (0 author symbols), 986 of 986 described (153 by rule, 338 by the local model) |
+| Functions named and described | pass, 982 of 982 named (0 author symbols), 982 of 982 described (153 by rule, 338 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5775 of 5775 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 25340 of 25342 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 25332 of 25334 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 3366 |
-| code | 81892 |
-| data | 32152 |
+| code | 81868 |
+| data | 32176 |
 | padding | 3102 |
 | unused | 781312 |
 
@@ -29,8 +29,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Battle Chess (1988)(Interplay)[cr Unit A - WOW][v SystemZ].adf:Icon.Library | 15 | 1463 | 112 |
 | Battle Chess (1988)(Interplay)[cr Unit A - WOW][v SystemZ].adf:EndCLI | 2 | 117 | 2 |
-| Battle Chess (1988)(Interplay)[cr Unit A - WOW][v SystemZ].adf:Chesstodh0 | 3 | 1450 | 72 |
-| Battle Chess (1988)(Interplay)[cr Unit A - WOW][v SystemZ].adf:Battlechess | 3 | 21831 | 678 |
+| Battle Chess (1988)(Interplay)[cr Unit A - WOW][v SystemZ].adf:Chesstodh0 | 3 | 1448 | 70 |
+| Battle Chess (1988)(Interplay)[cr Unit A - WOW][v SystemZ].adf:Battlechess | 3 | 21825 | 676 |
 | Battle Chess (1988)(Interplay)[cr Unit A - WOW][v SystemZ].adf:LoadWB | 11 | 362 | 22 |
 | Battle Chess (1988)(Interplay)[cr Unit A - WOW][v SystemZ].adf:bootblock | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
@@ -176,7 +176,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `clear_globals_and_start_program`: Program entry point that clears a block of 23 long words in the global area, stores the startup values and calls library routines.
 - `initialize_credits_then_delay`: Opens a library through a helper, makes seven setup calls on the global block and waits 250 ticks through the delay wrapper.
-- `initialize_dos_stream`: Allocates memory for a DOS stream and opens it, storing the result in a global variable.
 - `empty_return_routine_3`: This routine contains no instructions and performs no operations.
 - `allocate_and_open_dos_stream`: Allocates a block of six bytes per entry, fills in its header fields and returns early if the allocation fails.
 - `tiny_move`: Small routine of 1 instruction that copies d0 to d5.
@@ -215,7 +214,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `write_message_to_output`: Obtains the DOS output stream, writes a four-byte value to it through library calls and then calls a second routine with the value one.
 - `call_optional_hook_then_forward`: Calls an optional hook pointer when it is set, then forwards its argument to another routine.
 - `release_program_resources`: Runs a cleanup sequence over the program's tables and optional pointers.
-- `process_linked_list_entries`: Processes entries in a linked list by calling library functions with parameters from the list.
 - `tiny_move_unlk_rts`: Small routine of 3 instructions that copies (a7)+ to d4, then removes the stack frame held in a5, then returns.
 - `close_slot_handle`: Validates the slot index and, when the slot holds an open handle, closes it through a library call.
 - `multiply_32_bit_values_2`: Computes the full 64-bit product of two 32-bit values using the cross terms of their 16-bit halves.
@@ -452,7 +450,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_scaled_points`: Clears a byte at offset 4 of a2, and if offset 26 of a2 is zero, it copies values from a structure in a3 to a2, scales and rounds points, calls two routines, and conditionally updates offsets 4 and 6 of a structure in a3.
 - `frag_moveq_bra`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
 - `run_setup_screen_strings`: Sets up the display and loads a table of text string pointers ending in a sentinel.
-- `initialize_setup_screen`: Initializes screen setup data by copying text from a table, calculating character counts, and setting up string formatting for display.
 - `clear_state_find_list_record`: Clears a 16-bit state field and, when a lookup succeeds, walks a linked list to find the record and returns whether it was found.
 - `start_frame_sequence_playback_2`: Counts the words of a sequence ending with a 65535 terminator when it has not been counted yet, then sets its playback state and a fixed frame value.
 - `check_record_list_entry`: Loads a list entry and its link field, looks up the matching table value, and returns whether the entry's counter is nonzero.
@@ -819,7 +816,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_random_seed_high_word`: Keeps the upper sixteen bits of its argument in a stored seed value.
 - `convert_to_uppercase`: Converts a lowercase ASCII letter to uppercase by subtracting the case difference.
 - `clear_state_and_start_library`: Clears a block of about 34,000 bytes of program state, records the stack frame and the library base, and calls a library routine.
-- `initialize_library_context`: Sets up a library context by loading a pointer from memory at offset a fixed address into a1, calling a library function with -408(a6), storing the result at offset 11724 of a4, and branching based on the zero flag of the result.
 - `initialise_system_and_open_dos`: Clears a large block of memory, stores the operating-system library base, and opens the DOS library by name.
 - `allocate_and_init_table_entry`: Allocates a table of six-byte entries sized from a stored count and, on success, initialises several fields and writes the four-character tag MANX into a stored structure.
 - `allocate_port_and_device_state`: Allocates and clears a block whose size depends on a stored count, sets up a named message structure and two list headers, and opens a device through a library call.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901826 top-level bytes in 15 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 990 of 990 named (0 author symbols), 990 of 990 described (155 by rule, 160 by the local model) |
+| Functions named and described | pass, 986 of 986 named (0 author symbols), 986 of 986 described (155 by rule, 160 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5776 of 5776 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 25368 of 25370 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 25360 of 25362 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 3366 |
-| code | 81966 |
-| data | 31351 |
+| code | 81942 |
+| data | 31375 |
 | padding | 3831 |
 | unused | 781312 |
 
@@ -29,8 +29,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Battle Chess (1988)(Interplay)[cr Unit A - WOW][a no cracktro].adf:Icon.Library | 15 | 1463 | 112 |
 | Battle Chess (1988)(Interplay)[cr Unit A - WOW][a no cracktro].adf:EndCLI | 2 | 117 | 2 |
-| Battle Chess (1988)(Interplay)[cr Unit A - WOW][a no cracktro].adf:Chesstodh0 | 3 | 1450 | 72 |
-| Battle Chess (1988)(Interplay)[cr Unit A - WOW][a no cracktro].adf:Battlechess | 3 | 21831 | 678 |
+| Battle Chess (1988)(Interplay)[cr Unit A - WOW][a no cracktro].adf:Chesstodh0 | 3 | 1448 | 70 |
+| Battle Chess (1988)(Interplay)[cr Unit A - WOW][a no cracktro].adf:Battlechess | 3 | 21825 | 676 |
 | Battle Chess (1988)(Interplay)[cr Unit A - WOW][a no cracktro].adf:LoadWB | 11 | 362 | 22 |
 | Battle Chess (1988)(Interplay)[cr Unit A - WOW][a no cracktro].adf:bootblock | 1 | 46 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
@@ -179,7 +179,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `startup_clear_state_and_run`: Program entry point that calls a further routine, clears a block of 23 longs in the base area, and stores the routine result and flags there.
 - `initialize_credits_then_delay`: Opens a library through a helper, makes seven setup calls on the global block and waits 250 ticks through the delay wrapper.
-- `initialize_dos_stream`: Allocates memory for a DOS stream and opens it, storing the result in a global variable.
 - `return_empty`: This routine is empty and performs no actions.
 - `allocate_and_open_dos_stream`: Allocates a block of six bytes per entry, fills in its header fields and returns early if the allocation fails.
 - `tiny_move`: Small routine of 1 instruction that copies d0 to d5.
@@ -218,7 +217,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `write_to_output_stream`: Fetches an output stream through a wrapper and performs two subsequent write operations using that stream.
 - `invoke_optional_hook_then_call`: If a global function pointer is set, calls it with no arguments, then passes the caller's argument to a helper.
 - `release_program_resources`: Tears down program resources: it releases each entry of the slot table and then the table itself, runs an optional exit hook and frees further held resources.
-- `process_linked_list_entries`: Processes entries in a linked list by calling library functions with parameters from the list.
 - `tiny_move_unlk_rts`: Small routine of 3 instructions that copies (a7)+ to d4, then removes the stack frame held in a5, then returns.
 - `close_file_handle`: Validates an index against a range and checks a pointer, then either calls a routine to close a resource or sets a global variable to a specific error code.
 - `multiply_32_bit_values`: Computes the full 64-bit product of two 32-bit values using the cross terms of their 16-bit halves.
@@ -455,7 +453,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_scaled_points`: Clears a byte at offset 4 of a2, and if offset 26 of a2 is zero, it copies values from a structure in a3 to a2, scales and rounds points, calls two routines, and conditionally updates offsets 4 and 6 of a structure in a3.
 - `frag_moveq_bra`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
 - `run_setup_screen_strings`: Sets up the display and loads a table of text string pointers ending in a sentinel.
-- `initialize_setup_screen`: Initializes screen setup data by copying text from a table, calculating character counts, and setting up string formatting for display.
 - `build_node_from_table`: Initialises a node from its table entry when the node is empty, copies two position fields and walks the word list to count its entries, returning whether the entry is valid.
 - `start_frame_sequence_playback_2`: Counts the words of a sequence ending with a 65535 terminator when it has not been counted yet, then sets its playback state and a fixed frame value.
 - `count_list_entries_for_node`: Walks a minus-one terminated word list for the node, counts its entries, stores half that count in the node and records the node's offset fields.
@@ -822,7 +819,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `convert_to_uppercase`: Returns its byte argument converted to uppercase when it is a lowercase letter, and unchanged otherwise.
 - `convert_to_lowercase`: Returns its byte argument converted to lowercase when it is an uppercase letter, and unchanged otherwise.
 - `clear_state_and_start_library`: Clears a block of about 34,000 bytes of program state, records the stack frame and the library base, and calls a library routine.
-- `initialize_library_context`: Sets up a library context by loading a pointer from memory at offset a fixed address into a1, calling a library function with -408(a6), storing the result at offset 11724 of a4, and branching based on the zero flag of the result.
 - `stub_no_operation`: Empty routine that only returns; it has no effect.
 - `allocate_and_init_table_entry`: Allocates a table of six-byte entries sized from a stored count and, on success, initialises several fields and writes the four-character tag MANX into a stored structure.
 - `split_command_line_entry`: Entry point of a parser that copies a command string into a newly allocated buffer and splits it into words, honouring double-quoted strings, then builds a null-terminated array of pointers to the words.

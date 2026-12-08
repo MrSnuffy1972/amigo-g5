@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (4868135 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 140 of 140 named (0 author symbols), 140 of 140 described (49 by rule, 51 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 873 of 873 (100.00%) |
+| Bytes classified (4870359 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 5 raw-word lines |
+| Functions named and described | pass, 155 of 155 named (0 author symbols), 155 of 155 described (53 by rule, 62 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1178 of 1178 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 2048 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2344 of 2344 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2929 of 2929 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2006783 |
-| code | 11866 |
-| data | 2849486 |
+| code | 14208 |
+| data | 2849368 |
 
 ## Code units
 
@@ -27,9 +27,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Speedball 2 - Brutal Deluxe v0.01 (1991-03-13)(Konami)(US)[2006].adf:bootblock | 1 | 57 | 2 |
 | Speedball 2 - Brutal Deluxe v0.01 (1991-03-13)(Konami)(US)[2006].ipf#adf:bootblock | 1 | 57 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 119 | 5 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1813 | 115 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 297 | 15 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 456 | 19 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1813 | 113 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 545 | 18 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | Speedball 2 - Brutal Deluxe v0.01 (1991-03-13)(Konami)(US)[2006].adf bytes 1024-2048 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Speedball 2 - Brutal Deluxe v0.01 (1991-03-13)(Konami)(US)[2006].ipf#adf bytes 1024-2048 (code never loaded by a reference run) | 1 | 0 | 0 |
@@ -39,9 +39,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Speedball 2 - Brutal Deluxe v0.01 (1991-03-13)(Konami)(US)[2006]/Speedball 2 - Brutal Deluxe v0.01 (1991-03-13)(Konami)(US)[2006].adf: custom-format (non-DOS) disk, 1758 non-empty blocks: matched against track-loaded segments
 - Speedball 2 - Brutal Deluxe v0.01 (1991-03-13)(Konami)(US)[2006]/Speedball 2 - Brutal Deluxe v0.01 (1991-03-13)(Konami)(US)[2006].ipf decoded by disk-analyse to a 901120-byte disk image (tracks: T0.0-79.1: AmigaDOS)
 - Speedball 2 - Brutal Deluxe v0.01 (1991-03-13)(Konami)(US)[2006]/Speedball 2 - Brutal Deluxe v0.01 (1991-03-13)(Konami)(US)[2006].ipf#adf: custom-format (non-DOS) disk, 1758 non-empty blocks: matched against track-loaded segments
-- runtime segment an address: 110 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 562 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 200 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 118 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 642 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 417 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - 1 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 0 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - Speedball 2 - Brutal Deluxe v0.01 (1991-03-13)(Konami)(US)[2006]/Speedball 2 - Brutal Deluxe v0.01 (1991-03-13)(Konami)(US)[2006].adf: bytes 1024-2048 look like code no run loaded: recovered position-independently (load address unknown)
 - Speedball 2 - Brutal Deluxe v0.01 (1991-03-13)(Konami)(US)[2006]/Speedball 2 - Brutal Deluxe v0.01 (1991-03-13)(Konami)(US)[2006].ipf#adf: bytes 1024-2048 look like code no run loaded: recovered position-independently (load address unknown)
@@ -76,11 +76,25 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `or_immediate_to_invalid_address`: Executes an OR immediate with value 207 against an invalid memory address operand, which will trigger an address error on the 68000, then returns.
-- `clear_bitfield_via_library_call`: Stores 254 into a global byte at offset 245 in chip RAM, then runs a nested loop of 15 by 32 iterations.
-- `clear_bitfield_from_table_via_call`: Runs a nested loop of 15 by 32 iterations reading words from a table indexed through a5 with offsets starting at 62 and decrementing by 2.
+- `update_table_entries`: Updates table entries by checking conditions and clearing specific values in a memory region, then performs conditional operations based on a global variable state.
+- `copy_memory_blocks_2`: Copies multiple memory blocks sequentially using loop counters and pointer arithmetic, then stores a byte value to a global variable before returning.
+- `copy_memory_blocks`: Copies two memory blocks sequentially using loop counters and pointer arithmetic, then calls another routine twice before returning.
+- `copy_global_data`: Copies data from a global table to another location in memory based on a condition check with a global variable.
+- `frag_bsr_rts`: Short code fragment that calls another routine (2 times in a row), then returns.
+- `copy_memory_segments`: Copies memory segments with different loop counts and pointer offsets, then calls another routine twice before returning.
+- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_move_bmi_movea_jsr_tst_bne_nop_rts`: Short code fragment that copies a3 to d0, then copies d0 to a fixed memory address, then branches if the last result was negative, then copies a fixed memory address to d0, then copies a4 to a0, then calls another routine, then tests d0, then branches if the last result was not zero, then pauses for one no-operation step, then returns.
+- `initialize_global_values`: Initializes several global variables with specific constant values and performs a function call to clear and save counters.
+- `fill_tables_with_calculations`: Fills two tables with calculated values using division and multiplication operations, then copies data from another table using indexed addressing.
+- `populate_table_entries`: Populates a table with calculated word values using multiplication, then stores the address of another routine in a global variable.
+- `tiny_addq_addq_rts`: Small routine of 3 instructions that adds 2 to a7, then adds 2 to (a7), then returns.
+- `frag_lea_moveq_bra`: Short code fragment that loads the address of a fixed memory address into a0, then loads 18 into d7, then jumps to another point in the code.
+- `adjust_values_by_shift`: Adjusts word values at specific offsets by adding adjacent values, shifting right by one bit, masking with 65534, and storing back.
+- `process_bit_operations`: Processes bit operations on word values using masks and shifts, stores results in memory locations, and calls another routine multiple times.
+- `perform_bitwise_calculations`: Performs bitwise calculations on word values with multiple masking and shifting operations, stores results, and calls another routine multiple times.
 - `frag_tst_bne_move_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then copies 254 to a fixed memory address, then returns.
-- `search_table_for_sentinel_match`: Loops 32 times from index 31 down to 0, calling a library routine at each iteration with the current index and a value of negative one, then compares the returned result against a word in a table pointed to by a5 indexed by twice the loop counter.
+- `update_bitfield_status`: Updates a bitfield status word in a global variable and performs bitwise operations on word values using masks and shifts, storing results in memory locations.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -140,8 +154,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_movem_move_bsr_ori_rts`: Short code fragment that saves registers on the stack, then copies a fixed memory address to d7, then copies 16383 to a fixed memory address, then calls another routine, then merges 32776 into d7, then copies d7 to a fixed memory address, then restores saved registers from the stack, then returns.
 - `frag_lea_move_rts`: Short code fragment that loads the address of a fixed memory address into a0, then copies 0 to the memory at an offset from a0, then copies 136 to the memory at an offset from a0, then loads the address of a fixed memory address into a0, then copies a0 to a fixed memory address, then returns.
 - `poll_joystick_fire_buttons`: Reads INTENAR from the custom chip, masks with bit 3, and writes the result back to INTREQ. Then reads a byte from CIAA_PRA at address a fixed address offset 3072, tests bit 4 and branches if set, then tests bit 3 and branches if set, otherwise restores registers and returns via RTE.
-- `reset_flags_and_check_bit`: Reads a byte from offset 3072 of the structure in a0 into d0, sets that offset to 1, writes 64 to offset 3584, 255 to offset 1024, and 0 to offset 1280, then sets bit 0 at offset 3584, complements and rotates d0, tests the result, and if negative branches to another routine; otherwise stores 0 into a global variable.
-- `frag_move_btst_beq_bra`: Short code fragment that copies d0 to a fixed memory address (2 times in a row), then tests bit 0 of the memory at an offset from a0, then branches if the last result was zero, then copies 0 to the memory at an offset from a0, then jumps to another point in the code.
 - `store_word_at_indexed_offsets`: Doubles the index in d1, then if the value in d0 is non-negative, stores it at offset 178 plus the doubled index in chip RAM and also writes it at offset 6 of seven different structures loaded from global pointer variables, each indexed by four times the original d1; finally returns the word read back from the chip RAM location.
 - `clear_and_save_global_counters`: Tests two global longword variables for non-negative values; if the first is non-negative it copies it to another global, sets the first to -1, and stores it into a third global; if the second is non-negative it sets it to -1 and copies it to yet another global, effectively resetting both counters while preserving their old values elsewhere.
 - `validate_identifier_and_call_handler`: Clears a global longword at an absolute address, then checks whether it contains the ASCII identifier 'CA19' followed by '90' at offset 4; if either check fails it branches to a failure path.
@@ -202,21 +214,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_move_bsr_jsr_rts`: Short code fragment that copies 170 to a fixed memory address, then calls another routine, then copies 200 to a fixed memory address, then calls another routine (2 times in a row), then copies 200 to a fixed memory address, then calls another routine (2 times in a row), then returns.
+- `update_and_process_data`: Updates global variables based on input data and processes conditional logic to modify table entries, ultimately checking a calculated value against a table entry before returning.
+- `calculate_scaled_value`: Performs division operations using registers d0, d2, and d3 to calculate a scaled value and returns the result in d0.
+- `update_global_and_execute`: Updates a global variable with specific byte values, calls multiple routines, and performs bit flag operations on a global memory location before returning.
 - `frag_lea_movea_jsr_bsr`: Short code fragment that loads the address of a fixed memory address into a5, then copies a fixed memory address to a6, then calls another routine, then loads the address of a fixed memory address into a4, then calls another routine, then loads the address of a fixed memory address into a4.
-- `initialize_and_load_sixteen_entries`: Loads the graphics base, calls a library routine to set up a display context, loads a data pointer into a5, and calls an initialization subroutine.
-- `invoke_eighteen_sixteen_entry_loads`: Loads eight different addresses into a4 in sequence, calling a conditional 16-entry loading subroutine after each one.
-- `conditionally_load_sixteen_entries`: Checks a global byte at offset 54 of a status structure against the value 64 and tests bit 7 of an adjacent byte; if either condition is true it returns immediately.
-- `invoke_eighteen_fifteen_entry_loads`: Loads eight different addresses into a4 in sequence, calling a conditional 15-entry loading subroutine after each one.
-- `conditionally_load_fifteen_entries`: Checks the same global byte at offset 54 against value 64 and bit 7 of an adjacent byte, returning early if either test passes.
+- `initialize_and_loop`: Initializes multiple registers and address pointers, then executes a loop that iterates twelve times while calling other routines.
+- `process_data_blocks`: Loads specific memory addresses into a4 register and calls another routine with each address, repeating this sequence seven times total.
+- `check_and_execute_loop`: Checks specific conditions in global variables before executing a subroutine twice and entering a loop that calls another routine sixteen times.
+- `load_and_execute`: Loads addresses from a table and passes them to another routine, executing it a variable number of times based on a global variable's value.
+- `validate_and_run_loop`: Validates global variable contents and executes a subroutine twice before entering a loop that calls another routine fifteen times.
 - `frag_lea_movea_jsr_rts`: Short code fragment that loads the address of a fixed memory address into a5, then copies a fixed memory address to a6, then calls another routine, then loads the address of a fixed memory address into a5, then calls another routine, then returns.
-- `poll_input_and_set_flag`: Calls a library routine twice while testing bits in hardware registers at addresses a fixed address, a fixed address, and a fixed address to detect specific conditions, finally writing the value 251 to a global byte at offset 245 if that byte is currently zero.
-- `process_string_buffer_characters`: Stores 251 to a global byte, initializes an index in d3, checks two bits in a global flag variable, then iterates through a buffer pointed to by a4.
-- `execute_indirect_routine`: Saves registers d1 through d5 and a4 through a6, computes an address by multiplying d0 by 160 and adding it to a5, calculates a second offset using d2 multiplied by 42 and added to a6, then calls the routine at the address in a3 before restoring registers.
-- `merge_data_into_tables`: Iterates 16 times reading five 16-bit values from a source table pointed to by a0, combines them with bitwise OR and NOT operations, and merges the results into five separate destination tables using masked writes at offsets spaced 42 bytes apart.
-- `copy_data_to_tables`: Loops 16 times copying five consecutive 16-bit words from the source pointer in a0 into five separate destination tables at offsets -8778, 0, 8778, 17556, and 26334 relative to a base in a1, advancing both pointers by 42 bytes per iteration.
-- `copy_data_from_tables`: Loops 16 times reading five 16-bit words from five separate destination tables at offsets -8778, 0, 8778, 17556, and 26334 relative to a base in a1, then writes them sequentially to the buffer pointed to by a0, advancing both pointers by 42 bytes per iteration.
-- `clear_memory_block`: Clears a block of memory starting at the address in a6 by writing zero to 548 successive 32-bit longwords in a loop controlled by d1 initialized to 548.
+- `check_and_branch`: Tests multiple bit flags in global variables and branches based on their states, updating a flag variable with the value 251 before returning.
+- `process_string_data`: Iterates through a buffer, performing conditional indirect calls and data merging based on the contents of the buffer and a global variable.
+- `execute_indirect_routine`: Calls another routine using a pointer stored in a register, with setup and cleanup of multiple data registers and address registers.
+- `merge_data_into_tables`: Iterates through a source table and merges five 16-bit values into specific offsets of a destination table using bitwise operations.
+- `copy_data_to_tables`: Iterates through a source table and copies five 16-bit values into specific offsets of a destination table.
+- `copy_data_from_tables`: Iterates through a source table and copies five 16-bit values from specific offsets of a destination table into the source.
+- `clear_memory_block`: Clears a large block of memory by writing zero to successive 32-bit words in a loop, processing 32-bit chunks per iteration.
+- `process_bit_operations_2`: Performs bit flag testing and conditional operations on global variables, with multiple subroutine calls and memory updates based on comparison results.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

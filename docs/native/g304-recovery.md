@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (906322 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 18 raw-word lines |
-| Functions named and described | pass, 282 of 282 named (0 author symbols), 282 of 282 described (13 by rule, 234 by the local model) |
+| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 19 raw-word lines |
+| Functions named and described | pass, 283 of 283 named (0 author symbols), 283 of 283 described (13 by rule, 234 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3771 of 3771 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7508 of 7508 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7510 of 7510 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 420146 |
-| code | 22074 |
-| data | 57676 |
+| code | 22084 |
+| data | 57666 |
 | padding | 1434 |
 | unused | 404992 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Zaxxon.adf:trainer | 3 | 160 | 5 |
 | Zaxxon.adf:Game | 1 | 5247 | 227 |
 | Zaxxon.adf:bootblock | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 508 | 12 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 510 | 13 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 529 | 11 |
 | Zaxxon.adf:trainer#unpacked | 1 | 1037 | 24 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
@@ -303,6 +303,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `initialize_system_and_idle`: Clears a small block of state, sets up several global words and writes DMA and interrupt enable values.
+- `set_flag_then_initialize_system`: Sets bits in a flag byte inside the base-addressed block, then runs the same setup as the segment entry: it clears state, writes DMA and interrupt enable values, scales a table, and ends in an endless wait loop.
 - `toggle_nop_code_patches`: Swaps two sets of instruction words between their patched and original forms, using a state byte to choose which form is written.
 - `toggle_keyboard_code_patches`: Switches two code patch sites between no-operation and original instruction words, selected by a state byte, then clears the state byte.
 - `write_patch_word_and_toggle`: Writes a fixed instruction word to a location, then toggles a second instruction word between a no-operation and its original form when the state byte matches.

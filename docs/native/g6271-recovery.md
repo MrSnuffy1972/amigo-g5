@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (908672 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 6 raw-word lines |
 | Functions named and described | pass, 66 of 66 named (0 author symbols), 66 of 66 described (12 by rule, 51 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 587 of 587 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 595 of 595 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 2029 of 2029 instructions identical in start and length, 0 mismatches |
 
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - i play 3-d soccer (1991)(simulmondo)(m4)/I Play 3-D Soccer (1991)(Simulmondo)(M4).adf: custom-format (non-DOS) disk, 1710 non-empty blocks: matched against track-loaded segments
-- runtime segment an address: 585 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 593 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate
 - i play 3-d soccer (1991)(simulmondo)(m4)/I Play 3-D Soccer (1991)(Simulmondo)(M4).adf: 12 track-loaded blocks found in recovered runtime segments and classified through them

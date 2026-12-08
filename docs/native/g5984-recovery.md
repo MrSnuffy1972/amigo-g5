@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (905504 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 72 of 72 named (0 author symbols), 72 of 72 described (20 by rule, 45 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 206 of 206 (100.00%) |
+| Functions named and described | pass, 70 of 70 named (0 author symbols), 70 of 70 described (18 by rule, 45 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 241 of 241 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 454656 bytes, 26 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1659 of 1659 instructions identical in start and length, 0 mismatches |
 
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Virus (1988)(Firebird)[cr QTX].adf:virus | 2 | 25 | 2 |
 | Virus (1988)(Firebird)[cr QTX].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 794 | 30 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 140 | 9 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 140 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 80 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
 | Virus (1988)(Firebird)[cr QTX].adf:virus#unpacked | 1 | 486 | 26 |
@@ -39,7 +39,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - runtime segment an address: 32 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 78 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 113 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 72 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Virus (1988)(Firebird)[cr QTX]/Virus (1988)(Firebird)[cr QTX].adf:virus: crunched executable unpacked with ancient scan (BK: ByteKiller, 102176 -> 454656 bytes), 72 of 72 windows confirmed in reference RAM, loaded at an address: recovered as u7
@@ -110,8 +110,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_rte`: Small routine of 1 instruction that returns from the exception.
 - `handle_vbi_raster_interrupts`: Handles VBI and raster interrupts by reading JOY0DAT for mouse deltas, CIAA_PRA and POTGOR for button state, updating cumulative counters, optionally copying eight color registers from a pointer table, setting up blitter DMA parameters, and calling another routine.
 - `handle_ciaa_keyboard_interrupt`: Handles CIAA interrupts: on bit 3, reads the keyboard serial data register, reinitializes timer and control registers, stores a computed value into a table entry and a global variable, then clears the interrupt request; on bit 2, disables timer autostop in the control register A and acknowledges the interrupt.
-- `frag_andi_clr_bra`: Short code fragment that masks d0 with 127, then clears an indexed entry from a0, then jumps to another point in the code.
-- `frag_btst_beq_bclr_move_tst_movem_rte`: Short code fragment that tests bit 1 of d0, then branches if the last result was zero, then clears bit 6 of a fixed memory address, then copies 2 to a fixed memory address, then copies 136 to a fixed memory address, then tests a fixed memory address, then copies 8 to a fixed memory address, then restores saved registers from the stack, then returns from the exception.
 - `frag_lea_move_rts`: Short code fragment that loads the address of a fixed memory address into a1, then copies 128 to the memory at a1, then copies 128 to the memory at an offset from a1, then returns.
 - `frag_movea_movem_move_andi_rts`: Short code fragment that copies an address to a1, then copies several registers to or from memory, then copies the memory at a1 to d2, then masks d2 with 3, then returns.
 - `frag_move_andi_rts`: Short code fragment that copies a fixed memory address to d0, then masks d0 with 3, then returns.

@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (902364 top-level bytes in 34 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 35 of 35 named (0 author symbols), 35 of 35 described (6 by rule, 17 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 542 of 542 (100.00%) |
+| Bytes classified (911532 top-level bytes in 36 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 3 raw-word lines |
+| Functions named and described | pass, 58 of 58 named (0 author symbols), 58 of 58 described (10 by rule, 31 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 673 of 673 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 911 of 911 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1685 of 1685 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 768000 |
-| code | 2646 |
-| data | 95509 |
+| asset | 772122 |
+| code | 7136 |
+| data | 96065 |
 | padding | 6513 |
 | unused | 29696 |
 
@@ -32,16 +32,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Aunt Arctic Adventure (1988)(Mindware)[t +3].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 179 | 13 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 397 | 13 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 377 | 10 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 85 | 4 |
 | Aunt Arctic Adventure (1988)(Mindware)[t +3].adf:aunt_arctic_adventure#unpacked | 2 | 85 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 
 ## Cases handled
 
-- runtime segment an address: 156 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 172 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 41 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 74 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 80 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - aunt arctic adventure (1988)(mindware)[t +3]/Aunt Arctic Adventure (1988)(Mindware)[t +3].adf:aunt_arctic_adventure: crunched executable decrunched by XFDMaster (HQC Cruncher 2.0 (xfd), 32992 -> 32424 bytes), 16 of 16 windows confirmed in reference RAM: recovered as a hunk executable
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate
 - RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 12 bytes, added as run-time units
 
 ## Cracktros (kept, not protection)
@@ -95,6 +100,35 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `enable_interrupts_and_trap`: Writes bit 15 to the INTENA hardware register at a fixed address to enable interrupts, loads the supervisor stack pointer with chip RAM address a fixed address, stores a fixed address into the jump vector table entry at offset 128, then executes a software trap.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `initialize_game_and_enter_loop`: Clears a global flag, saves all registers on the stack, disables DMA via DMACON, then calls several initialization subroutines.
+- `main_game_loop_handler`: Initializes hardware registers and graphics subsystems, then enters a primary loop that polls joystick input via CIAA_PRA. It manages game state transitions by loading specific COPPER display lists into chip memory based on the current scene or mode, calls various subroutines to update logic and render frames, and handles vertical blank synchronization.
+- `validate_memory_addresses`: Tests three different memory addresses by writing a sentinel value and reading it back, storing a corresponding address constant into a global variable at offset 10 for the first valid match.
+- `frag_lea_move_cmpi_bne_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies the memory at a0 (advancing a0) to the memory at a1, then compares the memory at a1 (advancing a1) with an address, then branches if the last result was not zero, then returns.
+- `frag_lea_move_jsr_rts`: Short code fragment that loads the address of a fixed memory address into a0, then copies 40 to d0, then copies 29 to d1, then calls another routine, then returns.
+- `execute_graphics_operations`: Performs multiple blitter operations by setting source and destination address pairs in global variables and calling helper routines to execute them.
+- `frag_movea_adda_move_jsr_rts`: Short code fragment that copies a fixed memory address to a0, then adds a fixed memory address to a0, then copies 60 to d0, then copies 27 to d1, then calls another routine, then returns.
+- `frag_lea_move_jsr_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then copies 60 to d0, then copies 27 to d1, then calls another routine, then returns.
+- `configure_blitter_parameters`: Sets up blitter parameters by computing memory addresses from a base pointer in a global variable plus three offset values stored at different global locations, storing each computed address into a global parameter field.
+- `write_two_value_pairs`: Writes two fixed value pairs into shared variables and returns.
+- `vertical_sync_wait`: Disables DMA by writing to the DMACON register, then polls the VHPOSR register waiting for the vertical beam to leave and re-enter the specified range.
+- `frag_lea_move_adda_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 31 to d0, then copies the memory at a0 (advancing a0) to the memory at a1, then adds 4 to a1, then loops back while counting down d0, then returns.
+- `frag_lea_move_adda_dbra`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 31 to d0, then copies the memory at a0 (advancing a0) to the memory at a1, then adds 4 to a1, then loops back while counting down d0.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `tiny_ori_rts`: Small routine of 2 instructions that merges 84 into d7, then returns.
+- `initialize_graphics_data`: Writes ten 32-bit constants into memory as pairs of 16-bit words, storing both the low word and the byte-swapped high word at consecutive offsets in two separate global data tables.
+- `set_palette_values`: Writes five 32-bit color constants into a global data table as pairs of 16-bit words, storing both the low word and the byte-swapped high word at consecutive offsets starting from offset a fixed address.
+- `load_sound_data`: Writes four 32-bit constants into a global data table as pairs of 16-bit words, storing both the low word and the byte-swapped high word at consecutive offsets starting from offset a fixed address.
+- `update_palette_data`: Writes five 32-bit constants into a global data table as pairs of 16-bit words, storing both the low word and the byte-swapped high word at consecutive offsets starting from offset a fixed address.
+- `update_state_variables`: Maps three separate global variables through lookup tables using sequential comparisons, writing transformed values into three other global variables.
+- `render_numeric_stat_fields`: Reads several global numeric values, decomposes each into decimal digits by successive unsigned division by 10000, 1000, 100, and 10, then calls a digit-drawing routine for each digit at screen positions loaded from label tables.
+- `frag_lea_lsl_move_adda_rts`: Short code fragment that loads the address of a fixed memory address into a0, then shifts d0 left by 1, then copies an indexed entry from a2 to d0, then adds d0 to a0, then copies the memory at an offset from a0 to the memory at an offset from a1 (5 times in a row), then returns.
+- `reset_hardware_and_clear_memory`: Toggles bits in two byte-sized memory locations using a shift mask, disables DMA via DMACON, resets the coprocessor by writing to COP1LCH and COPJMP1, then clears 26000 longwords of memory starting at a fixed address.
+- `initialize_dma_control`: Reads DMACONR into a global variable, enables all DMA channels, sets the COP1 jump address to a fixed location and triggers the coprocessor jump, then re-enables selected DMA channels.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1802464 top-level bytes in 66 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 37 of 37 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 2697 of 2697 named (0 author symbols), 2697 of 2697 described (319 by rule, 1932 by the local model) |
+| Functions named and described | pass, 2743 of 2743 named (0 author symbols), 2743 of 2743 described (351 by rule, 1942 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2111 of 2111 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 195360 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 82927 of 82927 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 83291 of 83291 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 121113 |
-| code | 257014 |
-| data | 749827 |
+| code | 258204 |
+| data | 748637 |
 | padding | 23758 |
 | unused | 650752 |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 1 of 2).adf:RedStorm3.fnt | 1 | 2 | 1 |
-| Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 1 of 2).adf:more | 19 | 2321 | 79 |
+| Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 1 of 2).adf:more | 19 | 2327 | 81 |
 | run | 2 | 458 | 12 |
 | format | 30 | 2106 | 90 |
 | ask | 2 | 183 | 5 |
@@ -38,7 +38,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | newcli | 2 | 388 | 9 |
 | echo | 2 | 241 | 10 |
 | lab | 1 | 2 | 1 |
-| skip | 2 | 117 | 2 |
+| skip | 2 | 220 | 2 |
 | execute | 2 | 117 | 2 |
 | copy | 2 | 601 | 42 |
 | makedir | 2 | 211 | 4 |
@@ -49,14 +49,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 1 of 2).adf:RedStorm1.fnt | 1 | 2 | 1 |
 | disk-validator | 1 | 386 | 1 |
 | SkidRow | 2 | 24 | 4 |
-| Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 1 of 2).adf:Title | 2 | 6944 | 231 |
+| Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 1 of 2).adf:Title | 2 | 6973 | 233 |
 | Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 1 of 2).adf:RedStorm | 3 | 4794 | 196 |
 | Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 1 of 2).adf:RedStorm2.fnt | 1 | 2 | 1 |
 | icon.library | 10 | 1421 | 110 |
 | info.library | 25 | 3001 | 181 |
 | diskfont.library | 15 | 1040 | 75 |
-| Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 2 of 2).adf:RedStart | 2 | 10029 | 361 |
-| Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 2 of 2).adf:Storm | 2 | 27038 | 600 |
+| Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 2 of 2).adf:RedStart | 2 | 10176 | 376 |
+| Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 2 of 2).adf:Storm | 2 | 27117 | 627 |
 | Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 2 of 2).adf:Red | 13 | 18932 | 577 |
 | Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
@@ -76,6 +76,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - reference run failed (Karl 4 Nov 2026): run play-rs-m3000 slid through memory (an address: 126 64 KB pages each with >= 29491 distinct PCs executed, 2060755 of its 2062861 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - reference run failed (Karl 4 Nov 2026): run play-rs-menu slid through memory (an address: 126 64 KB pages each with >= 29491 distinct PCs executed, 2060755 of its 2062861 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - reference run failed (Karl 4 Nov 2026): run play-rs-mixed slid through memory (an address: 126 64 KB pages each with >= 29491 distinct PCs executed, 2060755 of its 2062861 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
+- prefix run f100 ignored: it logged 178027 PCs the canonical run never executed (not a prefix of it)
+- prefix run f50 ignored: it logged 56 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -109,7 +111,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `iterate_table_with_function`: Iterates through a table of four values, passing a pointer from a structure and each value from the table to another routine.
 - `validate_input_buffer`: Calls another routine twice with arguments derived from an input pointer and then scans a range of bytes to check if they fall within certain allowed ranges.
 - `process_entity_command_dispatch`: Sets a 32-bit field at offset 60 of a structure to 1 and enters a loop that calls another routine until it returns a non-zero value.
+- `frag_tst_bne_moveq_move_bra`: Short code fragment that tests the memory at an offset from a2, then branches if the last result was not zero, then loads 255 into d0, then copies d0 to the memory at an offset from a2, then jumps to another point in the code.
 - `conditionally_dispatch_and_update`: Reads a 32-bit value at offset 60 of the structure in a2 and, when it is greater than zero, calls the flag-based dispatch routine and then the entity update routine.
+- `process_message_and_update`: Calls a routine with parameters from structure fields, then calls another routine, and finally returns.
 - `process_message_2`: A complex routine that performs multiple tasks including calling library functions, processing entity lists, handling search loops, drawing text and windows, parsing signed decimals, and performing 32-bit integer multiplication.
 - `initialize_entity_state`: Sets a 32-bit field at offset 60 and a 16-bit field at offset 94 of a structure to specific values, calls another routine with a pointer from offset 52, calls itself recursively if offset 116 is not 4096 and offset 120 is non-zero, and enters a loop that calls another routine while certain conditions regarding offset 60, offset 8 of a pointed-to structure, and offset 94 are met.
 - `update_entity_and_increment_counter`: Calls another routine twice with arguments derived from the input pointer, stores the second result into a field of the pointed-to structure, and if a flag field at offset 4 is zero it increments a short located at an offset from a pointer stored in the structure.
@@ -556,6 +560,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `read_dmacon_and_enable_dma_alt`: Reads the DMA control register into d0 and stores its low byte at offset negative 23 of a5, waits while bit 6 of that register is set, writes 400 hexadecimal to the DMA control register with bit 15 set, and calls the library routine at offset negative 462 through the pointer at offset 4312 of a4.
 - `initialize_sprite_data_structures`: Allocates memory for a primary buffer and populates four sets of structured data blocks with offset values.
 - `dispatch_switch_cases`: Evaluates a parameter to execute different branches, which may include iterating through a table of pointers to call other routines or calling function pointers from a global table.
+- `close_and_free_resources_2`: Iterates through a table of four entries, checks a condition on each entry, and calls a cleanup function with a value from the entry.
+- `close_and_free_resources`: Closes a device using a pointer from a4, calls cleanup_display_context_2 with a value from a structure, and frees memory with a size of 816.
 - `update_table_entry`: Copies a short value and two other values from parameters into a table entry based on an index, then calls another routine using the entry pointer.
 - `process_complex_entry`: Checks a global value, updates a table entry with specific parameters, calls another routine, and then updates a second table entry with different values before calling a function from a global pointer.
 - `update_table_entries`: Iterates four times to copy short values into specific offsets of a table and executes a function via a pointer in each entry.
@@ -1380,6 +1386,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `read_dmacon_and_enable_dma_4`: Reads the low byte of the DMA control register into a local byte at offset -23 of the frame in a5, waits until the blitter busy bit clears, writes 1024 to the DMA control register to enable DMA channels, then calls a dos library function through the library base in a6.
 - `initialize_asset_data_structures`: Allocates memory for a central object and populates three separate arrays of structures by copying data from the allocated block using specific offsets and multipliers.
 - `dispatch_switch_cases_2`: Reads a 16-bit value from the stack, compares it against a constant, and uses it as an index into a jump table to call another routine.
+- `free_memory_and_return`: Frees memory using a pointer from a global variable and a size of 816, then returns a boolean value based on the status of d7.
 - `update_structure_data`: Copies a short value and two other values into a structure pointed to by an offset within a table, then calls another routine using a pointer from that structure.
 - `process_complex_update`: Checks a global value, updates a structure with data from a table, calls another routine, and then performs a second update with different parameters before calling a function through a pointer in a global variable.
 - `update_table_elements`: Loops up to four times to copy a short value and two other values from a table into a structure pointed to by another table, then calls a function through a pointer within that structure.
@@ -1564,12 +1571,26 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `returns_adjacent_global_address`: Returns the address of a global area offset by a slightly different fixed negative constant when the word argument is zero.
 - `return_adjacent_global_pointer`: Computes the address of a global variable slightly past the one addressed by the previous routine, placing it in d0, restores d7 and returns.
 - `decode_compressed_data`: Processes a stream of data using bit-shifting and conditional logic to expand it into a destination buffer.
+- `function_epilogue_67`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `update_buffer_offsets`: Calculates buffer offsets via two calls to calculate_buffer_offsets_2, calls update_and_copy_data, calls check_bit_in_loop, and clears a 16-bit word at offset 22 of a structure pointed to by a global variable.
+- `function_epilogue_68`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `frag_addq_clr_movem_rts`: Short code fragment that adds 8 to a7, then clears the memory at an offset from a4, then restores saved registers from the stack, then returns.
+- `frag_addq_moveq_move_rts`: Short code fragment that adds 2 to a7, then loads 0 into d0, then copies d0 to the memory at an offset from a4 (2 times in a row), then copies the top of the stack to d2, then returns.
+- `function_epilogue_69`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `function_epilogue_70`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `copy_and_update_structure`: Calls copy_data_block_3 and, if a byte at a global variable is non-zero, copies four 16-bit values from a structure to another structure pointed to by a global variable.
+- `calculate_and_process_offsets`: Processes a loop of five iterations, performing bitwise operations and calling calculate_buffer_offsets_2 when conditions are met, incrementing a value each iteration.
+- `function_epilogue_71`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `update_global_state`: Clears several global word values, calls multiple routines to perform data updates and comparisons, and stores a result into a pointer-based global location.
 - `compare_and_branch_value_2`: Pushes d7 to the stack, loads a 16-bit value from the stack into d7, and compares it to 19; it branches if they are not equal, otherwise it sets d0 to zero and branches to another location.
 - `compare_and_branch_value`: Compares a 16-bit value in d7 to 6; if they are not equal, it branches to another location, otherwise it sets d0 to 4 and branches to another location.
 - `compare_and_branch_2`: Compares d7 to 17; if they are not equal, it branches to another location, otherwise it sets d0 to 6 and branches to another location.
 - `compare_and_branch`: Compares a register to 23 and branches if they are not equal, otherwise it sets d0 to 9 and branches.
 - `function_epilogue_22`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `initialize_structure_values`: Writes zero to offsets 2, 4, 6, and 22 of a structure pointed to by a global variable, and writes 199 to offset 8.
+- `function_epilogue_72`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `frag_moveq_move_jsr_lea_rts`: Short code fragment that loads 0 into d0, then copies d0 to the memory at an offset from a4, then loads 1 into d1, then copies d1 to the memory at an offset from a4 (2 times in a row), then copies d0 to the memory at an offset from a4, then calls copy_data_block_3_2, then loads the address of the memory at an offset from a4 into a0, then copies a0 to the memory at an offset from a4, then returns.
+- `empty_stub_25`: Empty routine: returns to the caller immediately without doing anything.
 - `compare_string_array`: Iterates through a table of pointers to perform string comparisons against a provided parameter.
 - `check_word_and_branch`: Loads a 16-bit word from an offset of the stack into d7, then compares it to zero and branches to another routine if it is non-zero; otherwise it clears d0 and branches to a different location.
 - `calculate_scaled_value_3`: Sets d5 to 15, compares d6 to 32768, and if d6 is less than 32768, it adds d6 to itself and subtracts 1 from d5, otherwise it branches to another location.
@@ -1804,20 +1825,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_unit_subtable_entries_2`: Iterates through a subtable of up to 14 entries, performing bitwise checks and value comparisons on each entry to determine if a specific routine should be called.
 - `process_unit_subtable_entries`: Iterates through a subtable of up to 14 entries, performing bitwise checks and value comparisons on each entry to determine if a specific routine should be called with three values pushed onto the stack.
 - `iterate_and_process_unit_table`: Increments a counter in a structure, calculates an offset into a table using a 16-bit multiplier, and pushes three values from the calculated addresses onto the stack before calling another routine.
-- `update_unit_tier_and_coordinates`: Iterates through a list of unit entries to calculate status tiers and coordinate values based on table lookups and bitwise checks.
-- `update_unit_status_and_tier`: Calculates various status values using fixed-point arithmetic and table lookups, then updates multiple fields in a structure, including setting a status tier based on bitmask checks and value comparisons.
-- `update_status_fields`: Stores the value 25 in three different 16-bit locations at offsets 28, 26, and 20 of a structure pointed to by a5, then branches to another routine.
-- `update_unit_status_tier`: Sets a status value of 5 in the structure at offset negative 28, then checks if a value in a global table matches a value in the structure and if a specific flag is set; if both conditions are met, it updates the status value to 7.
-- `set_status_values`: Compares d2 to 128; if d2 is less than 128, it stores 3 in two 16-bit locations at offsets 26 and 20 of a structure in a5, then branches to another routine.
-- `process_unit_event_and_update_state`: Checks a bitmask in a table and a specific bitwise condition on a value from a structure, then updates a local status field.
-- `update_unit_status_and_calculate`: Calculates an index into a table using a value from a structure, checks a bitmask at that offset, and if a condition is met, calls another routine to update unit data and performs coordinate transformations.
-- `calculate_unit_offset_and_update_state`: Calculates an offset into a table using a value from a structure, checks a bitmask at that offset, and if a condition is met, performs a series of calls to update a global state, clear a byte, and call another routine with three parameters derived from arithmetic on registers.
-- `update_unit_coordinate_table`: Checks if a counter in a structure is zero and if a value in a global table is one or five, then sets a flag in that table.
-- `process_unit_status_and_coordinates`: Iterates through a list of up to 15 entries, performing bitwise operations and comparisons on unit data to determine status flags and scaled coordinate offsets.
-- `calculate_table_offset_and_compare`: Multiplies a 16-bit value from offset 16 of the structure in a5 by 48, uses the result to calculate two different offsets into a table starting at a constant address, and compares the 16-bit values found at those offsets, otherwise it sets d0 to 1 and branches to another routine.
-- `initialize_status_field`: Stores the value 25 in a 16-bit location at offset 20 of a structure in a5 and branches to another routine.
-- `calculate_offset_comparison`: Multiplies a 16-bit value from a structure in a5 by 48, uses the result to calculate two pointers, compares a 16-bit value at one pointer with a 16-bit value at the other, and if the first is less than or equal to the second, sets d0 to 7 and branches to another routine.
-- `calculate_and_validate_unit_coordinates`: Calculates two coordinate values by subtracting values from a global table and performing bitwise shifts, then calls another routine to validate them.
-- `validate_and_call_event_handler`: Checks if a value in a structure equals nine and verifies a specific field in a calculated memory offset is negative; if these conditions are met and a global variable is below fifty-six, it calls another routine with calculated parameters, otherwise it calls another routine with different parameters.
 
 The function list continues in: g562-recovery-functions-2.md.

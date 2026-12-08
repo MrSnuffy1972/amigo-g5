@@ -5,10 +5,29 @@
 ### Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 2 of 2).adf:Storm
 (continued)
 
+- `update_unit_tier_and_coordinates`: Iterates through a list of unit entries to calculate status tiers and coordinate values based on table lookups and bitwise checks.
+- `update_unit_status_and_tier`: Calculates various status values using fixed-point arithmetic and table lookups, then updates multiple fields in a structure, including setting a status tier based on bitmask checks and value comparisons.
+- `update_status_fields`: Stores the value 25 in three different 16-bit locations at offsets 28, 26, and 20 of a structure pointed to by a5, then branches to another routine.
+- `update_unit_status_tier`: Sets a status value of 5 in the structure at offset negative 28, then checks if a value in a global table matches a value in the structure and if a specific flag is set; if both conditions are met, it updates the status value to 7.
+- `set_status_values`: Compares d2 to 128; if d2 is less than 128, it stores 3 in two 16-bit locations at offsets 26 and 20 of a structure in a5, then branches to another routine.
+- `process_unit_event_and_update_state`: Checks a bitmask in a table and a specific bitwise condition on a value from a structure, then updates a local status field.
+- `update_unit_status_and_calculate`: Calculates an index into a table using a value from a structure, checks a bitmask at that offset, and if a condition is met, calls another routine to update unit data and performs coordinate transformations.
+- `calculate_unit_offset_and_update_state`: Calculates an offset into a table using a value from a structure, checks a bitmask at that offset, and if a condition is met, performs a series of calls to update a global state, clear a byte, and call another routine with three parameters derived from arithmetic on registers.
+- `update_unit_coordinate_table`: Checks if a counter in a structure is zero and if a value in a global table is one or five, then sets a flag in that table.
+- `process_unit_status_and_coordinates`: Iterates through a list of up to 15 entries, performing bitwise operations and comparisons on unit data to determine status flags and scaled coordinate offsets.
+- `calculate_table_offset_and_compare`: Multiplies a 16-bit value from offset 16 of the structure in a5 by 48, uses the result to calculate two different offsets into a table starting at a constant address, and compares the 16-bit values found at those offsets, otherwise it sets d0 to 1 and branches to another routine.
+- `initialize_status_field`: Stores the value 25 in a 16-bit location at offset 20 of a structure in a5 and branches to another routine.
+- `calculate_offset_comparison`: Multiplies a 16-bit value from a structure in a5 by 48, uses the result to calculate two pointers, compares a 16-bit value at one pointer with a 16-bit value at the other, and if the first is less than or equal to the second, sets d0 to 7 and branches to another routine.
+- `calculate_and_validate_unit_coordinates`: Calculates two coordinate values by subtracting values from a global table and performing bitwise shifts, then calls another routine to validate them.
+- `validate_and_call_event_handler`: Checks if a value in a structure equals nine and verifies a specific field in a calculated memory offset is negative; if these conditions are met and a global variable is below fifty-six, it calls another routine with calculated parameters, otherwise it calls another routine with different parameters.
 - `push_parameters_and_call_subroutine`: Calculates a value by adding 48 to a 16-bit word from a structure, computes a difference between two 16-bit words, and pushes these values along with two other registers onto the stack before calling another routine.
 - `update_unit_index_and_store_data`: Compares two 16-bit values from structures pointed to by registers, and if they match a specific constant, sets a flag in a global table and updates a data structure by multiplying an index by 48 to write three 16-bit values from a local structure into a global array.
 - `calculate_scaled_coordinate_offsets`: Iterates through a list of up to ten entries, calculating scaled coordinate values using bitwise shifts and additions, then populates a structure with specific 16-bit values based on a type identifier.
-- `validate_and_process_coordinate_bounds`: Checks a bit in a global variable and, if set, performs multiple range validation checks on two coordinate values by calling validate_coordinate_range, then pushes several parameters onto the stack to call jump_to_state_initializer before incrementing a counter in a structure and branching.
+- `frag_move_bra`: Short code fragment that copies 23 to the memory at an offset from a5, then copies 17 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_bra_2`: Short code fragment that copies 23 to the memory at an offset from a5, then copies 18 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_bra_3`: Short code fragment that copies 23 to the memory at an offset from a5, then copies 19 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_moveq_move_bra`: Short code fragment that loads 17 into d0, then copies d0 to the memory at an offset from a5 (2 times in a row), then jumps to another point in the code.
+- `validate_and_initialize_coordinates`: Validates coordinate ranges and initializes state parameters based on calculated offsets, then updates a counter in a global structure.
 - `invalidate_and_reset_entity_index`: Checks if an entity index stored in a structure is valid and meets specific boundary and bitmask conditions, resetting the index to negative one if invalid.
 - `validate_and_update_entity_state`: Pushes several constant values onto the stack and calls a routine with these parameters.
 - `update_entity_state_and_attributes_2_2`: Calls a routine, checks two word values at specific offsets, and if certain conditions are met, clears a word at an offset and calls another routine with four parameters from the stack.
@@ -132,6 +151,7 @@
 - `jump_to_function_table_entry`: Performs a long jump to a destination address stored at a specific offset within a structure.
 - `construct_filenames`: Iterates through a loop to construct string filenames by appending characters and a dot to a base, then calls another routine with a value in d2.
 - `generate_file_names`: Iterates through a loop to construct string filenames by appending characters and a dot to a base, then calls another routine with a value retrieved from a table.
+- `empty_stub_26`: Empty routine: returns to the caller immediately without doing anything.
 - `process_entity_status_flags_2`: Evaluates a bitmask within a structure to determine active status flags and increments a counter accordingly.
 - `update_status_values`: Copies a word from one location to another and then sets two specific word values in a table.
 - `execute_file_operation_sequence`: Calls another routine three times with specific parameters and then checks a global word; if the word is zero, it calls that routine once more with a specific parameter, otherwise it performs a series of conditional calls to that routine based on the bits set in a global byte.
@@ -139,9 +159,26 @@
 - `check_conditional_pointers`: Checks several short integer values at specific offsets from a pointer and calls another routine if any are non-zero.
 - `initialize_parameter_block`: Sets multiple fields in a memory block to specific constant values and initializes status flags.
 - `update_entity_state_and_coordinates`: Updates entity status flags and coordinate data based on a state machine, performing conditional table lookups and coordinate scaling.
+- `frag_jsr_bra`: Short code fragment that calls dispatch_state_dependent_operations, then jumps to another point in the code.
+- `frag_jsr_bra_2`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_jsr_bra_3`: Short code fragment that calls jump_to_update_game_state, then jumps to another point in the code.
+- `frag_jsr_bra_4`: Short code fragment that calls construct_filenames, then jumps to another point in the code.
+- `frag_jsr_clr_movem_unlk_rts`: Short code fragment that calls jump_to_address_16, then clears the memory at an offset from a4, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
 - `dispatch_state_function`: Checks a value in a table and calls one of several different routines based on that value before clearing a word in a table.
+- `frag_jsr_bra_5`: Short code fragment that calls jump_to_process_unit_subtable_entries_, then jumps to another point in the code.
+- `frag_jsr_bra_6`: Short code fragment that calls conditionally_update_and_dispatch, then jumps to another point in the code.
+- `frag_jsr_bra_7`: Short code fragment that calls jump_to_process_entity_state_and_updat, then jumps to another point in the code.
+- `frag_jsr_bra_8`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_jsr_bra_9`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_jsr_clr_rts`: Short code fragment that calls another routine, then clears the memory at an offset from a4, then returns.
 - `process_table_entry`: Compares a value against a stored state and, if different, retrieves a pointer from a table to execute a sequence of operations.
 - `dispatch_callback_by_state`: Checks several global values and executes a specific routine based on a value retrieved from a table.
+- `frag_jsr_bra_10`: Short code fragment that calls jump_to_execute_sequential_operations, then jumps to another point in the code.
+- `frag_jsr_bra_11`: Short code fragment that calls execute_single_operation, then jumps to another point in the code.
+- `frag_jsr_bra_12`: Short code fragment that calls process_data_subset, then jumps to another point in the code.
+- `frag_jsr_bra_13`: Short code fragment that calls execute_sequence_of_operations, then jumps to another point in the code.
+- `frag_jsr_bra_14`: Short code fragment that calls execute_triple_operation_wrapper, then jumps to another point in the code.
+- `frag_jsr_clr_rts_2`: Short code fragment that calls execute_file_operation_sequence, then clears the memory at an offset from a4, then returns.
 - `execute_conditional_subroutines`: Performs a series of subroutine calls based on the value of a short integer retrieved from a memory location.
 - `execute_simple_callback`: Calls another routine with two specific constant arguments.
 - `initialize_global_state_2`: Sets two global words to zero or one and performs three routine calls with specific constant parameters.
@@ -155,6 +192,9 @@
 - `update_entity_state_table`: Iterates through a table of entries to check status flags and updates various global variables or executes callback routines based on specific bit patterns and index values.
 - `jump_to_address_17`: Jumps to a long address stored in a register.
 - `iterate_table_state_conditions`: Increments a counter in a structure and enters a loop that iterates through a table of up to eight entries, calling update_table_state if specific bitwise and value conditions are met within the table data.
+- `jump_to_update_unit_status_and_process`: Jump stub: passes control straight on to update_unit_status_and_process_events.
+- `jump_to_calculate_and_update_scaled_pa`: Jump stub: passes control straight on to calculate_and_update_scaled_parameters.
+- `jump_to_update_game_state_loop`: Jump stub: passes control straight on to update_game_state_loop.
 - `update_entity_state_and_ui`: Checks bitwise flags and table values for an entity to determine its status, performs fixed-point math and logarithmic calculations, and updates various status fields and UI-related strings in a global structure.
 - `jump_to_update_game_state`: Jump stub: passes control straight on to update_game_state.
 - `jump_to_process_unit_subtable_entries_`: Jump stub: passes control straight on to process_unit_subtable_entries_2.
@@ -248,6 +288,8 @@
 - `clear_and_call_handler`: Checks a byte at a specific offset, executes a function pointer if the byte is non-zero, and then clears that byte.
 - `initialize_sprite_data_tables`: Allocates a memory block and populates three distinct tables with offset pointers to four data blocks.
 - `dispatch_switch_cases_3`: Reads a 16-bit value from the stack, compares it against a constant, and uses it to index into a table of pointers to jump to another routine; otherwise, it returns a boolean value based on whether the input was zero.
+- `iterate_and_cleanup`: Iterates through a table of four entries, checking a condition at offset 14 of each entry and calling a cleanup routine if the condition is true.
+- `close_and_free_device`: Closes a device using a pointer from a structure, calls a cleanup routine with a value from that structure, and frees memory starting at the pointer, returning a boolean based on the result.
 - `update_structure_fields_2`: Copies a short value and two words from a source into a structure located within a table, then sets a byte to one and calls another routine.
 - `process_complex_data`: Checks a global table value, updates a structure with a short and a byte, calls another routine, then updates a second structure with several fields and calls a function pointer from a global variable.
 - `update_structure_fields_3`: Iterates up to four times to copy a short value from a source table into a destination structure and then calls another routine.

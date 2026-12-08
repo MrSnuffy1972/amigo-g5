@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901120 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 12 of 12 named (0 author symbols), 12 of 12 described (3 by rule, 5 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 0 of 0 (0.00%) |
+| Bytes classified (901782 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 0 raw-word lines |
+| Functions named and described | pass, 20 of 20 named (0 author symbols), 20 of 20 described (6 by rule, 10 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 175 of 175 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 186 of 186 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 318 of 318 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 232 |
-| code | 492 |
-| data | 81092 |
+| code | 1100 |
+| data | 81146 |
 | padding | 1128 |
 | unused | 818176 |
 
@@ -29,10 +29,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Kick' Up (19xx)(M. Silbernagl)[t +1 Trilogy].adf:load | 2 | 176 | 11 |
 | Kick' Up (19xx)(M. Silbernagl)[t +1 Trilogy].adf:bootblock | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 131 | 7 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 
 ## Cases handled
 
-- kick' up (19xx)(m. silbernagl)[t +1 trilogy]/Kick' Up (19xx)(M. Silbernagl)[t +1 Trilogy].adf:load: emu (own depacker stub) stream found by ancient scan (72812 -> 11550 bytes) but only 0 of 1 sampled windows are in reference RAM: not used
+- runtime segment an address: 98 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 1 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 0 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
+- kick' up (19xx)(m. silbernagl)[t +1 trilogy]/Kick' Up (19xx)(M. Silbernagl)[t +1 Trilogy].adf:load: emu (own depacker stub) stream found by ancient scan (72812 -> 11550 bytes) but only 1 of 1 sampled windows are in reference RAM: not used
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 jump target, 1 address
 - kick' up (19xx)(m. silbernagl)[t +1 trilogy]/Kick' Up (19xx)(M. Silbernagl)[t +1 Trilogy].adf:load: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 
 ## Cracktros (kept, not protection)
@@ -63,3 +68,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Kick' Up (19xx)(M. Silbernagl)[t +1 Trilogy].adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `initialize_game_and_install_vectors`: Saves all registers, clears a global long-word, zeroes 2481 bytes starting at a fixed address via a loop, then opens the graphics library (library offset -72) to obtain font data for topaz.font and stores its character dimensions.
+- `frag_move_jmp`: Short code fragment that copies 9984 to the status register, then jumps to another point in the code.
+- `toggle_flag_and_copy_sprites`: Tests a byte at an absolute address; if nonzero it stores 1 there and loads a source pointer from one table entry, otherwise clears the byte and loads from another.
+- `handle_keyboard_scan_code`: Saves all registers, reads the CIAA keyboard serial data register at address a fixed address, and compares it to the value 95.
+- `periodic_blt_and_scroll_update`: Increments a global counter and when it reaches 4 resets it, increments a word at offset 382 of a structure (wrapping at 343), calls a copy subroutine, waits for the blitter-done bit in DMACONR, then programs BLTAPTH, BLTDPTH, BLTCON0, BLTDPTH and BLTSIZE to set up a blit from a buffer.
+- `clear_screen_memory_blocks`: Clears a long-word register to zero as the source data value, then uses a nested loop (outer 2 iterations, inner 32 iterations) to call a copy subroutine that writes zeros into memory blocks starting at offset 87 of the structure in a5.
+- `frag_move_lea_adda_moveq_dbra_rts`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then loads the address of a fixed memory address into a2, then adds d0 to a2, then loads 7 into d4, then copies the memory at a2 to the memory at a3, then adds 0 to a2, then adds 42 to a3, then loops back while counting down d4, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (addi.w) and then falls through into the code that follows, with no return of its own.

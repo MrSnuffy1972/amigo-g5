@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 60 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 40 raw-word lines |
-| Functions named and described | pass, 1215 of 1215 named (0 author symbols), 1215 of 1215 described (165 by rule, 226 by the local model) |
+| Functions named and described | pass, 1218 of 1218 named (0 author symbols), 1218 of 1218 described (168 by rule, 226 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 6068 of 6068 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 29884 of 29892 instructions identical in start and length, 8 mismatches |
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 375979 |
-| code | 110244 |
-| data | 384007 |
+| code | 110272 |
+| data | 383979 |
 | padding | 15530 |
 | unused | 15360 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Powerdrome (1989)(Electronic Arts)[cr QTX][a2].adf:PD | 1 | 19616 | 582 |
+| Powerdrome (1989)(Electronic Arts)[cr QTX][a2].adf:PD | 1 | 19623 | 585 |
 | type | 2 | 188 | 2 |
 | endcli | 2 | 208 | 2 |
 | loadwb | 12 | 536 | 30 |
@@ -475,6 +475,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `fill_rows_by_control_bits`: Selects a fill value from bits of a control word, calls routines for the low control bits, then fills a count of rows with either all-zero or all-one longwords.
 - `fill_rows_with_zeros`: Writes zero into ten longwords per row for a row count stored in the state block, walking backwards through the buffer.
 - `fill_rows_with_ones`: Writes all-one longwords into ten longwords per row for a row count stored in the state block, walking backwards through the buffer.
+- `tiny_move_move_rts_2`: Small routine of 3 instructions that copies 199 to d2, then copies 99 to d7, then returns.
 - `compute_row_offset_and_count`: Computes a byte offset for the current row from a row word using a stride of 40, and stores a row count derived from two row words.
 - `copy_memory_block_chunked`: Copies 32000 bytes from a source pointer to a destination pointer in eight-longword chunks.
 - `blit_bitmap_via_library`: Makes one call through the graphics library jump table to a bit-block transfer routine, the BltBitMap entry.
@@ -602,6 +603,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `write_colour_registers_direct`: Copies sixteen words of colour data directly into the custom chip's colour register block.
 - `save_longword_rows_when_enabled`: When a flag is nonzero, copies groups of longwords from a source block back into a destination pointer, then makes further routine calls.
 - `fade_colour_nibbles_step`: Makes a routine call, then steps through a buffer of 4-bit colour values, decreasing each nonzero value by one and setting a flag when any value changes.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (movea.l) and then falls through into the code that follows, with no return of its own.
 - `repeat_pair_until_count_zero`: Calls one routine, then repeatedly calls two others while a count register is non-zero.
 - `repeat_calls_while_counter_nonzero`: Tests a global word and optionally calls a subroutine, then runs a loop of four subroutine calls that repeats while a 16-bit counter is non-zero.
 - `load_view_after_two_calls`: Calls two subroutines, then invokes graphics.LoadView through the graphics library base.
@@ -612,6 +614,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `interpolate_colour_word_and_store`: Scales the per-channel differences between two 4-bit colour words by a factor, divides by 15 to blend them, and stores the result in two palette tables.
 - `clear_rectangle_in_four_bitplanes`: Zeroes a rectangular block of words in four bitplanes whose planes are 8000 bytes apart.
 - `call_blit_bitmap_vector_2`: Calls the graphics library's bitmap blit routine through its jump vector and returns.
+- `frag_move_movea_bra`: Short code fragment that copies the memory at an offset from a6 to d0, then copies the memory at an offset from a6 to d1, then copies the memory at an offset from a6 to d2, then copies the memory at an offset from a6 to d3, then copies d0 to d4, then copies d1 to d5, then copies the memory at an offset from a6 to a1, then copies the memory at an offset from a6 to a0, then jumps to another point in the code.
 - `call_graphics_function_simple`: Invokes a function pointer located at an unable-to-determine offset from a global base address.
 - `call_blt_bit_map`: Library stub: loads its arguments and the graphics library base, calls BltBitMap and returns its result to the caller.
 - `call_blit_bitmap_vector_3`: Calls the graphics library's BltBitMap routine through its jump vector and returns.

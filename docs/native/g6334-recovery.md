@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (919312 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 59 of 59 named (0 author symbols), 59 of 59 described (11 by rule, 40 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1993 of 1993 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 226720 bytes, 4 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3879 of 3879 instructions identical in start and length, 0 mismatches |
+| Functions named and described | pass, 67 of 67 named (0 author symbols), 67 of 67 described (15 by rule, 44 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2060 of 2060 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 226720 bytes, 12 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 3995 of 3995 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 414119 |
-| code | 28008 |
-| data | 123948 |
+| code | 28400 |
+| data | 123556 |
 | padding | 6613 |
 | unused | 346624 |
 
@@ -35,14 +35,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Merv the Merciless (19xx)(Probe Software)[t +1 Three Amigos].adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2198 | 28 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 55 | 1 |
-| Merv the Merciless (19xx)(Probe Software)[t +1 Three Amigos].adf:mervie#unpacked | 1 | 101 | 1 |
-| Merv the Merciless (19xx)(Probe Software)[t +1 Three Amigos].adf:mervok#unpacked | 1 | 101 | 1 |
-| Merv the Merciless (19xx)(Probe Software)[t +1 Three Amigos].adf:mervtest (raw code file, load address unknown) | 1 | 101 | 1 |
-| Merv the Merciless (19xx)(Probe Software)[t +1 Three Amigos].adf:prog (raw code file, load address unknown) | 1 | 101 | 1 |
+| Merv the Merciless (19xx)(Probe Software)[t +1 Three Amigos].adf:mervie#unpacked | 1 | 130 | 3 |
+| Merv the Merciless (19xx)(Probe Software)[t +1 Three Amigos].adf:mervok#unpacked | 1 | 130 | 3 |
+| Merv the Merciless (19xx)(Probe Software)[t +1 Three Amigos].adf:mervtest (raw code file, load address unknown) | 1 | 130 | 3 |
+| Merv the Merciless (19xx)(Probe Software)[t +1 Three Amigos].adf:prog (raw code file, load address unknown) | 1 | 130 | 3 |
 
 ## Cases handled
 
-- runtime segment an address: 1838 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1905 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 42 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - merv the merciless (19xx)(probe software)[t +1 three amigos]/Merv the Merciless (19xx)(Probe Software)[t +1 Three Amigos].adf:mervie: crunched executable unpacked with ancient scan (Time Cruncher 1.7 (xfd), 11260 -> 53334 bytes), 10 of 10 windows confirmed in reference RAM, loaded at an address: recovered as u8
 - merv the merciless (19xx)(probe software)[t +1 three amigos]/Merv the Merciless (19xx)(Probe Software)[t +1 Three Amigos].adf:fuckacc: TNM Cruncher 1.1 (xfd) stream found by ancient scan (6016 -> 8916 bytes) but only 0 of 4 sampled windows are in reference RAM: not used
@@ -146,15 +146,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Merv the Merciless (19xx)(Probe Software)[t +1 Three Amigos].adf:mervie#unpacked
 
 - `initialize_game_system_2`: Sets up the interrupt vector table at address zero, copies chip memory blocks to work RAM areas, initializes custom registers for DMA and interrupts, clears multiple sprite or object data tables, loads a secondary code block from expansion memory, and enters the main game loop which polls CIA-A interrupt flags and processes input state.
+- `clear_globals_and_zero_tables`: Initializes ten global word and long variables to specific values, loads two table base addresses into a1 and a2, then iterates 16 times writing zeros to four consecutive words at each pointer position in both tables, finishing by clearing one more global word.
+- `frag_move_rts`: Short code fragment that copies 1 to a fixed memory address (2 times in a row), then copies 0 to a fixed memory address (3 times in a row), then copies an address to a fixed memory address, then copies 1 to a fixed memory address, then copies 2 to a fixed memory address, then returns.
 
 ### Merv the Merciless (19xx)(Probe Software)[t +1 Three Amigos].adf:mervok#unpacked
 
 - `initialize_game_system_3`: Sets up the Amiga hardware by acknowledging CIA interrupts, copying chip memory blocks to fast RAM, configuring custom registers for DMA and interrupts, installing vector handlers, clearing multiple work buffers, decompressing data from a packed table, initializing game state variables, and calling two sub-routines that appear to load or process additional data.
+- `reset_variables_and_clear_buffers`: Stores initialization constants into ten global memory locations, sets up two pointers to separate buffer areas in chip memory, and uses a 16-iteration dbra loop to write zero words sequentially through both buffers via post-indexed addressing, then clears a trailing global variable.
+- `frag_move_rts_2`: Short code fragment that copies 1 to a fixed memory address (2 times in a row), then copies 0 to a fixed memory address (3 times in a row), then copies an address to a fixed memory address, then copies 1 to a fixed memory address, then copies 2 to a fixed memory address, then returns.
 
 ### Merv the Merciless (19xx)(Probe Software)[t +1 Three Amigos].adf:mervtest (raw code file, load address unknown)
 
 - `initialize_game_state_and_hardware`: Clears CIA interrupts, copies data blocks from chip memory to fast memory, initializes interrupt vectors, sets up custom registers for DMA and display, and enters a main loop that polls input and updates game state variables.
+- `reset_game_state_variables`: Sets several global word variables to zero or one, stores a long pointer value and two constants of 270 into separate globals, then loops 16 times clearing four words per iteration across two chip-memory tables via post-increment pointers in a1 and a2, and finally zeroes another global word.
+- `frag_move_rts_3`: Short code fragment that copies 1 to a fixed memory address (2 times in a row), then copies 0 to a fixed memory address (3 times in a row), then copies an address to a fixed memory address, then copies 1 to a fixed memory address, then copies 2 to a fixed memory address, then returns.
 
 ### Merv the Merciless (19xx)(Probe Software)[t +1 Three Amigos].adf:prog (raw code file, load address unknown)
 
 - `initialize_game_system`: Clears CIA interrupts, copies chip memory blocks between chip RAM regions, zeroes work areas, installs vector table entries, sets custom registers for DMA and interrupts, initializes game state variables, and calls a subroutine to load additional data.
+- `initialize_state_and_clear_tables`: Writes initial values to multiple global variables including setting one flag to 1, storing a long address, and placing the constant 270 in two globals, then clears sixteen entries of four words each in two separate tables using pointer-based iteration with dbra on d7 before zeroing a final global.
+- `frag_move_rts_4`: Short code fragment that copies 1 to a fixed memory address (2 times in a row), then copies 0 to a fixed memory address (3 times in a row), then copies an address to a fixed memory address, then copies 1 to a fixed memory address, then copies 2 to a fixed memory address, then returns.

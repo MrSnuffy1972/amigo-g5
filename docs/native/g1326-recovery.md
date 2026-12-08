@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 121 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 549 of 549 named (0 author symbols), 549 of 549 described (76 by rule, 58 by the local model) |
+| Functions named and described | pass, 547 of 547 named (0 author symbols), 547 of 547 described (76 by rule, 58 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 11720 of 11720 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 19986 of 19986 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 20196 of 20196 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 645766 |
-| code | 77694 |
-| data | 141754 |
+| code | 77690 |
+| data | 141758 |
 | padding | 28226 |
 | unused | 7680 |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | CD | 2 | 494 | 10 |
-| IML | 3 | 19694 | 538 |
+| IML | 3 | 19692 | 536 |
 | Night Shift (1990)(LucasFilm Games)[cr SKR].adf:bootblock | 1 | 10 | 1 |
 
 ## Cases handled
@@ -520,7 +520,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `open_dos_file_into_slot`: Finds a free entry in a table of open-file records and opens a DOS file into it.
 - `read_dos_data_checked`: The decompiler produced no pseudo-code for this routine, so only its facts are described.
 - `open_dos_library_or_alert`: Opens the DOS library through the exec library and calls the exec alert function if the open returns zero, or an unnamed routine if it succeeds.
-- `initialize_dos_library`: Initializes a DOS library object using a string reference and stores its result in a global variable at offset 104.
 - `stub_return_without_action`: Does nothing and returns, so it is an empty stub.
 - `initialize_manx_object`: Allocates a block sized by a count times six bytes and, on success, writes the four-character marker MANX into its header and sets its initial state fields.
 - `tiny_move_2`: Small routine of 1 instruction that copies d0 to d5.
@@ -542,7 +541,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `write_global_block_to_output`: Passes a global data block with a size of four bytes to an unnamed routine, passes its returned value to a second unnamed routine, then calls a third.
 - `call_optional_hook_then_forward`: Invokes a global function pointer when it is set, then calls an unnamed routine.
 - `process_global_state_updates`: Runs one update pass by calling a helper for each entry of a table, invoking a stored callback when set, clearing or writing several shared pointers, and when a status bit is set calling a supervisor-level library routine before finishing.
-- `process_global_state_updates_2`: Processes global state updates by checking several conditions and calling library functions with parameters loaded from specific memory locations.
 - `tiny_move_unlk_rts`: Small routine of 3 instructions that copies (a7)+ to d4, then removes the stack frame held in a5, then returns.
 - `close_file_slot`: Validates a slot index against the open-file table and closes the file in that slot when it is in use.
 - `call_close`: Wrapper that calls the dos library function Close and returns its result to the caller.

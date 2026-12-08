@@ -6,10 +6,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (924240 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 96 raw-word lines |
-| Functions named and described | pass, 190 of 190 named (0 author symbols), 190 of 190 described (43 by rule, 14 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2570 of 2570 (100.00%) |
+| Bytes classified (924292 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 96 raw-word lines |
+| Functions named and described | pass, 194 of 194 named (0 author symbols), 194 of 194 described (47 by rule, 14 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2596 of 2596 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 7680 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 4607 of 4613 instructions identical in start and length, 2 mismatches |
 
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 21832 |
-| code | 31892 |
-| data | 625032 |
+| code | 31926 |
+| data | 625050 |
 | padding | 748 |
 | unused | 244736 |
 
@@ -30,9 +30,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Rick Dangerous.adf:bootblock | 1 | 56 | 1 |
 | logged disk load from Rick Dangerous.adf boot-block load | 1 | 215 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 475 | 20 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3867 | 157 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3867 | 156 |
 | Rick Dangerous.adf bytes 226304-226816 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Rick Dangerous.adf blocks 2-15 (bytes 1024-8192) (code never loaded by a reference run, load address unknown) | 1 | 0 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 
 ## Cases handled
 
@@ -42,7 +47,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - reference run failed (Karl 4 Nov 2026): run play-long-mixed slid through memory (an address: 8 64 KB pages each with >= 29491 distinct PCs executed, 121382 of its 121382 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - Rick Dangerous/Rick Dangerous.adf: the boot block reads 14848 bytes from disk offset 522240 to an address (found statically); recovered as a unit
 - runtime segment an address: 380 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 2190 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2216 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Rick Dangerous/Rick Dangerous.adf: bytes 226304-226816 look like code no run loaded: recovered position-independently (load address unknown)
 - Rick Dangerous/Rick Dangerous.adf: 2 logged loads cover 15360 bytes of the image
 - Rick Dangerous/Rick Dangerous.adf: 34 track-loaded blocks found in recovered runtime segments and classified through them
@@ -92,6 +97,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Rick Dangerous/Rick Dangerous.adf: blocks 1227-1227 (bytes 628224-628736) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.08)
 - Rick Dangerous/Rick Dangerous.adf: blocks 1235-1235 (bytes 632320-632832) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.08)
 - Rick Dangerous/Rick Dangerous.adf: blocks 1243-1759 (bytes 636416-901120) outside the filesystem hold data, not code (opcode density 0.002, entropy 4.87)
+- RAMSCAN: 5 confirmed routine segment(s) from the run-end RAM image, 52 bytes, added as run-time units
 - 1 executed PCs start inside another executed instruction (overlapping-instruction idiom): decoded and counted as instruction starts
 - 2 never-loaded region(s), 7680 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 - 1 packed track region(s), 98304 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
@@ -156,7 +162,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `redraw_cursor_and_name_buffer`: Converts the grid cursor position d2/d3 and the name-entry index d7 into screen coordinates and calls the draw routine three times to redraw the cursor, the name buffer and the current character.
 - `write_cia_registers`: Performs binary coded decimal arithmetic on two registers, writes a fixed value to a memory location, and then writes two specific values to a hardware register.
 - `update_keyboard_registers`: Reads from a hardware register, tests a bit, and conditionally updates multiple CIA registers including keyboard serial data and interrupt control.
-- `frag_btst_beq_move_nop_rte`: Short code fragment that tests bit 0 of d0, then branches if the last result was zero, then copies 8 to a fixed memory address, then copies the top of the stack to d0, then copies 8 to a fixed memory address, then pauses for one no-operation step, then returns from the exception.
 - `process_input_state`: Evaluates bits within a global variable and hardware input registers to calculate and store new values into a routine address and a global byte.
 - `frag_move_rts`: Short code fragment that copies an address to a fixed memory address, then returns.
 - `increment_and_reset_global`: Increments a global variable, calls two other routines, and then sets that same global variable to a fixed value.
@@ -308,3 +313,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `process_nested_loops`: Executes nested loops that check specific bits in registers and perform repeated routine calls.
 - `copy_data_block`: Copies a block of data from a source table to four destination memory locations using a loop.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_tst_movem_rts`: Short code fragment that copies the top of the stack to d0, then tests d0, then restores saved registers from the stack, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_tst_movem_rts`: Short code fragment that tests d0, then restores saved registers from the stack, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_subq_bne_rts`: Short code fragment that copies the memory at a0 (advancing a0) to the memory at a5, then subtracts 1 from d0, then branches if the last result was not zero, then returns.

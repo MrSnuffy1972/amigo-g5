@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (912080 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 9 raw-word lines |
 | Functions named and described | pass, 134 of 134 named (0 author symbols), 134 of 134 described (13 by rule, 111 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1231 of 1231 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 1364 of 1364 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 1024 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 2693 of 2693 instructions identical in start and length, 0 mismatches |
 
@@ -39,7 +39,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 131 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 382 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (f150): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 385 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 518 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 332 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - speedball 2 - brutal deluxe (1990)(imageworks)[cr dc]/Speedball 2 - Brutal Deluxe (1990)(ImageWorks)[cr DC].adf: bytes 1024-2048 look like code no run loaded: recovered position-independently (load address unknown)
 - self-modifying code at an address (6 bytes change between runtime segment an address (f150) and runtime segment an address): both forms recovered; writer: runtime segment an address (f150) +0, runtime segment an address +6

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (943390 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 80 raw-word lines |
-| Functions named and described | pass, 226 of 226 named (0 author symbols), 226 of 226 described (89 by rule, 117 by the local model) |
+| Functions named and described | pass, 250 of 250 named (0 author symbols), 250 of 250 described (103 by rule, 127 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2935 of 2935 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 2048 bytes, 19 functions |
+| Recovered without load address (counted in proof 1, flagged) | 2048 bytes, 22 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 6107 of 6107 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 80061 |
-| code | 20716 |
-| data | 500581 |
+| asset | 79727 |
+| code | 21388 |
+| data | 500243 |
 | padding | 16 |
 | unused | 342016 |
 
@@ -30,12 +30,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Celica GT Rally (1990)(Gremlin)[cr Five Dimension].adf:bootblock | 1 | 16 | 1 |
 | logged disk load from Celica GT Rally (1990)(Gremlin)[cr Five Dimension].adf boot-block load | 1 | 92 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2483 | 99 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 924 | 45 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1111 | 66 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1613 | 35 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 228 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 492 | 15 |
-| Celica GT Rally (1990)(Gremlin)[cr Five Dimension].adf bytes 1024-2048 (code never loaded by a reference run) | 1 | 172 | 18 |
+| Celica GT Rally (1990)(Gremlin)[cr Five Dimension].adf bytes 1024-2048 (code never loaded by a reference run) | 1 | 191 | 21 |
 | Celica GT Rally (1990)(Gremlin)[cr Five Dimension].adf bytes 495616-496640 (code never loaded by a reference run) | 1 | 4 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
@@ -197,8 +197,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_global_var`: Updates a global variable based on conditional logic involving bitwise operations and arithmetic, with branches that modify the variable's value or set it to specific limits depending on its current state.
 - `update_global_var_2`: Updates a global variable based on conditional checks and table lookups, with branches modifying the variable's value or triggering specific actions depending on its current state.
 - `normalize_velocity`: Processes and normalizes a velocity value based on multiple conditional checks and arithmetic operations, updating a global variable with the result.
+- `frag_jsr_andi_movea_jmp`: Short code fragment that calls another routine, then masks d0 with 65534, then copies d0 to a0, then jumps to the address in a0.
+- `load_position_data`: Checks if a byte value at offset 2370 is non-zero, returns immediately if it is, otherwise stores a word value on the stack, calculates an address using a shift operation, loads a word from that address, and stores it in offset 2054.
+- `update_speed_factors`: Decrements a byte value at offset 2338 and performs several arithmetic operations on word values from various memory locations, storing the final result in two different memory locations.
 - `calculate_movement_values`: Performs arithmetic operations on a global variable using multiplication, division, and table lookups, then updates the global variable with calculated results.
 - `frag_move_bra`: Short code fragment that copies a fixed memory address to d0, then jumps to another point in the code.
+- `frag_addq_rts`: Short code fragment that adds 3 to a fixed memory address, then returns.
+- `frag_tst_ble_subq_rts`: Short code fragment that tests a fixed memory address, then branches if the comparison was less or equal, then subtracts 3 from a fixed memory address, then returns.
+- `frag_clr_rts_3`: Short code fragment that clears a fixed memory address, then returns.
 - `frag_move_movea_bra`: Short code fragment that copies an address to a fixed memory address, then copies a0 to the stack, then copies a fixed memory address to a0, then copies a0 to the user stack pointer, then copies the top of the stack to a0, then copies 500 to a fixed memory address, then jumps to another point in the code.
 - `frag_movem_add_move_bmi_addq_rts`: Short code fragment that restores saved registers from the stack, then adds d0 to d0, then copies a location in the code to d0, then branches if the last result was negative, then copies d0 to a fixed memory address, then adds 1 to a fixed memory address, then returns.
 - `frag_clr_rts`: Short code fragment that clears a fixed memory address, then returns.
@@ -207,7 +213,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compute_and_update_values_2`: Calculates values using multiplication, division, and table lookups based on a global variable's state, then updates two global variables with computed results.
 - `frag_move_bra_2`: Short code fragment that copies a fixed memory address to d0, then jumps to another point in the code.
 - `process_global_variables`: Processes a global variable through multiple conditional branches and arithmetic operations, including comparisons, shifts, and additions with specific constants.
+- `calculate_acceleration`: Sets a byte value at offset 2360, copies a word value from offset 2056 to offset 2362, performs arithmetic operations on values from memory and registers, then stores the result in offset 2364.
+- `frag_move_sub_asr_add_rts`: Short code fragment that copies 1 to a fixed memory address, then copies the memory at an offset from a0 to d0, then subtracts a fixed memory address from d0, then shifts d0 right by 1, then adds d0 to a fixed memory address, then returns.
+- `process_movement_data`: Calculates two word values using multiplication and shifting operations based on data from tables, stores one result in offset 2050 and another in offset 2046, then performs additional calculations involving memory addresses and stores results.
 - `compute_and_update_values`: Calculates values using multiplication, division, and table lookups based on a global variable's state, then updates two global variables with the results.
+- `frag_jsr_andi_movea_jmp_2`: Short code fragment that calls another routine, then masks d0 with 65534, then copies d0 to a0, then jumps to the address in a0.
+- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
+- `compute_force_component`: Sets a byte at offset 2378, performs arithmetic operations on values from memory locations, checks if the result of a division is negative, and clears the same byte if it is.
+- `frag_move_cmp_blt_tst_bpl_clr_bra`: Short code fragment that copies a fixed memory address to d0, then compares d0 with a fixed memory address, then branches if the comparison was less, then tests a fixed memory address, then branches if the last result was not negative, then clears a fixed memory address, then jumps to another point in the code.
+- `compute_velocity_component`: Clears a byte at offset 2378, performs arithmetic operations on values from memory locations, checks if the result of a division is positive, and clears the same byte if it is negative.
+- `validate_position_range`: Compares a word value from offset 2126 with another word value from offset 2132, clears a byte at offset 2378 if the first is less than the second, then performs additional comparisons and clears the same byte based on conditions.
+- `check_boundary_conditions`: Compares word values from memory with fixed constants, branches to different routines when conditions are met, and returns immediately if none of the conditions are satisfied.
+- `frag_move_bra_4`: Short code fragment that copies 120 to a fixed memory address, then jumps to another point in the code.
+- `frag_move_bra_5`: Short code fragment that copies 233 to a fixed memory address, then jumps to another point in the code.
+- `frag_move_st_rts_2`: Short code fragment that copies 122 to a fixed memory address, then sets a fixed memory address to all ones (3 times in a row), then returns.
+- `frag_move_bra_6`: Short code fragment that copies the top of the stack to d7, then jumps to another point in the code.
 - `frag_bra_18`: Short code fragment that jumps to another point in the code.
 - `frag_move_bra_3`: Short code fragment that copies the top of the stack to d7, then jumps to another point in the code.
 - `frag_move_asr_sub_st_bra`: Short code fragment that copies a fixed memory address to d0, then shifts d0 right by 2, then subtracts d0 from a fixed memory address, then sets a fixed memory address to all ones, then copies the top of the stack to d7, then jumps to another point in the code.
@@ -228,6 +248,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_st_rts_5`: Short code fragment that sets a fixed memory address to all ones, then returns.
 - `frag_clr_rts_2`: Short code fragment that clears a fixed memory address, then returns.
 - `frag_move_rts_2`: Short code fragment that copies 8 to a fixed memory address, then copies 20 to a fixed memory address, then returns.
+- `conditional_execute`: Checks if a word value at offset 2428 is negative, returns immediately if it is, otherwise executes two function calls with specific parameters and then returns.
 - `frag_move_st_bsr_bra`: Short code fragment that copies a7 to a fixed memory address, then sets a fixed memory address to all ones (2 times in a row), then calls another routine (2 times in a row), then jumps to another point in the code.
 - `conditional_execute_and_restore`: Performs conditional checks on global variables, calls routines based on those conditions, clears a variable, and restores the stack pointer before returning.
 - `execute_render_sequence`: Executes a sequence of hardware and system calls including DMA operations, memory transfers, and conditional jumps based on specific register values.
@@ -320,6 +341,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `perform_word_operations`: Processes word values through a series of bitwise operations including AND, OR, and addition, then stores results to memory while managing loop counters and conditional branches.
 - `frag_bsr_movem_rts`: Short code fragment that calls another routine, then restores saved registers from the stack, then returns.
 - `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
+- `process_string_conversion`: Copies bytes from one memory location to another while converting uppercase letters to lowercase, stops when reaching a limit or encountering a null byte, and then returns.
+- `frag_cmpa_beq_move_bra`: Short code fragment that compares a3 with a2, then branches if the last result was zero, then copies 32 to the memory at a2 (advancing a2), then jumps to another point in the code.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `frag_bra_21`: Short code fragment that jumps to another point in the code.
 
 ### Celica GT Rally (1990)(Gremlin)[cr Five Dimension].adf bytes 495616-496640 (code never loaded by a reference run)

@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901200 top-level bytes in 19 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 19 raw-word lines |
-| Functions named and described | pass, 128 of 128 named (0 author symbols), 128 of 128 described (35 by rule, 87 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 429 of 429 (100.00%) |
+| Bytes classified (905248 top-level bytes in 20 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 24 raw-word lines |
+| Functions named and described | pass, 163 of 163 named (0 author symbols), 163 of 163 described (50 by rule, 104 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2117 of 2117 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2844 of 2850 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3251 of 3257 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 164633 |
-| code | 10952 |
-| data | 92934 |
-| padding | 3945 |
+| asset | 165062 |
+| code | 12584 |
+| data | 94912 |
+| padding | 3954 |
 | unused | 628736 |
 
 ## Code units
@@ -30,11 +30,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Hyper Viper (1996)(L. Carminati)[h ALE].adf:type | 6 | 230 | 17 |
 | Hyper Viper (1996)(L. Carminati)[h ALE].adf:HyperViper | 12 | 2593 | 109 |
 | Hyper Viper (1996)(L. Carminati)[h ALE].adf:bootblock | 1 | 18 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 407 | 35 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 
 ## Cases handled
 
-- 3 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- 11 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - hyper viper (1996)(l. carminati)[h ale]/Hyper Viper (1996)(L. Carminati)[h ALE].adf:type: Imploder (xfd) stream found by ancient scan (2812 -> 19504 bytes) but only 0 of 2 sampled windows are in reference RAM: not used
 
@@ -185,6 +187,44 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Hyper Viper (1996)(L. Carminati)[h ALE].adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `blit_sprite_from_indexed_table`: Computes a source address by indexing into a table at an absolute location using the byte in d7 multiplied by 160, and a destination address by dividing d6 by 20 to get a row index then multiplying by 3200.
+- `frag_move_rts_3`: Short code fragment that copies an address to a fixed memory address (2 times in a row), then returns.
+- `validate_and_launch_blit_operation`: Saves registers d0-d3 and a0-a2, loads a pointer from a global variable into a2, then performs four boundary checks: d7 must be less than 300, the sum of d5 and d7 must exceed 44, d6 shifted right by 4 must be less than 28, and the sum of d4 and that shifted value must exceed 8.
+- `frag_subi_bpl_neg_move_mulu_adda_sub_rt`: Short code fragment that subtracts 44 from d7, then branches if the last result was not negative, then negates d7, then copies d7 to d1, then multiplies d1 by 240 (unsigned), then adds d1 to a6, then subtracts d7 from d5, then copies d5 to the memory at an offset from a2, then returns.
+- `frag_move_mulu_adda_sub_cmp_bcc_rts`: Short code fragment that copies d7 to d1, then multiplies d1 by 200 (unsigned), then adds d1 to a1, then copies 256 to d1, then subtracts d7 from d1, then compares d1 with d5, then branches if the carry flag is clear, then copies d1 to d5, then copies d1 to the memory at an offset from a2, then returns.
+- `frag_move_rts_4`: Short code fragment that copies d5 to the memory at an offset from a2, then returns.
+- `compute_blit_bounds_and_mask`: Subtracts 8 from d6; if the result is non-negative it branches away.
+- `compute_blit_mask_and_bounds`: Doubles d6 and adds it to a1 as an offset, stores the result through a2.
+- `frag_addq_move_rts`: Short code fragment that adds 1 to d4, then copies d4 to the memory at an offset from a2, then returns.
+- `setup_blitter_for_repeated_rows`: Computes blitter parameters: offsets a0 from a6 plus 200, adjusts a1 via a table lookup, combines d5 and d4 into BLTSIZE, calculates row counts and modulo values for BLTAMOD/BLTCMOD.
+- `blit_repeated_rows_in_loop`: Loops d2 times, advancing a6 and a1 each by 40 bytes.
+- `blit_table_entries_in_loop`: Loads a pointer to a descriptor table from a global variable and calls another routine.
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_bchg_bne_move_rts_2`: Short code fragment that flips bit 0 of a fixed memory address, then branches if the last result was not zero, then copies 98656 to a fixed memory address, then copies 30260 to a fixed memory address, then returns.
+- `frag_move_rts_5`: Short code fragment that copies an address to a fixed memory address, then copies 30776 to a fixed memory address, then returns.
+- `copy_block_to_two_destinations`: Loops 12800 times copying a long from a source at an absolute address to two separate destination addresses, incrementing all three pointers each iteration.
+- `frag_btst_beq_bne_rts`: Short code fragment that tests bit 0 of a fixed memory address, then branches if the last result was zero, then tests bit 0 of a fixed memory address, then branches if the last result was not zero, then returns.
+- `frag_subq_bsr_dbra_rts_2`: Short code fragment that subtracts 1 from d7, then calls another routine, then loops back while counting down d7, then returns.
+- `compare_and_update_value_2`: Repeatedly calls another routine to retrieve a value, compares it with a register value, and updates control flow based on the comparison results until certain conditions are met.
+- `frag_move_lsr_andi_rts_2`: Short code fragment that copies a fixed memory address to d7, then shifts d7 right by 8, then masks d7 with 511, then returns.
+- `wait_for_blitter_2`: Waits until the blitter has finished its current operation by polling the blitter-busy bit of DMACONR in a loop, then returns.
+- `start_audio_channel_zero_playback`: Writes 1 to DMACON to stop DMA, sets AUD0LCH from a6, AUD0LEN from d7, and AUD0PER from d6.
+- `start_audio_channel_one_playback`: Writes 2 to DMACON to stop DMA, sets AUD1LCH from a6, AUD1LEN from d7, and AUD1PER from d6.
+- `start_audio_channel_two_playback`: Writes 4 to DMACON to stop DMA, sets AUD2LCH from a6, AUD2LEN from d7, and AUD2PER from d6.
+- `start_audio_channel_three_playback`: Writes 8 to DMACON to stop DMA, sets AUD3LCH from a6, AUD3LEN from d7, and AUD3PER from d6.
+- `stop_active_audio_channels`: Checks four bits (0, 1, 2, and 3) of a global variable; for each set bit it writes the corresponding DMA enable value to DMACON, tests a matching bit in a byte at an absolute address, and if that bit is clear sets the channel's AUDxLEN register to 1 to stop playback.
+- `mute_all_audio_channels_2`: The routine sets the volume registers for all four audio channels to zero, effectively silencing the sound hardware.
+- `parse_decimal_digit_string`: Loops over the count in d7, reading ASCII digit bytes from the buffer pointed to by a6 and subtracting 48 to convert each to a numeric value; if a byte is not a valid digit (greater than 9 after subtraction) it exits early.
+- `read_joystick_and_fire_buttons`: Reads the JOY1DAT register to extract joystick direction bits (right, left, up, down) and sets corresponding bits in a global variable at offsets 7, 6, 5, and 4.
+- `frag_andi_move_movem_rts`: Short code fragment that masks d2 with 246, then copies d2 to a fixed memory address, then restores saved registers from the stack, then returns.
+- `frag_btst_beq_bsr_bne_rts_2`: Short code fragment that tests bit 7 of a fixed memory address, then branches if the last result was zero, then calls another routine, then tests bit 7 of a fixed memory address, then branches if the last result was not zero, then returns.
+- `read_mouse_delta_and_buttons`: Reads the JOY0DAT register twice (at offsets 11 and 10 of Custom), computing the difference between the current reading and a stored previous value to produce mouse movement deltas, storing both the new readings and the deltas into global variables.
+- `initialize_display_and_interrupts`: Disables DMA by writing to DMACON, then clears all eight sprite position registers (SPRPOS) in a loop of 8 iterations.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

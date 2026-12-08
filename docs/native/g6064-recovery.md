@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (906864 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 68 of 68 named (0 author symbols), 68 of 68 described (26 by rule, 13 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 322 of 322 (100.00%) |
+| Functions named and described | pass, 65 of 65 named (0 author symbols), 65 of 65 described (23 by rule, 13 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 332 of 332 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 4608 bytes, 32 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1410 of 1410 instructions identical in start and length, 0 mismatches |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Big Run (1991)(Storm Computers)[cr CSL].adf:bootblock | 1 | 12 | 1 |
 | logged disk load from Big Run (1991)(Storm Computers)[cr CSL].adf boot-block load | 1 | 94 | 2 |
 | logged disk load from Big Run (1991)(Storm Computers)[cr CSL].adf boot-block load | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 740 | 33 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 740 | 30 |
 | Big Run (1991)(Storm Computers)[cr CSL].adf bytes 2048-6656 (code never loaded by a reference run) | 1 | 564 | 32 |
 
 ## Cases handled
@@ -38,7 +38,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - big run (1991)(storm computers)[cr csl]/Big Run (1991)(Storm Computers)[cr CSL].adf: custom-format (non-DOS) disk, 1693 non-empty blocks: matched against track-loaded segments
 - big run (1991)(storm computers)[cr csl]/Big Run (1991)(Storm Computers)[cr CSL].adf: the boot block reads 13312 bytes from disk offset 867328 to an address (found statically); recovered as a unit
 - big run (1991)(storm computers)[cr csl]/Big Run (1991)(Storm Computers)[cr CSL].adf: the boot block reads 1024 bytes from disk offset 1024 to an address (found statically); recovered as a unit
-- runtime segment an address: 322 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 332 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - big run (1991)(storm computers)[cr csl]/Big Run (1991)(Storm Computers)[cr CSL].adf: bytes 2048-6656 look like code no run loaded: recovered position-independently (load address unknown)
 - big run (1991)(storm computers)[cr csl]/Big Run (1991)(Storm Computers)[cr CSL].adf: 3 logged loads cover 18944 bytes of the image
 - big run (1991)(storm computers)[cr csl]/Big Run (1991)(Storm Computers)[cr CSL].adf: blocks 23-1678 (bytes 11776-859648) hold a IMP: File Imploder stream (847872 -> 9736 bytes)
@@ -92,9 +92,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_4`: Short code fragment that jumps to another point in the code.
 - `frag_bra_5`: Short code fragment that jumps to another point in the code.
 - `frag_bra_6`: Short code fragment that jumps to another point in the code.
-- `frag_move_bra`: Short code fragment that copies d1 to the memory at an offset from a6, then jumps to another point in the code.
-- `frag_tst_bne_bset_bra`: Short code fragment that tests d1, then branches if the last result was not zero, then sets bit 1 of a fixed memory address, then jumps to another point in the code.
-- `frag_bclr_bra`: Short code fragment that clears bit 1 of a fixed memory address, then jumps to another point in the code.
 - `frag_neg_move_bra`: Short code fragment that negates d1, then copies d1 to the memory at an offset from a0, then jumps to another point in the code.
 - `frag_move_bra_2`: Short code fragment that copies d1 to the memory at an offset from a0, then jumps to another point in the code, then copies d1 to the memory at an offset from a0, then jumps to another point in the code, then copies d1 to the memory at an offset from a0, then jumps to another point in the code.
 - `update_entity_state_and_counters`: Iterates through a table to find a valid entry, updates a pointer and a counter in a structure, and performs several arithmetic operations on various counters and values within the same structure, including bitwise inversion and clamping values to a maximum of twelve or fifteen.

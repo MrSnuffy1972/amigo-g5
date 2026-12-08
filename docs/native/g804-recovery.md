@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (3499651 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 17 of 17 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 161 of 161 named (0 author symbols), 161 of 161 described (24 by rule, 61 by the local model) |
+| Functions named and described | pass, 163 of 163 named (0 author symbols), 163 of 163 described (24 by rule, 62 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1059 of 1059 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 661504 bytes, 53 functions |
+| Recovered without load address (counted in proof 1, flagged) | 661504 bytes, 55 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 5596 of 5596 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -18,9 +18,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 894100 |
-| code | 22188 |
-| data | 2583359 |
-| padding | 4 |
+| code | 23012 |
+| data | 2582533 |
+| padding | 6 |
 
 ## Code units
 
@@ -38,10 +38,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
-| DIEM (raw code file, load address unknown) | 1 | 673 | 0 |
+| DIEM (raw code file, load address unknown) | 1 | 731 | 0 |
 | GAM1 (raw code file, load address unknown) | 1 | 0 | 0 |
-| GAM2 (raw code file, load address unknown) | 1 | 1232 | 24 |
-| INT2 (raw code file, load address unknown) | 1 | 683 | 0 |
+| GAM2 (raw code file, load address unknown) | 1 | 1267 | 26 |
+| INT2 (raw code file, load address unknown) | 1 | 739 | 0 |
 | Main (raw code file, load address unknown) | 1 | 804 | 29 |
 
 ## Cases handled
@@ -235,7 +235,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### GAM2 (raw code file, load address unknown)
 
+- `wait_for_interrupt_flag_2`: Polls a global variable until a specific bit is set, then clears that bit.
 - `frag_clr_move_rts`: Short code fragment that clears a fixed memory address, then copies 65280 to a fixed memory address, then returns.
+- `test_multiple_status_flags`: Tests four specific bytes at global memory locations and returns with the carry flag set if a specific byte is non-negative and all other tested bytes are zero; otherwise it returns with the carry flag cleared.
 - `process_keyboard_input`: Reads a byte from a CIA register, clears it, writes a constant to another CIA register, inverts the read value, and stores the result in a global variable with conditional updates.
 - `read_joystick_and_mouse_data`: Processes joystick and mouse input data from hardware registers, performs bit manipulation on movement values, and stores computed results in global variables while setting bits based on various conditions.
 - `configure_cia_timers_and_interrupts`: Initializes CIA timer registers with specific values and enables interrupts by writing to a control register, then performs additional writes to various hardware registers.

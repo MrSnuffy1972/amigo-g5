@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901264 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (903488 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 204 of 204 named (0 author symbols), 204 of 204 described (57 by rule, 127 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 494 of 494 (100.00%) |
+| Functions named and described | pass, 248 of 248 named (0 author symbols), 248 of 248 described (78 by rule, 147 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2273 of 2273 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4344 of 4344 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4838 of 4838 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 733159 |
-| code | 17444 |
-| data | 79136 |
-| padding | 2917 |
+| code | 19528 |
+| data | 79270 |
+| padding | 2923 |
 | unused | 68608 |
 
 ## Code units
@@ -29,13 +29,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Croins (1997)(L. Carminati).adf:1 | 8 | 4309 | 200 |
 | Croins (1997)(L. Carminati).adf:bootblock | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 502 | 46 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 
 ## Cases handled
 
-- 3 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 8 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 
 ## Cracktros (kept, not protection)
@@ -259,7 +259,51 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `start_audio_dma_channel0`: Stops DMA by writing 1 to DMACON, then sets audio channel 0's sample pointer from a6, length from d7, and period from d6.
+- `start_audio_dma_channel1`: Stops DMA by writing 2 to DMACON, then sets audio channel 1's sample pointer from a6, length from d7, and period from d6.
+- `start_audio_dma_channel2`: Stops DMA by writing 4 to DMACON, then sets audio channel 2's sample pointer from a6, length from d7, and period from d6.
+- `start_audio_dma_channel3`: Stops DMA by writing 8 to DMACON, then sets audio channel 3's sample pointer from a6, length from d7, and period from d6.
+- `restart_active_audio_channels`: Checks four active-channel flags in a global variable (bits 0 through 3).
+- `frag_clr_rts_3`: Short code fragment that clears a fixed memory address (4 times in a row), then returns.
+- `frag_btst_beq_bne_rts_2`: Short code fragment that tests bit 0 of a fixed memory address, then branches if the last result was zero, then tests bit 0 of a fixed memory address, then branches if the last result was not zero, then returns.
+- `frag_subq_bsr_dbra_rts_2`: Short code fragment that subtracts 1 from d7, then calls another routine, then loops back while counting down d7, then returns.
+- `wait_for_random_range`: Saves d0 on the stack, then repeatedly calls another routine that returns a random byte in d7.
+- `frag_move_lsr_andi_rts_2`: Short code fragment that copies a fixed memory address to d7, then shifts d7 right by 8, then masks d7 with 511, then returns.
+- `fill_periodic_sample_table`: Loops d5 times, writing the low 16 bits of d7 to offset 6 and the high 16 bits of d7 to offset 2 of each 8-byte entry pointed to by a6.
+- `wait_for_blitter_2`: Waits until the blitter has finished its current operation by polling the blitter-busy bit of DMACONR in a loop, then returns.
+- `read_joystick_and_fire_buttons`: Reads JOY1DAT from CIAA_PRA and extracts direction changes by XORing the value with its one-bit right rotation to detect transitions on specific bits.
+- `frag_andi_or_move_bclr_movem_rts`: Short code fragment that masks d2 with 246, then merges a fixed memory address into d2, then copies d2 to a fixed memory address, then clears bit 3 of a fixed memory address, then restores saved registers from the stack, then returns.
+- `frag_movea_move_moveq_rol_dbra_rts_2`: Short code fragment that copies 35596 to a0, then copies a0 to a fixed memory address, then copies a fixed memory address to the memory at a0, then copies a fixed memory address to the memory at an offset from a0, then copies the memory at a0 (advancing a0) to d0, then loads 6 into d1, then rotates d0 left by 7, then copies d0 to the memory at a0 (advancing a0), then loops back while counting down d1, then returns.
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_tst_bne_move_moveq_bsr_beq_addq_br`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then copies a6 to a fixed memory address, then loads 0 into d0, then calls another routine, then branches if the last result was zero, then adds 2 to d0, then adds 4 to a6, then jumps to another point in the code.
+- `allocate_and_copy_copper_list_data`: Stores the input size in d0 to a global variable, allocates that many chip memory bytes via exec.AllocMem, and stores the result.
+- `start_copper_list`: Points the copper at a new copper list by writing its address to COP1LC, then returns.
+- `start_copper_list_2`: Points the copper at a new copper list by writing its address to COP1LC, then returns.
+- `copy_words_via_validation_loop`: Initializes d2 to 16 and d3 to 1, loads two pointers from global variables into a6 and a5, then loops: calls a validation routine on the data pointed to by a6; if it returns zero the loop exits.
+- `frag_cmp_beq_addq_bsr_bra`: Short code fragment that compares d2 with d3, then branches if the last result was zero, then adds 1 to d3, then calls another routine, then jumps to another point in the code.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `scale_nibbles_by_ratio`: Checks a global flag and returns immediately if zero.
+- `check_word_range_clear_ccr`: Compares the long at offset 0 of the structure in a6 against -2 and branches away if equal; otherwise tests bit 0 of the byte at offset 1, branching away if set, then checks that the word at offset 0 is between 384 and 446 inclusive, branching away if outside that range.
+- `frag_addq_bra`: Short code fragment that adds 4 to a6, then jumps to another point in the code.
+- `frag_move_rts_5`: Short code fragment that copies 4 to the condition codes, then returns.
+- `reset_copper_and_copy_words`: Tests a global state byte; if it equals 2, writes a copper list address to COP1LC and clears the state byte, otherwise performs additional sub-routine calls before writing the same copper list address and clearing the state.
 - `call_free_mem_2`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
+- `start_copper_list_3`: Points the copper at a new copper list by writing its address to COP1LC, then returns.
+- `initialize_chipset_and_interrupts`: Clears a block of memory pointed to by a0 in a loop, calls a subroutine, then initializes Amiga chipset registers including COP1 jump location, DMA control, bit-plane control, and interrupt enable.
+- `handle_ciaa_keyboard_interrupt`: Checks CIAA interrupt control register for bits 7 and 3, verifies custom INTENAR bit 14 and masked INTREQR bit 3.
+- `set_clear_modifier_bits`: Reads a byte from a global variable into d1, then compares the value in d0 against ten specific constants and sets or clears bits 7, 6, 5, 4, or 3 of d1 accordingly.
+- `frag_bsr_moveq_move_rts`: Short code fragment that calls another routine (2 times in a row), then loads 30 into d7, then calls another routine, then copies 159 to a fixed memory address, then returns.
+- `init_hardware_and_exec`: Writes 159 to the CIA interrupt control register, masks and acknowledges all custom interrupts, stores a long from a global variable into offset 104 of a structure pointed to by a0, restores saved interrupt enable and request words, sets DMA audio mode, then calls exec Enable and Permit.
+- `shutdown_task_and_reinitialize_hardware`: Finds the current task via exec.FindTask, sets its priority to 127 via exec.SetTaskPri, calls exec.Forbid and exec.Disable, then calls two library cleanup functions.
+- `open_graphics_library_and_allocate_chip`: Saves the input pointer from a0 and size from d0 into global variables, clears an error code variable, then calls a library function at offset -84 through a graphics library base pointer.
+- `frag_move_moveq_movea_jsr_bne_bra`: Short code fragment that copies 260 to d0, then loads 0 into d1, then copies a fixed memory address to a6, then calls another routine, then copies d0 to a fixed memory address, then branches if the last result was not zero, then copies 2 to a fixed memory address, then jumps to another point in the code.
+- `frag_move_movea_jsr_tst_bne_bra`: Short code fragment that copies a location in the code to d1, then copies d0 to d2, then copies a fixed memory address to a6, then calls another routine, then tests d0, then branches if the last result was not zero, then copies 3 to a fixed memory address, then jumps to another point in the code.
+- `frag_movea_tst_bmi_move_bra`: Short code fragment that copies d2 to a0, then tests the memory at an offset from a0, then branches if the last result was negative, then copies 4 to a fixed memory address, then jumps to another point in the code.
+- `frag_move_bne_bra`: Short code fragment that copies the memory at an offset from a0 to d0, then branches if the last result was not zero, then copies 3 to a fixed memory address, then jumps to another point in the code.
+- `frag_move_movea_jsr_bne_bra`: Short code fragment that copies d0 to the memory at an offset from a5, then copies a location in the code to d1, then copies a fixed memory address to a6, then calls another routine, then copies d0 to the memory at a5, then branches if the last result was not zero, then copies 2 to a fixed memory address, then jumps to another point in the code.
+- `frag_move_movea_jsr_bne_bra_2`: Short code fragment that copies a location in the code to d1, then copies 1005 to d2, then copies a fixed memory address to a6, then calls another routine, then copies d0 to a fixed memory address, then branches if the last result was not zero, then copies 3 to a fixed memory address, then jumps to another point in the code.
+- `free_allocated_chip_memory_resources`: Calls a library function through a pointer at offset -42 of the graphics library base; if it returns -1, stores error code 3 in a global variable.
+- `call_free_mem_3`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

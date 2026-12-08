@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (906912 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 44 of 44 named (0 author symbols), 44 of 44 described (22 by rule, 12 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 322 of 322 (100.00%) |
+| Functions named and described | pass, 41 of 41 named (0 author symbols), 41 of 41 described (19 by rule, 12 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 332 of 332 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 73834 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 915 of 915 instructions identical in start and length, 0 mismatches |
 
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Indy Heat (1992)(Sales Curve)[cr CSL].adf boot-block load | 1 | 0 | 0 |
 | logged disk load from Indy Heat (1992)(Sales Curve)[cr CSL].adf boot-block load | 1 | 0 | 0 |
 | logged disk load from Indy Heat (1992)(Sales Curve)[cr CSL].adf boot-block load | 1 | 53 | 5 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 747 | 36 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 747 | 33 |
 | Indy Heat (1992)(Sales Curve)[cr CSL].adf:blocks 22-92 (bytes 11264-47616)#unpacked (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
@@ -41,7 +41,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - indy heat (1992)(sales curve)[cr csl]/Indy Heat (1992)(Sales Curve)[cr CSL].adf: the boot block reads 2048 bytes from disk offset 889856 to an address (found statically); recovered as a unit
 - indy heat (1992)(sales curve)[cr csl]/Indy Heat (1992)(Sales Curve)[cr CSL].adf: the boot block reads 512 bytes from disk offset 893952 to an address (found statically); recovered as a unit
 - indy heat (1992)(sales curve)[cr csl]/Indy Heat (1992)(Sales Curve)[cr CSL].adf: the boot block reads 1024 bytes from disk offset 894464 to an address (found statically); recovered as a unit
-- runtime segment an address: 322 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 332 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - indy heat (1992)(sales curve)[cr csl]/Indy Heat (1992)(Sales Curve)[cr CSL].adf: 4 logged loads cover 14336 bytes of the image
 - indy heat (1992)(sales curve)[cr csl]/Indy Heat (1992)(Sales Curve)[cr CSL].adf: blocks 22-92 (bytes 11264-47616) hold a IMP: File Imploder stream (36352 -> 73834 bytes)
 - indy heat (1992)(sales curve)[cr csl]/Indy Heat (1992)(Sales Curve)[cr CSL].adf:blocks 22-92 (bytes 11264-47616)#unpacked: code-like unpacked track stream no run loaded verbatim: recovered position-independently (load address unknown)
@@ -111,9 +111,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_5`: Short code fragment that jumps to another point in the code.
 - `frag_bra_6`: Short code fragment that jumps to another point in the code.
 - `frag_bra_7`: Short code fragment that jumps to another point in the code.
-- `frag_move_bra`: Short code fragment that copies d1 to the memory at an offset from a6, then jumps to another point in the code.
-- `frag_tst_bne_bset_bra`: Short code fragment that tests d1, then branches if the last result was not zero, then sets bit 1 of a fixed memory address, then jumps to another point in the code.
-- `frag_bclr_bra`: Short code fragment that clears bit 1 of a fixed memory address, then jumps to another point in the code.
 - `frag_neg_move_bra`: Short code fragment that negates d1, then copies d1 to the memory at an offset from a0, then jumps to another point in the code.
 - `frag_move_bra_2`: Short code fragment that copies d1 to the memory at an offset from a0, then jumps to another point in the code, then copies d1 to the memory at an offset from a0, then jumps to another point in the code, then copies d1 to the memory at an offset from a0, then jumps to another point in the code.
 - `update_entity_state_and_counters`: Updates an entity state by iterating through a linked table to find a valid entry, resolves a pointer from global tables, then adjusts multiple counters within the structure at a0 including a direction toggle via bitwise inversion, clamping values to maxima of twelve or fifteen, and advancing indices with wrap-around.

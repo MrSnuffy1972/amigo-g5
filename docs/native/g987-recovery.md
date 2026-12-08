@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (912400 top-level bytes in 17 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 202 of 202 named (0 author symbols), 202 of 202 described (69 by rule, 121 by the local model) |
+| Functions named and described | pass, 204 of 204 named (0 author symbols), 204 of 204 described (69 by rule, 123 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2950 of 2950 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 32768 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7270 of 7270 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7272 of 7272 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 555400 |
-| code | 23338 |
-| data | 71449 |
+| code | 23536 |
+| data | 71251 |
 | padding | 3653 |
 | unused | 258560 |
 
@@ -27,12 +27,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| type | 2 | 117 | 2 |
+| type | 2 | 188 | 2 |
 | starsmittel | 2 | 177 | 7 |
 | shades | 2 | 208 | 7 |
 | add21K | 3 | 480 | 33 |
 | border | 3 | 223 | 6 |
-| Zzzep (1990)(H. Jumpshoe)[b].adf:cls | 3 | 2549 | 141 |
+| Zzzep (1990)(H. Jumpshoe)[b].adf:cls | 3 | 2551 | 143 |
 | Zzzep (1990)(H. Jumpshoe)[b].adf:1 | 1 | 155 | 3 |
 | Zzzep (1990)(H. Jumpshoe)[b].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2818 | 1 |
@@ -154,7 +154,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `parse_signed_integer`: Converts a numeric string into a signed integer by skipping whitespace and handling optional sign characters.
 - `parse_signed_integer_2`: Parses a signed 32-bit integer from a string by skipping whitespace and handling optional sign characters, using a 32-bit multiplication routine.
 - `store_parameter_and_call`: Stores a parameter into a stack-based location and calls another routine.
-- `initialize_dos_library_pointer`: Initializes a structure by zeroing out six words starting at a global variable, then retrieves a library base pointer from a global variable and calls a routine to check a bit in that library, or calls another routine to perform a task and stores the result in the structure.
+- `initialize_buffer_and_call_library`: Initializes a buffer with zeros using a loop, then checks a bit in a library-provided structure to decide whether to call a routine with a pointer or call another routine with a specific string or constant, otherwise it returns.
+- `return_from_exception_immediately`: Begins with rte, returning immediately from the exception frame; all following instructions are unreachable from this entry point.
 - `load_address_offset`: Loads the value minus 32768 into register a4 and returns.
 - `process_window_data`: Tokenizes strings, interacts with windowing and DOS libraries to retrieve pointers, and updates various fields within a structure based on indirect function results.
 - `tiny_move_2`: Small routine of 1 instruction that copies d0 to d5.
@@ -220,6 +221,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `write_fixed_text_then_callback`: Obtains an output handle, writes a four-byte text fragment from a fixed address via DOS calls, and then executes a conditional function.
 - `execute_indirect_function`: Checks if a value at a specific offset from a pointer in a4 is non-zero and, if so, calls the function pointed to by that value, then calls another routine.
 - `process_complex_structure`: Iterates through a loop based on a table value, performs multiple indirect function calls using various offsets, and checks a bit in a system register before executing a final indirect call.
+- `free_complex_structure_resources`: Returns from the exception immediately; the subsequent resource cleanup code is unreachable from this entry point.
 - `tiny_move_unlk_rts`: Small routine of 3 instructions that copies (a7)+ to d4, then removes the stack frame held in a5, then returns.
 - `validate_and_clear_element`: Checks if an index is within a specific range and if the corresponding pointer in a table is non-zero; if valid and a specific bit is not set, it calls another routine and clears the pointer, otherwise it sets a status value and returns error code minus one.
 - `call_close`: Wrapper that calls the dos library function Close and returns its result to the caller.

@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (917072 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 145 of 145 named (0 author symbols), 145 of 145 described (4 by rule, 121 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1231 of 1231 (100.00%) |
+| Functions named and described | pass, 144 of 144 named (0 author symbols), 144 of 144 described (4 by rule, 121 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1364 of 1364 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 1024 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 2760 of 2760 instructions identical in start and length, 0 mismatches |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Speedball 2 - Brutal Deluxe (1990)(ImageWorks)[cr CSL][t +3 Skillion].adf:bootblock | 1 | 77 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 468 | 20 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1854 | 107 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1854 | 106 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 361 | 15 |
 | Speedball 2 - Brutal Deluxe (1990)(ImageWorks)[cr CSL][t +3 Skillion].adf bytes 1024-2048 (code never loaded by a reference run) | 1 | 0 | 0 |
 
@@ -37,7 +37,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - speedball 2 - brutal deluxe (1990)(imageworks)[cr csl][t +3 skillion]/Speedball 2 - Brutal Deluxe (1990)(ImageWorks)[cr CSL][t +3 Skillion].adf: custom-format (non-DOS) disk, 1757 non-empty blocks: matched against track-loaded segments
 - runtime segment an address: 131 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 768 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 901 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 332 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - speedball 2 - brutal deluxe (1990)(imageworks)[cr csl][t +3 skillion]/Speedball 2 - Brutal Deluxe (1990)(ImageWorks)[cr CSL][t +3 Skillion].adf: bytes 1024-2048 look like code no run loaded: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate+address
@@ -157,7 +157,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `manage_interrupts`: Saves the current interrupt enable register value, enables specific interrupts, calls another routine, and restores the original interrupt enable register value with additional bits set.
 - `set_hardware_registers`: Writes 0 to an offset of the CIAA port, writes 136 to another offset of the CIAA port, and stores a pointer into a global variable.
 - `check_joystick_input`: Saves registers on the stack, reads a word from a hardware register, masks specific bits, writes the result to another hardware register, loads a pointer to a memory location, reads a byte from that location, checks specific bits in the byte, and branches based on those bit values before restoring registers and returning via rte.
-- `update_flags_and_status`: Reads a byte from memory, updates flags in another memory location, sets specific bits in a third memory location, modifies values in multiple memory locations based on conditional checks, and performs bit manipulation operations on a register.
 - `write_multiple_word_values`: If a value is non-negative, it writes that value to a specific offset in a structure and then performs multiple consecutive writes of the same value to another offset in a global structure.
 - `swap_global_values`: Swaps the contents of a global variable with a temporary value based on conditional checks of the variable's sign.
 - `wait_for_signature`: Polls a global variable in a loop until it matches a specific 32-bit pattern and another variable matches a specific 16-bit pattern.

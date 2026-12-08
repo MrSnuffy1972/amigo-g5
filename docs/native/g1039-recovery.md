@@ -6,8 +6,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (904096 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 3 raw-word lines |
+| Bytes classified (2706336 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 1 raw-word lines |
 | Functions named and described | pass, 41 of 41 named (0 author symbols), 41 of 41 described (2 by rule, 9 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 547 of 547 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
@@ -18,9 +18,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 10808 |
-| code | 2586 |
-| data | 889678 |
-| unused | 1024 |
+| code | 2768 |
+| data | 2476184 |
+| unused | 216576 |
 
 ## Code units
 
@@ -28,18 +28,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Leander (1991)(Psygnosis)(Disk 1 of 3)(Disk 1 of 3)[cr SKR][t Icepic].adf:bootblock | 1 | 48 | 2 |
 | logged disk load from Leander (1991)(Psygnosis)(Disk 1 of 3)(Disk 1 of 3)[cr SKR][t Icepic].adf boot-block load | 1 | 93 | 3 |
-| logged disk load from Leander (1991)(Psygnosis)(Disk 1 of 3)(Disk 1 of 3)[cr SKR][t Icepic].adf boot-block load | 1 | 207 | 20 |
+| logged disk load from Leander (1991)(Psygnosis)(Disk 1 of 3)(Disk 1 of 3)[cr SKR][t Icepic].adf boot-block load | 1 | 246 | 20 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 435 | 16 |
 
 ## Cases handled
 
 - leander (1991)(psygnosis)(disk 1 of 3)(disk 1 of 3)[cr skr][t icepic]/Leander (1991)(Psygnosis)(Disk 1 of 3)(Disk 1 of 3)[cr SKR][t Icepic].adf: custom-format (non-DOS) disk, 1755 non-empty blocks: matched against track-loaded segments
+- leander (1991)(psygnosis)[cr skr][t +3 goonies](disk 2 of 3)/Leander (1991)(Psygnosis)[cr SKR][t +3 Goonies](Disk 2 of 3).adf: custom-format (non-DOS) disk, 1695 non-empty blocks: matched against track-loaded segments
+- leander (1991)(psygnosis)[cr skr][t +3 goonies](disk 3 of 3)/Leander (1991)(Psygnosis)[cr SKR][t +3 Goonies](Disk 3 of 3).adf: custom-format (non-DOS) disk, 1400 non-empty blocks: matched against track-loaded segments
 - leander (1991)(psygnosis)(disk 1 of 3)(disk 1 of 3)[cr skr][t icepic]/Leander (1991)(Psygnosis)(Disk 1 of 3)(Disk 1 of 3)[cr SKR][t Icepic].adf: the boot block reads 2048 bytes from disk offset 899072 to an address (found statically); recovered as a unit
 - leander (1991)(psygnosis)(disk 1 of 3)(disk 1 of 3)[cr skr][t icepic]/Leander (1991)(Psygnosis)(Disk 1 of 3)(Disk 1 of 3)[cr SKR][t Icepic].adf: the boot block reads 11264 bytes from disk offset 0 to an address (found statically); recovered as a unit
 - runtime segment an address: 353 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 4 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 3 immediate, 1 jump target
 - leander (1991)(psygnosis)(disk 1 of 3)(disk 1 of 3)[cr skr][t icepic]/Leander (1991)(Psygnosis)(Disk 1 of 3)(Disk 1 of 3)[cr SKR][t Icepic].adf: 2 logged loads cover 13312 bytes of the image
-- 1 packed track region(s), 886784 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
+- leander (1991)(psygnosis)[cr skr][t +3 goonies](disk 2 of 3)/Leander (1991)(Psygnosis)[cr SKR][t +3 Goonies](Disk 2 of 3).adf: blocks 2-4 (bytes 1024-2560) outside the filesystem hold data, not code (opcode density 0.001, entropy 2.37)
+- leander (1991)(psygnosis)[cr skr][t +3 goonies](disk 3 of 3)/Leander (1991)(Psygnosis)[cr SKR][t +3 Goonies](Disk 3 of 3).adf: blocks 2-3 (bytes 1024-2048) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.67)
+- 3 packed track region(s), 2468864 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
 
@@ -65,7 +69,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### logged disk load from Leander (1991)(Psygnosis)(Disk 1 of 3)(Disk 1 of 3)[cr SKR][t Icepic].adf boot-block load
 
-- `modify_memory_and_disable_blitter`: Modifies two bytes in memory via a pointer in a4 by performing a bitwise OR with 124, calls a routine at an offset from a6, calls relocate_block_and_jump, and sets the bitplane enable bit in the BPLCON0 register to 0 before returning.
+- `initialize_display`: Sets up display registers and video control words, including configuring bitplane control and setting a specific value in a global variable at offset 28 of a structure pointed to by a1.
 - `relocate_block_and_jump`: Writes interrupt and DMA control values, copies 544 bytes of code to a fixed address, and jumps into the copy through a pointer.
 - `decrunch_backward_bitstream_block`: Moves a packed source block to the end of its buffer, then reads a bitstream from the end and writes literal bytes and repeated runs backwards into the output.
 - `call_unresolved_indirect_target`: Makes an indirect call through a pointer whose target the decompiler could not recover, then returns.

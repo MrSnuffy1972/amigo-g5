@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (928176 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 124 raw-word lines |
-| Functions named and described | pass, 122 of 122 named (0 author symbols), 122 of 122 described (45 by rule, 72 by the local model) |
+| Bytes classified (928228 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 124 raw-word lines |
+| Functions named and described | pass, 123 of 123 named (0 author symbols), 123 of 123 described (46 by rule, 72 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2821 of 2821 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 2048 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5051 of 5051 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5059 of 5059 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 11807 |
-| code | 45108 |
-| data | 787531 |
+| code | 45156 |
+| data | 787535 |
 | padding | 274 |
 | unused | 83456 |
 
@@ -36,6 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 500 | 20 |
 | Nucleus (1990)(Microtec)(PD).adf bytes 11264-12800 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Nucleus (1990)(Microtec)(PD).adf bytes 66048-66560 (code never loaded by a reference run) | 1 | 8 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
 
 ## Cases handled
 
@@ -70,6 +71,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - nucleus (1990)(microtec)(pd)/Nucleus (1990)(Microtec)(PD).adf: blocks 1333-1387 (bytes 682496-710656) outside the filesystem hold data, not code (opcode density 0.004, entropy 4.65)
 - nucleus (1990)(microtec)(pd)/Nucleus (1990)(Microtec)(PD).adf: blocks 1389-1581 (bytes 711168-809984) outside the filesystem hold data, not code (opcode density 0.002, entropy 3.97)
 - nucleus (1990)(microtec)(pd)/Nucleus (1990)(Microtec)(PD).adf: blocks 1583-1627 (bytes 810496-833536) outside the filesystem hold data, not code (opcode density 0.000, entropy 3.48)
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 52 bytes, added as run-time units
 - 2 never-loaded region(s), 2048 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -225,3 +227,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Nucleus (1990)(Microtec)(PD).adf bytes 66048-66560 (code never loaded by a reference run)
 
 - `frag_adda_move_cmp_beq_addq_bra_rts`: Short code fragment that adds a2 to a6, then copies an indexed entry from a0 to d2, then compares d1 with the memory at a0, then branches if the last result was zero, then adds 2 to a0, then jumps to another point in the code, then copies d2 to the memory at an offset from a5, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_addi_moveq_move_mulu_rts`: Short code fragment that adds 140 to a fixed memory address, then adds 240 to a fixed memory address, then loads 0 into d0, then copies a fixed memory address to d0, then multiplies d0 by 5 (unsigned), then copies d0 to a fixed memory address, then adds 1 to a fixed memory address, then returns.

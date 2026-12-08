@@ -6,7 +6,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901120 top-level bytes in 38 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (2703360 top-level bytes in 122 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 19 of 19 units identical (bytes and relocations), 14 raw-word lines |
 | Functions named and described | pass, 4228 of 4228 named (0 author symbols), 4228 of 4228 described (616 by rule, 2927 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 270 of 270 (100.00%) |
@@ -17,11 +17,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | class | bytes |
 |---|---|
-| asset | 398872 |
+| asset | 2006175 |
 | code | 214792 |
-| data | 272093 |
-| padding | 13315 |
-| unused | 2048 |
+| data | 402285 |
+| padding | 33004 |
+| unused | 47104 |
 
 ## Code units
 
@@ -52,6 +52,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - reference crashes at an address (OSHLE RUNAWAY: PC reached an address after an address (op 4EAE) A7=an address (A7)=an address, slid to exec.library -an address): 607 executed addresses of the slide through empty memory after it (an address) are not game code and are excluded from proof 4
 - microprose golf (1991)(microprose)[cr flt](disk 1 of 3)[a2]/MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 1 of 3)[a2].adf:Golf/german.txt: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 branch displacement
+- microprose golf (1991)(microprose)[cr flt](disk 2 of 3)/MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 2 of 3).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- microprose golf (1991)(microprose)[cr flt](disk 3 of 3)/MicroProse Golf (1991)(MicroProse)[cr FLT](Disk 3 of 3).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
 - 1 never-loaded region(s), 3604 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)

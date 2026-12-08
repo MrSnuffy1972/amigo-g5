@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (915188 top-level bytes in 22 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 19 raw-word lines |
-| Functions named and described | pass, 265 of 265 named (0 author symbols), 265 of 265 described (22 by rule, 175 by the local model) |
+| Bytes classified (915168 top-level bytes in 21 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 19 raw-word lines |
+| Functions named and described | pass, 264 of 264 named (0 author symbols), 264 of 264 described (22 by rule, 175 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1655 of 1655 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 700564 bytes, 81 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6135 of 6135 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6128 of 6128 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 39483 |
-| code | 9712 |
+| code | 9692 |
 | data | 820417 |
 | padding | 8 |
 | unused | 45568 |
@@ -37,7 +37,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Dyna Blaster (1991)(Hudson Soft)[cr VF][t +11 ZNT].adf:blocks 297-341 (bytes 152064-175104)#unpacked (raw code file, load address unknown) | 1 | 691 | 22 |
 | Dyna Blaster (1991)(Hudson Soft)[cr VF][t +11 ZNT].adf:blocks 352-458 (bytes 180224-235008)#unpacked (raw code file, load address unknown) | 1 | 937 | 19 |
 | Dyna Blaster (1991)(Hudson Soft)[cr VF][t +11 ZNT].adf:blocks 1100-1372 (bytes 563200-702976)#unpacked (raw code file, load address unknown) | 1 | 1152 | 24 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
 
 ## Cases handled
 
@@ -71,7 +70,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - dyna blaster (1991)(hudson soft)[cr vf][t +11 znt]/Dyna Blaster (1991)(Hudson Soft)[cr VF][t +11 ZNT].adf: blocks 1672-1686 (bytes 856064-863744) hold a IMP: File Imploder stream (7680 -> 17196 bytes)
 - dyna blaster (1991)(hudson soft)[cr vf][t +11 znt]/Dyna Blaster (1991)(Hudson Soft)[cr VF][t +11 ZNT].adf: blocks 1694-1710 (bytes 867328-876032) hold a IMP: File Imploder stream (8704 -> 17196 bytes)
 - dyna blaster (1991)(hudson soft)[cr vf][t +11 znt]/Dyna Blaster (1991)(Hudson Soft)[cr VF][t +11 ZNT].adf: blocks 1716-1741 (bytes 878592-891904) hold a IMP: File Imploder stream (13312 -> 41760 bytes)
-- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 20 bytes, added as run-time units
 - 1 executed PCs start inside another executed instruction (overlapping-instruction idiom): decoded and counted as instruction starts
 - 4 never-loaded region(s), 700564 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 - 1 packed track region(s), 270336 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
@@ -381,7 +379,3 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_input_command_data`: Reads a command byte from a structure, branches to specific handlers based on its value, and updates various structure fields or hardware status bits.
 - `modify_structure_fields`: Updates various fields in a structure, including bitwise operations on offset 3 and offset 30, and performs conditional logic involving a global variable and DMA controller registers.
 - `clear_sprite_entry`: The routine reads a nibble from a byte in a structure, uses it as an index into a global table and adds the result to another byte in the same structure.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `frag_ori_cmpi_bne_move_movea_tst_rts`: Short code fragment that merges 24586 into the memory at a0, then compares d0 with 17, then branches if the last result was not zero, then copies 81 to the memory at a0, then copies the top of the stack to a0, then tests d0, then returns.

@@ -8,10 +8,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 1 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 6 raw-word lines |
-| Functions named and described | pass, 260 of 260 named (0 author symbols), 260 of 260 described (95 by rule, 161 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2838 of 2838 (100.00%) |
+| Functions named and described | pass, 257 of 257 named (0 author symbols), 257 of 257 described (92 by rule, 161 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3031 of 3031 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5816 of 5816 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5909 of 5909 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | CJ's Elephant Antics.adf:bootblock | 1 | 18 | 1 |
-| logged disk load from CJ's Elephant Antics.adf boot-block load | 1 | 5823 | 256 |
+| logged disk load from CJ's Elephant Antics.adf boot-block load | 1 | 5823 | 253 |
 | logged disk load from CJ's Elephant Antics.adf boot-block load | 1 | 68 | 3 |
 
 ## Cases handled
@@ -135,16 +135,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_collision_with_tile_3`: Calculates coordinates from table values and checks if the tile at that position equals 3, returning zero if it does or -1 otherwise.
 - `calculate_collision_offset`: Computes a memory address by combining values from multiple tables, then checks if the byte at that address equals 3 and returns immediately if so.
 - `check_tile_collision`: Calculates a memory address using table lookups and bit shifts, then compares bytes at that location with values 2 and 3 to determine collision status.
-- `frag_move_rts_4`: Short code fragment that copies an address to d7, then returns.
 - `load_and_process_data`: Loads data from a table using index values, performs bit shifts on the loaded values, calculates an address by adding the shifted values to a base pointer, and then calls another routine with the calculated address.
 - `frag_tst_bne_ori_rts`: Short code fragment that tests the memory at a5, then branches if the last result was not zero, then tests the memory at an offset from a5, then branches if the last result was not zero, then tests the memory at an offset from a5, then branches if the last result was not zero, then merges 0 into d7, then returns.
 - `frag_ori_rts`: Short code fragment that merges an address into d7, then returns.
 - `update_sprite_data_4`: Updates sprite-related data based on input values and table lookups, performs boundary checks, and modifies sprite coordinates and status flags accordingly.
 - `update_sprite_position_2`: Updates sprite position coordinates based on input values and table lookups, then performs boundary checks before storing results.
 - `update_animation_state`: Updates animation frame counters and handles state transitions for sprite rendering.
-- `frag_lea_move_bra_2`: Short code fragment that loads the address of a fixed memory address into a4, then copies an address to an indexed entry from a4, then jumps to another point in the code.
 - `reverse_movement_direction`: Loads movement coordinates from tables, compares a flag value, and when the flag is zero, negates the movement value and toggles a bit in another table.
-- `frag_bsr_bra_3`: Short code fragment that calls another routine, then jumps to another point in the code.
 - `setup_game_parameters`: Writes fixed values to multiple memory locations including word-sized and long-sized data, and initializes various game state variables.
 - `initialize_object_data_2`: Writes multiple values to memory locations pointed to by global variable offsets, including a function pointer, byte values, and word values, then returns.
 - `initialize_object_data_1`: Writes multiple values to memory locations pointed to by global variable offsets, including a function pointer, byte values, and word values.

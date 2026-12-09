@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (911088 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 2 raw-word lines |
 | Functions named and described | pass, 111 of 111 named (0 author symbols), 111 of 111 described (31 by rule, 77 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2439 of 2439 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 2464 of 2464 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 2746 of 2746 instructions identical in start and length, 0 mismatches |
 
@@ -35,7 +35,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - mr. tengus adventure (1989)(pegasus)[h powerslaves]/Mr. Tengus Adventure (1989)(Pegasus)[h Powerslaves].adf: the boot block reads 512 bytes from disk offset 788480 to an address (found statically); recovered as a unit
 - runtime segment an address: 160 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 2279 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2304 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - mr. tengus adventure (1989)(pegasus)[h powerslaves]/Mr. Tengus Adventure (1989)(Pegasus)[h Powerslaves].adf: 1 logged loads cover 0 bytes of the image
 
 ## Cracktros (kept, not protection)

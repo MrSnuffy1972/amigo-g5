@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (705074 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 47 raw-word lines |
-| Functions named and described | pass, 188 of 188 named (0 author symbols), 188 of 188 described (28 by rule, 158 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3442 of 3442 (100.00%) |
+| Bytes classified (705784 top-level bytes in 19 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 47 raw-word lines |
+| Functions named and described | pass, 191 of 191 named (0 author symbols), 191 of 191 described (30 by rule, 159 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3944 of 3944 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 260672 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4726 of 4726 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4970 of 4970 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 47746 |
-| code | 15100 |
-| data | 642151 |
+| code | 15738 |
+| data | 642223 |
 | padding | 77 |
 
 ## Code units
@@ -27,23 +27,30 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | game.slave | 1 | 271 | 14 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4318 | 144 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4318 | 141 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 44 | 24 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 36 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 39 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 2 |
 | vaxine (raw code file, load address unknown) | 1 | 81 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 31 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 54 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 82 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
 
 ## Cases handled
 
 - Vaxine_v1.0_0747/Vaxine_v1.0_0747.hdf: hard-disk image (AmigaDOS OFS, 736 blocks): its filesystem parses and all 7 files in it are byte-identical to the extracted tree Vaxine_v1.0_0747_hdf, which is recovered file by file; no block outside the filesystem holds data
-- runtime segment an address: 3157 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 3659 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Vaxine_v1.0_0747/Vaxine_v1.0_0747.hdf: 30 executed PCs whose RAM was overwritten before any snapshot match its bytes 98320-98480: recovered as a unit run at an address
 - Vaxine_v1.0_0747/Vaxine_v1.0_0747_hdf/Vaxine/vaxine: 4 executed PCs whose RAM was overwritten before any snapshot match its bytes 260576-260672: recovered as a unit run at an address
 - 5 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 0 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - Vaxine_v1.0_0747/Vaxine_v1.0_0747_hdf/Vaxine/vaxine: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 immediate+displacement
+- RAMSCAN: 5 confirmed routine segment(s) from the run-end RAM image, 710 bytes, added as run-time units
 - 1 never-loaded region(s), 260672 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -194,14 +201,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `calculate_string_length_offset`: Calculates a value based on the difference between a global variable and a pointer, then checks the length of a null-terminated string to determine a final offset or return value.
 - `update_list_with_offset`: Decrements a value in a structure and, if the result is non-zero and certain conditions are met, calculates a new offset and inserts the structure into a linked list.
 - `update_linked_list_node_properties`: Updates a structure's size and weight-related fields, then performs a sorted insertion into a linked list based on a calculated distance or weight value.
-- `calculate_and_insert_node`: Calculates a new offset and a secondary value based on a division, then inserts the structure into a linked list or updates a global pointer.
 - `update_vector_coordinates_2`: Calculates a smoothed or error-corrected coordinate value and updates a structure or a linked list of pointers.
 - `update_vector_coordinates`: Calculates a new position or direction using a distance-based error correction or smoothing algorithm and updates a global or structure-based coordinate.
 - `modify_and_append_node`: Modifies a value in a structure based on a calculation and then attempts to append the structure to a linked list or update a global pointer.
 - `update_linked_structure_geometry`: Updates a structure's spatial or dimensional parameters and, if certain conditions or counters aremet, inserts the structure into a linked list.
 - `insert_structure_into_sorted_list`: Calculates a new position and scale-related value for a structure based on its spatial offset, then inserts the structure into a linked list sorted by a distance-based or offset-based key.
 - `update_structure_lifecycle`: Decrements a structure's lifetime counter and, if it reaches zero, clears its pointer.
-- `clear_structure_pointer`: Sets the first word of a structure to zero.
 - `instantiate_and_link_structure`: Decrements a counter in a memory structure and, if zero, initializes a new structure with a fixed set of parameters and a loop-based reset.
 - `update_structure_geometry_and_link`: Updates a structure's spatial or dimensional parameters and, if certain conditions or counters are met, inserts the structure into a linked list or table of pointers.
 - `update_linked_list_node_2`: Decrements a value in a structure and, if zero, updates a global variable or inserts a pointer into a linked list structure.
@@ -210,7 +215,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `traverse_linked_list`: Iterates through a linked list, calling another routine if a certain condition is met and executing a function pointer or routine found in the list structure.
 - `iterate_range_with_check`: Checks if a calculated range or value is non-negative, then iterates through a sequence, updating a global variable and checking for a termination condition.
 - `read_conditional_offset`: Checks the sign of a global variable to either return a value from an offset or iterate through a loop that updates a global variable.
-- `return_immediately_2`: This routine is empty and performs no operations before returning a value.
 - `iterate_if_positive`: Checks if a global variable is non-negative, then iterates through a sequence, updating a global variable and checking for a termination condition.
 - `iterate_range_with_offset`: Checks if a difference between a global variable and a value in a structure is non-negative, then iterates through a sequence, updating a global variable and checking for a termination condition.
 - `execute_complex_range_loop`: Performs a complex check involving division and overflow detection using values from a structure, then executes a loop that iterates through a sequence while updating a global variable.
@@ -265,3 +269,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### vaxine (raw code file, load address unknown)
 
 - `copy_memory_block`: Copies a block of words from a source address to a destination address in reverse order.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `configure_blitter_parameters`: Configures blitter parameters for multiple drawing operations, setting up various register values including source and destination addresses, sizes, and control words.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `update_blitter_registers`: Updates blitter register values for graphics operations, including control words, address calculations, and size parameters.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `initialize_blitter_params`: Sets up blitter parameters including control words, source and destination addresses, and size values for graphics operations.
+- `setup_blitter_operations`: Initializes blitter operations with specific parameters including setting up source and destination addresses, size values, and control registers for graphics rendering.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_swap_addq_rts`: Short code fragment that copies d0 to the memory at a0 (advancing a0), then swaps the halves of d1, then copies d1 to the memory at a0 (advancing a0), then adds 2 to d0, then copies d0 to the memory at a0 (advancing a0), then swaps the halves of d1, then copies d1 to the memory at a0 (advancing a0), then returns.

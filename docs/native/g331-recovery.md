@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (915392 top-level bytes in 33 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 285 of 285 named (0 author symbols), 285 of 285 described (35 by rule, 248 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2033 of 2033 (100.00%) |
+| Functions named and described | pass, 289 of 289 named (0 author symbols), 289 of 289 described (38 by rule, 249 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2211 of 2211 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 33947 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4395 of 4395 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4640 of 4640 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 497785 |
-| code | 21596 |
-| data | 106155 |
+| code | 21824 |
+| data | 105927 |
 | padding | 7744 |
 | unused | 282112 |
 
@@ -29,14 +29,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Seconds Out (1988)(TyneSoft)[a2].adf:.prg | 1 | 3021 | 184 |
 | Seconds Out (1988)(TyneSoft)[a2].adf:bootblock | 1 | 127 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1449 | 98 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1492 | 102 |
 | Seconds Out (1988)(TyneSoft)[a2].adf:WIN.PI1 (raw code file, load address unknown) | 1 | 0 | 0 |
 | Seconds Out (1988)(TyneSoft)[a2].adf:.tos (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
 - seconds out (1988)(tynesoft)[a2]/Seconds Out (1988)(TyneSoft)[a2].adf:crowd: high-entropy data file (7.60 bits/byte), classified as packed data
-- 21 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
+- 25 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - seconds out (1988)(tynesoft)[a2]/Seconds Out (1988)(TyneSoft)[a2].adf:WIN.PI1: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - seconds out (1988)(tynesoft)[a2]/Seconds Out (1988)(TyneSoft)[a2].adf:.tos: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
@@ -270,6 +271,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_on_sign_and_skip`: Tests a longword at a specific address and either branches to another routine or performs a branch to skip the next instruction.
 - `fill_and_clear_memory_blocks`: Clears a global word, then performs a loop to fill memory blocks with 65535, followed by conditional logic to fill blocks with 32768 or 0, and finally calls a subroutine.
 - `initialize_global_values`: Clears several global words and sets specific global words to constant values or values loaded from a table.
+- `frag_move_andi_lsl_lea_jmp`: Short code fragment that copies a fixed memory address to d0, then masks d0 with 31, then shifts d0 left by 2, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to d6, then copies an indexed entry from a0 to d5, then copies a fixed memory address to d4, then copies 7 to d0, then copies 4 to a fixed memory address, then jumps to another point in the code.
 - `decrement_and_jump_2`: Decrements a byte in a global variable and jumps to another address if the result is not negative, otherwise it returns.
 - `decrement_global_byte`: Writes 9 to a global byte, decrements another global byte, and then branches to an earlier instruction if the result is not negative, otherwise it jumps to another routine.
 - `decrement_and_jump_byte`: Stores 5 in a byte at a specific address, decrements a byte at another address, and then either branches to a previous instruction or jumps to another routine.
@@ -284,7 +286,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_global_word_2`: Clears a 16-bit global variable and returns.
 - `frag_tst_beq_subq_jmp`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then subtracts 1 from a fixed memory address, then jumps to another point in the code.
 - `frag_tst_bne_clr_move_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then clears a fixed memory address (3 times in a row), then copies 65535 to a fixed memory address, then returns.
+- `frag_move_lea_rts`: Short code fragment that copies a fixed memory address to d0, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to a fixed memory address, then copies 65535 to a fixed memory address (2 times in a row), then returns.
 - `manage_counters_and_jump`: Increments a global word and performs conditional checks to clear or modify other global words, then loads several values into d4, d5, d6, and d0 before jumping to another routine.
+- `process_indexed_table_entry`: Tests bit 3 of a global byte, conditionally calling an index-update routine.
+- `frag_move_lsr_and_andi_beq_eori_jmp`: Short code fragment that copies a fixed memory address to d6, then shifts d6 right by 1, then masks d6 with a fixed memory address, then masks d6 with 1, then branches if the last result was zero, then exclusive-ors 1 into a fixed memory address, then copies a fixed memory address to d6, then copies 67 to d5, then jumps to another point in the code.
 - `increment_and_jump`: Increments a global word by 1, sets another global word to 65535, and jumps to another routine.
 - `copy_memory_blocks_2`: Performs a nested loop to copy five 16-bit words from one memory location to another, incrementing the source and destination pointers by 36 bytes after each inner loop.
 - `frag_subq_bne_rts`: Short code fragment that subtracts 1 from d0, then branches if the last result was not zero, then returns.

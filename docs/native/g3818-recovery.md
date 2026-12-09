@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (929956 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 42 raw-word lines |
-| Functions named and described | pass, 367 of 367 named (0 author symbols), 367 of 367 described (188 by rule, 144 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2962 of 2965 (99.90%) |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 43 raw-word lines |
+| Functions named and described | pass, 367 of 367 named (0 author symbols), 367 of 367 described (187 by rule, 145 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3073 of 3076 (99.90%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6793 of 6793 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6816 of 6816 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 35961 |
-| code | 25856 |
-| data | 793889 |
+| code | 25936 |
+| data | 793809 |
 | padding | 10 |
 | unused | 74240 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Gnome Alone.adf:bootblock | 1 | 24 | 2 |
 | logged disk load from Gnome Alone.adf boot-block load | 1 | 882 | 38 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3996 | 260 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4019 | 260 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1889 | 65 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
@@ -39,7 +39,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Gnome Alone/Gnome Alone.adf: custom-format (non-DOS) disk, 1613 non-empty blocks: matched against track-loaded segments
 - 5 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - Gnome Alone/Gnome Alone.adf: the boot block reads 35840 bytes from disk offset 2048 to an address (found statically); recovered as a unit
-- runtime segment an address: 1761 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1872 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1199 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - 2 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 2 first-run image unit(s) in 1 version group(s); 0 unexecuted gap bytes taken from the RAM snapshot; 3 not decodable
 - Gnome Alone/Gnome Alone.adf: 1 logged loads cover 35840 bytes of the image
@@ -108,7 +108,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_ori_clr_rts`: Short code fragment that merges 124 into d3, then clears a fixed memory address, then returns.
 - `scroll_position_with_wraparound`: Initializes two word fields at offsets 4 and 6 of a structure pointed to by a0, then reads a global scroll position, subtracts 184, adds 32, and stores the result.
 - `frag_cmpi_bne_move_lea_moveq_tst_rts`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was not zero, then copies 8 to a fixed memory address, then loads the address of a fixed memory address into a0, then copies 1 to the memory at an offset from a0, then copies an address to the memory at an offset from a0, then loads 1 into d0, then tests d0, then returns.
-- `tiny_moveq_tst_rts`: Small routine of 3 instructions that loads 0 into d0, then tests d0, then returns.
 - `frag_cmpi_bne_move`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was not zero, then copies 2 to a fixed memory address.
 - `frag_lea_move_bra`: Short code fragment that loads the address of a fixed memory address into a0, then copies 1 to the memory at an offset from a0, then copies an address to the memory at an offset from a0, then copies 2 to the memory at an offset from a0 (2 times in a row), then copies 1000 to a fixed memory address, then jumps to another point in the code.
 - `frag_bsr_move_cmpi_beq_rts_lea_bra`: Short code fragment that calls another routine, then copies 24 to a fixed memory address, then compares a fixed memory address with 10, then branches if the last result was zero, then returns, then calls another routine, then loads the address of a fixed memory address into a0, then jumps to another point in the code.
@@ -272,6 +271,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_add_rts`: Short code fragment that copies the memory at an offset from a0 to d0, then adds a fixed memory address to d0, then copies d0 to the memory at an offset from a1, then copies an address to the memory at an offset from a1, then returns.
 - `select_entity_action_pointer`: Loads a fixed structure address into a0 and returns if byte at offset 56 is nonzero.
 - `initialize_scene_from_saved_state`: Returns if a global word at a fixed address is zero.
+- `validate_input_and_clamp_coordinates`: Returns immediately unless the input word in d0 is between 1 and 6 inclusive.
 - `frag_lea_bra_4`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
 - `frag_bsr_rts`: Short code fragment that calls another routine, then returns.
 - `blit_entity_sprites_via_copper`: Reads a global index, decrements by 1, multiplies by 130 to compute a source offset into a sprite data area pointed to by a0.

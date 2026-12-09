@@ -43,7 +43,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - castle master ii - the crypt (1991)(domark)[cr qtx]/Castle Master II - The Crypt (1991)(Domark)[cr QTX].adf:crypt.com: high-entropy data file (7.95 bits/byte), classified as packed data
 - runtime segment an address: 159 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k3r1s0): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - RAM snapshot an address: 24 executed PCs whose RAM was overwritten before any snapshot match its bytes 525232-525360: recovered as a unit run at an address
 - 52 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 96 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
@@ -109,7 +109,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `process_small_data_block`: A short routine of sixteen instructions that processes a small block of data, likely reading or writing a few bytes through a pointer register and performing arithmetic on values before returning.
+- `process_data_entry_point`: A 16-instruction routine entered from outside static flow, likely performing data processing or manipulation on values in registers.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

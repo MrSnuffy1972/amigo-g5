@@ -9,9 +9,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (923376 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 43 raw-word lines |
 | Functions named and described | pass, 424 of 424 named (0 author symbols), 424 of 424 described (181 by rule, 243 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3404 of 3404 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 3448 of 3448 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 24576 bytes, 160 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10625 of 10647 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10816 of 10838 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -34,8 +34,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - flying shark (1988)(firebird)/Flying Shark (1988)(Firebird).adf: custom-format (non-DOS) disk, 1570 non-empty blocks: matched against track-loaded segments
-- runtime segment an address: 247 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 3157 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 276 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 3172 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - flying shark (1988)(firebird)/Flying Shark (1988)(Firebird).adf: bytes 793600-818176 look like code no run loaded: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate+address
 - flying shark (1988)(firebird)/Flying Shark (1988)(Firebird).adf: 1 logged loads cover 24576 bytes of the image

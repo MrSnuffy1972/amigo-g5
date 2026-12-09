@@ -11,7 +11,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 236 of 236 named (8 author symbols), 236 of 236 described (103 by rule, 114 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 0 of 0 (0.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 2244210 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2919 of 2920 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4224 of 4225 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 

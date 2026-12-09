@@ -8,10 +8,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1802384 top-level bytes in 62 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 301 of 301 named (0 author symbols), 301 of 301 described (91 by rule, 200 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1513 of 1513 (100.00%) |
+| Functions named and described | pass, 289 of 289 named (0 author symbols), 289 of 289 described (84 by rule, 195 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3472 of 3472 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7486 of 7486 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7557 of 7557 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Type | 2 | 434 | 12 |
 | Disk-Validator | 1 | 386 | 1 |
-| Deathbots (1990)(Anco)[cr PDX](Disk 1 of 2).adf:deathbots | 3 | 5734 | 256 |
+| Deathbots (1990)(Anco)[cr PDX](Disk 1 of 2).adf:deathbots | 3 | 5734 | 244 |
 | Deathbots (1990)(Anco)[cr PDX](Disk 1 of 2).adf:PARADOX | 2 | 206 | 7 |
 | Deathbots (1990)(Anco)[cr PDX](Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
 | Deathbots (1990)(Anco)[cr PDX](Disk 2 of 2).adf:bootblock | 1 | 10 | 1 |
@@ -92,7 +92,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_addq_dbra_rts`: Short code fragment that copies 1 to the memory at a1, then adds 2 to a2, then adds 1 to a1, then loops back while counting down d1, then returns.
 - `iterate_objects_apply_velocity`: Loads a global linked-list head pointer and walks the list by following offset 4 of each node.
 - `update_single_object_displacement`: Loads a global object pointer and checks if the word at offset 36 equals 2.
-- `frag_clr_bsr_rts`: Short code fragment that clears a fixed memory address, then calls another routine, then returns.
 - `apply_object_velocity_displacement`: Calls a pre-step routine, then if the object at offset 8 of the structure in a0 is alive, adds the horizontal velocity from offset 14 to position offset 18 and the vertical velocity from offset 16 to position offset 20, calling collision-check routines between each step and aborting early if the object becomes inactive.
 - `check_tile_type_and_remove`: Computes a tile index from two 16-bit coordinates at offsets 18 and 20 of the structure in a0, then uses that index to look up pointers into three global arrays (a type table, a state array, and an action array).
 - `process_linked_list_object_movement`: Tests a global flag word and returns if nonzero; otherwise walks a linked list from a global pointer, checking each node's type field at offset 36 for values 5 or 1, calling collision-check subroutines with d0 equal to 0 for horizontal and vertical movement, adding velocity fields at offsets 14 and 16 to positions at offsets 18 and 20 respectively, then advancing to the next node via the pointer at offset 4.
@@ -113,9 +112,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_collision_handler_pair`: Uses word values at offset 36 of structures in a0 and a1 as indices into a two-level pointer table starting from a global address, then jumps to the resolved function pointer if it is nonzero.
 - `tiny_clr_rts`: Small routine of 2 instructions that clears (a3), then returns.
 - `decrement_timer_and_spawn_object`: Saves registers, clears a word pointed to by a3, decrements the word at offset 46 of the structure in a0 by 2.
-- `frag_move_bsr_movem_rts`: Short code fragment that copies 5 to d0, then calls another routine, then restores saved registers from the stack, then returns.
 - `decrement_timer_spawn_via_a1`: Saves registers, clears a word pointed to by a3, decrements the word at offset 46 of the structure in a1 by 2.
-- `frag_move_bsr_movem_rts_2`: Short code fragment that copies 5 to d0, then calls another routine, then restores saved registers from the stack, then returns.
 - `process_entity_collision_response`: Calls two subroutines to process the entity in a0, then computes a tile index from offset 10 by subtracting 70 and shifting right by 2, indexing into a table with stride 46.
 - `process_entity_collision_variant_b`: Identical logic to R1 but operates on the entity in a1 instead of a0, using a0 as scratch for tile lookups.
 - `frag_movem_movea_bsr_move_rts`: Short code fragment that saves registers on the stack, then copies a1 to a2, then calls another routine, then copies the memory at an offset from a1 to d0, then calls another routine, then restores saved registers from the stack, then returns.
@@ -148,11 +145,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compute_steering_from_position_delta`: Compares the x-position difference between two structures against a threshold of 24 to set a horizontal velocity word, does the same for y-positions to set a vertical velocity word, then multiplies them and increments a counter at offset 10 by three if negative, two if positive, or one if zero with no vertical component.
 - `frag_move_bsr_addi_cmpi_ble_clr_rts`: Short code fragment that copies 17 to d0, then calls another routine, then adds 320 to the memory at an offset from a5, then compares the memory at an offset from a5 with 1280, then branches if the comparison was less or equal, then copies 1280 to the memory at an offset from a5, then clears d0, then calls another routine, then returns.
 - `frag_tst_beq_subq_bra`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then tests the memory at an offset from a5, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a5, then jumps to another point in the code.
-- `process_pending_node_and_input`: Loads a pointer from a global at offset 4 into a3, computes a map index by subtracting 70 from the word at offset 10 of that node and shifting right by 2, then calls two sub-routines to unlink and free the pending node.
-- `handle_fire_button_press_event`: Checks if d0 equals 6 and calls a processing routine if so, then tests bit 7 of CIAA_PRA for the joystick fire button.
-- `handle_event_seven_with_cooldown`: Compares the word at address a0 with 7; if equal and a global timer is zero, it writes -1 to that address, decrements a global counter, sets the timer to 150, calls another routine, then calls two subroutines with values 47 and 0.
-- `frag_bsr_bra`: Short code fragment that calls another routine, then jumps to another point in the code.
-- `frag_clr_rts`: Short code fragment that clears a fixed memory address, then returns.
 - `spawn_bot_from_type_table`: If no bot is currently pending, looks up a type from a slot table, decrements its remaining count and marks it exhausted when zero, then copies position and velocity values scaled by the current bot's size from two lookup tables into a new 46-byte node allocated by a linked-list walk.
 - `find_free_slot_in_entity_table`: Loops downward through fourteen four-byte entries in a global table looking for one equal to 65535; when found, increments a global counter, stores the input identifier into the slot, copies a word from a data table indexed by that identifier, and if the slot index matches another global value, copies two more words from the data table into offsets 50 and 42 of the structure in a5.
 - `advance_entity_allocation_pointer`: Scans fourteen four-byte entries in a global table for one equal to 65535; if none is found, increments a global index wrapping it at 15 back to zero and rescans until a free slot is located.
@@ -162,7 +154,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `open_dos_library_init_interrupts`: Saves the current vector, installs new handlers, sets custom interrupt enable to 32767 then a stored mask, opens dos.library via exec.OpenLibrary, finds the current task via exec.FindTask, creates a file using a name from a3 and mode 1005, calls a sub-routine on success, then performs three more library operations.
 - `load_form_and_open_dos_file`: Tests byte at offset 9 of a3 against 49 to select between two data addresses, calls two subroutines with those addresses and global pointers, writes a value to the COP1LCH hardware register, loads a DOS library base into a6, calls offset -30 from that base (Open) with parameters from a3 and a command code of 1005, stores the result in a global variable, and if nonzero writes zero to COP1LCH before returning.
 - `dispatch_event_by_type_range`: Reads a global index and compares it with another global; if they differ, loads a byte from a data array at that index, skips the value 11, then searches a table of low-high-byte ranges and jumps to the handler address stored at offset 2 of the matching six-byte entry.
-- `frag_addq_tst_bne_rts`: Short code fragment that adds 6 to a2, then tests the memory at a2, then branches if the last result was not zero, then returns.
 - `check_and_set_limit`: checks if a global variable is zero and, if so, sets another global variable to sixty-five thousand five hundred and thirty-five.
 - `frag_move_rts`: Short code fragment that copies 1 to a fixed memory address, then returns.
 - `frag_move_sub_bsr_rts`: Short code fragment that copies a0 to d0, then subtracts a fixed memory address from d0, then calls another routine, then copies 4 to d0, then calls another routine, then returns.
@@ -183,9 +174,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `replace_tile_with_flagged_type`: Computes a map coordinate from two words in the structure pointed to by a3, reads a byte from a global map array at that position, tests bit 3 of the corresponding entry in a flag table, and if set, overwrites the map byte with the value 60.
 - `paint_tile_map_region_with_flag`: Checks if the word at offset 10 of the structure in a3 minus 70 shifted right by 2 equals 6.
 - `check_fragment_proximity_and_update`: Walks a linked list of fragments, testing whether each fragment's coordinates at offsets 18 and 20 fall within a window derived from the object in a3 (masked to 32-pixel boundaries, offset by 32, with a range of 96 pixels).
-- `frag_subi_bhi_cmpi_bne_blt_bsr_bra`: Short code fragment that subtracts 100 from the memory at an offset from a0, then branches if the comparison was higher (unsigned), then compares the memory at an offset from a0 with 5, then branches if the last result was not zero, then compares a fixed memory address with 6, then branches if the comparison was less, then calls another routine, then jumps to another point in the code.
-- `load_sprite_data_set_flag_branch`: Calls a setup subroutine, loads a table base into a2, reads a global index at address 350 multiplied by 28 to select an entry, fetches the word at offset 26 and calls a loading routine, then fetches the word at offset 6 and calls another subroutine.
-- `write_type_field_and_load_sprite_data`: Stores the value 4 at offset 36 of the structure in a0, loads a table address into a2, reads a word from offset 52 of a0, multiplies it by 28 to index into the table, writes two words from that table entry into offsets 10 and 11 of the structure, calls another routine with d0 set to one of those words, then tests the long at offset 4 of a0 and branches if nonzero.
 - `initialize_object_position_and_find_slot`: Aligns offsets 22 and 24 of the structure in a5 to 32-byte boundaries by adding 16 then masking with 65504, calls two setup routines, clears offsets 14 and 16, sets offset 10 to 126, then loops 10 times calling two subroutines.
 - `frag_move_bra_2`: Short code fragment that copies the memory at an offset from a0 to d0, then jumps to another point in the code.
 - `load_chunk_and_set_offsets`: Reads a 16-bit value at offset 40 of the structure in a0, loads a global pointer into a0 and calls a chunk-loading subroutine, then stores the value into two global variables.

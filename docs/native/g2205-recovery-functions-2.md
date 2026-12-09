@@ -1,0 +1,418 @@
+# Game 2205 (it came from the desert (1989)(mirrorsoft)(disk 1 of 3)[a]): code recovery summary
+
+## Functions (part 2 of 2)
+
+### It Came from the Desert (1989)(MirrorSoft)(Disk 1 of 3)[a].adf:dshell
+(continued)
+
+- `retrieve_structure_pointers`: Saves registers a2 and a3 to the stack, loads a pointer from offset 8 of a5 into a2 and a pointer from offset 12 of a5 into a3, and then sets d0 to either a2 or a3 depending on whether they are zero, before restoring the registers and returning.
+- `validate_multiple_pointers`: Tests bit 0 of a byte at offset 11 of a structure pointed to by a0 (derived from a2) and a0 (derived from a3), then calls a routine to validate both pointers before potentially setting d0 to 1.
+- `frag_bra_13`: Short code fragment that jumps to another point in the code.
+- `validate_pointer_and_branch`: Pushes two long words onto the stack, calls a routine, and if the return value in d0 is not zero, sets d0 to 1 and branches to another routine.
+- `frag_bra_14`: Short code fragment that jumps to another point in the code.
+- `check_bit_and_validate`: Tests bit 0 of a byte at offset 11 of a structure in a0, and if set, pushes two pointers onto the stack, calls a routine, and if d0 is not zero, performs memory moves and branches.
+- `frag_bra_15`: Short code fragment that jumps to another point in the code.
+- `load_and_branch_pointer`: Loads a pointer from offset 44 of the structure in a2 into a2, moves it to d0, and branches to another routine if d0 is zero; otherwise, it pushes a3 and a2 onto the stack, calls another routine, and then branches based on the value of d0.
+- `frag_movea_bra_2`: Short code fragment that copies the memory at a2 to a2, then jumps to another point in the code.
+- `frag_moveq_bra_5`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
+- `initialize_and_check_pointer`: Sets up a stack frame, saves registers, loads three values from the structure in a5, and if the value from offset 16 of the structure in a5 is not zero, branches to another routine; otherwise it returns.
+- `calculate_and_copy_byte`: Calculates differences between signed values from a structure in a2, calls two different routines using a4, performs a signed division, and stores a byte from a table into a location on the stack.
+- `frag_moveq_bra_6`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
+- `evaluate_function_result`: Calls another routine and returns a boolean value based on whether the returned result matches specific constant values.
+- `process_indexed_table_2`: Iterates through a table of eight entries, executing a routine with calculated arguments for each non-zero entry and then clearing the entry.
+- `expand_string_commands`: Unpacks a source string into a destination buffer, processing control characters that trigger the insertion of a specified number of bytes from a pointer-based table or a source string.
+- `return_from_subroutine_19`: This routine performs a single return instruction to exit the current function.
+- `execute_chained_pointers`: calls three different functions sequentially using pointers retrieved from a table offset by a base address.
+- `compare_string_case_insensitive`: compares two strings for equality by normalizing characters to a common case.
+- `clear_global_fields`: sets several fields within a global structure to zero.
+- `clear_and_execute_callbacks`: Clears several fields in a global structure and executes two different callback routines if their respective pointers are non-zero.
+- `get_pointer_value`: returns the value stored at the address pointed to by the input parameter.
+- `process_string_command`: Parses a string up to a colon, executes several indirect function calls, and performs conditional logic based on the results of those calls and a global variable.
+- `find_string_in_table`: Iterates through a table of strings, performing case-insensitive comparisons until a match is found or the table ends.
+- `execute_conditional_callback_4`: Checks a global flag and, if set, calls another routine before executing an indirect function pointer retrieved from a table.
+- `execute_conditional_callback_2`: Checks if a parameter matches a value in a structure and, if not, executes a routine through a pointer found in a table.
+- `load_resource_pointers`: calls a function twice to load data into two different global memory locations using specific identifiers.
+- `call_resource_functions`: calls a function twice using pointers stored in a global structure and specific identifiers.
+- `copy_memory_block_2`: copies a specified number of bytes from a source table to a destination buffer and updates the source pointer.
+- `initialize_table_values`: sets several short integer values within a global structure, including calculated offsets.
+- `increment_and_update_table`: increments a value in a global structure if it is below a threshold and recalculates several dependent fields.
+- `shift_and_store_bits`: The routine extracts bytes from a source pointer and shifts them into a 32-bit integer stored in a global variable.
+- `return_immediately_16`: The routine performs an immediate return.
+- `process_input_buffer_and_update_string`: This routine reads input data into a buffer and performs a series of comparisons and conditional shifts to update a character string.
+- `execute_callback_and_clear`: The routine checks if a global pointer is non-zero, calls the function pointed to using two arguments, and then sets the global pointer to zero.
+- `copy_string_to_buffer`: The routine copies bytes from a source pointer to a destination pointer until a zero byte is encountered, including the terminator.
+- `compute_string_length`: The routine receives a pointer to a zero-terminated byte string, walks forward byte by byte until it finds the terminating zero byte, and returns the number of bytes from the start pointer up to but not including the terminator.
+- `parse_signed_integer_3`: Converts an ASCII string into a signed integer by skipping whitespace and processing numeric digits.
+- `parse_signed_integer_2`: Converts an ASCII string into a signed integer by checking for a sign character and iterating through numeric digits.
+- `parse_signed_integer`: Converts a pointer to an ASCII string into a signed integer by handling a potential plus sign and calculating the numeric value.
+- `parse_ascii_integer`: Converts a null-terminated string of ASCII digits into a signed integer.
+- `empty_routine`: The routine contains four instructions and performs no observable work; it ends immediately.
+- `fill_buffer_with_count`: The routine iterates a specified number of times, writing the current loop counter value as a byte to a destination buffer and incrementing the pointer.
+- `convert_to_uppercase`: The routine checks if an input byte represents a lowercase ASCII letter; if so, it subtracts a constant to convert it to uppercase, otherwise it returns the byte unchanged.
+- `convert_to_lowercase`: The routine checks if an input byte represents an uppercase ASCII letter; if so, it adds a constant to convert it to lowercase, otherwise it returns the byte unchanged.
+- `compare_two_byte_strings`: The routine compares two byte strings byte by byte.
+- `initialize_memory_buffer`: Clears a block of memory using a loop and stores values from a global variable into a structure.
+- `allocate_dos_memory_buffer`: Opens the dos.library by calling through a library dispatch vector, stores the resulting base pointer into a global variable at offset 3af8, and if that call fails loads a size constant of an address into d7 and calls another allocation routine.
+- `return_immediately_8`: The routine performs no operations and returns to its caller immediately.
+- `allocate_and_setup_buffer`: Allocates a memory block, writes a four-byte signature to it, and performs conditional initialization of various structure members based on the allocation result.
+- `parse_command_string`: Parses a string into individual tokens by handling whitespace and quoted substrings.
+- `parse_command_string_3`: Parses a string into individual tokens by handling whitespace and quoted substrings.
+- `tiny_move_3`: Small routine of 1 instruction that copies d0 to d0.
+- `copy_string_with_limit_12`: Calculates the length of a source string and copies it to a destination buffer until a null terminator is reached or a maximum length is exceeded.
+- `copy_string_with_limit_5`: Copies bytes from a source pointer to a destination pointer, stopping at a null terminator or when a counter reaches negative one, and ensures a null terminator is written at the destination.
+- `copy_string_pad_zeros_4`: Copies bytes from a source to a destination until a null terminator is found or a count is reached, then fills any remaining bytes in the count with zeros.
+- `multiply_32_bit_values`: Computes the product of two 32-bit values using their 16-bit halves and returns the result as a 64-bit value.
+- `process_window_data_2`: Traverses multiple nested pointer structures and executes indirect functions to retrieve and store specific values into a data structure.
+- `store_parameter_to_memory`: The routine stores a value from a register into a memory location calculated from a global offset.
+- `store_parameter_and_call`: Stores a parameter into a memory location and calls another routine before clearing that same memory location.
+- `increment_and_store_byte_2`: Increments a global integer and stores a byte at the location pointed to by the previous value of that integer.
+- `format_signed_string_3`: An eight-instruction routine that calls two different routines to convert numeric values into signed string representations.
+- `parse_printf_format_specifier`: Processes a format string to extract and convert various data types including integers, floating-point numbers, characters, and strings.
+- `compute_signed_division_remainder_2`: Determines the sign of two inputs, performs a 32-bit division, and applies the sign to the quotient before concatenating it with the divisor to return both the quotient and remainder.
+- `perform_signed_division_3`: Performs a 32-bit division and applies the sign of the dividend to the resulting quotient.
+- `call_and_concatenate_result`: Calls another routine and returns a 64-bit value by concatenating the original contents of a data register with the new value returned in that same register.
+- `execute_recursive_division_2`: Calls a routine that performs a 32-bit integer division and then immediately calls itself.
+- `perform_32bit_division_5`: Calculates the quotient and remainder of a 32-bit integer division and returns the result in a concatenated 64-bit value.
+- `execute_conditional_callback_5`: Checks if a value at a specific offset within a structure is non-zero and, if so, executes the function pointed to by that value.
+- `execute_indirect_callbacks`: Iterates through a loop to call a routine multiple times and executes several indirect function pointers stored at various offsets within a structure.
+- `dispatch_conditional_callback_pairs`: Checks a global flag at offset 15110; if zero it tests whether a pointer at offset 15122 is nonzero, then calls an indirect function with two arguments derived from offsets 15120 and 15122, followed by a second call using values from offsets 15118 and 15114.
+- `nop_padding_sequence_6`: This routine is empty and consists of three instructions that perform no operation.
+- `close_file_handle`: The routine checks if a provided index is valid within a range and if the corresponding entry in a table is non-zero, then optionally calls another routine and clears the entry in the table.
+- `call_library_vector_18`: Library stub: loads a library base from a global variable and calls the library function at offset minus 18 of that base, returning its result to the caller.
+- `call_library_vector_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 6 of that base, returning its result to the caller.
+- `call_library_vector_12`: Library stub: loads a library base from a global variable and calls the library function at offset minus 12 of that base, returning its result to the caller.
+- `call_dos_close_4`: Calls a function through a pointer located within a structure.
+- `execute_indirect_function_47`: The routine retrieves a function pointer from a nested table structure and executes it.
+- `execute_indirect_function_36`: Retrieves a function pointer from a nested table structure and executes it.
+- `call_date_stamp`: Wrapper that calls the dos library function DateStamp and returns its result to the caller.
+- `call_delay`: Wrapper that calls the dos library function Delay and returns its result to the caller.
+- `call_info`: Wrapper that calls the dos library function Info and returns its result to the caller.
+- `execute_indirect_function_pointer_10`: Retrieves a function pointer from a nested offset within a table and executes it.
+- `call_dos_lock`: Performs an indirect call to a DOS library function using an offset from a pointer stored in a table.
+- `execute_indirect_function_pointer_11`: Retrieves a function pointer from a nested table structure and executes it.
+- `execute_indirect_function_37`: Retrieves a function pointer from a table located at an offset from a base address and executes it.
+- `execute_indirect_function_pointer_12`: Retrieves a pointer from a table located at an offset from a base address and executes the function at that location.
+- `call_seek`: Wrapper that calls the dos library function Seek and returns its result to the caller.
+- `execute_indirect_function_pointer_13`: Fetches a pointer from a table located at an offset from a base address and executes the function found at a secondary offset within that retrieved pointer's structure.
+- `execute_indirect_pointer_2`: The routine retrieves a function pointer from a table located via an offset from a global structure and executes it.
+- `execute_indirect_function_pointer_14`: Retrieves a function pointer from a table located via an offset from a global structure and executes it.
+- `call_library_vector_168`: Library stub: loads a library base from a global variable and calls the library function at offset minus 168 of that base, returning its result to the caller.
+- `call_library_offset`: Performs an indirect call to a library function using a specific offset from a base address.
+- `call_library_vector_450`: Library stub: loads a library base from a global variable and calls the library function at offset minus 450 of that base, returning its result to the caller.
+- `call_library_offset_2`: The routine performs an indirect call to a library function using a large negative offset from a base address.
+- `call_library_offset_large`: Performs an indirect call to a library function using a large negative offset from a base address.
+- `initialize_data_structure_3`: The routine calls a library function to obtain a pointer, then populates several fields within that structure using provided parameters and other values before calling another routine.
+- `initialize_data_structure_2`: Sets specific bytes and words to fixed values within a structure and performs two library calls.
+- `call_library_vector_354`: Library stub: loads a library base from a global variable and calls the library function at offset minus 354 of that base, returning its result to the caller.
+- `call_library_vector_330`: Library stub: loads a library base from a global variable and calls the library function at offset minus 330 of that base, returning its result to the caller.
+- `create_display_entry`: It calls another routine passing the input parameter and a fixed constant value of 48.
+- `destroy_display_entry`: It calls another routine passing the input pointer as an argument.
+- `populate_structure_from_params`: Calls a library function and, if successful, stores parameters into specific offsets of the returned pointer.
+- `initialize_structure_fields`: If a provided pointer is non-zero, it sets specific offsets within that structure to certain byte and word values before calling another routine using a pointer from a table.
+- `execute_indirect_call_4`: Fetches a function pointer from a table using an offset from a base address and executes it.
+- `call_library_function_6`: Performs an indirect call to a function located at an offset within a table entry.
+- `call_library_vector_456`: Library stub: loads a library base from a global variable and calls the library function at offset minus 456 of that base, returning its result to the caller.
+- `execute_indirect_call_5`: Performs an indirect call to a function located at a specific offset within a table entry.
+- `execute_indirect_function_pointer_15`: Fetches a pointer from a table located at an offset from a base address and executes the function at that location.
+- `execute_indirect_function_pointer_16`: Retrieves a pointer from a nested offset within a structure and executes the function located at that address.
+- `execute_indirect_call_6`: Fetches a function pointer from a nested offset within a structure pointed to by a global table and executes it.
+- `execute_indirect_function_38`: Fetches a function pointer from a nested offset within a structure pointed to by a global table and executes it.
+- `call_library_vector_336`: Library stub: loads a library base from a global variable and calls the library function at offset minus 336 of that base, returning its result to the caller.
+- `execute_indirect_function_pointer_17`: Retrieves a function pointer from a nested offset within a structure and executes it.
+- `setup_pointer_chain`: Stores the address of its pointer argument into the memory location pointed to by the argument, adds four to that stored value, clears the next word in the pointed-to block, and stores the original pointer value into the following word.
+- `call_library_vector_444`: Library stub: loads a library base from a global variable and calls the library function at offset minus 444 of that base, returning its result to the caller.
+- `execute_indirect_call_7`: Retrieves a function pointer from a nested structure within a table and executes it.
+- `execute_indirect_function_39`: Fetches a function pointer from a nested structure within a table and executes it.
+- `call_library_vector_498`: Library stub: loads a library base from a global variable and calls the library function at offset minus 498 of that base, returning its result to the caller.
+- `call_library_vector_174`: Library stub: loads a library base from a global variable and calls the library function at offset minus 174 of that base, returning its result to the caller.
+- `call_library_vector_360`: Library stub: loads a library base from a global variable and calls the library function at offset minus 360 of that base, returning its result to the caller.
+- `execute_indirect_function_pointer_18`: Retrieves a pointer from a table located at an offset from a base address and executes the function at that location.
+- `execute_indirect_function_pointer_19`: Retrieves a pointer from a nested structure within a table and executes the function located at that address.
+- `call_library_vector_258`: Library stub: loads a library base from a global variable and calls the library function at offset minus 258 of that base, returning its result to the caller.
+- `call_library_vector_264`: Library stub: loads a library base from a global variable and calls the library function at offset minus 264 of that base, returning its result to the caller.
+- `call_library_vector_252`: Library stub: loads a library base from a global variable and calls the library function at offset minus 252 of that base, returning its result to the caller.
+- `call_library_vector_300`: Library stub: loads a library base from a global variable and calls the library function at offset minus 300 of that base, returning its result to the caller.
+- `call_library_vector_366`: Library stub: loads a library base from a global variable and calls the library function at offset minus 366 of that base, returning its result to the caller.
+- `execute_indirect_function_pointer_20`: Fetches a pointer from a nested structure within a data block and executes the function located at that address.
+- `call_indirect_function_6`: Executes a subroutine by calling a pointer located at a specific offset within a table.
+- `call_indirect_function_7`: Calls a function through a pointer found by indexing into a table with a constant offset.
+- `call_library_vector_462`: Library stub: loads a library base from a global variable and calls the library function at offset minus 462 of that base, returning its result to the caller.
+- `call_library_vector_246`: Library stub: loads a library base from a global variable and calls the library function at offset minus 246 of that base, returning its result to the caller.
+- `call_library_vector_576`: Library stub: loads a library base from a global variable and calls the library function at offset minus 576 of that base, returning its result to the caller.
+- `call_library_vector_564`: Library stub: loads a library base from a global variable and calls the library function at offset minus 564 of that base, returning its result to the caller.
+- `call_library_vector_540`: Library stub: loads a library base from a global variable and calls the library function at offset minus 540 of that base, returning its result to the caller.
+- `call_library_vector_570`: Library stub: loads a library base from a global variable and calls the library function at offset minus 570 of that base, returning its result to the caller.
+- `call_library_vector_282`: Library stub: loads a library base from a global variable and calls the library function at offset minus 282 of that base, returning its result to the caller.
+- `call_library_vector_390`: Library stub: loads a library base from a global variable and calls the library function at offset minus 390 of that base, returning its result to the caller.
+- `call_indirect_function_8`: Retrieves a function address from a table and jumps to it.
+- `call_library_vector_468`: Library stub: loads a library base from a global variable and calls the library function at offset minus 468 of that base, returning its result to the caller.
+- `call_indirect_function_9`: Uses a pointer from a table to perform an indirect function call.
+- `call_library_vector_204`: Library stub: loads a library base from a global variable and calls the library function at offset minus 204 of that base, returning its result to the caller.
+- `call_library_vector_222`: Library stub: loads a library base from a global variable and calls the library function at offset minus 222 of that base, returning its result to the caller.
+- `call_indirect_function_10`: Performs an indirect jump to a routine located via a table offset.
+- `call_library_vector_240`: Library stub: loads a library base from a global variable and calls the library function at offset minus 240 of that base, returning its result to the caller.
+- `call_indirect_function_11`: Calls a subroutine using a pointer stored at a specific offset in a table.
+- `call_indirect_function_12`: Executes a function by following a pointer retrieved from a table.
+- `call_indirect_function_13`: Performs an indirect call to a routine using a table-based pointer.
+- `call_library_vector_342`: Library stub: loads a library base from a global variable and calls the library function at offset minus 342 of that base, returning its result to the caller.
+- `call_indirect_function_14`: Calls a function through an indirect pointer found at a table offset.
+- `call_library_vector_66`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
+- `call_library_vector_60`: Library stub: loads a library base from a global variable and calls the library function at offset minus 60 of that base, returning its result to the caller.
+- `call_library_vector_54`: Library stub: loads a library base from a global variable and calls the library function at offset minus 54 of that base, returning its result to the caller.
+- `call_library_vector_228`: Library stub: loads a library base from a global variable and calls the library function at offset minus 228 of that base, returning its result to the caller.
+- `call_library_vector_402`: Library stub: loads a library base from a global variable and calls the library function at offset minus 402 of that base, returning its result to the caller.
+- `call_library_vector_270`: Library stub: loads a library base from a global variable and calls the library function at offset minus 270 of that base, returning its result to the caller.
+- `call_indirect_via_offset_3`: Fetches a function pointer from a table located at an offset from a base address and executes it.
+- `call_indirect_function_15`: Executes a function by dereferencing a pointer located at a specific offset from a base address.
+- `call_indirect_function_16`: Calls a subroutine through a pointer found within a data structure.
+- `call_indirect_function_17`: Uses a calculated address to jump to another routine.
+- `call_library_vector_30`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `dispatch_indirect_callback`: Executes an indirect function call based on a value retrieved from a structure and a table lookup.
+- `dispatch_indirect_callback_2`: Performs an indirect function call by combining a value from a structure with a table-based offset.
+- `dispatch_indirect_callback_3`: Uses a value from a structure to index into a table and executes the resulting function pointer.
+- `dispatch_conditional_callback_chain`: Checks a global variable against a constant, executes a conditional callback based on the result, and subsequently executes two indirect function calls using the returned value.
+- `tiny_addq_eori`: Small routine of 2 instructions that adds 7 to d3, then exclusive-ors 0 into d0.
+
+### 10
+
+- `return_constant`: Returns the constant an address in d0 to the caller without any other effect.
+
+### 7
+
+- `tiny_moveq_rts_3`: Small routine of 2 instructions that loads 0 into d0, then returns.
+
+### diskfont.library
+
+- `library_set_font_handle`: As library code, it calls a function via a table entry and, if successful, stores a value into a structure and calls another function.
+- `check_and_set_font_handle`: This library code calls a routine via a table entry using the library base.
+- `initialize_font_structure`: Library code that attempts to open two libraries via a pointer and, if successful, initializes a structure by setting a pointer to itself, incrementing it, and clearing a field.
+- `library_manage_resources`: As library code, it iterates through a linked list to perform memory operations and updates status flags based on specific criteria.
+- `manage_library_initialization`: This library code checks specific status flags; if they meet certain criteria, it performs memory operations and updates a linked list, otherwise it sets a high bit in a status byte.
+- `set_high_bit`: Library code that sets the most significant bit of a byte at a fixed offset from a provided pointer.
+- `return_immediately_9`: This library routine is empty and performs no operations before returning to the caller.
+- `clear_flag_and_increment_counter`: Library code that clears the most significant bit of a byte at a fixed offset and increments a short integer at another fixed offset.
+- `decrement_and_call_library_routine`: This library code decrements a value in a structure and, if the new value is non-zero and a specific bit is set, calls a routine via a table entry.
+- `return_zero_2`: A library routine that returns zero.
+- `compute_font_offset`: Calculates a signed offset value based on the difference between two 16-bit values and a bitwise comparison of two byte arrays.
+- `process_font_character_table`: Iterates through a table of font character structures to find the entry with the highest metric value.
+- `call_open_font`: Library stub: loads its arguments and the graphics library base, calls OpenFont and returns its result to the caller.
+- `call_close_font`: Library stub: loads its arguments and the graphics library base, calls CloseFont and returns its result to the caller.
+- `call_add_font`: Library stub: loads its arguments and the graphics library base, calls AddFont and returns its result to the caller.
+- `call_open_2`: Library stub: loads its arguments and the dos library base, calls Open and returns its result to the caller.
+- `call_close_2`: Library stub: loads its arguments and the dos library base, calls Close and returns its result to the caller.
+- `call_read_2`: Library stub: loads its arguments and the dos library base, calls Read and returns its result to the caller.
+- `call_lock_2`: Library stub: loads its arguments and the dos library base, calls Lock and returns its result to the caller.
+- `call_un_lock_2`: Library stub: loads its arguments and the dos library base, calls UnLock and returns its result to the caller.
+- `call_examine`: Library stub: loads its arguments and the dos library base, calls Examine and returns its result to the caller.
+- `call_ex_next`: Library stub: loads its arguments and the dos library base, calls ExNext and returns its result to the caller.
+- `call_current_dir_2`: Library stub: loads its arguments and the dos library base, calls CurrentDir and returns its result to the caller.
+- `call_load_seg`: Library stub: loads its arguments and the dos library base, calls LoadSeg and returns its result to the caller.
+- `call_un_load_seg`: Library stub: loads its arguments and the dos library base, calls UnLoadSeg and returns its result to the caller.
+- `call_forbid`: Library stub: loads its arguments and the exec library base, calls Forbid and returns its result to the caller.
+- `call_permit`: Library stub: loads its arguments and the exec library base, calls Permit and returns its result to the caller.
+- `call_alloc_mem`: Library stub: loads its arguments and the exec library base, calls AllocMem and returns its result to the caller.
+- `call_free_mem`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
+- `call_add_tail`: Library stub: loads its arguments and the exec library base, calls AddTail and returns its result to the caller.
+- `copy_null_terminated_string`: Library code that copies bytes from a source pointer to a destination pointer until a null terminator is encountered.
+- `find_string_end`: This library routine iterates through a null-terminated string until it reaches the null terminator.
+- `copy_string_stub`: This library routine acts as a wrapper that calls another routine to copy a null-terminated string from a source to a destination pointer.
+- `calculate_string_length`: Iterates through a null-terminated string to count the number of characters before the terminator.
+- `compare_strings_lexicographically`: This library routine compares two null-terminated strings and returns a status value based on their lexicographical order.
+- `compare_bytes_and_return_status`: Compares a byte at a specific offset to a byte pointed to by another register and returns either all ones or one based on the comparison result.
+- `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
+- `search_character`: This library routine scans a null-terminated string for a specific character.
+- `find_first_char`: This library routine searches for the first occurrence of a specific character within a null-terminated string and returns a pointer to it.
+- `return_zero_3`: This library routine returns zero.
+- `find_char_backward`: This library routine calculates the length of a string and then scans it backwards from the end to locate the first occurrence of a specified character.
+- `validate_font_handle`: This library routine checks the validity of a font handle by attempting two specific operations.
+- `populate_font_glyph_list`: Iterates through a linked list of data blocks to extract character glyph information and metadata into a destination buffer.
+- `unpack_font_data_stream`: Iterates through a linked list of data blocks to copy character glyph information into a destination buffer.
+- `copy_font_data_block`: Copies a sequence of bytes from a source memory location to a destination buffer.
+- `parse_font_glyph_table`: Iterates through a loaded font data buffer to identify character glyphs by checking specific header markers.
+- `extract_font_glyph_data`: Iterates through a data stream to identify specific font header markers and extracts structured character information into a destination table.
+- `parse_font_metadata_block`: Iterates through a data stream to identify specific font header markers and extracts structured character information into a destination table.
+- `read_and_buffer_font_data`: Reads data from a disk source into a destination buffer while managing a remaining byte count.
+- `get_absolute_value`: This library routine unlocks a file, retrieves the current directory, frees memory, and returns the absolute value of a signed integer.
+- `return_zero_constant`: The routine immediately returns a zero value without performing any other operations or accessing memory.
+- `call_unknown_handler`: This library routine invokes another unnamed function and returns.
+- `call_external_handler`: The routine calls another unnamed routine and returns.
+
+### It Came from the Desert (1989)(MirrorSoft)(Disk 1 of 3)[a].adf:bootblock
+
+- `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `or_byte_via_pointer`: Performs a bitwise OR operation on a byte at a location calculated from a base address and a register.
+- `or_byte_via_complex_pointer`: Performs a bitwise OR operation on a byte at a location calculated using a combination of multiple registers.
+- `modify_byte_via_offset_15`: Performs a bitwise OR operation on a single byte at a calculated memory location.
+- `modify_byte_via_complex_offset_6`: Performs a bitwise OR operation on a single byte at a memory location calculated using a combination of registers.
+- `modify_memory_via_offset_calculation`: Calculates a destination address using a base register and a value derived from the high and low words of a data register, then performs a bitwise OR operation on the byte at that location.
+- `modify_memory_via_calculated_pointer_7`: Calculates a destination address using a base register and a value derived from multiple registers, then performs a bitwise OR operation on the byte at that location.
+- `modify_memory_via_calculated_pointer_8`: Calculates a destination address using an offset and a value derived from registers, then performs a bitwise OR operation on the byte at that location with a specific bitmask.
+- `modify_memory_byte`: Calculates a memory address using a base pointer, an index, and a scale factor, then performs a bitwise OR operation to set specific bits in the byte at that location.
+- `modify_memory_via_offset_2`: Calculates a destination address using a base pointer, a register, and a multiplier, then performs a bitwise OR operation on the byte at that location.
+- `modify_table_entry_via_index`: Calculates a memory address using a base pointer and an indexed offset derived from two values, then performs a bitwise OR operation on the byte at that location.
+- `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_4`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_5`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_6`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_7`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_8`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_9`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_10`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_11`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `apply_bitmask_to_memory_location`: Calculates a memory address using a base pointer, a multiplier, and an offset, then performs a bitwise OR operation on the byte at that location.
+- `modify_memory_via_calculated_pointer`: Calculates a destination address using a base register and an offset derived from the product of two values, then performs a bitwise OR operation on the byte at that location.
+- `modify_memory_via_offset`: Calculates a memory address using a base pointer, an index, and a constant offset, then performs a bitwise OR operation on the byte at that location.
+- `modify_memory_byte_via_offset`: Calculates a memory address using a base pointer, a register value, and a constant offset, then performs a bitwise OR operation on the byte at that location.
+- `modify_memory_byte_via_index`: Calculates a memory address using a base pointer, an index, and an offset, then performs a bitwise OR operation on the byte at that location.
+- `modify_memory_via_calculated_pointer_2`: Calculates a destination address using an offset and a value derived from registers, then performs a bitwise OR operation on the byte at that location.
+- `modify_memory_via_calculated_pointer_3`: Calculates a target memory address using an offset and a value derived from registers, then performs a bitwise OR operation on the byte at that location.
+- `modify_memory_byte_via_offset_2`: Calculates an address using a base pointer, a register, and a multiplier, then performs a bitwise OR operation on the byte at that location.
+- `modify_byte_via_offset`: Performs a bitwise OR operation on a byte at a calculated memory location using a base address and an index.
+- `modify_byte_via_complex_index_23`: Calculates an address using a combination of a base register and a value derived from two other registers, then performs a bitwise OR on the byte at that location.
+- `modify_byte_via_indexed_offset`: Calculates a destination address by applying an index multiplied by eight to a base pointer and performs a bitwise OR operation on the byte at that location.
+- `update_byte_with_mask`: Applies a bitwise OR mask to a byte located at an offset from a pointer.
+- `modify_byte_complex_index`: Calculates a memory address using a combination of two registers and an offset to perform a bitwise OR on a byte.
+- `jump_vector_entry_12`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_13`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `apply_bit_mask`: Uses a derived index and a base pointer to perform a bitwise OR on a single byte.
+- `set_byte_bits`: Stores a bitwise ORed value into a byte at a memory address determined by a register and an index.
+- `modify_byte_indexed`: Performs a bitwise OR on a byte at a location calculated from a base address and a multi-register index.
+- `modify_byte_via_complex_index_24`: Updates a byte by applying a bitwise OR operation to an address calculated from several registers.
+- `modify_byte_via_simple_index_20`: Calculates a memory address using a base register and an offset, then applies a bitwise OR to the byte at that address.
+- `jump_vector_entry_14`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `update_memory_byte`: Calculates a target address through bitwise manipulation of registers and updates the byte there with a bitwise OR.
+- `or_byte_at_offset`: Modifies a byte at a specific offset from a base address by applying a bitwise OR operation.
+- `modify_byte_via_calculation`: Calculates a pointer using a base address and a complex index to perform a bitwise OR on a byte.
+- `modify_byte_via_complex_index_25`: Uses a derived index from multiple registers to locate a byte and performs a bitwise OR operation on it.
+- `apply_mask_to_byte`: Updates a byte at a calculated memory offset by performing a bitwise OR with a constant.
+- `modify_byte_via_complex_index`: Performs a bitwise OR operation on a byte at a memory location calculated using a combination of a base pointer and a complex index derived from multiple registers.
+- `modify_byte_via_complex_index_26`: Applies a bitwise OR to a byte at an address computed through a multi-register index calculation.
+- `modify_byte_via_complex_index_27`: Calculates a target address using a base register and a value derived from other registers, then modifies the byte at that address with a bitwise OR.
+- `jump_vector_entry_15`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_16`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_17`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `modify_byte_via_complex_index_2`: Updates a byte by applying a bitwise OR with a constant to a memory address determined by an offset and a multi-register index calculation.
+- `modify_byte_via_simple_index`: Applies a bitwise OR to a byte at a memory location calculated by adding a scaled index to a base pointer.
+- `jump_vector_entry_18`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_19`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_20`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_21`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `modify_byte_via_simple_index_2`: Stores a bitwise ORed value into a memory address derived from a base pointer and a scaled integer index.
+- `modify_byte_via_complex_index_3`: Calculates a target address using a base pointer and a bitwise-manipulated index to perform a bitwise OR on a single byte.
+- `jump_vector_entry_22`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_23`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `modify_byte_via_complex_index_4`: Modifies a byte at a calculated address by performing a bitwise OR using a value derived from several registers.
+- `modify_byte_via_simple_index_3`: Performs a bitwise OR on a byte located at an address calculated from a base pointer and a scaled index.
+- `modify_byte_via_simple_index_4`: Updates a byte at a memory location determined by adding a scaled index to a base pointer using a bitwise OR operation.
+- `jump_vector_entry_24`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_25`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_26`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_27`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_28`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_29`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_30`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_31`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_32`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_33`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_34`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `modify_byte_via_simple_index_5`: Uses a base pointer and a scaled index to locate a byte and applies a bitwise OR operation to it.
+- `modify_byte_via_simple_index_6`: Performs a bitwise OR on a byte at a memory address calculated from a base pointer and a scaled integer index.
+- `modify_byte_via_complex_index_28`: Performs a bitwise OR on a byte at a memory address calculated from a base register and a complex register-based index.
+- `modify_byte_via_calculated_pointer`: Calculates an address using a base register and a value derived from other registers, then performs a bitwise OR on the byte at that location.
+- `modify_byte_via_calculated_pointer_2`: Performs a bitwise OR on a byte at a memory location determined by a complex calculation involving multiple registers.
+- `jump_vector_entry_35`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `modify_byte_via_calculated_pointer_3`: Updates a byte at a calculated address by applying a bitwise OR operation.
+- `modify_byte_via_calculated_pointer_4`: Uses register values to compute a pointer and then modifies the byte at that address using a bitwise OR.
+- `modify_byte_via_calculated_pointer_5`: Applies a bitwise OR to a byte located at an address derived from a combination of registers.
+- `modify_byte_via_simple_pointer`: Calculates a pointer using a base register and a multiplier, then performs a bitwise OR on the target byte.
+- `modify_byte_via_calculated_pointer_6`: Computes a target address through register manipulation and modifies the byte there with a bitwise OR.
+- `modify_byte_via_calculated_pointer_7`: Performs a bitwise OR on a byte at a memory address calculated from several registers.
+- `modify_byte_via_simple_index_21`: Calculates a memory address using a base register and a scaled offset, then performs a bitwise OR on the byte at that location.
+- `modify_byte_via_simple_pointer_2`: Modifies a byte at a pointer address calculated by adding an offset to a base register.
+- `modify_byte_via_calculated_pointer_8`: Calculates a memory address using a base register and a value from other registers, then applies a bitwise OR to the byte at that address.
+- `modify_byte_via_complex_index_5`: Performs a bitwise OR operation on a byte at a memory location calculated using a combination of a base register and a complex index derived from multiple registers.
+- `modify_byte_via_complex_index_6`: Updates a byte by applying a bitwise OR to a memory address determined by an offset and a multi-register index calculation.
+- `modify_byte_via_simple_index_7`: Applies a bitwise OR to a byte located at a memory address calculated from a base register and a single integer index.
+- `modify_byte_via_simple_index_8`: Performs a bitwise OR on a byte at a memory address derived from a base register and an integer offset.
+- `modify_byte_via_complex_index_7`: Uses a bitwise OR to change a byte at a location calculated through a base register and a multi-register index.
+- `modify_byte_via_complex_index_8`: Calculates a memory address using a base register and a complex index, then performs a bitwise OR on the byte at that location.
+- `modify_byte_via_complex_index_9`: Modifies a byte at a calculated address by performing a bitwise OR using a base register and a multi-register index.
+- `modify_byte_via_complex_index_10`: Performs a bitwise OR on a byte at a memory address determined by a base register and a complex index calculation.
+- `modify_byte_via_complex_index_29`: Modifies a byte at a calculated address by performing a bitwise OR using a value derived from multiple registers.
+- `modify_byte_via_complex_index_11`: Updates a byte at a memory location calculated from a base register and a multi-register index using a bitwise OR.
+- `modify_byte_via_simple_index_9`: Performs a bitwise OR on a byte at a memory address calculated from a base register and a single integer index.
+- `jump_vector_entry_36`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `modify_byte_via_complex_index_12`: Calculates an address using a combination of a base register, a constant, and a value derived from two other registers, then performs a bitwise OR on the byte at that location.
+- `modify_byte_via_complex_index_13`: Performs a bitwise OR on a byte at a memory location calculated from a base register and a value derived from two other registers.
+- `modify_byte_via_complex_index_14`: Updates a byte by applying a bitwise OR operation to an address determined by a base register and a value derived from two other registers.
+- `modify_byte_via_simple_index_10`: Performs a bitwise OR on a byte at a memory location calculated from a base register and a scaled integer value.
+- `modify_byte_via_complex_index_15`: Calculates a target address using a base register and a value derived from two other registers, then applies a bitwise OR to the byte at that address.
+- `modify_byte_via_simple_index_11`: Applies a bitwise OR to a byte at an address calculated by adding a scaled integer to a base register.
+- `modify_byte_via_complex_index_16`: Uses a base register and a value derived from two other registers to calculate an address, then performs a bitwise OR on the byte at that location.
+- `modify_byte_via_simple_index_12`: Stores a bitwise ORed value into a byte at an address calculated from a base register and a scaled integer.
+- `modify_byte_via_simple_index_13`: Calculates a memory address using a base register and a scaled integer, then performs a bitwise OR on the byte at that address.
+- `modify_byte_via_simple_index_14`: Performs a bitwise OR on a byte located at an address derived from a base register and a scaled integer value.
+- `modify_byte_via_complex_index_17`: Performs a bitwise OR on a byte at a memory location calculated using a combination of a base address and a value derived from multiple registers.
+- `modify_byte_via_simple_index_15`: Updates a byte by performing a bitwise OR with a constant at an address calculated from a base address and an index.
+- `modify_byte_via_simple_index_16`: Applies a bitwise OR operation to a byte located at an offset determined by a base address and a register value.
+- `jump_vector_entry_37`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `modify_byte_via_complex_index_18`: Calculates a target address using a base pointer and a value derived from bit-concatenation of registers, then performs a bitwise OR on that byte.
+- `modify_byte_via_complex_index_19`: Stores a bitwise ORed result into a byte at a memory location determined by a complex calculation involving multiple registers.
+- `modify_byte_via_simple_index_17`: Performs a bitwise OR on a byte at a memory address calculated from a base address and a scaled index.
+- `modify_byte_via_complex_index_20`: Uses a base address and a value derived from register concatenation to locate a byte and apply a bitwise OR operation.
+- `modify_byte_via_complex_index_21`: Modifies a byte at a calculated address by performing a bitwise OR with a constant using a complex index.
+- `modify_byte_via_simple_index_18`: Calculates a memory address using a base address and an index, then applies a bitwise OR to the byte at that location.
+- `modify_byte_via_simple_index_19`: Performs a bitwise OR on a byte at an address derived from a base pointer and a register-based offset.
+- `modify_byte_via_offset_2`: Performs a bitwise OR operation on a byte located at a calculated offset from a pointer.
+- `modify_byte_via_offset_3`: Updates a byte at a memory location determined by adding a scaled index to a base address.
+- `modify_byte_via_offset_4`: Applies a bitwise OR to a byte stored at a specific calculated memory address.
+- `jump_vector_entry_38`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `modify_byte_via_complex_offset`: Modifies a byte using a memory address derived from a combination of multiple registers and a base pointer.
+- `modify_byte_via_complex_offset_2`: Performs a bitwise OR on a byte at an address calculated through register concatenation and scaling.
+- `modify_byte_via_offset_5`: Stores a bitwise ORed value into a byte at a calculated memory offset.
+- `modify_byte_via_complex_offset_3`: Updates a byte at a location calculated from a base pointer and a complex register-based index.
+- `modify_byte_via_complex_offset_4`: Applies a bitwise OR to a byte at an address computed from several registers and a base pointer.
+- `modify_byte_via_offset_6`: Modifies a byte at a memory address calculated using a base pointer and a scaled integer.
+- `modify_byte_via_complex_offset_5`: Performs a bitwise OR on a byte at a location determined by complex register arithmetic and a base pointer.
+- `modify_memory_byte_via_offset_3`: Calculates a memory address using a base pointer, a register, and a multiplier, then performs a bitwise OR operation on the byte at that location.
+- `modify_byte_via_offset_7`: Updates a byte in memory by applying a bitwise OR with a constant value at a pointer derived from registers.
+- `modify_byte_via_offset_8`: Calculates a destination address using an index and a base pointer, then applies a bitwise OR to the byte stored there.
+- `modify_byte_via_offset_9`: Sets specific bits in a byte located at an offset from a base address through a bitwise OR operation.
+- `modify_byte_via_offset_10`: Uses an index and a base address to locate a byte and performs a bitwise OR operation on it.
+- `modify_byte_via_offset_11`: Applies a bitwise OR to a byte at a memory address determined by an offset and a base pointer.
+- `jump_vector_entry_39`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `modify_byte_via_offset_12`: Modifies a byte at a calculated address by performing a bitwise OR with a fixed value.
+- `modify_byte_via_offset_13`: Performs a bitwise OR on a byte located at a memory address derived from an index and a base register.
+- `modify_byte_complex_offset`: Calculates a memory address using a complex combination of register values and performs a bitwise OR on the byte at that location.
+- `modify_byte_via_offset_14`: Stores a bitwise ORed value into a byte at a memory location calculated from a base address and an index.
+- `modify_byte_via_complex_index_22`: Calculates a memory address using a combination of a base pointer, a bitwise XOR operation, and a shift, then performs a bitwise OR on the byte at that location.
+- `modify_byte_via_linear_index`: Calculates a memory address by adding a scaled integer to a base pointer and performs a bitwise OR on the byte at that location.
+- `modify_memory_byte_via_offset_4`: calculates a target address using a base pointer, a register, and a multiplier, then performs a bitwise OR operation on the byte at that location.
+- `modify_byte_via_complex_index_30`: Calculates a memory address using a base register and a value derived from multiple registers, then performs a bitwise OR on the byte at that location.
+- `modify_memory_via_calculated_pointer_4`: Calculates a destination address using an offset and a value derived from registers, then performs a bitwise OR operation on the byte at that location with a specific constant.
+- `modify_memory_via_calculated_pointer_5`: Calculates a destination address using a base register and a value derived from the contents of two other registers.
+- `modify_memory_via_calculated_pointer_6`: Calculates a destination address using a base register and a value derived from two registers, then performs a bitwise OR operation on the byte at that location.
+- `modify_byte_via_simple_index_22`: Calculates a memory address using a base register and an index, then performs a bitwise OR on the byte at that location.
+- `modify_memory_byte_via_offset_5`: Calculates a destination address using a base pointer, a multiplier, and an offset, then performs a bitwise OR operation on the byte at that location.
+- `modify_memory_byte_via_offset_6`: Calculates a destination address using a base pointer, a register value, and a constant offset, then performs a bitwise OR operation on the byte at that location.
+- `modify_memory_byte_via_offset_7`: Calculates a destination address using a base pointer, a register, and a scaled index, then performs a bitwise OR operation on the byte at that location.
+- `modify_memory_via_calculated_offset`: Calculates a destination address using a base register and a value derived from the contents of two other registers.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `execute_infinite_loop`: Enters an infinite loop that prevents further execution.
+- `null_routine`: This routine is empty and contains no valid instructions.
+- `null_routine_2`: The routine is empty and contains no executable instructions.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `execute_infinite_loop_2`: The routine enters an infinite loop that prevents further execution.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry_40`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_3`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.

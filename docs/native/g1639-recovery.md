@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (902160 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 937 of 937 named (0 author symbols), 937 of 937 described (190 by rule, 737 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1534 of 1535 (99.93%) |
+| Bytes classified (1803504 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 1 raw-word lines |
+| Functions named and described | pass, 978 of 978 named (0 author symbols), 978 of 978 described (336 by rule, 543 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 6824 of 6824 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 14819 of 14819 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 16751 of 16751 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| code | 49314 |
-| data | 841856 |
-| padding | 1262 |
-| unused | 9728 |
+| code | 55828 |
+| data | 1718325 |
+| padding | 1703 |
+| unused | 27648 |
 
 ## Code units
 
@@ -28,11 +28,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | EndCLI | 2 | 117 | 2 |
 | Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf:boot | 2 | 23 | 1 |
-| Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf:rr | 6 | 14411 | 854 |
+| Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf:rr | 6 | 16245 | 799 |
 | Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf:bootblock | 1 | 192 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 71 | 71 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 166 | 166 |
 
 ## Cases handled
 
@@ -40,14 +41,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - rocket ranger (1988)(mirrorsoft)(disk 1 of 2)[cr miami byte][b]/Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf: file KBlocks.1 (header 410090 bytes, blocks hold 0): its blocks are judged as raw blocks outside the filesystem
 - rocket ranger (1988)(mirrorsoft)(disk 1 of 2)[cr miami byte][b]/Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf: file s/code.data (header 8424 bytes, blocks hold 5856): its blocks are judged as raw blocks outside the filesystem
 - rocket ranger (1988)(mirrorsoft)(disk 1 of 2)[cr miami byte][b]/Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf: file bootscr (header 4088 bytes, blocks hold 0): its blocks are judged as raw blocks outside the filesystem
+- rocket ranger (1988)(mirrorsoft)[cr qtx](disk 2 of 2)/Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 2 of 2).adf: file KBlocks.0 (header 429404 bytes, blocks hold 0): its blocks are judged as raw blocks outside the filesystem
+- rocket ranger (1988)(mirrorsoft)[cr qtx](disk 2 of 2)/Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 2 of 2).adf: file KBlocks.1 (header 420493 bytes, blocks hold 0): its blocks are judged as raw blocks outside the filesystem
+- 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 54 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 107 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - rocket ranger (1988)(mirrorsoft)(disk 1 of 2)[cr miami byte][b]/Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf: blocks 15-734 (bytes 7680-376320) outside the filesystem hold data, not code (opcode density 0.003, entropy 6.24)
 - rocket ranger (1988)(mirrorsoft)(disk 1 of 2)[cr miami byte][b]/Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf: blocks 895-1706 (bytes 458240-873984) outside the filesystem hold data, not code (opcode density 0.003, entropy 5.95)
 - rocket ranger (1988)(mirrorsoft)(disk 1 of 2)[cr miami byte][b]/Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf: blocks 1727-1738 (bytes 884224-890368) outside the filesystem hold data, not code (opcode density 0.001, entropy 5.02)
 - rocket ranger (1988)(mirrorsoft)(disk 1 of 2)[cr miami byte][b]/Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf: blocks 1740-1747 (bytes 890880-894976) hold ASCII text
 - rocket ranger (1988)(mirrorsoft)(disk 1 of 2)[cr miami byte][b]/Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf: blocks 1749-1754 (bytes 895488-898560) hold ASCII text
+- rocket ranger (1988)(mirrorsoft)[cr qtx](disk 2 of 2)/Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 2 of 2).adf: blocks 15-863 (bytes 7680-442368) outside the filesystem hold data, not code (opcode density 0.004, entropy 6.73)
+- rocket ranger (1988)(mirrorsoft)[cr qtx](disk 2 of 2)/Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 2 of 2).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- 1 packed track region(s), 425984 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
 
@@ -74,48 +82,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_to_library_init`: Jumps to a routine that clears a range of memory, loads a constant into a4, checks a bit in a global variable, and calls a library function.
 - `instantiate_and_configure_object`: Checks if an object counter is zero, then recursively initializes or clears pointers in a structure, allocates a new object, configures its properties, and increments the object counter.
 - `swap_and_execute_pointers`: Swaps two 32-bit values at certain offsets in a structure, swaps another two 32-bit values at certain offsets in a structure, and then calls a routine using a pointer from a structure if a certain 16-bit value is non-zero.
-- `call_indirect_functions`: Calls two different routines using function pointers stored in memory locations.
 - `decrement_and_recurse_pointer`: Checks if a 16-bit value at an offset in a structure is non-zero; if so, it decrements that value and calls another routine, repeating this process recursively if the decremented value reaches zero.
 - `clear_nested_pointers`: Calls a routine using a pointer from a structure and then clears that pointer, repeating this process recursively for several other pointers within the same structure.
 - `process_pointer_and_branch`: Loads a pointer from a structure, and if it is not null, pushes it onto the stack, calls another routine, and then updates a pointer in a structure and clears a bit in a structure before branching to another instruction.
-- `execute_pointer_and_branch`: Loads a 32-bit pointer from a global variable into a register, and if the pointer is not null, checks a bit in a structure, updates the pointer with a new value from a location, and branches to another instruction.
-- `execute_and_clear_pointer_2`: Calls another routine and, if the return value is non-zero, branches to another instruction before unloading a5 and returning.
-- `traverse_linked_list_4`: Calls another routine, clears a 32-bit location, clears several 16-bit or 8-bit locations, swaps a 16-bit value, clears a 32-bit location, calls another routine, and then calls another routine while potentially updating a counter and checking a condition to either branch or call another routine.
-- `execute_and_clear_pointer`: Pushes a value from a pointer-based address onto the stack, calls another routine, clears a certain memory location, calls another routine, and then branches to a new address.
 - `call_subroutine_indirect`: Loads a pointer from a structure using an offset from a register and calls another routine using that pointer.
 - `populate_pointer_array`: Calls a routine using a pointer and a constant, then iterates through a loop to assign new pointers or call a routine and clear a pointer if a certain condition is met.
 - `call_subroutine_with_parameter`: Calls another routine using a function pointer stored in a table with a specific constant passed as an argument.
 - `pass_parameters_to_subroutine`: Pushes several words and a longword from a structure in a5 onto the stack and calls another routine.
 - `check_structure_field_bounds`: Loads a word from a structure at offset 8 of a5 and another word from a structure at offset 16 of a5, then checks if the value from the second structure, when multiplied by 8, is less than a value stored at offset 20 of a5; otherwise it returns.
-- `compare_structure_word`: Loads a word from a structure at offset 22 of a5 and compares it to a word at offset 2 of a3, then branches or continues.
-- `compare_structure_field`: Loads a word from a structure at offset 14 of a5, compares it to a word at offset 2 of a2, and otherwise branches.
-- `mask_structure_field`: Masks a word from a structure, stores the masked result back to a different offset in the same structure, and then checks a word from a structure to decide whether to branch to a different instruction or a loop.
-- `update_structure_field_and_loop_2`: Calculates a scaled value using a division by 8 and a division by 2, updates a field in a structure, and enters a loop that modifies other s.
-- `update_structure_field_and_loop`: Calculates a scaled value using a division by 8 and a division by 2, updates a field in a structure, and enters a loop that modifies other structure fields or writes values to a table, potentially calling another routine.
-- `update_structure_and_loop_data_2`: Calculates a scaled value based on a division, updates a field in a structure, and then enters a loop that modifies or writes values to a structure or table, potentially calling another routine or updating a global variable.
-- `update_structure_and_loop_data`: Calculates a new value using division and updates a field in a structure, then enters a loop that modifies or writes values to a structure or table based on certain bit-flags and conditional checks, calling another routine during certain iterations.
-- `compare_and_branch`: Loads a word from a structure, compares it against a value in another structure, and branches to a different address if the comparison or a certain condition is met.
-- `update_blt_parameters_and_loop`: Calculates new source and destination coordinates for a blitter-based drawing operation, updates hardware blt registers, and then enters a loop that checks a bitmask or flag in a structure to conditionally update blt-related pointers and registers or branch to other routines.
-- `calculate_target_address`: Masks and shifts a value in d0, adds it to a pointer in a2, and if the value at an offset of that pointer is not or certain bit is set, moves a value to a stack-relative location.
-- `update_blt_registers`: Sets bit 10 of a value in a structure, updates a pointer, and if a certain pointer is non-zero, updates several hardware registers including a DMA or blt-related address and size, then loops while decrementing a register and checking a condition.
-- `branch_to_target`: Performs a short branch to a target address.
 - `update_list_node_count_2`: Calls another routine with a pointer and a constant, then stores the returned value into a field at offset minus 4 of a structure in a5, and otherwise returns.
-- `update_list_node_count`: Calls a routine using a pointer from a structure, increments a value in d0, and stores the result back into a structure field, then calls another routine and potentially updates a field in a structure before branching.
-- `swap_linked_list_nodes_2`: Pushes a pointer onto the stack, calls a routine using a pointer from a structure, updates a field in a structure, and calls another routine before branching.
 - `traverse_linked_list_and_call_handler`: Checks if a pointer or a byte at a certain address is null, and if not, updates a pointer in a structure, pushes two values onto the stack, and calls another routine.
-- `load_and_branch`: Loads a pointer from a structure, then loads a value from that pointer back into a structure before branching to another location.
-- `push_and_call_routine_5`: Pushes a longword from an offset of 8 in a structure in a5 onto the stack, calls another routine, adjusts the stack pointer, and branches to another routine.
 - `set_bit_from_pointer`: Loads a pointer from a structure, sets bit 2 at an offset of 11 from that pointer, reloads the pointer, and checks if a certain location contains zero before returning.
 - `load_structure_pointers`: Loads pointers from a structure into registers and moves a value from a third pointer into a stack-relative location.
 - `calculate_area_and_clear`: Calculates a product of two short integers from a structure, stores the result in a structure, calls another routine with two arguments, and clears a long value in a structure.
 - `check_pointer_and_bit`: Sets up a stack frame, loads a pointer from an offset of a5, clears bit 2 of a byte at an offset of that pointer, loads the same pointer, checks if a longword at an offset of that pointer is non-zero, and otherwise unlinks the stack and returns.
-- `check_structure_pointer`: Loads a pointer from a structure, loads another pointer from an offset of that pointer, and checks if a longword at an offset in the second structure is zero before branching.
-- `configure_blt_area_and_update_field`: Calls another routine, then loads a pointer from a structure, reads a word from an offset, pushes it onto the stack, and calls another routine before branching.
 - `update_pointer_and_clear`: Sets up a stack frame, pushes a longword from a2 onto the stack, loads a pointer from an offset of a5 into a2, clears a longword at an offset from a5, and if d0 is non-zero, branches to another routine; otherwise, it clears d0, restores a pointer from the stack, and returns.
-- `validate_pointer_branch`: Checks if a longword at an offset from a2 is zero, otherwise sets d0 to one and branches to another routine.
-- `validate_pointer_and_branch`: Calls a routine with two pointers, then if the return value is non-zero, stores it in a 32-bit field at an offset from a5 and branches to another instruction, otherwise it clears d0 and branches to another instruction.
-- `process_conditional_array_element_2`: Moves a longword from a5 to the stack and a longword from a2 to the stack, calls a routine, and if the returned value is not zero, calls another routine and returns zero.
-- `modify_pointer_bit`: Moves a longword from an offset of a5 to an offset of a2, tests bit 2 of a byte at offset 11 of a2, and if the bit is set, pushes a2 to the stack, calls another routine, and then pops the stack before moving a value into d0 and branching.
 - `process_conditional_array_element`: Checks if a pointer is non-zero, calls another routine with an offset, and if a specific table value is non-zero, calls a third routine before returning a value from a fourth routine.
 - `clear_pointer_after_call`: Checks if a pointer in a structure is non-zero, calls another routine using that pointer, and then clears that pointer.
 - `process_and_increment_node`: Calls a routine using a pointer from a structure, calls another routine using a pointer from that structure, increments a value, and passes it to a third routine, then calls a fourth routine with a constant value.
@@ -149,74 +130,41 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_destination_table`: Clears a range of memory worth or bytes to zero using a loop.
 - `execute_thirty_nine_instructions`: Executes a sequence of 39 instructions and returns.
 - `decrement_and_copy_data`: Decrements a value in a global variable and, if not zero, copies a block of words from one memory location to another, or otherwise performs a complex loop that calculates a checksum-like value and stores it in a table.
-- `execute_fourteen_instructions`: Executes a sequence of 14 instructions and returns.
 - `recursively_check_and_copy`: Recursively checks a byte flag in a structure and calls a routine to copy or process memory blocks if a bit isset.
 - `copy_memory_block`: Copies a certain number of words from a source pointer to a destination pointer.
 - `process_table_entries`: Initializes a counter, checks a table, and if certain conditions are met, copies a byte from a source table to a destination, or performs a loop that copies words from a table to a destination.
-- `process_and_copy_table_entries_2`: Increments a counter and copies a byte from a source address to a destination address, looping until a certain condition is met, then copies a byte from a different offset to a destination.
-- `copy_byte_from_offset`: Copies a byte from an offset in a structure to a register, then copies that byte to a destination, and finally sets a register to a value from that byte before branching.
-- `process_and_copy_table_entries`: Decrements a counter while copying bytes, and if a certain condition is met, copies a sequence of words from a table to a destination.
 - `update_status_byte`: Reads a byte from a global variable and writes it to an offset of 4 in a structure pointed to by a6, then returns.
 - `update_status_and_execute`: Executes a sequence of 23 instructions and calls a routine that writes a byte from a global variable to an offset of 4 in a structure pointed to by a6.
+- `call_external_function_3`: Sets up a stack frame, pushes several arguments including a pointer, calls a routine through a pointer with specific arguments, and cleans up the stack.
 - `increment_and_check_counter`: Increments a global variable and calls another routine if the variable was zero before the increment.
 - `decrement_and_check_counter`: Decrements a global variable and calls another routine if the variable reaches zero, ensuring the value does not become negative.
 - `compare_structure_word_offsets`: Calculates and stores two new values in a structure in a2 based on certain offsets and values, then calls a routine with several arguments, including a pointer and a bitmask.
 - `insert_into_linked_list`: Calls a routine with two arguments, and if the result is non-zero, populates a new structure with data from the returned pointer and potentially traverses a linked list to insert the new node.
-- `update_pointer_and_branch_3`: Updates a pointer in a structure with a value from another structure, updates several fields, and traverses a linked list to find a suitable insertion point or update a pointer.
-- `update_pointer_and_branch_2`: Loads a pointer from a structure, copies a pointer from a register to that location, and then branches to another address.
-- `write_pointer_and_branch_2`: Writes the value of a register to a location pointed to by another register, then loads a new pointer into a register and branches.
-- `write_pointer_and_branch`: Loads a pointer from a structure, writes the value of a2 to the location pointed to by a0, and branches to a relative address.
 - `compare_and_set_pointer_2`: Loads a pointer and other values, then checks if a pointer or a value at an offset is null, and if not, updates a pointer and calls another routine.
-- `compare_and_set_pointer`: Compares a byte at an offset of a0 to d1 and, if not equal, branches back to an earlier instruction; otherwise, it loads d0 into a0 and returns.
 - `check_linked_list_node_validity`: Loads a byte from offset 17 of a structure in a5 and a pointer from offset 8 of the same structure, then checks if the pointer or the value at that pointer is non-zero to decide whether to branch to another routine; otherwise, it restores registers and returns.
-- `traverse_and_update_list`: Traverses a linked list, checking if a pointer or a value at an offset is non-zero, and if so, calls a routine, updates a pointer, and calls another routine.
-- `traverse_linked_list_2`: Traverses a linked list, checking if a pointer or a value at an offset is non-zero, and if so, calls a routine, updates a pointer, and calls another routine before looping back.
-- `set_pointer_and_branch`: Copies a pointer from a3 to a2 and branches to a relative address.
-- `branch_to_target_3`: Branches to a relative address.
 - `traverse_linked_list`: Traverses a linked list by checking if a pointer or a value at offset 68 is non-zero, calling itself recursively if so, and calling another routine with a pointer and a constant value.
-- `restore_registers_and_return`: Restores a2 and a3 from the stack, unlocks a5, and returns.
 - `execute_recursive_pointer_update`: Checks a value at a memory offset and calls a function via a pointer if the value is non-zero.
 - `process_conditional_recursion`: Checks if a global pointer and a parameter are both non-zero before performing a recursive call.
 - `check_global_pointer_and_clear_d0`: Tests if a 32-bit pointer or value at a certain offset from a4 is non-zero; if it is non-zero, it branches to another routine, otherwise it clears d0 and returns.
-- `clear_and_call_routine`: Clears a value at a pointer, calls another routine, and then branches to another location.
 - `populate_pointer_array_2`: Populates an array with pointers returned by a routine, using a counter in a global variable to track the current index, and then iterates through the populated pointers to call another routine on each or perform further pointer-based updates.
-- `initialize_and_populate_array`: Initializes a list of pointers by calling a routine with a calculated offset, then enters a loop that populates an array with the results of a recursive call, followed by a loop that clears certain memory locations and another loop that iterates through the newly populated array to call a routine with an offset or a value from a structure member.
-- `clear_two_memory_locations`: Clears a 16-bit value at a certain offset from a pointer in a4 and clears a 16-bit value at a certain offset from a pointer in a5, then branches to another routine.
-- `populate_table_and_reset_counters_2`: Iterates through a table to store the return value of a routine into a destination array, while incrementing a global counter and clearing a counter.
-- `populate_table_and_reset_counters`: Iterates through a table to store the return value of a routine into a destination array, while incrementing a global counter and clearing certain structure pointers, then resets the counter and a secondary counter to zero before returning.
-- `iterate_table_and_call_recursive`: Increments a global counter, calculates a scaled index, and calls a recursive routine using a pointer retrieved from a table, repeating this in a loop until a certain limit is reached or a counter equals a certain value, then clears a counter in a structure.
-- `traverse_and_process_table_nodes`: Increments a counter in a global structure, retrieves a pointer from a table using that counter, and recursively calls another routine with a pointer and an offset.
-- `resolve_table_index_pointer`: Checks if a provided index matches a global value, then either updates a pointer in a structure or loads a new pointer from a table using a scaled index.
-- `initialize_and_traverse_table`: Clears a pointer in a structure, increments a counter in a structure, and calls another routine with a pointer and an offset.
-- `calculate_and_call_routine`: Calculates a value by adding two offsets from a structure, pushes it and another value onto the stack, and calls another routine.
-- `traverse_table_with_bounds_check`: Increments a counter in a structure, checks if it exceeds a limit, and if not, retrieves a pointer from a table using a scaled index and returns it.
-- `calculate_and_branch`: Clears a location, calculates a value from two offsets in a structure, calls a routine with a pointer, calls another routine, and then branches.
 - `validate_resource_header`: Calls a routine to parse a compressed resource header, then checks if the returned value is zero or equal to a specific constant, returning zero if so and one otherwise.
 - `clear_and_process_array`: Clears a series of word pairs in an array and then calls a routine to process specific elements using a product of two short integers.
 - `update_linked_list_node`: Checks if a pointer in a structure is not null, and if so, replaces a pointer or a value within a linked list if a certain value is found.
 - `swap_linked_list_nodes`: Checks if a pointer is non-zero, calls a routine with arguments from a structure, and if the result is non-negative, updates a pointer or swaps pointers in a structure.
-- `swap_and_traverse_list`: Traverses a linked list, calls a routine with arguments from the list, and if the result is not negative, updates a pointer and branches to another location.
-- `swap_two_values`: Copies the value from one memory location to another and then attempts to assign a pointer to the original location.
 - `calculate_sprite_area_and_configure_blt`: Calculates the area of a structure by multiplying a width and height, then calls a routine to configure certain bitplane and mask registers based on the calculated area and a pointer to a structure.
-- `configure_blt_attributes`: Clears several bitplane and mask registers, then calculates a bitmask or pointer based on a structure's width and certain offsets, and updates the bitplane or mask registers if certain pointer or width conditions are met.
-- `update_blt_registers_5`: Writes a word from a register to a hardware register, loads a pointer from a structure, and if a certain value is non-negative, writes a value to another hardware register and sets a bit in a register.
-- `update_blt_registers_4`: Writes a word to a hardware register, loads a pointer from a structure, and if a certain value is positive, writes a value to another hardware register and sets a bit in a register.
-- `update_blt_registers_and_set_bit`: Updates certain hardware registers with values from a pointer-based address, and if a certain byte minus 3 is positive, calls another routine and then updates a hardware register with a value from a table and sets a bit in a register.
-- `update_blt_registers_3`: Copies a 32-bit value from a pointer-based address to a hardware register, then if the value is not negative, copies it to another hardware register and sets bit 9 of a register.
-- `update_blt_registers_2`: Updates several hardware registers including BLT_MOD, BLT_PT, BLT_BD, BLT_CD, BLT_CON0, BLT_DMOD, BLT_DPTH, and BLT_SIZE, and sets a bit in a register or memory location.
 - `process_logic_sequences`: Executes a sequence of several subroutines, checks and clears certain pointers, and calls a routine with a specific value and a pointer, then calls other routines before returning.
 - `execute_callback_list`: Pushes a constant onto the stack and calls a routine that executes a sequence of function pointers stored in a list or table.
 - `execute_logic_chain`: Calls a sequence of functions, updates a global variable with a return value, and clears a range of memory in a structure using a loop that runs up to ten times.
 - `empty_c_function`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `compare_function_results`: Iterates through a list, calls a routine twice with values from a pointer, and compares the results, otherwise it increments the pointers and continues the loop.
-- `subtract_function_results`: Calls another routine twice and returns the difference between the two resulting values.
 - `transfer_register_to_stack`: Copies the contents of a 32-bit register to the stack and restores it before returning.
+- `empty_c_function_8`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_9`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_10`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_11`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_12`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `initialize_structure_fields_3`: Pushes two pointers onto the stack and calls another routine, then if the return value is not zero, stores it in a location relative to a5 before returning.
-- `initialize_structure_fields_2`: Calls a routine using a pointer from a structure, increments a value, and if non-zero, populates a structure with several constant values and calls another routine.
-- `initialize_structure_fields`: Calls a routine using a pointer from a structure, calls another routine, and then writes several constant values to specific offsets in a structure before returning or branching.
 - `traverse_linked_list_and_call`: Checks if a byte at a pointer in a structure is zero, updates that pointer to a new address if so, and then iterates through a linked list of pointers, calling another routine for each element and updating the current pointer to the next element in the list until a null pointer or a zero return value is encountered.
-- `swap_and_branch`: Loads a pointer from an offset, writes its contents back to a different offset, and branches to another location.
-- `push_pointer_and_call_subroutine`: Pushes a pointer from a structure offset 8 into the stack, calls another routine, adjusts the stack pointer, and branches to a nearby instruction.
 - `empty_c_function_2`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `empty_c_function_3`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `clear_structure_pointers`: Checks two pointers within a structure, calls a routine to process one if it is not null, and then clears both pointers.
@@ -225,20 +173,38 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `empty_c_function_4`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `clamp_value_to_range`: Retrieves a value from a function and ensures it does not exceed a specified limit by adding an offset and applying a ceiling.
 - `extend_byte_to_long`: Loads a byte from a location relative to a5, sign-extends it to a 32-bit value in d0, and branches to another routine.
-- `branch_on_value`: Compares a register to a constant and, if certain conditions are met, shifts a register and jumps to a location determined by a table lookup.
-- `restore_registers_and_unlock_register`: Restores registers a2 and a3 from the stack and unlocks a5 before returning immediately.
-- `extend_byte_and_call`: Loads a byte from an offset of a5, sign-extends it to a 32-bit value, and calls another routine.
+- `process_object_data_2`: Processes object data by calling functions to store pointer data and update object position, clears various fields in an object structure, and branches to another routine.
+- `prepare_and_execute_audio`: Moves a byte value from offset 15 of the stack frame to a data register, pushes it onto the stack along with a pointer from offset 10 of the stack frame, then calls an audio function.
+- `clear_position`: Clears a 32-bit value at offset 44 of a structure pointed to by a global variable and sets a bit in the status byte at offset 34 of that structure, then returns.
+- `initialize_object`: Initializes an object with position data from the stack and clears two 32-bit fields in the object structure, then returns.
+- `update_object_velocity`: Updates velocity components of an object by calculating differences between current and previous positions, applying scaling, and storing results in the object structure.
+- `set_object_position`: Sets position coordinates of an object from stack values and returns immediately without additional processing.
+- `update_counter`: Shifts a 32-bit value right by 4 bits, stores it in a global word variable, and sets a bit in that variable if the result is zero.
+- `store_scaled_value`: Scales a 32-bit value from stack by right shift of 4 bits, stores it at offset 40 of a structure pointed to by a global variable, and clears a word at another global offset.
+- `check_and_update_value`: Compares a scaled value with data from a global variable, updates a word in a structure if the comparison is positive, and clears another global word.
+- `frag_movea_bset_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then sets bit 1 of the memory at an offset from a0, then jumps to another point in the code.
+- `frag_movea_bclr_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then clears bit 1 of the memory at an offset from a0, then jumps to another point in the code.
+- `execute_conditional_logic_4`: Checks a bit in a byte, then conditionally calls another routine with either one or two arguments and sets two global variables.
+- `update_conditional_state`: Checks a bit in a byte and, if set, calls another routine and updates several global variables and two object fields with high-word values.
+- `frag_movea_move_bra`: Short code fragment that copies the memory at an offset from a4 to a0, then copies 65535 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_move_moveq_asr_bra`: Short code fragment that copies the memory at an offset from a5 to d0, then loads 16 into d1, then shifts d0 right by d1, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `copy_32bit_value`: Calls a function to obtain an object pointer and then stores a 32-bit value into a field within that object.
+- `update_object_status_word`: Calls a function to obtain an object pointer and stores a 16-bit value into an object field, setting it to one if the value is zero.
+- `store_dual_high_words`: Calls a function to obtain an object pointer and stores the upper 16 bits of two different 32-bit values into consecutive fields of that object.
+- `update_structure_values`: Calls a routine via a pointer, then compares values derived from a structure in a5 with values from a table to store the smaller 16-bit result into offsets 52 and 54 of a structure in a2.
+- `frag_jsr_move_bra`: Short code fragment that calls another routine, then copies 1 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_clr_bra`: Short code fragment that clears the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_moveq_asr_subq_movea_bra`: Short code fragment that copies the memory at an offset from a5 to d0, then loads 16 into d1, then shifts d0 right by d1, then subtracts 1 from d0, then copies the memory at an offset from a4 to a0, then copies d0 to the memory at an offset from a0, then jumps to another point in the code.
+- `copy_data_loop`: Loops 32 times to copy 16-bit values from a structure in a5 to a table at an offset in a4, then calls another routine and modifies two values in a4.
+- `copy_and_set_counters`: Loops 32 times to copy 16-bit values from a structure in a5 to a table at an offset in a4, then writes two 16-bit values to a4 and two 16-bit values derived from a5 into a4.
+- `swap_table_entries`: Calculates indices using values from a5, then swaps two 16-bit values within a table at an offset in a4 and writes a 16-bit value to an offset in a4.
+- `frag_move_moveq_asr_asl_lea_bra`: Short code fragment that copies the memory at an offset from a5 to d0, then loads 16 into d1, then shifts d0 right by d1, then shifts d0 left by 1, then loads the address of the memory at an offset from a4 into a0, then copies the memory at an offset from a5 to an indexed entry from a0, then copies 1 to the memory at an offset from a4, then jumps to another point in the code.
+- `execute_indexed_function`: Checks if a byte at offset 15 of a structure in a5 is less than 16 and if a pointer at a calculated offset in a4 is non-zero, then pushes several values from the structure onto the stack and calls the pointer in a1.
+- `recurse_unconditionally`: The routine immediately calls itself, creating an infinite recursion loop.
 - `call_extend_byte_to_long`: Pushes several sign-extended values onto the stack and calls another routine.
 - `set_global_flag_via_pointer`: Pushes several sign-extended or loaded values onto the stack and calls another routine.
 - `decrement_table_value`: Decrements a word in a structure at offset 40, and if the result is not negative, clears a word in a global variable and branches.
-- `process_table_and_branch`: Updates a global word, then checks a condition involving a pointer-based address and a value in a2; if certain conditions are met, it pushes several values onto the stack, calls another routine, and increments a value in a2 before looping.
-- `compare_and_set_register_2`: Compares a word from a table or structure pointed to by a5 with a word from a structure in a2, and if a certain bit or value in a2 is non-zero, otherwise it sets d0 to one, restores registers a2 and a3 from the stack, and returns.
-- `set_zero_and_branch`: Sets a register to zero and branches to an earlier location.
 - `traverse_and_update_list_3`: Pushes a pointer onto the stack, loads a pointer from a structure in a5, sets a word at an offset in a structure to one, calls another routine, and if the result is non-zero, checks a bit in a structure and potentially branches or moves a value into d0.
-- `calculate_and_call_with_pointer_offsets`: Calculates a new pointer by adding an offset from a structure in a5 to a value loaded from an offset in a2, pushes this and another calculated pointer (using an offset from a5 and a value from a2) and the original a2 pointer onto the stack, then calls another routine and restores the stack pointer before branching.
-- `update_list_node_values_2`: Calls a routine, and if the result is zero, clears a word in a structure, otherwise it checks a bit in a structure and potentially updates several fields in a linked list node.
-- `update_list_node_values`: Iterates through a linked list, calling another routine, and updates several offsets in a structure using values from a table, then updates a pointer and continues the loop.
-- `decrement_and_call_if_nonzero`: Calls a subroutine, moves a word from offset minus 2 of a5 into d0, loads a pointer from the stack into a2, unlocks a5, and returns.
 - `allocate_and_configure_object`: Allocates a new object structure, initializes its certain fields with a bit-shifted value or a constant, and calculates new coordinate or size-related values using a table-based lookup and division.
 - `traverse_and_free_list`: Iterates through a linked list, calling specific routines to process or free data members within each node before clearing the list head.
 - `search_and_update_pointer_table`: Iterates through a list of 16-bit values, decrementing a counter in a structure, and if a match is found for a calculated threshold, updates a destination pointer array with the next element's address.
@@ -247,23 +213,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `expand_compressed_data_stream`: Decompresses a custom data stream by reading bytes and handling a specific escape character that indicates a repeated sequence.
 - `return_constant`: Returns the constant an address in d0 to the caller without any other effect.
 - `process_list_and_update_memory`: Calls a routine, increments a global variable, clears a word in a structure, and then loops through a list of bytes to decrement them and call another routine if a certain byte becomes zero.
-- `process_list_and_call_handler`: Calls a routine twice with different pointers, clears a word in a global variable, and then loops through a list of bytes, decrementing a byte at an offset if it is non-zero and calling another routine if a byte reaches zero, or otherwise updates a pointer and checks a condition.
 - `process_list_and_update_memory_2`: Calls a routine, stores the result in a global variable, and if not negative, clears a word in a structure, then loops through a range to clear bytes in a buffer and sets up a routine pointer and certain values before calling another routine.
 - `call_nested_subroutines`: Pushes two values onto the stack, calls a subroutine at offset -31130 from a4, moves a value from offset -30676 from a4 to the stack, calls a subroutine at offset -30830 from a4, and sets a global variable at offset -30676 from a4 to all ones before returning.
 - `initialize_and_update_object_state`: Initializes a global flag, retrieves a pointer to an object, and checks if that object exists before setting its properties, such as a type or a pointer to a data structure.
-- `update_velocity_and_position`: Checks if a certain flag is set, then updates a global longword-based velocity or position-related value by adding a certain amount, while clamping it to a maximum value.
-- `update_global_longword`: Checks if a word at an offset from a4 is zero, and if not, copies a longword from one global address to another global address before branching.
-- `update_global_pointer_logic_2`: Clears a long-word in a global variable, then checks if a 16-bit value at an offset from a4 is negative; if so, it updates a global long-word by adding a masked version of a previously stored long-word value.
-- `update_global_pointer_logic`: Checks if a certain 16-bit value at an offset from a4 is negative, and if so, subtracts a long-word value from another global address.
-- `modify_global_pointer_2`: Checks a value at an offset from a4 and, if not zero, copies a long-word from one global address to another.
-- `modify_global_pointer`: Clears a global variable, modifies a value in d0 using a mask, and if a certain condition is met, updates a global variable with a modified value.
-- `update_pointers_conditionally_2`: Checks if a word at a certain offset in a structure is non-negative, and if so, subtracts a long-word from a global variable and updates a pointer in a structure if a certain byte equals one.
-- `update_pointers_conditionally`: Compares a long-word from a structure in a4 against another, and if the first is not less than or equal to the second, updates a pointer.
-- `update_pointer_if_greater`: Compares a long-word from a structure in a4 against another long-word in a4 and, if the first is not less than or equal to the second, updates a pointer in a4 and branches to another instruction.
-- `update_two_pointers_conditionally_2`: Compares a byte against a constant, and if not equal, compares a pointer-based value against another and updates a pointer if certain conditions are met.
-- `update_two_pointers_conditionally`: Compares a long-word from a structure in a4 against another, and if not less or equal, updates a pointer; then compares a different pointer in a4 against another and, if not greater or equal, updates a second pointer and branches.
-- `compare_and_update_pointer`: Compares a value from a pointer in a4 against another value, and if the first is not less than or equal to the second, updates a pointer in a4 and branches.
-- `execute_short_logic`: Clears a word at offset -20338 from a4, and if certain conditions or pointers are met, calls a sequence of subroutines using pointers from a table before clearing those pointers and calling another routine with zero.
 - `execute_nested_calls`: Sets up a stack frame, pushes a pointer to a constant, a pointer to itself, a constant, and a pointer to a global variable onto the stack, calls a routine, calls another routine twice, and returns a word loaded from a global variable.
 - `clear_and_call_twice`: Clears a 16-bit word at offset -20340 from a4, calls a subroutine at offset -30074 from a4 twice, and returns.
 - `traverse_linked_list_and_execute`: Calls a routine, then if a pointer in a0 is not null and certain global flags are zero, traverses a linked list, checking a type byte and a certain word, and if a certain condition is met, calls a routine with a bit-shifted value and a pointer.
@@ -275,7 +227,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_table_entries`: Writes a constant and a register value to a structure, then loads a pointer from a list and writes a register value to a structure, and loops through a counter.
 - `process_table_indices`: Calculates an index from a value, calls a routine using a pointer from a table, and if certain conditions are met, calls another routine using a pointer or a value derived from a table.
 - `initialize_table_indices`: Performs several routine calls and updates various pointers and values in a structure, including setting certain indices and clearing or updating status flags or pointers.
-- `call_routine_with_pointer`: Calls a routine using a pointer retrieved from a memory location.
 - `update_pointer_from_data`: Loads a 32-bit value from a location in data memory into a register and calls one of six unnamed routines using that value as a pointer, while also searching for a minimum distance or index in a loop.
 - `call_subroutine_via_a4_offset`: Pushes the value at offset minus 19822 of a4 onto the stack, calls a subroutine at offset minus 32498 of a4, and returns.
 - `clear_multiple_memory_locations`: Clears four bytes at offsets minus 12738, minus 1sw737, minus 12582, and minus 12739 of a4, then clears a word at offset minus 2028 of a4 before returning.
@@ -293,7 +244,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_moveq_unlk_rts`: Small routine of 3 instructions that loads 0 into d0, then removes the stack frame held in a5, then returns.
 - `decrement_and_branch_on_table`: Loads a pointer from a5, checks a value at an offset, and if not zero, decrements a value in a table and branches to another routine.
 - `update_state_table_entry`: Updates a pointer in a structure using a value from another structure, then uses a value from that structure to branch to a specific routine in a jump table.
-- `tiny_unlk_rts`: Small routine of 2 instructions that removes the stack frame held in a5, then returns.
+- `calculate_and_store_values_2`: Performs arithmetic operations on values from tables, stores results in memory locations, and updates structure fields with calculated values.
+- `complex_parameter_setup_and_call`: Sets up multiple parameters on the stack, calls several functions with different argument counts, stores results in memory locations, performs arithmetic operations, and branches to a fixed address.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: puts the result in d0, removes the stack frame with unlk, then returns to the caller.
 - `branch_on_index_and_jump`: Compares d0 to a constant, and if d0 is not less than 4, shifts d0 left and uses it to index a table of jump targets to perform a jump.
 - `increment_and_call_handler`: Increments a short at offset minus 20338 of a4, pushes several values from the stack, calls a routine using a pointer from offset 8 of a5, and restores the stack pointer before branching to another routine.
 - `run_medium_logic_sequence`: Calls a routine, and if the result is non-zero, calls another routine using a pointer from a table, and if that result is non-zero, calls a third routine using a pointer from a table, then calls a fourth routine using a pointer from a table, and finally returns a value.
@@ -303,46 +256,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_handler_routine`: Performs 17 instructions and returns.
 - `execute_handler_routine_5`: Clears certain memory locations based on a value from a structure, calls execute_handler_routine, and then calls another routine to update a bit in a structure before returning.
 - `update_pointer_and_increment_value_2`: Calls another routine, then checks if certain values at calculated offsets in a4 are equal; if not equal, it increments or decrements a value at a certain address in a4 and then returns or branches to another routine.
-- `update_pointer_and_increment_value`: If a 16-bit value in d5 is not negative, it extends d4 to a 32-bit value, shifts it left, calculates a new address based on a pointer in a4, and increments a 16-bit value at that address by 1; otherwise it branches to another instruction.
-- `shift_and_decrement_pointer`: Extends a 16-bit value from d4 to a 32-bit value, shifts it left, and then decrements a 16-bit value at an offset from a pointer in a0 before branching.
 - `execute_long_routine`: Performs 58 instructions and returns.
 - `execute_short_routine`: Performs 16 instructions and returns.
 - `update_status_register_2`: Loads a byte from a structure, shifts it, and copies a word from a table-based address into a structure, then clears a byte and sets another byte in a structure before branching.
-- `update_status_and_difference`: Checks a byte at an offset from a5, and if certain conditions involving a table and a value at offset -9 are met, calculates a difference, stores it in a global variable, and potentially updates a status or a pointer.
-- `calculate_difference_and_update_status`: Sets a 16-bit value at offset -14 of a5 to 3, calculates the difference between a 16-bit value at offset -4 of a5 and a 16-bit value at an offset calculated from a byte at offset -9 of a5, stores the result at offset -8 of a5, and if the result is negative, sets a 16-bit value at offset -12 of a5 to 1 and negates the value at offset -8 before branching to another instruction.
-- `update_structure_with_sum`: Clears a 16-bit value at offset -12 of a5, then enters a loop that calculates a sum of two 16-bit values, updates a value at offset 10, and copies a byte, otherwise it updates a 16-bit value from a 14-bit offset and branches.
-- `update_status_register`: Copies a word from a structure, writes it to a global variable, increments a byte in a structure, and if that byte reaches 26, copies a byte from a structure and clears a register.
 - `check_bounds_and_set_constant`: Clears a word at an offset, compares a word against a constant, and if certain conditions are met, writes a constant to a global address and a different constant to a local offset before branching.
-- `update_pointer_from_table_2`: Reads a byte from a structure offset 9 via a pointer in a5, uses that byte to index into a table, and writes a new word or a constant to a structure field at offset -2.
-- `update_pointer_from_table`: Reads a byte from a structure offset 9 via a pointer in a5, uses that byte to index into a table, and writes a new word or a constant to a structure offset -2.
-- `load_value_from_table`: Loads a word from a table using an offset derived from a byte at offset 9 of a5 and stores it in a global variable.
-- `set_constant_value`: Stores the constant value 86 in a global variable at an offset of -2 from a5.
-- `set_constant_value_alt`: Stores the constant value 84 in a global variable at an offset of -2 from a5.
-- `calculate_and_store_offset`: Calculates a value based on a byte from a table and an offset, then stores the result in a global variable at an offset of -2 from a5.
-- `decrement_and_branch_3`: Decrements a long-word in d0 and branches if it reaches zero, repeating this check up to three times.
-- `branch_to_target_4`: Branches to a different instruction.
-- `update_status_register_3`: Pushes a constant onto the stack, calls a routine with a byte from a structure, and then updates a structure field with either a constant or a modified value from a table, potentially calling another routine if a bit is set.
-- `execute_short_routine_with_setup`: Calculates an offset, checks a bitmask, and if certain conditions are met, pushes a value to the stack and calls a routine with a new value on the stack, otherwise it returns.
 - `clamp_global_value`: Subtracts a 16-bit word from a global variable at offset -20360 of a4, and if the result is not 25, sets that global variable to 25 before returning.
 - `execute_pointer_routine`: Performs 23 instructions and returns.
 - `execute_complex_handler`: Clears several memory locations, then enters a loop that clears a range of memory and calls a handler routine.
 - `check_and_update_pointer`: Checks a word at an offset from a4, and if it is not zero, moves a longword from a4 to another location in a4, then returns.
-- `calculate_scaled_offset`: Subtracts a value from a longword, then multiplies the result by 636 and stores the new value in a 16-bit field at an offset from a5, before branching to another routine.
-- `decrement_and_check_pointer`: Calls a routine and then decrements a 16-bit value at a certain offset from a5, looping if the result is non-zero and branching to another routine otherwise.
 - `initialize_stack_frame`: Sets up a stack frame and branches to another routine.
 - `decrement_counter_loop`: Calls another routine and decrements a 16-bit value in a structure until it reaches zero, then returns.
 - `check_pointer_and_restore`: Checks if a value at a certain offset in a pointer-based structure is non-zero, and if so, restores registers and returns.
-- `update_game_state_and_timer`: Increments a counter and checks if it reaches a certain limit, then updates a timer or a pointer-based value using a calculation involving a table lookup.
-- `update_entity_timer_and_state`: Calculates a scaled value based on a byte from a table and a global short, then decrements a global short and increments a pointer-based index if the calculated value is less than or equal to the target.
-- `increment_pointer_by_scaled_value`: Clears d1, adds one, multiplies d1 by forty, and adds the result to a byte at an offset from a0 before branching to a previous instruction.
-- `calculate_and_branch_on_byte`: Loads a byte from a global offset, shifts it left, calculates a new address, and if a certain byte at a global offset is not six, branches back to a previous instruction.
-- `update_entity_timers_and_process_entities`: Increments a pointer-based value by a constant, checks a bitmask in a global structure, and manages a timer or counter.
-- `fetch_scaled_index`: Shifts a byte from d5 left by one, then uses it as an index to load a word from a table located at a negative offset from a pointer in a4 into d4, then branches to another routine.
-- `check_table_index`: Loads a word from a table using a pointer in a4 and an offset derived from d5, then compares a value from another table against a constant.
-- `process_variable_logic`: Performs several pointer-based lookups and conditional checks, potentially calling a routine and updating a counter or a value in a table, otherwise it calls a routine with a specific constant and returns.
-- `update_entity_state_and_counters`: Iterates through a table of entities, updating a counter or value based on a secondary table, and calls other routines to handle certain state changes or clear memory or check certain conditions.
-- `check_index_and_branch`: Compares a byte in d5 to a constant, and if not equal, checks a value at an offset from a4, and if certain conditions are met, sets d0 to a constant before branching.
-- `initialize_and_iterate_entity_table`: Initializes a 16-bit value to a negative offset in a table using an index from d5, then loops through a table of counters, decrementing them and calling other routines, while also updating a secondary table or pointer-based value based on a bitmask and a shift amount, until d5 reaches 27.
 - `get_masked_bits`: Returns a 16-bit value from a pointer in a7 with bits 12-15 masked out.
 - `calculate_average_nibble`: Calculates the average of the four nibbles within a word and expands the result into a new bit pattern.
 - `populate_table_loop`: Initializes a loop that calls a routine to get a value, stores that value in a table, and increments the table pointer and a counter, otherwise it clears several table entries and returns.
@@ -367,21 +291,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_parameter_and_xor_data`: Calls a routine, and if the result is non-zero, calls another routine using a pointer from a structure, and if that result is non-zero, calls a third routine using a pointer from a structure, and if that result is non-zero, calls a fourth routine using a pointer from a structure, and finally updates a value in a structure and returns a value.
 - `clear_and_call_pointer`: Tests a longword at offset -30476 of a4, and if it is not zero, pushes two addresses onto thestack, calls another routine, and clears the longword at offset -30476 of a4.
 - `increment_structure_field`: Clears a 16-bit value, checks if a longword at an offset from a4 is non-zero, and if so, increments a 16-bit value at an offset from a4 before returning.
-- `process_object_data_variant`: Calls a routine, and if the result is non-zero, calls another routine using a pointer from a structure, and if that result is non-zero, calls a third routine using a pointer from a structure, and if that result is non-zero, calls a fourth routine using a pointer from a structure, and then updates several fields in a structure using arithmetic or pointer-based values, and finally returns a value.
 - `decrement_and_call_pointer`: Decrements a word at offset -30478 of a4, and if the result is zero, pushes two addresses onto the stack, calls another routine, and clears the longword at offset -30470 of a4.
 - `clear_multiple_values`: Tests a longword at offset -30470 of a4, and if it is not zero, pushes two addresses onto the stack, calls another routine, clears the longword at offset -30470 of a4, and clears a word at offset -30478 of a4.
 - `update_pointer_from_data_2`: Uses a loop to read a pointer from a table and write it to another table, then calls the routine pointed to by the first pointer.
 - `evaluate_condition_after_call`: Pushes several values onto the stack, calls a routine, and then checks certain flags or values in memory to set d0 to zero or one before branching.
-- `clear_a5_and_return`: Clears a register and unlocks a pointer or address held in another register before returning immediately.
 - `handle_structure_initialization`: Checks a certain value in a global variable and, if zero, calls a routine to initialize it and sets a flag.
-- `branch_with_zero_d0`: Sets d0 to zero and then branches to another location.
 - `check_and_set_flag`: Checks if a word at an offset from a4 is zero, and if so, calls a routine, sets that word to one, and calls another routine.
 - `clears_d0_and_branches`: Clears register d0 and branches to a previous instruction in another routine.
 - `process_data_structure`: Performs a series of operations by calling a routine with various arguments and clearing a global variable.
 - `update_audio_registers_4`: Clears a word in a structure, performs bitwise operations and table lookups to update a value in a structure, and calls a routine twice while checking a value against a constant.
-- `check_and_mask_value`: Compares a value on the stack against a constant, and if it exceeds that constant, extracts a masked bitfield from a table using a value derived from a structure member.
-- `compare_and_call_routine`: Loads a pointer from a global variable, calls a routine, and then compares the return value d0 against a constant.
-- `update_audio_registers_2`: Updates a value in a table or a global variable, increments a counter, and if the counter reaches a certain value, calls a routine to update a register or a pointer, then updates a hardware register or a pointer, and finally increments a global variable and returns.
 - `initialize_stack_and_branch`: Sets up a stack frame and clears d4 before branching to a relative address.
 - `update_pointer_from_data_3`: Loops while a counter is less than four, calling a routine with a pointer or value derived from a data structure, and clears a global variable.
 - `check_value_range`: Compares a value at an offset from a pointer in a4 against two constants and, if the value is within a certain range, copies that value into d0.
@@ -399,27 +317,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_dispatched_routine`: Sets two words in a structure to one, clears a byte in a structure, and then enters a loop that reads a byte from a table, updates a structure field, and calls a routine, or if certain structure conditions are met, calls another routine with a value from a table and increments a counter, finally clearing structure fields and returning.
 - `execute_routine_via_address`: Executes a sequence of operations that includes calling a routine using a pointer or value retrieved from a data structure.
 - `update_entity_state_and_process_list`: Validates a chain of pointers within a structure, updates certain flags, and if a valid entity pointer is found, iterates through a linked list of entities to update their state, potentially calling other routines to handle bit-shifted bitmasks or state changes, and finally checks a secondary condition to decide whether to continue or exit the loop.
-- `process_entity_list_and_update_state`: Iterates through a linked list of structures, updating certain flags and calling a routine to handle bit-shifted bitmasks based on a byte read from a pointer, while also checking a secondary condition to potentially trigger a routine that clears or resets certain global pointers and a counter.
-- `clear_global_value`: Clears a 16-bit value at an offset from a5 and branches to a relative address.
-- `reset_global_values`: Sets a global or structure member to one, clears two other global or structure members, clears a value at an offset from a5, sets another global or structure member to one, and branches to a relative address.
-- `call_if_matching_pointer`: Compares a pointer from a structure to a global pointer, and if they match, pushes a value onto the stack and calls another routine.
-- `push_and_call_routine`: Pushes a value from a global or structure member onto the stack, calls another routine, adjusts the stack pointer, and branches to a relative address.
-- `decrement_and_branch_2`: Decrements a value in d0 and branches if the result is zero, repeating this or branching elsewhere if certain conditions are met.
-- `branch_to_address`: Performs a relative branch to a certain address.
-- `execute_sequence_and_branch`: Pushes a value from a global or structure member onto the stack, calls a routine, adjusts the stack pointer, clears a global or structure member, calls another routine, moves a value from a structure member to a global or structure member, and branches to a relative address.
-- `execute_unknown_routine_2`: Checks several pointers in a data structure and, if they are not certain values, calls the routines they point to, before clearing those pointers and calling another routine.
 - `execute_multiple_subroutines`: Clears two words in a global structure, calls a routine with a pointer, a constant, a routine address, and another constant, then checks a global word and calls another routine if it is zero, before returning a value from a global structure.
 - `execute_unknown_routine_3`: Checks a pointer, clears a global word, and then enters a loop that calls routines using a pointer and a calculated bit-shift value.
 - `call_indirect_function`: Calls a function through a pointer stored in a memory location.
 - `clear_global_word`: Clears a 16-bit word at an offset of 20314 from a pointer in a4 and then returns.
 - `compare_and_branch_2`: Compares a word from a structure to a value and branches if they are not equal.
-- `execute_callback_logic_2`: Copies a word from a structure, calls three different routines, calculates an offset based on a value from a structure, and then traverses a linked list of pointers, calling a routine for each node.
-- `execute_callback_logic`: Checks if certain fields in a structure are zero, and if not, calls a routine, and if the result is non-zero, calls another routine using a pointer from a structure, and if that result is a certain value, calls a third routine using a pointer from a structure, and finally clears a value in a structure and returns.
 - `call_conditional_routine`: Tests a longword at an offset of 28930 from a4; if it is not zero, it pushes two longwords from offsets 20040 and 28930 of the same structure onto the stack, calls a routine at an offset 32666 from a4, adjusts the stack, clears the longword at offset 28930, and returns.
 - `calculate_offset_table`: Calculates an offset in a register using a value from a structure and then checks a value in a structure before returning.
-- `branch_on_value_2`: Tests if a word at an offset of -7c0e from a4 is non-zero, otherwise it branches to another routine.
-- `branch_on_pointer`: Tests if a longword at an offset of 2 from a pointer in a2 is non-zero, otherwise it branches to another routine.
-- `process_linked_list`: Calls a routine, calls another routine using a pointer from a structure, and clears a byte in a structure.
 - `execute_complex_routine`: The routine contains 80 instructions but the specific operations are not provided.
 - `execute_complex_routine_2`: The routine contains 26 instructions but the specific operations are not provided.
 - `execute_complex_routine_3`: The routine contains 44 instructions but the specific operations are not provided.
@@ -433,6 +337,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `traverse_and_clear_list_2`: Checks if a pointer is non-zero, calls a routine with a pointer, then checks another pointer, calls another routine, and finally clears two pointers before returning.
 - `empty_c_function_6`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `empty_c_function_7`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_13`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `return_constant_3`: The routine returns a constant value.
 - `check_and_set_d0`: Checks a byte in a structure and if it is not certain, sets d0 to two and returns, otherwise it branches to another routine.
 - `initialize_and_branch`: Calls two routines, then extends a word from a structure and branches to another instruction.
@@ -452,13 +357,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_complex_logic_with_negation`: Calls a routine using a pointer from a structure, and if the result is zero, calls a second routine, a third routine, and a fourth routine, then calls a fifth routine, and finally calls a sixth routine.
 - `execute_conditional_logic_2`: Calls a routine using a pointer from a structure, and if the result is zero, checks a bit in a structure, then calls a library function, and if certain conditions are met, calls a third routine, a fourth routine, and a fifth routine, and finally calls a sixth routine.
 - `execute_conditional_library_calls`: Calls a routine, then if the result is zero, checks a bit in a structure, calls a library function via a pointer, and calls another routine with certain parameters, or calls a different library function and another routine if the bit is set.
-- `execute_library_call`: Calls a library function via a global variable, then calls a routine, and if the result is non-zero, calls a third routine, and finally calls a fourth routine.
-- `branch_with_register_load`: Loads a value from a register-relative offset into a register and then branches to another instruction.
 - `call_library_vector_198`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
 - `call_library_vector_396`: Library stub: loads a library base from a global variable and calls the library function at offset minus 396 of that base, returning its result to the caller.
 - `manage_resource_lifecycle`: Allocates a resource by multiplying a value from a global variable by six, initializes a structure with a specific four-byte signature, and calls request_supervisor_mode.
 - `request_supervisor_mode`: Iterates through a list of function pointers, calling each, and then calls a supervisor function with a calculated size.
 - `tiny_move_unlk_rts`: Small routine of 3 instructions that copies (a7)+ to d4, then removes the stack frame held in a5, then returns.
+- `jump_to_reset_and_initialize_block`: Jump stub: passes control straight on to reset_and_initialize_block.
+- `validate_and_process_string_2`: Validates that a string is not empty, calculates its length, and prepares for further processing by setting up registers and stack pointers.
 - `allocate_block_with_size_header`: Allocates a memory block through the system allocator and, if the allocation succeeds, writes the first argument plus four into the block's first longword.
 - `free_block_if_nonnull`: Frees the memory block at the pointer argument through the system FreeMem routine, doing nothing when the pointer is null.
 - `reset_and_initialize_block`: Clears a 16-bit value at offset 32 of a structure in a6, clears bit 3 of a byte at offset 14 of that structure, and fills a memory block starting at offset 34 of that structure with zeros using a loop.
@@ -466,6 +371,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `reset_state_and_call_subroutine`: Clears a 16-bit value at offset 32 of the structure in a6, calls a routine, clears d0, and then calls another routine if bit 3 of a byte at offset 14 of the structure in a6 is set.
 - `execute_conditional_cleanup`: Checks a value at an offset, and if certain conditions or pointers are met, calls a routine, clears d0, and performs pointer arithmetic before calling another routine.
 - `tiny_clr_rts`: Small routine of 2 instructions that clears d0, then returns.
+- `tiny_move_rts`: Small routine of 2 instructions that copies a6 to d0, then returns.
+- `frag_move_jsr_movea_rts`: Short code fragment that copies a0 to the stack, then calls manage_dynamic_callback_chain, then copies a0 to d0, then copies the top of the stack to a0, then returns.
+- `frag_move_jsr_movea_rts_2`: Short code fragment that copies a0 to the stack, then calls allocate_block_with_size_header, then copies a0 to d0, then copies the top of the stack to a0, then returns.
+- `jump_to_free_block_if_nonnull`: Jump stub: passes control straight on to free_block_if_nonnull.
+- `execute_signal_sequence`: Calls a sequence of three different functions from a global table, passing an argument to one, and returns a value formed by masking an input register with the result of a table call.
+- `initialize_task_data`: Clears a 32-bit value at offset 1078 of a structure and initializes another 32-bit value at offset 1082 with a register value, then calls a system function using the structure's base address as a parameter.
 - `allocate_and_assign_pointer`: Calls a routine to allocate a block, stores the resulting pointer in a global variable, and if successful, calls another routine and sets a global variable to zero.
 - `execute_and_reset_globals`: Executes a routine through a pointer, resets a global variable to zero, and clears another global variable.
 - `compare_strings_case_insensitive`: Compares two byte strings character by character, converting lowercase letters to uppercase before comparison, and advances both pointers until a mismatch or a zero terminator is found.
@@ -474,26 +385,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `manage_dynamic_callback_chain`: Allocates a memory block and executes a sequence of conditional function calls through various pointers and tables, performing null checks on function pointers and validating data integrity before invoking specific routines.
 - `build_file_path_string`: Concatenates three strings into a destination buffer, ensuring a separator is present between the first and second strings.
 - `call_indirect_from_table`: Loads a pointer from a table, and if it is non-zero, calls a routine at an address loaded from a global variable.
-- `call_pointer_in_d0`: Loads d0 into a0, calls the routine at that address, and branches to an earlier instruction.
 - `execute_indirect_routine_2`: Loads a routine address from a table, and if it is non-zero, calls a routine at an address loaded from a global variable.
-- `executes_indirect_routine`: Loads a routine address from a pointer in d0 into a0, calls that routine, and then performs a short branch to a preceding instruction.
 - `execute_indirect_routine_3`: Loads a routine address from a pointer in a global variable into a6, and if a certain value at an offset in that routine is not zero, calls that routine; otherwise it calls a different routine using a pointer from a table, then returns.
-- `executes_indirect_routine_2`: Loads a routine address from a pointer in d0 into a0, calls that routine, and then branches to a previous instruction in another routine.
 - `execute_indirect_routine`: Executes a routine through a pointer stored at an offset from a global variable.
+- `lock_file_handle`: Calls the Lock library routine with parameters passed in registers d0 and a0, storing the result in register d2.
+- `call_un_lock_2`: Library stub: loads its arguments and the dos library base, calls UnLock and returns its result to the caller.
+- `examine_file_entry`: Calls the Examine library routine with parameters passed in registers d0 and a0, storing the result in register d1.
 - `call_indirect_pointer`: Loads a routine address from a global variable into a6, and if a certain value at an offset in that routine is not zero, branches to another routine; otherwise it calls a routine using a pointer from a table, then returns.
-- `call_pointer_in_d0_2`: Moves a pointer from d0 to a0, calls the routine at that address, then branches back to a previous instruction.
 - `validate_and_initialize_string_metadata`: Checks if a string or identifier matches certain magic constants, and if so, calculates a new size or offset, updates a pointer in a structure, and initializes a block of memory with a certain value.
-- `compare_and_clear_d0`: Calls a routine, then compares d0 to 3537; if d0 is less than that value, it clears d0 and branches, otherwise it branches to another location.
-- `calculate_table_index_and_update_struct`: Calculates a value by dividing a constant by a register, then loops through a table to find an entry that satisfies a comparison, updating a value at offset 14 of a structure in a5 and potentially modifying a value at offset 12 or 14 of that same structure.
-- `decrement_and_branch`: Decrements d6 by 4 and branches back to a previous instruction.
-- `populate_array_from_function_calls`: Calls a routine three times to populate a sequence of eight dwords in a structure starting at offset 34 of a5, then decrements a global longword by 40 and jumps to another routine.
-- `calculate_string_index_and_update_buffer`: Checks if a character at an offset from a pointer in a5 is a space or a null terminator, and if so, copies a sequence of bytes from a buffer in a6 to a destination, then calculates a new index or value based on the string length and writes it back to the buffer or a related memory location.
-- `allocate_and_initialize_object_list`: Increments a counter at offset 1072 of the structure in a6, then allocates a memory block or object using a pointer from a5, and initializes its first member to a constant value.
-- `transform_and_store_value`: If a certain value is equal to a constant, it shifts d0 left by 3, masks d0, increments it, and stores the result in a global variable, then clears d0, sets a bit in d0, and stores it in a table, before branching to another routine.
-- `shift_and_store_value`: If d1 equals 33856, it clears bit 7 of d0, shifts d0 left by 1, stores the result in a global variable, clears d0, stores it in a table, and branches back to a previous instruction; otherwise, it performs a different branch.
-- `update_pointer_from_list`: Loads a longword from a pointer at an offset of 50 from a6 into d0, and if d0 is not zero, updates a pointer in a0 to d0 and branches back to the start of the routine.
-- `store_pointer_and_clear_flag`: Stores the value of a5 at the address in a0, checks a longword at an offset of 1066 from a6, and if it is not zero, calls another routine and clears that longward before returning.
-- `clear_register_and_branch`: Loads a longword from an offset of 1062 from a6 into a7, copies a5 to a0, calls another routine, clears a5, and branches back to the start of the routine.
 - `call_other_routine_and_return_zero`: Calls another routine and then returns zero.
 - `execute_infinite_recursion_2`: Calls itself indefinitely without performing any other operations.
 - `mask_lower_bytes`: Calls another routine and masks the returned value with the lower bytes cleared, returning the result.
@@ -504,38 +403,102 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `reset_channel_tables`: If a certain condition is met, it clears a global variable and a table entry, then updates a structure with new values and calls two other routines.
 - `reset_channel_table`: If a value at a certain offset in a structure is non-zero, it clears a global variable and a value in a table, then iterates through a list to reset channel statuses.
 - `process_list_and_update_counts`: Loads a pointer into a1, clears several fields in a structure, and if a certain pointer is not null, iterates through a list, checking certain values and potentially updating a counter or a status byte in a structure, then returns.
-- `increment_and_store_byte_3`: Increments d0 by 1, stores the byte in a structure at offset 32 of a1, then branches back to a previous instruction.
-- `increment_pointers_and_counter`: Increments a0 and a1 by 4, increments d7 by 1, and if d7 is less than 8, branches back to a previous instruction; otherwise, it returns.
 - `update_channel_data`: Copies a block of data from one location to another, then iterates through a list to update several values including a counter, a status byte, and a pointer derived from a table.
 - `compare_strings_case_insensitive_2`: Compares two byte strings character by character, converting lowercase letters to uppercase before comparison, and advances both pointers unsuccessfully if a certain condition is met or if a string buffer or pointer needs updating.
-- `update_string_buffer_and_pointer`: If a certain condition is met, it copies a string from a source to a destination, copies a string from a source to a destination, updates a pointer in a structure, and increments a counter in that structure before returning.
-- `adjust_a5_and_branch`: Subtracts 4 from a5 and branches back to a previous instruction.
 - `clear_table_entries`: Iterates through a list of entries, setting a certain word offset to zero within each entry, and calls another routine, then returns.
 - `decrement_and_callback`: Decrements a value in a structure, and if it reaches zero, or if the pointer is invalid, it iterates through a table to find a matching ID, calls a routine via a pointer, and clears the structure.
 - `traverse_and_copy_string_list`: Saves registers to the stack, checks if a byte at a pointer in a0 is zero and if so loads a pointer from a global variable, then enters a loop that traverses a linked list of structures, calls a routine to compare strings, and if a certain condition is met, copies a string from one location to another before exiting.
-- `copy_string_with_conditional_logic`: Clears a0 and a1, loads a pointer into a2, calls another routine, and if d0 is not zero, calls another routine; if d0 is zero, it copies a string from a1 to a destination offset 4 from a0 using a loop that terminates when a null byte is copied, then restores registers and returns.
-- `call_free_and_clear_d0`: Calls a routine, clears d0, and then branches back to a previous instruction.
 - `free_linked_list`: Iterates through a linked list of pointers, calling a routine to free each memory block, and finally clears the head pointer of the list.
 - `execute_system_alert`: Clears a longword and sets a routine pointer in a structure, then traverses a linked list via a pointer at offset 36 to call a routine through a pointer stored in that structure, potentially updating the list or replacing the current element with the new routine pointer if the called routine returns zero.
 - `initialize_audio_and_system_state`: Saves registers to the stack, calls a routine, then saves d0-d1 and a0-a2 to the stack, sets certain bytes in a structure, and calls a routine using a pointer from a global address; it then updates a structure, clears a longword, and calls another routine.
 - `release_system_resources`: Closes a device, frees a signal, and calls functions through pointers to clean up memory and state based on global flags.
 - `process_audio_pointers`: Saves registers to the stack, loads a pointer from a global address, calls two different routines, and then checks a field in a structure to potentially call a third routine before branching to a final instruction.
-- `restore_registers_and_return_2`: Restores the previously saved registers from the stack and returns.
 - `update_audio_sample_rate_and_stream`: Decrements a 16-bit counter in a structure and, if zero, calculates a new sample rate or frequency-related value, updates hardware registers for audio output, and iterates through a linked list of audio channel data, updating pointers and counters or calling another routine if certain conditions or end-markers are met.
-- `decrement_and_branch_on_zero`: Decrements a 16-bit value at an offset in a structure and, if it is not zero, branches to another instruction; otherwise, it loads a longword from a structure and branches.
-- `update_audio_stream_pointer`: Updates a pointer to the next audio sample in a linked list and calculates a new sample-start address or offset based on a table lookup.
-- `process_audio_channel_stream`: Iterates through a linked list of 16-bit words, updating a pointer to the next element and decrementing a counter or checking a flag.
-- `update_channel_data_2`: Compares d1 and d0, and if they are not equal, checks a certain word offset in a structure; if that word is not negative, it decrements it and, if it reaches zero, calls a routine using a pointer from a table, then continues a loop.
-- `check_and_clear_offset`: Loads a pointer from an offset of 26 in a6 into a2, tests a word at offset 1and if non-zero calls a routine before clearing a longword at offset 436 of a6.
 - `signal_event_if_set`: Checks a flag at an offset from a pointer and, if non-zero, calls a system routine through a pointer in a global variable.
 - `update_audio_channels`: Iterates through a list of structures to update audio channel settings and bitmasks, potentially calling a routine for each active channel and interacting with DMA and audio hardware registers.
 - `update_channel_and_callback_2`: If a pointer or its contents are non-null, it calculates a pointer into a table, checks certain conditions, and potentially updates a global variable or a pointer in a table.
-- `update_channel_and_callback`: Checks a value at an offset, and if a certain condition is met, updates a global value, calculates a pointer, and if certain memory checks pass, calls a routine and updates a table entry with a new pointer and status.
-- `set_d0_and_branch_2`: Sets d0 to a constant value and branches to a previous instruction.
 - `reset_channel_status`: Sets a byte at a calculated offset in a table to zero, or changes it to two if the following byte is one.
 - `clear_channel_and_call_callback`: Sets a byte at a calculated offset in a table to zero, and if the following byte is non-zero, sets the byte to three, calls a routine via a pointer at a specific offset, and then clears the bytes.
 - `clear_status_loop`: If a global variable is non-zero, it resets that variable and a value in a table, then repeatedly calls another routine until it returns zero.
 - `reset_status_loop`: Checks if a global variable is non-zero, resets it and a table entry, and then enters a loop calling another routine until it returns zero.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `frag_bra_3`: Short code fragment that jumps to another point in the code.
+- `frag_bra_4`: Short code fragment that jumps to another point in the code.
+- `frag_bra_5`: Short code fragment that jumps to another point in the code.
+- `frag_bra_6`: Short code fragment that jumps to another point in the code.
+- `frag_bra_7`: Short code fragment that jumps to another point in the code.
+- `replace_and_decompress_object`: Searches a linked list for an object with a matching identifier and replaces it with a new instance, updating reference counts.
+- `save_registers_and_clear_pointer`: Saves all general-purpose and address registers on the stack, loads a pointer from a fixed memory location, calls a system routine, clears the memory location, then restores all registers and returns.
+- `allocate_and_initialize_image_buffer`: Allocates a memory block of 506 bytes, then calls an indirect subroutine to initialize the buffer with 466 bytes of data from a source specified by a previous register value.
+- `frag_movea_bsr_suba_bra`: Short code fragment that copies d2 to a0, then calls another routine, then subtracts a0 from a0, then jumps to another point in the code.
+- `decrement_and_free_memory`: Saves registers, calls another routine to obtain a pointer from an offset in a0, and if the returned pointer is non-zero, decrements a 16-bit value at offset 8192 of that pointer; if that value becomes zero, it calls the same routine again before returning.
+- `copy_sound_struct_if_channel_low`: Clears d0, and when d7 is below 4 copies fields from a1 into a2, reads the word at offset 10 of a1 into d0 and zeroes that word before returning.
+- `process_object_state_and_timers`: Checks a status byte at the start of a structure and, if it equals one, performs complex calculations involving a table lookup and division to update various 16-bit fields and counters within the structure.
+- `update_object_physics_and_timers`: Calculates a new position and remainder for an object using division by a value derived from a table, updates several fields in a structure, and manages internal countdown timers and coordinate offsets.
+- `calculate_movement_values`: Loads a word from d0 into d1, subtracts a word from offset 256 of a2 from d1, extends d1 to long, loads a word from offset 466 of a3, swaps it, clears the high word, shifts right by one bit, divides unsigned by a word from offset 102 of a6, shifts right by three bits, adds one to the quotient, stores the result at offset 258 of a2.
+- `frag_cmpi_bne_move_bra`: Short code fragment that compares d0 with 2, then branches if the last result was not zero, then copies 6 to the memory at an offset from a2, then jumps to another point in the code.
+- `frag_cmpi_bne_clr_bset_move_mulu_lea_br`: Short code fragment that compares d0 with 3, then branches if the last result was not zero, then clears d0, then sets bit d7 of d0, then copies d0 to a fixed memory address, then copies d7 to d0, then multiplies d0 by 16 (unsigned), then loads the address of a fixed memory address into a0, then copies 2 to an indexed entry from a0, then jumps to another point in the code.
+- `frag_tst_bmi_beq_subq_bra`: Short code fragment that tests the memory at an offset from a2, then branches if the last result was negative, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a2, then jumps to another point in the code.
+- `calculate_sprite_scaling_offset`: Multiplies a word from a structure in a3 by a value from a table in a6, shifts the result left by 6, swaps the high and low words, and adds it to a word in a structure in a2.
+- `update_sprite_scaling_and_frame`: Updates a sprite structure by calculating a scaling factor and bit-shift count based on a table lookup, then performs complex calculations to update sprite width, height, and frame data using values from a global table and a sprite structure.
+- `frag_cmp_blt_sub_bra`: Short code fragment that compares d2 with d1, then branches if the comparison was less, then subtracts d3 from d2, then jumps to another point in the code.
+- `update_sprite_scaling_parameters`: Updates a sprite structure by adding two values, then calculates a scaling factor and a bit-shift count based on a value at offset 256.
+- `calculate_sprite_blending_parameters`: Calculates scaling and blending coefficients for a sprite by performing fixed-point multiplication and bit shifts on values from several structures, then enters a loop to perform either a direct byte copy or an averaged bitwise blend of source and destination pixel data.
+- `update_sprite_buffer_and_blend`: Calculates a 16-bit value for a table entry using multiplication and bit shifts, then updates a destination buffer by either copying bytes with a stride or performing a bitwise average (blending) between source and destination bytes based on various control flags and counters.
+- `blend_and_copy_pixel_data`: Checks a flag in a structure, then calculates a new value for a 16-bit table entry using multiplication and bit shifts.
+- `calculate_and_copy_data`: Calculates a value using multiplication and bit shifts from several sources, updates a 16-bit value in a table, and then performs two loops to copy bytes from a source buffer to a destination buffer using division to determine step sizes.
+- `manage_and_rescale_image_buffer`: Searches a list for a matching data block, managing a reference count and freeing memory if the count reaches zero, or allocating a new buffer if no match is found.
+- `rescale_and_expand_image_data`: Allocates memory for a new buffer and performs a fixed-point scaling operation on a source data block to populate a destination buffer.
+- `frag_bra_8`: Short code fragment that jumps to another point in the code.
+- `frag_bra_9`: Short code fragment that jumps to another point in the code.
+- `frag_bra_10`: Short code fragment that jumps to another point in the code.
+- `frag_bra_11`: Short code fragment that jumps to another point in the code.
+- `frag_bra_12`: Short code fragment that jumps to another point in the code.
+- `frag_bra_13`: Short code fragment that jumps to another point in the code.
+- `frag_bra_rts`: Short code fragment that jumps to another point in the code, then returns.
+- `update_block_reference`: Clears d0, compares a word from offset 10 of a1 with 4, branches if greater or equal to 34086, checks if a word at offset 10 of a1 is zero, and if not, decrements it, then stores values from a1 to a2 based on the comparison result.
+- `frag_movea_move_mulu_adda_rts`: Short code fragment that copies a location in the code to a3, then copies d7 to d1, then multiplies d1 by 20 (unsigned), then adds d1 to a3, then copies the memory at an offset from a3 to the memory at an offset from a2 (2 times in a row), then copies the memory at an offset from a1 to the memory at an offset from a2 (2 times in a row), then returns.
+- `frag_cmpi_blt_clr_rts`: Short code fragment that compares d7 with 4, then branches if the comparison was less, then clears d0, then returns.
+- `configure_audio_dma_2`: Calculates audio DMA settings based on input parameters, writes values to hardware registers, and performs conditional operations before returning.
+- `configure_audio_dma`: Configures audio DMA settings by calculating values based on input parameters and writing to hardware registers.
+- `frag_cmpi_bne_move_bra_2`: Short code fragment that compares d0 with 2, then branches if the last result was not zero, then copies 6 to the memory at an offset from a2, then jumps to another point in the code.
+- `initialize_audio_channel`: Clears a word register, sets a specific bit in another register, writes the first register to a hardware audio control location, loads a value from the second register, multiplies it by sixteen, calculates an address using that value, and stores a constant value at a specific offset from that address.
+- `frag_tst_beq_subi_bra`: Short code fragment that tests the memory at an offset from a2, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a2, then jumps to another point in the code.
+- `calculate_and_store_coordinates_3`: Performs arithmetic operations on multiple values including multiplication, shifting, addition, and subtraction, then stores results in specific memory locations.
+- `frag_cmp_blt_sub_bra_2`: Short code fragment that compares d2 with d1, then branches if the comparison was less, then subtracts d3 from d2, then jumps to another point in the code.
+- `calculate_and_store_values`: Performs arithmetic operations on multiple values and stores the results in specific memory locations.
+- `save_registers_and_clear_pointer_2`: Saves all general-purpose and address registers on the stack, loads a pointer from a fixed memory location, calls a system routine, clears the memory location, then restores all registers and returns.
+- `allocate_and_initialize_structure`: Saves registers, allocates a memory block using a system allocator, and initializes data structures.
+- `allocate_and_initialize_3`: Allocates memory blocks, initializes data structures, and sets up pointers for further processing.
+- `frag_movea_bsr_suba_bra_2`: Short code fragment that copies a3 to a0, then calls another routine, then subtracts a0 from a0, then jumps to another point in the code.
+- `decrement_and_free_block`: Decrements a value at an offset within a memory block and frees the block if the value reaches zero.
+- `frag_bra_14`: Short code fragment that jumps to another point in the code.
+- `frag_bra_15`: Short code fragment that jumps to another point in the code.
+- `frag_bra_16`: Short code fragment that jumps to another point in the code.
+- `frag_bra_17`: Short code fragment that jumps to another point in the code.
+- `frag_bra_18`: Short code fragment that jumps to another point in the code.
+- `frag_bra_19`: Short code fragment that jumps to another point in the code.
+- `frag_bra_rts_2`: Short code fragment that jumps to another point in the code, then returns.
+- `update_resource_pointer_variant`: Decrements a counter in a structure and, if it reaches zero, copies data from a table into a destination using a different offset calculation.
+- `frag_movea_move_mulu_adda_rts_2`: Short code fragment that copies a location in the code to a3, then copies d7 to d1, then multiplies d1 by 10 (unsigned), then adds d1 to a3, then copies the memory at an offset from a3 to the memory at an offset from a2 (2 times in a row), then copies the memory at an offset from a1 to the memory at an offset from a2 (2 times in a row), then returns.
+- `frag_cmpi_blt_clr_rts_2`: Short code fragment that compares d7 with 4, then branches if the comparison was less, then clears d0, then returns.
+- `calculate_and_store_coordinates_4`: Calculates coordinate values based on input parameters, performs arithmetic operations including multiplication and division, then stores results at specific offsets of a structure.
+- `calculate_and_setup_audio_dma`: Performs arithmetic operations on input values, calculates coordinates and velocity components, sets up DMA channels for audio output, and configures audio registers with specific values.
+- `frag_cmpi_bne_clr_bra`: Short code fragment that compares d0 with 2, then branches if the last result was not zero, then clears the memory at an offset from a2, then jumps to another point in the code.
+- `setup_audio_dma`: Clears a word register, sets a specific bit in another register, writes the first register to a hardware audio control location, loads a value from the second register, multiplies it by sixteen, calculates an address using that value, and stores a constant value at a specific offset from that address.
+- `calculate_audio_parameters_alt`: Calculates two 16-bit values using subtraction, multiplication, and bit shifts to store them in a1 at offsets 18 and 20, and calls allocate_block_with_size_header if a specific condition is met.
+- `clear_pointer`: Loads a pointer from a global variable, calls another routine through that pointer, and then stores zero into the global variable.
+- `allocate_and_setup_block_2`: Allocates a memory block using the system allocator, reads data from a file, and performs validation checks on the data before returning.
+- `update_memory_pointers`: Loads an address from a structure and calls another routine with that address.
+- `allocate_and_setup_block`: Checks if specific memory locations are zero or non-zero, and branches to another routine if so.
+- `process_and_store_value`: Tests a value in a structure for zero, and if not zero, processes three values through bit operations and arithmetic, then stores a computed result at another offset in the same structure.
+- `frag_movea_bsr_suba_bra_3`: Short code fragment that copies a4 to a7, then copies a3 to a0, then calls another routine, then subtracts a0 from a0, then jumps to another point in the code.
+- `copy_memory_block_16`: Adjusts the stack pointer, loads an address from the stack, sets up a counter, calls another routine to copy data, and then returns the result from the stack.
+- `copy_memory_block_short`: Adjusts the stack pointer, loads an address from the stack, sets up a two-byte counter, calls another routine to copy data, and then returns a two-byte value from the stack.
+- `copy_and_decrement_3`: Copies data between memory locations while decrementing counters and branches back to continue copying.
+- `compare_and_return_3`: Compares two long values and returns immediately if they are not equal, otherwise restores registers and returns from the routine.
+- `free_two_blocks_and_return`: Saves all general-purpose and address registers on the stack, loads two pointers from offsets within a structure, calls a system routine to free each block, then restores all registers and returns.
 - `tiny_ori`: Small routine of 1 instruction that merges 0 into d0.
 - `set_zero_d0`: Sets bit 0 of d0 to zero.
 - `clears_d0_register`: Clears the least significant byte of the d0 register.
@@ -551,14 +514,26 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_table_updates`: Loads several values from the stack into a0, d0, d1, and d2, loads a pointer from an offset of minus 20124 from a4 into a6, and calls another routine.
 - `call_offset_routine`: Loads a routine address from an offset of a certain amount from a6 into a6, and calls that routine, then returns.
 - `call_indirect_sequence`: Loads two values from the stack into registers, loads a value from a global variable into a sixth register, and calls another routine via a jump to a relative address before restoring registers and returning.
+- `execute_recursive_call_2`: This routine performs a direct recursive call to itself before returning.
+- `frag_movem_movea_jsr_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a4 to a6, then calls another routine, then restores saved registers from the stack, then returns.
+- `call_data_sequence_2`: Saves a2 and a6 to the stack, loads a0, a1, a2, and a6 from various offsets and stack locations, calls another routine, and then restores a2 and a6 before returning.
+- `execute_recursive_call_3`: This routine performs a direct recursive call to itself before returning.
+- `frag_movem_movea_jsr_rts_2`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a4 to a6, then calls another routine, then restores saved registers from the stack, then returns.
+- `process_table_updates_2`: Loads several values from the stack into a0, d0, d1, and d2, loads a pointer from an offset of minus 20124 from a4 into a6, and calls another routine.
+- `reset_channel_status_and_return`: Saves two address registers on the stack, loads a value from the stack, calculates an address from another register, calls a system routine to reset channel status, then restores the saved registers and returns.
+- `reset_channel_status_and_return_2`: Saves two address registers on the stack, loads a value from the stack, calculates an address from another register, calls a system routine to reset channel status, then restores the saved registers and returns.
 - `call_offset_routine_2`: Loads a longword from an offset of 20140 from a6 into a6 and calls another routine, then returns.
 - `load_and_call_offset_routine`: Loads a longword from an offset of 50 from a6 into a6 and calls another routine, then returns.
+- `frag_movem_movea_jsr_rts_3`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a4 to a6, then calls another routine, then restores saved registers from the stack, then returns.
+- `call_dynamic_function_2`: Saves specific registers, loads parameters from the stack, calls a function through a pointer, restores registers, and returns with the result in a data register.
+- `save_and_allocate`: Saves registers on the stack, loads two long values from the stack, loads an address from a structure, calls a system routine to allocate memory, restores the registers, and returns.
+- `frag_movem_movea_jsr_rts_4`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a0, then copies the memory at an offset from a4 to a6, then calls execute_system_alert, then restores saved registers from the stack, then returns.
+- `save_and_allocate_2`: Saves registers on the stack, loads two long values from the stack, loads an address from a structure, calls a system routine to allocate memory, restores the registers, and returns.
+- `frag_movem_move_movea_jsr_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to d0, then copies the memory at an offset from a7 to d1, then copies the memory at an offset from a4 to a6, then calls another routine, then restores saved registers from the stack, then returns.
 - `update_table_and_clear_structure`: If a pointer at an offset of negative 20024 from a4 is non-zero, it clears a value, iterates through a loop to update a value in a structure, and calls a routine via a pointer or a relative address.
 - `clear_multiple_memory_locations_3`: Calls another routine, then clears a longword and two words at offsets relative to a4, and returns.
 - `execute_indirect_call_2`: Performs an indirect call to another routine by retrieving a function pointer from a data structure and transferring control to that address.
 - `compare_and_update_table`: Compares a word from a structure in a5 to a global variable, calls a routine, pushes a longword from a global variable onto the stack, calls another routine, and otherwise clears a global variable and branches to a different location.
-- `loop_over_table_indices`: Calculates an offset by multiplying a word from a5 by six, loads a byte from that offset, extends it, and pushes it to the stack.
-- `execute_scaled_index_lookup`: Calculates an offset by multiplying a word from a5 by six, loads a pointer from that offset, calls a routine, and then stores the result back to a global variable.
 - `execute_recursive_calls`: Performs two consecutive calls to itself.
 - `call_indirect_routine`: Calls a routine using a pointer stored at an offset from a register.
 - `execute_recursive_calls_with_logic`: Performs a sequence of recursive calls to itself using a value returned from a previous call as an argument.
@@ -601,9 +576,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_string_and_update_counters`: Calls a routine with a pointer and length, then updates several counters or values at offsets relative to a4, and calls another routine with a pointer and a calculated length, before branching to another routine.
 - `clear_memory_offsets`: Clears two 16-bit words at offsets of -500c and -500a relative to a4, then returns.
 - `check_and_decrement_counter`: Checks several conditions involving a global variable and a byte at a global offset; if certain conditions are met, it decrements a word in a global variable and otherwise returns or branches.
-- `clears_d0_and_unlocks_a5`: Clears the d0 register and unlocks the a5 address register before returning.
 - `initialize_and_update_structure_state`: Initializes a structure field, clears a byte and a word in a structure, and sets a 16-bit value to 500.
-- `execute_unknown_routine_4`: Calls a routine using a pointer from a structure, then calls another routine using a pointer and several arguments, then returns.
 - `clear_memory_offset`: Clears a 16-bit word at offset minus 20318 of the structure in a4 and returns.
 - `update_entity_position_and_bounds`: Updates a structure member with a new value, calls a routine to clear a stack-allocated buffer, and then calculates or updates position-related offsets and bounds-checking logic based on a type-check or flag.
 - `update_coordinate_and_extend_d0`: Compares a word at an offset in a structure to 88; if it is less than or equal, it sets that word to 88, masks certain bits, and adds 8 to that word; it then compares a longword at an offset in a structure to 160, and if it is greater or equal, it extends d0 with the lower word of that longword, adds that longword to d0, and stores the result in a longword at an offset in the structure before branching.
@@ -657,6 +630,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_with_constant`: Sets d0 to 4 and then branches to another routine.
 - `clear_and_call_routine_2`: Clears a word at an offset of minus 20206 from a pointer in a4, pushes a constant onto the stack, calls a routine, and then branches to another routine.
 - `execute_callback_and_branch`: Pushes a word onto the stack, calls another routine, and then branches to another instruction.
+- `frag_move_jsr_addq_bra`: Short code fragment that copies 46 to the stack, then calls calculate_offset_table, then adds 2 to a7, then jumps to another point in the code.
+- `frag_move_jsr_addq_bra_2`: Short code fragment that copies 47 to the stack, then calls calculate_offset_table, then adds 2 to a7, then jumps to another point in the code.
 - `execute_callback_and_branch_alt`: Pushes a word onto thestack, calls another routine, and then branches to another instruction.
 - `execute_callback_and_branch_alt_2`: Compares d0 to a constant, and if d0 is less than that constant, shifts d0 left and uses a value from a table to load d0 and then jumps to an address determined by d0.
 - `tiny_moveq_unlk_rts_3`: Small routine of 3 instructions that loads 15 into d0, then removes the stack frame held in a5, then returns.
@@ -679,7 +654,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_structure_update`: Sets a 16-bit value in a structure, calls a routine with two words on the stack, calls another routine, loads a byte from a structure, pushes it to the stack, calls a routine, and then stores that byte back into a structure before looping back to a previous instruction.
 - `copy_and_clear_structure_data`: Copies a sequence of words from one structure location to another, clears a sequence of longwords in a structure, clears a word in a structure, calls another routine, and returns a value based on a comparison.
 - `set_seventeen_and_branch`: Sets d0 to 17 and branches to a previous instruction.
-- `execute_unknown_routine_long`: Clears a word at a specific offset, then loops to clear words in two different memory areas, then loops to clear a 32-bit word in a third memory area, then returns.
+- `execute_unknown_routine_7`: The routine contains 27 instructions but the specific operations are not provided.
 - `update_state_and_loop`: Checks a byte in a structure, sets a word in a structure, and enters a loop that calls a routine and increments a structure field, otherwise it calls a routine and returns a value.
 - `update_structure_state_and_dispatch`: Sets a 16-bit value to 3 in a structure, checks if a certain 16-bit value in the structure equals 2, and if a certain 16-bit value is less than 3, calls a routine, clears a byte in the structure, and returns 4; otherwise, it calls a routine with a constant, calls another routine, and returns 2.
 - `conditional_dispatch_with_stack_setup`: Compares a structure field to 3, and if not less than, pushes two words onto the stack, calls a routine, cleans up the stack, pushes a word onto thestack, calls another routine, cleans up the stack, sets d0 to 2, and branches to an earlier instruction.
@@ -716,18 +691,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `push_structure_members`: Pushes four words from a structure pointed to by a5 onto the stack, calls another routine, and then restores the stack pointer before branching to a previous instruction.
 - `update_pointer_from_data_5`: Loads a 32-bit value from a location pointed to by a global variable into a register and calls another routine, then clears a 16-bit value at an offset in a global variable.
 - `iterate_table_indices`: Calls another routine, clears a long-word in a structure, and then loops to call another routine multiple times using indices or pointers loaded from tables, otherwise it returns.
-- `update_and_test_state`: Shifts a 32-bit value in a structure right by one, increments a counter in a structure, and if the counter reaches a certain limit, clears a global variable and calls another routine if certain bits in a structure are set.
-- `test_bit_and_branch`: Tests bit 7 of a byte at an offset from a5 and, if clear, pushes a word onto the stack, calls a routine, adjusts the stack, and if d0 is non-zero, branches to another routine; otherwise, it clears d0 and branches to another routine.
-- `set_d0_and_branch`: Sets d0 to one and branches to another routine.
 - `execute_logic_sequences`: Calls three different routines that execute various logic sequences and subroutines.
 - `execute_conditional_logic`: Links a5, calls another routine, pushes a pointer and a value onto the stack, calls a routine using a pointer from a4, and if a word at an offset from a4 is non-zero, calls a third routine before returning.
 - `execute_conditional_callback_chain`: Calls a routine and, if it returns a non-zero value, executes a sequence of further calls using pointers or modified values, potentially including a recursive call and a final cleanup call, otherwise it returns.
-- `push_and_call_routine_2`: Pushes a longword from a pointer relative to a5 onto the stack, calls another routine, adjusts the stack pointer, sets d0 to zero, and branches to a previous instruction.
 - `set_status_and_branch`: Sets up a stack frame, pushes a word onto the stack, calls a routine, and if a certain word at an offset from a5 is not zero, writes a constant to a global variable and a constant to the stack, then branches to another routine.
-- `set_status_flags`: Writes a constant to a global variable and writes a constant to a local variable on the stack, then branches to another routine.
-- `execute_complex_logic_sequence`: Increments a 16-bit value, calls a routine, then calculates a pointer-based address, calls another routine, and repeats a sequence of pointer-based memory access and a comparison-based loop until a certain value is reached.
 - `setup_stack_frame`: Creates a stack frame and writes a word to a location relative to a5, then branches to another routine.
-- `execute_unknown_routine_6`: The routine contains 18 instructions but the specific operations are not provided.
 - `execute_handler_routine_2`: Performs 22 instructions as a handler called via a pointer in data.
 - `execute_handler_routine_3`: Performs 30 instructions as a handler called via a pointer in data.
 - `iterate_and_store_pointers`: Iterates through a table, calls a routine using a pointer from that table, and stores the result in another table, continuing until a certain condition is met.
@@ -749,7 +717,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `configure_dma_channels`: Configures DMA channels by calling a routine to write to the DMA control register, clearing certain memory locations, and updating certain values in a table.
 - `write_to_hardware_register`: Calculates an address by adding a value from a stack offset to a base, writes the value 2 to that address, and then copies a value from a global variable to that same address.
 - `clear_byte_and_branch`: Clears a byte at a certain offset relative to a5 and then branches to another routine.
-- `configure_dma_control`: Iteratively calls a routine to clear certain memory locations and calls another routine, incrementing a byte in a structure until a certain value is reached.
 - `update_dma_control`: Fetches a word from a table using an index derived from a byte on the stack, applies a bitmask, and writes the result to the DMACON register.
 - `update_dma_control_2`: Calculates a hardware register address, writes a value from a table to DMACON, and clears three or more words at offsets from a pointer held in a stack-relative location.
 - `load_and_store_registers`: Loads a pointer from a7 into a0 and stores d0 and d1 from a7 into a new location before branching to another routine.
@@ -759,6 +726,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compare_byte_and_return_pointer`: Loads a pointer and a byte, compares the byte to a value, and if they match, returns a pointer decremented by one.
 - `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
 - `initialize_and_call_library`: Calls a routine that loads the constant 32766 into a4, clears a range of memory, checks a bit in a global variable, and calls library functions or other routines based on certain conditions.
+- `load_dos_library`: Loads the DOS library using a string reference and stores the result in a global variable, then branches based on the result being zero or non-zero.
 - `load_constant_address`: Loads the constant address 32766 into a4 and returns.
 - `parse_string_tokens`: Parses a string or a sequence of quoted strings, skipping whitespace and copying non-whitespace or quoted content into a destination buffer, then calls a routine to calculate a buffer size and a second routine to populate a table with pointers to these strings or a shared value.
 - `tiny_move`: Small routine of 1 instruction that copies d0 to d0.
@@ -766,9 +734,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_limit_value`: Sets a 16-bit value to 32767 in d0 and branches to another instruction.
 - `copy_string_with_limit`: Copies bytes from a source pointer to a destination pointer, stopping at a null terminator or when a counter reaches negative one, and ensures a null terminator is written at the next destination byte if the counter expires first.
 - `compare_memory_and_loop_2`: Decrements d0, and if d0 is not negative, compares a byte from a pointer in a0 with a byte from a pointer in a1, and if they do not match, it continues or returns.
-- `compare_memory_and_loop`: Decrements d0, and if d0 is not negative, compares a byte from a pointer in a0 with a byte from a pointer in a1, and if they do not match, continues a loop that checks further bytes and decrements a pointer, otherwise sets d0 to zero and returns.
-- `set_d0_one`: If a certain condition is met, loads 1 into d0 and returns.
-- `tiny_moveq_rts`: Small routine of 2 instructions that loads 255 into d0, then returns.
 - `copy_string_to_buffer`: Copies bytes from a source pointer to a destination pointer until a zero byte is encountered, including the terminator.
 - `multiply_32_bit_values`: Computes the full 64-bit product of two 32-bit values using the cross terms of their 16-bit halves.
 - `update_window_pointer_2`: Clears a certain amount of stack space, calls a routine with a pointer, and if the result is non-zero, updates a value in a global structure.
@@ -817,7 +782,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_object_data`: If a pointer is not null, it sets a byte at offset 8 to 255, sets two dwords at offsets 20 and 24 to 255, and calls another routine using a value from offset 18 of the pointer, otherwise it returns.
 - `call_library_vector_198_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
 - `update_structure_and_call_2`: Updates a structure member with a value from another structure, copies a block of data, and calls a routine if the result is non-zero.
-- `update_structure_and_call`: Updates a structure member with a value from another structure, calculates a new value, updates further structure members, and calls several routines.
 - `pass_parameter_to_routine`: Loads a pointer from a structure and calls another routine using that pointer as a single parameter.
 - `call_library_vector_240`: Library stub: loads a library base from a global variable and calls the library function at offset minus 240 of that base, returning its result to the caller.
 - `call_library_vector_282`: Library stub: loads a library base from a global variable and calls the library function at offset minus 282 of that base, returning its result to the caller.
@@ -899,17 +863,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_data_handler_2`: Executes a sequence of instructions as part of a routine called via a pointer in data, and potentially calls another routine to update a value or clear a pointer.
 - `execute_recursive_call`: Links a5, pushes two long-words from a structure in a5 onto the stack, calls a routine, and then returns.
 - `execute_subroutine_with_arguments`: Checks two 16-bit values at offsets in a4; if they meet certain conditions, it pushes three 32-bit values from a structure in a5 onto the stack, calls another routine, resets the stack pointer, and returns, otherwise it returns immediately.
-- `update_pointer_logic_2`: Calculates a difference between two values derived from a pointer in a5 and a global offset, stores the result in a local variable, and updates a pointer or a value at an offset relative to a pointer in a5.
-- `load_pointer_and_branch_2`: Loads a pointer from a structure in a5 into a0, loads a longword from a pointer-offset in a0 into a new location, and branches to another routine.
-- `jumps_to_target_routine`: Performs a short branch to a location within another routine.
-- `update_pointer_with_sum`: Loads a pointer from a5 into a0, loads a value from a5 into d0, adds a value from a5 to d0, stores the result in a pointer-offset in a0, and branches to another routine.
-- `update_pointer_logic`: Updates a pointer or a value at an offset relative to a pointer in a5, and checks if a certain value is negative or certain conditions are met.
 - `check_buffer_bounds_and_call`: Sets up a stack frame, checks two 16-bit values in a structure, pushes three longwords from a structure onto the stack, calls another routine, and then restores the stack pointer and a5 before returning.
-- `check_buffer_bounds`: Tests a 16-bit value at an offset in a4 and, if it is not zero, otherwise it loads a constant into d0 and branches.
-- `recalculate_buffer_segment_bounds`: Calculates a new memory range or buffer segment size based on a pointer-referenced length, then recursively processes or updates pointers and length values within a structure.
-- `process_buffer_segments`: Iterates through a memory range or buffer, calling another routine to perform an operation on segments, and updates a pointer or a value in a structure.
-- `iterate_and_update_structure`: Iterates through a memory range, calling a routine to perform an operation, and updates a pointer or a value in a structure.
-- `set_d0_negative_one`: Sets d0 to negative one and branches to another routine.
 - `push_parameters_and_call`: Pushes three longwords from a structure onto the stack and calls another routine.
 - `get_handler_or_value`: Checks two words at a certain offset; if either is zero, it calls a routine, otherwise it loads a value from a pointer into d0.
 - `process_data_handler`: Executes a sequence of instructions as part of a routine called via a pointer in data.
@@ -924,7 +878,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_math_routine_v1`: Pushes a constant onto the stack and jumps to a relative address.
 - `update_math_result_and_branch`: Checks if a value in a global variable is zero, and if so, executes a sequence of math library calls and updates a pointer-based structure before calling a math routine using a calculated address.
 - `update_math_result_and_call`: Checks if a certain value in a global variable is zero, then executes a math routine, potentially executing further math routines and a third routine if the first result is zero, and finally calls a math routine using a pointer or offset calculated from the result or a stack-based value.
-- `execute_math_routine`: Performs 24 instructions and references mathffp.library.
 
 ### Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf:bootblock
 
@@ -943,6 +896,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `call_library_vector_144`: Library stub: loads a library base from a global variable and calls the library function at offset minus 144 of that base, returning its result to the caller.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `call_library_vector_144_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 144 of that base, returning its result to the caller.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -1017,3 +974,98 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_vector_entry_69`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_70`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_71`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_72`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_73`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_74`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_75`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_76`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_77`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_78`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_79`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_80`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_81`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_82`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_83`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_84`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_85`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_86`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_87`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_88`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_89`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_90`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_91`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_92`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_93`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_94`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_95`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_96`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_97`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_98`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_99`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_100`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_101`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_102`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_103`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_104`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_105`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_106`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_107`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_108`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_109`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_110`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_111`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_112`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_113`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_114`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_115`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_116`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_117`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_118`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_119`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_120`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_121`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_122`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_123`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_124`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_125`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_126`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_127`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_128`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_129`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_130`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_131`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_132`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_133`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_134`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_135`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_136`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_137`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_138`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_139`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_140`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_141`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_142`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_143`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_144`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_145`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_146`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_147`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_148`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_149`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_150`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_151`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_152`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_153`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_154`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_155`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_156`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_157`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_158`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_159`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_160`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_161`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_162`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_163`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_164`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_165`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_166`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.

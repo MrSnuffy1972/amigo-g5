@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1828480 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (1828512 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 55 raw-word lines |
-| Functions named and described | pass, 144 of 144 named (0 author symbols), 144 of 144 described (62 by rule, 79 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2504 of 2504 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 2560 bytes, 3 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4558 of 4558 instructions identical in start and length, 0 mismatches |
+| Functions named and described | pass, 150 of 150 named (0 author symbols), 150 of 150 described (61 by rule, 85 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2545 of 2545 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 2560 bytes, 9 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 4562 of 4562 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 22032 |
-| code | 25108 |
-| data | 1694918 |
+| code | 25126 |
+| data | 1694932 |
 | padding | 918 |
 | unused | 85504 |
 
@@ -30,14 +30,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Inferior (1996)(Ego Software)[cr ZNT](Disk 1 of 2).adf:bootblock | 1 | 17 | 1 |
 | logged disk load from Inferior (1996)(Ego Software)[cr ZNT](Disk 1 of 2).adf boot-block load | 1 | 116 | 2 |
 | logged disk load from Inferior (1996)(Ego Software)[cr ZNT](Disk 1 of 2).adf boot-block load | 1 | 616 | 64 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 747 | 14 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 751 | 14 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 783 | 31 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 35 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1915 | 24 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 86 | 4 |
-| Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 762880-763392 (code never loaded by a reference run) | 1 | 42 | 1 |
-| Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 764416-765440 (code never loaded by a reference run) | 1 | 41 | 2 |
-| Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 772096-773120 (code never loaded by a reference run) | 1 | 160 | 0 |
+| Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 762880-763392 (code never loaded by a reference run) | 1 | 42 | 3 |
+| Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 764416-765440 (code never loaded by a reference run) | 1 | 41 | 3 |
+| Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 772096-773120 (code never loaded by a reference run) | 1 | 160 | 3 |
 
 ## Cases handled
 
@@ -45,10 +45,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - inferior (1996)(ego software)[cr znt](disk 2 of 2)/Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf: custom-format (non-DOS) disk, 1728 non-empty blocks: matched against track-loaded segments
 - inferior (1996)(ego software)[cr znt](disk 1 of 2)/Inferior (1996)(Ego Software)[cr ZNT](Disk 1 of 2).adf: the boot block reads 2560 bytes from disk offset 5632 to an address (found statically); recovered as a unit
 - inferior (1996)(ego software)[cr znt](disk 1 of 2)/Inferior (1996)(Ego Software)[cr ZNT](Disk 1 of 2).adf: the boot block reads 4608 bytes from disk offset 1024 to an address (found statically); recovered as a unit
-- runtime segment an address: 347 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 592 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 360 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 609 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500-unpk01): 22 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 1470 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1481 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500-unpk00): 73 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - inferior (1996)(ego software)[cr znt](disk 2 of 2)/Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf: bytes 762880-763392 look like code no run loaded: recovered position-independently (load address unknown)
 - inferior (1996)(ego software)[cr znt](disk 2 of 2)/Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf: bytes 764416-765440 look like code no run loaded: recovered position-independently (load address unknown)
@@ -163,17 +163,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_clr_move_rts`: Short code fragment that clears the memory at an offset from a0, then copies 15 to the memory at a0, then returns.
-- `update_audio_dma`: Updates audio DMA configuration by managing global counters, calling other routines for audio processing, and writing values to hardware registers.
-- `initialize_display`: Initializes display hardware by setting up register pointers, calling initialization routines multiple times, and clearing a specific memory location.
-- `process_object_data`: Reads object properties from a structure, performs bit manipulation and arithmetic operations on coordinates, then stores computed values back into the same structure.
-- `process_input_value`: Reads a value from a structure, performs bitwise operations and conditional jumps based on its value, updates fields in another structure, and returns a modified value.
-- `update_input_value`: Reads a value from a structure, performs bitwise operations and conditional jumps based on its value, updates fields in another structure, and returns the result.
-- `process_input_range`: Processes values from a structure located at a6, performs arithmetic operations including addition and subtraction with values from the structure, and updates fields based on comparisons.
-- `calculate_and_update_2`: Processes values from a structure located at a6, performs arithmetic operations including addition and subtraction with values from the structure, updates counters based on comparisons, and calculates a result value through bit manipulation and table lookups before storing it in memory.
-- `calculate_and_update`: Processes byte values from the stack, performs bit manipulation and arithmetic operations including shifts, multiplications, and additions.
-- `process_input_value_2`: Processes input data from a structure, extracts nibbles, updates fields in the structure based on the input, and manipulates hardware register CIAA_PRA to control fire buttons and disk status.
-- `store_input_nibble`: Reads a byte from a structure, extracts the lower four bits, and stores the result at a specific offset in the same structure.
+- `disable_dma_channels`: The routine writes to a global variable five times, the last write storing a value that sets bit 15.
+- `advance_chip_audio_frame_index`: Checks two global flags for early exit; if both pass, saves registers, increments a frame index byte at chip register offset 20919, and compares it against a limit byte from a table.
+- `dispatch_chip_audio_channels`: Loads the chip audio base address into a5 and a command table pointer into a6, then calls an audio channel processing routine three times in sequence before returning.
+- `process_chip_audio_channel_entry`: Looks up an audio channel entry from a global table using a frame index, copies its parameters (sample pointer, length, threshold index) into a working structure at offset 44 of a6, then dispatches sub-commands based on a 4-bit type field and a 12-bit mask.
+- `dispatch_chip_command_handler_3`: Advances pointer registers, calls another routine, then reads a 4-bit command index from offset 2 of the structure in a6 and branches through a chain of subtractions to one of several handlers that modify a 12-bit scroll value at offset 16 of the structure, clamping it to bounds or searching a threshold table.
+- `dispatch_chip_command_handler_1`: Dispatches chip commands by branching on a 4-bit command index read from offset 3 of the structure in a6.
+- `find_next_threshold_entry`: Masks the 16-bit value at offset 0 of the structure in a6 to 12 bits, then searches a table selected by the byte at offset 18 (each entry is 74 bytes apart) for the first 16-bit threshold greater than that masked value.
+- `update_scroll_offset_and_threshold`: Updates a 16-bit scroll offset at offset 16 of the structure in a6 by adding or subtracting a speed byte from offset 23 depending on a direction flag at offset 22, clamping it against a target value at offset 24 and clearing that target when reached.
+- `update_scroll_offset_from_table`: Reads a signed index from offset 27 of the structure in a6, shifts it right by 2 and masks to 5 bits, then uses 2 bits from offset 30 to select either a direct table lookup via a PC-relative table at offset 0A1E, an inverted scaled value, or a constant 255.
+- `dispatch_chip_command_handler_2`: Calls another routine, then reads a 4-bit command index from offset 2 of the structure in a6 and branches through a chain of subtractions to one of six top-level handlers.
+- `dispatch_chip_command_handler`: Dispatches chip-level commands by extracting a 4-bit command index from offset 3 of the structure in a6 and branching to one of several handlers.
 - `negate_and_advance_string`: The routine updates a signed byte field using a nibble from a byte at offset 1F and a table of values, then clears the field if its high bit is set.
 - `frag_moveq_move_cmp_beq_dbra_rts`: Short code fragment that loads 3 into d0, then copies a fixed memory address to d1, then compares d1 with a fixed memory address, then branches if the last result was zero, then loops back while counting down d0, then returns.
 - `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (bchg.b) and then falls through into the code that follows, with no return of its own.
@@ -253,8 +253,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 762880-763392 (code never loaded by a reference run)
 
 - `clear_memory_block_2`: Writes zero values to a series of memory locations pointed to by a register, using a loop that decrements a counter until it reaches zero.
+- `waits_for_vertical_blank_transition`: Polls VPOSR bit 0 in a loop until it is clear (start of vertical blank), then polls again until it is set (end of vertical blank).
+- `stores_stride_offset_words_to_tables`: Loops 4 times storing the low word of the sum of a0 plus an offset (incrementing by 44 each iteration) into one global table at a fixed address, and the high word into another global table at a fixed address, advancing both destination pointers by 8 bytes per iteration.
 
 ### Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 764416-765440 (code never loaded by a reference run)
 
 - `setup_audio_channel`: Configures audio hardware registers for a sound channel, sets up volume and period values, and calls another routine to handle audio data movement.
+- `writes_constants_to_memory_block`: Stores six immediate values (21320, 6187, 33694, 1264, 36224, 2879) as a sequence of longwords and words into consecutive addresses starting at global location a fixed address.
 - `configure_interrupts`: Reads values from a global memory location, performs bit manipulation on one of them, and writes several computed values to specific hardware registers related to interrupts.
+
+### Inferior (1996)(Ego Software)[cr ZNT](Disk 2 of 2).adf bytes 772096-773120 (code never loaded by a reference run)
+
+- `builds_display_list_entries`: Loops 39 times, reading a byte from a table at a fixed address and combining it with an incrementing coordinate value to form coprocessor instruction words.
+- `copies_words_to_interleaved_tables`: Loops 8 times reading consecutive longwords from a source table at a fixed address, storing the low word of each into one global table at a fixed address and the high word into another global table at a fixed address, advancing both destination pointers by 8 bytes per iteration.
+- `initializes_blitter_and_coprocessor`: Sets BLTAFWM to a fixed address, BLTALWM to 65535, BLTDMOD and BLTCMOD to 38, and BLTAMOD and BLTBMOD to 2 via the custom chip base.

@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (822719 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 29 raw-word lines |
-| Functions named and described | pass, 76 of 76 named (0 author symbols), 76 of 76 described (42 by rule, 34 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1968 of 1968 (100.00%) |
+| Bytes classified (822771 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 29 raw-word lines |
+| Functions named and described | pass, 77 of 77 named (0 author symbols), 77 of 77 described (42 by rule, 35 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2158 of 2158 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2682 of 2682 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2694 of 2694 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 55907 |
-| code | 8066 |
+| code | 8118 |
 | data | 758745 |
 | padding | 1 |
 
@@ -32,12 +32,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | village | 1 | 127 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2064 | 26 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 64 | 34 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
 
 ## Cases handled
 
 - AlchemyDemo_v1.0/AlchemyDemo_v1.0.hdf: hard-disk image (AmigaDOS OFS, 896 blocks): its filesystem parses and all 9 files in it are byte-identical to the extracted tree AlchemyDemo_v1.0_hdf, which is recovered file by file; no block outside the filesystem holds data
-- runtime segment an address: 1803 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1993 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 52 bytes, added as run-time units
 
 ## Cracktros (kept, not protection)
 
@@ -144,3 +146,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `nop_padding_28`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_29`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_30`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `compare_diff_store_event_fields`: Subtracts the byte at offset 281 of the structure in a0 from the byte at offset 280, compares the result with d1, and if equal stores a 16-bit value from offset 20 of the event record in a1 into a global word at offset 150 in a6 and ORs it into another global word.

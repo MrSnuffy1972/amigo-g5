@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1822732 top-level bytes in 42 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 20 of 20 units identical (bytes and relocations), 449 raw-word lines |
-| Functions named and described | pass, 177 of 177 named (0 author symbols), 177 of 177 described (73 by rule, 91 by the local model) |
+| Functions named and described | pass, 187 of 187 named (0 author symbols), 187 of 187 described (81 by rule, 93 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1027 of 1027 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 5120 bytes, 12 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3907 of 3908 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 5120 bytes, 22 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 3969 of 3970 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 27056 |
-| code | 33972 |
-| data | 1622241 |
+| code | 34172 |
+| data | 1622041 |
 | padding | 199 |
 | unused | 139264 |
 
@@ -42,11 +42,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 | Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 1 of 2).adf bytes 721408-721920 (code never loaded by a reference run) | 1 | 35 | 2 |
-| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 1 of 2).adf bytes 724480-726016 (code never loaded by a reference run) | 1 | 69 | 2 |
-| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 1 of 2).adf bytes 736768-737280 (code never loaded by a reference run) | 1 | 31 | 2 |
+| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 1 of 2).adf bytes 724480-726016 (code never loaded by a reference run) | 1 | 80 | 2 |
+| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 1 of 2).adf bytes 736768-737280 (code never loaded by a reference run) | 1 | 51 | 7 |
 | Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 2 of 2).adf bytes 721408-721920 (code never loaded by a reference run) | 1 | 35 | 2 |
-| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 2 of 2).adf bytes 724480-726016 (code never loaded by a reference run) | 1 | 69 | 2 |
-| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 2 of 2).adf bytes 736768-737280 (code never loaded by a reference run) | 1 | 31 | 2 |
+| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 2 of 2).adf bytes 724480-726016 (code never loaded by a reference run) | 1 | 80 | 2 |
+| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 2 of 2).adf bytes 736768-737280 (code never loaded by a reference run) | 1 | 51 | 7 |
 
 ## Cases handled
 
@@ -319,6 +319,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 1 of 2).adf bytes 736768-737280 (code never loaded by a reference run)
 
+- `frag_bsr_movem_rts_2`: Short code fragment that calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_movea_move_clr_dbra_rts_2`: Short code fragment that saves registers on the stack, then copies a location in the code to a0, then copies 2815 to d0, then clears the memory at a0 (advancing a0), then loops back while counting down d0, then restores saved registers from the stack, then returns.
+- `write_bytes_to_pointer_return`: Writes three bytes in sequence to the address held in a4: first 255, then 247, then 255 again, and returns.
+- `frag_btst_beq_bsr_bra`: Short code fragment that tests bit 4 of the memory at an offset from a4, then branches if the last result was zero, then calls frag_move_ori_subi_bra_2, then jumps to another point in the code.
+- `frag_clr_rts`: Short code fragment that clears the memory at an offset from a6, then returns.
 - `frag_move_ori_subi_bra_2`: Short code fragment that copies d0 to the stack, then copies the memory at a6 to d0, then merges 129 into d0, then subtracts 1 from the memory at an offset from a6, then jumps to another point in the code.
 - `modify_and_count`: Updates a value in memory, performs bitwise operations on it, stores the result twice, then executes a loop that counts down from a fixed value before returning.
 
@@ -334,5 +339,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 2 of 2).adf bytes 736768-737280 (code never loaded by a reference run)
 
+- `frag_bsr_movem_rts_3`: Short code fragment that calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_movea_move_clr_dbra_rts_3`: Short code fragment that saves registers on the stack, then copies a location in the code to a0, then copies 2815 to d0, then clears the memory at a0 (advancing a0), then loops back while counting down d0, then restores saved registers from the stack, then returns.
+- `write_bytes_to_pointer_return_2`: Stores three consecutive bytes to the address in a4 with values 255, 247, and 255, then returns.
+- `frag_btst_beq_bsr_bra_2`: Short code fragment that tests bit 4 of the memory at an offset from a4, then branches if the last result was zero, then calls frag_move_ori_subi_bra_3, then jumps to another point in the code.
+- `frag_clr_rts_2`: Short code fragment that clears the memory at an offset from a6, then returns.
 - `frag_move_ori_subi_bra_3`: Short code fragment that copies d0 to the stack, then copies the memory at a6 to d0, then merges 129 into d0, then subtracts 1 from the memory at an offset from a6, then jumps to another point in the code.
 - `modify_and_count_2`: Updates a value in memory, performs bitwise operations on it, stores the result twice, then executes a loop that counts down from a fixed value before returning.

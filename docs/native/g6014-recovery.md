@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (910048 top-level bytes in 37 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 74 raw-word lines |
 | Functions named and described | pass, 177 of 177 named (0 author symbols), 177 of 177 described (85 by rule, 69 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 902 of 902 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 979 of 979 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 65408 bytes, 44 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 4090 of 4090 instructions identical in start and length, 0 mismatches |
 
@@ -51,8 +51,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - qattro (1989)(silverbyte creative)[cr nrg][t +10 nrg]/Qattro (1989)(Silverbyte Creative)[cr NRG][t +10 NRG].adf:qatt9: ByteKiller Data (xfd)-packed, unpacked with ancient (1056 -> 32000 bytes)
 - runtime segment an address (play-rs-m1500): 24 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500): 34 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 379 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 376 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 389 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 443 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - qattro (1989)(silverbyte creative)[cr nrg][t +10 nrg]/Qattro (1989)(Silverbyte Creative)[cr NRG][t +10 NRG].adf:qattro: crunched executable unpacked with ancient scan (TetraPack 2.1 (xfd), 29756 -> 65408 bytes), 24 of 24 windows confirmed in reference RAM, loaded at an address: recovered as u9
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 4 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 branch displacement, 1 immediate+displacement, 1 immediate
 - qattro (1989)(silverbyte creative)[cr nrg][t +10 nrg]/Qattro (1989)(Silverbyte Creative)[cr NRG][t +10 NRG].adf: blocks 1721-1759 (bytes 881152-901120) outside the filesystem hold data, not code (opcode density 0.000, entropy 1.45)

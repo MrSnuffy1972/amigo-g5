@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (905590 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 19 raw-word lines |
-| Functions named and described | pass, 78 of 78 named (0 author symbols), 78 of 78 described (11 by rule, 0 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1419 of 1422 (99.79%) |
+| Bytes classified (907058 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 0 raw-word lines |
+| Functions named and described | pass, 74 of 74 named (0 author symbols), 74 of 74 described (9 by rule, 14 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1431 of 1431 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 4608 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1867 of 1913 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2150 of 2150 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 16714 |
-| code | 7160 |
-| data | 872194 |
-| padding | 818 |
+| asset | 17226 |
+| code | 8056 |
+| data | 872289 |
+| padding | 783 |
 | unused | 8704 |
 
 ## Code units
@@ -30,16 +30,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Qwak.adf:bootblock | 1 | 34 | 3 |
 | logged disk load from Qwak.adf boot-block load | 1 | 571 | 37 |
 | logged disk load from Qwak.adf boot-block load | 1 | 215 | 10 |
-| logged disk load from Qwak.adf | 1 | 7 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 504 | 9 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 816 | 13 |
 | logged disk load from Qwak.adf | 1 | 9 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 396 | 8 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 54 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 591 | 8 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | Qwak.adf bytes 12288-16896 (code never loaded by a reference run) | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 2 |
 
 ## Cases handled
 
@@ -50,17 +45,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - prefix run f1000 ignored: it logged 7 PCs the canonical run never executed (not a prefix of it)
 - prefix run f2000 ignored: it logged 7 PCs the canonical run never executed (not a prefix of it)
-- Qwak/Qwak.adf: 4 executed PCs whose RAM was overwritten before any snapshot match its bytes 821248-821312: recovered as a unit run at an address
+- runtime segment an address (play-lgpc01): 446 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 455 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Qwak/Qwak.adf: 5 executed PCs whose RAM was overwritten before any snapshot match its bytes 819728-819808: recovered as a unit run at an address
-- 882 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 6 first-run image unit(s) in 1 version group(s); 822 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
+- 1 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 0 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - Qwak/Qwak.adf: bytes 12288-16896 look like code no run loaded: recovered position-independently (load address unknown)
-- Qwak/Qwak.adf: 5 logged loads cover 26624 bytes of the image
+- Qwak/Qwak.adf: 4 logged loads cover 26624 bytes of the image
 - Qwak/Qwak.adf: blocks 34-213 (bytes 17408-109568) outside the filesystem hold data, not code (opcode density 0.040, entropy 5.23)
 - Qwak/Qwak.adf: blocks 227-679 (bytes 116224-348160) outside the filesystem hold data, not code (opcode density 0.002, entropy 5.75)
 - Qwak/Qwak.adf: blocks 682-1200 (bytes 349184-614912) outside the filesystem hold data, not code (opcode density 0.006, entropy 5.64)
 - Qwak/Qwak.adf: blocks 1202-1599 (bytes 615424-819200) outside the filesystem hold data, not code (opcode density 0.004, entropy 5.82)
 - Qwak/Qwak.adf: blocks 1621-1759 (bytes 829952-901120) outside the filesystem hold data, not code (opcode density 0.001, entropy 4.66)
-- EVSNAP: 7 executed PCs no other source explains recovered from 1 first-execution RAM image segment(s) (44 bytes, 5 images read); 7 unmapped before, 0 after
 - 1 never-loaded region(s), 4608 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -139,9 +134,33 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `restore_all_registers_and_return`: Restores the stack pointer, pushes d1, pops all data and address registers from the stack and returns to the caller.
 - `clear_bytes_dbra_restore_regs_return`: Clears d0 plus one bytes starting at a6, stores a5 above the return address, restores all registers from the stack, releases the frame and returns.
 
-### logged disk load from Qwak.adf
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_bchg_move`: Short code fragment that flips bit d5 of the memory at a0, then copies d4 to the memory at an offset from a6, then copies d2 to the memory at an offset from a6, then copies a0 to the memory at an offset from a6, then copies d0 to the memory at a1 (advancing a1), then copies a0 to the memory at a1 (advancing a1), then copies d3 to the memory at a1.
+- `frag_movea_move_subq_bne_bra`: Short code fragment that copies 176 to a0, then copies 4 to d0, then copies 0 to the memory at a0 (advancing a0), then subtracts 1 from d0, then branches if the last result was not zero, then jumps to another point in the code.
+- `patch_global_bytes_and_jump_chip`: Tests several global bytes against specific values and writes replacement constants into different chip memory addresses when each matches, then stores a longword and word at two consecutive addresses before jumping to the chip ROM reset vector.
+- `handle_input_events_and_init_display`: First checks a global state variable and XORs or clears various globals based on its value, then saves registers, initializes display parameters by reading CIAA_PRA and joystick data, configures copper list addresses in memory, sets up interrupt handlers via the exec library, builds row offset tables, and programs playfield and blitter control words.
+- `scroll_playfield_tile_column`: Decrements a countdown counter and when it reaches zero resets it to two, advances a byte offset through a tile data table wrapping at the end, copies four words from the current position into playfield registers, increments the offset by two, calls a blitter routine and another routine via an absolute jump, then returns minus one in d0.
+- `copy_glyph_to_two_rows`: Looks up a character code in a table of up to seventy-three codes, then copies its eight glyph bytes to two destinations a fixed distance apart, one row per byte.
+- `transform_point_table_with_blitter`: Swaps two pointer globals, waits for the blitter to become idle, performs a 2D affine transform on eleven coordinate pairs from a source table using two scale factors, calls a line-drawing helper for each transformed pair, then programs the blitter again with full masks and a new destination path before filling memory.
+- `reset_blitter_masks_and_modulo`: Waits until the blitter is idle, then writes full first and last mask words, a control word and two modulo values for the blitter.
+- `build_row_offset_table`: Fills 256 consecutive words with offsets that increase by forty for each row, forming a lookup table of row start positions.
+- `draw_line_with_blitter`: Orders two endpoints, computes the step counts and octant of a line, toggles one pixel bit at the start position, and programs the blitter with the modulo, control and size values to draw the line.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `initialize_audio_and_input_state`: Stores a base address into a global pointer, fills a table of thirty-two entries with pointers spaced by a fixed stride, scans 128 bytes to find the largest value, clears a buffer region and populates another pointer table from it, sets a byte in a global variable, enables bit 1 of CIAA_PRA, zeroes all four audio volume registers, and clears several additional globals.
+- `frag_moveq_lea_move_rts`: Short code fragment that loads 0 into d0, then loads the address of a fixed memory address into a0, then copies d0 to the memory at an offset from a0 (4 times in a row), then copies 15 to a fixed memory address, then returns.
+- `increment_frame_counter_check_wrap`: Increments a global byte counter at a fixed address, then compares it against a threshold byte; if the counter has not exceeded the threshold it branches away.
+- `update_audio_channels_and_sprites`: Updates four audio channel periods by reading command bytes from a control structure, selecting pitch values from a lookup table indexed by a counter, applying direction-based offsets with clamping to bounds of 113 and 856, and writing the resulting period to AUD0LCH through AUD3LCH; also processes entity sprite commands for four entities at chip addresses starting at a fixed address via two subroutines.
+- `process_entity_command_entry`: Processes entity command structures by loading sprite data from a 30-byte-per-entry table indexed by a type nibble, computing screen positions, looking up scroll offsets in a 75-entry table, and dispatching to sub-handlers based on the low nibble of the command byte.
+- `dispatch_entity_command_subroutines_3`: Dispatches on the low nibble of the command type at offset 2 of the structure in a6, handling scroll position updates with clamping to bounds, table-based lookups across up to 36 entries indexed by an entity index from offset 18, and auto-scrolling with direction from offset 3 masked against a global mask byte.
+- `find_scroll_table_entry`: Searches a 75-entry table of 16-bit values (indexed by the byte at offset 18 of the structure in a6, each entry spaced 74 bytes apart) for the first value greater than or equal to the low 12 bits of the word at offset 0, falling back to entry 35 if none is found.
+- `update_scroll_position_with_bounds`: Reads a 16-bit counter at offset 24 of the structure in a6 and returns if zero, otherwise adds or subtracts a byte from offset 23 to a position word at offset 16 depending on a sign flag at offset 22, clamps the result against the counter value, then looks up a threshold in a table indexed by offset 18 and stores the result into a word at offset 6 of the structure in a5.
+- `dispatch_sprite_scroll_subcommands`: Reads a command byte from offset 3 of the structure in a6 and branches to handle different sub-operations: updating scroll positions using a lookup table and signed offsets, merging nibbles into a byte at offset 28, adjusting a position field with clamping at 64, or writing values to global variables and setting flags.
+- `dispatch_entity_command_subroutines_2`: Reads the low nibble of the command type at offset 2 of the structure in a6 and dispatches to handlers for scroll position updates, pointer adjustments based on table lookups, or sprite sub-commands.
+- `dispatch_entity_command_subroutines`: Reads the low nibble of a command byte at offset 3 of the structure in a6 and dispatches to various handlers: storing it at offset 18, decrementing a counter and writing to globals, merging shifted nibbles into bytes at offsets 30 or 31, performing a DMA-style memory copy loop with blitter control word writes, comparing against global values, or incrementing a global byte.
+- `update_pointer_based_on_flag`: The routine checks a high bit in a structure field; if set, it clears the field, adjusts a pointer based on a table lookup and offset, and negates the byte at the new pointer location.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (bchg.b) and then falls through into the code that follows, with no return of its own.
 
 ### logged disk load from Qwak.adf
 
@@ -149,47 +168,4 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `load_a0_with_b0_and_pad_d0`: Loads the immediate value 176 into address register a0, then performs two no-op OR operations of zero on the low byte of d0.
-- `decrement_d0_long`: Subtracts one from the longword in data register d0 and falls through to the following code without returning.
-- `branch_to_offset_132`: Performs an unconditional word-sized branch to a location 132 bytes ahead, transferring control without touching any registers.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `save_irq_state_and_disable_dma`: Pushes all registers, computes two copper list offsets from a base value, stores them, disables audio and all DMA and interrupts, saves INTENA, DMACON and ADKCON into memory, then calls exec.Forbid.
-- `setup_level_and_wait_for_fire`: Installs a copper interrupt vector, writes copper list pointers, scales a table of 23 words by four, sets up copper instructions, then polls CIA fire button, POTGOR and VHPOSR while copying sprite position words into the copper list.
-- `restore_copper_and_release_library`: Writes the saved copper list pointer from offset 38 of a1 into COP1LCH, calls a library close function, then loads 5 into d0 and calls another library function before returning.
-- `reset_custom_chip_and_restore_registers`: Writes all-ones to DMACON, INTENA and INTREQ, re-enables saved DMA and interrupt bits from memory, clears COPJMP1, pops all registers and returns zero in d0.
-- `scroll_playfield_tile_column`: Decrements a scroll counter, advances a pointer through a tile table, wraps it at the end, copies four words into playfield registers, calls the tile blitter and a library routine, then returns minus one in d0.
-- `find_byte_in_table_record`: Searches a table of up to 73 bytes for the current byte, then uses the match position to compute a record address.
-- `setup_copper_and_blitter_for_rotation`: Waits for the blitter to finish, programs blitter pointers and control registers, rotates eleven coordinate pairs using two sine values, calls a helper and a blit routine ten times, then writes color and DMA registers.
-- `reset_blitter_masks_and_modulo`: Waits until the blitter is idle, then writes full first and last mask words, a control word and two modulo values for the blitter.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `fill_palette_with_ascending_values`: Writes 256 words starting at the palette area, each incremented by forty, filling the color table with a linear ramp and returning.
-- `draw_line_with_blitter`: Orders two endpoints, computes the step counts and octant of a line, toggles one pixel bit at the start position, and programs the blitter with the modulo, control and size values to draw the line.
-- `frag_move_rts`: Short code fragment that copies d0 to the memory at a1 (advancing a1), then copies a0 to the memory at a1 (advancing a1), then copies d3 to the memory at a1, then returns.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `initialize_audio_and_input_state`: Sets up audio volume registers and initializes a table of pointers and values.
-- `silence_all_audio_channels`: Writes zero to the four AUDxVOL registers, then writes 15 to DMACON to disable the audio DMA channels and returns.
-- `increment_tick_and_compare_sound_limit`: Increments the byte at the sound tick counter, loads two PC-relative bytes, compares them and branches if below, then clears the counter and tests a flag before calling a routine.
-- `init_four_audio_channels_and_voice`: Sets up the four audio channel register blocks with their parameter tables, then computes a voice sample offset from the current voice index and triggers playback on all four channels.
-- `update_audio_channel_from_voice_table`: Reads a voice entry from the sample table, fills the channel structure with period, length and volume, writes the AUD registers and steps the volume envelope.
-- `object_state_dispatch_by_type_nibble`: Reads the low nibble of the object type byte at offset 3 of the a6 structure and branches to per-type handling, updating the a5 result word and object fields.
-- `object_vertical_motion_and_input_update`: Scans a per-object table for the object's vertical position, sets the target and direction bytes, applies input nibbles to the velocity byte and writes the resulting position to the a5 structure.
-- `object_vertical_velocity_integrate`: Computes a signed vertical step from the sine table indexed by the object's angle byte, scaled by the low nibble of offset 26, adds it to the position at offset 16 and advances the angle.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `read_high_nibble_of_a6_offset_31`: Saves d1 and a0, reads the byte at offset 31 from a6, shifts it right by four bits into d0, and returns zero or 223 depending on whether that nibble is zero.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
-- `frag_cmpi_beq_subq_subi_bra`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was zero, then subtracts 1 from a fixed memory address, then subtracts 2560 from a fixed memory address (2 times in a row), then jumps to another point in the code.

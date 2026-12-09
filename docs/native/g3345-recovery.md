@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (919808 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 14 of 14 units identical (bytes and relocations), 33 raw-word lines |
-| Functions named and described | pass, 107 of 107 named (0 author symbols), 107 of 107 described (56 by rule, 50 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1142 of 1143 (99.91%) |
-| Recovered without load address (counted in proof 1, flagged) | 12288 bytes, 6 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4093 of 4093 instructions identical in start and length, 0 mismatches |
+| Bytes classified (920100 top-level bytes in 20 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 24 of 24 units identical (bytes and relocations), 37 raw-word lines |
+| Functions named and described | pass, 124 of 124 named (0 author symbols), 124 of 124 described (56 by rule, 61 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1154 of 1154 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 12288 bytes, 18 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 4304 of 4304 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 640 |
-| code | 32384 |
-| data | 787454 |
+| code | 32526 |
+| data | 787604 |
 | padding | 2 |
 | unused | 99328 |
 
@@ -35,36 +35,56 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 207 | 35 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 67 | 10 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 67 | 10 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 41 | 9 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | Defenders of the Earth.adf bytes 78848-79360 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Defenders of the Earth.adf bytes 101376-106496 (code never loaded by a reference run) | 1 | 79 | 3 |
+| Defenders of the Earth.adf bytes 101376-106496 (code never loaded by a reference run) | 1 | 250 | 15 |
 | Defenders of the Earth.adf bytes 123904-129024 (code never loaded by a reference run) | 1 | 28 | 2 |
 | Defenders of the Earth.adf bytes 135168-136704 (code never loaded by a reference run) | 1 | 62 | 1 |
 
 ## Cases handled
 
 - Defenders of the Earth/Defenders of the Earth.adf: custom-format (non-DOS) disk, 1564 non-empty blocks: matched against track-loaded segments
-- runtime segment an address: 824 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 836 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 198 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpc02): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 109 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- 6 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 260 unexecuted gap bytes taken from the RAM snapshot; 1 not decodable
+- runtime segment an address: 38 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 38 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 29 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 2 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 2 first-run image unit(s) in 1 version group(s); 0 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - Defenders of the Earth/Defenders of the Earth.adf: bytes 78848-79360 look like code no run loaded: recovered position-independently (load address unknown)
 - Defenders of the Earth/Defenders of the Earth.adf: bytes 101376-106496 look like code no run loaded: recovered position-independently (load address unknown)
 - Defenders of the Earth/Defenders of the Earth.adf: bytes 123904-129024 look like code no run loaded: recovered position-independently (load address unknown)
 - Defenders of the Earth/Defenders of the Earth.adf: bytes 135168-136704 look like code no run loaded: recovered position-independently (load address unknown)
-- self-modifying code at an address (3 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (3 bytes change between runtime segment an address and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (3 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (3 bytes change between runtime segment an address and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (3 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (3 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (1 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (3 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (3 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (2 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (3 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (2 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (3 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (3 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (3 bytes change between runtime segment an address and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (3 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
@@ -72,8 +92,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - self-modifying code at an address (3 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (3 bytes change between runtime segment an address and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (3 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (3 bytes change between runtime segment an address and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (3 bytes change between runtime segment an address and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (3 bytes change between runtime segment an address and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (3 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (3 bytes change between runtime segment an address and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (1 bytes change between runtime segment an address and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (3 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (1 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (1 bytes change between runtime segment an address and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (1 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
 - Defenders of the Earth/Defenders of the Earth.adf: 4 logged loads cover 12288 bytes of the image
-- Defenders of the Earth/Defenders of the Earth.adf: 32 track-loaded blocks found in recovered runtime segments and classified through them
+- Defenders of the Earth/Defenders of the Earth.adf: 31 track-loaded blocks found in recovered runtime segments and classified through them
 - Defenders of the Earth/Defenders of the Earth.adf: blocks 22-31 (bytes 11264-16384) outside the filesystem hold data, not code (opcode density 0.032, entropy 5.41)
 - Defenders of the Earth/Defenders of the Earth.adf: blocks 33-42 (bytes 16896-22016) outside the filesystem hold data, not code (opcode density 0.000, entropy 4.06)
 - Defenders of the Earth/Defenders of the Earth.adf: blocks 44-48 (bytes 22528-25088) outside the filesystem hold data, not code (opcode density 0.001, entropy 2.14)
@@ -180,8 +210,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Defenders of the Earth/Defenders of the Earth.adf: blocks 1149-1153 (bytes 588288-590848) outside the filesystem hold data, not code (opcode density 0.001, entropy 4.28)
 - Defenders of the Earth/Defenders of the Earth.adf: blocks 1155-1164 (bytes 591360-596480) outside the filesystem hold data, not code (opcode density 0.000, entropy 5.82)
 - Defenders of the Earth/Defenders of the Earth.adf: blocks 1166-1171 (bytes 596992-600064) outside the filesystem hold data, not code (opcode density 0.013, entropy 6.15)
-- Defenders of the Earth/Defenders of the Earth.adf: blocks 1173-1173 (bytes 600576-601088) outside the filesystem hold data, not code (opcode density 0.031, entropy 5.74)
-- Defenders of the Earth/Defenders of the Earth.adf: blocks 1175-1175 (bytes 601600-602112) outside the filesystem hold data, not code (opcode density 0.004, entropy 4.14)
+- Defenders of the Earth/Defenders of the Earth.adf: blocks 1173-1175 (bytes 600576-602112) outside the filesystem hold data, not code (opcode density 0.017, entropy 5.76)
 - Defenders of the Earth/Defenders of the Earth.adf: blocks 1177-1186 (bytes 602624-607744) outside the filesystem hold data, not code (opcode density 0.000, entropy 5.68)
 - Defenders of the Earth/Defenders of the Earth.adf: blocks 1188-1197 (bytes 608256-613376) outside the filesystem hold data, not code (opcode density 0.001, entropy 6.83)
 - Defenders of the Earth/Defenders of the Earth.adf: blocks 1199-1208 (bytes 613888-619008) outside the filesystem hold data, not code (opcode density 0.000, entropy 5.78)
@@ -312,8 +341,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `store_shifted_value_and_dispatch`: Stores d1 shifted right by 3 at offset 16 of the structure in a6, then computes an index from d2 and either loads a word from a lookup table into offset 18 or stores d4 there.
-- `frag_move_jmp_2`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then jumps to another point in the code.
+- `dispatch_with_shifted_index_lookup`: Shifts d1 right by 3 and stores the result at offset 16 of the structure in a6.
+- `frag_move_jmp_5`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then jumps to another point in the code.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -337,53 +366,97 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `add_register_and_table_lookup`: Adds d1 to d0 in byte mode; if the result is non-negative it doubles d0, reads a word from a local table into offset 18 of a6, saves a0 at offset 1414 of a5, and tail-jumps through a4.
-- `frag_move_jmp_5`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then jumps to another point in the code.
+- `dispatch_with_byte_sum_table_lookup`: Adds d1 to d0 as bytes and if the result is non-negative, doubles it for a word index into a jump table loaded via a PC-relative lea, storing the looked-up word at offset 18 of a6.
+- `frag_move_jmp_6`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then jumps to another point in the code.
 - `frag_bra_7`: Short code fragment that jumps to another point in the code.
 - `frag_bra_8`: Short code fragment that jumps to another point in the code.
 - `frag_bra_9`: Short code fragment that jumps to another point in the code.
 - `frag_bra_10`: Short code fragment that jumps to another point in the code.
-- `read_long_store_and_dispatch`: Reads four bytes from consecutive offsets in the buffer pointed to by a0 and assembles them into a long value stored at offset 1426 of a global variable.
-- `frag_move_jmp_6`: Short code fragment that copies d4 to the memory at an offset from a6, then copies a0 to the memory at an offset from a5, then jumps to the address in a4.
-- `frag_move_jmp_7`: Short code fragment that copies d4 to the memory at an offset from a6, then copies 1 to the memory at a6, then copies a0 to the memory at an offset from a5, then jumps to the address in a4.
-- `decode_command_byte_stream_2`: Reads bytes from a fixed data buffer via a0, comparing each against the limit in d3.
+- `decode_bytes_compute_and_dispatch`: Reads three bytes from consecutive offsets in a0 and concatenates them into a global variable, then stores the sum of that value and a5 at offset 20 of a6.
+- `frag_move_jmp_7`: Short code fragment that copies d4 to the memory at an offset from a6, then copies a0 to the memory at an offset from a5, then jumps to the address in a4.
+- `frag_move_jmp_8`: Short code fragment that copies d4 to the memory at an offset from a6, then copies 1 to the memory at a6, then copies a0 to the memory at an offset from a5, then jumps to the address in a4.
+- `parse_byte_stream_dispatch_commands`: Loads a pointer to a byte stream at absolute address and reads bytes in a loop.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `dispatch_shifted_value_table_lookup`: Shifts d1 right by 3 and stores the result at offset 32 of the structure in a6.
+- `frag_move_jmp_9`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then jumps to another point in the code.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `store_value_and_dispatch_table_entry`: Stores d1 at offset 32 of the structure in a6, then computes zero minus d2 as a byte index; if non-negative it doubles the index and loads a word from a jump table into offset 34 of the structure in a6, otherwise stores d4 there.
+- `frag_move_jmp_10`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then jumps to another point in the code.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `dispatch_shifted_value_table_lookup`: Shifts d1 right by 3 and stores the result at offset 32 of the structure in a6.
+- `frag_move_jmp_9`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then jumps to another point in the code.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `dispatch_with_register_byte_sum`: Adds d1 to the low byte of d0 and checks the sign; if non-negative it doubles the result and loads a word from a jump table into offset 34 of the structure in a6, otherwise stores d4 there.
+- `frag_move_jmp_11`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then jumps to another point in the code.
 - `frag_bra_11`: Short code fragment that jumps to another point in the code.
 - `frag_bra_12`: Short code fragment that jumps to another point in the code.
 - `frag_bra_13`: Short code fragment that jumps to another point in the code.
 - `frag_bra_14`: Short code fragment that jumps to another point in the code.
-- `frag_bra_15`: Short code fragment that jumps to another point in the code.
-- `frag_bra_16`: Short code fragment that jumps to another point in the code.
-- `store_parameters_and_jump`: Advances the source pointer in a0 by one byte, then copies three bytes from it into a local buffer at offset 47 relative to the program counter.
-- `load_audio_extended_sprite_block_b`: Loads a table address into a1, copies two bytes from the command stream in a0, reads back a word pointer, adds the chip-memory base in a5, and stores the relocated longword at offset 26 of the structure in a6 plus a following word at offset 30.
-- `frag_move_beq_suba_bra_2`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then branches if the last result was zero, then copies the memory at a0 to d0, then subtracts d0 from a0, then jumps to another point in the code.
-- `frag_move_addq_bra_jmp_2`: Short code fragment that copies d5 to the memory just below a0 (moving a0 down), then adds 2 to a0, then jumps to another point in the code, then copies d4 to the memory at an offset from a6, then copies 2 to the memory at a6, then copies d4 to the memory at an offset from a5, then jumps to the address in a4.
-- `frag_move_jmp_8`: Short code fragment that copies d4 to the memory at an offset from a6, then copies a0 to the memory at an offset from a5, then jumps to the address in a4.
-- `frag_move_jmp_9`: Short code fragment that copies d4 to the memory at an offset from a6, then copies 2 to the memory at a6, then copies a0 to the memory at an offset from a5, then jumps to the address in a4.
-- `process_bytecode_command_stream`: Reads bytes from a fixed memory buffer at an absolute address, comparing each byte against a threshold in d3.
-- `frag_bra_17`: Short code fragment that jumps to another point in the code.
-- `frag_bra_18`: Short code fragment that jumps to another point in the code.
-- `frag_bra_19`: Short code fragment that jumps to another point in the code.
-- `frag_bra_20`: Short code fragment that jumps to another point in the code.
-- `frag_bra_21`: Short code fragment that jumps to another point in the code.
-- `frag_bra_22`: Short code fragment that jumps to another point in the code.
-- `store_entity_state_and_return`: Advances a pointer in a0 by one word, then copies three bytes from that buffer into a local scratch area built via lea and movea.
-- `load_audio_extended_sprite_block_c`: Loads a table address into a1, copies two bytes from the command stream in a0, reads back a word pointer, adds the chip-memory base in a5, and stores the relocated longword at offset 58 of the structure in a6 plus a following word at offset 62.
-- `frag_move_beq_suba_bra_3`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then branches if the last result was zero, then copies the memory at a0 to d0, then subtracts d0 from a0, then jumps to another point in the code.
-- `frag_move_addq_bra_jmp_3`: Short code fragment that copies d5 to the memory just below a0 (moving a0 down), then adds 2 to a0, then jumps to another point in the code, then copies d4 to the memory at an offset from a6, then copies 8 to the memory at a6, then copies d4 to the memory at an offset from a5, then jumps to the address in a4.
-- `frag_move_jmp_10`: Short code fragment that copies d4 to the memory at an offset from a6, then copies a0 to the memory at an offset from a5, then jumps to the address in a4.
-- `frag_move_jmp_11`: Short code fragment that copies d4 to the memory at an offset from a6, then copies 8 to the memory at a6, then copies a0 to the memory at an offset from a5, then jumps to the address in a4.
+- `build_state_and_dispatch_entry`: Reads three bytes from offsets 1 through 3 of the buffer in a0 to form a 32-bit value stored into a global variable, then adds that value to a5 and stores the result at offset 29 of the structure in a6.
+- `frag_move_jmp_12`: Short code fragment that copies d4 to the memory at an offset from a6, then copies a0 to the memory at an offset from a5, then jumps to the address in a4.
+- `frag_move_jmp_13`: Short code fragment that copies d4 to the memory at an offset from a6, then copies 2 to the memory at a6, then copies a0 to the memory at an offset from a5, then jumps to the address in a4.
+- `parse_opcode_stream_from_buffer`: Loops reading bytes from an absolute buffer starting at address c5fe1; if a byte is greater than or equal to d3 it reads a word from the structure in a5 indexed by the accumulated value, shifts it right by 5 into offset 64 of the structure in a6, then performs a table lookup using zero minus d2 into offset 66 and tail-jumps through a4.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `store_scaled_value_and_dispatch`: Shifts d1 right by 3 bits and stores the result as a word at offset 32 of the structure in a6.
-- `frag_move_jmp_12`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then jumps to another point in the code.
-- `frag_lsr_move_moveq_sub`: Short code fragment that shifts d1 right by 3, then copies d1 to the memory at an offset from a6, then loads 15 into d0, then subtracts d2 from d0, then loads 15 into d1.
+- `shift_value_and_dispatch_entry`: Shifts d1 right by 3 bits and stores the result at offset 64 of the structure in a6, then computes 25 minus d2 as a byte index; if non-negative it doubles the index and loads a word from a jump table into offset 66 of the structure in a6, otherwise stores d4 there.
+- `frag_move_jmp_14`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then jumps to another point in the code.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `store_raw_value_and_dispatch_entry`: Stores d1 directly at offset 64 of the structure in a6, then computes zero minus d2 as a byte index; if non-negative it doubles the index and loads a word from a jump table into offset 66 of the structure in a6, otherwise stores d4 there.
+- `frag_move_jmp_15`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then jumps to another point in the code.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `dispatch_with_thirteen_offset_second`: Adds 13 to the low byte of d0 and checks the sign; if non-negative it doubles the result and loads a word from a jump table into offset 66 of the structure in a6, otherwise stores d4 there.
+- `frag_move_jmp_16`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then jumps to another point in the code.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `dispatch_with_register_sum_second_group`: Adds d1 to the low byte of d0 and checks the sign; if non-negative it doubles the result and loads a word from a jump table into offset 66 of the structure in a6, otherwise stores d4 there.
+- `frag_move_jmp_17`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then jumps to another point in the code.
+- `frag_bra_15`: Short code fragment that jumps to another point in the code.
+- `frag_bra_16`: Short code fragment that jumps to another point in the code.
+- `frag_bra_17`: Short code fragment that jumps to another point in the code.
+- `frag_bra_18`: Short code fragment that jumps to another point in the code.
+- `store_sprite_frame_and_advance_pointer`: Reads four bytes from the buffer in a0, combines them into a 32-bit value stored into a global variable, then adds that value to a base pointer and writes the sum to offset 29 of the structure in a6.
+- `frag_move_jmp_18`: Short code fragment that copies d4 to the memory at an offset from a6, then copies a0 to the memory at an offset from a5, then jumps to the address in a4.
+- `frag_move_jmp_19`: Short code fragment that copies d4 to the memory at an offset from a6, then copies 8 to the memory at a6, then copies a0 to the memory at an offset from a5, then jumps to the address in a4.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 
 ### Defenders of the Earth.adf bytes 101376-106496 (code never loaded by a reference run)
 
 - `add_16bit_values_with_carry`: Reads two pairs of bytes from a table and performs 16-bit addition with carry propagation using roxl.b and addx.b.
 - `frag_move_addq_andi_rts`: Short code fragment that copies a location in the code to d0 (2 times in a row), then adds 2 to a fixed memory address, then masks a fixed memory address with 127, then returns.
 - `initialize_sprite_table_entries`: Loops 128 times, calling another routine each iteration and storing the returned byte into a table pointed to by a0.
+- `or_combine_words_replicate_output`: Loops d7+1 times, reading four 16-bit words from the source in a2 and OR-ing them together into d1, then writing that combined word as four consecutive 16-bit values to the destination in a3.
+- `or_combine_longs_replicate_output`: Loops d7+1 times, reading four 32-bit longs from the source in a2 and OR-ing them together into d1, then writing that combined long as four consecutive 32-bit values to the destination in a3.
+- `or_combine_mixed_width_replicate_output`: Loops d7+1 times, reading three pairs of a 32-bit long and a 16-bit word from the source in a2, OR-ing the longs into d3 and the words into d2.
+- `or_combine_dual_long_replicate_output`: Loops d7+1 times, reading eight 32-bit longs from the source in a2.
+- `frag_lea_move_bsr_rts`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 919 to d7, then calls another routine, then loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 599 to d7, then calls another routine, then returns.
+- `frag_lea_move_bsr_rts_2`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 335 to d7, then calls another routine, then loads the address of a fixed memory address into a2, then copies 41 to d7, then calls another routine, then returns.
+- `frag_lea_move_bsr_rts_3`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 209 to d7, then calls another routine, then returns.
+- `frag_lea_move_bsr_rts_4`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 251 to d7, then calls another routine, then returns.
+- `frag_lea_move_bsr_rts_5`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 80 to d7, then calls another routine, then returns.
+- `combine_and_replicate_chipset_data`: Loads ten-word blocks from a source table in chip memory, OR-folds three overlapping groups of longs and words into d3, d4, and d5, then writes the combined result four times consecutively to a destination buffer via a3.
+- `frag_lea_move_bsr_rts_6`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 511 to d7, then calls another routine, then returns.
+- `unpack_data_and_set_display_mode`: Calls three sub-routines in sequence to process data from two source buffers (at chip RAM offsets a fixed address and a fixed address) with iteration counts of 125, 17, and 43.
 
 ### Defenders of the Earth.adf bytes 123904-129024 (code never loaded by a reference run)
 

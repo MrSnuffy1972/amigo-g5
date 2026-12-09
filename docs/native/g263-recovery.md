@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (249672 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 5 raw-word lines |
 | Functions named and described | pass, 422 of 422 named (0 author symbols), 422 of 422 described (29 by rule, 103 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 4939 of 4939 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 4941 of 4941 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 215365 bytes, 4 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 6784 of 6784 instructions identical in start and length, 0 mismatches |
 
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 4877 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 4879 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - HeadOverHeels_v1.0_1674/HeadOverHeels/AMIGA: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 3 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 3 immediate

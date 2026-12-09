@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (918016 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 21 raw-word lines |
-| Functions named and described | pass, 324 of 324 named (0 author symbols), 324 of 324 described (179 by rule, 132 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3467 of 3467 (100.00%) |
+| Bytes classified (918080 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 19 raw-word lines |
+| Functions named and described | pass, 327 of 327 named (0 author symbols), 327 of 327 described (179 by rule, 135 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3699 of 3699 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 63196 bytes, 10 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6727 of 6727 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6813 of 6813 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 104063 |
-| code | 15918 |
-| data | 130727 |
+| code | 15972 |
+| data | 130737 |
 | padding | 3756 |
 | unused | 663552 |
 
@@ -28,12 +28,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Logistic (19xx)(Amigo)[h Legend].adf:Legend | 5 | 390 | 12 |
-| Logistic (19xx)(Amigo)[h Legend].adf:type | 2 | 434 | 12 |
+| Logistic (19xx)(Amigo)[h Legend].adf:type | 2 | 434 | 15 |
 | Logistic (19xx)(Amigo)[h Legend].adf:log.07#unpacked | 1 | 1662 | 155 |
 | Logistic (19xx)(Amigo)[h Legend].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 126 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 451 | 10 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 465 | 10 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3131 | 115 |
 | Logistic (19xx)(Amigo)[h Legend].adf:Legend#unpacked | 1 | 586 | 10 |
 
@@ -48,12 +48,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - logistic (19xx)(amigo)[h legend]/Logistic (19xx)(Amigo)[h Legend].adf:log.08: PowerPacker Data (xfd)-packed, unpacked with ancient (18524 -> 25106 bytes)
 - logistic (19xx)(amigo)[h legend]/Logistic (19xx)(Amigo)[h Legend].adf:log.09: PowerPacker Data (xfd)-packed, unpacked with ancient (10324 -> 22000 bytes)
 - runtime segment an address: 119 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk00): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 270 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 1901 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 292 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 2111 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - logistic (19xx)(amigo)[h legend]/Logistic (19xx)(Amigo)[h Legend].adf:Legend: crunched executable unpacked with ancient scan (emu (own depacker stub), 35876 -> 63196 bytes), 17 of 17 windows confirmed in reference RAM, loaded at an address: recovered as u8
-- self-modifying code at an address (2 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: runtime segment an address +26A, runtime segment an address (play-rs-m1500-unpk00) +2A, runtime segment an address (play-rs-m1500-unpk00) +3E, runtime segment an address +56
-- self-modifying code at an address (1 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: runtime segment an address +56, runtime segment an address +42, logistic (19xx)(amigo)[h legend]/Logistic (19xx)(Amigo)[h Legend].adf:Legend#unpacked +292, logistic (19xx)(amigo)[h legend]/Logistic (19xx)(Amigo)[h Legend].adf:Legend#unpacked +2A6
+- self-modifying code at an address (2 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: runtime segment an address +26A, runtime segment an address (play-lgpc01) +2A, runtime segment an address (play-lgpc01) +3E, runtime segment an address +56
+- self-modifying code at an address (1 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address): both forms recovered; writer: runtime segment an address +56, runtime segment an address +42, logistic (19xx)(amigo)[h legend]/Logistic (19xx)(Amigo)[h Legend].adf:Legend#unpacked +292, logistic (19xx)(amigo)[h legend]/Logistic (19xx)(Amigo)[h Legend].adf:Legend#unpacked +2A6
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 5 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 3 address, 1 call target, 1 immediate
 - logistic (19xx)(amigo)[h legend]/Logistic (19xx)(Amigo)[h Legend].adf:Legend: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 - 1 never-loaded region(s), 63196 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
@@ -98,6 +98,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_subsystem_via_dispatch_calls`: Stores 1 into a global variable at offset 616 of a2, then repeatedly loads the constant 232 into d0 and a pointer from various offsets in a2 into a4 before calling through the function pointer in a5.
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
 - `frag_move_movea_jsr_jmp`: Short code fragment that copies 232 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to the address in a6.
+- `validate_and_increment_2`: Validates a longword value against specific constants, increments a counter in a structure when a match is found, and returns with a zero value in d1.
+- `validate_and_increment`: Validates a longword value against specific constants, increments a counter in a structure when a match is found, and returns with a zero value.
+- `process_graphics_data`: Checks two longword values in a structure and calls a routine twice for each non-zero value, then calls another routine with a specific parameter and jumps to a pointer.
 
 ### Logistic (19xx)(Amigo)[h Legend].adf:log.07#unpacked
 
@@ -274,20 +277,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `compare_and_set_word_values`: Adds 4 to a long variable at one address and subtracts 4 from another.
+- `update_counter_values`: Increments a global variable, decrements another, compares the first with specific constants, and updates a word at a fixed address based on comparison results.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `update_timer_by_state`: Increments a global counter by 4, then compares it against two state values (774 and 830) to set a word at offset 570 to either 1721 or 1209.
-- `copy_bitplane_data_and_start_blit`: Decrements a byte counter; when it reaches zero, resets it to 5 and increments a frame counter that wraps around.
+- `set_display_flags`: Compares global variables with specific constants and sets words at fixed addresses to predefined values based on matching conditions.
+- `initialize_bitmap_transfer`: Initializes bitmap transfer parameters by setting up pointers, checking a counter, performing calculations, and configuring hardware registers for graphics operations.
 - `frag_subi_bne_move`: Short code fragment that subtracts 1 from a fixed memory address, then branches if the last result was not zero, then copies 2 to a fixed memory address, then copies a fixed memory address to d0.
-- `adjust_and_store_offset_values`: Adds 256 to d0, then compares the result against two specific constants.
-- `init_music_sample_table`: Scans a byte table starting at offset 952 of a data block for the largest value by iterating up to 127 times.
+- `update_screen_coords`: Updates screen coordinate values based on input register contents and conditional comparisons, storing results to fixed memory locations.
+- `initialize_audio_samples`: Searches a byte table for the smallest value, builds a pointer table by linking zeroed entries to sample addresses, sets bit 1 of a global variable, and clears several audio registers.
 - `frag_clr_move_rts`: Short code fragment that clears a fixed memory address (4 times in a row), then copies 15 to a fixed memory address, then returns.
-- `update_audio_channel_positions`: Increments a global channel counter, resets it to zero if it exceeds a limit, and then updates the high-byte position registers for four audio channels by calling a helper routine.
-- `process_audio_command_entry`: Reads a command entry pointer from a table indexed by a counter, decodes its type nibble and mode flags, and either dispatches to a subroutine for mode three or writes DMA control register values and audio channel parameters (length, period, data address) into the custom chip registers at offsets 160 through 212.
+- `update_audio_channels`: Updates audio channel pointers and lengths in hardware registers based on a global counter, cycling through four audio channels.
+- `update_object_state`: Processes object movement and state updates based on input data, including position, speed, and boundary checks.
 - `mask_and_compare_word`: The routine reads a word from a pointer, masks it to twelve bits, stores the masked value into an offset of the same structure and clears a byte at another offset.
-- `process_structure_command_modes`: Reads a 16-bit command word from offset 2 of the structure in a6, masks it to twelve bits, and dispatches on its low nibble (modes zero through four).
+- `update_movement`: Processes movement commands based on input data, updates position and speed values in a structure, and handles boundary checks for position limits.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

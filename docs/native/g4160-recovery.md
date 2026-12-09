@@ -9,9 +9,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (901280 top-level bytes in 20 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 0 raw-word lines |
 | Functions named and described | pass, 865 of 865 named (0 author symbols), 865 of 865 described (258 by rule, 185 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 10244 of 10244 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 10248 of 10248 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 17963 of 17963 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 18068 of 18068 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -534,14 +534,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_link_moveq_move_bsr_unlk_rts`: Short code fragment that creates a stack frame in a6, then loads 1 into d0, then copies d0 to a fixed memory address, then calls another routine, then copies the memory at an offset from a6 to d0, then removes the stack frame held in a6, then returns.
 - `set_cursor_char`: Reads a byte from a pointer, uses it as an index to look up a value in a table, and stores the result in a global variable.
 - `check_global_flag_and_process_data`: Tests a global flag and, if set, calls several other routines with arguments derived from global variables and a stack buffer, then stores the result of one call into a local variable and passes it on.
-- `traverse_and_free_list`: Traverses a linked list structure recursively, calling another routine on each node's data before freeing the original list structure.
-- `free_linked_list_nodes`: Traverses a linked list structure, recursively calls another routine on each node's data, and then clears both the head pointer and next pointer of the list structure to zero.
-- `process_entry_table`: Iterates through a table of entries, selects those for which a callback returns non-zero, records their addresses and priority values, then repeatedly picks the smallest priority, marks it, and calls another routine with the stored address and a parameter.
-- `store_pointer_and_link`: Obtains a pointer from another routine, copies the value pointed to by the input pointer into the memory pointed to by that returned pointer, and if the copied value is non-zero it stores the returned pointer at an offset from that value.
-- `process_linked_list_recursive`: Walks a linked list structure by following next pointers, recursively calls another routine on each node's data, and then processes child nodes stored in each node before continuing to the next node.
-- `propagate_linked_list_flags`: Walks a singly linked list whose head pointer is stored in a global variable, compares field pairs, sets or clears a flag bit based on equality conditions.
-- `initialize_save_descriptor`: Initializes fields of a descriptor structure using values from a source structure, allocates a raster buffer based on dimensions, and attempts up to four times to obtain a handle for the area, storing each result in the descriptor.
-- `iterate_and_dispatch`: Loops four times, calling another routine and passing its result together with a global variable and an extra output pointer to a second routine, then calls another routine with the original parameter.
 - `process_linked_list`: Iterates through a linked list of pointers stored in a global variable, calling another routine for each element until it returns zero.
 - `handle_resource_lookup`: Loads a resource using a library routine, checks if the resource matches a specific value in a lookup table, and jumps to an appropriate handler based on the comparison result.
 - `frag_bra_12`: Short code fragment that jumps to another point in the code.
@@ -571,6 +563,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_and_push_entry`: Tests a memory location for zero and branches if not zero.
 - `frag_clr_rts_5`: Short code fragment that clears a fixed memory address (2 times in a row), then returns.
 - `check_three_flags`: Tests three global variables for non-zero and, if set, calls another routine with a single argument taken from a global variable.
+- `traverse_and_free_list`: Traverses a linked list structure recursively, calling another routine on each node's data before freeing the original list structure.
+- `free_linked_list_nodes`: Traverses a linked list structure, recursively calls another routine on each node's data, and then clears both the head pointer and next pointer of the list structure to zero.
+- `process_entry_table`: Iterates through a table of entries, selects those for which a callback returns non-zero, records their addresses and priority values, then repeatedly picks the smallest priority, marks it, and calls another routine with the stored address and a parameter.
+- `store_pointer_and_link`: Obtains a pointer from another routine, copies the value pointed to by the input pointer into the memory pointed to by that returned pointer, and if the copied value is non-zero it stores the returned pointer at an offset from that value.
+- `process_linked_list_recursive`: Walks a linked list structure by following next pointers, recursively calls another routine on each node's data, and then processes child nodes stored in each node before continuing to the next node.
+- `propagate_linked_list_flags`: Walks a singly linked list whose head pointer is stored in a global variable, compares field pairs, sets or clears a flag bit based on equality conditions.
+- `initialize_save_descriptor`: Initializes fields of a descriptor structure using values from a source structure, allocates a raster buffer based on dimensions, and attempts up to four times to obtain a handle for the area, storing each result in the descriptor.
+- `iterate_and_dispatch`: Loops four times, calling another routine and passing its result together with a global variable and an extra output pointer to a second routine, then calls another routine with the original parameter.
 - `parse_script_bytecode`: Walks a byte stream interpreting control bytes to perform jumps and conditional skips using a table of offsets, returning the byte following the processed segment or a null pointer when the stream ends.
 - `parse_script_bytecode_2`: Walks a byte stream interpreting control bytes to perform jumps and conditional skips using a table of offsets, returning the byte following the terminating marker.
 - `encrypt_data_range`: Encrypts a data range by XORing each byte with values from a key table in a cyclic manner using a global variable as the key source.

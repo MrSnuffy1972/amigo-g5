@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (792130 top-level bytes in 68 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 326 of 326 named (0 author symbols), 326 of 326 described (132 by rule, 177 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3367 of 3367 (100.00%) |
+| Functions named and described | pass, 344 of 344 named (0 author symbols), 344 of 344 described (138 by rule, 189 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3508 of 3508 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6394 of 6394 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6758 of 6758 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 27370 |
-| code | 21478 |
-| data | 743272 |
+| code | 22644 |
+| data | 742106 |
 | padding | 10 |
 
 ## Code units
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | game.slave | 1 | 97 | 14 |
 | VC | 1 | 185 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5420 | 251 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5784 | 269 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 53 | 28 |
 | unit:u1#packproof-0#unpacked | 1 | 639 | 30 |
 
@@ -64,7 +64,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - CaptainDynamo_v1.2_0995/CaptainDynamo_v1.2_0995_hdf/CaptainDynamo/data/SPRITES.RAW: Imploder Data (xfd)-packed, unpacked with ancient (64030 -> 166464 bytes)
 - CaptainDynamo_v1.2_0995/CaptainDynamo_v1.2_0995_hdf/CaptainDynamo/data/STARS: Imploder Data (xfd)-packed, unpacked with ancient (306 -> 1288 bytes)
 - CaptainDynamo_v1.2_0995/CaptainDynamo_v1.2_0995_hdf/CaptainDynamo/data/TIFONT.RAW: Imploder Data (xfd)-packed, unpacked with ancient (1026 -> 1924 bytes)
-- runtime segment an address: 3311 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 3452 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - CaptainDynamo_v1.2_0995/CaptainDynamo_v1.2_0995_hdf/CaptainDynamo/data/VC: IMP: File Imploder stream found by ancient scan (30014 -> 45692 bytes) but only 2 of 16 sampled windows are in reference RAM: not used
 - u1#packproof-0: code lead from fmtread (45692 bytes, hunk exe), 2 of 16 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
@@ -167,9 +167,27 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_bounds_and_update_entity_c`: Applies the same two-stage bounds test using offsets 0 and 4 of the structure in a0 against globals at chip-memory offsets 390 and 394 with margins of 28 and 35.
 - `lookup_word_from_global_table`: Reads a long from offset 8 of the structure in a0, doubles it to form a byte index, loads a 16-bit value from a global table using that index and stores it at offset 16 of the same structure, then calls another routine before returning.
 - `check_bounds_and_update_entity_d`: Mirrors the bounds-check pattern using offset 0 minus 4 versus global plus 28, then offset 4 plus 13 versus another global plus 35.
-- `lookup_word_from_table_ac4`: Saves registers a0 and a1, reads a long from offset 8 of the structure in a0, doubles it to form a word index, then loads a 16-bit value from the table at global address 2756 using that index and stores it at offset 16 of the structure.
 - `check_bounds_and_update_entity_e`: Uses the same two-stage bounds check against globals at chip-memory offsets 390 and 394.
 - `frag_movem_addq_move_andi_bsr_rts`: Short code fragment that saves registers on the stack, then adds 1 to the memory at an offset from a0, then copies the memory at an offset from a0 to d0, then masks d0 with 14, then copies a location in the code to the memory at an offset from a0, then restores saved registers from the stack, then calls another routine, then returns.
+- `advance_fragment_animation_frame`: Advances a two-level frame counter (offsets 4 and 2) in a sub-structure at offset 8 of the object, wrapping at 2 and 5 respectively, then selects a word from one of two animation tables based on flags at offsets 0 and 5 of the sub-structure, stores it at offset 16 of the object, and calls a fragment-move routine.
+- `check_object_boundary_contact`: Tests a word at offset 0 of the structure in a3 for nonzero to select between two branches; in each branch it compares the word at (a2) against a boundary value at offset 6 or 8 of the structure, stepping (a2) by minus 8 or plus 8 and rechecking, then either clamps (a2) to the boundary or resets fields at offsets 0, 2, and 4 of the structure when a type field at offset 2 equals 6.
+- `test_overlap_and_spawn_object`: Checks whether an object's x-coordinate (offset 0 of a2) and y-coordinate (offset 4) fall within screen bounds stored in global variables, then tests two additional global flags; if all conditions pass it clears offset 18 of the structure, calls another routine to find a free slot using coordinates derived from the object, increments a counter, sets a timer global, and conditionally adjusts it further.
+- `update_object_position_and_clip`: Advances an object's position by its velocity from offset 4 of a linked sub-structure, reverses direction when out of bounds, calls three update routines, then computes sprite clip bounds twice using the global scroll value at 372.
+- `frag_tst_bne_cmpi_beq_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then compares a fixed memory address with 36, then branches if the last result was zero, then compares a fixed memory address with 30, then branches if the last result was zero, then returns.
+- `test_bounds_set_direction_negative`: Compares the x-coordinate at offset 0 of a2 (minus 4) and y-coordinate at offset 4 (plus 4) against screen boundary globals to check if an object is within a region; if so it sets offset 8 of the structure in a3 to 1, clears a global variable, sets another global to 1, and stores negative one at offset 4 of the structure in a3.
+- `test_bounds_set_direction_positive`: Similar to R3 but subtracts 34 from the x-coordinate at offset 0 of a2 for the horizontal bounds check; if both horizontal and vertical overlap tests pass it sets offset 8 of the structure in a3 to 1, clears a global variable, sets another global to 1, and stores positive one at offset 4 of the structure in a3.
+- `update_scroll_position_from_object`: Tests a word at offset 8 of the structure in a3; if nonzero it reads a word from (a2) into d0, selects one of two data addresses via a pc-relative lea based on whether a word at offset 4 of a3 is negative, subtracts 27 from d0 when that word is negative, sets a global flag to 1, and branches into another routine's code.
+- `update_scroll_and_camera_position`: Subtracts 5 from d0 and stores the result in a global scroll variable, clears another global, compares a0 against a stored camera pointer and if different updates it and calls another routine; then reads the y-coordinate at offset 4 of the structure in a2, adds 8, and stores it in a vertical scroll global.
+- `reset_state_and_save_coordinates`: Checks three conditions: word at offset 8 of a3 is nonzero, a global variable is nonzero, and a byte flag is nonzero; if all pass it sets a global to 6, clears that global and another, clears offsets 4 and 8 of the structure in a3, then copies two screen-boundary globals into saved-coordinate globals at offsets corresponding to addresses for x and y positions.
+- `frag_movea_bsr_rts_2`: Short code fragment that copies a0 to a2, then copies the memory at an offset from a2 to a3, then calls frag_move_sub_bsr_movea_rts, then calls another routine (3 times in a row), then copies a2 to a0, then calls another routine, then returns.
+- `compute_two_clip_bounds_calls`: Copies a2 to a0, computes an x-coordinate by adding 8 to the word at offset 0 and a y-coordinate from offset 4 minus 23 minus a global scroll value, then calls another routine with those coordinates and a sprite index derived from offset 8 of a3 plus 132; repeats similarly with y-offset minus 16 and sprite index 131.
+- `advance_counter_and_clamp_range`: Adds the word at offset 0 of the structure in a3 to both offsets 2 and 8, masks offset 8 with 3, then clamps the value at offset 2 to the range 0 through 5; finally stores half the clamped value plus 148 into offset 16 of the structure in a2.
+- `frag_move_add_cmp_blt_ble_neg_rts`: Short code fragment that copies the memory at an offset from a3 to d0, then adds d0 to the memory at a2, then copies the memory at a2 to d0, then compares d0 with the memory at an offset from a3, then branches if the comparison was less, then compares d0 with the memory at an offset from a3, then branches if the comparison was less or equal, then negates the memory at an offset from a3, then returns.
+- `test_screen_overlap_call_handler`: Checks whether the x-coordinate at offset 0 of a2 (plus 4) falls within screen bounds from a global, then tests the y-coordinate at offset 4 against another bound that is adjusted by minus 10 if a global flag is nonzero; if both overlap tests pass it calls another routine.
+- `frag_movea_bsr_tst_beq_rts`: Short code fragment that copies a0 to a2, then copies the memory at an offset from a2 to a3, then calls check_bounds_then_call_handler, then tests the memory at an offset from a3, then branches if the last result was zero, then calls another routine (2 times in a row), then returns.
+- `frag_tst_bne_subq_bge_move_rts`: Short code fragment that tests the memory at an offset from a3, then branches if the last result was not zero, then subtracts 1 from the memory at an offset from a3, then branches if the comparison was greater or equal, then copies the memory at an offset from a3 to the memory at an offset from a3 (2 times in a row), then returns.
+- `frag_subq_rts`: Short code fragment that subtracts 1 from the memory at an offset from a3, then returns.
+- `loop_compute_clip_bounds_for_row`: Reads a count from offset 0 of the structure in a3 and an x,y coordinate pair from a2, subtracting a global scroll value from y; if a flag at offset 2 is nonzero it calls another routine twice with different sprite indices from globals, then loops over the count using dbra, calling another routine each iteration while advancing the x-coordinate by 32.
 - `frag_lea_bsr_move_addq_rts`: Short code fragment that loads the address of a location in the code into a0, then loads the address of a fixed memory address into a1, then calls another routine, then copies a fixed memory address to d0, then adds 6 to d0, then copies d0 to a fixed memory address, then adds 6 to d0, then copies d0 to a fixed memory address, then returns.
 - `check_bounds_then_call_handler`: Computes an offset from a word at offset 0 of the structure in a3, multiplied by 32, with an additional adjustment if the word at offset 2 is nonzero.
 - `frag_movea_bsr_tst_bne_rts`: Short code fragment that copies a0 to a2, then copies the memory at an offset from a2 to a3, then calls another routine (2 times in a row), then tests the memory at an offset from a3, then branches if the last result was not zero, then calls another routine, then returns.

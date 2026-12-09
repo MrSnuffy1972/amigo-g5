@@ -8,29 +8,29 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1099035 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 21 raw-word lines |
-| Functions named and described | pass, 366 of 366 named (0 author symbols), 366 of 366 described (109 by rule, 228 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 4535 of 4535 (100.00%) |
+| Functions named and described | pass, 365 of 365 named (0 author symbols), 365 of 365 described (109 by rule, 227 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 4580 of 4580 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 21248 bytes, 166 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8911 of 8911 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 8912 of 8912 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 274651 |
-| code | 32630 |
-| data | 791707 |
+| code | 32632 |
+| data | 791705 |
 | padding | 47 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| SuperObliteration | 4 | 5673 | 162 |
+| SuperObliteration | 4 | 5673 | 161 |
 | game.slave | 1 | 89 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 46 | 26 |
 | OSEmu.400 (raw code file, load address unknown) | 1 | 3066 | 166 |
@@ -38,10 +38,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - SuperObliteration_v1.1/SuperObliteration_v1.1.hdf: hard-disk image (AmigaDOS OFS, 1184 blocks): its filesystem parses and all 6 files in it are byte-identical to the extracted tree SuperObliteration_v1.1_hdf, which is recovered file by file; no block outside the filesystem holds data
-- 7 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- 9 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - SuperObliteration_v1.1/SuperObliteration_v1.1_hdf/SuperObliteration/OSEmu.400: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
@@ -75,7 +75,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_masked_value_2`: Fetches a byte from a table using a masked value from a memory offset and updates a secondary memory location.
 - `load_masked_value`: Loads a byte from a table into a memory location combined with another value, provided a specific condition is met.
 - `modify_masked_value`: Increments or decrements a word in a memory location based on bits in a byte, then masks the result to four bits.
-- `decrement_masked_value`: Decrements a value in a memory location and applies a bitmask if a specific bit is set in a byte.
 - `update_status_flags_2`: Checks bits in a byte to update a specific memory location and a word, then returns a masked value.
 - `clear_byte`: Sets a single byte at a specific offset in a memory block to zero.
 - `accumulate_masked_nibble_2_2`: Retrieves a byte from a table based on a masked nibble and stores it in a memory location.
@@ -243,7 +242,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `update_game_state`: Reads a condition from a flag register and returns immediately if the condition is true.
+- `update_status_byte`: Decrements a counter at offset 86 of a global structure and updates a 32-bit value at offset 6198 of the same structure, then reads a 16-bit value from another global structure and stores it at offset 8 of the first structure before returning.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

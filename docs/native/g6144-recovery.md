@@ -39,7 +39,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- runtime segment an address (play-rs-m1500): 52 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 52 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - crack down (1990)(u. s. gold)[cr acc]/Crack Down (1990)(U. S. Gold)[cr ACC].adf:part1: DefJam Cruncher 3.2 (xfd) stream found by ancient scan (237116 -> 262144 bytes) but only 0 of 124 sampled windows are in reference RAM: not used
 - crack down (1990)(u. s. gold)[cr acc]/Crack Down (1990)(U. S. Gold)[cr ACC].adf:part2: DefJam Cruncher 3.2 (xfd) stream found by ancient scan (202108 -> 225280 bytes) but only 0 of 98 sampled windows are in reference RAM: not used
 - crack down (1990)(u. s. gold)[cr acc]/Crack Down (1990)(U. S. Gold)[cr ACC].adf:part3: crunched executable unpacked with ancient scan (DefJam Cruncher 3.2 Pro (xfd), 159496 -> 520708 bytes), 94 of 94 windows confirmed in reference RAM, loaded at an address: recovered as u8
@@ -129,9 +129,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra`: Short code fragment that jumps to another point in the code.
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
 - `frag_lea_moveq_tst_beq_subq_addq_dbra_r`: Short code fragment that loads the address of a location in the code into a0, then loads 3 into d0, then tests the memory at a0, then branches if the last result was zero, then subtracts 1 from the memory at a0, then adds 8 to a0, then loops back while counting down d0, then returns.
-- `start_audio_dma_transfer`: Compares a priority byte from a source table entry against the current value in a destination slot, updating the slot if the new priority is equal or higher.
-- `configure_audio_dma_channels`: Writes the value 33295 to offset 150 of the custom chip registers to configure DMA audio, then loops four times setting up channel parameters (audio length, period, data pointer) at successive 16-byte offsets starting at offset 160 of the custom base, calling a subroutine each iteration to process the setup.
-- `configure_dma_with_bitmask_waits`: Writes hardware control values to offsets 150, 154, and 156 of the structure in a0, then repeatedly waits for bit 15 of the global mask at offset 30 of that structure to become nonzero before writing further values to the structure and fields at offsets 4, 6, 8, and 10 of the data structure in a1.
+- `configure_dma_from_descriptor`: Looks up two descriptor tables indexed by d0 and d1 scaled by 8, compares a priority byte from the second table against the first, and conditionally jumps to another routine if the existing priority is higher.
+- `setup_audio_dma_channels`: Loads the custom chip base address into a0, sets DMACON to enable audio DMA, then loops four times calling another routine to configure each of four audio channels.
+- `configure_audio_channels`: Sets up audio channel control values in a structure pointed to by a0, writing constants to offsets 150, 154, and 156, then conditionally updates fields of a secondary data structure at a1 based on bitwise AND between a mask parameter d1 and a global value at offset 30 of the a0 structure.
 
 ### Crack Down (1990)(U. S. Gold)[cr ACC].adf:part3#unpacked
 

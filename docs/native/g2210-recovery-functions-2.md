@@ -2,9 +2,270 @@
 
 ## Functions (part 2 of 2)
 
-### diskfont.library
+### It Came from the Desert (1989)(MirrorSoft)(Disk 1 of 3)[h Nostalgy].adf:dshell
 (continued)
 
+- `traverse_and_free_list`: Recursively walks a linked list, calling itself on the node at offset 44 when that field is nonzero, then invokes another routine to free the current node before advancing to the next node.
+- `allocate_and_populate_object_array`: Allocates a memory block based on the sum of two short values and populates it by iterating through two separate loops that read data from a table and store pointers into the new block.
+- `check_accumulated_values`: Calls a routine with a pointer from a4 on the stack, then checks if the result in a0 is non-zero and if words at offsets -13526 and -13524 of a4 are non-zero; if all conditions are met, it clears d0 and checks if a byte at offset 4 of a0 is 1 or 2.
+- `process_list_and_set_flags`: Checks specific bits and values in a list pointed to by a0 to clear or set a word at offset -13524 of a4, then copies a byte and a word from the list into a table at offset -13518 of a4.
+- `allocate_and_initialize_structures`: Calls a routine to get a pointer, then if non-zero, calls another routine to get a second pointer; if both are non-zero, it calls a third routine with a pointer and a value, and if that returns zero, it sets a word at offset -13504 of a4 to 1, otherwise it sets it to 0 and performs further structure initialization and calls a routine with a pointer from a structure in a1.
+- `clear_structure_pointers`: Checks if the pointer at offset -13506 of a4 is non-zero, and if so, sets a word at offset 28 of the structure in a0 to 10, stores a pointer at offset 40, and calls several routines to recursively initialize the structure and its members before clearing them.
+- `increment_and_process_data`: Increments a longword at offset -13472 of the structure in a4, and if the word at offset -13568 is non-zero, it calls another routine.
+- `initialize_data_block`: Clears a longword at offset -12792 of a4, stores a pointer to a routine at offset -12788 of a4, clears offsets -12806 and -12802 of a4, sets a byte at offset -12798 of a4 to 2, clears a byte at offset -12797 of a4, stores a pointer to a constant address at offset -12796 of a4, and calls a routine with the value 5 and the address of offset -12806 of a4.
+- `call_library_function`: Calls a function via a pointer using two arguments.
+- `check_pointer_validity`: Loads a pointer from offset 8 of a5 into a0 and branches to another routine if the value pointed to by a0 is non-zero.
+- `replace_list_node_string`: Compares strings or data, then replaces a pointer in a linked list node with a new pointer and updates the node's next pointer.
+- `update_blitter_parameters`: Calculates a product from two values in a structure, then performs a series of Blitter register updates and bit manipulations based on values at various offsets within that structure.
+- `clear_and_callback_structures`: Calls four parameterless routines, then calls two routines via pointers in a4, then checks three pointers at offsets -13400, -13404, and -13408 of a4 and calls a routine with the pointer at each location, then calls a routine with the result of a routine called on the value at offset 10776 of a4, and finally calls several more routines via pointers in a4 and one routine with a word from offset 8 of a5.
+- `execute_callback_list`: Pushes a word to the stack and calls a routine at a fixed offset relative to the program counter.
+- `initialize_system_resources`: Performs a sequence of initialization tasks including populating structures, loading resources into global memory, and zeroing out a table of sixteen entries.
+- `perform_blitter_area_fill`: Configures and executes a Blitter operation to fill or copy a rectangular area of memory.
+- `empty_c_function_5`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `execute_conditional_callbacks`: Checks a word at a specific offset in a structure; if non-zero, it calls a routine using a pointer from offset 16, then potentially calls three more routines using pointers from offset 20 and offset 8, depending on the results and values in the structure.
+- `process_table_rotation`: Iterates through a table of words, performing bitwise rotations on each value and updating a counter and a flag.
+- `recalculate_value_with_modulo`: Calls another routine, masks the result in d0 to 16 bits, divides a word from the stack by d0, and returns after swapping the result.
+- `update_table_value_2`: Decrements a counter in a table and adds the value at a specific offset to another location within the same table.
+- `initialize_asset_structure`: Clears an array of eight 32-bit integers and calls expand_string_commands to populate a destination buffer from a source table.
+- `compare_null_terminated_strings`: Iterates through two null-terminated strings by comparing their characters and returns the difference between the final character values processed.
+- `transfer_register_to_stack`: Loads a word from an offset of 12 relative to a5 into d4, then restores d4 from the stack before returning.
+- `empty_c_function_12`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_13`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_14`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_15`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_16`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `replace_list_node_string_2`: Calls another routine using a pointer from a4 and two arguments, then if the result is non-zero, it calls another routine to increment the result and calls another routine to store this new value at offset 4 of the result.
+- `replace_list_node_string_2_2`: Clears a word at offset -13082 of a4, then checks a byte at offset 8 of a5; if non-zero, it replaces the pointer at offset 8 of a5 with a constant address, otherwise it traverses a linked list by calling a routine with a pointer from offset -4 of a5 and the value at offset 4 of that pointer, and if the result is non-zero, it calls another routine.
+- `empty_c_function_6`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_7`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `clear_structure_pointers_2`: Checks two specific offsets in a structure for non-zero values to execute a routine and then clears those offsets.
+- `update_and_call_structure`: Reads a value from a structure field, adds one to it, stores the result back, then calls a routine with the updated value and stores a constant at offset 38 of the structure.
+- `unlink_and_reset_list`: Walks a linked list using the head pointer at offset -13586, calls a routine on each node while advancing to the next node, and then clears the head pointer and returns zero.
+- `empty_c_function_8`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `extend_byte_to_long`: Saves registers a2 and a3 to the stack, loads a byte from offset 9 of a5 into d0, and extends it to a longword before branching.
+- `manage_linked_list_nodes`: Checks a pointer at offset 10 of a structure; if non-zero, it calls a routine to traverse a list, potentially freeing nodes, and then either inserts a new node into a list or clears several fields in a new structure based on bit 0 of a byte at offset 11 of a structure.
+- `remove_linked_list_node_2`: Checks if a longword at offset 10 of a5 is non-zero; if it is, it clears d0, loads a byte from offset 15 of a5 into d0, pushes that byte and the pointer from offset 10 of a5 onto the stack, and calls a routine with a pointer from offset -322 of a4 and the address of offset 44 of that pointer.
+- `clear_and_branch_6`: Loads a pointer from an offset of a structure pointed to by a4, pushes a value from offset 2c of that pointer to the stack, calls another routine, cleans the stack, clears a longword at offset 2c of the pointer, and branches to another routine.
+- `update_structure_fields`: Pushes a byte from offset 15 of a5 and a longword from offset 10 of a5 to the stack, calls a routine using a pointer from a4, cleans the stack, and if the byte from offset 15 is non-zero, copies longwords from offsets 16 and 20 of a5 to offsets 24 and 28 of a new structure in a2, then clears offsets 32 and 36 of that structure before branching.
+- `process_chained_callbacks`: Calls a routine with a value from a structure in a4, and if the result is not zero, performs several calculations and calls multiple other routines to update various fields in a structure pointed to by the result, finally clearing two long values in that structure and branching to another routine.
+- `call_and_update_structure`: Pushes a byte and a longword from a structure onto the stack, calls another routine using a pointer from a global structure, and if the result is not zero, stores two longwords from the original structure into offsets 32 and 36 of the returned pointer.
+- `shift_and_store_longword`: Loads a longword from offset 16 of the structure in a5 into d0, performs an arithmetic shift right by 16 bits, stores the result in a word at offset 9860 of the structure in a4, and if that word is not zero, branches to an earlier instruction; otherwise it stores 1 in that word and branches to another routine.
+- `set_offset_28`: Loads a longword from offset 10 of a5, shifts it right by 4, stores the result in offset 28 of a structure pointed to by a0, clears a word at offset 2ad6 of a4, and branches to another routine.
+- `calculate_difference`: Calculates a value by shifting a longword from offset 16 of a5 right by 4 and subtracting a longword from offset 9910 of a4; if the result is not negative, it stores this value in offset 40 of a structure in a0 and clears a word at offset 10966 of a4 before branching.
+- `set_bit_in_structure_2`: Loads a pointer from offset 10 of a5 and sets bit 1 of a byte at offset 11 of that pointer before branching.
+- `frag_movea_andi_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then masks the memory at an offset from a0 with 65533, then jumps to another point in the code.
+- `process_table_and_flags`: Checks bit 0 of a byte at offset 11 of a structure in a0, and if set, calls three different routines using pointers from a structure in a1 and a4, then clears a word at offset -178 of a4 and sets a word at offset 9914 of a4 before branching.
+- `update_scaled_values`: If bit 0 of a byte at offset 11 of a structure in a0 is set, it calls two routines using a pointer from a4, sets two words at offsets -178 and -176 of a4 to 1, and stores two right-shifted longwords from offsets 16 and 20 of a5 into offsets -174 and -172 of a4 before branching.
+- `set_word_to_max`: Loads a pointer from offset -142 of a4 and sets a word at offset 2a of that pointer to all ones before branching.
+- `scale_and_store_word`: Takes a longword from a structure, right-shifts it by 16 bits, and stores the resulting word into a global variable before branching to another routine.
+- `copy_byte_to_offset`: Pushes a byte from offset 15 of a5 and a longword from offset 10 of a5 to the stack, calls a routine using a pointer from a4, cleans the stack, and stores a longword from offset 10 of a5 into offset 38 of a structure in a2 before branching.
+- `set_scaled_word`: Pushes a byte from offset 15 of a5 and a longword from offset 10 of a5 to the stack, calls a routine using a pointer from a4, cleans the stack, and stores a right-shifted word from offset 16 of a5 into offset 60 of a structure in a2, setting it to 1 if the shifted value is zero before branching.
+- `call_and_scale_values`: Pushes a byte and a longword from a structure onto the stack, calls another routine using a pointer from a global structure, and then takes two longwords from the original structure, right-shifts each by 16 bits, and stores them at offsets 48 and 50 of the returned pointer.
+- `update_scaled_values_2`: Calls a routine using parameters from a structure in a5, then compares a value from a structure in a5 with a shifted version of a value from a structure in a5 to store a word into offset 52 or 54 of a structure in a2.
+- `initialize_jump_sequence`: Calls a routine, stores a word at offset 28c2 of the structure in a4, and then branches to another routine.
+- `clear_global_word`: Clears a 16-bit value in a global variable and then branches to another routine.
+- `decrement_and_store_scaled_value`: Takes a longword from a structure, right-shifts it by 16 bits, decrements the result, and stores the resulting word at offset 42 of a structure pointed to by a global pointer before branching to another routine.
+- `copy_values_to_table`: Loops up to 32 times, copying a word from offset 18 of the structure in a5 to a table at offset 642 of the structure in a4, then calls another routine and modifies two values in the structure in a4.
+- `process_scaled_table_entries`: Increments a counter in a global variable and uses its value to fetch a word from a table via a pointer, then performs a loop that continues while the counter is less than 32.
+- `swap_table_entries_by_index`: Swaps two 16-bit words in a table at offset 642 of the global structure, using indices derived from long values at offsets 16 and 20 of the frame structure shifted right by 16 bits.
+- `frag_move_moveq_asr_asl_lea_bra`: Short code fragment that copies the memory at an offset from a5 to d0, then loads 16 into d1, then shifts d0 right by d1, then shifts d0 left by 1, then loads the address of the memory at an offset from a4 into a0, then copies the memory at an offset from a5 to an indexed entry from a0, then copies 1 to the memory at an offset from a4, then jumps to another point in the code.
+- `execute_callback_logic`: Checks if a pointer at an offset in a table is non-null and if a byte at offset 15 of a structure in a5 is 16, then pushes several values from a5 onto the stack and calls a function pointer retrieved from a table at 10788.
+- `extend_byte_to_long_2`: Loads a byte from offset 9 of a5, extends it to a word, pushes it to the stack, and calls another routine.
+- `copy_buffer_from_source`: copies a sequence of words from a source address to a destination buffer and sets a global flag or clears a global variable.
+- `recurse_unconditionally`: Takes three values from offsets 20, 18, and 16 of a5, scales them by shifting left by 16, pushes them onto the stack, then pushes a byte from offset 15, a pointer from offset 10, and a word from offset 9 extended to a word before calling another routine.
+- `update_counter_and_call`: Decrements a word at offset 40 of a structure in a2, updates a global variable at offset 10966 of a4, and if certain conditions are met, calculates an offset and calls a routine with several values pushed from a structure.
+- `traverse_and_update_list`: Walks a singly linked list using the pointer stored at the current node, and for each node with the low bit of the byte at offset 11 clear it adds the node's offsets 4 and 5 to the second and third arguments, calls a routine with those adjusted values, and returns zero when a global counter at offset 7c9e reaches zero; otherwise it leaves offsets 6, 7, 4 and 5 of each node unchanged and continues.
+- `allocate_and_initialize_linked_structure`: Allocates a new structure via a library call, recursively processes child nodes, and populates the structure with values derived from a table and arithmetic operations involving division and multiplication.
+- `traverse_linked_list_5`: Recursively traverses a linked structure, calling functions on child elements and releasing memory for each node.
+- `search_table_for_value`: Iterates through a table of words, comparing them against a calculated value that decreases by two each iteration, and stores a pointer to the next element in a destination table if a match is found.
+- `search_pointer_list`: Calls a routine to search a table using a value from offset 20 of a structure, and if the result is non-zero and bit 2 of a byte at offset 17 is set, calls the same routine again using a value from offset 148 of the structure.
+- `verify_summed_bounds_overlap`: Adds a word from offset 52 to a word from offset 12 of a structure, subtracts one, and compares the result to a word at offset 12 of a second structure; it returns 1 if the comparison fails to meet the threshold, otherwise it returns 0.
+- `compare_summed_values_2`: Adds a word from offset 12 of a3 to a word from offset 52 of a3, subtracts one, and compares the result to a word at offset 12 of a2.
+- `compare_summed_values`: Adds a word from offset 14 of a structure in a2 to a word from offset 54 of the same structure, subtracts one, compares the result to a word at offset 14 of a structure in a3, and branches based on the result.
+- `compare_offset_values`: Adds a 16-bit value from an offset of a structure in a3 to another 16-bit value at a different offset in a3, subtracts one, and compares the result against a 16-bit value at an offset in a2.
+- `transfer_registers_and_branch`: Stores the contents of registers a2 and a3 into specific offsets of a global structure and then branches to another routine.
+- `validate_and_return`: Sets up a stack frame, retrieves pointers from the structure in a5, calls verify_summed_bounds_overlap, and then either returns or sets d0 to 1 and returns.
+- `frag_bra_11`: Short code fragment that jumps to another point in the code.
+- `push_and_call_subroutine`: Pushes two 32-bit values onto the stack, calls another routine, and branches to another routine based on the value in d0.
+- `frag_movea_bra`: Short code fragment that copies the memory at a3 to a3, then jumps to another point in the code.
+- `frag_moveq_bra_4`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
+- `retrieve_structure_pointers`: Saves registers a2 and a3 to the stack, loads a pointer from offset 8 of a5 into a2 and a pointer from offset 12 of a5 into a3, and then sets d0 to either a2 or a3 depending on whether they are zero, before restoring the registers and returning.
+- `validate_multiple_pointers`: Tests bit 0 of a byte at offset 11 of a structure pointed to by a0 (derived from a2) and a0 (derived from a3), then calls a routine to validate both pointers before potentially setting d0 to 1.
+- `frag_bra_12`: Short code fragment that jumps to another point in the code.
+- `validate_pointer_and_branch`: Pushes two long words onto the stack, calls a routine, and if the return value in d0 is not zero, sets d0 to 1 and branches to another routine.
+- `frag_bra_13`: Short code fragment that jumps to another point in the code.
+- `check_bit_and_validate`: Tests bit 0 of a byte at offset 11 of a structure in a0, and if set, pushes two pointers onto the stack, calls a routine, and if d0 is not zero, performs memory moves and branches.
+- `frag_bra_14`: Short code fragment that jumps to another point in the code.
+- `load_and_branch_pointer`: Loads a pointer from offset 44 of the structure in a2 into a2, moves it to d0, and branches to another routine if d0 is zero; otherwise, it pushes a3 and a2 onto the stack, calls another routine, and then branches based on the value of d0.
+- `frag_movea_bra_2`: Short code fragment that copies the memory at a2 to a2, then jumps to another point in the code.
+- `frag_moveq_bra_5`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
+- `initialize_and_check_pointer`: Sets up a stack frame, saves registers, loads three values from the structure in a5, and if the value from offset 16 of the structure in a5 is not zero, branches to another routine; otherwise it returns.
+- `calculate_and_copy_byte`: Calculates differences between signed values from a structure in a2, calls two different routines using a4, performs a signed division, and stores a byte from a table into a location on the stack.
+- `frag_moveq_bra_6`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
+- `check_library_result`: Calls a routine via a pointer, then returns zero if the result is zero or matches a specific constant, otherwise returns one.
+- `clear_array_elements_2`: Calculates a product of two 16-bit values from a structure in a2, uses the result to find an offset in a table, and enters a loop that calls another routine with two arguments and clears a 4-byte value at each step.
+- `expand_string_commands`: Unpacks and writes a sequence of characters or control tokens into a destination buffer, where certain control characters trigger the copying of a specified number of bytes from a source string or pointer-based table.
+- `empty_c_function_9`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `execute_chained_pointers`: It calls the routine whose address is stored at a base offset minus 31986, passing the input parameter, then feeds the returned value through the routine at offset minus 32010 and finally through the routine at offset minus 31968 before returning.
+- `compare_string_case_insensitive`: This routine compares two strings by converting certain characters to a common case and checking for equality.
+- `clear_global_fields`: Sets several fields within a global structure to zero.
+- `clear_and_execute_callbacks`: Clears several fields in a global structure and executes two different callback routines if their respective pointers are non-zero.
+- `get_pointer_value`: This routine returns the value stored at the address pointed to by the input parameter.
+- `process_string_and_callbacks`: Copies bytes from a structure in a5 to a local buffer until a colon is reached, calls several routines using parameters from a5 and a4, and updates various offsets in a4 including a pointer and a word.
+- `process_string_list`: Iterates through a list of strings by calling routines to get values and compare strings, updating a counter and a global variable until a limit is reached or a comparison fails.
+- `check_and_call_routine`: Checks if a 16-bit value at an offset of a structure in a4 is non-zero, and if so, calls another routine and performs a jump to an indirect address based on the result.
+- `check_and_close_file`: If a 16-bit value at offset 2ad8 of a global structure is non-zero and matches the input parameter, it calls a routine via a pointer in a global structure; otherwise it returns.
+- `load_resource_pointers`: It calls the routine at offset minus 31944 with the arguments 10001 and 273a, storing the result at offset 11046, then calls the same routine with 10001 and 139d, storing that result at offset 11054.
+- `call_resource_functions`: Calls a function twice using pointers stored in a global structure and specific identifiers.
+- `copy_memory_block_2`: Copies a specified number of bytes from a source table to a destination buffer and updates the source pointer.
+- `initialize_table_values`: It stores the value 9 at offset 11034, 1 at offset 11036, 511 at offset 11038, 256 at offset 11044, and derives the shorts at offsets 11042 and 11040 from the value at 11038.
+- `increment_and_update_table`: It sets the value at offset 11044 to 256, and if the short at offset 11034 is below 12 it increments that value and recomputes the shorts at offsets 11036, 11038, 11040 and 11042 from it.
+- `shift_and_store_bits`: It loops over bytes from a source pointer, shifting each into a 32-bit accumulator at offset 15064 while advancing the pointer.
+- `empty_c_function_10`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `process_bitstream_and_update_table`: Reads a bitstream using a series of calls to extract data, then enters a loop that updates a table by inserting bytes and shifting subsequent entries.
+- `execute_callback_and_clear`: The routine checks if a global pointer is non-zero, calls the function pointed to using two arguments, and then sets the global pointer to zero.
+- `copy_string_to_buffer`: Copies bytes from a source pointer to a destination pointer until a zero byte is encountered, including the terminator.
+- `compute_string_length`: Walks forward through a zero-terminated byte string and returns the number of bytes before the terminator.
+- `skip_whitespace_and_digits`: Checks if the byte at the address in a2 is a space or a digit, and if it is a digit, increments the pointer in a2 and loops.
+- `fill_buffer_with_count`: The routine iterates a specified number of times, writing the current loop counter value as a byte to a destination buffer and incrementing the pointer.
+- `convert_to_uppercase`: Checks if an input byte is a lowercase ASCII letter and subtracts a constant to convert it to uppercase if it is.
+- `convert_to_lowercase`: Checks if an input byte is an uppercase ASCII letter and adds a constant to convert it to lowercase if it is.
+- `compare_two_byte_strings`: The routine compares two byte strings byte by byte.
+- `initialize_memory_buffer`: Clears a block of memory by writing zero in a loop, stores the stack pointer and a library base pointer into a structure in a4, then conditionally calls routines based on a bit test and a return value from a library function.
+- `load_constant_address`: Loads the constant value 7ffe into register a4 and returns.
+- `allocate_and_setup_buffer`: Allocates a memory block sized from a global variable, writes the four-byte signature 'XAN' to its start, and initializes several fields of the block, then branches on a returned pointer to either set up a callback chain or set flags in two words before recording further results into the block.
+- `move_d0_to_d5`: Moves the contents of register d0 into register d5.
+- `parse_command_string_2`: Calculates a string length from a structure, calls another routine to retrieve a data block, and then parses that block into individual tokens by handling whitespace and quoted substrings.
+- `tiny_move_3`: Small routine of 1 instruction that copies d0 to d0.
+- `set_short_constant`: Sets a 16-bit constant in register d0 and branches to another location.
+- `copy_string_with_limit_3`: Finds the end of a null-terminated string and then copies bytes from a source pointer to a destination pointer until either a null terminator is encountered or a specified byte count reaches zero.
+- `copy_string_pad_zeros_3`: Copies bytes from a source to a destination up to a specified count or until a null terminator is found, then fills any remaining bytes in the count with zeros.
+- `multiply_32_bit_values`: Computes the full 64-bit product of two 32-bit values using the cross terms of their 16-bit halves.
+- `process_window_data_2`: Performs a series of library calls and data manipulations involving a structure in a6, including updating a value at offset 15126 of a4 and setting several fields in a structure pointed to by a0 based on results from other routines.
+- `copy_d0_to_d5`: Copies the longword value from register d0 into register d5.
+- `store_parameter_and_call`: Stores a 32-bit value from d4 into a location pointed to by an offset in a4, calls another routine with a pointer to a structure and a second argument, clears a byte at the stored location, and returns.
+- `increment_and_store_byte`: Increments a global integer and stores a byte at the location pointed to by the previous value of that integer.
+- `format_signed_string`: An eight-instruction routine that calls two different routines to convert numeric values into signed string representations.
+- `parse_format_specifier`: Parses a string following a percent character to identify format specifiers, updating a structure in a5 with numeric values, string lengths, or pointers.
+- `perform_signed_division_2`: Reads two signed 32-bit inputs, determines the sign of the result, calls another routine to perform division, and returns a 32-bit value combined with the second input.
+- `prepare_signed_division`: Clears d4, checks the sign of d0 and d1, negates them if they are negative, and calls another routine with the absolute value of d1 in d0.
+- `call_and_return_concatenated_2`: Calls another routine and returns a 64-bit value formed by concatenating the original d1 contents with the value left in d1 by the call.
+- `recursive_call_2`: Calls another routine and then returns, where the called routine is the same as the caller.
+- `perform_32bit_division_2`: Performs a 32-bit integer division using the values in registers d0 and d1.
+- `execute_conditional_callback_3`: Checks if a pointer at an offset of a structure in a4 is non-zero, calls that routine, and then calls another routine using two values from the stack.
+- `execute_indirect_callbacks`: Loops to call a routine a number of times taken from a structure field, then calls it once more with two computed arguments, checks several flags, and executes indirect function pointers stored at various offsets.
+- `pop_and_return_3`: Pops a longword from the stack into register D4 and then returns.
+- `close_resource_handle`: Checks if a provided index is within a valid range and if its corresponding pointer is non-zero; if so, it calls another routine to close the resource and clears the pointer, otherwise it sets a global error status and returns -1.
+- `call_library_vector_18`: Library stub: loads a library base from a global variable and calls the library function at offset minus 18 of that base, returning its result to the caller.
+- `call_library_vector_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 6 of that base, returning its result to the caller.
+- `call_library_vector_12`: Library stub: loads a library base from a global variable and calls the library function at offset minus 12 of that base, returning its result to the caller.
+- `call_close_4`: Wrapper that calls the dos library function Close and returns its result to the caller.
+- `indirect_jump_via_pointer`: Performs an indirect jump to an address retrieved from a structure pointed to by a global variable.
+- `call_current_dir_4`: Wrapper that calls the dos library function CurrentDir and returns its result to the caller.
+- `call_date_stamp`: Wrapper that calls the dos library function DateStamp and returns its result to the caller.
+- `call_delay`: Wrapper that calls the dos library function Delay and returns its result to the caller.
+- `call_info`: Wrapper that calls the dos library function Info and returns its result to the caller.
+- `call_input_4`: Wrapper that calls the dos library function Input and returns its result to the caller.
+- `call_lock`: Wrapper that calls the dos library function Lock and returns its result to the caller.
+- `call_open_4`: Wrapper that calls the dos library function Open and returns its result to the caller.
+- `call_output_4`: Wrapper that calls the dos library function Output and returns its result to the caller.
+- `call_read_3`: Wrapper that calls the dos library function Read and returns its result to the caller.
+- `call_seek`: Wrapper that calls the dos library function Seek and returns its result to the caller.
+- `call_un_lock_4`: Wrapper that calls the dos library function UnLock and returns its result to the caller.
+- `execute_indirect_function`: Fetches a pointer from a structure at an offset of 1016 from a base address stored in a register, then performs an indirect jump to the address found at an offset of 48 from that fetched pointer.
+- `call_write_4`: Wrapper that calls the dos library function Write and returns its result to the caller.
+- `call_library_vector_168`: Library stub: loads a library base from a global variable and calls the library function at offset minus 168 of that base, returning its result to the caller.
+- `call_library_vector_108_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 108 of that base, returning its result to the caller.
+- `call_library_vector_450`: Library stub: loads a library base from a global variable and calls the library function at offset minus 450 of that base, returning its result to the caller.
+- `execute_indirect_jump`: Performs an indirect jump to an address retrieved by following a pointer in a structure at an offset of 1494 from a base address stored in a register, then applies a 414 byte offset to that retrieved address.
+- `call_library_vector_414_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 414 of that base, returning its result to the caller.
+- `allocate_and_initialize_structure`: Calls a routine to get a value, then uses a library call to allocate a structure; if successful, it populates the structure with provided parameters and calls several other routines to complete initialization.
+- `initialize_data_structure_2`: When offset 10 of the structure is nonzero it recursively calls itself on that structure, then stores 255 at offset 8, all ones at offset 20, calls itself on the byte at offset 15, and finally makes a library call with the structure and the value 34.
+- `call_library_vector_354`: Library stub: loads a library base from a global variable and calls the library function at offset minus 354 of that base, returning its result to the caller.
+- `call_library_vector_330`: Library stub: loads a library base from a global variable and calls the library function at offset minus 330 of that base, returning its result to the caller.
+- `call_allocate_with_base`: Pushes the pointer stored at offset 8 of the frame onto the stack, calls a library function to allocate a new structure, and returns.
+- `call_with_frame_pointer`: Pushes the pointer stored at offset 8 of the frame onto the stack, calls another routine, and returns.
+- `assign_structure_link`: If a provided pointer is non-zero, it calls a library function to allocate a new structure and, upon success, sets its type byte to 5 and links it to the provided pointer and a value from the stack.
+- `initialize_structure_and_call`: If the value in a2 is not zero, it sets a byte at offset 8 of the structure in a2 to 255, sets 32-bit values at offsets 20 and 24 to all ones, and calls another routine with a2 and a 16-bit value from offset 18 of the structure as arguments; otherwise it returns.
+- `jump_to_library_offset_minus_198`: Performs an indirect jump to a routine located at an offset of minus 198 from a library base stored in a table.
+- `call_library_vector_198_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_456`: Library stub: loads a library base from a global variable and calls the library function at offset minus 456 of that base, returning its result to the caller.
+- `jump_to_library_offset_minus_294`: Performs an indirect jump to a routine located at an offset of minus 294 from a library base stored in a table.
+- `call_library_vector_294_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_library_vector_132_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
+- `jump_to_library_offset_minus_210`: Performs an indirect jump to a routine located at an offset of minus 210 from a library base stored in a table.
+- `call_library_vector_210_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_336`: Library stub: loads a library base from a global variable and calls the library function at offset minus 336 of that base, returning its result to the caller.
+- `call_library_vector_372_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
+- `setup_pointer_chain`: Stores the address of its pointer argument into the memory location pointed to by the argument, adds four to that stored value, clears the next word in the pointed-to block, and stores the original pointer value into the following word.
+- `call_library_vector_444`: Library stub: loads a library base from a global variable and calls the library function at offset minus 444 of that base, returning its result to the caller.
+- `jump_to_library_offset_minus_552`: Performs an indirect jump to a routine located at an offset of minus 552 from a library base stored in a table.
+- `call_library_vector_552_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
+- `call_library_vector_498`: Library stub: loads a library base from a global variable and calls the library function at offset minus 498 of that base, returning its result to the caller.
+- `call_library_vector_174`: Library stub: loads a library base from a global variable and calls the library function at offset minus 174 of that base, returning its result to the caller.
+- `call_library_vector_360`: Library stub: loads a library base from a global variable and calls the library function at offset minus 360 of that base, returning its result to the caller.
+- `call_library_vector_378_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 378 of that base, returning its result to the caller.
+- `call_library_vector_384_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 384 of that base, returning its result to the caller.
+- `call_library_vector_258`: Library stub: loads a library base from a global variable and calls the library function at offset minus 258 of that base, returning its result to the caller.
+- `call_library_vector_264`: Library stub: loads a library base from a global variable and calls the library function at offset minus 264 of that base, returning its result to the caller.
+- `call_library_vector_252`: Library stub: loads a library base from a global variable and calls the library function at offset minus 252 of that base, returning its result to the caller.
+- `call_library_vector_300`: Library stub: loads a library base from a global variable and calls the library function at offset minus 300 of that base, returning its result to the caller.
+- `call_library_vector_366`: Library stub: loads a library base from a global variable and calls the library function at offset minus 366 of that base, returning its result to the caller.
+- `call_library_vector_78_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
+- `call_library_vector_372_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
+- `call_library_vector_378_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 378 of that base, returning its result to the caller.
+- `call_library_vector_462`: Library stub: loads a library base from a global variable and calls the library function at offset minus 462 of that base, returning its result to the caller.
+- `call_library_vector_246`: Library stub: loads a library base from a global variable and calls the library function at offset minus 246 of that base, returning its result to the caller.
+- `call_library_vector_576`: Library stub: loads a library base from a global variable and calls the library function at offset minus 576 of that base, returning its result to the caller.
+- `call_library_vector_564`: Library stub: loads a library base from a global variable and calls the library function at offset minus 564 of that base, returning its result to the caller.
+- `call_library_vector_540`: Library stub: loads a library base from a global variable and calls the library function at offset minus 540 of that base, returning its result to the caller.
+- `call_library_vector_570`: Library stub: loads a library base from a global variable and calls the library function at offset minus 570 of that base, returning its result to the caller.
+- `call_library_vector_282`: Library stub: loads a library base from a global variable and calls the library function at offset minus 282 of that base, returning its result to the caller.
+- `call_library_vector_390`: Library stub: loads a library base from a global variable and calls the library function at offset minus 390 of that base, returning its result to the caller.
+- `call_library_vector_198_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_468`: Library stub: loads a library base from a global variable and calls the library function at offset minus 468 of that base, returning its result to the caller.
+- `call_library_vector_360_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 360 of that base, returning its result to the caller.
+- `call_library_vector_204`: Library stub: loads a library base from a global variable and calls the library function at offset minus 204 of that base, returning its result to the caller.
+- `call_library_vector_222`: Library stub: loads a library base from a global variable and calls the library function at offset minus 222 of that base, returning its result to the caller.
+- `call_library_vector_216_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 216 of that base, returning its result to the caller.
+- `call_library_vector_240`: Library stub: loads a library base from a global variable and calls the library function at offset minus 240 of that base, returning its result to the caller.
+- `call_library_vector_210_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_456_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 456 of that base, returning its result to the caller.
+- `call_library_vector_306_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
+- `call_library_vector_342`: Library stub: loads a library base from a global variable and calls the library function at offset minus 342 of that base, returning its result to the caller.
+- `call_library_vector_354_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 354 of that base, returning its result to the caller.
+- `call_library_vector_66`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
+- `call_library_vector_60`: Library stub: loads a library base from a global variable and calls the library function at offset minus 60 of that base, returning its result to the caller.
+- `call_library_vector_54`: Library stub: loads a library base from a global variable and calls the library function at offset minus 54 of that base, returning its result to the caller.
+- `call_library_vector_228`: Library stub: loads a library base from a global variable and calls the library function at offset minus 228 of that base, returning its result to the caller.
+- `call_library_vector_402`: Library stub: loads a library base from a global variable and calls the library function at offset minus 402 of that base, returning its result to the caller.
+- `call_library_vector_270`: Library stub: loads a library base from a global variable and calls the library function at offset minus 270 of that base, returning its result to the caller.
+- `call_library_vector_96_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 96 of that base, returning its result to the caller.
+- `call_library_vector_90_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 90 of that base, returning its result to the caller.
+- `call_library_vector_78_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
+- `call_library_vector_390_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 390 of that base, returning its result to the caller.
+- `call_library_vector_30`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `execute_chained_library_calls_e2`: Pushes the constant negative 226 onto the stack and jumps to another routine.
+- `execute_chained_library_calls_ac`: Pushes the constant negative 92 onto the stack and jumps to another routine.
+- `dispatch_indirect_callback`: Calls a routine to evaluate a callback and stores its result, choosing between two possible outputs based on whether the first result is zero.
+- `chain_result_to_output_3`: Calls a routine with a pointer to a global variable, passes the result to another routine, and then passes a word to a third routine.
+- `tiny_addq_eori`: Small routine of 2 instructions that adds 7 to d3, then exclusive-ors 0 into d0.
+
+### 10
+
+- `return_constant`: Returns the constant an address in d0 to the caller without any other effect.
+
+### 7
+
+- `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
+
+### diskfont.library
+
+- `branch_to_library_code`: As library code, it performs a short branch to an offset of 80.
+- `check_and_set_font_handle`: This library routine calls a routine via a table entry using a library base.
+- `manage_font_resource`: As library code, it attempts to open two resources via library calls; if both succeed, it updates a linked list by setting a pointer at offset 42 of a structure to point to a new location and clears the value at offset 4 of that location; otherwise it calls other library routines to clean up and returns zero.
+- `update_font_list_2`: As library code, it checks if a 16-bit value at an offset of a structure in a6 is non-positive, performs a linked list removal by updating pointers, and calls another routine.
+- `update_font_list`: As library code, if two 16-bit values at offsets 58 and 64 of a structure in a6 satisfy specific conditions, it calls three different routines via pointers, performs arithmetic on a value from offset 52, and updates a linked list; otherwise, it sets bit 7 of a byte at offset 22 of the structure in a6 and returns.
 - `set_bit_and_clear_d0`: As library code, it sets bit 7 of a byte at offset 14 of the structure in a6 and clears d0.
 - `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 - `clear_flag_and_increment_counter`: Library code that clears the most significant bit of a byte at a fixed offset and increments a short integer at another fixed offset.
@@ -60,6 +321,10 @@
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `frag_movem_movea_jsr_moveq_rts`: Short code fragment that saves registers on the stack, then copies a1 to a2, then copies an address to a0, then copies the memory at an offset from a2 to a1, then copies the memory at an offset from a2 to a2, then calls the routine whose address is in a2, then restores saved registers from the stack, then loads 0 into d0, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -71,6 +336,16 @@
 - `jump_vector_entry_108`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_109`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_110`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_124`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_125`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_126`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_127`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_128`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_129`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_130`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_131`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_132`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_133`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_111`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_4`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_5`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -84,11 +359,14 @@
 - `jump_vector_entry_113`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_12`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_13`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_134`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_135`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_14`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_15`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_16`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_114`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_115`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_136`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_17`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_18`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_19`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -97,18 +375,39 @@
 - `jump_vector_entry_21`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_117`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_118`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_137`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_138`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_139`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_22`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_23`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_140`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_141`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_142`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_143`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_24`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_25`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_144`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_145`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_26`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_27`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_28`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_146`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_147`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_148`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_149`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_150`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_151`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_152`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_153`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_154`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_155`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_156`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_29`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_30`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_119`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_31`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_32`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_157`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_33`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_34`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_35`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -129,6 +428,7 @@
 - `jump_vector_entry_121`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_49`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_50`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_158`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_51`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_52`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_53`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -142,6 +442,7 @@
 - `jump_vector_entry_61`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_62`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_63`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_159`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_64`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_65`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_66`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -152,6 +453,7 @@
 - `jump_vector_entry_71`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_72`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_73`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_160`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_74`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_75`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_76`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -165,6 +467,7 @@
 - `jump_vector_entry_84`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_85`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_86`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_161`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_87`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_88`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_89`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -187,4 +490,19 @@
 - `jump_vector_entry_101`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_3`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_6`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_7`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `jump_vector_entry_102`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry_162`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_8`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_9`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_10`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_11`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_163`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_tst_move_rte`: Short code fragment that tests a fixed memory address (2 times in a row), then copies 16271 to a fixed memory address, then returns from the exception.

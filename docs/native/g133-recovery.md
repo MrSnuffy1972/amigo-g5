@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1843997 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 17 of 17 units identical (bytes and relocations), 94 raw-word lines |
-| Functions named and described | pass, 650 of 650 named (0 author symbols), 650 of 650 described (175 by rule, 456 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 5905 of 5905 (100.00%) |
+| Functions named and described | pass, 638 of 638 named (0 author symbols), 638 of 638 described (173 by rule, 446 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 6905 of 6905 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 20880 bytes, 208 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 12601 of 12602 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 12615 of 12616 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 933699 |
-| code | 46462 |
-| data | 863816 |
+| code | 46520 |
+| data | 863758 |
 | padding | 20 |
 
 ## Code units
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Disk.1:bootblock | 1 | 89 | 4 |
 | logged disk load from Disk.1 | 1 | 89 | 4 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 8714 | 400 |
+| logged disk load from Disk.1 | 1 | 8728 | 388 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.2 | 1 | 0 | 0 |
 | logged disk load from Disk.2 | 1 | 0 | 0 |
@@ -206,7 +206,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_structure_data_2`: Loads data from a structure's array using an index, updates fields in the current structure with values from that array, and decrements a counter field.
 - `initialize_structure_data`: Initializes multiple data fields within a structure pointed to by a0, including memory table setup and conditional updates based on comparison results, then performs similar initialization for another structure referenced via a global pointer.
 - `frag_subq_beq_bpl_addq_bne_bsr_andi_add`: Short code fragment that subtracts 1 from the memory at an offset from a0, then branches if the last result was zero, then branches if the last result was not negative, then adds 2 to the memory at an offset from a0, then branches if the last result was not zero, then calls generate_obfuscated_value, then masks d0 with 63, then adds 64 to d0, then copies d0 to the memory at an offset from a0, then returns.
-- `frag_bsr_andi_addi_neg_move_rts`: Short code fragment that calls generate_obfuscated_value, then masks d0 with 63, then adds 32 to d0, then negates d0, then copies d0 to the memory at an offset from a0, then returns.
 - `update_structure_values`: Reads a value from a structure at offset 112, processes it through a threshold check, and stores the result at offset 24 of the same structure.
 - `populate_structure_with_calculated_data`: Calculates a pointer based on a global variable and d0, then, if a specific bit in a hardware register is not set, populates a structure in a6 with various values including a bitwise ORed version of d3 and several pointers and constants.
 - `update_entity_state_structure`: Calculates an offset into a table based on a global value and a register, then populates a structure pointed to by a6 with derived pointers, modified bitmasks, and updated coordinate or timing values.
@@ -226,9 +225,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_structure_and_branch`: Writes the value three to offset 84 of a structure, updates a longword at offset 24 of the structure using a value from offset 28, and branches to another routine if the new value is less than an address; otherwise, it decrements a global word and jumps to another location.
 - `modify_pointer_and_call`: Adds a longword from d6 to offset 70 of a0, moves that value into d6, adds a longword from offset 14 of a0 to d4, calls another routine, and performs two subtractions of d6 from d4.
 - `initialize_linked_list`: Sets a word at offset 154 of a6, updates a pointer at offset 6c, and if a global pointer is non-zero, performs a series of pointer manipulations and clears several offsets in a structure before calling a routine to update a linked list structure.
-- `manipulate_linked_list_pointers`: Sets a word at offset 154 of a6 to 4000 and updates a pointer at offset 6c.
 - `frag_bchg_move_add_cmp_bcc_rts`: Short code fragment that flips bit 0 of the memory at an offset from a0, then copies the memory at an offset from a0 to d0, then adds the memory at an offset from a0 to d0 (2 times in a row), then compares d0 with a fixed memory address, then branches if the carry flag is clear, then returns.
-- `initialize_entity_state`: Initializes entity state fields including position, velocity, and linked list pointers.
 - `update_entity_state_and_linked_list`: Checks bounds and values within a structure to determine if it should trigger a table population and a linked list insertion.
 - `branch_on_subtraction`: Calls another routine, subtracts a word from a global variable from a word at offset 54 of a0, and if the result is not less than or equal to zero, returns; otherwise it calls another routine, loads a longword from a global variable into a7, and branches to another routine.
 - `process_multiple_nodes`: Calls a routine, sets values in a6, and then performs a sequence of pointer swaps and offset clears for two different structures derived from a structure in a0, finally updating a pointer at offset 6c.
@@ -239,7 +236,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clamp_structure_value`: Compares the longword at offset 116 of a0 with the negation of the longword at offset 36 of a0.
 - `check_structure_threshold`: Subtracts a word from a global variable from the word at offset 20 of a0, masks the result with 1fff, and compares it to 1000.
 - `negate_d0_if_negative_2`: Subtracts a word from a memory location at offset 9ec2 from a word at offset 20 of a0, then negates d0 if it is negative.
-- `negate_d0_if_negative`: Tests d0; if it is negative, it negates the long value and then returns.
 - `update_and_validate_structure`: Subtracts a word from a global variable and stores the result in offset 84 of a0.
 - `calculate_offset_sums`: Increments the word at offset 10 of a0 by 1, then calculates two sums: one by adding the longword at offset 14 of a0 to the half-value of the longword at offset 50 of a0, and another by adding the longword at offset 20 of a0 to the half-value of the word at offset 52 of a0.
 - `frag_move_lsr_add`: Short code fragment that copies the memory at an offset from a0 to d0, then shifts d0 right by 1, then adds the memory at an offset from a0 to d0, then copies the memory at an offset from a0 to d1, then shifts d1 right by 1, then adds the memory at an offset from a0 to d1.
@@ -255,14 +251,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_structure`: Calculates an obfuscated value, performs bit operations on it, and initializes multiple fields of a structure with computed values and constants.
 - `validate_and_update_structure`: Reads a word value from a structure, performs bit operations and comparisons to validate it against thresholds, then updates multiple structure fields based on the validation result.
 - `update_linked_structure_2`: Validates a structure, calculates offsets, updates linked list elements, and sets specific memory locations to predefined constant values.
-- `update_structure_offset`: Loads a longword from offset 24 of a0 into d1, and if d1 is negative, it branches to another location; otherwise it calls another routine, increments d2 by 8, and stores the result in a word at offset 72 of a0 before returning.
-- `subtract_and_store_constant`: Negates d1, calls another routine, and stores the result of subtracting d2 from 7 into offset 48 of a0.
-- `calculate_and_store_difference`: Moves a longword from offset 24 of a0 to d1, branches if d1 is positive, negates d0, calls another routine, subtracts d2 from 27, and stores the resulting word into offset 48 of a0.
-- `add_constant_to_d2`: Negates d0 and d1, calls another routine, and stores the value of d2 plus 24 into offset 48 of a0.
 - `decode_gap_instructions`: Decodes the data located at the gap following the routine and executes it as code.
 - `setup_structure_fields`: Validates a structure, calculates offset sums, clears several fields, performs bit manipulations on a value, and initializes multiple fields with constants.
 - `configure_object_properties`: Updates overflow counter, validates structure, populates a table from source, clears specific fields, calculates an obfuscated value, and sets multiple memory locations to constant values.
 - `adjust_structure_values_2`: Calls three routines, performs several comparisons and negations involving a word at offset 18 of a structure in a0, and either clears that word, stores a longword at offset 40, or calls another routine and performs a calculation with multiply_and_swap to update offset 18.
+- `fall_through_entry_3`: Entry point part-way through straight-line code: runs one instruction (clr.w) and then falls through into the code that follows, with no return of its own.
 - `initialize_multiple_structures`: Calls another routine and branches if the zero flag is set, then calls another routine and branches if the zero flag is set; if both calls succeed, it calls another routine, loads a pointer into a2, sets d0 to 4 and d1 to 64, and branches to another routine.
 - `manage_structure_data`: Calls four routines, performs arithmetic and comparisons using values from offsets 18, 32, 82, and 116 of a structure in a0, and either clears offset 18, stores a longword at offset 36, or updates offset 18 using multiply_and_swap.
 - `limit_word_value`: Subtracts a word from a global variable from a word at offset 14 of a0, masks the result with 4095, tests a global word, and if it is non-zero, compares d1 with 4096 and sets d1 to zero if d1 is not higher.
@@ -425,14 +418,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_structure_list`: Calculates two values from offsets 80 and 20 of a structure in a0, then enters a loop that uses a pointer from offset 52 of a0 to update various fields in a new structure, including several longwords and a calculated value, based on a count from offset 8 of the original structure.
 - `subtract_and_branch_on_negative`: Subtracts a 16-bit value loaded from a global variable from a 16-bit value at offset 84 of the structure in a0, then branches to another routine if the result is negative; otherwise it returns.
 - `frag_move_beq_addq_bra`: Short code fragment that copies a fixed memory address to d0, then branches if the last result was zero, then copies d0 to the memory at an offset from a0, then adds 2 to a fixed memory address, then copies 35022 to the memory at an offset from a0, then jumps to another point in the code.
-- `empty_stub_9`: Empty routine: returns to the caller immediately without doing anything.
-- `initialize_structure_pointers`: Calls a routine, branches, and if not branched, loads a pointer from offset 124 of a structure in a0, follows it to another pointer at offset 8, clears words at offsets 20 and 24 of that second structure, and stores two longwords at offsets 44 and 60.
+- `clear_subfield_set_flag_spawn_entities`: Loads a pointer from offset 124 of the structure in a0, clears a 16-bit field at offset 20 through that pointer, stores the constant an address into a longword at offset 56 of the structure, sets a global word to 2, calls another routine once and then calls a second routine five times, and finally branches to yet another routine.
 - `populate_structure_loop`: Processes a loop of linked list elements, performs bit operations on values, calculates obfuscated values, and initializes multiple fields with constants.
 - `update_linked_list_fields`: Updates two word fields in a structure by adding obfuscated values masked with 7 to values at specific offsets, then decrements a counter at another offset and branches if positive.
-- `process_linked_list_elements`: Processes a loop of linked list elements, performs bit operations on values, calculates obfuscated values, and initializes multiple fields within each element.
-- `empty_stub_10`: Empty routine: returns to the caller immediately without doing anything.
 - `process_linked_list_entry_2`: Returns immediately if a memory location is zero, otherwise loads data from a linked structure, modifies specific fields, and sets constant values.
-- `process_linked_list_entry`: Returns immediately if a memory location is zero, otherwise loads data from a linked structure, modifies specific fields, and sets constant values in memory locations.
 - `populate_and_update_table`: Calls a routine, loads a pointer into a2, calls populate_table_from_source, decrements a global word, and if the result is not greater than zero, performs a calculation involving multiply_and_swap and a global word before calling two other routines and branching.
 - `process_conditional_data`: Calculates a sum from offsets 20 and 52 of a structure in a0, and if this sum is less than a global variable and the global variable is non-zero, calls multiply_and_swap and another routine.
 - `update_structure_fields_4`: Calculates two new values by adding half of the values at offsets 80 and 82 of a structure in a0 to the values at offsets 20 and 32, calls another routine, and then stores the difference between the original half-values and the results of that routine back into offsets 20 and 32.
@@ -447,8 +436,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `manage_linked_list_and_update_entity`: Manipulates a doubly linked list by inserting or removing nodes and updates an entity structure's spatial and state fields, including position, velocity, and index values, after calling update_structure_fields_2.
 - `increment_structure_field`: Loads a word from a global variable into d0, and if it is zero, otherwise it increments a word at offset 24 of a structure in a0.
 - `increment_and_initialize_node_pool`: Increments a global word value and initializes a structure by setting several fields to zero or specific constants, then performs a series of pointer manipulations to manage a linked list.
-- `manage_linked_list_node_pool`: Manipulates a linked list of structures by popping a node from a global pointer, initializing its fields, and potentially inserting it into another list.
-- `update_linked_list_node`: If a value at offset 8 of a structure in a0 is non-zero, it clears a longword at offset 12 of the structure pointed to by that value.
+- `allocate_and_initialize_node`: Pops a node from the free list at a global pointer, or if none are available steals one from the tail of a secondary pool by walking until a node with a non-negative field at offset 16 is found.
 - `calculate_bit_shift`: Stores a word from d0 into a global variable, calculates the result of 256 bit-shifted right by the value in d0, and stores that result in a global variable.
 - `accumulate_scaled_values`: Decrements a global counter and, if non-zero, iterates through a table to scale three 16-bit values by a shift amount, adds them to existing values in the table, and calls another routine.
 - `combine_register_bits`: Combines bits from three different registers into a single twelve-bit value and returns it.

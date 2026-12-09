@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1806906 top-level bytes in 75 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 15 of 15 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 1027 of 1027 named (0 author symbols), 1027 of 1027 described (345 by rule, 540 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 11988 of 11988 (100.00%) |
+| Bytes classified (1806976 top-level bytes in 75 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 15 of 15 units identical (bytes and relocations), 3 raw-word lines |
+| Functions named and described | pass, 1028 of 1028 named (0 author symbols), 1028 of 1028 described (344 by rule, 540 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 14262 of 14262 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 36939 of 36939 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 36947 of 36947 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1424257 |
-| code | 133440 |
-| data | 172825 |
-| padding | 19552 |
+| code | 133462 |
+| data | 172881 |
+| padding | 19544 |
 | unused | 56832 |
 
 ## Code units
@@ -35,21 +35,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | mathtrans.library | 17 | 848 | 101 |
 | diskfont.library | 15 | 1040 | 61 |
 | Nuclear War (1989)(New World Computing)[cr](Disk 2 of 2).adf:runnw | 3 | 576 | 38 |
-| Nuclear War (1989)(New World Computing)[cr](Disk 2 of 2).adf:quick nuclear war | 3 | 26854 | 558 |
+| Nuclear War (1989)(New World Computing)[cr](Disk 2 of 2).adf:quick nuclear war | 3 | 26854 | 557 |
 | Nuclear War (1989)(New World Computing)[cr](Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
 | Nuclear War (1989)(New World Computing)[cr](Disk 2 of 2).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 42 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1067 | 83 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 34 | 5 |
 
 ## Cases handled
 
 - 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 30 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpc01): 8 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- 30 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 24 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate
 
 ## Cracktros (kept, not protection)
@@ -512,7 +512,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_beta_damage`: Updates the beta radiation damage value by adding five to a global counter and performs a bounds check against a table entry before updating the counter with a value from the table.
 - `update_gamma_damage`: Increments a global damage counter by ten and performs a bounds check against a table entry before updating the counter with a value from the table.
 - `update_dirty_bomb_damage`: Multiplies a global damage counter by two and performs a bounds check against a table entry before updating the counter with a value from the table.
-- `display_dirty_bomb_message`: Displays a message indicating that a dirty bomb has destroyed a city by calling drawing functions with specific text parameters.
 - `update_stockpile_damage`: Loads a value from a table based on coordinates, stores it in a global damage counter, multiplies the counter by three, and performs a bounds check before updating the counter with a value from the table.
 - `handle_bomber_shotdown`: Sets a global flag to one, checks a conditional value in a table, and if the condition is met, draws a string and clears specific table entries before resetting a damage counter.
 - `empty_stub_41`: Empty routine: returns to the caller immediately without doing anything.
@@ -1040,6 +1039,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `frag_move_and_btst_beq_movea_jmp_rts`: Short code fragment that copies a fixed memory address to d1, then masks d1 with a fixed memory address, then tests bit 4 of d1, then branches if the last result was zero, then copies 26566 to a5, then jumps to the address in a5, then returns.
+- `frag_move_and_btst_beq_movea_jmp_rts_2`: Short code fragment that copies a fixed memory address to d1, then masks d1 with a fixed memory address, then tests bit 4 of d1, then branches if the last result was zero, then copies 26566 to a5, then jumps to the address in a5, then returns.
+- `frag_move_and_btst_beq_movea_jmp_rts_3`: Short code fragment that copies a fixed memory address to d1, then masks d1 with a fixed memory address, then tests bit 4 of d1, then branches if the last result was zero, then copies 26566 to a5, then jumps to the address in a5, then returns.
+- `frag_move_and_btst_beq_movea_jmp_rts_4`: Short code fragment that copies a fixed memory address to d1, then masks d1 with a fixed memory address, then tests bit 4 of d1, then branches if the last result was zero, then copies 26566 to a5, then jumps to the address in a5, then returns.
+- `frag_move_and_btst_beq_movea_jmp_rts_5`: Short code fragment that copies a fixed memory address to d1, then masks d1 with a fixed memory address, then tests bit 4 of d1, then branches if the last result was zero, then copies 26566 to a5, then jumps to the address in a5, then returns.
+- `frag_move_and_btst_beq_movea_jmp`: Short code fragment that copies a fixed memory address to d1, then masks d1 with a fixed memory address, then tests bit 4 of d1, then branches if the last result was zero, then copies 26566 to a5, then jumps to the address in a5.
+- `empty_stub_43`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `frag_bclr_jmp`: Short code fragment that clears bit d2 of d4, then jumps to another point in the code.
 - `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_4`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -1127,11 +1136,3 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_move_movea_jsr_or_movem_rts`: Short code fragment that copies a fixed memory address to d0, then copies a fixed memory address to a1, then copies a fixed memory address to a6, then copies a fixed memory address to a5, then calls the routine whose address is in a5, then merges d0 into a fixed memory address, then restores saved registers from the stack, then returns.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `frag_move_and_btst_beq_movea_jmp_ori`: Short code fragment that copies a fixed memory address to d1, then masks d1 with a fixed memory address, then tests bit 4 of d1, then branches if the last result was zero, then copies 26566 to a5, then jumps to the address in a5, then merges 0 into d0.
-- `frag_move_and_btst_beq_movea_jmp_ori_2`: Short code fragment that copies a fixed memory address to d1, then masks d1 with a fixed memory address, then tests bit 4 of d1, then branches if the last result was zero, then copies 26566 to a5, then jumps to the address in a5, then merges 0 into d0.
-- `frag_move_and_btst_beq_movea_jmp_ori_3`: Short code fragment that copies a fixed memory address to d1, then masks d1 with a fixed memory address, then tests bit 4 of d1, then branches if the last result was zero, then copies 26566 to a5, then jumps to the address in a5, then merges 0 into d0.
-- `frag_move_and_btst_beq_movea_jmp_ori_4`: Short code fragment that copies a fixed memory address to d1, then masks d1 with a fixed memory address, then tests bit 4 of d1, then branches if the last result was zero, then copies 26566 to a5, then jumps to the address in a5, then merges 0 into d0.
-- `frag_move_and_btst_beq_movea_jmp`: Short code fragment that copies a fixed memory address to d1, then masks d1 with a fixed memory address, then tests bit 4 of d1, then branches if the last result was zero, then copies 26566 to a5, then jumps to the address in a5.

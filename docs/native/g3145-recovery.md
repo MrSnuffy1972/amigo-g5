@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (948096 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 164 raw-word lines |
 | Functions named and described | pass, 204 of 204 named (0 author symbols), 204 of 204 described (47 by rule, 154 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 4747 of 4747 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 4748 of 4748 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 7463 of 7463 instructions identical in start and length, 0 mismatches |
 
@@ -44,7 +44,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - classic arcadia (1994)(alternative software)[cr dlm]/Classic Arcadia (1994)(Alternative Software)[cr DLM].adf: the boot block reads 9216 bytes from disk offset 878592 to an address (found statically); recovered as a unit
 - runtime segment an address: 2995 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-k3r1s0): 1490 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k3r1s0): 1491 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 262 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying code at an address (30 bytes change between runtime segment an address and runtime segment an address (play-k3r1s0)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 5 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 4 immediate, 1 displacement

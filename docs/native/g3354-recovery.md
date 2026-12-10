@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (917856 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 186 raw-word lines |
-| Functions named and described | pass, 66 of 66 named (0 author symbols), 66 of 66 described (14 by rule, 51 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1976 of 1976 (100.00%) |
+| Bytes classified (918038 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 186 raw-word lines |
+| Functions named and described | pass, 72 of 72 named (0 author symbols), 72 of 72 described (19 by rule, 52 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1985 of 1985 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3713 of 3713 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3732 of 3732 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 11695 |
-| code | 28542 |
-| data | 862122 |
+| code | 28622 |
+| data | 862224 |
 | padding | 1161 |
 | unused | 14336 |
 
@@ -31,6 +31,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Demon Blue.adf boot-block load | 1 | 155 | 2 |
 | logged disk load from Demon Blue.adf boot-block load | 1 | 434 | 16 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3082 | 45 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 3 |
 
 ## Cases handled
 
@@ -38,7 +41,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Demon Blue/Demon Blue.adf: the boot block reads 5632 bytes from disk offset 5632 to an address (found statically); recovered as a unit
 - Demon Blue/Demon Blue.adf: the boot block reads 4096 bytes from disk offset 1536 to an address (found statically); recovered as a unit
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 1959 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1968 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Demon Blue/Demon Blue.adf: 2 logged loads cover 9728 bytes of the image
 - Demon Blue/Demon Blue.adf: 30 track-loaded blocks found in recovered runtime segments and classified through them
 - Demon Blue/Demon Blue.adf: blocks 22-71 (bytes 11264-36864) outside the filesystem hold data, not code (opcode density 0.047, entropy 6.60)
@@ -55,6 +58,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Demon Blue/Demon Blue.adf: blocks 1363-1390 (bytes 697856-712192) outside the filesystem hold data, not code (opcode density 0.001, entropy 1.75)
 - Demon Blue/Demon Blue.adf: blocks 1392-1429 (bytes 712704-732160) outside the filesystem hold data, not code (opcode density 0.003, entropy 4.33)
 - Demon Blue/Demon Blue.adf: blocks 1431-1457 (bytes 732672-746496) outside the filesystem hold data, not code (opcode density 0.000, entropy 1.22)
+- RAMSCAN: 3 confirmed routine segment(s) from the run-end RAM image, 182 bytes, added as run-time units
 - 1 packed track region(s), 153600 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -145,3 +149,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_nibble_data`: Extracts the lower nibble from a byte value and stores it at a specific memory offset, effectively masking and preserving only the least significant four bits of the original data.
 - `clear_sprite_entry`: The routine reads a nibble from a byte in a structure, uses it as an index into a global table and adds the result to another byte in the same structure.
 - `fall_through_entry_2`: Entry point part-way through straight-line code: runs two instructions (bchg.b, btst.l) and then falls through into the code that follows, with no return of its own.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `frag_move_rts_3`: Short code fragment that copies 229 to an indexed entry from a3, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `check_indexed_value_against_limit`: Loads three base addresses into address registers a2, a3, and a4, then reads a 16-bit limit from offset zero of the table in a2 and a 16-bit value at the indexed position d7 within that same table.
+- `frag_move_rts_4`: Short code fragment that copies 0 to an indexed entry from a3, then returns.
+- `frag_move_rts_5`: Short code fragment that copies 0 to an indexed entry from a3, then returns.

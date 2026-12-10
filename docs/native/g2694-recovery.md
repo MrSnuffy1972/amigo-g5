@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 527 of 527 named (0 author symbols), 527 of 527 described (208 by rule, 190 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3485 of 3485 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 16022 bytes, 5 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8903 of 8903 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9707 of 9707 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 169307 |
-| code | 40856 |
-| data | 182738 |
+| code | 40906 |
+| data | 182688 |
 | padding | 5259 |
 | unused | 512000 |
 
@@ -32,7 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Ancient Games.adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 299 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1180 | 80 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1194 | 80 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 196 | 17 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | Ancient Games.adf:Crystal#unpacked | 1 | 299 | 5 |

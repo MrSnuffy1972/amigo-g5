@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (921776 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 22 raw-word lines |
-| Functions named and described | pass, 183 of 183 named (0 author symbols), 183 of 183 described (87 by rule, 91 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1521 of 1521 (100.00%) |
+| Functions named and described | pass, 183 of 183 named (0 author symbols), 183 of 183 described (89 by rule, 89 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1982 of 1982 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5936 of 5937 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5948 of 5949 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 5851 |
-| code | 20892 |
-| data | 799601 |
+| code | 20936 |
+| data | 799557 |
 | padding | 200 |
 | unused | 95232 |
 
@@ -30,14 +30,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Carcharodon - White Sharks.adf:bootblock | 1 | 62 | 6 |
 | logged disk load from Carcharodon - White Sharks.adf boot-block load | 1 | 249 | 8 |
 | logged disk load from Carcharodon - White Sharks.adf boot-block load | 1 | 163 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5463 | 167 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5475 | 167 |
 
 ## Cases handled
 
 - Carcharodon - White Sharks/Carcharodon - White Sharks.adf: custom-format (non-DOS) disk, 1571 non-empty blocks: matched against track-loaded segments
 - Carcharodon - White Sharks/Carcharodon - White Sharks.adf: the boot block reads 1024 bytes from disk offset 366592 to an address (found statically); recovered as a unit
 - Carcharodon - White Sharks/Carcharodon - White Sharks.adf: the boot block reads 5632 bytes from disk offset 800256 to an address (found statically); recovered as a unit
-- runtime segment an address: 1521 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1982 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 6 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 3 displacement, 1 branch displacement, 1 immediate+address, 1 immediate
 - Carcharodon - White Sharks/Carcharodon - White Sharks.adf: 2 logged loads cover 6656 bytes of the image
 - Carcharodon - White Sharks/Carcharodon - White Sharks.adf: blocks 2-715 (bytes 1024-366592) hold a BK: ByteKiller stream (365568 -> 72040 bytes)
@@ -114,7 +114,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_shark_data_3`: Updates shark object data with position coordinates and calculates movement parameters based on global variables and input values, then stores the results in a structured memory block.
 - `initialize_render_data`: Clears multiple global variables to zero, sets specific variables to 65535, writes zeros to a memory block, loads addresses from a table, and performs an indirect jump through a calculated address.
 - `frag_lea_move_tst_bmi_movem_bsr_dbra_rt`: Short code fragment that loads the address of a fixed memory address into a0, then copies 29 to d5, then tests the memory at a0, then branches if the last result was negative, then copies several registers to or from memory, then calls another routine, then loads the address of the memory at an offset from a0 into a0, then loops back while counting down d5, then returns.
-- `update_shark_state`: Increments a global counter and updates a status variable based on conditions, then returns.
 - `frag_move_tst_bmi_dbra_rts`: Loads the address of a fixed memory location into a4, tests a bit in a global variable, sets specific word values in the global structure, and compares addresses with a5.
 - `check_shark_status`: Tests multiple global variables and object states to determine if shark-related actions should be performed, updating timers and calling object update routines based on conditions.
 - `dispatch_shark_action`: Tests several global variables for specific conditions, performs bit tests on memory locations, and executes an indirect jump to a function pointer based on a value loaded from memory location 342.
@@ -131,12 +130,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_11`: Short code fragment that jumps to another point in the code.
 - `frag_bra_12`: Short code fragment that jumps to another point in the code.
 - `update_shark_collision`: Checks collision status of shark objects against a global variable, updates a counter in a structure if collision is detected, and modifies a byte value in another structure based on a condition.
-- `frag_tst_bne_move_subi_bpl_clr_bra`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then copies a fixed memory address to d2, then copies a fixed memory address to d3, then subtracts 105 from d2, then subtracts 57 from d3, then tests d3, then branches if the last result was not negative, then clears d3, then jumps to another point in the code.
-- `frag_cmpi_blt_move_movea_bra`: Short code fragment that compares d3 with 143, then branches if the comparison was less, then copies 143 to d3, then copies the memory at an offset from a0 to a2, then copies a fixed memory address to a fixed memory address, then jumps to another point in the code.
-- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_stub_2`: Returns to the caller immediately without doing anything.
 - `update_shark_state_3`: Reads coordinates from a structure, adjusts them with fixed values, calls a routine to update object data, stores the value 5 at offset 13 of a structure, and sets a global variable to 7 before returning.
-- `update_object_positions`: Loads coordinates from memory, performs arithmetic operations on them, calls another routine with calculated values, and stores specific word values at offsets in a structure before setting a counter to 27.
 - `update_shark_positions_2`: Updates shark object positions by calculating offsets from coordinates, calling a position update routine with these values, and storing specific word values in the object data structure.
 - `check_and_update_flag`: Tests a word value at offset 122 in a global structure and branches to an earlier instruction if the value is non-zero.
 - `find_and_modify_object`: Searches through an array of objects to find one matching criteria, then either decrements a counter or increments a value in the found object.
@@ -151,6 +146,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_14`: Short code fragment that jumps to another point in the code.
 - `frag_bra_15`: Short code fragment that jumps to another point in the code.
 - `frag_bra_16`: Short code fragment that jumps to another point in the code.
+- `jump_to_frag_move_bra_rts`: Jump stub: passes control straight on to frag_move_bra_rts.
 - `frag_bra_17`: Short code fragment that jumps to another point in the code.
 - `frag_bra_18`: Short code fragment that jumps to another point in the code.
 - `frag_bra_19`: Short code fragment that jumps to another point in the code.
@@ -184,11 +180,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_31`: Short code fragment that jumps to another point in the code.
 - `frag_bra_32`: Short code fragment that jumps to another point in the code.
 - `frag_bra_33`: Short code fragment that jumps to another point in the code.
+- `jump_to_frag_move_rts_3`: Jump stub: passes control straight on to frag_move_rts_3.
+- `jump_to_frag_move_rts_11`: Jump stub: passes control straight on to frag_move_rts_11.
+- `jump_to_frag_move_rts_9`: Jump stub: passes control straight on to frag_move_rts_9.
+- `jump_to_frag_move_rts_3_2`: Jump stub: passes control straight on to frag_move_rts_3.
+- `jump_to_frag_move_bsr_rts`: Jump stub: passes control straight on to frag_move_bsr_rts.
+- `jump_to_validate_and_update_counter`: Jump stub: passes control straight on to validate_and_update_counter.
+- `frag_move_rts_4`: Short code fragment that copies 50 to a fixed memory address, then returns.
 - `frag_move_rts_2`: Short code fragment that copies 7 to a fixed memory address, then copies 700 to a fixed memory address, then returns.
 - `frag_move_rts_3`: Short code fragment that copies 9 to a fixed memory address, then copies 700 to a fixed memory address, then returns.
-- `frag_move_tst_beq_addi_clr_rts`: Short code fragment that copies 10 to a fixed memory address, then copies 700 to a fixed memory address, then copies 12 to a fixed memory address, then tests a fixed memory address, then branches if the last result was zero, then adds 6 to a fixed memory address, then clears a fixed memory address, then returns.
-- `frag_move_rts_4`: Short code fragment that copies 8 to a fixed memory address, then copies 700 to a fixed memory address, then returns.
-- `frag_move_rts_5`: Short code fragment that copies 1 to a fixed memory address, then copies 700 to a fixed memory address, then returns.
 - `frag_move_rts_6`: Short code fragment that copies 4 to a fixed memory address, then copies 140 to a fixed memory address, then copies 700 to a fixed memory address, then returns.
 - `frag_move_rts_7`: Short code fragment that copies 5 to a fixed memory address, then copies 700 to a fixed memory address, then returns.
 - `frag_move_rts_8`: Short code fragment that copies 11 to a fixed memory address, then copies 600 to a fixed memory address, then returns.

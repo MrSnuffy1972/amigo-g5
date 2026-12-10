@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (931824 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 18 raw-word lines |
 | Functions named and described | pass, 136 of 136 named (0 author symbols), 136 of 136 described (27 by rule, 107 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2852 of 2852 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 3456 of 3456 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 1536 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 5034 of 5034 instructions identical in start and length, 0 mismatches |
 
@@ -41,7 +41,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - bones brigade (1989)(genesis software)[t +2 atz]/Bones Brigade (1989)(Genesis Software)[t +2 ATZ].adf: custom-format (non-DOS) disk, 675 non-empty blocks: matched against track-loaded segments
 - bones brigade (1989)(genesis software)[t +2 atz]/Bones Brigade (1989)(Genesis Software)[t +2 ATZ].adf: the boot block reads 5632 bytes from disk offset 1024 to an address (found statically); recovered as a unit
-- runtime segment an address: 2839 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 3443 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-mixed): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 8 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-mixed): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered

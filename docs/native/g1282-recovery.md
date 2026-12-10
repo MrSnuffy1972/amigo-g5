@@ -8,31 +8,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (6061554 top-level bytes in 27 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 13 raw-word lines |
-| Functions named and described | pass, 256 of 256 named (0 author symbols), 256 of 256 described (30 by rule, 183 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2455 of 2455 (100.00%) |
+| Functions named and described | pass, 256 of 256 named (0 author symbols), 256 of 256 described (32 by rule, 181 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2531 of 2531 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5163 of 5163 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5253 of 5253 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 289736 |
-| code | 18284 |
-| data | 5602487 |
-| padding | 7 |
+| code | 18530 |
+| data | 5602242 |
+| padding | 6 |
 | unused | 151040 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| game.slave | 1 | 258 | 16 |
-| logged disk load from Disk.1 | 1 | 961 | 34 |
+| game.slave | 1 | 265 | 17 |
+| logged disk load from Disk.1 | 1 | 1044 | 35 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 116 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 921 | 58 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2860 | 121 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2860 | 119 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 47 | 25 |
 
 ## Cases handled
@@ -44,7 +44,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 2 logged WHDLoad disk loads recovered as units built from the disk image bytes
 - runtime segment an address: 61 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 262 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 1254 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1330 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 displacement, 1 immediate
 - Ruffian_v1.1_2411/Ruffian_v1.1_2411_hdf/Ruffian/Disk.1: 2 logged loads cover 283648 bytes of the image
@@ -101,6 +101,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `tiny_moveq_rts`: Small routine of 2 instructions that loads 255 into d0, then returns.
 - `init_then_jump_to_start`: Sets a few globals, stores a library base and makes five calls, then writes a jump instruction, calls through a library pointer at offset 100 and transfers control to the start label.
+- `frag_lea_st_subi_bne_move_addq_rts`: Short code fragment that loads the address of a location in the code into a0, then sets the memory at a0 to all ones, then subtracts 18 from d3, then branches if the last result was not zero, then copies 20 to the memory at an offset from a5, then adds 4 to a7, then returns.
 - `tiny_addq_rts`: Small routine of 2 instructions that adds 8 to (a7), then returns.
 - `replace_marker_values`: Unpacks a compressed stream and then iterates through a table, replacing specific short values with a different constant until a terminator is reached.
 - `wait_flag_edge_then_call`: Waits for a byte flag at offset 5 to become set and then clear, and then calls through a pointer slot at offset 32.
@@ -118,6 +119,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### logged disk load from Disk.1
 
+- `frag_clr_tst_beq_dbra_rts`: Short code fragment that clears a fixed memory address, then tests a fixed memory address, then branches if the last result was zero, then loops back while counting down d5, then returns.
 - `set_bit_mask`: Sets a bit mask in two memory locations based on a shift value from a register, with conditional adjustments for values greater than four.
 - `compute_character_cell_index`: Maps a character code into a range using a fixed offset and a conditional adjustment, then combines the result with a row value scaled by 18 to produce a table index.
 - `process_byte_sequence`: Processes a sequence of bytes from a source pointer, adjusting values and calling another routine based on conditional checks, then increments the source pointer and loops until a counter reaches zero.
@@ -331,9 +333,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `conditional_setup`: Compares a byte value with a constant and branches to a different location if they are not equal, also tests a bit in another register and skips setup if set, then stores values to specific offsets in a data structure.
 - `initialize_graphics_registers`: Writes specific values to several graphics register locations and clears multiple word-sized fields in a data structure referenced by a5.
 - `initialize_object_fields`: Clears multiple word-sized memory locations at fixed offsets from a pointer and performs conditional logic based on a register value.
-- `nop_padding_sequence`: This routine is empty and consists only of two instructions that perform no operation.
 - `calculate_scaled_offset`: Calculates a value using a multiplication and shift, then increments a counter at a memory location.
-- `increment_word_at_pointer`: adds two to a word stored at a location pointed to by a register.
 - `set_ram_character`: Performs a loop that waits for a memory location to be non-zero and then stores a character derived from a register into a global variable.
 - `initialize_data_table`: stores a series of constant values into a sequence of memory locations.
 - `transform_string_data`: Compares values from a table against a memory range, moves data blocks, and populates a range with a constant character and transformed values.

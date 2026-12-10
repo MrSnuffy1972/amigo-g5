@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1931442 top-level bytes in 16 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 162 raw-word lines |
-| Functions named and described | pass, 200 of 200 named (0 author symbols), 200 of 200 described (28 by rule, 138 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 4491 of 4498 (99.84%) |
+| Bytes classified (1934240 top-level bytes in 26 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 23 of 23 units identical (bytes and relocations), 168 raw-word lines |
+| Functions named and described | pass, 219 of 219 named (0 author symbols), 219 of 219 described (39 by rule, 144 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 4966 of 4973 (99.86%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7157 of 7157 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7441 of 7441 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 160959 |
-| code | 31788 |
-| data | 1737926 |
-| padding | 1 |
+| asset | 161323 |
+| code | 33204 |
+| data | 1738943 |
+| padding | 2 |
 | unused | 768 |
 
 ## Code units
@@ -34,12 +34,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from disk.2 | 1 | 0 | 0 |
 | logged disk load from disk.2 | 1 | 0 | 0 |
 | logged disk load from disk.2 | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3850 | 68 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3975 | 70 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2191 | 51 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 177 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 158 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 135 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 49 | 26 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 29 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 67 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 2 |
 
 ## Cases handled
 
@@ -48,10 +58,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - VenusTheFlytrap_v1.1_NoIntro/VenusTheFlytrap_v1.1_NoIntro.hdf: hard-disk image (AmigaDOS OFS, 2048 blocks): its filesystem parses and all 8 files in it are byte-identical to the extracted tree VenusTheFlytrap_v1.1_NoIntro_hdf, which is recovered file by file; no block outside the filesystem holds data
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - 6 logged WHDLoad disk loads recovered as units built from the disk image bytes
-- runtime segment an address: 2510 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 1371 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 169 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-long-joy): 147 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2921 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1429 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 171 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k3r1s0): 151 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 135 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 address+address
@@ -61,6 +71,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - VenusTheFlytrap_v1.1_NoIntro/VenusTheFlytrap_v1.1_NoIntro_hdf/VenusTheFlytrapNoIntro/disk.2: chunks 2198-2201 (bytes 562688-563712) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.94)
 - VenusTheFlytrap_v1.1_NoIntro/VenusTheFlytrap_v1.1_NoIntro_hdf/VenusTheFlytrapNoIntro/disk.2: chunks 2203-2807 (bytes 563968-718848) outside the filesystem hold data, not code (opcode density 0.006, entropy 7.20)
 - VenusTheFlytrap_v1.1_NoIntro/VenusTheFlytrap_v1.1_NoIntro_hdf/VenusTheFlytrapNoIntro/disk.2: chunks 2882-2927 (bytes 737792-749568) outside the filesystem hold data, not code (opcode density 0.007, entropy 6.94)
+- RAMSCAN: 10 confirmed routine segment(s) from the run-end RAM image, 2798 bytes, added as run-time units
 - 2 packed track region(s), 421376 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -156,6 +167,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_control_flow`: Performs a sequence of function calls and updates a global variable before checking a bit in a global variable and potentially calling another routine.
 - `set_global_value`: Stores the value five into a global variable and returns a constant.
 - `decrement_and_branch`: Decrements a 16-bit word in a global variable and branches if the result is not zero, otherwise it sets d0 to one and returns.
+- `process_input_and_loop`: Reads joystick fire state in a loop until a condition is met, updates a table based on input, and performs final operations before returning.
+- `process_game_loop`: Sets up global variables, calls other routines multiple times, and continues looping until a condition is met before returning a value.
 - `spin_forever`: Enters an endless loop that never returns.
 - `loop_spin_forever`: Repeatedly calls a routine a fixed number of times, where each iteration calls another routine multiple times.
 - `decrement_table_values`: Iterates through a table of words, decrementing certain bitfields or bytes within each word and storing the result back.
@@ -258,10 +271,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_memory_range`: Sets several memory locations to fixed values, finds a maximum value in a memory range, and then clears a range of memory or updates a pointer-based list.
-- `update_attribute_table_2`: Updates a global variable and a table or structure using a pointer, while also modifying hardware registers for audio, DMA, and interrupts.
-- `update_attribute_table`: Checks a bitmask in a structure and, if certain bits are set, updates a table or global variable with a new value and associated data or offsets.
-- `modify_global_mask`: Performs a bitwise AND and a right shift on a global variable.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `manage_audio_dma`: Configures audio DMA channels and interrupt settings, processes sprite data updates, manages audio volume levels, and handles game state transitions based on timing conditions.
+- `update_sprite_data`: Loads sprite coordinates and attributes from a table based on a lookup index, performs arithmetic operations on the data, and stores the results in memory locations pointed to by a6 and a5.
+- `frag_move_and_andi_lsr_rte`: Short code fragment that copies d0 to the stack, then copies a fixed memory address to d0, then masks d0 with a fixed memory address, then masks d0 with 1920, then copies d0 to a fixed memory address (2 times in a row), then shifts d0 right by 7, then copies d0 to a fixed memory address, then copies the top of the stack to d0, then returns from the exception.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -300,3 +313,50 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `nop_padding_21`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_22`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_23`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `validate_input_character`: Checks if a byte value from memory is between 'P' and 'V', then processes it to determine a new value for another memory location based on comparison results.
+- `frag_move_rts`: Short code fragment that copies 6 to a fixed memory address, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_memory_block_forward`: Copies 10 longwords from one memory area to another, with conditional logic that selects different source and destination addresses based on a global variable's value.
+- `copy_memory_block_reverse`: Copies 10 longwords from one memory area to another in reverse order, with conditional logic that selects different source and destination addresses based on a global variable's value.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `initialize_rendering_data`: Initializes various rendering parameters including clearing memory areas, setting up data structures for graphics processing, and copying sprite information from a lookup table.
+- `setup_structure_values`: Clears memory locations in a structure, sets specific values at offsets within that structure, and then fills another section of memory with data using a loop with a counter.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `handle_input_interrupt`: Saves processor registers to memory, reads from a hardware port, checks bit states to determine interrupt handling paths, and manages system interrupts through register writes.
+- `frag_move_not_ror_jsr_bra`: Short code fragment that copies the memory at an offset from a0 to d0, then inverts d0, then rotates d0 right by 1, then calls another routine, then jumps to another point in the code.
+- `clear_interrupt_and_return`: Clears bit 6 of a byte at offset e00 from a pointer in a0, writes a 16-bit value to the interrupt request register, restores registers from memory, and returns from an interrupt.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_movea_clr_addq_rts`: Short code fragment that copies 1 to a fixed memory address, then copies 44154 to a3, then copies a fixed memory address to d3, then clears an indexed entry from a3, then clears a fixed memory address, then adds 1 to a fixed memory address, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_rts_2`: Short code fragment that copies 69740 to a fixed memory address, then copies 13808 to a fixed memory address, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_movea_move_addq_jsr_rts`: Short code fragment that copies an address to a0, then copies a fixed memory address to d0, then adds 1 to d0, then calls another routine, then copies an address to a0, then copies a fixed memory address to d0, then calls another routine, then returns.
+- `frag_clr_rts`: Short code fragment that clears a fixed memory address, then returns.

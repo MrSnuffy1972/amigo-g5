@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (903904 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 84 of 84 named (0 author symbols), 84 of 84 described (46 by rule, 27 by the local model) |
+| Bytes classified (905152 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 4 raw-word lines |
+| Functions named and described | pass, 106 of 106 named (0 author symbols), 106 of 106 described (62 by rule, 31 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 206 of 206 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 1024 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 947 of 947 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 1024 bytes, 2 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 1080 of 1080 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| code | 5088 |
-| data | 897088 |
+| code | 5582 |
+| data | 897842 |
 | padding | 192 |
 | unused | 1536 |
 
@@ -27,8 +27,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | John Barnes European Football (1992)(Krisalis Software)(M5)[cr CSL].adf:bootblock | 1 | 176 | 13 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 771 | 71 |
-| John Barnes European Football (1992)(Krisalis Software)(M5)[cr CSL].adf bytes 1024-2048 (code never loaded by a reference run) | 1 | 0 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 835 | 80 |
+| John Barnes European Football (1992)(Krisalis Software)(M5)[cr CSL].adf bytes 1024-2048 (code never loaded by a reference run) | 1 | 6 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
 
 ## Cases handled
 
@@ -48,6 +57,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - john barnes european football (1992)(krisalis software)(m5)[cr csl]/John Barnes European Football (1992)(Krisalis Software)(M5)[cr CSL].adf: 4 track-loaded blocks found in recovered runtime segments and classified through them
 - john barnes european football (1992)(krisalis software)(m5)[cr csl]/John Barnes European Football (1992)(Krisalis Software)(M5)[cr CSL].adf: blocks 8-18 (bytes 4096-9728) outside the filesystem hold data, not code (opcode density 0.040, entropy 6.92)
 - john barnes european football (1992)(krisalis software)(m5)[cr csl]/John Barnes European Football (1992)(Krisalis Software)(M5)[cr CSL].adf: blocks 22-1759 (bytes 11264-901120) outside the filesystem hold data, not code (opcode density 0.004, entropy 6.90)
+- RAMSCAN: 9 confirmed routine segment(s) from the run-end RAM image, 1248 bytes, added as run-time units
 - 1 never-loaded region(s), 1024 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -80,6 +90,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `handle_interrupt_loop`: Waits for a specific interrupt signal, then processes a series of operations through a jump table based on calculated values from a data stream.
+- `frag_ori_bsr_beq_subq_move_dbra_moveq_r`: Short code fragment that merges an address into the memory at a0 (advancing a0), then calls increment_pointer_and_decrement_counter, then branches if the last result was zero, then subtracts 1 from d0, then copies d0 to d1, then calls another routine, then loops back while counting down d1, then loads 0 into d0, then returns.
+- `accumulate_values_into_fragment_offsets`: Loops over a count read from the data stream, reading an index each iteration to look up a 32-bit value at offset 12 of a table in a5, then calls another routine to get a base pointer and adds the looked-up value to that base at a second offset from the stream.
+- `return_constant`: Returns the constant an address in d0 to the caller without any other effect.
+- `frag_bsr_move_cmp_bcs_moveq_rts`: Short code fragment that calls increment_on_nonzero_flag, then copies the memory at an offset from a5 to d0, then compares d0 with the memory at an offset from a5, then branches if the carry flag is set, then loads 255 into d0, then returns.
+- `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
+- `frag_bsr_moveq_rts`: Short code fragment that calls another routine, then loads 0 into d0, then returns.
+- `frag_bsr_beq_move_subq_dbra_bra`: Short code fragment that calls increment_pointer_and_decrement_counter, then branches if the last result was zero, then copies d0 to d1, then subtracts 1 from d1, then calls another routine, then loops back while counting down d1, then jumps to another point in the code.
+- `process_data_rows_with_counter`: Reads three 16-bit values from the data stream into offsets 272, 274, and 276 of a structure in a5, clears the byte at offset 280, then loops calling another routine once per iteration using the value at offset 272 as the count.
+- `frag_bsr_move_st`: Short code fragment that calls increment_pointer_and_decrement_counter, then copies d0 to the memory at an offset from a5, then sets the memory at an offset from a5 to all ones.
 - `frag_move_add_rts`: Short code fragment that copies the memory at an offset from a5 to d0, then adds d0 to d0 (2 times in a row), then copies an indexed entry from a5 to d0, then returns.
 - `process_data_with_shift`: Calls another routine to get a value, stores it in memory, performs bit manipulation operations on that value, calculates an offset using a table, and calls another routine with the calculated value.
 - `frag_moveq_bsr_tst_beq_move_add_addi_rt`: Short code fragment that loads 0 into d1, then calls another routine, then tests d0, then branches if the last result was zero, then copies the memory at an offset from a5 to d1, then adds d1 to d1 (2 times in a row), then adds 32 to d0, then copies d0 to an indexed entry from a5, then returns.
@@ -150,3 +169,46 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_moveq_rts`: Short code fragment that loads 251 into d4, then returns, then loads 250 into d4, then returns.
 - `frag_andi_lsr_moveq_move_mulu_subq_rts`: Short code fragment that masks d1 with 65520, then shifts d1 right by 3, then loads 0 into d4, then copies d2 to d4, then multiplies d4 by d1 (unsigned), then subtracts 1 from a fixed memory address, then copies a fixed memory address to d0, then subtracts 1 from d1, then subtracts 1 from d2, then returns.
 - `frag_bsr_movem`: Short code fragment that calls another routine, then saves registers on the stack (2 times in a row).
+
+### John Barnes European Football (1992)(Krisalis Software)(M5)[cr CSL].adf bytes 1024-2048 (code never loaded by a reference run)
+
+- `frag_cmp_bcs_moveq_rts`: Short code fragment that compares d0 with the memory at an offset from a5, then branches if the carry flag is set, then loads 255 into d0, then returns.
+- `return_constant_3`: Returns the constant an address in d0 to the caller without any other effect.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_beq_pea_rts`: Short code fragment that branches if the last result was zero, then pushes the address of a fixed memory address onto the stack, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_ori_move_bclr_beq_rts`: Short code fragment that merges an address into the memory at a4 (advancing a4), then merges 117 into the memory just below a4 (moving a4 down), then copies 144 to the memory at an offset from a1, then clears bit 4 of the memory at an offset from a1 (2 times in a row), then branches if the last result was zero, then copies 16 to the memory at an offset from a1, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `wait_for_blitter_and_restore_state`: Stores a constant at offset 128 of the structure in a6, sets a byte in a global variable to 2, then polls a status byte at offset 6 waiting for it to leave -1 or become 0 with two nested timed loops.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_tst_bne_rts`: Short code fragment that tests the memory at a1 (advancing a1), then branches if the last result was not zero, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_subq_move_movem_rte`: Short code fragment that subtracts 1 from the memory at an offset from a5, then copies 16416 to the memory at an offset from a6, then restores saved registers from the stack, then returns from the exception.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_bne_jmp`: Short code fragment that branches if the last result was not zero, then jumps to another point in the code.
+- `frag_move_dbra_moveq_rts`: Short code fragment that copies 65535 to d0, then copies d0 to a fixed memory address, then loops back while counting down d0, then loads 255 into d0, then returns.
+- `bk_refill_bit_buffer`: Depacker bit reader refill: fetches the previous longword of the packed stream, folds it into the checksum and shifts out its lowest bit with a marker bit entering at the top.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_beq_pea_rts_2`: Short code fragment that branches if the last result was zero, then pushes the address of a fixed memory address onto the stack, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `reset_blitter_via_registers`: Writes two long-word OR operations through pointer a4 to set bits in a hardware register, then writes byte value 144 to the Blitter Control register at offset 3328 of a1.

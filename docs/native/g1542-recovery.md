@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (922572 top-level bytes in 15 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 178 of 178 named (0 author symbols), 178 of 178 described (56 by rule, 38 by the local model) |
+| Bytes classified (923962 top-level bytes in 23 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 4 raw-word lines |
+| Functions named and described | pass, 204 of 204 named (0 author symbols), 204 of 204 described (65 by rule, 44 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1528 of 1528 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4716 of 4716 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4984 of 4984 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 10172 |
-| code | 15726 |
-| data | 704802 |
-| padding | 2432 |
+| code | 16700 |
+| data | 705217 |
+| padding | 2433 |
 | unused | 189440 |
 
 ## Code units
@@ -34,9 +34,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Golden Axe (1990)(Virgin)[cr Angels - Genesis - Defjam][t +2 Humane - Vanity].adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1747 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 583 | 25 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 600 | 27 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | icon.library#unpacked | 15 | 1460 | 109 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 57 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 27 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 77 | 10 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 56 | 7 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 29 | 2 |
 
 ## Cases handled
 
@@ -50,6 +58,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - libs/icon.library: code lead from fmtread (5996 bytes, hunk exe), 0 of 3 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
 - self-modifying code at an address (34 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk03)): both forms recovered; writer: golden axe (1990)(virgin)[cr angels - genesis - defjam][t +2 humane - vanity]/Golden Axe (1990)(Virgin)[cr Angels - Genesis - Defjam][t +2 Humane - Vanity].adf:GOLDEN_AXE +12FE
+- RAMSCAN: 8 confirmed routine segment(s) from the run-end RAM image, 1390 bytes, added as run-time units
 
 ## Cracktros (kept, not protection)
 
@@ -148,6 +157,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_routine_then_bump_counter`: Calls one other routine, then increments a counter stored in the program's data area.
 - `open_cia_resources_and_graphics`: Opens the CIA chip resources and the graphics library through exec, reads the CIA-A and CIA-B port registers, and closes the graphics library again.
 - `invoke_library_vector_twelve`: Makes a single call through a library base at a fixed negative offset and returns with no further recovered behaviour.
+- `divide_and_store_byte_pair`: Clamps a value in d0 to a minimum of 32, stores it to a global word, then divides a global longword by that clamped value.
+- `frag_move_lsr_rts`: Short code fragment that copies d2 to the memory at an offset from a4, then shifts d2 right by 8, then copies d2 to the memory at an offset from a4, then returns.
 - `build_block_pointer_table`: Scans a byte table for a value that exceeds the previous entry, then fills a 30-entry pointer table with block addresses spaced by a computed stride, zeroing each block and setting the interrupt and DMA flags on completion.
 - `clear_audio_dma_channels`: The routine writes zero to four audio volume registers and to a global variable, then writes a non-zero value to the same global variable and writes to DMACON and a custom hardware register.
 
@@ -266,3 +277,51 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_icon_parameters`: Processes icon parameters by validating them through multiple function calls, updating structure fields with computed values, and returning error codes based on validation results.
 - `frag_move_bra_2`: Short code fragment that copies a3 to d0, then jumps to another point in the code.
 - `function_epilogue_12`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `enable_audio_dma_and_advance_row`: Delays, enables accumulated audio DMA, writes four channel sample pointers and lengths, advances row and pattern counters, handles delay flags, restores registers, and returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_rts`: Short code fragment that copies 1 to the memory at an offset from a6, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `update_scroll_and_lookup_offset`: ORs constants into a byte at the pointer in a0, subtracts a value from a word at offset 16 of the structure in a6, and wraps it to the value at offset 24 with resetting offset 24 to zero when the result drops below that threshold.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `clamp_and_update_value`: Calculates the difference between two values, clamps the result between zero and sixty-four, stores it in a structure, and updates a byte by merging a shifted nibble from a neighboring byte.
+- `adjust_scroll_speed_from_nibble`: Reads the low byte at offset 3 of the structure in a6 and branches if it is zero.
+- `frag_move_rts_2`: Short code fragment that copies 1 to the memory at an offset from a6, then returns.
+- `add_nibble_to_counter_and_store`: Reads the byte at offset 3 of the structure in a6, shifts it right by 4 bits, and branches if the result is zero.
+- `decrement_and_clamp_byte`: Subtracts the low nibble of the byte at offset 3 of the structure in a6 from the byte at offset 19, clears that byte to zero when the result is negative, and stores the resulting byte as a word at offset 8 of the structure in a5.
+- `frag_move_subq_clr_st_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then subtracts 1 from d0, then copies d0 to a fixed memory address, then clears a fixed memory address, then sets a fixed memory address to all ones, then returns.
+- `clamp_and_store_byte`: Reads a byte from offset 3 of a structure in a6, clamps its value to a maximum of sixty-four, and stores the result in both a byte at offset 19 and a word at offset 8 of a structure in a5.
+- `compute_combined_nibble_value`: Reads the byte at offset 3 of the structure in a6, extracts the high nibble shifted right by 4 and multiplies it by 10, adds the low nibble masked to 4 bits, and compares the sum against 63.
+- `frag_clr_move_rts`: Short code fragment that clears a fixed memory address, then copies d0 to a fixed memory address, then returns.
+- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `mask_and_merge_byte`: Masks the low nibble of a byte at offset 31 from a pointer in a6 and then merges the low nibble of a byte at offset 3 from the same pointer into it.
+- `frag_move_andi_or_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then masks d0 with 15, then masks the memory at an offset from a6 with 240, then merges d0 into the memory at an offset from a6, then returns.
+- `frag_andi_move_rts`: Short code fragment that masks d0 with 15, then copies d0 to the memory at an offset from a6, then returns.
+- `frag_st_rts`: Short code fragment that sets a fixed memory address to all ones, then returns.
+- `frag_move_lsr_rts_2`: Short code fragment that copies a location in the code to d0, then shifts d0 right by 4, then copies d0 to the memory at an offset from a6, then returns.
+- `mask_and_merge_nibble`: Masks the low nibble of a byte at offset 30 from a pointer in a6 and merges the high nibble from a byte at offset 3 of the same pointer, storing the result back at offset 30.
+- `decode_and_copy_title_data`: Reads a nibble from a table entry and, if a global variable and the entry satisfy a modulo condition, copies two 32-bit words and one 16-bit word from the table through a pointer, performs two delay loops, writes a modified value to a global variable, and then copies two more 32-bit words from the table.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_rts_3`: Short code fragment that copies 0 to the memory at an offset from a5, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_addq_move_rts`: Short code fragment that adds 1 to d0, then copies d0 to a fixed memory address, then returns.
+- `update_counter_and_pointer`: Loads a byte from offset 31 of the structure in a6, shifts it right by 4 bits, and uses the result as an index into a table.

@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901184 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 63 raw-word lines |
-| Functions named and described | pass, 206 of 206 named (0 author symbols), 206 of 206 described (28 by rule, 170 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1134 of 1134 (100.00%) |
+| Bytes classified (901248 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 63 raw-word lines |
+| Functions named and described | pass, 208 of 208 named (0 author symbols), 208 of 208 described (30 by rule, 170 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1442 of 1442 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5386 of 6875 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5397 of 6886 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 33697 |
-| code | 25590 |
-| data | 818839 |
+| code | 25620 |
+| data | 818873 |
 | padding | 18 |
 | unused | 23040 |
 
@@ -29,16 +29,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Escape from Colditz.adf:bootblock | 1 | 165 | 6 |
 | logged disk load from Escape from Colditz.adf boot-block load | 1 | 155 | 2 |
-| logged disk load from Escape from Colditz.adf boot-block load | 1 | 6555 | 197 |
+| logged disk load from Escape from Colditz.adf boot-block load | 1 | 6563 | 198 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 
 ## Cases handled
 
 - Escape from Colditz/Escape from Colditz.adf: custom-format (non-DOS) disk, 1696 non-empty blocks: matched against track-loaded segments
 - Escape from Colditz/Escape from Colditz.adf: the boot block reads 8704 bytes from disk offset 878592 to an address (found statically); recovered as a unit
 - Escape from Colditz/Escape from Colditz.adf: the boot block reads 56320 bytes from disk offset 5632 to an address (found statically); recovered as a unit
-- 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- 9 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 immediate
 - Escape from Colditz/Escape from Colditz.adf: 2 logged loads cover 65024 bytes of the image
 - Escape from Colditz/Escape from Colditz.adf: blocks 121-491 (bytes 61952-251904) outside the filesystem hold data, not code (opcode density 0.004, entropy 5.09)
@@ -241,6 +243,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_word_pair_loop_2`: Stores a 32-bit value from a register to memory via a pointer, writing the low word then the high word, advances the pointer by four bytes, adds the original value to another register value, and repeats while decrementing an unsigned word counter until it wraps to zero.
 - `clear_keyboard_interrupt_state`: The routine checks a condition involving a custom chip register and a global variable.
 - `check_interrupt_status_and_acknowledge`: The routine reads the Amiga interrupt enable and request registers, masks the request bits, and if a specific request bit is set it calls another routine, increments a global variable, and writes an acknowledge value to a custom chip register.
+- `frag_lea_moveq_movem_bsr_dbra_rts`: Short code fragment that loads the address of a location in the code into a2, then loads 10 into d7, then copies several registers to or from memory, then saves registers on the stack, then calls execute_unnamed_routine, then restores saved registers from the stack, then loops back while counting down d7, then returns.
 - `execute_unnamed_routine`: An executed routine consisting of twenty instructions that calls another routine.
 - `frag_mulu_movea_bra_move`: Short code fragment that multiplies d0 by the memory at an offset from a6 (unsigned), then copies a1 to a0, then jumps to another point in the code, then copies 15 to a fixed memory address, then copies 4095 to a fixed memory address, then jumps to another point in the code.
 - `frag_move_bra`: Short code fragment that copies 3840 to a fixed memory address, then copies 240 to a fixed memory address, then copies 15 to a fixed memory address, then jumps to another point in the code.
@@ -274,3 +277,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `tiny_or_rts`: Small routine of 2 instructions that merges d3 into d2, then returns.

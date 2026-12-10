@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (923360 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 7 raw-word lines |
-| Functions named and described | pass, 219 of 219 named (0 author symbols), 219 of 219 described (6 by rule, 191 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1815 of 1815 (100.00%) |
+| Functions named and described | pass, 218 of 218 named (0 author symbols), 218 of 218 described (6 by rule, 190 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1998 of 1998 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 2997 of 2997 instructions identical in start and length, 0 mismatches |
 
@@ -28,12 +28,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Warhead.adf:bootblock | 1 | 23 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2974 | 218 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2974 | 217 |
 
 ## Cases handled
 
-- 907 executed addresses below an address (an address) run the game's own code, not harness stubs (their opcode words are not the fake OS's): treated as game code (LOWCODE, 15 Nov 2026)
-- runtime segment an address: 1815 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 1009 executed addresses below an address (an address) run the game's own code, not harness stubs (their opcode words are not the fake OS's): treated as game code (LOWCODE, 15 Nov 2026)
+- runtime segment an address: 1998 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 branch displacement
 - Warhead/Warhead.adf: blocks 11-21 (bytes 5632-11264) outside the filesystem hold data, not code (opcode density 0.003, entropy 6.77)
 
@@ -75,7 +75,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_color_data_2`: Processes color data from a source table by shifting and masking bytes, combines them into words, and stores the results in a color register area, then performs multiple audio channel setup operations.
 - `copy_dma_blocks`: Copies data blocks using a loop that iterates 199 times, calling another routine to perform the actual copying operation.
 - `copy_bytes_loop`: Copies bytes from one memory location to another in a loop, decrementing a counter until it reaches zero, then branches to the end.
-- `copy_and_loop`: Copies data from one memory location to another while decrementing a counter, continues looping until the counter reaches zero, then returns.
 - `copy_memory_blocks`: Copies data from one memory location to four separate destination locations in a pattern that duplicates and spreads the source data across multiple memory regions.
 - `decode_compressed_data`: Decodes compressed data streams using a global variable as a counter and multiple conditional branches to handle different operation codes, writing decoded bytes to a destination buffer.
 - `frag_move_lea_jsr`: Short code fragment that copies a7 to a fixed memory address, then loads the address of a fixed memory address into a7, then calls setup_hardware_registers, then loads the address of a fixed memory address into a1, then copies 0 to d0.

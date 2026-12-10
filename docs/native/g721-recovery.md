@@ -6,31 +6,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (83546 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (83626 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 500 of 500 named (0 author symbols), 500 of 500 described (169 by rule, 328 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1846 of 1846 (100.00%) |
+| Functions named and described | pass, 504 of 504 named (0 author symbols), 504 of 504 described (176 by rule, 325 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1847 of 1847 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3115 of 3115 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3116 of 3116 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 4531 |
-| code | 13316 |
-| data | 65690 |
-| padding | 9 |
+| code | 13318 |
+| data | 65712 |
+| padding | 65 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Pong | 3 | 1614 | 47 |
-| game.slave | 1 | 1031 | 78 |
+| game.slave | 1 | 1031 | 82 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 417 | 345 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 52 | 29 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 53 | 29 |
 
 ## Cases handled
 
@@ -38,7 +38,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 5 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 201 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 
 ## Cracktros (kept, not protection)
 
@@ -155,9 +155,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_error_and_dispatch`: Calls two routines, stores an error code into a structure field, calls three library functions, and scans a table to dispatch through an offset.
 - `build_path_and_dispatch`: Initializes a path string by calling another routine, then checks if the result is valid.
 - `frag_bsr_movea_move_moveq_tst_bne_bra`: Short code fragment that calls allocate_and_initialize_structure, then copies d7 to a0, then copies the memory at an offset from a0 to d1, then loads 0 into d0, then loads 254 into d2, then calls open_dos_library_and_dispatch, then tests d0, then branches if the last result was not zero, then jumps to another point in the code.
+- `copy_and_shift_strings`: Copies data between memory locations, shifts strings left by storing their length, and handles conditional execution based on a pointer value before returning.
+- `copy_string_with_loop`: Copies bytes from a source string to a destination using a loop that continues until a null terminator is encountered, while managing stack memory allocation.
 - `frag_bsr_movea_jsr_lea_bra`: Short code fragment that calls open_dos_library_and_dispatch, then copies d7 to a0, then calls return_immediately_4, then copies d7 to a1, then loads the address of the memory at an offset from a1 into a0, then calls shift_string_left_and_store_length, then loads the address of the memory at an offset from a1 into a0, then calls another routine, then jumps to another point in the code.
 - `frag_bsr_bra`: Short code fragment that calls return_immediately_4, then jumps to another point in the code.
 - `initialize_string_buffer`: Clears memory locations in a buffer and writes fixed values including a string identifier, then stores a pointer to the buffer and clears a final location before returning.
+- `parse_and_allocate_path`: Parses a path string by finding the last slash, calculates a buffer size, allocates memory for a structure, copies the path into the allocated space, and handles error conditions.
+- `frag_moveq_bra`: Short code fragment that loads 0 into d0, then loads 0 into d1, then jumps to another point in the code.
 - `copy_buffered_bytes_to_output`: Copies a bounded number of bytes from a source buffer into a destination buffer, first from a direct source pointer and then, if a second buffer pointer is set, from that buffer starting at an offset derived from a stored position.
 - `copy_buffer_with_retry`: Copies bytes from a source pointer into a destination buffer in chunks, tracking a running offset and maximum, and retrying through an allocation routine when the destination chunk is exhausted.
 - `dispatch_by_task_id`: Calls a function through a pointer, copies a value into a structure field, calls two more functions, then scans a table of word entries comparing each against a field of a structure obtained from a function result and jumps to an offset from the matching entry.
@@ -536,32 +540,32 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `return_void`: The routine is empty and performs no operations before returning.
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_2`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_3`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_4`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
-- `return_immediately_6`: The routine is empty and performs no operations before returning to the caller.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding_5`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_6`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_7`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_8`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_9`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
-- `do_nothing`: the routine is empty and performs no operations before returning.
+- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding_10`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_11`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_12`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_13`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_14`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
-- `return_from_subroutine`: This routine is empty and performs no operations before returning.
-- `perform_no_operation`: the routine is empty and performs no action.
+- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding_15`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_16`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_17`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
-- `empty_routine`: This routine is empty and performs no action.
+- `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding_18`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_19`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_20`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_21`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_22`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
-- `frag_move_rte`: Short code fragment that copies 32767 to a fixed memory address, then returns from the exception.
+- `frag_move_rte_bra`: Short code fragment that copies 32767 to a fixed memory address, then returns from the exception, then jumps to another point in the code.

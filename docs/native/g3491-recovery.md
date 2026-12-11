@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (944464 top-level bytes in 21 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 773 of 773 named (0 author symbols), 773 of 773 described (333 by rule, 436 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3614 of 3614 (100.00%) |
+| Functions named and described | pass, 770 of 770 named (0 author symbols), 770 of 770 described (333 by rule, 433 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3754 of 3754 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 19810 of 19810 instructions identical in start and length, 0 mismatches |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Dynamite Warriors (1992)(A. Wiethoff).adf:DynamiteWarriors | 2 | 233 | 8 |
 | Dynamite Warriors (1992)(A. Wiethoff).adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7600 | 280 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7600 | 277 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 157 | 18 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2015 | 78 |
 | Dynamite Warriors (1992)(A. Wiethoff).adf:DynamiteWarriors#unpacked | 4 | 9778 | 387 |
@@ -43,7 +43,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - dynamite warriors (1992)(a. wiethoff)/Dynamite Warriors (1992)(A. Wiethoff).adf:DynamiteWar.lha: high-entropy data file (7.99 bits/byte), classified as packed data
 - dynamite warriors (1992)(a. wiethoff)/Dynamite Warriors (1992)(A. Wiethoff).adf:DynamiteWarriors.Anl: PowerPacker Data (xfd)-packed, unpacked with ancient (2332 -> 4478 bytes)
 - runtime segment an address: 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 1919 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2059 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 147 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1314 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - dynamite warriors (1992)(a. wiethoff)/Dynamite Warriors (1992)(A. Wiethoff).adf:DynamiteWarriors: crunched executable decrunched by XFDMaster (PowerPacker 3.0 (xfd), 35792 -> 70804 bytes), 31 of 31 windows confirmed in reference RAM: recovered as a hunk executable
@@ -150,9 +150,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `lookup_and_execute`: Performs a table lookup using a register value as index, executes the function pointer found at that location, and continues looping until a specific condition is met.
 - `fall_through_entry_5`: Entry point part-way through straight-line code: runs one instruction (nop) and then falls through into the code that follows, with no return of its own.
 - `initialize_input_state`: Initializes input state data by copying predefined values to multiple memory locations, then processes game state and updates animation counters.
-- `update_animation_counter`: Increments a counter at offset -10 in the structure, updates a value at offset -2 based on comparison with data from a table, and handles overflow conditions for multiple counters.
-- `update_animation_frame_2`: Updates an animation frame counter stored at offset -6 in a data structure, performs multiple memory operations including table lookups and arithmetic calculations, and calls library functions to handle graphics rendering.
-- `initialize_and_loop`: Sets up parameters for library calls, clears a global variable, checks its value, and enters an infinite loop after calling several routines.
 - `initialize_game_data_2`: Initializes game data by copying values from multiple tables into structured arrays, setting up control parameters and flags based on calculated indices, and invoking several subroutines to process input and update game state.
 - `update_animation_states`: Manages animation state updates for two different object types by iterating through counters, calling rendering routines, and storing results in indexed tables.
 - `fall_through_entry_6`: Entry point part-way through straight-line code: runs one instruction (nop) and then falls through into the code that follows, with no return of its own.

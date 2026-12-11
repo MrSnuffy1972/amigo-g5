@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901276 top-level bytes in 54 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 1312 of 1312 named (0 author symbols), 1312 of 1312 described (417 by rule, 854 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3193 of 3193 (100.00%) |
+| Bytes classified (901356 top-level bytes in 55 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 19 of 19 units identical (bytes and relocations), 1 raw-word lines |
+| Functions named and described | pass, 1313 of 1313 named (0 author symbols), 1313 of 1313 described (417 by rule, 854 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3252 of 3252 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 19872 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 31343 of 31343 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 31347 of 31347 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 489934 |
-| code | 106456 |
-| data | 152867 |
+| code | 106478 |
+| data | 152925 |
 | padding | 12755 |
 | unused | 139264 |
 
@@ -43,14 +43,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | notepad | 55 | 7324 | 223 |
 | Dragon's Breath (demo) (1990)(Palace).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 6 |
 | SP_faces.rawC (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
-- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - dragon's breath (demo) (1990)(palace)/Dragon's Breath (demo) (1990)(Palace).adf:data2/SP_faces.rawC: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- self-modifying code at an address (38 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
 - 1 never-loaded region(s), 19872 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -1420,9 +1423,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `frag_addq_move_movem_rts`: Short code fragment that adds 4 to a7, then copies 0 to a fixed memory address, then copies several registers to or from memory, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_3`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
-- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_4`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
-- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.

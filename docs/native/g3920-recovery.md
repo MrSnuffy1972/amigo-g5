@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (910784 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 17 raw-word lines |
-| Functions named and described | pass, 329 of 329 named (0 author symbols), 329 of 329 described (198 by rule, 129 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3334 of 3334 (100.00%) |
+| Functions named and described | pass, 327 of 327 named (0 author symbols), 327 of 327 described (199 by rule, 126 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3479 of 3479 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5569 of 5575 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5881 of 5887 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 285066 |
-| code | 21478 |
-| data | 66478 |
+| code | 21500 |
+| data | 66456 |
 | padding | 1698 |
 | unused | 536064 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| High Noon (1997)(Seasons Classic).adf:1 | 3 | 4985 | 234 |
+| High Noon (1997)(Seasons Classic).adf:1 | 3 | 4991 | 232 |
 | High Noon (1997)(Seasons Classic).adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 788 | 86 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 86 | 6 |
@@ -36,7 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- 11 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- 12 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -229,7 +229,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `init_struct_array_entries`: Loops four times over consecutive structures of 172 bytes each, setting default values at fixed offsets including type 8, pointer references, flags, and copying seven longs from a template table into the structure starting at offset 12.
 - `initialize_entity_structures_2`: Loops twice over two entity structures at base plus 172-byte stride, copying template data from a table into each structure at offset 136, storing a handler pointer and various default field values, then copies seven longwords from another table into the structure at offset 12.
 - `frag_tst_bmi_rts`: Short code fragment that tests d0, then branches if the last result was negative, then returns.
-- `frag_clr_movea_move_rts`: Short code fragment that clears the memory at an offset from a3 (2 times in a row), then copies the memory at an offset from a3 to a0, then copies 2 to the memory at an offset from a0, then returns.
 - `initialize_single_entity_structure_fields`: Sets up one entity structure at a global address by writing 8 to offset 4, storing a data pointer at offset 48, setting byte -1 at offsets 127 and 108, writing value 4 to offset 130, word 2 to offset 100, word 1 to offset 102, bytes 1 to offsets 110, 111, and 114, byte 8 to offset 107, then copying seven longwords from a source table into offset 12.
 - `configure_entity_with_sprite_pointers`: Sets up one entity structure at a global address by writing 12 to offset 4, setting bytes -1 at offsets 115, 127, 128, and 132, writing value 5 to offset 130, bytes 1 to offsets 110, 111, and 114, then loading the pointer stored at offset 0 of that structure and writing two absolute addresses into its offsets 2 and 6, setting byte -1 at its offset 35, and word 42 at its offset 32.
 - `configure_entity_with_alternate_pointers`: Sets up one entity structure at a global address by writing 8 to offset 4, setting bytes -1 at offsets 115, 127, 128, and 133, writing value 6 to offset 130, bytes 1 to offsets 110, 111, and 114, clearing bytes at offsets 107 and 108, then loading the pointer at offset 0 and writing two absolute addresses into its offsets 2 and 6, setting byte -1 at its offset 35, and word 42 at its offset 32.
@@ -275,13 +274,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_jmp_47`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_48`: Short code fragment that jumps to another point in the code.
 - `open_graphics_and_intuition_libraries`: Saves address registers, sets up a structure with parameters including a tag list value of a fixed address, then opens graphics.library via the exec OpenLibrary call.
-- `close_libraries_and_reset_hardware`: Contains three sub-fragments: the first closes two libraries through exec.CloseLibrary if their handles in a table are nonzero; the second calls library functions at offsets -222 and -270 twice on a library handle; the third writes a value from the table to custom chip register offset 128 (COP1LCH) and zeroes registers at offsets 136 and 138.
-- `initialize_coprocessor_and_fill_tables`: Contains multiple sub-fragments: one calls library functions to set up the coprocessor by writing to COP1LCH; another fills a table of 8-byte entries by storing a pointer at offsets 2 and 6 in a loop controlled by d1; a third fills 8 entries with a fixed value in the same pattern; the last allocates memory via exec, stores a word result into a global variable.
-- `free_memory_and_load_program`: Contains two sub-fragments: the first frees a memory block using exec.FreeMem with a pointer in d0 and size in d1; the second loads a program segment by calling library functions at offsets -510, -708, and -378, setting up a load descriptor at offset 22 of a global structure with flags a fixed address and a count of 1, then triggers execution via offset -390.
-- `unload_program_segment`: Checks if a pointer at offset 18 of a global table is nonzero; if so, it restores a saved value from offset 38 into offset 26, calls a library function at offset -708 to unload the segment, then calls functions at offsets -378 and -516 on another library handle to release resources.
+- `manage_graphics_library_lifecycle`: Dispatches through a jump table to open and close graphics.library, allocate and free bitmaps via AllocMem/FreeMem, set COPpper jump registers for chipset initialization, write display data into chip memory at the custom base address, and manage a window structure by setting up and tearing down two view objects with different identifiers.
 - `frag_jmp_49`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_50`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_51`: Short code fragment that jumps to another point in the code.
+- `jump_to_dispatch_entity_subcommand`: Jump stub: passes control straight on to dispatch_entity_subcommand.
 - `frag_jmp_52`: Short code fragment that jumps to another point in the code.
 - `dispatch_entity_subcommand`: Jumps through a table to handle entity subcommands including loading sprite data from a level table, spawning units with sound effects via CIAA_PRA and DMACON, setting up unit pointers in a slot array at stride 70, and processing movement or action opcodes from byte streams.
 - `frag_jmp_53`: Short code fragment that jumps to another point in the code.
@@ -290,6 +287,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_jmp_56`: Short code fragment that jumps to another point in the code.
 - `dispatch_entity_command_handler`: A jump-table dispatcher that handles multiple commands via byte stores to offsets 51, 69, and 55 of a structure in a0.
 - `frag_jmp_57`: Short code fragment that jumps to another point in the code.
+- `jump_to_initialize_entity_from_command`: Jump stub: passes control straight on to initialize_entity_from_command_data.
 - `initialize_entity_from_command_data`: Processes an entity command structure in a0: reads a byte from offset 53 to compute a lookup-table value stored at offsets 30 and 40, multiplies offset 55 by a stride from a5 to set offset 48, initializes fields at offsets 58 through 66, then iterates through command sub-entries decrementing counters and reading indexed data; it also writes to the DMACON register with bit 15 set to enable DMA channels.
 
 ### High Noon (1997)(Seasons Classic).adf:bootblock

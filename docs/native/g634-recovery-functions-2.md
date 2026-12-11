@@ -774,6 +774,8 @@
 
 - `initialize_libraries`: Calls another routine multiple times and, if the return value is zero, calls two other routines to handle errors.
 - `mark_tile_visited`: Marks a specific tile location as visited in two different memory regions using coordinates from the stack frame, calculating offsets based on multiplication and addition operations.
+- `initialize_game_state_3`: Initializes various game state variables and tables based on the current player index, clears specific memory locations, and performs arithmetic operations on coordinates and values before returning.
+- `initialize_game_state_2`: Initializes various game state variables and tables based on the current player index, clears specific memory locations, and performs arithmetic operations on game parameters before returning.
 - `update_tile_data_1`: Updates tile data at specific memory locations with 16-bit values from the stack, calculating addresses through coordinate-based offset calculations and array indexing.
 - `update_tile_data_2`: Updates tile data at different memory locations with 16-bit values from the stack, performing similar coordinate-based address calculations as the previous routine but targeting a different memory region.
 - `clamp_value_range`: Calculates a clamped value based on division and addition operations, then performs boundary checks to ensure the result stays within specified minimum and maximum limits.

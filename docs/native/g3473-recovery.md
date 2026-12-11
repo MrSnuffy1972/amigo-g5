@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (910320 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 69 of 69 named (0 author symbols), 69 of 69 described (17 by rule, 49 by the local model) |
+| Functions named and described | pass, 72 of 72 named (0 author symbols), 72 of 72 described (17 by rule, 52 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1241 of 1241 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 32768 bytes, 8 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 3842 of 3843 instructions identical in start and length, 0 mismatches |
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Dungeons, Amethysts, Alchemists 'n' Everythin'.adf:FUCKTHISSHIT! | 1 | 99 | 3 |
-| Type | 2 | 401 | 2 |
+| Type | 2 | 401 | 5 |
 | LoadDAA | 1 | 290 | 8 |
 | Wait | 2 | 392 | 12 |
 | Disk-Validator | 1 | 386 | 1 |
@@ -42,8 +42,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - Dungeons, Amethysts, Alchemists 'n' Everythin'/Dungeons, Amethysts, Alchemists 'n' Everythin'.adf:DAA.prg: high-entropy data file (7.95 bits/byte), classified as packed data
 - runtime segment an address: 164 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 710 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 710 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Dungeons, Amethysts, Alchemists 'n' Everythin'/Dungeons, Amethysts, Alchemists 'n' Everythin'.adf:FUCKTHISSHIT!: crunched executable unpacked with ancient scan (TetraPack 2.2 (xfd), 4456 -> 32768 bytes), 5 of 5 windows confirmed in reference RAM, loaded at an address: recovered as u9
 - Dungeons, Amethysts, Alchemists 'n' Everythin'/Dungeons, Amethysts, Alchemists 'n' Everythin'.adf:c/LoadDAA: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 - 1 never-loaded region(s), 32768 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
@@ -69,6 +69,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `frag_move_bra`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+- `read_type_with_validation`: If the flag at offset 612 of the structure in a2 is nonzero, computes an address from offset 124 of a4 shifted right by 2 bits and reads it via type code 16 with the object at offset 296.
+- `read_type_until_delimiter`: Reads a value from the buffer in a1 via another routine with type code 16 and the object at offset 224 of the structure in a2.
+- `free_type_pair_entries`: If the long at offset 604 of the structure in a2 is nonzero, passes it as an argument along with the pointers at offsets 244 and 252 to another routine via a function pointer in a5.
 
 ### LoadDAA
 
@@ -121,31 +124,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_system`: Initializes system memory blocks and global variables, sets up library handles, and configures structure offsets with specific values.
-- `initialize_message_buffer`: Initializes a message buffer by copying characters from a source location until a null terminator is found, and sets specific byte values at predetermined offsets in the buffer.
-- `initialize_and_process`: Initializes byte values at offsets 2 and 3 of a structure, clears a global variable, and loads a pointer from a table to prepare for further processing.
-- `clear_memory_blocks`: Clears multiple memory blocks by writing zero values to specific offsets within a data structure, using nested loops for iteration.
-- `update_global_variable`: Updates a global variable based on conditions involving table lookups and comparisons, then performs conditional operations including calls to other routines and writes to memory locations.
-- `load_and_decode_data`: Decodes compressed data from a file and copies it into memory locations, then clears memory blocks in a structured pattern.
-- `copy_and_compare_bytes`: Copies bytes from one memory location to another while comparing values, performs conditional operations based on byte comparisons, and manages memory pointers during the copy process.
-- `process_bit_shifts_3`: Performs bit shifting operations on data values, processes conditional branches based on shift results, and recursively calls itself while decrementing a counter.
+- `initialize_system_resources`: Allocates memory blocks for system resources, initializes global variables with specific values, and sets up table entries with data from a fixed location.
+- `frag_lsl_bne_move_roxl_rts_2_2`: Short code fragment that shifts d3 left by 1, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to another location.
+- `initialize_status_flags`: Initializes several status flags in a structure pointed to by a4, clears a global variable, and performs conditional operations based on values in the structure before calling other routines.
+- `clear_structure_blocks`: Clears memory blocks in a structure array by setting multiple longword locations to zero and advancing pointers through a loop that iterates 9 times.
+- `process_game_state`: Updates game state variables based on input conditions and performs conditional operations including memory writes and subroutine calls.
+- `process_data_chunks`: Processes data chunks from a file by reading bytes, combining them into words, and copying the results to memory locations while also handling another data section.
+- `frag_movem_bsr_move_rts_2`: Short code fragment that saves registers on the stack, then calls another routine, then copies 10 to d0, then calls another routine, then returns.
+- `decode_literal_or_match_copy`: Reads a control bit via a helper routine; if clear, returns immediately.
 - `frag_lsl_bne_move_roxl_rts_2`: Short code fragment that shifts d3 left by 1, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to d3, then rotates d3 left through the extend flag by 1, then returns.
-- `process_bit_shifts_2`: Performs bit shifting operations on data values, processes conditional branches based on shift results, and recursively calls itself while decrementing counters.
-- `handle_message_queue`: Processes messages from a queue by checking message types and handling specific conditions, with cleanup operations for different message types.
+- `process_bit_sequence`: Processes a bit sequence by shifting and testing bits, calling other routines to handle specific operations based on the bit values.
+- `handle_message_loop`: Handles message processing in a loop that waits for messages, processes them based on type, and performs cleanup operations when specific message types are received.
 - `frag_moveq_rts_movea_bra`: Short code fragment that loads 0 into d0, then returns, then copies a fixed memory address to a7, then jumps to another point in the code.
 - `frag_move_movea_clr_dbra_rts_2`: Short code fragment that copies 9999 to d0, then copies a location in the code to a0, then clears the memory at a0 (advancing a0), then loops back while counting down d0, then returns.
-- `validate_character_class`: Checks if a character matches specific values and sets a flag based on the comparison results, returning immediately otherwise.
-- `check_ascii_range`: Validates whether a value falls within specific ASCII ranges and sets a flag accordingly before returning.
-- `convert_to_lowercase`: Converts uppercase ASCII characters to lowercase by adding 32 to their values, copies processed characters to a destination buffer, and handles string termination.
-- `compare_string_sequences`: Compares two string sequences character by character until a mismatch is found or end of string is reached, returning 1 for match or 0 for mismatch.
-- `parse_string_sequences`: Processes string sequences by comparing characters and handling special control conditions, with multiple code paths for different matching scenarios.
-- `compare_strings`: Compares character sequences from two strings, returns match status, and processes special control characters while advancing string pointers.
+- `validate_character`: Validates if a character is one of several specific control characters or null, returning 1 for valid characters and 0 otherwise.
+- `check_alphabetic_range`: Checks if a word value falls within specific alphabetic ranges, returning 1 if it does and 0 otherwise.
+- `transform_and_filter`: Transforms characters by converting them to lowercase if they are within certain ranges, filtering out specific characters and copying results to a destination buffer.
+- `compare_string_segments`: Compares two string segments character by character until a mismatch is found or a null terminator is reached, returning 0 for mismatch and 1 for match.
+- `transform_and_filter_2`: Transforms characters by converting them to lowercase if they are within certain ranges, filtering out specific characters and copying results.
+- `find_character_sequence`: Finds a character sequence in a string by testing for null terminators and specific byte values, returning the found character or zero if not found.
 - `frag_lea_bsr_moveq`: Short code fragment that loads the address of a location in the code into a0, then calls another routine, then loads the address of a location in the code into a0, then loads 10 into d1, then loads 0 into d7.
-- `handle_input_characters`: Reads input characters from a buffer and processes them according to specific conditions, updating memory locations and handling various character types including control characters.
+- `update_and_copy_data_2`: Updates data structures by copying memory blocks and handling incrementing counters, performing different operations based on input values.
 - `frag_movem_bsr_move_rts`: Short code fragment that saves registers on the stack, then calls another routine, then copies 10 to d0, then calls another routine, then restores saved registers from the stack, then returns.
 - `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (moveq) and then falls through into the code that follows, with no return of its own.
-- `parse_text_tokens`: Analyzes text tokens by checking for specific character patterns and handling conditional logic based on token length and content.
-- `update_game_data`: Updates game state data structures by copying values from lookup tables to memory locations, handles array indexing with offset calculations, and manages counter increments.
+- `handle_message_loop_2`: Handles message processing in a loop that waits for messages, processes them based on type, and performs cleanup operations when specific messages are received.
+- `update_and_copy_data`: Updates data structures by copying memory blocks and handling incrementing counters, performing different operations based on input values and global state variables.
 
 ### Dungeons, Amethysts, Alchemists 'n' Everythin'.adf:FUCKTHISSHIT!#unpacked
 

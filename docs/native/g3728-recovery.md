@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (719220 top-level bytes in 23 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 34 raw-word lines |
-| Functions named and described | pass, 327 of 327 named (0 author symbols), 327 of 327 described (158 by rule, 155 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2255 of 2256 (99.96%) |
+| Functions named and described | pass, 326 of 326 named (0 author symbols), 326 of 326 described (157 by rule, 155 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2265 of 2266 (99.96%) |
 | Recovered without load address (counted in proof 1, flagged) | 2704 bytes, 12 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 5350 of 5350 instructions identical in start and length, 0 mismatches |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | game.slave | 1 | 142 | 12 |
-| .prg | 1 | 2611 | 147 |
+| .prg | 1 | 2611 | 146 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2400 | 127 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 53 | 29 |
 | sp (raw code file, load address unknown) | 1 | 144 | 12 |
@@ -133,7 +133,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bsr_bra_6`: Short code fragment that calls another routine, then jumps to another point in the code.
 - `frag_bsr_bra_7`: Short code fragment that calls another routine, then jumps to another point in the code.
 - `frag_cmp_beq_clr_rts`: Short code fragment that compares d0 with 0, then branches if the last result was zero, then clears d0, then returns.
-- `return_constant`: Returns the constant 5 in d0 to the caller without any other effect.
 - `frag_move_andi_cmp_bge_bra`: Short code fragment that copies a fixed memory address to d1, then masks d1 with 31, then compares d1 with 16, then branches if the comparison was greater or equal, then copies a fixed memory address to d1, then masks d1 with 31, then compares d1 with 18, then branches if the comparison was greater or equal, then jumps to another point in the code.
 - `frag_move_andi_cmp_ble_bge_bra`: Short code fragment that copies a fixed memory address to d1, then masks d1 with 31, then compares d1 with 15, then branches if the comparison was less or equal, then copies a fixed memory address to d1, then masks d1 with 31, then compares d1 with 18, then branches if the comparison was greater or equal, then jumps to another point in the code.
 - `frag_move_andi_cmp_bge_clr_rts`: Short code fragment that copies a fixed memory address to d1, then masks d1 with 31, then compares d1 with 16, then branches if the comparison was greater or equal, then clears d0, then returns.

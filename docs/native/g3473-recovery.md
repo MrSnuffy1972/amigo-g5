@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (910320 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 3 raw-word lines |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 4 raw-word lines |
 | Functions named and described | pass, 69 of 69 named (0 author symbols), 69 of 69 described (17 by rule, 49 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1239 of 1239 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 1241 of 1241 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 32768 bytes, 8 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3559 of 3559 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3842 of 3843 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 494 |
-| code | 11908 |
-| data | 301721 |
+| code | 12618 |
+| data | 301011 |
 | padding | 2277 |
 | unused | 593920 |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Dungeons, Amethysts, Alchemists 'n' Everythin'.adf:FUCKTHISSHIT! | 1 | 99 | 3 |
-| Type | 2 | 188 | 2 |
+| Type | 2 | 401 | 2 |
 | LoadDAA | 1 | 290 | 8 |
 | Wait | 2 | 392 | 12 |
 | Disk-Validator | 1 | 386 | 1 |
@@ -43,7 +43,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Dungeons, Amethysts, Alchemists 'n' Everythin'/Dungeons, Amethysts, Alchemists 'n' Everythin'.adf:DAA.prg: high-entropy data file (7.95 bits/byte), classified as packed data
 - runtime segment an address: 164 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 708 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 710 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Dungeons, Amethysts, Alchemists 'n' Everythin'/Dungeons, Amethysts, Alchemists 'n' Everythin'.adf:FUCKTHISSHIT!: crunched executable unpacked with ancient scan (TetraPack 2.2 (xfd), 4456 -> 32768 bytes), 5 of 5 windows confirmed in reference RAM, loaded at an address: recovered as u9
 - Dungeons, Amethysts, Alchemists 'n' Everythin'/Dungeons, Amethysts, Alchemists 'n' Everythin'.adf:c/LoadDAA: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 - 1 never-loaded region(s), 32768 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)

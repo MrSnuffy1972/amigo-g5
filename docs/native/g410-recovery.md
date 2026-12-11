@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2808288 top-level bytes in 121 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 1035 of 1035 named (36 author symbols), 1035 of 1035 described (252 by rule, 705 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3419 of 3419 (100.00%) |
+| Functions named and described | pass, 1032 of 1032 named (36 author symbols), 1032 of 1032 described (249 by rule, 705 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3440 of 3440 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 11288 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 31341 of 31630 instructions identical in start and length, 0 mismatches |
 
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Patrician, The (1992)(Ascon)(Disk 1 of 3).adf:HD-INSTALL | 1 | 1995 | 37 |
 | Port-Handler | 1 | 306 | 1 |
 | generic | 7 | 11 | 4 |
-| tfmx.obj | 1 | 1150 | 136 |
+| tfmx.obj | 1 | 1150 | 133 |
 | Patrician, The (1992)(Ascon)(Disk 1 of 3).adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
@@ -44,6 +44,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - patrician, the (1992)(ascon)(disk 3 of 3)/Patrician, The (1992)(Ascon)(Disk 3 of 3).adf: file Pictures/Belagerung.fdl (header 20044 bytes, blocks hold 1952): its blocks are judged as raw blocks outside the filesystem
+- 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - 24 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -865,9 +866,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_14`: Short code fragment that jumps to another point in the code.
 - `process_audio_parameters`: Processes multiple audio parameters by reading values from registers, performing arithmetic operations, calculating offsets, reading long values from memory, adding a4 to them, and storing results at various offsets in a5.
 - `clear_byte_and_return`: Clears a byte at offset 18 of a structure in a6 and returns after restoring a0 and a1 from the stack.
-- `frag_tst_beq_bmi_subq_bra`: Short code fragment that tests the memory at an offset from a6, then branches if the last result was zero, then branches if the last result was negative, then subtracts 1 from the memory at an offset from a6, then jumps to another point in the code.
-- `frag_move_addq_bra`: Short code fragment that copies 65535 to the memory at an offset from a6, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
-- `frag_move_subq_bra`: Short code fragment that copies the memory at an offset from a0 to d0, then subtracts 1 from d0, then copies d0 to the memory at an offset from a6, then copies the memory at a0 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_move_addq_bra_2`: Short code fragment that copies the memory at a0 to the memory at an offset from a5, then copies the memory at a0 to the memory at an offset from a6, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
 - `increment_and_compare_counter`: Increments a counter in a structure and performs conditional logic based on comparisons between values stored in different memory locations.
 - `frag_move_clr_bra_2`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a6, then copies 0 to the memory at an offset from a6, then clears the memory at an offset from a1, then jumps to another point in the code.

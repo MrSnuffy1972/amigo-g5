@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (956528 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 105 raw-word lines |
 | Functions named and described | pass, 243 of 243 named (0 author symbols), 243 of 243 described (29 by rule, 210 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 6683 of 6683 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 6889 of 6889 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 9297 of 9632 instructions identical in start and length, 0 mismatches |
 
@@ -36,7 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - Switchblade/Switchblade.adf: the boot block reads 2048 bytes from disk offset 788480 to an address (found statically); recovered as a unit
 - runtime segment an address: 538 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 6145 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 6351 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 20 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 20 immediate
 - Switchblade/Switchblade.adf: 1 logged loads cover 0 bytes of the image
 

@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (956528 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 105 raw-word lines |
-| Functions named and described | pass, 245 of 245 named (0 author symbols), 245 of 245 described (29 by rule, 212 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 6464 of 6464 (100.00%) |
+| Functions named and described | pass, 243 of 243 named (0 author symbols), 243 of 243 described (29 by rule, 210 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 6683 of 6683 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 9297 of 9632 instructions identical in start and length, 0 mismatches |
 
@@ -30,13 +30,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Switchblade.adf:bootblock | 1 | 7 | 1 |
 | logged disk load from Switchblade.adf boot-block load | 1 | 128 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 652 | 22 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8845 | 221 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8845 | 219 |
 
 ## Cases handled
 
 - Switchblade/Switchblade.adf: the boot block reads 2048 bytes from disk offset 788480 to an address (found statically); recovered as a unit
-- runtime segment an address: 525 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 5939 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 538 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 6145 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 20 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 20 immediate
 - Switchblade/Switchblade.adf: 1 logged loads cover 0 bytes of the image
 
@@ -94,7 +94,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_ori`: Small routine of 1 instruction that merges 0 into d0.
 - `assign_global_pointer`: Stores the address of the current routine into a global variable.
 - `update_structure_from_table`: Iterates through a table to update values in a structure, performing bit tests and modifying pointers or flags based on specific bit patterns.
-- `process_structure_data`: Updates values in a structure from a table, performs a bit-test loop on a value, and modifies flags and pointers within a structure.
 - `initialize_channel_tables_from_index`: Uses the low byte of the data register to index a table of offsets, sets up three channel structures with pointers and flags, fills a buffer with an incrementing byte pattern, and writes initial values including a final byte.
 - `parse_command_stream`: Parses a byte stream to interpret control codes and data values.
 - `set_byte_value`: Stores the value one into a memory location pointed to by a register.
@@ -119,7 +118,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_global_byte`: Stores a specific byte value into a global variable.
 - `set_cia_interrupt_and_vector`: Stores the long immediate value at absolute address 104, then writes 127 and 137 to the CIA interrupt control register to acknowledge and enable interrupts, and returns.
 - `update_global_state`: Checks bits in a global variable and modifies it or other values based on the result.
-- `set_global_constant`: Sets a global variable to a specific value based on the state of a register.
 - `process_input_state`: Evaluates bits within a global variable and hardware input registers to calculate and store new values into a routine address and a global byte.
 - `set_table_flags`: Iterates through a table and sets specific bits in two different offsets within each entry until a high bit is encountered.
 - `update_blitter_parameters`: Processes a table of data to modify bit flags and calculate new values for hardware registers including blitter mode, pattern, and size.

@@ -6,39 +6,41 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1802240 top-level bytes in 43 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 4813 of 4813 named (0 author symbols), 4813 of 4813 described (205 by rule, 4480 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 9588 of 9588 (100.00%) |
+| Bytes classified (1802336 top-level bytes in 44 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 9 raw-word lines |
+| Functions named and described | pass, 5047 of 5047 named (0 author symbols), 5047 of 5047 described (222 by rule, 4607 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 9602 of 9602 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 132232 of 132286 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 132241 of 132295 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 669733 |
-| code | 435926 |
-| data | 271401 |
-| padding | 11484 |
+| code | 435956 |
+| data | 271409 |
+| padding | 11542 |
 | unused | 413696 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| MIG-29M - Super Fulcrum (1991)(Domark)[cr CSL](Disk 1 of 2).adf:mig | 3 | 55201 | 2095 |
-| serial.device | 1 | 1234 | 84 |
-| MIG-29M - Super Fulcrum (1991)(Domark)[cr CSL](Disk 1 of 2).adf:intro | 3 | 19311 | 451 |
+| MIG-29M - Super Fulcrum (1991)(Domark)[cr CSL](Disk 1 of 2).adf:mig | 3 | 55201 | 2097 |
+| serial.device | 1 | 1234 | 94 |
+| MIG-29M - Super Fulcrum (1991)(Domark)[cr CSL](Disk 1 of 2).adf:intro | 3 | 19311 | 659 |
 | MIG-29M - Super Fulcrum (1991)(Domark)[cr CSL](Disk 1 of 2).adf:Crystal | 2 | 85 | 3 |
-| MIG-29M - Super Fulcrum (1991)(Domark)[cr CSL](Disk 2 of 2).adf:mig | 3 | 55201 | 2094 |
-| serial.device | 1 | 1234 | 84 |
+| MIG-29M - Super Fulcrum (1991)(Domark)[cr CSL](Disk 2 of 2).adf:mig | 3 | 55201 | 2097 |
+| serial.device | 1 | 1234 | 94 |
 | MIG-29M - Super Fulcrum (1991)(Domark)[cr CSL](Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
 | MIG-29M - Super Fulcrum (1991)(Domark)[cr CSL](Disk 2 of 2).adf:bootblock | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 
 ## Cases handled
 
 - 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
+- runtime segment an address (play-lgpc01): 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - mig-29m - super fulcrum (1991)(domark)[cr csl](disk 1 of 2)/MIG-29M - Super Fulcrum (1991)(Domark)[cr CSL](Disk 1 of 2).adf:Crystal: ByteKiller 1.3 (xfd) stream found by ancient scan (8076 -> 16058 bytes) but only 0 of 6 sampled windows are in reference RAM: not used
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 9 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 9 immediate
 
@@ -998,6 +1000,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `calculate_weighted_sum_3`: Processes a sequence of bytes from a pointer in a3 into a structure at a5, then calculates a weighted sum by multiplying these values by increasing powers of ten and returns the result.
 - `calculate_weighted_sum`: Calculates a weighted sum by looping through a table of 16-bit words, multiplying each by a scaling factor that increases by a factor of ten each iteration, and negates the result if register d4 is non-zero.
 - `negate_if_nonzero`: Tests register d4, and if it is zero, it returns; otherwise it negates the value in d5, moves it to d0, restores registers, unlinks a5, and returns.
+- `update_graphics_data`: Updates graphics-related data by processing character strings and incrementing counters.
+- `update_and_process_graphics`: Loads a word from offset 3874 of global memory into d0, shifts it left by 3 bits, increments another global word, loads a word from offset 3876, multiplies it by 10, and calls a graphics processing routine.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 - `store_word_pair`: Saves two data registers on the stack, copies two words from the caller's stack arguments into two separate global variables, restores the registers and returns.
 - `interpolate_color_table`: Updates a table of 32 16-bit values by calculating an average of three nibbles extracted from a source table and applying a weighted interpolation based on a provided parameter.
 - `clear_table_and_call`: Loops 32 times to clear 16-bit words in a table starting at an offset from a pointer, sets a global variable, and calls two other routines.
@@ -1539,7 +1544,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_pointer_list`: If a parameter is non-zero, it iterates through a list of pointers starting at an offset of 8, calling a routine for each non-zero pointer, and finally calls another routine and returns the result.
 - `dispatch_cleanup_sequence`: Redirects execution to a routine via a pointer stored at an offset from a global variable, then performs eight consecutive calls to another routine.
 - `execute_table_function`: Calls a function pointer retrieved from a table using an index provided in a parameter.
-- `update_offset_and_validate_bounds`: Adds a constant to a 16-bit value at offset 114 of a structure pointed to by a value at offset 96 of the input structure, then performs a series of conditional checks and calls to calculate_conditional_offsets, check_pointer_offset_condition, and calculate_scaled_differences_4 based on comparisons between scaled coordinate values and a table of bounds.
-- `calculate_conditional_offsets`: Calculates a value from two integers and a third input, compares it against a value at offset 72 of a structure, and performs several conditional calls to other routines based on various comparisons and bit checks.
 
 The function list continues in: g540-recovery-functions-2.md, g540-recovery-functions-3.md, g540-recovery-functions-4.md.

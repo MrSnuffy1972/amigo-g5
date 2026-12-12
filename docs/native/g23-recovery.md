@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (4383965 top-level bytes in 47 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 31 of 31 units identical (bytes and relocations), 151 raw-word lines |
+| Bytes classified (4384029 top-level bytes in 47 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 31 of 31 units identical (bytes and relocations), 155 raw-word lines |
 | Functions named and described | pass, 348 of 348 named (0 author symbols), 348 of 348 described (125 by rule, 143 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 5880 of 5880 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 5901 of 5901 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 18303 bytes, 17 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9205 of 9206 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9224 of 9225 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 218231 |
-| code | 29188 |
-| data | 4133040 |
+| code | 29250 |
+| data | 4133042 |
 | padding | 2 |
 | unused | 3504 |
 
@@ -50,7 +50,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 178 | 10 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 106 | 5 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 125 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2749 | 124 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 524 | 14 |
@@ -80,9 +80,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpc05): 146 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpc05): 69 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc05): 73 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpc05): 2285 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc05): 2302 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpc05): 499 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpc02): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpc02): 326 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -96,6 +96,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - self-modifying code at an address (55 bytes change between runtime segment an address and runtime segment an address (play-lgpc05)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (61 bytes change between runtime segment an address (play-lgpc05) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (61 bytes change between runtime segment an address and runtime segment an address (play-lgpc05)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-lgpc05) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-lgpc05)): both forms recovered; writer: not identified statically (indirect store)
 - WWFEuropeanRampageTour_v1.0_1298/WWFEuropeanRampageTour_v1.0_1298_hdf/WWFEuropeanRampageTour/Disk.1: 6 logged loads cover 481824 bytes of the image
 - WWFEuropeanRampageTour_v1.0_1298/WWFEuropeanRampageTour_v1.0_1298_hdf/WWFEuropeanRampageTour/Disk.1: chunks 1-1 (bytes 256-512) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.07)
@@ -323,11 +324,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `reset_entity_on_timer_expiry`: When bit 7 of d1 is set, sets a global flag at offset 20 of the structure in a6 and checks whether a byte counter at offset 72 of that structure is below 4.
-- `clamp_position_and_select_animation_frame`: Checks a word at offset 16 of the structure in a0 against thresholds 70 and 64 to select a base value of 656 or call another routine for values around 70.
-- `clamp_position_and_select_animation_2`: Checks a word at offset 16 of the structure in a0 against thresholds 21 and 0 to select a base value of 664 or call another routine for values around 0.
-- `toggle_flag_and_increment_counter`: Checks that a byte at offset 31 of the structure in a1 is zero and a byte at offset 30 of the structure in a0 is nonzero, then tests bit 3 or bit 2 of d1 to either clear or set the byte at offset 30 of a0, incrementing the counter at offset 31 of a0 by one in each case.
-- `initialize_entity_from_type_table`: When the byte at offset 31 of a0 is nonzero and the byte at offset 31 of a1 is not greater than 7, tests bits in d1 to either reset fields or look up an entry from a global table indexed by a word at offset 12 of a0 (shifted left twice), storing resolved pointers into offsets 48, 52, and 84 of the entity structure and clearing several state bytes.
+- `update_character_state`: Updates a character's vertical position and state flags based on input conditions, then sets new coordinates and animation data pointers.
+- `handle_input_action`: Processes input actions for a game object, modifying its state and animation parameters based on current conditions and input values.
+- `process_game_input`: Handles game input processing for an object, updating its state and animation frame while managing specific conditional behaviors.
+- `manage_counter_flags`: Manages a counter and flag state based on input bits, incrementing a counter and setting or clearing specific flags in a structure.
+- `update_character_state_2`: Updates character state based on input conditions and sets specific offsets in a structure, including position and status flags.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

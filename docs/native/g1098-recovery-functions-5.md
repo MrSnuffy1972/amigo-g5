@@ -5,6 +5,8 @@
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 (continued)
 
+- `sets_flag_if_result_under_eight`: Calls a helper with the argument 1 and, if the word it returns is at most 7, writes the byte 1 to the location at offset -5 from a5.
+- `frag_move_jsr_movea_cmpi_bhi_rts_14`: Short code fragment that copies a3 to the stack, then copies 1 to the stack, then copies 10 to the stack, then calls another routine, then copies the top of the stack to a3, then copies d0 to d2, then compares d2 with 9, then branches if the comparison was higher (unsigned), then copies 1 to the memory at an offset from a5, then returns.
 - `frag_move_jsr_movea_cmpi_bhi_rts_15`: Short code fragment that copies a3 to the stack, then copies 1 to the stack, then copies 12 to the stack, then calls another routine, then copies the top of the stack to a3, then copies d0 to d2, then compares d2 with 11, then branches if the comparison was higher (unsigned), then copies 1 to the memory at an offset from a5, then returns.
 - `frag_move_jsr_movea_cmpi_bhi_rts_16`: Short code fragment that copies a3 to the stack, then copies 1 to the stack, then copies 20 to the stack, then calls another routine, then copies the top of the stack to a3, then copies d0 to d2, then compares d2 with 19, then branches if the comparison was higher (unsigned), then copies 1 to the memory at an offset from a5, then returns.
 - `frag_move_rts_306`: Short code fragment that copies 1 to the memory at an offset from a5, then returns.
@@ -251,6 +253,7 @@
 - `handle_dispatch_sequence`: Sets a global byte and clears another, calls two routines, calls a third routine with a pointer and two parameters, and if a byte at offset -10 of a stack frame is non-zero, writes seven sequential words to global memory.
 - `dispatch_table_and_call_handler`: Writes several words to global memory, pushes parameters onto the stack, calls a routine, and if the returned byte matches specific values, calls another routine.
 - `frag_bsr_rts_48`: Short code fragment that calls another routine, then returns.
+- `initializes_scene_with_multiple_calls`: Pushes coordinate pairs (26, 74) and (26, 47) with offsets from a4 as arguments and makes two calls to the same routine at an absolute address.
 - `dispatch_table_function_3`: Loads a table address into a register, calculates an index based on a value in d2, calls a function from that table, and then calls another routine using a pointer from a global variable.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)

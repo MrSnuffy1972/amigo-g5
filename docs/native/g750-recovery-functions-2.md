@@ -5,6 +5,10 @@
 ### Space Chase v2.0 (19xx)(P. Hubert)[cr Piranhas].adf:SpaceChase
 (continued)
 
+- `frag_jmp_31`: Short code fragment that jumps to another point in the code.
+- `frag_bra_22`: Short code fragment that jumps to another point in the code.
+- `initialize_error_handlers`: Sets up multiple error handler pointers in a global structure at various offsets, including entries for 'Address Fehler', 'Bereichsfehler', 'Division durch Null', and other runtime error messages.
+- `allocate_memory_block`: Allocates a memory block using the system library call, stores the result in a local structure, and performs initialization operations including setting up a pointer to an error message and calling another routine with a specific parameter.
 - `process_linked_list_elements`: Processes elements in a linked list by comparing values, updating pointers, and calling library functions until a condition is met or the list is exhausted.
 - `execute_callback_chain`: Traverses a callback chain, executes function pointers from each element, and updates the chain pointer until it reaches a null terminator.
 - `find_next_valid_element`: Walks through a linked list structure, checking for valid elements by testing a byte flag at offset 10, and returns a pointer to the first element that passes the validation check or null if none found.
@@ -31,6 +35,17 @@
 - `allocate_and_jump`: Allocates a memory block using a system library call, stores the result in a local structure, and jumps to an address loaded from the stack after adjusting the stack pointer.
 - `perform_32bit_multiplication`: Performs 32-bit multiplication of two 16-bit values by splitting them into high and low parts, computing partial products, and combining results to produce a full 32-bit product.
 - `compute_division_with_remainder`: Computes division with remainder for 32-bit values using either direct division or iterative bit-shifting methods, handling special cases and returning both quotient and remainder in a packed format.
+- `frag_jmp_49`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_50`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_51`: Short code fragment that jumps to another point in the code.
+- `frag_bra_27`: Short code fragment that jumps to another point in the code.
+- `handle_memory_operations`: Initializes a counter and performs memory operations including conditional jumps, library calls with parameters, and data movement between registers and memory locations.
+- `unlink_list_node_by_pointer`: Calls a library function (offset -18) with tag -16, computes an end pointer from a global base minus 8, then walks a linked list from the head stored at offset -6 of a global structure, comparing each node's first long to the target; if a match is found and it is not the last node, overwrites the previous node's next-pointer with the matched node's next-pointer before falling through.
+- `remove_node_from_list`: If a pointer at offset -8 from the frame is nonzero, copies its value through the pointer at offset -4, clears the byte at offset 4 of the node at offset -12, calls two library functions (offsets -18 and -210), then zeroes the long at offset 12 of the frame before restoring registers and returning via a saved address.
+- `update_object_state`: Updates a global object's state based on a condition, then performs a jump through an indirect table using a value from the object's data.
+- `remove_oversized_list_nodes`: Walks a linked list from a global pointer, reads a size byte at offset 4 of each node, and compares it against a value returned by a library call; if the stored size is greater than or equal to that value, the node is unlinked via another library call and removed using a helper routine.
+- `frag_movea_move_bra_3`: Short code fragment that copies the memory at an offset from a5 to a3, then copies the memory at a3 to the memory at an offset from a5, then jumps to another point in the code.
+- `initialize_and_install_handler`: Tests bit 0 of a byte at offset -2 from a global base; if clear, calls a library function (offset -6), clears the long at offset -6, calls another library function (offset -18) with tag -16, pushes the address of another routine onto the stack and calls a third library function (offset -108) to install it as an interrupt handler, then returns.
 - `frag_jmp_32`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_33`: Short code fragment that jumps to another point in the code.
 - `frag_bra_24`: Short code fragment that jumps to another point in the code.
@@ -66,12 +81,6 @@
 - `setup_and_call_6`: Sets up stack frame, calls a library function, writes a byte value of 3 to the stack, then calls another library function.
 - `setup_and_call_7`: Sets up stack frame, calls a library function with a parameter, then calls another library function with multiple parameters including a word value of 1024 and a word value of 1700.
 - `setup_and_call_8`: Sets up stack frame, calls a library function, writes a byte value of 3 to the stack, then calls another library function.
-- `frag_jmp_49`: Short code fragment that jumps to another point in the code.
-- `frag_jmp_50`: Short code fragment that jumps to another point in the code.
-- `frag_jmp_51`: Short code fragment that jumps to another point in the code.
-- `frag_bra_27`: Short code fragment that jumps to another point in the code.
-- `handle_memory_operations`: Initializes a counter and performs memory operations including conditional jumps, library calls with parameters, and data movement between registers and memory locations.
-- `update_object_state`: Updates a global object's state based on a condition, then performs a jump through an indirect table using a value from the object's data.
 - `frag_jmp_52`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_53`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_54`: Short code fragment that jumps to another point in the code.

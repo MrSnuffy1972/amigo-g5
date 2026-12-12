@@ -5,6 +5,7 @@
 ### game
 (continued)
 
+- `frag_subq_rts_3`: Short code fragment that subtracts 2 from the memory at an offset from a5, then returns.
 - `execute_table_and_check_bounds`: Calls a routine from a table based on a value in d2, pushes several values onto the stack including a pointer from offset 18 of a5, calls another routine, and if a global word plus values from a5 exceeds a value at offset 12 of a5, sets a byte at offset minus 3 of a5 to 1.
 - `dispatch_indirect_jump_ten`: Pops two values from the stack into registers a4 and a0, sets the stack pointer to offset 10 from its current position, and jumps to the address in a0.
 - `update_status_byte_3`: Sets a byte at a global variable to 1, calls another routine, stores the returned byte into a global variable, and if that byte is 1, clears a different global variable before branching to another routine.

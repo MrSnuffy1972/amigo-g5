@@ -8,36 +8,36 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (4449005 top-level bytes in 120 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 19 of 19 units identical (bytes and relocations), 17 raw-word lines |
-| Functions named and described | pass, 6098 of 6098 named (0 author symbols), 6098 of 6098 described (2217 by rule, 3546 by the local model) |
+| Functions named and described | pass, 6103 of 6103 named (0 author symbols), 6103 of 6103 described (2218 by rule, 3550 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 16406 of 16406 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 13319 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 116211 of 116212 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 116235 of 116236 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1215430 |
-| code | 442930 |
-| data | 2790289 |
+| code | 443020 |
+| data | 2790199 |
 | padding | 356 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| game.slave | 1 | 1117 | 72 |
+| game.slave | 1 | 1121 | 73 |
 | HDInstall | 19 | 3625 | 290 |
 | game | 118 | 89355 | 4238 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 489 | 404 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 117 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5108 | 308 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 253 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3487 | 121 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2491 | 105 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3495 | 122 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2502 | 107 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4287 | 280 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4288 | 281 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2313 | 140 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1222 | 62 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 123 | 2 |
@@ -158,6 +158,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `skip_stack_frame`: Pushes a value from a memory location onto the stack, adds 32 to the stack pointer, and returns.
 - `process_library_data`: Calls a library routine to allocate memory, then calls another library routine to copy a string, and if successful, performs several library calls and conditional jumps based on a value in d4.
 - `modify_status_byte`: Ors d2 into d0, ors bit 3 into a byte at offset 0 of a structure at address a6 plus d0, calls another routine, restores registers, and returns after performing arithmetic on a value from the stack.
+- `returns_constant_after_dead_code`: Moves 1 into d0, copies it to d2, compares d2 against 1 and returns immediately.
 
 ### HDInstall
 
@@ -1488,6 +1489,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_addq_rts`: Short code fragment that adds 2 to the memory at an offset from a5, then returns.
 - `frag_addq_rts_2`: Short code fragment that adds 1 to the memory at an offset from a5, then returns.
 - `frag_subq_rts_2`: Short code fragment that subtracts 1 from the memory at an offset from a5, then returns.
-- `frag_subq_rts_3`: Short code fragment that subtracts 2 from the memory at an offset from a5, then returns.
 
 The function list continues in: g1098-recovery-functions-2.md, g1098-recovery-functions-3.md, g1098-recovery-functions-4.md, g1098-recovery-functions-5.md.

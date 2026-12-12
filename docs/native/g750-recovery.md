@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (906592 top-level bytes in 55 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 27 of 27 units identical (bytes and relocations), 41 raw-word lines |
-| Functions named and described | pass, 1606 of 1606 named (0 author symbols), 1606 of 1606 described (712 by rule, 642 by the local model) |
+| Functions named and described | pass, 1613 of 1613 named (0 author symbols), 1613 of 1613 described (713 by rule, 648 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 6049 of 6049 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 319264 bytes, 20 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 33137 of 33138 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 33246 of 33247 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 276684 |
-| code | 108040 |
-| data | 182275 |
+| code | 108408 |
+| data | 181907 |
 | padding | 12425 |
 | unused | 327168 |
 
@@ -48,7 +48,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | version.library | 2 | 41 | 7 |
 | diskfont.library | 15 | 1040 | 76 |
 | mathieeedoubtrans.library | 2 | 3879 | 142 |
-| Space Chase v2.0 (19xx)(P. Hubert)[cr Piranhas].adf:SpaceChase | 28 | 6421 | 221 |
+| Space Chase v2.0 (19xx)(P. Hubert)[cr Piranhas].adf:SpaceChase | 28 | 6530 | 228 |
 | Space Chase v2.0 (19xx)(P. Hubert)[cr Piranhas].adf:bootblock | 1 | 6 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 832 | 30 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
@@ -1563,6 +1563,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_collision_data_2`: Updates collision-related data by decrementing a value at a specific offset, performing a conditional trap if the result is negative, then calls another routine to process input events and update collision state based on position differences and velocity calculations.
 - `process_collision`: Checks for a collision flag in a structure, performs arithmetic operations on velocity components if the flag is set, and updates a value in another structure based on comparison results.
 - `update_collision_data_3`: Decrements a value at a specific offset and performs a conditional trap if the result is negative, then continues with collision-related updates.
+- `poll_and_update_entity_state`: Loops while a global pointer at offset -6 is nonzero: calls two library functions (offsets -18 and -72), reads the 16-bit value at offset 8 of the pointed-to structure, and if it does not exceed the returned value, pushes the address at offset 74 of that structure and calls another routine to update entity state before repeating.
+- `initialize_and_install_handler_b`: Tests bit 0 of a byte at offset -2 from a different global base; if clear, calls a library function (offset -6), clears the long at offset -6, calls another library function (offset -18) with tag -16, pushes the address of another routine onto the stack and calls a third library function (offset -108) to install it as an interrupt handler, then returns.
 - `frag_jmp_22`: Short code fragment that jumps to another point in the code.
 - `jump_to_update_maximum_value`: Jump stub: passes control straight on to update_maximum_value.
 - `frag_jmp_23`: Short code fragment that jumps to another point in the code.
@@ -1573,9 +1575,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_jmp_28`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_29`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_30`: Short code fragment that jumps to another point in the code.
-- `frag_jmp_31`: Short code fragment that jumps to another point in the code.
-- `frag_bra_22`: Short code fragment that jumps to another point in the code.
-- `initialize_error_handlers`: Sets up multiple error handler pointers in a global structure at various offsets, including entries for 'Address Fehler', 'Bereichsfehler', 'Division durch Null', and other runtime error messages.
-- `allocate_memory_block`: Allocates a memory block using the system library call, stores the result in a local structure, and performs initialization operations including setting up a pointer to an error message and calling another routine with a specific parameter.
 
 The function list continues in: g750-recovery-functions-2.md.

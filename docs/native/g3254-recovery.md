@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (903488 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 248 of 248 named (0 author symbols), 248 of 248 described (78 by rule, 147 by the local model) |
+| Functions named and described | pass, 248 of 248 named (0 author symbols), 248 of 248 described (77 by rule, 148 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2273 of 2273 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4838 of 4838 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4850 of 4850 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 733159 |
-| code | 19528 |
-| data | 79270 |
+| code | 19574 |
+| data | 79224 |
 | padding | 2923 |
 | unused | 68608 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Croins (1997)(L. Carminati).adf:1 | 8 | 4309 | 200 |
 | Croins (1997)(L. Carminati).adf:bootblock | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 502 | 46 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 514 | 46 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 
 ## Cases handled
@@ -274,7 +274,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `read_joystick_and_fire_buttons`: Reads JOY1DAT from CIAA_PRA and extracts direction changes by XORing the value with its one-bit right rotation to detect transitions on specific bits.
 - `frag_andi_or_move_bclr_movem_rts`: Short code fragment that masks d2 with 246, then merges a fixed memory address into d2, then copies d2 to a fixed memory address, then clears bit 3 of a fixed memory address, then restores saved registers from the stack, then returns.
 - `frag_movea_move_moveq_rol_dbra_rts_2`: Short code fragment that copies 35596 to a0, then copies a0 to a fixed memory address, then copies a fixed memory address to the memory at a0, then copies a fixed memory address to the memory at an offset from a0, then copies the memory at a0 (advancing a0) to d0, then loads 6 into d1, then rotates d0 left by 7, then copies d0 to the memory at a0 (advancing a0), then loops back while counting down d1, then returns.
-- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `advance_pseudo_random_word`: Reads a 16-bit value from the table entry pointed to by a global pointer, advances the pointer past it, then combines that value with a second global word using an add, rotate-left-by-one, and XOR with the constant 10945 before storing the result back into the second global word.
 - `frag_tst_bne_move_moveq_bsr_beq_addq_br`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then copies a6 to a fixed memory address, then loads 0 into d0, then calls another routine, then branches if the last result was zero, then adds 2 to d0, then adds 4 to a6, then jumps to another point in the code.
 - `allocate_and_copy_copper_list_data`: Stores the input size in d0 to a global variable, allocates that many chip memory bytes via exec.AllocMem, and stores the result.
 - `start_copper_list`: Points the copper at a new copper list by writing its address to COP1LC, then returns.

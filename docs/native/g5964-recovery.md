@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (902432 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 452 of 452 named (0 author symbols), 452 of 452 described (172 by rule, 257 by the local model) |
+| Functions named and described | pass, 457 of 457 named (0 author symbols), 457 of 457 described (174 by rule, 260 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5018 of 5018 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10584 of 10584 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10654 of 10654 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 283411 |
-| code | 45266 |
-| data | 43093 |
+| asset | 283257 |
+| code | 45560 |
+| data | 42953 |
 | padding | 1254 |
 | unused | 529408 |
 
@@ -27,10 +27,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Action Fighter (1988)(Firebird).adf:fam.prg | 1 | 10472 | 439 |
+| Action Fighter (1988)(Firebird).adf:fam.prg | 1 | 10507 | 443 |
 | Action Fighter (1988)(Firebird).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 100 | 11 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 135 | 12 |
 
 ## Cases handled
 
@@ -261,6 +261,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_clr_move_addq_sub_bpl_bra`: Short code fragment that clears the memory at an offset from a0, then copies a fixed memory address to d0, then adds 8 to d0, then subtracts the memory at an offset from a0 from d0, then branches if the last result was not negative, then copies 0 to the memory at an offset from a0, then copies 1 to the memory at an offset from a0, then jumps to another point in the code.
 - `frag_move_cmpi_bgt_rts_2`: Short code fragment that copies 1 to the memory at an offset from a0 (2 times in a row), then compares the memory at an offset from a0 with 192, then branches if the comparison was greater, then returns.
 - `frag_clr_rts_4`: Short code fragment that clears the memory at an offset from a0, then returns.
+- `update_object_collision_state`: Checks whether an object at offset 26 equals 255 and its flag at offset 80 is non-negative, then performs collision checks against other objects based on a global state variable.
 - `frag_cmpi_bne_tst_bmi_beq_addi_bsr_bra_2`: Short code fragment that compares the memory at an offset from a0 with 255, then branches if the last result was not zero, then tests the memory at an offset from a0, then branches if the last result was negative, then tests a fixed memory address, then branches if the last result was zero, then adds 1000 to a fixed memory address, then calls another routine, then jumps to another point in the code.
 - `check_object_state`: Examines an object's state and updates its properties based on a counter, including modifying position and status fields.
 - `frag_clr_tst_beq_addq_bra_6`: Short code fragment that clears the memory at an offset from a0, then clears the memory at an offset from a1 (2 times in a row), then tests a fixed memory address, then branches if the last result was zero, then adds 2 to the memory at an offset from a0, then jumps to another point in the code.
@@ -271,6 +272,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_object_state_4`: Updates an object's state based on a counter, copies data from a table to another structure, and modifies object properties including position and status flags.
 - `frag_clr_rts_5`: Short code fragment that clears the memory at an offset from a0, then returns.
 - `configure_object_parameters`: Clears several fields in a structure, increments a value at offset 4 by 12, sets multiple memory locations with predefined values, and initializes additional parameters for object configuration.
+- `fall_through_entry_2`: Entry point part-way through straight-line code: runs three instructions (ori.b, ori.b, ori.b) and then falls through into the code that follows, with no return of its own.
 - `frag_tst_bmi_beq_addi_bsr_bra_5`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was negative, then tests a fixed memory address, then branches if the last result was zero, then adds 150 to a fixed memory address, then calls another routine, then jumps to another point in the code.
 - `process_object_collision_5`: Checks for collisions between game objects and updates their state accordingly, including clearing certain fields and modifying position coordinates based on global conditions.
 - `frag_clr_tst_beq_addq_bra_7`: Short code fragment that clears the memory at an offset from a0, then clears the memory at an offset from a1 (2 times in a row), then tests a fixed memory address, then branches if the last result was zero, then adds 2 to the memory at an offset from a0, then jumps to another point in the code.
@@ -296,12 +298,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_and_compare`: Loads a value from a global variable, performs a comparison with a constant, and branches based on the result.
 - `frag_clr_rts_8`: Short code fragment that clears the memory at an offset from a0, then returns.
 - `adjust_object_timing`: Clears specific fields in a structure, decrements a value at offset 4 by 4, sets a byte at offset 12 to 24, initializes memory with predefined values, and calls another routine when a condition is met.
+- `fall_through_entry_3`: Entry point part-way through straight-line code: runs three instructions (ori.b, ori.b, ori.b) and then falls through into the code that follows, with no return of its own.
 - `frag_moveq_move_add_tst_bmi_beq_addi_bs`: Short code fragment that loads 0 into d0, then copies a fixed memory address to d0, then adds d0 to the memory at an offset from a0, then tests the memory at an offset from a0, then branches if the last result was negative, then tests a fixed memory address, then branches if the last result was zero, then adds 300 to a fixed memory address, then calls another routine, then jumps to another point in the code.
 - `clear_collision_fields_3`: Loads a memory address into a register, calls another routine, branches if the result is not zero, clears two longwords at offsets 20 of two structures, then performs conditional comparisons on word values at offset 6 of a structure.
 - `update_object_counter`: Increments a byte value at offset 94 of a structure, compares it with a constant, and updates several fields in that structure based on the comparison result, including modifying word values at specific offsets.
 - `animate_object_state`: Updates animation state by incrementing a counter, comparing it with a global value, and copying data from a table when the values match, while also handling conditional logic based on the comparison result.
 - `update_animation_state_3`: Updates animation state by reading a counter, incrementing it, masking to 3 bits, using the result as an index into a table to copy several fields to another structure, then clearing a byte in that structure.
 - `frag_clr_rts_9`: Short code fragment that clears the memory at an offset from a0, then returns.
+- `frag_ori`: Short code fragment that merges 1 into d6, then merges 1 into d4, then merges 1 into d5, then merges 1 into d6, then merges 1 into d1.
 - `frag_cmpi_beq_rts`: Short code fragment that compares the memory at an offset from a0 with 255, then branches if the last result was zero, then compares the memory at an offset from a0 with 304, then branches if the last result was zero, then compares the memory at an offset from a0 with 305, then branches if the last result was zero, then returns.
 - `frag_move_bra_2`: Short code fragment that copies 308 to d1, then jumps to another point in the code.
 - `check_and_copy_data`: Checks a condition based on a global variable and a value at a specific offset, then copies data from one memory location to another if the condition is met.
@@ -511,4 +515,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_lsr_rts_2`: Short code fragment that copies a fixed memory address to d0, then copies d0 to a fixed memory address, then shifts d0 right by 8, then copies d0 to a fixed memory address, then copies 52224 to a fixed memory address, then returns.
 - `adjust_global_bytes_and_set_flags_2`: Adjusts two bytes of a global word by subtracting their own values, tests bits of the result, and conditionally sets bits in the global word.
 - `initialize_audio_registers`: Writes fixed values to multiple audio volume registers and clears several global byte variables related to audio configuration.
-- `tiny_rte_2`: Small routine of 1 instruction that returns from the exception.
+- `process_interrupt_event_data`: Reads a pointer from offset 24 of the structure in a0, computes an address by adding 2 plus a signed word at offset 10 of the pointed-to block to a base pointer at offset 6, and stores the result as a long at offset 14.
+- `process_blitter_list_entry`: Reads a blitter command descriptor from a pointer at offset 24 of the structure in a0, computes a source address by adding two bytes and a word from the descriptor, stores it at offset 14 and a word from offset 12 into offset 18.

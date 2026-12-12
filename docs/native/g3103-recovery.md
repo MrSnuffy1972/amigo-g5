@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (931824 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 18 raw-word lines |
-| Functions named and described | pass, 136 of 136 named (0 author symbols), 136 of 136 described (27 by rule, 107 by the local model) |
+| Functions named and described | pass, 134 of 134 named (0 author symbols), 134 of 134 described (26 by rule, 106 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3498 of 3498 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 1536 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5034 of 5034 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5026 of 5026 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 12540 |
-| code | 48926 |
-| data | 316382 |
+| code | 48790 |
+| data | 316518 |
 | padding | 504 |
 | unused | 553472 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Bones Brigade (1989)(Genesis Software)[t +2 ATZ].adf:bootblock | 1 | 77 | 3 |
 | logged disk load from Bones Brigade (1989)(Genesis Software)[t +2 ATZ].adf boot-block load | 1 | 92 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4841 | 129 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4833 | 127 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
@@ -141,7 +141,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_sub_rts`: Short code fragment that copies d0 to the stack, then copies a fixed memory address to d0, then subtracts d0 from a fixed memory address, then copies the top of the stack to d0, then returns.
 - `update_bone_animation_2`: Updates bone animation state by modifying counters and flags while copying object data between memory locations, then performs collision checks and state restoration before returning.
 - `initialize_pattern_data`: Initializes pattern data by copying values from a table, updating global variables, and performing arithmetic operations on pointers before branching to a label.
-- `frag_move_bsr_rts`: Short code fragment that copies an address to a fixed memory address, then copies 1 to a fixed memory address (2 times in a row), then copies 2 to a fixed memory address, then copies an address to a fixed memory address, then calls restore_state, then returns.
 - `restore_state`: Restores three 32-bit values from global memory to a structure and calls another routine before returning.
 - `check_collision`: Compares coordinates and dimensions of two structures with bitwise operations and sets a flag if collision conditions are met.
 - `validate_bounds`: Checks if certain coordinate values fall within specified ranges using arithmetic comparisons and sets a flag if all conditions pass.
@@ -212,7 +211,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_sub_rts_2`: Short code fragment that copies a fixed memory address to d7, then copies the memory at an offset from a5 to a fixed memory address (2 times in a row), then subtracts d7 from a fixed memory address, then copies a fixed memory address to the memory at an offset from a5 (2 times in a row), then returns.
 - `initialize_display_buffer`: Initializes a display buffer with a fixed longword value, then copies word values from the buffer to multiple locations in a coordinate table.
 - `update_sprite_data_3`: Updates sprite position and rendering data based on frame counters and global state, then copies texture coordinates from a lookup table to sprite display buffers.
-- `update_sprite_fragment_data`: Updates sprite fragment position and animation data based on frame counters and table lookups, then copies transformed sprite data to output buffers.
 - `initialize_render_data_4`: Initializes rendering data by clearing counters and setting up graphics parameters when a condition is met, then updates multiple memory locations with calculated values based on other variables.
 - `initialize_render_data_2`: Initializes a rendering data structure by setting up memory pointers, writing fixed values to specific offsets, and updating counters in a loop that processes 8 iterations.
 - `frag_move_movea_adda_jsr_rts`: Short code fragment that copies 128 to a fixed memory address, then copies a fixed memory address to a0, then adds 50 to a0, then copies a fixed memory address to the memory at a0, then copies 32896 to a fixed memory address, then copies a fixed memory address to a6, then calls another routine, then returns.

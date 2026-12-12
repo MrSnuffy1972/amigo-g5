@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (4384029 top-level bytes in 47 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 31 of 31 units identical (bytes and relocations), 155 raw-word lines |
-| Functions named and described | pass, 348 of 348 named (0 author symbols), 348 of 348 described (125 by rule, 143 by the local model) |
+| Byte-identical reassembly with vasm | pass, 31 of 31 units identical (bytes and relocations), 156 raw-word lines |
+| Functions named and described | pass, 350 of 350 named (0 author symbols), 350 of 350 described (127 by rule, 143 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5901 of 5901 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 18303 bytes, 17 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9224 of 9225 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9230 of 9231 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 218231 |
-| code | 29250 |
-| data | 4133042 |
+| code | 29270 |
+| data | 4133022 |
 | padding | 2 |
 | unused | 3504 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| game.slave | 1 | 238 | 30 |
+| game.slave | 1 | 242 | 31 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.2 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 1332 | 29 |
@@ -40,19 +40,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 595 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 447 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 26 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 162 | 8 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 163 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 196 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 49 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 123 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 178 | 10 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 125 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2749 | 124 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2751 | 124 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 524 | 14 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 838 | 18 |
@@ -141,6 +141,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_incremented_byte_to_global`: Pushes a0, increments the low byte of d0, and if the result is nonzero stores that byte to a program-counter-relative global, then restores a0 and returns.
 - `call_library_offset_and_return_handle`: Saves d0-d1 and a0-a2, loads a program-counter-relative string into a0, calls offset 100 of the library base at a program-counter-relative pointer, restores registers, returns the call result in d0 and 58 in d1.
 - `seed_register_rotation_constants`: Loads a fixed 32-bit constant into d0, stores it to absolute address 128, then copies rotated variants of it into d5, d2, d3, d4, d6 and d7 before returning.
+- `frag_bsr_not_ror_move_cmp_beq_rts`: Short code fragment that calls library_base_stub_ori_pea_branch, then inverts d0, then rotates d0 right by 1, then copies d0 to d1, then compares d0 with a location in the code, then branches if the last result was zero, then returns.
 - `clear_byte_and_rotate_d0`: Clears the byte at offset 3072 from a0, complements all bits of d0, rotates d0 right by one bit, then branches back to an earlier address.
 - `toggle_global_flag_bits`: Saves a0 on the stack, loads a nearby program-relative address into a0, exclusive-ORs the byte there with 3, restores a0 and returns.
 - `compute_screen_offset_and_call_blit`: Uses d0 as an index into a coordinate table, computes a byte offset from the table entries, adds it to a0, calls a library routine through a2, and returns the adjusted a0.
@@ -261,6 +262,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `unavailable_routine`: A routine of 25 instructions whose decompilation timed out; no further behavioral details can be determined from the available information.
+- `frag_clr_rts_5`: Short code fragment that clears the memory at an offset from a0, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -268,7 +270,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `increment_counter_and_check_limit`: Reads a signed word at offset 0 of the structure in a0, negates it if negative, and compares against 96.
+- `validate_and_adjust_input`: Checks if a value at offset 8 in a structure equals 16, then processes a value from the structure's base address by taking its absolute value if negative, and returns the processed value or calls another routine based on conditions involving counters and thresholds.
 - `update_animation_and_check_transition`: Reads the absolute value of a 16-bit field at offset 0 of the entity in a0, then branches on whether the type word at offset 8 equals 70 or 21.
 - `store_param_and_update_counter`: Stores the value from a1 into offset 100 of the structure in a0, clears a word at offset 106, then checks that the type word at offset 8 is between 22 and 62.
 - `reset_entity_on_boundary_facing`: Reads a signed value from the structure in a0 shifted right by 4 and checks it against -8 or 7.
@@ -320,7 +322,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_add_lea_jmp`: Short code fragment that adds d0 to d0, then loads the address of a fixed memory address into a5, then jumps to another point in the code.
+- `jump_vector_entry_9`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -336,7 +338,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `select_animation_frame_and_resolve`: Selects an animation frame index based on the sign of a word at offset 0 and whether a word at offset 16 is zero, then calls another routine to resolve a pointer.
+- `update_entity_properties`: Sets entity properties based on input values and a lookup table, updates multiple fields in a structure including position and flags, and performs calculations using offsets and pointers to update various data members.
 - `select_directional_animation_and_resolve`: Selects an animation frame index based on bit 3 of d1, the sign of a word at offset 0, and whether a word at offset 16 is zero.
 - `frag_cmpi_bne_bgt_clr_rts_subq`: Short code fragment that compares the memory at an offset from a0 with 47, then branches if the last result was not zero, then compares the memory at a0 with 65412, then branches if the comparison was greater, then clears the memory at an offset from a0, then returns, then subtracts 4 from the memory at a0, then returns.
 - `frag_cmpi_bne_blt_clr_rts`: Short code fragment that compares the memory at an offset from a0 with 37, then branches if the last result was not zero, then compares the memory at a0 with 124, then branches if the comparison was less, then clears the memory at an offset from a0, then returns.

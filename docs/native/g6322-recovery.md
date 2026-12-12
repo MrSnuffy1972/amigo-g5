@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (909208 top-level bytes in 73 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 45 of 45 units identical (bytes and relocations), 122 raw-word lines |
-| Functions named and described | pass, 96 of 96 named (0 author symbols), 96 of 96 described (29 by rule, 57 by the local model) |
+| Byte-identical reassembly with vasm | pass, 45 of 45 units identical (bytes and relocations), 123 raw-word lines |
+| Functions named and described | pass, 97 of 97 named (0 author symbols), 97 of 97 described (29 by rule, 58 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1285 of 1285 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 47580 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2060 of 2060 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2071 of 2071 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 558785 |
-| code | 7630 |
-| data | 58348 |
+| code | 7666 |
+| data | 58312 |
 | padding | 8477 |
 | unused | 275968 |
 
@@ -51,7 +51,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 88 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 207 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 71 | 5 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 82 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
@@ -384,7 +384,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_tile_map_data`: Stores a function pointer at offset 2176 and an output pointer at offset 2288 in the structure pointed to by a6, then loops 19 times reading 40 bytes each from a source table at offset 656 through a subroutine call.
+- `pop_four_longs_and_set_pointers`: Pops four long values from the stack pointed to by a0 into d0, ORs immediate 86 into the low byte of d0, then stores the address of offset 2174 in a6 into global variable at offset 2176 and the address of offset 5019 in a6 into global variable at offset 2288.
+- `initialize_sprite_data_grid`: Stores pointers to offsets 2180 and 5003 of the structure in a6 into global variables at offsets 2176 and 2288, then iterates over an 18 by 40 grid using a pointer from offset 2288.
 - `frag_subi_beq_asl_lea_adda_movea_bsr_mo`: Short code fragment that subtracts 32 from d0, then branches if the last result was zero, then shifts d0 left by 3, then loads the address of the memory at an offset from a6 into a1, then adds d0 to a1, then copies the memory at an offset from a6 to a0, then calls another routine, then copies a0 to the memory at an offset from a6, then returns.
 - `frag_move_addq_rts`: Short code fragment that copies the memory at a1 (advancing a1) to the memory at an offset from a0 (8 times in a row), then adds 1 to a0, then returns.
 - `poll_joystick_via_cia_registers`: Tests bit 3 of a word at offset 30 of the structure in a5; if set, reads CIAA_SDR into d0, sets bit 6 of CIAA_CRA, waits for 1536 iterations, then clears bit 6 of CIAA_CRA. The value read from CIAA_SDR is rotated right by one bit but not stored before the register write.

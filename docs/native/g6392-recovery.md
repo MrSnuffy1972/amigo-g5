@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (916896 top-level bytes in 54 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 26 of 26 units identical (bytes and relocations), 26 raw-word lines |
-| Functions named and described | pass, 618 of 618 named (0 author symbols), 618 of 618 described (329 by rule, 245 by the local model) |
+| Functions named and described | pass, 619 of 619 named (0 author symbols), 619 of 619 described (329 by rule, 246 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3334 of 3334 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10065 of 10066 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10085 of 10086 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 461358 |
-| code | 41276 |
-| data | 254252 |
+| code | 41356 |
+| data | 254172 |
 | padding | 11530 |
 | unused | 148480 |
 
@@ -36,7 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Pinball Magic (1989)(Loriciel)[cr PNA].adf:COLF1 | 1 | 3 | 1 |
 | Pinball Magic (1989)(Loriciel)[cr PNA].adf:COLF10 | 1 | 0 | 1 |
 | Pinball Magic (1989)(Loriciel)[cr PNA].adf:COLF2 | 1 | 1 | 1 |
-| Pinball Magic (1989)(Loriciel)[cr PNA].adf:FLIP | 1 | 5637 | 400 |
+| Pinball Magic (1989)(Loriciel)[cr PNA].adf:FLIP | 1 | 5657 | 401 |
 | Pinball Magic (1989)(Loriciel)[cr PNA].adf:COLF3 | 1 | 0 | 1 |
 | Pinball Magic (1989)(Loriciel)[cr PNA].adf:COLF11 | 1 | 0 | 1 |
 | Pinball Magic (1989)(Loriciel)[cr PNA].adf:COLF12 | 1 | 0 | 1 |
@@ -529,6 +529,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `step_through_offset_table`: Increments the word at offset 50 of the structure in a1; if it equals one it branches to another routine.
 - `frag_cmpi_bhi_move_bra`: Short code fragment that compares the memory at an offset from a1 with 2, then branches if the comparison was higher (unsigned), then copies 12 to the memory at an offset from a1, then copies 338 to the memory at an offset from a1, then copies the memory at an offset from a1 to the memory at an offset from a1 (2 times in a row), then jumps to another point in the code.
 - `clear_field_and_call_subroutine`: Clears the word at offset 50 of the structure in a1, negates the word at offset 34, adds 315 to it, calls another routine via bsr, and stores the result at offset 26.
+- `update_position_from_offset_table`: Increments a counter at offset 31 of the structure pointed to by a1, then uses it as an index into a word-sized offset table to compute a new position value stored at offsets 0 and 4, with a secondary derived value written to offsets 1 and 5.
 - `advance_counter_and_compute_position`: Increments a word counter at offset 62 of the structure in a1, then uses it as an index into a lookup table to retrieve two signed offsets.
 - `frag_cmpi_bhi_move_bra_2`: Short code fragment that compares the memory at an offset from a1 with 2, then branches if the comparison was higher (unsigned), then copies 12 to the memory at an offset from a1, then copies 202 to the memory at an offset from a1, then copies the memory at an offset from a1 to the memory at an offset from a1 (2 times in a row), then jumps to another point in the code.
 - `reset_state_and_normalize_angle`: Clears the word at offset 62 of the structure in a1, negates the value at offset 34, adds 405 to it, calls a normalization routine that wraps the result into a 0-359 range, stores the result at offset 26, halves the word at offset 36 and stores it at offset 24, copies position values from offsets 0 and 2 into offsets 8 and 10, and clears the word at offset 28.

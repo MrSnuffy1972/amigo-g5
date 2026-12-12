@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1803360 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 1048 of 1048 named (0 author symbols), 1048 of 1048 described (367 by rule, 600 by the local model) |
+| Functions named and described | pass, 1052 of 1052 named (0 author symbols), 1052 of 1052 described (367 by rule, 602 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 6711 of 6711 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 18430 of 18430 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 18444 of 18444 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 8424 |
-| code | 61238 |
-| data | 1706954 |
+| code | 61280 |
+| data | 1706912 |
 | padding | 2168 |
 | unused | 24576 |
 
@@ -29,8 +29,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | EndCLI | 2 | 117 | 2 |
 | Echo | 2 | 117 | 2 |
-| Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 1 of 2).adf:QUARTEX | 3 | 1801 | 73 |
-| Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 1 of 2).adf:RR | 6 | 16216 | 803 |
+| Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 1 of 2).adf:QUARTEX | 3 | 1803 | 75 |
+| Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 1 of 2).adf:RR | 6 | 16228 | 805 |
 | Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 166 | 166 |
@@ -80,6 +80,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `perform_file_operations`: This routine calls a routine to read and a routine to seek, then returns.
 - `manage_file_io_operations`: Performs file operations by calling routines to open, read, seek, and close files, while also invoking two functions from a library via specific offsets.
 - `dispatch_library_requests`: Calls a routine to load a constant into a4 and then calls another routine to execute file input/output operations and library function calls using base addresses from global variables.
+- `open_dos_library_handle`: Loads the address of the text "dos.library" into a1 and opens that library through a vector in a6, storing the returned handle into a global variable at offset -32590 from a4.
 - `load_address_to_a4`: Loads the constant value 7ffe into register a4 and returns.
 - `dispatch_library_and_io_requests`: Executes a sequence of file input/output operations and library function calls by retrieving base addresses from global variables and invoking routines at specific offsets.
 - `tiny_move`: Small routine of 1 instruction that copies d0 to d5.
@@ -96,6 +97,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_unknown_routine_3`: This routine contains 36 instructions and is called by two unnamed routines.
 - `execute_library_operations_2`: Tests a value at an offset from a4, calls a routine at the address pointed to by that value, pushes a value from a5 to the stack, and calls another routine.
 - `execute_library_operations`: Calls a routine to close a file, performs several library function calls via a global variable base, and calls a routine to unlock a resource.
+- `dispatch_library_operation_vectors`: Tests two global variables at offsets -32542 and -32526 from a4 to select among three code paths: if the first is nonzero it calls a routine via vector 132 then passes its value to another routine via vector 378; if the second is zero it returns immediately; otherwise it pushes two arguments onto the stack and calls a routine via vector 210 twice, incrementing and scaling the first argument by 4 between calls.
 - `tiny_move_unlk_rts`: Small routine of 3 instructions that copies (a7)+ to d4, then removes the stack frame held in a5, then returns.
 - `call_subroutine_and_close_file`: Calls another routine and then calls a function that closes a file handle.
 - `execute_unknown_routine_4`: This routine contains 16 instructions and is called by four unnamed routines.
@@ -316,10 +318,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_and_branch_longword`: Moves a longword from offset 8 of a5 to an offset of a4, extends a word from an offset of a4 into a longword in d0, and branches to another location.
 - `calculate_and_store_values_2`: Performs arithmetic operations on values from tables, stores results in memory locations, and updates structure fields with calculated values.
 - `complex_parameter_setup_and_call`: Sets up multiple parameters on the stack, calls several functions with different argument counts, stores results in memory locations, performs arithmetic operations, and branches to a fixed address.
-- `tiny_unlk_rts`: Small routine of 2 instructions that removes the stack frame held in a5, then returns.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: puts the result in d0, removes the stack frame with unlk, then returns to the caller.
 - `jump_via_table_2`: Compares d0 to 4, and if d0 is less than 4, shifts d0 left by 1 and moves a word from a table at an offset determined by d0 into d0 before jumping to an address determined by d0.
 - `call_subroutine_with_stack_parameters`: Increments a word at offset minus 12658 of a4, pushes three values from offsets 20, 16, and 12 of a5 onto the stack, moves a pointer from offset 8 of a5 to a0, pushes a long from offset 44 of a0 onto the stack, calls a subroutine at offset minus 32736 of a4, and branches to another routine.
 - `run_medium_logic_sequence`: Calls execute_medium_logic_variant, process_complex_logic_sequence, and execute_logic_routines.
+- `compare_masked_value_call_handler`: Reads a 16-bit value at offset 206 of a global structure, masks it with 5, and compares the result against another global word; stores the boolean equality (zero or one) into a local variable.
 - `empty_c_function_5`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `xor_and_rotate_memory_data`: Loads a pointer from offset 4 of the stack into a0 and a long from offset 8 of the stack into d1, then performs a loop that XORs a byte at a0 plus d1 with a word in d0 and rotates d0, repeating this twice if the result of the subtraction on d1 is positive.
 - `execute_unknown_routine_5`: Performs 29 instructions and returns.
@@ -801,6 +804,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `search_and_decrement_pointer`: Loads a pointer from the stack into a0 and a word into d0, then checks if the byte at the pointer matches d0; if they match and the byte is not zero, it returns the pointer decremented by one.
 - `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
 - `load_address_constant_2`: Calls a routine that loads the constant 32766 into register a4.
+- `load_dos_library`: Loads the DOS library using a string reference and stores the result in a global variable, then branches based on the result being zero or non-zero.
 - `load_address_constant`: Loads the constant value 32766 into register a4 and returns.
 - `perform_memory_operations`: Calls a routine that copies d0 to d0, calls a routine to copy a block of memory from a1 to a0 using a count in d1, and calls a routine that uses a value from a global variable as a pointer to call another routine.
 - `tiny_move_2`: Small routine of 1 instruction that copies d0 to d0.

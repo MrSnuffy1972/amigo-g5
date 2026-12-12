@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (910160 top-level bytes in 33 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 721 raw-word lines |
-| Functions named and described | pass, 516 of 516 named (0 author symbols), 516 of 516 described (201 by rule, 185 by the local model) |
+| Functions named and described | pass, 527 of 527 named (0 author symbols), 527 of 527 described (208 by rule, 190 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3485 of 3485 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 16022 bytes, 5 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9631 of 9631 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9707 of 9707 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 169307 |
-| code | 40546 |
-| data | 183048 |
+| code | 40906 |
+| data | 182688 |
 | padding | 5259 |
 | unused | 512000 |
 
@@ -27,13 +27,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Ancient Games.adf:a_greek | 1 | 7585 | 408 |
+| Ancient Games.adf:a_greek | 1 | 7609 | 410 |
 | Ancient Games.adf:Crystal | 2 | 85 | 3 |
 | Ancient Games.adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 299 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1166 | 76 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 172 | 12 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1194 | 80 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 196 | 17 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | Ancient Games.adf:Crystal#unpacked | 1 | 299 | 5 |
 
@@ -52,6 +52,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Ancient Games/Ancient Games.adf:Crystal: crunched executable unpacked with ancient scan (ByteKiller 1.3 (xfd), 8048 -> 16022 bytes), 6 of 6 windows confirmed in reference RAM, loaded at an address: recovered as u8
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate
 - 1 never-loaded region(s), 16022 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -161,7 +162,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_cmpi_bne_move_bsr_bra`: Short code fragment that compares a fixed memory address with 1, then branches if the last result was not zero, then copies 0 to d3, then calls another routine, then copies 1 to d5, then copies 48 to d4, then jumps to another point in the code.
 - `format_number_as_decimal_digits`: Converts the unsigned 16-bit value in d7 to decimal ASCII by repeatedly dividing by ten, storing each digit character into a buffer at a1 offset by eight plus the index in d6.
 - `format_negative_string`: Formats a numeric value into a string buffer, prepending a minus sign character and setting specific values at the start of the buffer.
-- `format_numbers_into_text_buffer`: Converts two numeric values to decimal ASCII digits and stores them into a text buffer pointed to by a1.
+- `format_signed_number_as_digits`: Converts the signed 32-bit value in d7 to decimal ASCII digits stored into a buffer at a1.
 - `frag_move_bra_2`: Short code fragment that copies 32 to d0, then jumps to another point in the code.
 - `frag_move_cmpi_beq_bra_2`: Short code fragment that copies 32 to d0, then compares d5 with 0, then branches if the last result was zero, then copies 48 to d0, then jumps to another point in the code.
 - `select_index_and_store_byte`: Compares a value against four thresholds in a global table to select an index and stores a byte at an offset from a pointer.
@@ -310,6 +311,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_flag_and_call_subroutines`: Stores 1 into a global word variable, then sequentially calls ten subroutines for game state initialization, data decompression, entity loading, and sprite table population before returning.
 - `frag_movea_move_lsl_rts`: Short code fragment that copies 27856 to a0, then copies a fixed memory address to d0, then shifts d0 left by 1, then copies an indexed entry from a0 to a fixed memory address, then returns.
 - `frag_movea_move_lsl_rts_2`: Short code fragment that copies 27856 to a0, then copies a fixed memory address to d0, then shifts d0 left by 1, then copies an indexed entry from a0 to a fixed memory address, then returns.
+- `frag_ori`: Short code fragment that merges 2 into d2 (5 times in a row).
 - `initialize_game_state_variables`: Writes initial values to approximately 48 scattered global word variables, setting most to zero but also assigning specific constants such as 1, 4, 8, 10, 20, 150, and 95 to particular addresses.
 - `decompress_data_to_buffer`: Loads a table index from a global variable, uses it to look up a source pointer and length from two separate tables indexed by that value, then calls a decompression routine to expand compressed data into a destination buffer at a fixed address.
 - `or_immediate_data_sequence`: Performs a sequence of OR immediate operations on registers d0, d4, and d5 with various byte constants, along with one no-op OR of word zero to d0 and one move of a0 into d5.
@@ -394,6 +396,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `allocate_entry_in_free_slot_table`: Sets the word at offset 52 of the structure in a2 to 1, then scans forward from a fixed global address in steps of 8 bytes looking for a zero longword.
 - `compute_speed_multiplier_and_adjust`: Reads a global word, shifts it right by 1 and clamps it between 2 and 4, uses that value to compute a power-of-two multiplier stored in two globals, then if a countdown global is positive decrements it by 4 and subtracts the multiplier from offset 4 of the structure in a2.
 - `increment_counter_and_clamp_value`: Increments a global word counter, adds the value in d2 to a word at offset 4 of the structure in a2, and clamps it to 170 if it exceeds that threshold.
+- `initialize_entity_scroll_offset`: Sets low bits of registers d1 through d5 using OR immediate operations with constants 5, 4, 3, 2, and 1.
 - `frag_cmpi_beq_move_sub_rts`: Short code fragment that compares the memory at an offset from a2 with 1, then branches if the last result was zero, then copies a fixed memory address to d0, then subtracts d0 from the memory at an offset from a2, then returns.
 - `update_entity_vertical_offset`: Compares a global word against 1 and branches if equal, then checks byte at offset 22 of the structure in a2 for equality with 1 and branches if so.
 - `adjust_entity_position_toward_target`: If the byte at offset 22 of the structure in a2 is not 1, it adds a global word to the value at offset 42, then subtracts half of that result from the word at offset 44 and stores the difference into offset 2.
@@ -537,13 +540,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `shift_global_flag_2`: Reads a global variable, masks certain bits, and conditionally sets a high bit based on the parity of certain bits, then shifts the value right and stores it back to the global variable.
 - `frag_movem_bsr_andi_move_bra`: Short code fragment that saves registers on the stack, then calls frag_bsr_andi_cmpi_bgt_move_movem_rts, then masks d0 with 127, then copies d0 to a fixed memory address, then jumps to another point in the code.
 - `frag_bsr_andi_cmpi_bgt_move_movem_rts`: Short code fragment that calls another routine, then masks d0 with 127, then compares d0 with 99, then branches if the comparison was greater, then copies d0 to a fixed memory address, then restores saved registers from the stack, then returns.
-- `increment_wrap_globals_2`: Increments six different global variables and wraps them to zero once they exceed specific predefined limits.
+- `increment_wrapping_counter_array`: Pushes byte value 49 onto the stack via a1, then increments six consecutive global counter words.
 - `frag_move_cmpi_bne_bsr_bra_2`: Short code fragment that copies 32 to d4, then compares a fixed memory address with 1, then branches if the last result was not zero, then copies 32 to d3, then calls another routine, then jumps to another point in the code.
 - `convert_number_to_ascii_digits`: Loops from index d6 down to 0, repeatedly dividing the low 16 bits of d7 by 10 and converting each remainder to an ASCII digit by adding 30.
 - `frag_move_cmpi_beq_bra_3`: Short code fragment that copies d4 to d0, then compares d5 with 0, then branches if the last result was zero, then copies 48 to d0, then jumps to another point in the code.
 - `frag_cmpi_bne_move_bsr_bra_2`: Short code fragment that compares a fixed memory address with 1, then branches if the last result was not zero, then copies 0 to d3, then calls another routine, then copies 1 to d5, then copies 48 to d4, then jumps to another point in the code.
+- `format_single_digit_and_process`: Sets d4 to a space character (32) and d5 to 1, then divides the low word of d7 by 10.
 - `format_negative_string_2`: Formats a numeric value into a string buffer, prepending a minus sign character and setting specific values at the start of the buffer.
-- `format_two_numbers_into_buffer`: Converts a number in d7 into ASCII digits stored backward into a buffer starting at offset 8, then loads a second number from a global variable and converts it into ASCII digits stored backward starting at offset 11.
+- `format_signed_value_and_process_records`: Converts the signed 32-bit value in d7 to decimal ASCII digits in a buffer at a1.
 - `frag_move_cmpi_beq_bra_4`: Short code fragment that copies d4 to d0, then compares d5 with 0, then branches if the last result was zero, then copies 48 to d0, then jumps to another point in the code.
 - `frag_move_bra_4`: Short code fragment that copies 32 to d0, then jumps to another point in the code.
 - `frag_move_cmpi_beq_bra_5`: Short code fragment that copies 32 to d0, then compares d5 with 0, then branches if the last result was zero, then copies 48 to d0, then jumps to another point in the code.
@@ -556,6 +560,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_conditional_pointer_2`: Checks a value at an offset from a global pointer and, if non-zero, performs a series of operations including a bitwise merge.
 - `merge_byte_masks_into_bitplanes`: Loops 8 times, reading four bytes from the source in a3, ORing them together and negating to form a mask.
 - `merge_byte_masks_into_planes`: Loops d5 times, reading four bytes from the source at a3, ORing them together and negating to form a mask.
+- `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
+- `frag_bclr_addi_bra`: Short code fragment that clears bit 2 of the memory at an offset from a0, then adds 1 to a fixed memory address, then jumps to another point in the code.
+- `allocate_io_request_and_scatter_data`: Allocates an IORequest of 34 bytes via CreatePool, initializes its fields (type 4 at offset 8, command byte from d0 at offset 9, source pointer at offset 10, reply port at offset 16), and adds it to a device; on failure falls back to allocating a smaller 48-byte message structure.
 - `frag_move_eor_roxr_rts`: Short code fragment that copies the memory just below a0 (moving a0 down) to d0, then exclusive-ors d0 into d5, then copies 16 to the condition codes, then rotates d0 right through the extend flag by 1, then returns.
 - `scatter_data_and_compute_checksum`: Contains two code paths: one computes a CRC-like checksum by rotating through bits of a long word loaded from a pointer, XOR-ing with an accumulator and shifting into a result register over a counted loop.
 - `frag_movea_move_bra_4`: Short code fragment that copies a1 to a3, then copies a2 to a4, then copies 1 to d4, then jumps to another point in the code.
@@ -579,11 +586,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_memory_block_2`: Copies data from a source table to a destination address using nested loops and word-sized transfers.
 - `blend_words_with_bitmask_planes`: Computes a destination address from a global pointer plus scaled offsets and a source address from a table indexed by a global variable.
 - `merge_bitplane_masks_into_buffer`: Computes source and destination pointers from several global index variables and a fixed base address.
-- `empty_stub_16`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_movea_lsl_move_rts_2`: Short code fragment that copies an address to a0, then shifts d0 left by 4, then copies an indexed entry from a0 to a fixed memory address (5 times in a row), then copies 0 to a fixed memory address, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_stub_17`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_cmpi_bne_ble_subi_move_rts_2`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was not zero, then compares a fixed memory address with 0, then branches if the comparison was less or equal, then subtracts 1 from a fixed memory address, then copies 1 to a fixed memory address, then returns.
+- `frag_move_rts_23`: Short code fragment that copies 0 to a fixed memory address, then returns.
+- `frag_move_cmp_ble_addi_rts_2`: Short code fragment that copies a fixed memory address to d0, then compares d0 with a fixed memory address, then branches if the comparison was less or equal, then adds 1 to a fixed memory address, then copies 1 to a fixed memory address, then returns.
+- `increment_counter_with_gates`: Checks a global flag variable and branches away if nonzero, then compares a counter against a limit in another global variable; if the counter is greater, it increments the limit by 1 and sets the flag to 1 before returning.
+- `empty_stub_15`: Empty routine: returns to the caller immediately without doing anything.
 - `dispatch_audio_channel_init`: Takes a channel index in the low nibble of d0, multiplies it by 16 to index into a table at a fixed address, reads the 16-bit type field at offset 12 of the selected entry, and branches to one of four audio channel initialization subroutines based on whether the value is 1, 2, 3, or 4; if none match it returns without action.
 - `initialize_audio_channel_zero`: Checks if a global flag equals 1 and returns if so.
 - `initialize_audio_channel_one`: Checks if a global flag equals 1 and returns if so.

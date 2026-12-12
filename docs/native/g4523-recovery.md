@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (916256 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 10 raw-word lines |
-| Functions named and described | pass, 207 of 207 named (0 author symbols), 207 of 207 described (84 by rule, 123 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2404 of 2404 (100.00%) |
+| Functions named and described | pass, 190 of 190 named (0 author symbols), 190 of 190 described (72 by rule, 118 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2893 of 2893 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 2048 bytes, 5 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4194 of 4194 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4209 of 4209 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 28451 |
-| code | 27772 |
-| data | 637313 |
+| code | 27884 |
+| data | 637201 |
 | unused | 222720 |
 
 ## Code units
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Night Hunter (1990)(UBI Soft)[cr Angels][t +5 Angels].adf:bootblock | 1 | 7 | 1 |
 | logged disk load from Night Hunter (1990)(UBI Soft)[cr Angels][t +5 Angels].adf boot-block load | 1 | 97 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4019 | 199 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4034 | 182 |
 | Night Hunter (1990)(UBI Soft)[cr Angels][t +5 Angels].adf bytes 181760-182272 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Night Hunter (1990)(UBI Soft)[cr Angels][t +5 Angels].adf bytes 189440-190976 (code never loaded by a reference run) | 1 | 71 | 5 |
 
@@ -36,7 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - night hunter (1990)(ubi soft)[cr angels][t +5 angels]/Night Hunter (1990)(UBI Soft)[cr Angels][t +5 Angels].adf: custom-format (non-DOS) disk, 1323 non-empty blocks: matched against track-loaded segments
 - night hunter (1990)(ubi soft)[cr angels][t +5 angels]/Night Hunter (1990)(UBI Soft)[cr Angels][t +5 Angels].adf: the boot block reads 29184 bytes from disk offset 867328 to an address (found statically); recovered as a unit
-- runtime segment an address: 2404 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2893 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - night hunter (1990)(ubi soft)[cr angels][t +5 angels]/Night Hunter (1990)(UBI Soft)[cr Angels][t +5 Angels].adf: bytes 181760-182272 look like code no run loaded: recovered position-independently (load address unknown)
 - night hunter (1990)(ubi soft)[cr angels][t +5 angels]/Night Hunter (1990)(UBI Soft)[cr Angels][t +5 Angels].adf: bytes 189440-190976 look like code no run loaded: recovered position-independently (load address unknown)
 - night hunter (1990)(ubi soft)[cr angels][t +5 angels]/Night Hunter (1990)(UBI Soft)[cr Angels][t +5 Angels].adf: 3 logged loads cover 31232 bytes of the image
@@ -140,7 +140,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `iterate_linked_lists_emit_display_entries`: Clears a word counter at chip memory offset 11204, then iterates over two linked lists rooted at a global pointer structure, walking entity chains.
 - `process_active_entities_with_visibility`: Calls another routine to collect active object addresses, then clears two word counters at chip RAM offsets an address and an address.
 - `update_position_and_bounce`: Adds two 16-bit values at offsets 6 and 4 from structures pointed to by a1 and a2.
-- `frag_bclr_rts`: Short code fragment that clears bit 1 of the memory at an offset from a2, then returns.
 - `dispatch_handler_by_bit_flag`: Calls a helper to resolve the current entity, then reads byte at offset 54 of the structure in a1 and tests bits 2 down to 1.
 - `initialize_object_properties`: When d7 is negative, iterates twice over pointers from a table at chip memory offset a fixed address.
 - `decrement_timers_and_check_bounds`: Decrements a byte at offset 8 of the structure in a2, reloading it from offset 9 if it goes negative, then decrements a byte at offset 10 and resets it to 2 if it also goes negative.
@@ -159,15 +158,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `increment_counter_and_toggle_flag`: Increments the word at offset 32 of the structure in a0, then compares it with 39 and branches to another routine if equal.
 - `update_entity_pair_flags`: Loops twice over entity pointers loaded from a global table at chip RAM, checking bit 1 of the flags byte at offset 43.
 - `update_entity_proximity_state`: Checks whether an entity's position is within range of another reference point, then based on the entity's state type (offset 18 in a0), either dispatches to a movement handler via a jump table indexed by offset 40, or triggers a state transition by setting animation frame and behavior flags when proximity thresholds are met.
-- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_bsr_bcs_cmp_bls_moveq_btst_beq_add`: Short code fragment that calls another routine, then branches if the carry flag is set, then compares d1 with 150, then branches if the comparison was lower or same (unsigned), then loads 4 into d0, then tests bit 3 of the memory at an offset from a0, then branches if the last result was zero, then adds 4 to d0, then copies d0 to the memory at an offset from a0, then returns.
-- `compare_field_and_set_state`: Loads a pointer to a global structure, compares its field at offset 6 with the same field in the object pointed by a0, and branches away if they differ.
-- `frag_move_clr_rts`: Short code fragment that copies 20 to the memory at an offset from a0, then copies an address to the memory at an offset from a0, then clears the memory at an offset from a0, then returns.
 - `validate_entity_range_and_clear_field`: Calls another routine and exits if the carry flag is set or if d1 exceeds 150.
-- `frag_clr_rts`: Short code fragment that clears the memory at an offset from a0, then returns.
+- `validate_entity_range_and_clear_field_2`: Validates an entity range, checks a field against 150, calls a move routine, compares a global value at offset 6 with the entity's field, and conditionally reads offsets 50 or 48 to compare with the move result; if the threshold is exceeded it clears the word at offset 40 of the entity.
 - `validate_range_and_initialize_object`: Compares d1 with the word at offset 52 of the structure in a0 and exits if greater, calls another routine, then checks whether the returned value is less than the word at offset 46.
-- `frag_andi_rts`: Short code fragment that masks the condition codes with 254, then returns.
-- `frag_move_cmp_blt_clr_ori_rts`: Short code fragment that copies the memory at an offset from a0 to d0, then compares d0 with the memory at an offset from a1, then branches if the comparison was less, then clears the memory at an offset from a0, then copies 44 to the memory at an offset from a0, then copies an address to the memory at an offset from a0, then merges 1 into the condition codes, then returns.
 - `update_entity_animation_and_position`: Stores a long constant at offset 34, increments the counter at offset 32 wrapping at 24, then adjusts the word at offset 4 by plus or minus 3 depending on whether offset 40 equals 76 and bit 3 of flags is set.
 - `decrement_timer_and_check_range`: Decrements the word at offset 6 of the entity in a0, writes that value plus 22 to a global variable, and calls a helper routine.
 - `check_range_and_adjust_field`: Reads a global word into d1, sets d2 to 24, calls two subroutines, then tests bit 3 of the status byte at offset 43 in the structure pointed to by a0; if clear it calls another routine and compares the returned value against 56 (24 minus 32), returning early if greater, otherwise clears bit 6 of the same status byte and returns.
@@ -177,27 +171,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `adjust_field_toward_target`: Loads a global pointer, adds d1 to the word at offset 6 of the structure in a0, and compares the sum with the global field at offset 6.
 - `advance_entity_timer_and_reset_at_twenty`: Reads the word at offset 32 of the entity in a0 and checks if it equals 10.
 - `advance_timer_and_spawn_linked_entity`: Increments the word at offset 32 of the entity in a0, resetting it to 0 and setting offset 40 to 64 when it reaches 12.
-- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
 - `check_range_and_compare_fields`: Compares d1 with 100 and exits if greater, then compares with 70 and exits if less or equal.
 - `validate_range_and_call_helper`: Compares d1 with 100 and exits if greater, then compares with 70 and exits if less or equal.
 - `spawn_projectile_from_entity_slot`: Selects an entity slot by scanning up to three pointers for one with type 9 and bit 1 set at offset 43, then computes a spawn position from a random value combined with a base offset (310 or 16) adjusted by direction.
 - `frag_addq_cmpi_beq_bne_bchg_rts`: Short code fragment that adds 1 to the memory at an offset from a0, then compares the memory at an offset from a0 with 12, then branches if the last result was zero, then compares the memory at an offset from a0 with 5, then branches if the last result was not zero, then flips bit 3 of the memory at an offset from a0, then returns.
-- `frag_moveq_btst_beq_move_clr_rts`: Short code fragment that loads 4 into d1, then tests bit 3 of the memory at an offset from a0, then branches if the last result was zero, then loads 8 into d1, then copies d1 to the memory at an offset from a0, then copies the memory at a0 to d1, then copies an address to the memory at an offset from a0, then clears the memory at an offset from a0, then returns.
 - `evaluate_bitmask_for_entity_proximity`: Exits if a global word or byte is nonzero, or if bit 1 of the flags at chip RAM offset an address is clear.
 - `dispatch_state_machine_step`: Reads a type field at offset 18 of the structure in a0 and selects a default value of 27 or 39 into d1, storing a long constant at offset 34 when the type is 10.
-- `frag_bsr_addq_rts`: Short code fragment that calls another routine, then adds 2 to the memory at an offset from a0, then returns.
-- `frag_clr_rts_2`: Short code fragment that clears the memory at an offset from a0 (2 times in a row), then returns.
 - `evaluate_bitmask_candidate`: Checks two global flags and a bitmask constant for validity, then loops over three entries in a chip-RAM table to compute a shift amount.
 - `check_vertical_proximity_below`: Tests the word at offset 32 of the object in a0 for zero and branches away if nonzero, then computes the difference between the vertical coordinate at offset 6 of a global reference object and that of a0.
-- `spawn_object_from_proximity_check_2`: Sets bit 3 of the status byte at offset 43 in a0, initializes d1 to 6, d2 to 0, d3 to 16, d4 to 16, and d5 to 39.
-- `frag_addq_cmpi_beq_rts`: Short code fragment that adds 1 to the memory at an offset from a0, then compares the memory at an offset from a0 with 12, then branches if the last result was zero, then returns.
 - `check_vertical_position_range`: Tests whether the word at offset 32 in a0 is nonzero and branches away if so, otherwise loads a global table pointer into a1, subtracts the word at offset 6 of a0 from the word at offset 6 of that table entry, and branches if the result is above zero or below negative 15.
 - `spawn_object_with_vertical_range_check`: Sets bit 3 of the status byte at offset 43 in a0, initializes d1 to 3, d2 to -3, d3 to 18, d4 to 11, and d5 to 42.
 - `frag_move_sub_cmp_bgt_addq_rts`: Short code fragment that copies the memory at an offset from a1 to d0, then subtracts the memory at an offset from a0 from d0, then compares d0 with 65501, then branches if the comparison was greater, then adds 4 to the memory at an offset from a0, then copies an address to the memory at an offset from a0, then returns.
 - `check_proximity_and_spawn_object`: Tests whether the state counter at offset 32 of a0 is zero; if not, branches away.
 - `spawn_object_from_proximity_check`: Computes the vertical distance between two structures (offset 6 of a1 minus offset 6 of a0) and branches if out of range or below -30.
 - `initialize_entity_state_fields`: Loads a pointer from a global address, checks bit 1 at offset 12 of that structure, then sets direction-dependent velocity values (6 or -6) and horizontal offset (16 or -16) based on bit 3 of the byte at offset 43 of the entity in a0.
-- `tiny_addq_rts`: Small routine of 2 instructions that adds 4 to a7, then returns.
 - `frag_btst_bne_bra`: Short code fragment that tests bit 3 of the memory at an offset from a0, then branches if the last result was not zero, then jumps to another point in the code.
 - `dispatch_movement_handler_by_state`: Reads the word at offset 4 in a0 and uses it with a global pointer table to index into a two-level lookup structure, comparing against thresholds 311 and 622.
 - `process_movement_with_direction_check`: Clears bit 3 of the byte at offset 43 in a0, calls two subroutines, and compares d0 with d2.
@@ -215,10 +202,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `handle_vampire_hunt_state`: Sets a global variable to 256, subtracts 96 from the word at offset 6 of the structure in a0 and stores the result at offset 38 if non-negative, then decrements a global countdown; when it reaches zero it increments the word at offset 40 by 4, clears the state word at offset 32, and clears bit 5 of the flags byte at offset 43.
 - `frag_cmpi_beq_subq_bra`: Short code fragment that compares the memory at an offset from a0 with 32, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a0, then jumps to another point in the code.
 - `frag_move_cmp_beq_addq_bra`: Short code fragment that copies the memory at an offset from a0 to d0, then compares d0 with 120, then branches if the last result was zero, then adds 1 to the memory at an offset from a0, then jumps to another point in the code.
-- `check_proximity_and_adjust_entity`: Calls a helper to compute a distance in d2; if zero or exceeding a threshold masked with 31 it branches away.
-- `handle_negative_direction_collision`: Calls a collision-check routine and branches based on carry and negative flags.
-- `handle_object_proximity_timer`: Calls a helper routine to obtain a distance value, compares it against a threshold masked to 5 bits, and if within range decrements a word at offset 4 of the object structure in a0 by 3; then tests bit 3 at offset 43 and either jumps to another routine or sets a word at offset 40 to 20, stores the constant an address as a longword at offset 34, and clears the word at offset 32.
-- `handle_positive_direction_collision`: Calls a collision-check routine and branches based on carry and negative flags.
 - `frag_cmpi_beq_addq_move_rts_clr`: Short code fragment that compares the memory at an offset from a0 with 79, then branches if the last result was zero, then adds 1 to the memory at an offset from a0, then copies 1 to the memory at an offset from a0, then returns, then clears the memory at an offset from a0, then returns.
 - `advance_state_and_check_direction_flags`: Reads the state word at offset 32 of a0; if zero, stores 5888 at offset 44.
 - `increment_counter_toggle_direction`: Increments a 16-bit counter at offset 32 of the structure in a0.

@@ -6,39 +6,57 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (4678360 top-level bytes in 17 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 54 raw-word lines |
-| Functions named and described | pass, 439 of 439 named (0 author symbols), 439 of 439 described (186 by rule, 205 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 0 of 0 (0.00%) |
+| Bytes classified (4706968 top-level bytes in 25 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 17 of 17 units identical (bytes and relocations), 57 raw-word lines |
+| Functions named and described | pass, 1160 of 1160 named (0 author symbols), 1160 of 1160 described (884 by rule, 216 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2550 of 2550 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7147 of 7148 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9455 of 9456 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 211371 |
-| code | 28970 |
-| data | 4437969 |
-| padding | 50 |
+| asset | 211139 |
+| code | 33544 |
+| data | 4462229 |
+| padding | 56 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| game.slave | 1 | 954 | 39 |
+| game.slave | 1 | 1095 | 82 |
 | Mania | 1 | 697 | 24 |
-| PMAM0 | 5 | 3452 | 210 |
+| PMAM0 | 5 | 3481 | 199 |
 | PMAM1 | 1 | 219 | 5 |
 | PMAM2 | 1 | 219 | 5 |
 | PMAM3 | 1 | 219 | 5 |
 | PMAM4 | 1 | 219 | 5 |
-| lowlevel.library | 1 | 1606 | 78 |
-| nonvolatile.library | 1 | 997 | 68 |
+| lowlevel.library | 1 | 1606 | 101 |
+| nonvolatile.library | 1 | 997 | 60 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 198 | 198 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 173 | 173 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 244 | 244 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 5 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 22 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 53 | 29 |
 
 ## Cases handled
 
 - PinballMania_v1.3b_AGA_0896/PinballMania_v1.3b_AGA_0896.hdf: hard-disk image (AmigaDOS OFS, 5040 blocks): its filesystem parses and all 15 files in it are byte-identical to the extracted tree PinballMania_v1.3b_AGA_0896_hdf, which is recovered file by file; no block outside the filesystem holds data
+- 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 102 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 69 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 66 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- PinballMania_v1.3b_AGA_0896/PinballMania_v1.3b_AGA_0896_hdf/PinballManiaAGA/data/devs/system-configuration: raw file found loaded verbatim in runtime segment an address at an address; classified through the recovered segment
 - PinballMania_v1.3b_AGA_0896/PinballMania_v1.3b_AGA_0896_hdf/PinballManiaAGA/data/PMAM0: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 
 ## Cracktros (kept, not protection)
@@ -55,20 +73,64 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### game.slave
 
 - `tiny_moveq_rts`: Small routine of 2 instructions that loads 255 into d0, then returns.
+- `store_pointers_and_dispatch_methods`: Stores the incoming a0 pointer into a global variable at offset 3620, copies it to a5, then stores another table address into a global at offset 3588.
+- `frag_andi_rts`: Short code fragment that masks a fixed memory address with 254, then returns.
+- `frag_movea_rts`: Short code fragment that copies an address to a3, then returns.
+- `derive_a0_and_a4_from_pc_relative_pointer`: Loads a longword from a pc-relative location into a0, adds an address to a0, copies a0 into a4, and adds an address to a4 before returning.
+- `frag_move_andi_rts`: Short code fragment that copies a location in the code to d0, then masks d0 with 65423, then returns.
+- `frag_tst_movem_rte`: Short code fragment that tests a fixed memory address, then restores saved registers from the stack, then returns from the exception.
+- `clear_bit4_and_store_word_flag`: Clears bit 4 of the byte at offset 455 in a1, writes d4 to a fixed memory word through a pc-relative address, sets a following global variable byte to 255, and returns.
+- `store_pointer_and_copy_field_to_flag_area`: Writes d2 to offset 460 of a0, copies the longword at offset 54 of a1 to offset 132 of a0, stores the low word of d2 and the flag byte to fixed memory, copies that longword to another fixed location, adds 4 to the return address on the stack, and returns.
+- `store_field_at_offset_50_and_flag`: Writes d2 to offset 460 of a0, copies the longword at offset 50 of a1 to offset 132 of a0, stores the low word of d2 and a flag byte to fixed memory, copies that longword to another fixed location, adds 4 to the return address on the stack, and returns.
 - `frag_bclr_move_lea_st_movea_addq_rts`: Short code fragment that clears bit 13 of d4, then copies d4 to the memory at an offset from a0, then copies a0 to d0, then loads the address of a location in the code into a0, then copies d4 to the memory at a0, then sets the memory at an offset from a0 to all ones, then copies d0 to a0, then adds 2 to the top of the stack, then returns.
 - `frag_move_rts_6`: Short code fragment that copies the memory at an offset from a0 to d0, then copies d0 to the memory at an offset from a6, then returns.
+- `set_vposr_bit12_from_pc_flag`: Reads the vertical position status register into d0 and sets bit 12 when a pc-relative longword does not equal an address, otherwise clears it, then returns the result in d0.
+- `return_constant_9`: Returns the constant an address in d0 to the caller without any other effect.
+- `fall_through_entry_6`: Entry point part-way through straight-line code: runs two instructions (subq.l, scc.b) and then falls through into the code that follows, with no return of its own.
+- `empty_stub_14`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_movea_move_mulu_add`: Short code fragment that copies a location in the code to a0, then copies the memory at a0 to d0, then multiplies d0 by 1440 (unsigned), then adds the memory at an offset from a0 to d0.
+- `add_scaled_a0_offset_to_d0_store_a2`: Divides the longword at offset eight of a0 by fifty, sign-extends the quotient, adds it to d0, stores the result at offset sixty-four of a2, then restores d2 and a2-a3 and returns.
+- `check_flag_and_set_command_byte`: Saves d2 and a1-a2 on the stack, loads a byte from offset 99 of a3 into d1, and clears the byte at offset 31 of a1.
+- `dispatch_command_by_type_two`: Compares the byte at offset 29 of a1 against 2 and branches if not equal.
+- `frag_move_btst_bne_bra`: Short code fragment that copies a location in the code to d0, then tests bit d1 of d0, then branches if the last result was not zero, then copies 28 to the memory at an offset from a1, then jumps to another point in the code.
+- `format_disk_number_and_call`: Loads a pointer to a text area containing "Disk.", reads a byte from a table indexed by d1, adds 48 to convert it to an ASCII digit, and stores it at offset 5 of the text buffer.
+- `toggle_bit7_at_a3_offset`: Inverts bit 7 of the byte at offset 97 in the structure addressed by a3, and sets d0 to all ones if the old bit was clear, otherwise zero.
+- `frag_moveq_move_btst_seq_addi_rts`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a3 to d1, then copies a location in the code to d0, then tests bit d1 of d0, then sets d0 if the last result was zero, then copies d0 to the memory at an offset from a1, then adds 20 to the top of the stack, then returns.
+- `frag_move_addi_rts_3`: Short code fragment that copies a location in the code to the stack, then adds an address to the top of the stack, then returns.
 - `frag_move_addi_rts`: Short code fragment that copies a location in the code to the stack, then adds an address to the top of the stack, then returns.
 - `dispatch_event_and_copy_buffer`: In its first path it stores an address from offset 332 of a3 into offset 16, sets bit 1 at offset 96, and returns.
+- `toggle_flag_and_advance_counter`: Reads byte 99 of the structure in a3 to compute a bit mask, tests that bit against a global variable, and clears it.
+- `copy_string_to_stack_buffer`: Checks that d0 is nonzero and a7 (a pointer) is not null, then measures the length of the null-terminated string at a7.
 - `initialize_game_task_structures`: Allocates a task of size 68 with priority 1 via library offset -198, opens dos.library using OldOpenLibrary, allocates a second structure of size 20, links the two structures together by storing pointers at offsets 10 and 16, and enqueues the task.
+- `open_dos_library_and_call_vectors`: Opens the library named by a global string through the exec open-library function, then calls two function vectors of the returned library base, one of which is at a negative offset of 612 and the other at a negative offset of 84.
+- `allocate_and_enqueue_whdload_structures`: Allocates two memory blocks with AllocMem, fills in tags and pointers, opens expansion.library, sets up a jump table and enqueues a message on the whdload device list.
+- `frag_lea_jsr_movea_jmp`: Short code fragment that loads the address of a location in the code into a1, then calls another routine, then copies d0 to a0, then copies the memory at an offset from a0 to a0, then jumps to the address in a0.
 - `open_dos_dispatch_command`: Finds the current task, opens a library by name from a global string table, patches the library node's function pointer at offset 4 with a stack-constructed argument block referencing the task and the library name, then waits on the task's message port and retrieves the next message.
+- `frag_bsr_move_lsr_bne_bra`: Short code fragment that calls frag_move_lsl_rts, then copies d7 to d0, then calls frag_move_lsl_rts_2, then copies d7 to d1, then copies the memory at an offset from a4 to d2, then calls load_file_into_memory_buffer, then shifts d0 right by 2, then branches if the last result was not zero, then jumps to another point in the code.
+- `frag_bsr_move_moveq_bra`: Short code fragment that calls frag_move_lsl_rts, then copies d7 to d0, then calls open_dos_dispatch_command, then loads 255 into d0, then jumps to another point in the code.
+- `load_file_and_process_result`: Calls two helper routines, then loads a file into memory using a path from d7 with mode -2.
+- `frag_move_bsr_moveq_not_bra`: Short code fragment that copies d7 to d0, then calls open_dos_dispatch_command, then loads 0 into d0, then loads 39 into d1, then inverts d1, then jumps to another point in the code.
+- `allocate_buffer_and_copy_data`: Calls a helper routine, then reads a size from a pointer chain via d7 and allocates that many bytes using a library call at offset -198 in a6.
+- `frag_movea_move_jsr_moveq_bra`: Short code fragment that copies d2 to a1, then copies the memory at a1 to d0, then calls open_dos_dispatch_command, then loads 0 into d0, then loads 103 into d1, then jumps to another point in the code.
 - `frag_moveq_not_bra`: Short code fragment that loads 0 into d0, then loads 34 into d1, then inverts d1, then jumps to another point in the code.
 - `copy_resource_data_blocks`: Calls helper routines to locate and validate a resource, then copies 56 longwords from offset 24 of the found structure into a buffer in d7 using a loop, followed by two calls to process sub-structures at offsets 8 and 144 within that buffer.
+- `copy_resource_data_to_structure`: Calls two helper routines; if the result in a0 is nonzero, it copies 56 longwords from offset 24 of that structure into the destination at d7 using a dbra loop.
 - `frag_bsr_movea_jsr_lea_bra`: Short code fragment that calls open_dos_dispatch_command, then copies d7 to a0, then calls another routine, then copies d7 to a1, then loads the address of the memory at an offset from a1 into a0, then calls another routine, then loads the address of the memory at an offset from a1 into a0, then calls another routine, then jumps to another point in the code.
 - `frag_bsr_bra_2`: Short code fragment that calls another routine, then jumps to another point in the code.
 - `parse_dos_command_path_segments`: Builds a DOS command packet on the stack containing the string 'DOS' and a pointer, then calls a helper to parse it.
+- `extract_filename_and_load_file`: Calls a helper routine, then checks that the pointer at offset 4 of d7 is not null and points to a non-empty string.
 - `compare_two_parsed_path_strings`: Calls two helpers to parse path data into structures pointed to by d7, then compares the null-terminated string at offset 4 of each structure byte by byte.
 - `transfer_disk_data_with_buffering`: Reads data from a file structure pointed to by offset 20 of a4 in chunks up to 10000 bytes, using byte-by-byte copy loops, allocating temporary buffers via library offset -198 when needed, and calling helper routines at offsets 56 and 76 of a dispatch table to move or compare data.
+- `copy_data_send_port_message`: Clamps the requested copy length to the available buffer size, then copies bytes from a source structure (using offset 20 as read position and offset 252 with an allocated scratch buffer at offset 260) into a destination buffer, using compare_two_strings_for_match for an initial fast-path match.
+- `copy_bytes_to_buffer`: Advances a 32-bit position counter at offset 20 of the structure pointed to by a4+20, updating a high-water mark at offset 148 if exceeded.
+- `frag_move_movea_jsr_bra`: Short code fragment that copies d6 to d0, then copies d7 to d1, then copies the memory at an offset from a0 to a0, then copies d5 to a1, then calls open_dos_dispatch_command, then copies the memory at an offset from a4 to d0, then jumps to another point in the code.
 - `execute_dos_file_operations`: Handles multiple DOS-related operations: it parses path segments and dispatches them via helper routines, opens files by calling library offset -210 (Open), reads file metadata from fields at offsets 252 through 260 of a structure, and updates a position field at offset 20 of that structure after comparing against values at offsets 148 and 20.
+- `load_file_and_store_size`: Calls a helper to prepare arguments, then loads a file into a memory buffer via the pointer in d7.
+- `parse_path_and_free_previous`: Calls helpers to prepare arguments, then parses and copies a path segment using d7 as input.
+- `reallocate_and_dispatch_command`: Loads a pointer from offset 20 of a4 into a0, reads the value at offset 100 of that structure and branches if zero.
+- `frag_movea_move_beq_bmi_add_bra`: Short code fragment that copies the memory at an offset from a4 to a0, then copies the memory at an offset from a4 to d2, then copies the memory at an offset from a4 to d1, then branches if the last result was zero, then branches if the last result was negative, then adds the memory at an offset from a0 to d2, then jumps to another point in the code.
+- `frag_add_cmp_bhi_move_bra`: Short code fragment that adds the memory at an offset from a0 to d2, then compares d2 with the memory at an offset from a0, then branches if the comparison was higher (unsigned), then copies the memory at an offset from a0 to d0, then copies d2 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_moveq_not_bra_3`: Short code fragment that loads 255 into d0, then loads 36 into d1, then inverts d1, then jumps to another point in the code.
 - `frag_bsr_movea_move_moveq_bra`: Short code fragment that calls open_dos_dispatch_command, then copies d7 to a0, then calls another routine, then copies d7 to the memory at an offset from a0, then loads 255 into d0, then jumps to another point in the code.
 - `frag_moveq_not_bra_2`: Short code fragment that loads 0 into d0, then loads 46 into d1, then inverts d1, then jumps to another point in the code.
 - `frag_move_lsl_rts`: Short code fragment that copies the memory at an offset from a4 to d7, then shifts d7 left by 2, then returns.
@@ -89,7 +151,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_movem_move_andi_movea_addq_lea_rts`: Short code fragment that saves registers on the stack, then copies a1 to d0, then masks d0 with an address, then copies d0 to a1, then adds 8 to a1, then loads the address of the memory at an offset from a2 into a2, then restores saved registers from the stack, then returns.
 - `frag_movem_movea_lea_move_bsr_rts`: Short code fragment that saves registers on the stack, then copies a3 to a0, then loads the address of the memory at an offset from a0 into a1, then copies an address to d0, then copies an address to d1, then calls another routine, then restores saved registers from the stack, then returns.
 - `open_library_and_load_resource`: Opens dos.library via OldOpenLibrary using the name 'mania', calls a subroutine, then loads a resource by quadrupling a pointer value and invoking a function at offset 4 of the resulting structure; afterward it closes the library and jumps to a cleanup path.
-- `frag_pea_move_addq_rts`: Short code fragment that pushes the address of a location in the code onto the stack, then pushes the address of a fixed memory address onto the stack (2 times in a row), then copies a location in the code to the stack, then adds 4 to the top of the stack, then returns.
 - `frag_movea_adda_addq_lea_jmp`: Short code fragment that copies d7 to a1, then adds a1 to a1 (2 times in a row), then adds 4 to a1, then loads the address of a location in the code into a0, then jumps to another point in the code.
 - `search_list_for_zero_entry`: Loops through a table pointed to by a0, comparing each longword against d0; if a match is found it advances a0 by 2 bytes, otherwise it stores d1 at the current position and exits.
 - `frag_move_cmp_beq_dbra_rts`: Short code fragment that copies d0 to the stack, then copies a fixed memory address to d0, then compares d0 with a fixed memory address, then branches if the last result was zero, then copies the top of the stack to d0, then loops back while counting down d0, then returns.
@@ -126,13 +187,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_startup_base_and_segment`: Saves all registers on entry, then stores either a default global base address or the value passed in d0 into a global pointer variable.
 - `initialize_game_and_check_flag`: Calls three subroutines in sequence for initial setup, then loads a global base address into a0 and tests a byte at offset 201 of that structure.
 - `init_graphics_and_hardware`: Opens graphics.library, loads a view, waits for two top-of-frame events, saves DMA control and interrupt state, then enters supervisor mode to save CPU flags, disable interrupts by writing all-ones to the interrupt enable and request registers, configure CIA timers, set up disk-related registers, and send two eight-byte commands to the floppy disk controller via port register writes.
+- `initialize_cia_and_trigger_reset`: Saves two values from a structure pointed to by d0 into global variables, raises the processor interrupt level, disables custom interrupts and DMA by writing 32767 to INTENA and INTREQ. It saves CIAA and CIAB control registers, masks CIA interrupt controls, clears bit 6 of CIAA CRA, enables all DMA, then pulses the CIAB PRB pin low for eight vertical blank intervals followed by high for eight more before returning.
 - `initialize_hardware_and_load_view`: Waits for DMA to become idle by polling DMACONR bit 6, disables all DMA and interrupts by writing 32767 to DMACON, INTENA, ADKCON, and INTREQ, restores saved CIAA and CIAB control register values, sets up interrupt enables from stored globals, loads a graphics view via LoadView, waits for two vertical blanking intervals, writes COP1LCH and COP2LCH, then closes the graphics library.
 - `wait_for_vertical_blank_line`: Clears a global flag, then loops up to 1000 times calling a helper routine and reading the VPOSR register; if the vertical beam position exceeds 299 scanlines it returns immediately, otherwise after all iterations it sets the global flag to -1 indicating a timeout.
 - `frag_move_movea_bsr_lea_rts`: Short code fragment that copies 28176 to a fixed memory address, then copies a fixed memory address to a0, then calls another routine, then loads the address of a fixed memory address into a5, then copies a fixed memory address to a6, then copies 1166 to the memory at an offset from a6, then copies 49184 to the memory at an offset from a5, then copies 33376 to the memory at an offset from a5, then returns.
 - `frag_bsr_move_rts`: Short code fragment that calls another routine, then copies 33664 to the memory at an offset from a5, then returns.
 - `frag_bsr_move_rts_2`: Short code fragment that calls another routine, then copies 384 to the memory at an offset from a5, then returns.
 - `frag_movem_lea_move_and_btst_bne_rte`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a5, then copies the memory at an offset from a5 to d0, then masks d0 with the memory at an offset from a5, then tests bit 5 of d0, then branches if the last result was not zero, then copies d0 to the memory at an offset from a5, then restores saved registers from the stack, then returns from the exception.
-- `frag_bsr_move_movea_jsr_not_movem_rte`: Short code fragment that calls another routine (2 times in a row), then copies a fixed memory address to d0, then copies a location in the code to a0, then calls the routine whose address is in a0, then inverts a fixed memory address, then copies 32 to a fixed memory address, then restores saved registers from the stack, then returns from the exception.
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_bsr_rts`: Short code fragment that calls another routine (4 times in a row), then returns.
 - `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
@@ -273,21 +334,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `select_half_or_input_word`: Returns half of a second word when a flag equals one, otherwise returns the input word unchanged.
 - `frag_move_lsr_sub_bgt_add_ror_rol_and_r`: Short code fragment that copies d6 to d0, then shifts d6 right by d1, then subtracts d1 from d7, then branches if the comparison was greater, then adds d3 to d7, then rotates d6 right by d7, then copies the memory just below a2 (moving a2 down) to d6, then rotates d6 left by d7, then masks d0 with a location in the code, then returns.
 - `frag_movem_cmpi_beq_tst_jsr_rts`: Short code fragment that saves registers on the stack, then compares a fixed memory address with 255, then branches if the last result was zero, then tests a fixed memory address, then calls another routine, then restores saved registers from the stack, then returns.
-- `frag_lea_move_clr_bra`: Short code fragment that loads the address of a fixed memory address into a5, then copies 15 to the memory at an offset from a5, then clears the memory at an offset from a5 (4 times in a row), then jumps to another point in the code.
 - `frag_movem_bsr_rts`: Short code fragment that saves registers on the stack, then calls another routine, then restores saved registers from the stack, then returns.
 - `initialize_pinball_table`: Validates a header marker in a data block (checking for two four-byte signatures), then copies fields from 30 entries into a global table, builds derived offsets and sizes for each entry, and normalizes a table of values through cumulative sums.
 - `reset_audio_and_set_fire_bit`: Loads the Custom chip base into a5, sets DMACON to 15, clears all four audio volume registers at offsets 168 through 216, and sets INTENA to 8192.
 - `frag_lea_move_add_cmpi_bls_bgt_clr_rts`: Short code fragment that loads the address of a location in the code into a0, then copies a location in the code to d0, then adds d0 to the memory at a0, then compares the memory at a0 with 63, then branches if the comparison was lower or same (unsigned), then branches if the comparison was greater, then clears the memory at a0, then clears the memory at an offset from a0, then returns.
-- `update_audio_channel_volume`: Sets a 16-bit value at offset 0 of the structure pointed to by a0 to 63 and clears the word at offset 2, then reads a period from a table via a2 and a volume parameter from a table via a4, multiplies the volume parameter by a scaling factor from custom chip register AUD3LCH (offset 532), shifts the product right by 6 bits, and stores the result as the volume at offset 8 of the structure at offset 208 in Chip RAM.
-- `frag_cmpi_blt_bsr_bra`: Short code fragment that compares the memory at an offset from a2 with 1, then branches if the comparison was less, then calls another routine, then jumps to another point in the code.
-- `process_display_list_entries`: Iterates through four consecutive display list entries from a data table, dispatching each through a jump table indexed by a type byte, then stores a position word and a scaled value (multiplied by a hardware register at offset 532 of the custom registers base and shifted right by 6) into output descriptors at offsets 160, 176, 192, and 208.
-- `update_pointer_and_counter`: Clears a word through a pointer, decrements a word through a pointer if non-zero, copies a value from a register into a word through a pointer and increments a global counter when a flag word is zero, then clears the flag word.
 - `frag_tst_move_movea_addi_rte`: Short code fragment that tests a fixed memory address, then copies 25 to a fixed memory address, then copies a location in the code to a fixed memory address, then copies 8192 to a fixed memory address, then copies a0 to the stack, then copies a location in the code to a0, then adds 48 to the memory at an offset from a0, then copies the top of the stack to a0, then returns from the exception.
 - `write_globals_and_table`: Copies eight saved words into the audio channel location and length registers, then writes a fixed control value and stores a pointer into the handler table.
 - `dispatch_descriptor_copy_variant`: A short dispatcher that selects between two descriptor-copying code paths based on a condition, branching to one of two helper routines to perform the actual copy work.
-- `frag_or_tst_beq_subq_lsl_adda_move_bra`: Short code fragment that merges d7 into the memory at an offset from a2, then tests the memory at an offset from a2, then branches if the last result was zero, then subtracts 1 from d0, then shifts d0 left by 5, then adds d0 to a0, then copies the memory at an offset from a0 to the memory at an offset from a4 (3 times in a row), then jumps to another point in the code.
-- `copy_descriptor_fields_from_table`: Stores zero into offset 150 of the structure in a5, computes an index from d0 by subtracting 1 and shifting left by 5, then reads a long and two words from the indexed table entry into the structures in a3 and a4.
-- `copy_descriptor_fields_with_index`: Clears a long at offset 14 of the structure in a4, then if d1 is nonzero reads a word from a4, ORs d7 into offset 790 of a Custom register base in a2, and checks a hardware register at offset 532.
 - `initialize_descriptor_from_table`: Reads a type byte from d0; if zero branches away, otherwise stores it as a word at offset 0 of the descriptor in a4.
 - `copy_descriptor_with_offset_adjustment`: Stores zero into offset 150 of a5, ORs d7 into the Custom register at offset 790 via a2, then reads a byte from offset 5 of a4 and shifts it left by 7 to compute an offset.
 - `copy_descriptor_entry_via_a0`: Reads a word from the post-indexed pointer in a0 into offset 12 of a4, copies a long and a word from a0 into the structure pointed to by a3, then loads a long into d2 and stores it at offset 6 of a4.
@@ -296,19 +349,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_subq_add_move_lsl_movea_bra`: Short code fragment that subtracts 1 from d1, then adds d1 to d1, then copies the memory at a4 to d0, then subtracts 1 from d0, then shifts d0 left by 5, then copies an indexed entry from a1 to a1, then copies an indexed entry from a1 to the memory at an offset from a4, then jumps to another point in the code.
 - `copy_descriptor_with_parent_lookup`: Loads a table base into a0 and sets up a1 as a pointer array.
 - `frag_tst_bne_clr_bra`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was not zero, then clears the memory at an offset from a4 (2 times in a row), then jumps to another point in the code.
-- `frag_bsr_moveq_move_add_lea_jmp`: Short code fragment that calls another routine, then loads 0 into d0, then copies the memory at an offset from a4 to d0, then adds d0 to d0, then loads the address of a location in the code into a0, then copies an indexed entry from a0 to d0, then jumps to another point in the code.
+- `empty_stub_15`: Empty routine: returns to the caller immediately without doing anything.
+- `clamp_byte_to_constant`: Reads a byte from offset 5 of a structure, clamps its value to 64 if it is larger, and stores the result at offset 13 of the same structure.
+- `frag_move_tst_bne_moveq_rts`: Short code fragment that copies the memory at an offset from a4 to d0, then tests d0, then branches if the last result was not zero, then loads 1 into d0, then copies d0 to the memory at an offset from a2, then returns.
+- `frag_moveq_move_addi_addq_rts`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a4 to d0, then adds 64 to d0, then copies d0 to the memory at an offset from a2, then adds 1 to the memory at an offset from a2 (2 times in a row), then returns.
 - `frag_andi_move_lea_lsl_add_addq_rts`: Short code fragment that masks d0 with 255, then copies d0 to a fixed memory address, then loads the address of a location in the code into a0, then shifts d0 left by 2, then adds a0 to d0, then copies d0 to a fixed memory address, then copies 64 to a fixed memory address, then adds 1 to a fixed memory address (2 times in a row), then returns.
 - `init_flipper_sounds`: Initializes four sound effect entries by loading their parameters from data tables, computing a scaled value via multiplication and bit shift, and storing it at offsets 8 within structures in a5.
+- `empty_stub_16`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_moveq_move_lsr_bclr_lea_jmp`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a4 to d0, then shifts d0 right by 3, then clears bit 0 of d0, then loads the address of a location in the code into a0, then copies an indexed entry from a0 to d0, then jumps to another point in the code.
 - `frag_move_beq_lea_add_bmi_rts`: Short code fragment that copies the memory at an offset from a4 to d0, then branches if the last result was zero, then loads the address of a location in the code into a0, then copies an indexed entry from a0 to d0, then copies the memory at an offset from a4 to d1, then adds d0 to d1, then branches if the last result was negative, then copies d1 to the memory at an offset from a4, then returns.
-- `toggle_byte_via_pointer`: Clears a byte through a pointer and, if a pointer through the pointer is non-null, computes a bounded pointer using a word offset and a limit pointer, stores the chosen pointer back, and toggles the byte at that pointer by adding -1.
 - `update_character_ability_index`: The routine increments a short counter stored in a structure and, when the counter matches an input value, copies a word from a register into two locations derived from two pointers, updates a pointer to a table entry selected by the counter, and propagates fields from that entry into the structure.
 - `update_ability_index_partial`: Increments a short counter in a structure and, if it matches a value derived from a byte at offset 5, copies a word from a register into two locations derived from two pointers.
 - `increment_and_clamp_counters`: Adds 1 to the word at offset 18 of the structure in a4 and, if it is at least the low nibble of the byte at offset 5, clears the words at offsets 12 and 54 of that structure; otherwise it returns.
 - `frag_tst_bne_rts`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was not zero, then returns.
-- `frag_move_lea_beq_cmp_moveq_lsr_bra`: Short code fragment that copies the memory at a2 to d0, then loads the address of a location in the code into a1, then copies an indexed entry from a1 to d0, then branches if the last result was zero, then compares d0 with 2, then branches if the last result was zero, then loads 0 into d0, then copies the memory at an offset from a4 to d0, then shifts d0 right by 4, then jumps to another point in the code.
-- `frag_move_rts_2`: Short code fragment that copies the memory at an offset from a4 to the memory at an offset from a3, then returns.
-- `search_descriptor_table_for_match`: Masks byte 5 of the structure in a4 with 15, doubles it, then uses word 0 of a4 shifted left by 5 to index into a pointer table and load a base address.
-- `frag_subq_move_rts`: Short code fragment that subtracts 2 from a0, then copies an indexed entry from a0 to the memory at an offset from a3, then returns.
 - `frag_bsr_moveq_move_rts`: Short code fragment that calls another routine, then loads 0 into d2, then copies the memory at an offset from a4 to d2, then copies the memory at an offset from a4 to d0, then copies the memory at an offset from a4 to d1, then calls another routine, then copies the memory at an offset from a4 to the memory at an offset from a4, then returns.
 - `frag_cmp_bgt_blt_cmpi_beq_rts`: Short code fragment that compares d1 with d0, then branches if the comparison was greater, then branches if the comparison was less, then compares the memory at a2 with 1, then branches if the last result was zero, then returns.
 - `clamp_value_above_threshold`: Adds d2 to d0 and compares the result with d1; if d0 is greater than d1 it branches away, otherwise it clamps d0 to d1 and stores that value at offsets 14 and 2 of a4.
@@ -317,9 +370,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_rts_3`: Short code fragment that copies the memory at an offset from a4 to the memory at an offset from a4, then returns.
 - `find_largest_below_threshold_entry`: Uses word 0 of a4 shifted left by 5 to index a pointer table, then reads a byte from another table to compute an offset added to that base.
 - `adjust_position_with_clamping`: Reads byte 5 of the structure in a4, extracts the high nibble into d1.
-- `frag_andi_move_sub_bmi_moveq_cmp_bgt_rt`: Short code fragment that masks d0 with 15, then copies the memory at an offset from a4 to d2, then subtracts d0 from d2, then branches if the last result was negative, then loads 64 into d0, then compares d2 with d0, then branches if the comparison was greater, then copies d2 to the memory at an offset from a4 (2 times in a row), then returns.
-- `frag_move_rts_4`: Short code fragment that copies d0 to the memory at an offset from a4 (2 times in a row), then returns.
-- `frag_clr_rts_2`: Short code fragment that clears the memory at an offset from a4 (2 times in a row), then returns.
 - `add_byte_step_capped_at_ceiling`: Adds the unsigned byte at offset 5 of the structure in a4 to the 16-bit field at offset 2, limits that field to 907 if it exceeds it, and copies the field to offset 6 of the structure in a3.
 - `subtract_clamp_and_copy_word`: Subtracts the byte at offset 5 of the structure in a4 from the word at offset 2 of that structure, raises the result to 108 if it is below that value, and copies it to offset 6 of the structure in a3.
 - `frag_bsr_moveq_move_bra`: Short code fragment that calls another routine, then loads 0 into d0, then loads 0 into d1, then copies the memory at an offset from a4 to d0, then copies the memory at an offset from a4 to d1, then jumps to another point in the code.
@@ -371,8 +421,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_moveq_rts_3`: Small routine of 2 instructions that loads 255 into d0, then returns.
 - `return_constant`: Returns the constant an address in d0 to the caller without any other effect.
 - `initialize_lowlevel_context`: Initializes a low-level context structure by storing the library base and parameters, registering an exception handler via utility.library, allocating a graphics window through graphics.library with embedded custom chip register values, opening potgo.resource for input device access, and setting up timer structures and default field values including sentinel bytes and callback pointers.
-- `open_cia_timer_keyboard_devices`: Opens ciaa.resource, keyboard.device, and timer.device via the library's resource and device opening routines, storing the resulting handles at offsets 64, 68, and 72 of the structure in a5.
-- `frag_move_movea_jsr_lea_moveq_movem_rts`: Short code fragment that copies the memory at an offset from a5 to the memory at an offset from a7, then copies a7 to a1, then calls another routine, then loads the address of the memory at an offset from a7 into a7, then copies the memory at an offset from a5 to a1, then calls another routine, then loads 0 into d0, then restores saved registers from the stack, then returns.
 - `frag_addq_move_rts_2`: Short code fragment that adds 1 to the memory at an offset from a6, then copies a6 to d0, then returns.
 - `frag_subq_moveq_rts`: Short code fragment that subtracts 1 from the memory at an offset from a6, then loads 0 into d0, then returns.
 - `initialize_lowlevel_resources`: When the 16-bit field at offset 32 of the structure in a6 is zero, opens ciaa.resource and graphics.library by name, sets mode 3 on a handle at offset 286 via graphics.library, calls a function at offset 72 with argument 3, frees a previously allocated buffer at offset 56, then attempts to allocate a 40-byte block; if allocation succeeds the old buffer is freed and replaced.
@@ -381,12 +429,30 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_movea_moveq_move_rts`: Short code fragment that copies the memory at an offset from a6 to a0, then loads 0 into d0, then copies the memory at an offset from a0 to d0, then returns.
 - `tiny_addq_moveq_rts`: Small routine of 3 instructions that adds 1 to (a1), then loads 0 into d0, then returns.
 - `decrement_or_increment_counter_byte`: Library code that decrements a byte at offset 35 of the structure in a5; if the result is negative it increments instead, then when the byte reaches zero it reads a value from offset 34 and calls a library function at offset -300 to process it.
+- `frag_addq_bne_movea_move_jsr_rts`: Short code fragment that adds 1 to the memory at an offset from a5, then branches if the last result was not zero, then copies the memory at an offset from a5 to a1, then copies the memory at an offset from a5 to d0, then calls another routine, then copies d0 to the memory at an offset from a5, then returns.
 - `adjust_counter_and_call_handler`: Library code that decrements a byte at offset 36 of the structure in a6; if negative it restores a pointer from offset 34 into offset 38 of a sub-structure, otherwise increments and on zero sets offset 38 to point at offset 48; in both cases it swaps to a secondary library base and calls a function at offset -636.
 - `open_cd_audio_track`: Opens cd.device via a helper routine, then uses library offsets -294, -444, -456, and -450 to create an IOExtIO request structure with command 6, call BeginIO to start it, wait for completion, and then calls offset -570 to free the allocated memory.
 - `open_device_and_allocate_channel`: Opens the cd.device, stores the returned IO request handle into a structure at offset 16 of a global pointer and sets type byte 4 and unit byte 0.
 - `call_library_vector_570`: Library stub: loads a library base from a global variable and calls the library function at offset minus 570 of that base, returning its result to the caller.
+- `allocate_memory_with_retry_loop`: Library code that calls a utility function at offset minus 48 from a library base loaded from offset 56 of a5, passing the stack pointer in a0.
+- `frag_movea_move_sub_bmi_cmp_bgt_rol_jmp`: Short code fragment that copies d0 to a0, then copies the memory at a0 (advancing a0) to d0, then copies the memory at a0 (advancing a0) to d1, then subtracts an address from d0, then branches if the last result was negative, then compares d0 with 5, then branches if the comparison was greater, then rotates d0 left by 1, then copies a location in the code to d0, then jumps to another point in the code.
+- `frag_move_bsr_bne_bra`: Short code fragment that copies an address to d0, then calls decrement_or_increment_counter_byte, then branches if the last result was not zero, then calls frag_jsr_tst_bne_move_cmp_rts, then jumps to another point in the code.
+- `frag_exg_bsr_bra`: Short code fragment that exchanges a5 and a6, then calls adjust_counter_and_call_handler, then exchanges a5 and a6, then jumps to another point in the code.
+- `frag_bsr_tst_beq_move_bra`: Short code fragment that calls open_cd_audio_track, then tests d0, then branches if the last result was zero, then copies an address to d0, then jumps to another point in the code.
+- `frag_move_bsr_bne_bra_2`: Short code fragment that copies an address to d0, then calls frag_jsr_tst_bne_move_cmp_rts, then branches if the last result was not zero, then calls open_input_device_ports, then jumps to another point in the code.
+- `process_input_event_slots`: When the slot index in d1 is less than 2, selects a 64-byte entry from a table at offset 96 of the structure in a5, calls two library dispatch vectors via offsets -564 and -570 from a6 passing the address at offset 14 of the entry as argument, increments a byte counter at offset 12 of the entry, and when that counter wraps to zero calls create_input_event_port storing the result at offset 8.
+- `frag_lea_jsr_bra`: Short code fragment that loads the address of the memory at an offset from a4 into a0, then calls another routine, then jumps to another point in the code.
+- `decrement_element_count_and_call`: If the index in d1 is greater than one, sets d0 to a constant value of an address; otherwise copies d1 into d0 and multiplies d1 by 64 to compute an element offset.
+- `frag_movea_bsr_bra`: Short code fragment that copies the memory at an offset from a7 to a1, then calls dispatch_utility_event_commands, then jumps to another point in the code.
 - `frag_jsr_tst_bne_move_cmp_rts`: Short code fragment that calls another routine, then tests the memory at an offset from a5, then branches if the last result was not zero, then copies d7 to the memory at an offset from a5, then calls another routine, then compares d7 with the memory at an offset from a5, then returns.
 - `dispatch_utility_event_commands`: Calls library offset -48 to get an event, reads command words from the event data, validates them against a range of 0 to 5, then uses a jump table indexed by the command to dispatch to one of several handlers including input port creation, counter management, and device communication routines.
+- `frag_move_sub_bmi_cmp_bgt_rol_jmp`: Short code fragment that copies the memory at a0 (advancing a0) to d1, then subtracts an address from d0, then branches if the last result was negative, then compares d0 with 5, then branches if the comparison was greater, then rotates d0 left by 1, then copies a location in the code to d0, then jumps to another point in the code.
+- `frag_bsr_bra_3`: Short code fragment that calls decrement_or_increment_counter_byte, then calls dispatch_utility_event_commands, then jumps to another point in the code.
+- `frag_bsr_exg_bra`: Short code fragment that calls adjust_counter_and_call_handler, then exchanges a5 and a6, then calls dispatch_utility_event_commands, then exchanges a5 and a6, then jumps to another point in the code.
+- `frag_cmp_bpl_eori_bsr_bra`: Short code fragment that compares d1 with 1, then branches if the last result was not negative, then exclusive-ors 1 into d1, then calls dispatch_utility_event_commands, then jumps to another point in the code.
+- `frag_bsr_bra_4`: Short code fragment that calls dispatch_utility_event_commands, then calls open_input_device_ports, then jumps to another point in the code.
+- `frag_move_mulu_lea_addq_bne_bsr_bra`: Short code fragment that copies d1 to d0, then multiplies d1 by 64 (unsigned), then loads the address of an indexed entry from a5 into a4, then adds 1 to the memory at an offset from a4, then branches if the last result was not zero, then calls create_input_event_port, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_mulu_lea_subq_bpl_bsr_bra`: Short code fragment that copies d1 to d0, then multiplies d1 by 64 (unsigned), then loads the address of an indexed entry from a5 into a4, then subtracts 1 from the memory at an offset from a4, then branches if the last result was not negative, then copies the memory at an offset from a4 to d0, then calls dispatch_utility_event_commands, then jumps to another point in the code.
 - `tiny_tst_seq_rts`: Small routine of 3 instructions that tests d1, then sets d1 if the last result was zero, then returns.
 - `frag_movem_movea_jsr_tst_beq_moveq_rts`: Short code fragment that saves registers on the stack, then copies a6 to a5, then copies the memory at an offset from a6 to a6, then calls another routine, then tests the memory at an offset from a5, then branches if the last result was zero, then calls another routine, then restores saved registers from the stack, then loads 0 into d0, then returns.
 - `open_cia_resources_check`: Restores registers from the stack, stores two pointers into a structure at offset 224 of a5, sets byte fields to zero and 2, then calls two library functions.
@@ -394,6 +460,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_chip_register_bit_field`: Library code that computes an address in chip RAM at base a fixed address plus an offset derived from rotating 15 left by 8 bits, ANDs it with a mask value, calls a library function at offset -24 to write the result, then restores the library base and calls another function at offset -126 before returning.
 - `frag_tst_bne_moveq_rol_move_movea_bra`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was not zero, then loads 14 into d1, then rotates d1 left by 8, then copies 206 to d0, then copies an address to a1, then jumps to another point in the code.
 - `clear_hardware_register_bits`: Clears specific bits in two hardware registers at fixed addresses using byte masks, then computes a value from a global variable by multiplying and dividing it, stores the resulting byte into two locations 256 bytes apart, and conditionally sets additional bits in one of the hardware registers.
+- `frag_movem_tst_bne_moveq_rol_movea_move`: Short code fragment that saves registers on the stack, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 14 into d2, then rotates d2 left by 8, then copies 1024 to a1, then copies 65734 to d3, then copies an address to a0, then jumps to another point in the code.
+- `update_timer_value`: As library code, it computes a 16-bit value from d0 scaled by a global at offset 44 of a6, clamps zero to one, writes the low and high bytes to two timer locations starting at offset 600, and modifies bits in a hardware register.
 - `frag_move_beq_movea_jsr_movem_clr_rts`: Short code fragment that copies a6 to the stack, then copies a1 to the stack, then branches if the last result was zero, then copies the memory at an offset from a1 to d0, then copies the memory at an offset from a1 to a6, then calls another routine, then restores saved registers from the stack, then clears the memory at an offset from a1, then copies the top of the stack to a6, then returns.
 - `function_epilogue_3`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `return_tristate_check_result`: Library code that calls two library functions and returns zero, one or minus one, depending on whether the first and second checks succeed.
@@ -401,6 +469,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_moveq_bra`: Short code fragment that loads 255 into d0, then jumps to another point in the code.
 - `compute_scaled_bcd_pair`: Calls the AmigaOS utility function at offset -60 of the executor base to obtain a tick count, then computes the absolute difference between two 32-bit values from the argument structure.
 - `open_input_device_ports`: Decrements a counter at offset 37 of the structure in a5, opens gameport.device or input.device via library calls, creates IOExtIO request structures on the stack, sends commands to the device, and sets state bytes at offsets 14 and 15 of the structure pointed to by offset 84.
+- `handle_device_event`: As library code, increments a byte at offset 37 of a structure in a5; if it wraps to zero, opens the input device via a library call at offset -294, stores the returned handle into a sub-structure at offset 84 with type byte 4 and state byte 0, creates an input event request via calls at offsets -444, -456, and -450, then sets the state byte to 2.
 - `dispatch_library_vector_entry`: Library code that adjusts the stack pointer by 160 bytes, tests bit 0 of d0 against a hardware register, then computes an address from a table indexed by d1 relative to a6, loads a function pointer at offset 60 of the resulting structure, and jumps to it if nonzero.
 - `poll_joystick_and_potentiometer`: Reads joystick data from JOY0DAT or JOY1DAT depending on the selector in d0, opens gameport.device to obtain a device handle, and stores it at offset 76 of the structure in a5.
 - `frag_or_move_bra`: Short code fragment that merges an address into d7, then copies d7 to the memory at a2, then jumps to another point in the code.
@@ -425,6 +494,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_cmp_bne_moveq_move_movea_jsr_bra`: Short code fragment that compares d0 with 1, then branches if the last result was not zero, then loads 0 into d0, then copies 61440 to d0, then copies a6 to the stack, then copies the memory at an offset from a6 to a6, then calls another routine, then copies the top of the stack to a6, then calls another routine, then jumps to another point in the code.
 - `resolve_table_entry_pointer`: Tests the sign of d2; if positive it extracts bits 4 through 7 from a word at (a3), combines them with a scaled stack argument to form an index into a local jump table, reads a word offset from that table, and stores the resolved address at offset 60 of the structure in a3.
 - `frag_moveq_move_addq_movem_rts`: Short code fragment that loads 0 into d0, then copies d0 to the memory at an offset from a3, then adds 4 to a7, then loads 1 into d0, then restores saved registers from the stack, then returns.
+- `pulse_cia_bit_for_joystick_poll`: Sets a guard bit in the library state byte at offset 109; if already set, returns immediately.
+- `process_bitmask_loop`: As library code, runs a loop over bits indexed by d0, reading words from a0 and setting or clearing bits at position d4 in a byte pointed to by a4 based on whether each bit of the mask in d1 is set; accumulates matching indices into d3, calls a delay function via offset -18 of a6, then performs bitwise transformations on d3 and a word from offset 12 of a3 to build a return value with bit 28 set.
 - `configure_chipset_dma_blitter`: Tests bit 1 of a flags word at offset 308 in the library structure and branches to an alternate path if already set, otherwise sets bits 1 and 2 of that same flags word.
 - `read_custom_chip_registers`: Loops over a bitmask reading bits from a word at a0, calls library offset -18 with value 768, then reads a word from offset 10 of the structure in a3 and performs bit manipulation combining shift, XOR, and mask operations to produce a result in d0.
 - `initialize_chip_and_blitter`: Sets bit 1 of a flags word at offset 108 in a structure pointed to by a2, branching away if already set; otherwise sets bit 2 of the same flags word, then programs the blitter by writing seven into a control register and clearing it.
@@ -445,6 +516,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_asl_or_bsr_bra`: Short code fragment that copies the memory at an offset from a5 to the memory at an offset from a5, then copies the memory at an offset from a5 to d0, then shifts d0 left by 8, then merges d1 into d0, then calls another routine, then jumps to another point in the code.
 - `post_input_event_message`: Library code that builds an input event record from the code in register D0, setting flag bits when D0 matches a stored value or equals 120, and sends it through library calls.
 - `create_input_event_port`: Allocates 1208 bytes of memory, opens input.device with a name from a global string table, and checks for a compatible handler by calling into the device at offset minus 30 and masking the result.
+- `initialize_sub_structure_arrays`: Computes two scaled values by multiplying fields from a hardware data block at offsets 4768-4780 of a pointer at offset 108, dividing by a divisor that depends on a version check at offset 44 of a5, and storing the results as words at offsets 44 and 40.
+- `copy_and_iterate_structures`: Copies 48 bytes from a source buffer to a destination structure, updates a pointer at offset 40 of the destination with a value from a third structure, and then enters a loop that calls a function and copies 48 bytes of data for each iteration of a counter.
 - `iterate_structure_elements`: If the input pointer is non-zero, it retrieves a secondary structure pointer, updates two bytes at offsets 68 and 69 of the primary structure, and executes a loop sixteen times calling two functions from the secondary structure before calling two final functions.
 
 ### nonvolatile.library
@@ -452,8 +525,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_moveq_rts_4`: Small routine of 2 instructions that loads 255 into d0, then returns.
 - `initialize_library_structure`: Saves the structure pointer from d0 into a5, stores the input pointer from a0 at offset 36 and the library base from a6 at offset 40 of that structure, then sets a 16-bit field at offset 22 to 31.
 - `open_dos_and_utility_libraries`: If a 16-bit flag at offset 32 of the structure in a5 is zero, opens dos.library (tag list with tag 37) and stores the resulting base pointer at offset 48, then opens utility.library (empty tag list) and stores its base pointer at offset 52; if either open fails it branches to an error path.
-- `open_dos_and_allocate_memory`: Checks a global variable at offset 44 of the structure in a5; if zero, it opens dos.library via the library base in a6 using a name string from a PC-relative table.
-- `frag_tst_bne_bsr_addq_bclr_move_movem_r`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was not zero, then calls another routine, then adds 1 to the memory at an offset from a5, then clears bit 3 of the memory at an offset from a5, then copies a5 to d0, then restores saved registers from the stack, then returns.
 - `decrement_open_count_and_cleanup`: Decrements a word counter at offset 32 of the structure in a6 by one; when it reaches zero, it calls two other routines for cleanup, clears bit 3 of the byte at offset 14, and if that bit was previously set and the counter is still zero, calls a third routine.
 - `frag_tst_beq_bset_moveq_rts`: Short code fragment that tests the memory at an offset from a6, then branches if the last result was zero, then sets bit 3 of the memory at an offset from a6, then loads 0 into d0, then returns.
 - `process_structure_with_library_calls`: Saves registers on the stack, copies a6 to a5, then loads the library base from offset 40 of the structure and saves the pointer at offset 36 into d2.
@@ -472,7 +543,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `validate_and_process_two_paths`: Saves registers d2 and a3-a6, copies path pointers from a0 and a1 into a3 and a4, masks d0 to 16 bits and multiplies it by 10, then pushes the sign-extended d1.
 - `validate_and_copy_path_segments`: Checks two null-terminated path strings pointed to by a3 and a4, scanning each for forward slash or colon characters and counting segments up to a maximum of 31; if either path is invalid it exits.
 - `allocate_and_copy_with_locking`: Saves registers and checks whether either a0 or a1 is null, returning zero if so.
-- `frag_suba_move_movem_addq_rts`: Short code fragment that subtracts a2 from a2, then copies a2 to d0, then restores saved registers from the stack, then adds 4 to a7, then returns.
 - `free_structure_data`: If a pointer in a0 is not zero, retrieves a pointer from offset -4 of that structure and calls a routine using the library base in a6 to free it.
 - `allocate_and_combine_two_results`: Saves registers and checks whether a0 or a1 is null, returning zero if so.
 - `frag_moveq_move_movem_addq_rts`: Short code fragment that loads 0 into d6, then copies d6 to d0, then restores saved registers from the stack, then adds 8 to a7, then returns.
@@ -492,8 +562,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_moveq_bra_2`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
 - `frag_moveq_move_movea_movem_rts`: Short code fragment that loads 0 into d0, then copies d0 to d3, then copies the top of the stack to a0, then copies d3 to the memory at a0 (advancing a0), then copies d0 to the memory at a0 (advancing a0), then restores saved registers from the stack, then returns.
 - `read_nv_variable_entry`: Opens the nonvolatile storage location specified at offset 110 of the library structure, then opens the expansion device if one is present at offset 52.
-- `reverse_copy_and_allocate_buffer`: Copies bytes from a source buffer into a stack region in reverse order using a byte loop, then allocates a buffer of 1005 bytes and copies its contents back.
-- `close_and_finalize_structure`: Pops a return address from the stack into a1, loads the library base from offset 40 of the structure in a5, and calls a library function via that base.
 - `frag_move_beq_moveq_movea_jsr_rts`: Short code fragment that copies the memory at an offset from a5 to d1, then branches if the last result was zero, then copies a6 to the stack, then loads 0 into d0, then copies d0 to the memory at an offset from a5, then copies the memory at an offset from a5 to a6, then calls another routine, then copies the top of the stack to a6, then returns.
 - `sum_directory_entry_name_lengths_2`: Allocates a 256-byte buffer on the stack, then loops through directory entries returned by two library functions.
 - `sum_directory_entry_name_lengths`: Allocates a 256-byte buffer on the stack, then loops through directory entries returned by two library functions.
@@ -504,9 +572,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_lea_tst_beq_move_jsr_movem_rts`: Short code fragment that loads the address of the memory at an offset from a7 into a7, then tests d3, then branches if the last result was zero, then copies d4 to d1, then calls another routine, then restores saved registers from the stack, then returns.
 - `update_file_attributes_and_unlock`: Saves registers and loads the library base from offset 44 of the structure in a5.
 - `frag_move_moveq_beq_tst_bne_bra`: Short code fragment that copies d7 to the stack, then loads 0 into d7, then copies the memory at an offset from a6 to d1, then branches if the last result was zero, then tests the memory at a0, then branches if the last result was not zero, then tests the memory at a1, then branches if the last result was not zero, then jumps to another point in the code.
-- `read_file_into_buffer`: Opens a file by examining two path arguments, locks it, allocates a buffer sized from the file length stored at offset 124 of the lock packet, reads the file contents in a loop using Examine and Read calls, then unlocks and closes the file, returning the buffer pointer.
-- `frag_move_jsr_movea_moveq_bra`: Short code fragment that copies d5 to d1, then calls another routine, then copies d7 to a1, then copies the memory just below a1 (moving a1 down) to d0, then copies the memory at an offset from a5 to a6, then calls another routine, then copies the memory at an offset from a5 to a6, then loads 0 into d7, then jumps to another point in the code.
-- `frag_move_jsr_movem_rts`: Short code fragment that copies d5 to d1, then calls another routine, then copies d6 to d1, then calls another routine, then copies a3 to d1, then calls another routine, then restores saved registers from the stack, then copies d7 to d0, then copies the top of the stack to d7, then returns.
 - `initialize_nonvolatile_device_entry`: Pushes d7 and saves registers d1-d6 and a0-a6 on the stack, sets d7 to 3 as a default return code, copies d0 into d3, sets d4 to 31, loads a sub-library pointer from offset 44 of a5 into a6, and tests the value at offset 60.
 - `open_and_read_disk_volume`: Clears a4 as a flag, calls library vector -126, then calls vector -84 with d2 set to -2 to open a volume; if the result is nonzero it branches out.
 - `process_disk_event_dispatch`: Calls library vector -126 with d0, then calls vector -30 using values from the stack frame; if the result is zero it exits.
@@ -517,3 +582,701 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_library_sequence`: Reads a base pointer from offset 44 of the structure in a5, calls the library routine at offset -126, then branches to a second block when the result is zero that calls the routines at offsets -84, -126, -72, -90, -126, -72, and -126 in sequence, returning the final result in d0.
 - `modify_file_protection_bits`: Checks a flag at offset 60 of the structure in a5, then examines two file paths using CurrentDir and Examine calls, locks the second file, reads its protection word from offset 116 of the lock packet, shifts it right by one bit combined with a shifted value from the examine data, writes the result back via SetProtection, and finally unlocks both files.
 - `frag_lea_moveq_jsr_movea_rts`: Short code fragment that loads the address of a location in the code into a1, then loads 0 into d0, then calls another routine, then copies d0 to a1, then calls another routine, then loads 0 into d0, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `tiny_rte`: Small routine of 1 instruction that returns from the exception.
+- `frag_ori_moveq_rts`: Short code fragment that merges 0 into d1, then loads 64 into d6, then merges 44 into d0, then merges 46 into d0, then merges 64 into d0, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_4`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_5`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_6`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_7`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_8`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_9`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_10`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_11`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_12`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_13`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_14`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_15`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_16`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_17`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_18`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_19`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_20`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_21`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_22`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_23`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_24`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_3`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_4`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_5`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_6`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_7`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_8`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_9`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_10`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_11`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_12`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_13`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_14`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_15`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_16`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_17`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_18`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_19`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_20`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_21`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_22`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_23`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_24`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_25`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_26`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_27`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_28`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_29`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_30`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_31`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_32`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_33`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_34`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_35`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_36`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_37`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_38`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_39`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_40`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_41`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_42`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_43`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_44`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_45`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_46`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_25`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_26`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_27`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_28`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_29`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_30`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_31`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_32`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_33`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_34`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_35`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_36`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_37`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_38`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_39`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_40`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_41`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_42`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_43`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_44`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_45`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_46`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_47`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_48`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_49`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_50`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_51`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_52`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_53`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_54`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_55`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_56`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_57`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_58`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_59`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_60`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_61`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_62`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_63`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_64`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_65`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_66`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_67`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_68`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_47`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_69`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_70`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_71`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_72`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_73`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_74`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_75`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_76`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_77`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_78`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_79`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_80`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_48`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_49`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_50`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_81`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_82`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_83`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_51`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_84`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `undecodable_bytes_52`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_85`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_86`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_87`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_88`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_89`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_90`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_91`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_92`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_93`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_94`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_95`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_96`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_97`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_98`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_99`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_100`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_101`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_102`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_103`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_104`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_105`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_106`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_107`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_108`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_109`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_110`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_111`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_112`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_113`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_114`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_115`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_116`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_117`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_118`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_119`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_120`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_121`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_122`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_123`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_124`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_125`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_126`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_127`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_128`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_129`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_130`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_131`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_132`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_133`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_134`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_135`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_136`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_137`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_138`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_139`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_140`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_141`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_142`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_143`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_144`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_145`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_146`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry_147`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_148`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_149`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_150`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_151`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_152`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_153`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_154`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_155`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_156`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_157`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_158`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_159`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_160`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_161`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_162`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_163`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_164`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_165`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_166`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_167`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_168`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_169`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_170`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_171`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_172`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_173`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_174`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_175`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_176`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_177`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_178`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_179`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_180`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_181`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_182`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_183`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_184`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_185`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_186`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_187`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_188`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_189`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_190`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_191`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_192`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_193`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_194`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_195`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_196`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_197`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_198`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_199`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_200`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_201`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_202`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_203`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_204`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_205`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_206`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_207`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_208`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_209`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_210`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_211`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_212`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_213`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_214`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_215`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_216`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_217`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_218`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_219`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_220`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_221`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_222`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_223`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_224`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_225`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_226`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_227`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_228`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_229`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_230`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_231`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_232`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_233`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_234`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_235`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_236`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_237`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_238`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_239`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_240`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_241`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_242`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_243`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_244`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_245`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_246`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_247`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_248`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_249`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_250`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_251`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_252`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_253`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_254`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_255`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_256`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_257`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_258`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_259`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_260`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_261`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_262`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_263`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_264`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_265`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_266`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_267`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_268`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_269`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_270`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_271`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_272`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_273`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_274`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_275`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_276`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_277`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_278`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_279`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_280`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_281`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_282`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_283`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_284`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_285`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_286`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_287`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_288`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_289`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_290`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_291`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_292`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_293`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_294`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_295`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_296`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_297`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_298`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_299`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_300`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_301`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_302`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_303`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_304`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_305`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_306`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_307`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_308`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_309`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_310`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_311`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_312`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_313`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_314`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_315`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_316`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_317`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_318`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_319`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry_320`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_321`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_322`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_323`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_324`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_325`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_326`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_327`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_328`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_329`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_330`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_331`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_332`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_333`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_334`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_335`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_336`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_337`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_338`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_339`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_340`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_341`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_342`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_343`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_344`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_345`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_346`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_347`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_348`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_349`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_350`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_351`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_352`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_353`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_354`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_355`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_356`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_357`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_358`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_359`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_360`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_361`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_362`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_363`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_364`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_365`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_366`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_367`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_368`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_369`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_370`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_371`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_372`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_373`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_374`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_375`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_376`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_377`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_378`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_379`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_380`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_381`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_382`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_383`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_384`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_385`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_386`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_387`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_388`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_389`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_390`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_391`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_392`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_393`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_394`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_395`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_396`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_397`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_398`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_399`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_400`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_401`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_402`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_403`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_404`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_405`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_406`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_407`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_408`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_409`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_410`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_411`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_412`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_413`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_414`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_415`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_416`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_417`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_418`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_419`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_420`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_421`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_422`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_423`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_424`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_425`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_426`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_427`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_428`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_429`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_430`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_431`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_432`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_433`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_434`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_435`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_436`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_437`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_438`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_439`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_440`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_441`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_442`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_443`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_444`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_445`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_446`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_447`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_448`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_449`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_450`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_451`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_452`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_453`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_454`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_455`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_456`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_457`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_458`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_459`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_460`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_461`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_462`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_463`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_464`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_465`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_466`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_467`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_468`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_469`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_470`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_471`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_472`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_473`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_474`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_475`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_476`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_477`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_478`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_479`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_480`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_481`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_482`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_483`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_484`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_485`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_486`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_487`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_488`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_489`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_490`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_491`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_492`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_493`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_494`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_495`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_496`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_497`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_498`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_499`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_500`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_501`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_502`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_503`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_504`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_505`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_506`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_507`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_508`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_509`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_510`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_511`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_512`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_513`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_514`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_515`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_516`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_517`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_518`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_519`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_520`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_521`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_522`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_523`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_524`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_525`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_526`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_527`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_528`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_529`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_530`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_531`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_532`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_533`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_534`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_535`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_536`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_537`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_538`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_539`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_540`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_541`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_542`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_543`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_544`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_545`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_546`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_547`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_548`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_549`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_550`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_551`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_552`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_553`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_554`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_555`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_556`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_557`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_558`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_559`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_560`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_561`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_562`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_563`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry_564`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_565`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_566`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_567`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_568`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry_569`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_and_jmp`: Short code fragment that masks the memory at a2 with d4, then jumps to another point in the code.
+- `jump_vector_entry_570`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_571`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_572`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_573`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_574`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_575`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_576`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_577`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_578`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_579`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_580`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_581`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_582`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_583`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_584`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_585`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_586`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_587`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_588`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_589`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_590`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_17`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_2`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_3`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_4`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_18`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_5`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_6`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_7`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_8`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_9`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_19`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_10`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_11`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_12`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_13`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_14`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_20`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_15`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_16`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_17`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_18`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_21`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_19`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_20`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_21`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_22`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_23`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `frag_move_rte`: Short code fragment that copies 32767 to a fixed memory address, then returns from the exception.

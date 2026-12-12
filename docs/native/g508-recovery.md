@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1817092 top-level bytes in 18 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 19 of 19 units identical (bytes and relocations), 35 raw-word lines |
-| Functions named and described | pass, 118 of 118 named (0 author symbols), 118 of 118 described (14 by rule, 20 by the local model) |
+| Functions named and described | pass, 122 of 122 named (0 author symbols), 122 of 122 described (16 by rule, 21 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1120 of 1120 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 7168 bytes, 8 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3614 of 3614 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 7168 bytes, 12 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 3668 of 3668 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 4704 |
-| code | 13234 |
-| data | 1782669 |
+| code | 13384 |
+| data | 1782519 |
 | padding | 101 |
 | unused | 16384 |
 
@@ -44,7 +44,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 135 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
-| Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf bytes 1536-8704 (code never loaded by a reference run) | 1 | 984 | 8 |
+| Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf bytes 1536-8704 (code never loaded by a reference run) | 1 | 1038 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
 
 ## Cases handled
@@ -290,8 +290,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Heroes of the Lance v1.0 (1988)(SSI)(Disk 1 of 2).adf bytes 1536-8704 (code never loaded by a reference run)
 
+- `blit_masked_word_planes`: Reads a row count, column count, and four 16-bit mask words from the parameter block pointed to by a1, then for each row writes those four words into chip memory at a0 using AND-then-OR masking against existing data, with successive words spaced 8000 bytes apart.
+- `frag_btst_bne_bsr_rts`: Short code fragment that tests bit 0 of d2, then branches if the last result was not zero, then calls blit_bitmask_to_planar_bitmaps, then returns.
 - `blit_bitmask_to_planar_bitmaps`: Reads row-count and column-count parameters from a descriptor table pointed to by a1, then for each row writes four bytes of source data into four separate planar bitmaps spaced 8000 bytes apart using AND-mask/OR-blit operations with a transparency mask derived from the source pixel values.
 - `issue_disk_io_command`: Saves registers d0-d1 and a0-a1 on the stack, loads an IORequest pointer from a global variable into a1, sets its command field at offset 28 to four, then calls the exec DoIO entry point through the exec base in a6.
+- `frag_movem_move_cmpm_bne_tst_beq_dbra_b`: Short code fragment that saves registers on the stack, then copies 65535 to d0, then copies 11 to d2, then compares the memory at a1 (advancing a1) with the memory at a0 (advancing a0), then branches if the last result was not zero, then tests the memory at a0, then branches if the last result was zero, then loops back while counting down d2, then jumps to another point in the code.
+- `frag_move_or_movem_rts`: Short code fragment that copies the memory at a0 to d0, then merges the memory at a1 into d0, then restores saved registers from the stack, then returns.
 - `tiny_move_rts`: Small routine of 2 instructions that copies a0 to d0, then returns.
 - `decompress_and_apply_bitmask_data`: Reads a structured data block from a global pointer, parses offset fields at positions 2, 6, and 14 to locate sub-blocks, then processes compressed segments by reading control bytes that specify either skip offsets or bitmask operations.
 - `frag_addq_movea_jmp`: Short code fragment that adds 8 to a0, then copies 4574 to a6, then copies an indexed entry from a6 to a6, then jumps to the address in a6.

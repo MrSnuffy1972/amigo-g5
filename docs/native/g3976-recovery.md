@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (905248 top-level bytes in 20 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 24 raw-word lines |
-| Functions named and described | pass, 163 of 163 named (0 author symbols), 163 of 163 described (50 by rule, 104 by the local model) |
+| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 25 raw-word lines |
+| Functions named and described | pass, 167 of 167 named (0 author symbols), 167 of 167 described (51 by rule, 107 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2117 of 2117 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3251 of 3257 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3310 of 3316 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 165062 |
-| code | 12584 |
-| data | 94912 |
+| asset | 164633 |
+| code | 12820 |
+| data | 95105 |
 | padding | 3954 |
 | unused | 628736 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Hyper Viper (1996)(L. Carminati)[h ALE].adf:type | 6 | 230 | 17 |
 | Hyper Viper (1996)(L. Carminati)[h ALE].adf:HyperViper | 12 | 2593 | 109 |
 | Hyper Viper (1996)(L. Carminati)[h ALE].adf:bootblock | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 407 | 35 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 466 | 39 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 
 ## Cases handled
@@ -218,13 +218,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `start_audio_channel_three_playback`: Writes 8 to DMACON to stop DMA, sets AUD3LCH from a6, AUD3LEN from d7, and AUD3PER from d6.
 - `stop_active_audio_channels`: Checks four bits (0, 1, 2, and 3) of a global variable; for each set bit it writes the corresponding DMA enable value to DMACON, tests a matching bit in a byte at an absolute address, and if that bit is clear sets the channel's AUDxLEN register to 1 to stop playback.
 - `mute_all_audio_channels_2`: The routine sets the volume registers for all four audio channels to zero, effectively silencing the sound hardware.
+- `frag_btst_bne_moveq_move_bset_lea_rts_2`: Short code fragment that tests bit 7 of a location in the code, then branches if the last result was not zero, then loads 0 into d0, then copies a location in the code to d0, then sets bit 7 of a fixed memory address, then loads the address of a location in the code into a0, then copies an indexed entry from a0 to d0, then returns.
+- `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
 - `parse_decimal_digit_string`: Loops over the count in d7, reading ASCII digit bytes from the buffer pointed to by a6 and subtracting 48 to convert each to a numeric value; if a byte is not a valid digit (greater than 9 after subtraction) it exits early.
 - `read_joystick_and_fire_buttons`: Reads the JOY1DAT register to extract joystick direction bits (right, left, up, down) and sets corresponding bits in a global variable at offsets 7, 6, 5, and 4.
 - `frag_andi_move_movem_rts`: Short code fragment that masks d2 with 246, then copies d2 to a fixed memory address, then restores saved registers from the stack, then returns.
 - `frag_btst_beq_bsr_bne_rts_2`: Short code fragment that tests bit 7 of a fixed memory address, then branches if the last result was zero, then calls another routine, then tests bit 7 of a fixed memory address, then branches if the last result was not zero, then returns.
 - `read_mouse_delta_and_buttons`: Reads the JOY0DAT register twice (at offsets 11 and 10 of Custom), computing the difference between the current reading and a stored previous value to produce mouse movement deltas, storing both the new readings and the deltas into global variables.
 - `initialize_display_and_interrupts`: Disables DMA by writing to DMACON, then clears all eight sprite position registers (SPRPOS) in a loop of 8 iterations.
-- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `handle_ciaa_joystick_autofire_interrupt`: Checks CIAA interrupt control register for bits 7 and 3, verifies the custom chip interrupt enable and request match on bit 3, then reads the CIAA serial data port, rotates it right by one after complementing, and stores the result into a global variable.
+- `seed_pseudo_random_number_table`: Stores a pointer to a global variable into another global address, reads two bytes from the CIAA time-of-day low and mid registers into a 16-bit seed value, then loops seven times rotating that value left by one bit each iteration and storing successive words into consecutive memory locations starting after the initial pair.
+- `advance_pseudo_random_number_generator`: Loads a pointer from a global variable, reads the 16-bit word it points to, and if the pointer equals the base of the table resets it to the start.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

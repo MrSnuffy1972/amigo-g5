@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (903024 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 42 of 42 named (0 author symbols), 42 of 42 described (33 by rule, 9 by the local model) |
+| Functions named and described | pass, 43 of 43 named (0 author symbols), 43 of 43 described (33 by rule, 10 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 336 of 336 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 629 of 629 instructions identical in start and length, 0 mismatches |
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Paperboy (1989)(Elite)[cr Band][t +2 Band].adf:bootblock | 1 | 8 | 1 |
 | logged disk load from Paperboy (1989)(Elite)[cr Band][t +2 Band].adf boot-block load | 1 | 99 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 522 | 39 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 522 | 40 |
 
 ## Cases handled
 
@@ -98,3 +98,4 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_input_command`: Reads commands from a buffer and updates global variables based on command types, including handling conditional logic and updating status flags.
 - `frag_st_clr_move_bra`: Short code fragment that sets the memory at an offset from a5 to all ones, then clears d1, then copies the memory at a0 (advancing a0) to d1, then copies d1 to the memory at an offset from a5, then copies a0 to the memory at an offset from a5, then jumps to another point in the code.
 - `process_input_buffer`: Reads commands from a buffer and updates global variables based on command types, including handling conditional logic and updating status flags.
+- `wait_fire_button_then_decompress`: Sets the background color from d6, waits for fire button 1 on port 1 to be released then pressed with a fixed delay loop between each wait, then decompresses RLE-encoded data into chip memory at address a fixed address using a bitstream that encodes literal bytes and run-length repeats.

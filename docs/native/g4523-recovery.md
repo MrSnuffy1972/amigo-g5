@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (916256 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 10 raw-word lines |
-| Functions named and described | pass, 190 of 190 named (0 author symbols), 190 of 190 described (72 by rule, 118 by the local model) |
+| Functions named and described | pass, 197 of 197 named (0 author symbols), 197 of 197 described (78 by rule, 119 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2893 of 2893 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 2048 bytes, 5 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4209 of 4209 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 2048 bytes, 12 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 4239 of 4239 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 28451 |
-| code | 27884 |
-| data | 637201 |
+| code | 28006 |
+| data | 637079 |
 | unused | 222720 |
 
 ## Code units
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Night Hunter (1990)(UBI Soft)[cr Angels][t +5 Angels].adf boot-block load | 1 | 97 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4034 | 182 |
 | Night Hunter (1990)(UBI Soft)[cr Angels][t +5 Angels].adf bytes 181760-182272 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Night Hunter (1990)(UBI Soft)[cr Angels][t +5 Angels].adf bytes 189440-190976 (code never loaded by a reference run) | 1 | 71 | 5 |
+| Night Hunter (1990)(UBI Soft)[cr Angels][t +5 Angels].adf bytes 189440-190976 (code never loaded by a reference run) | 1 | 101 | 12 |
 
 ## Cases handled
 
@@ -283,5 +283,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_game_counter_and_reset`: Updates a global game counter and resets specific memory locations when a condition is met, then increments another counter and updates a byte counter.
 - `process_game_state`: Tests bit flags in a structure, compares values against constants, and executes different code paths based on comparison results while updating memory locations.
 - `process_game_state_2`: Loads a value from memory, uses it as an index to access tables, then calls another routine based on the loaded address.
+- `frag_move_rts`: Short code fragment that copies 76 to the memory at a0, then copies an address to the memory at an offset from a0, then returns.
+- `frag_move_clr_rts`: Short code fragment that copies 4 to the memory at a0, then clears the memory at an offset from a0, then copies an address to the memory at an offset from a0, then returns.
+- `frag_cmpi_beq_addq_rts_4`: Short code fragment that compares the memory at an offset from a0 with 47, then branches if the last result was zero, then adds 1 to the memory at an offset from a0, then returns.
+- `frag_bclr_rts`: Short code fragment that clears bit 1 of the memory at an offset from a0, then returns.
+- `increment_counter_adjust_offset`: Increments a 16-bit counter at offset 32 of the structure pointed to by a0, then adjusts a 16-bit value at offset 4 of the same structure by either 6 or negative 6 depending on whether bit 3 of a byte in a global table is set.
 - `frag_move_bclr_clr_rts_2`: Short code fragment that copies 28 to the memory at an offset from a0, then clears bit 7 of a fixed memory address, then clears the memory at an offset from a0, then copies an address to the memory at an offset from a0, then clears bit 3 of the memory at an offset from a0, then returns.
+- `frag_lea_move_clr_rts_2`: Short code fragment that loads the address of a fixed memory address into a1, then copies 36 to the memory at a1, then clears the memory at an offset from a1, then copies an address to the memory at an offset from a1, then clears the memory at an offset from a0, then returns.
+- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_move_bclr_bset_rts_2`: Short code fragment that copies 24 to the memory at a0, then copies 39 to the memory at an offset from a0, then copies an address to the memory at an offset from a0, then clears bit 0 of the memory at an offset from a0, then sets bit 7 of a fixed memory address, then returns.

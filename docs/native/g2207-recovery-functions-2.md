@@ -5,6 +5,11 @@
 ### It Came from the Desert (1989)(MirrorSoft)(Disk 1 of 3)[h ESI][a2].adf:dshell
 (continued)
 
+- `initialize_and_check_pointer`: Sets up a stack frame, saves registers, loads three values from the structure in a5, and if the value from offset 16 of the structure in a5 is not zero, branches to another routine; otherwise it returns.
+- `calculate_and_copy_byte`: Calculates differences between signed values from a structure in a2, calls two different routines using a4, performs a signed division, and stores a byte from a table into a location on the stack.
+- `frag_moveq_bra_6`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
+- `evaluate_function_result`: Calls another routine and returns a boolean value based on whether the result matches specific non-zero constants.
+- `process_indexed_table`: Iterates through a table of eight entries, executing a routine with calculated arguments for each non-zero entry and then clearing the entry.
 - `expand_string_commands`: Unpacks a sequence of characters or command-like tokens into a destination buffer.
 - `empty_c_function_6`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `execute_chained_pointers`: calls three different functions sequentially using pointers retrieved from a table offset by a base address.
@@ -28,10 +33,6 @@
 - `copy_string_to_buffer`: Copies bytes from a source pointer to a destination pointer until a zero byte is encountered, including the terminator.
 - `compute_string_length`: Walks forward through a zero-terminated byte string and returns the number of bytes before the terminator.
 - `parse_signed_ascii_integer_3`: Converts a null-terminated string of ASCII characters into a signed integer after skipping whitespace and handling sign characters.
-- `parse_signed_ascii_integer_2`: Converts a null-terminated string of ASCII characters into a signed integer.
-- `parse_signed_ascii_integer`: Parses a null-terminated string of ASCII digits into a signed integer, handling an optional plus sign.
-- `convert_ascii_to_integer`: Parses a null-terminated string of ASCII digits into a signed integer.
-- `restore_registers_and_return`: Moves d4 to d0, restores registers d4, d5, and a2 from the stack, unlinks a5, and returns.
 - `fill_buffer_with_count`: The routine iterates a specified number of times, writing the current loop counter value as a byte to a destination buffer and incrementing the pointer.
 - `convert_to_uppercase`: Checks if an input byte is a lowercase ASCII letter and subtracts a constant to convert it to uppercase if it is.
 - `convert_to_lowercase`: Checks if an input byte is an uppercase ASCII letter and adds a constant to convert it to lowercase if it is.
@@ -228,6 +229,10 @@
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `frag_movem_movea_jsr_moveq_rts`: Short code fragment that saves registers on the stack, then copies a1 to a2, then copies an address to a0, then copies the memory at an offset from a2 to a1, then copies the memory at an offset from a2 to a2, then calls the routine whose address is in a2, then restores saved registers from the stack, then loads 0 into d0, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `modify_byte_via_pointer`: Performs a bitwise OR operation on a byte at a calculated memory location using values from registers.
 - `modify_memory_via_calculated_offset`: Calculates a destination address using a base register and a value derived from two registers, then performs a bitwise OR operation on the byte at that location.
@@ -401,3 +406,7 @@
 
 - `jump_vector_entry_40`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_3`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_4`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_5`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_6`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_41`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.

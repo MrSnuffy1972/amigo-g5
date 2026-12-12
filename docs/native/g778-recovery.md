@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1804352 top-level bytes in 48 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (1804560 top-level bytes in 48 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 6 raw-word lines |
-| Functions named and described | pass, 1290 of 1290 named (5 author symbols), 1290 of 1290 described (199 by rule, 1002 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3760 of 3760 (100.00%) |
+| Functions named and described | pass, 1294 of 1294 named (5 author symbols), 1294 of 1294 described (202 by rule, 1003 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3786 of 3786 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 23106 of 23124 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 23169 of 23187 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 11020 |
-| code | 81384 |
-| data | 772685 |
-| padding | 12543 |
+| code | 81600 |
+| data | 772675 |
+| padding | 12545 |
 | unused | 926720 |
 
 ## Code units
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 6 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 367 | 30 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 430 | 34 |
 
 ## Cases handled
 
@@ -60,7 +60,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpc02): 154 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 180 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate
 
 ## Cracktros (kept, not protection)
@@ -1357,7 +1357,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_records_and_run_main_loop`: Sets up a stack frame, checks the stack pointer, calls a sub-routine, then initializes UI elements by displaying multiple strings from fixed addresses.
+- `initialize_and_process_2`: Initializes variables and performs a series of operations including memory access and conditional branching.
 - `frag_bra_7`: Short code fragment that jumps to another point in the code.
 - `frag_ori_btst_bra`: Short code fragment that merges 24576 into the memory at a2 (advancing a2), then tests bit d1 of d6, then merges 44 into d0, then jumps to another point in the code.
 - `frag_ori_andi_bra_3`: Short code fragment that merges 24576 into the memory at a6, then masks d4 with 69, then jumps to another point in the code.
@@ -1368,22 +1368,26 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_11`: Short code fragment that jumps to another point in the code.
 - `frag_bra_12`: Short code fragment that jumps to another point in the code.
 - `frag_bra_13`: Short code fragment that jumps to another point in the code.
-- `process_selection_from_input_loop`: Tests a bit in a5 then branches.
-- `check_flags_and_display_message`: Calls another routine, reads a byte from a global address, uses an allocation call with factor 96 to find a word at a fixed offset, masks it with 51, and if the result is nonzero displays a string from a fixed address via another routine.
+- `frag_bra_14`: Short code fragment that jumps to another point in the code.
+- `frag_btst_bra_5`: Short code fragment that tests bit d0 of the memory at a5, then jumps to another point in the code.
+- `frag_bra_15`: Short code fragment that jumps to another point in the code.
+- `input_validation_and_call`: Validates input data and calls routines based on validation results.
+- `flag_check_and_execute`: Checks a flag value and executes conditional operations.
 - `function_epilogue`: Function exit sequence shared or jumped to by a routine: puts the result in d0, removes the stack frame with unlk, then returns to the caller.
 - `frag_tst_beq_jsr_clr_bra`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then calls another routine, then clears a fixed memory address, then jumps to another point in the code.
-- `set_flag_and_compare_globals`: Sets a byte at a global address to 1, then tests another global byte and branches if zero.
+- `set_flag_and_call`: Sets a byte at offset 1468c to 1, reads a byte from offset 149b5 and branches away if zero, otherwise loads bytes from offsets 149c0 and 151c0 into registers, pushes them onto the stack, calls a routine, adjusts the stack pointer, then branches to an address.
 - `frag_moveq_move_jsr_bra`: Short code fragment that loads 0 into d0, then copies d0 to a fixed memory address (2 times in a row), then copies 1 to a fixed memory address, then copies 7 to a fixed memory address, then calls another routine, then jumps to another point in the code.
 - `frag_jsr_bra_2`: Short code fragment that calls another routine, then jumps to another point in the code, then calls another routine, then jumps to another point in the code.
-- `check_stack_and_display_message`: Checks whether the stack pointer exceeds a global limit, branching to an error handler if so.
+- `setup_and_call`: Prepares a parameter and calls a routine, then jumps to another location.
 - `frag_link_cmpa_bcc_jmp_13`: Short code fragment that creates a stack frame in a6, then compares a7 with a fixed memory address, then branches if the carry flag is clear, then jumps to another point in the code.
-- `copy_bytes_between_indexed_tables`: Decrements a counter at offset 8 of the frame, then loops while that counter is below a global value.
+- `copy_and_increment`: Copies data from one memory location to another while incrementing an index.
 - `frag_addq_bra_2`: Short code fragment that adds 1 to the memory at an offset from a6, then jumps to another point in the code.
 - `frag_move_subq_unlk_rts`: Short code fragment that copies a fixed memory address to d0, then subtracts 1 from d0, then copies d0 to a fixed memory address, then removes the stack frame held in a6, then returns.
 - `frag_link_cmpa_bcc_jmp_14`: Short code fragment that creates a stack frame in a6, then compares a7 with a fixed memory address, then branches if the carry flag is clear, then jumps to another point in the code.
-- `fill_record_table_until_null_terminator`: Checks that a global entry count is below 100, then loops reading bytes from a pointer at offset 8 of the frame into a record table at a fixed address using a stride of 17.
+- `buffer_write_and_increment`: Writes data to a buffer and increments an index.
 - `frag_link_cmpa_bcc_jmp_15`: Short code fragment that creates a stack frame in a6, then compares a7 with a fixed memory address, then branches if the carry flag is clear, then jumps to another point in the code.
-- `dispatch_record_type_code`: Reads an index from the caller's frame, allocates a record of 17 bytes via the allocation routine, then reads the byte at offset 16 of the table entry pointed to by a fixed base address plus the allocated pointer.
-- `allocate_buffer_based_on_record_type`: Uses an allocation call with factor 17 to compute a pointer into a table at a fixed address, then reads the byte at offset 16 of that record.
-- `allocate_buffer_and_display_text`: Calls another routine with the value 64 to allocate memory, then uses an allocation call with a factor of 17 to compute a pointer into a table at a fixed address.
-- `validate_stack_before_processing`: Creates a stack frame in a6, compares the stack pointer against a global limit, and branches if the carry flag is clear to proceed with further processing via a code fragment.
+- `conditional_memory_operation`: Loads a value from the stack, calls a function, adds a constant to the result, reads a byte from an offset in the calculated address, decrements it, and based on the result either branches or calls another routine with different parameters.
+- `conditional_call_and_display`: Makes a conditional call to another routine based on a byte value.
+- `memory_operation`: Performs memory operations using a calculated address.
+- `conditional_copy_loop`: Processes data in a loop with conditional checks and increments.
+- `process_input_and_branch`: Processes input data and branches based on conditions.

@@ -9,9 +9,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (921264 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 69 raw-word lines |
 | Functions named and described | pass, 196 of 196 named (0 author symbols), 196 of 196 described (12 by rule, 182 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1508 of 1508 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 1554 of 1554 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4634 of 4634 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4810 of 4810 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -38,7 +38,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Lotus Esprit Turbo Challenge/Lotus Esprit Turbo Challenge.adf: custom-format (non-DOS) disk, 1582 non-empty blocks: matched against track-loaded segments
 - Lotus Esprit Turbo Challenge/Lotus Esprit Turbo Challenge.adf: the boot block reads 30208 bytes from disk offset 867328 to an address (found statically); recovered as a unit
 - Lotus Esprit Turbo Challenge/Lotus Esprit Turbo Challenge.adf: the boot block reads 5632 bytes from disk offset 5632 to an address (found statically); recovered as a unit
-- runtime segment an address: 1380 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1426 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 128 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Lotus Esprit Turbo Challenge/Lotus Esprit Turbo Challenge.adf: 2 logged loads cover 35840 bytes of the image
 - Lotus Esprit Turbo Challenge/Lotus Esprit Turbo Challenge.adf: blocks 22-203 (bytes 11264-104448) outside the filesystem hold data, not code (opcode density 0.007, entropy 4.62)

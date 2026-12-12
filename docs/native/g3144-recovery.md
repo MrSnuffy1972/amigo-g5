@@ -7,20 +7,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (901120 top-level bytes in 1 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 6 raw-word lines |
-| Functions named and described | pass, 257 of 257 named (0 author symbols), 257 of 257 described (92 by rule, 161 by the local model) |
+| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 4 raw-word lines |
+| Functions named and described | pass, 218 of 218 named (0 author symbols), 218 of 218 described (69 by rule, 146 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3031 of 3031 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5909 of 5909 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5573 of 5573 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 390797 |
-| code | 29084 |
-| data | 477112 |
-| padding | 543 |
+| asset | 393336 |
+| code | 27368 |
+| data | 476291 |
+| padding | 541 |
 | unused | 3584 |
 
 ## Code units
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | CJ's Elephant Antics.adf:bootblock | 1 | 18 | 1 |
-| logged disk load from CJ's Elephant Antics.adf boot-block load | 1 | 5823 | 253 |
+| logged disk load from CJ's Elephant Antics.adf boot-block load | 1 | 5487 | 214 |
 | logged disk load from CJ's Elephant Antics.adf boot-block load | 1 | 68 | 3 |
 
 ## Cases handled
@@ -59,8 +59,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### logged disk load from CJ's Elephant Antics.adf boot-block load
 
-- `frag_clr_lea_move_rts`: Short code fragment that clears a fixed memory address (3 times in a row), then loads the address of a location in the code into a0, then copies an address to the memory at a0, then returns.
-- `fill_words_with_increments`: Writes a running sequence of word values into a table, four words per iteration: a counter, the high half of a 32-bit value, the counter plus two, and the low half of that value.
 - `frag_move_rts`: Short code fragment that copies an address to the memory at an offset from a6, then copies the memory at an offset from a6 to d0, then copies 34752 to the memory at an offset from a6, then copies 49152 to the memory at an offset from a6, then copies 32 to the memory at an offset from a6, then returns.
 - `handle_keyboard_input_2`: Reads keyboard input from a hardware register, processes it through two subroutines, and updates CIA registers before returning.
 - `set_bit_in_table`: Sets a specific bit in a table based on the input value and returns.
@@ -72,10 +70,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_moveq_move_addi_bsr_rol_dbra_rts`: Short code fragment that loads 92 into d7, then copies a fixed memory address to d0, then adds 56478 to d0, then calls another routine, then rotates d0 left by 3, then loops back while counting down d7, then copies d0 to a fixed memory address, then returns.
 - `permute_word_bits`: Scans all sixteen bits of a word value using masks, rotates selected bits by a changing count into an accumulator, copies the accumulated result back to the original word, and returns the permuted value.
 - `format_word_as_hex_digits`: Reads a word value from memory, extracts four nibbles in low-to-high order, maps each through a hexadecimal character table, stores the characters backward into memory, and returns without modifying any registers.
-- `frag_clr_lea_move_cmpi_bge_addq_rts`: Short code fragment that clears a fixed memory address, then loads the address of a location in the code into a0, then copies a fixed memory address to d1, then copies d0 to an indexed entry from a0, then compares a fixed memory address with 3, then branches if the comparison was greater or equal, then adds 1 to a fixed memory address, then returns.
-- `update_timer_display`: Loads a memory address into a register, clears a byte at a specific location, tests a word value at another location, branches based on the test result, decrements the word value, and stores a period character at an offset from the loaded address.
-- `frag_cmpi_beq_move_rts`: Short code fragment that compares the memory at an offset from a0 with 46, then branches if the last result was zero, then copies 46 to the memory at an offset from a0, then returns.
-- `format_word_as_ascii_chars`: Loads a memory address into a register, reads a word value from memory, extracts four nibbles in low-to-high order, maps each through an ASCII character table, stores the characters backward into memory, and returns without modifying any registers.
 - `suspected_bitmap_data_sequence`: Performs a series of bit tests on various data values and registers, reads peripheral word values from specific addresses, stores a combined value near the copper list, and returns without modifying any registers.
 - `set_global_value`: Sets a global variable to the constant value a fixed address and then returns immediately.
 - `initialize_audio_dma`: Waits for vertical blank periods by polling a hardware register, configures audio channel registers with specific values including addresses, lengths, volumes, and enables DMA channels for audio playback.
@@ -181,38 +175,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bsr_cmpi_beq_rts_7`: Short code fragment that calls another routine, then compares a fixed memory address with 0, then branches if the last result was zero, then returns.
 - `update_elevator_data`: Loads data from a table using index values, performs bit shifts and arithmetic operations on the data, then stores the results back into another table at calculated offsets.
 - `update_global_vars`: Writes specific byte values to global variables at offsets calculated from register contents, then writes specific longword values to other global variables at different offset calculations, and finally branches to another routine.
-- `frag_lea_move_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then copies 0 to an indexed entry from a0, then returns.
-- `frag_lea_move_rts_3`: Short code fragment that loads the address of a fixed memory address into a0, then copies 0 to an indexed entry from a0, then returns.
-- `frag_lea_move_rts_4`: Short code fragment that loads the address of a fixed memory address into a0, then copies 0 to an indexed entry from a0, then loads the address of a fixed memory address into a0, then copies 0 to an indexed entry from a0, then loads the address of a fixed memory address into a0, then copies an address to an indexed entry from a0, then returns.
-- `frag_lea_move_rts_5`: Short code fragment that loads the address of a fixed memory address into a0, then copies 0 to an indexed entry from a0, then loads the address of a fixed memory address into a0, then copies 0 to an indexed entry from a0, then loads the address of a fixed memory address into a0, then copies 0 to an indexed entry from a0, then returns.
-- `clear_memory_locations`: Writes zero values to specific memory locations using indexed addressing and sets a long word value in one location.
-- `initialize_game_state`: Clears several memory locations with zero values and writes a fixed long word value to one location.
-- `validate_and_update_game_data`: Compares a global variable with a specific address, loads values from tables, performs conditional checks on those values, and updates game state variables accordingly.
-- `frag_cmp_bge_rts`: Short code fragment that compares d6 with 1344, then branches if the comparison was greater or equal, then returns.
-- `frag_move_clr_rts`: Short code fragment that copies an address to a fixed memory address, then copies 157 to a fixed memory address, then clears a fixed memory address, then returns.
-- `frag_cmpi_beq_rts`: Short code fragment that compares a fixed memory address with 1392, then branches if the last result was zero, then returns.
-- `frag_lea_subi_bne_move_bra`: Short code fragment that loads the address of a fixed memory address into a0, then subtracts 1 from an indexed entry from a0, then branches if the last result was not zero, then copies 448 to a fixed memory address, then jumps to another point in the code.
-- `update_object_counter`: Increments a global counter and calls another routine, then checks if the counter equals 288 and branches accordingly.
-- `initialize_object_data`: Initializes object data structures by setting up pointers, coordinates, and attributes based on a counter value, then updates status flags.
-- `frag_move_bsr_andi_subi_asl_lea`: Short code fragment that copies 1448 to an indexed entry from a0, then calls another routine, then masks d6 with 7, then subtracts 8 from d6, then shifts d6 left by 1, then loads the address of a fixed memory address into a0, then copies d6 to an indexed entry from a0.
-- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
-- `frag_move_bne_rts`: Short code fragment that copies d0 to d0, then branches if the last result was not zero, then copies an address to an indexed entry from a0, then returns.
-- `update_elevator_state`: Updates elevator state flags and coordinates based on movement conditions, then resets specific state flags in global tables before returning.
-- `frag_cmpi_beq_move_bsr_bra`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was zero, then copies 60 to d6, then calls another routine, then jumps to another point in the code.
-- `frag_lea_bra_3`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then jumps to another point in the code.
-- `frag_lea_move_rts_6`: Short code fragment that loads the address of a fixed memory address into a0, then copies an address to an indexed entry from a0, then loads the address of a fixed memory address into a0, then copies 48 to an indexed entry from a0, then returns.
-- `initialize_sprite_table`: Fills a table with pointers to a routine, then sets multiple global variables based on conditions, and configures hardware registers.
-- `set_up_render_parameters`: Writes specific byte values to memory locations using indexed addressing and sets a long word value to zero in one location.
-- `update_display_parameters`: Calculates display offsets and updates global variables based on tile properties and input coordinates.
-- `frag_move_rts_5`: Short code fragment that copies 1 to a fixed memory address, then returns.
-- `reset_render_variables`: Writes zero values to multiple memory locations using indexed addressing, effectively resetting several game rendering variables.
-- `check_collision_status`: Checks collision status flags and updates object position data based on comparison results, then sets a global flag and resets a timer before returning.
-- `frag_move_rts_6`: Short code fragment that copies 1 to a fixed memory address, then copies 65534 to a fixed memory address, then returns.
-- `frag_cmpi_beq_rts_2`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was zero, then returns.
-- `clear_multiple_globals`: Writes zero bytes to multiple global variable locations using an index from a register, then returns immediately.
-- `frag_ori_beq_bra`: Short code fragment that merges 70 into d1, then branches if the last result was zero, then jumps to another point in the code.
-- `frag_cmpi_beq_move_rts_2`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was zero, then copies an address to a fixed memory address, then copies 0 to a fixed memory address, then returns.
-- `frag_move_rts_7`: Short code fragment that copies an address to a fixed memory address, then copies 0 to a fixed memory address, then returns.
 - `frag_addi_cmpi_beq_rts`: Short code fragment that adds 1 to a fixed memory address, then compares a fixed memory address with 25, then branches if the last result was zero, then returns.
 - `setup_rendering_entries`: Sets up rendering table entries with function pointers and word values, then configures specific attribute values based on a counter.
 - `initialize_structure_fields`: Sets various fields in a data structure with specific values including words, longs, and bytes, then writes a fixed value to another location before returning.
@@ -277,10 +239,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_coordinates`: Reads coordinate values from global variables, performs arithmetic operations on them, updates the coordinates with clamped limits, and adjusts related values based on comparison results.
 - `adjust_coordinate_values`: Adjusts coordinate values by performing arithmetic operations and clamping limits, then updates position and velocity values.
 - `frag_bsr`: Short code fragment that calls another routine (2 times in a row).
-- `clamp_and_update_values`: Checks if a coordinate equals a maximum value, updates other coordinates when conditions are met, and adjusts a counter with boundary checks.
 - `frag_bsr_cmpi_beq_addi_rts`: Short code fragment that calls another routine, then compares a fixed memory address with 1728, then branches if the last result was zero, then adds 2 to a fixed memory address, then adds 1 to a fixed memory address, then compares a fixed memory address with 40, then branches if the last result was zero, then returns.
 - `frag_move_rts_8`: Short code fragment that copies 0 to a fixed memory address, then copies 1 to a fixed memory address, then returns.
-- `frag_bsr_move_cmp_ble_cmpi_beq_addi_rts`: Short code fragment that calls another routine, then copies 1392 to d0, then compares d0 with a fixed memory address, then branches if the comparison was less or equal, then compares a fixed memory address with 1, then branches if the last result was zero, then adds 2 to a fixed memory address, then returns.
+- `frag_cmp_ble_cmpi_beq_addi_rts`: Short code fragment that compares d0 with a fixed memory address, then branches if the comparison was less or equal, then compares a fixed memory address with 1, then branches if the last result was zero, then adds 2 to a fixed memory address, then returns.
 - `frag_move_rts_9`: Short code fragment that copies d0 to a fixed memory address, then returns.
 - `process_coordinate_data`: Reads a coordinate value from memory, calls another routine to process it, then stores the result back to memory if certain flags are set.
 - `frag_move_sub_tst_bmi_rts`: Short code fragment that copies a fixed memory address to d1, then subtracts d0 from d1, then tests d1, then branches if the last result was negative, then copies a fixed memory address to d0, then returns.

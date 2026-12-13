@@ -8,18 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (920098 top-level bytes in 19 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 23 of 23 units identical (bytes and relocations), 37 raw-word lines |
-| Functions named and described | pass, 118 of 118 named (0 author symbols), 118 of 118 described (56 by rule, 58 by the local model) |
+| Functions named and described | pass, 125 of 125 named (0 author symbols), 125 of 125 described (59 by rule, 62 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1106 of 1106 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 12288 bytes, 13 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4198 of 4198 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 12288 bytes, 18 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 4364 of 4364 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 640 |
-| code | 32096 |
-| data | 785986 |
+| code | 32936 |
+| data | 785142 |
+| padding | 4 |
 | unused | 101376 |
 
 ## Code units
@@ -27,10 +28,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Defenders of the Earth (1990)(Enigma Variations)[cr PNA].adf:bootblock | 1 | 4 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3281 | 33 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 331 | 19 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3304 | 35 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 333 | 19 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 69 | 10 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 72 | 10 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 2 |
@@ -42,11 +43,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 41 | 9 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 43 | 9 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | Defenders of the Earth (1990)(Enigma Variations)[cr PNA].adf bytes 78848-79360 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Defenders of the Earth (1990)(Enigma Variations)[cr PNA].adf bytes 101376-106496 (code never loaded by a reference run) | 1 | 171 | 12 |
+| Defenders of the Earth (1990)(Enigma Variations)[cr PNA].adf bytes 101376-106496 (code never loaded by a reference run) | 1 | 307 | 17 |
 | Defenders of the Earth (1990)(Enigma Variations)[cr PNA].adf bytes 123904-129024 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Defenders of the Earth (1990)(Enigma Variations)[cr PNA].adf bytes 135168-136704 (code never loaded by a reference run) | 1 | 62 | 1 |
 
@@ -285,6 +286,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `clears_seven_word_slots_and_initializes`: Clears seven 16-bit global variables spaced at intervals of 32 bytes starting from an absolute address, then stores the constants 1365 and 819 into two consecutive globals.
+- `frag_cmpi_bne_clr_move_rts`: Short code fragment that compares a fixed memory address with 176, then branches if the last result was not zero, then clears a fixed memory address (5 times in a row), then copies 1 to a fixed memory address, then returns.
 - `initialize_game_state_variables`: Clears an 8000-word table at chip memory, initializes eight entries with a constant and zero, stores pointer values into three slots of a structure in a6, copies a block of data from a fixed source, then polls a byte at offset 6 of the structure in a6 in a loop.
 - `decrement_timers_and_respawn_entity`: Decrements a word counter at global offset 4656; when it reaches zero, resets it to 3 and checks bit 0 of a byte at offset 465b.
 - `frag_subq_bne_addq_rts`: Short code fragment that subtracts 1 from a fixed memory address, then branches if the last result was not zero, then adds 4 to a fixed memory address, then returns.
@@ -321,7 +324,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `setup_dma_and_audio_registers`: Writes a pattern of fixed longwords (a fixed address, a fixed address) and zeros into chip RAM starting near the end of the code segment, then sets byte fields at offsets 2436 and 2480 to -1.
-- `allocate_audio_channel`: Selects one of four Paula audio channels by comparing a requested priority byte against the priority values stored for each active channel, then stops an existing channel's DMA if needed.
+- `start_audio_channel`: Selects one of four audio channels based on a priority comparison against stored volume thresholds, then clears the corresponding Paula AUD0VOL through AUD3VOL register, sets DMACON to enable that channel's DMA (bit values 1, 2, 4, or 8), stores the new volume byte and a pointer into per-channel state fields at offsets 444–454 of the sound structure, and marks the channel active.
 - `initialize_display_processor_registers`: Sets up initial values in d2 through d5 and loads addresses for the DMACON register, a data table, and a command stream pointer.
 - `frag_tst_beq_lea_bra`: Short code fragment that tests the memory at a3 (advancing a3), then branches if the last result was zero, then loads the address of a location in the code into a4, then jumps to another point in the code.
 - `frag_tst_beq_lea_bra_2`: Short code fragment that tests the memory at a3 (advancing a3), then branches if the last result was zero, then loads the address of a location in the code into a4, then jumps to another point in the code.
@@ -347,7 +350,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `compute_index_store_word_tail`: Subtracts d2 from d0, adds 15, and checks if the result is negative.
+- `dispatch_handler_with_table_lookup`: Shifts d1 right by 3 bits and stores the result at offset 16 of the structure in a6.
 - `frag_move_jmp_3`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then jumps to another point in the code.
 - `frag_bra_7`: Short code fragment that jumps to another point in the code.
 - `frag_bra_8`: Short code fragment that jumps to another point in the code.
@@ -423,7 +426,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `dispatch_state_from_d0_plus_d1`: Adds the byte in d1 to d0 and tests the result for non-negative.
+- `dispatches_via_word_lookup_table`: Subtracts a byte in d2 from the low byte of d0, then checks the sign after doubling; if non-negative it loads a 16-bit value from a PC-relative table indexed by the doubled result into offset 42 of the structure pointed to by a6, otherwise it uses the word in d4 instead.
 - `frag_move_jmp_17`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then jumps to another point in the code.
 - `frag_bra_15`: Short code fragment that jumps to another point in the code.
 - `frag_bra_16`: Short code fragment that jumps to another point in the code.
@@ -444,12 +447,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `or_combine_mixed_width_replicate_output`: Loops d7+1 times, reading three pairs of a 32-bit long and a 16-bit word from the source in a2, OR-ing the longs into d3 and the words into d2.
 - `or_combine_dual_long_replicate_output`: Loops d7+1 times, reading eight 32-bit longs from the source in a2.
 - `frag_lea_move_bsr_rts`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 919 to d7, then calls another routine, then loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 599 to d7, then calls another routine, then returns.
+- `frag_bsr_rte`: Short code fragment that calls another routine, then returns from the exception.
+- `combine_bitmaps_with_replicate_output`: Sequentially loads eight source-destination pointer pairs and element counts into registers a2, a3, and d7, calling various OR-combine-and-replicate subroutines to merge data from chip memory into display buffers.
+- `combine_second_bitmap_set_replicate`: Performs seven OR-combine-and-replicate operations on a different set of source-destination pairs and counts than R1, using four long-width calls, two word-width calls, and one mixed-width call.
+- `frag_lea_move_bra`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 5 to d7, then jumps to another point in the code.
 - `frag_lea_move_bsr_rts_2`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 335 to d7, then calls another routine, then loads the address of a fixed memory address into a2, then copies 41 to d7, then calls another routine, then returns.
 - `frag_lea_move_bsr_rts_3`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 209 to d7, then calls another routine, then returns.
 - `frag_lea_move_bsr_rts_4`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 251 to d7, then calls another routine, then returns.
 - `frag_lea_move_bsr_rts_5`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 80 to d7, then calls another routine, then returns.
 - `combine_and_replicate_chipset_data`: Loads ten-word blocks from a source table in chip memory, OR-folds three overlapping groups of longs and words into d3, d4, and d5, then writes the combined result four times consecutively to a destination buffer via a3.
 - `frag_lea_move_bsr_rts_6`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 511 to d7, then calls another routine, then returns.
+- `combine_bitmaps_with_inline_loop`: Calls the dual-long combine subroutine for 447 elements, then executes an inlined loop that reads three groups of four values (three longs and one word each) from a source buffer, ORs them together, writes the combined result four times to the destination, and decrements a global counter at offset 42656 initialized to 448 until it reaches zero.
 - `frag_lea_move_bsr_moveq_rts`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 125 to d7, then calls another routine, then copies 17 to d7, then calls another routine, then loads 43 into d7, then calls another routine, then returns.
 
 ### Defenders of the Earth (1990)(Enigma Variations)[cr PNA].adf bytes 135168-136704 (code never loaded by a reference run)

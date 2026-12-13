@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (940896 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 185 of 185 named (0 author symbols), 185 of 185 described (48 by rule, 120 by the local model) |
+| Functions named and described | pass, 189 of 189 named (0 author symbols), 189 of 189 described (48 by rule, 124 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 6177 of 6177 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 11000 of 11000 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 11027 of 11027 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 49090 |
-| code | 40544 |
-| data | 552253 |
+| code | 40642 |
+| data | 552155 |
 | padding | 1 |
 | unused | 299008 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Mighty Bombjack (1990)(Elite)(M3)[cr SKR - FLT].adf:bootblock | 1 | 18 | 1 |
 | logged disk load from Mighty Bombjack (1990)(Elite)(M3)[cr SKR - FLT].adf boot-block load | 1 | 163 | 2 |
 | logged disk load from Mighty Bombjack (1990)(Elite)(M3)[cr SKR - FLT].adf boot-block load | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10312 | 149 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10339 | 153 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 507 | 33 |
 
 ## Cases handled
@@ -87,10 +87,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `reorganize_buffered_data_blocks`: Calculates block offsets based on modulo operations, iterates through source buffers to copy data into destination tables, and handles boundary conditions for data reorganization.
 - `decompress_bitstream_data`: Scans a buffer for a specific marker, performs bitwise transformations and XOR operations to expand compressed data into a destination table using multiple loop iterations.
 - `reset_dma_and_trap`: Disables DMA and interrupts by writing 32767 to both DMACON and INTENA, loads the address of a data table into an address register, stores it as the supervisor vector at absolute address 128, then executes a trap instruction followed by a branch forward.
-- `init_display_and_load_assets`: Disables interrupts and DMA, clears the game state structure at offset 5516 of the custom-chip base, sets up display parameters including BPLCON0 for hold-and-modify mode with 32 colors, DDFSTRT/DIWSTRT window positions, and DMACON for bitplane and sprite DMA, then initializes ten chip-memory buffer pointers spaced at intervals of 9408 bytes each.
+- `initialize_game_display_system`: Initializes the Amiga hardware by disabling DMA and interrupts, setting up display registers for a 32-color mode with specific horizontal timings, installing coprocessor instructions, and clearing chipset memory.
 - `update_camera_scroll_pan`: Checks bit 2 of d0 and if set and a scroll-direction variable at offset 5584 of the structure in a6 is not 2, sets that direction to 2 with a frame counter of 28.
 - `set_stop_register_and_clear_block`: Stores 5 into a word at offset 348 of the structure in a6, calls another routine, writes decimal 1217 to the DIWSTOP hardware register, then clears decimal 48 words starting at offset 3082 of that structure.
 - `reset_state_and_initialize`: Clears multiple word fields in the structure pointed to by a6, initializes counters and pointers for display buffers and sprite data, then calls several subroutines to process commands and update state variables.
+- `reset_state_and_initialize_2`: Clears numerous game-state fields in the structure pointed to by a6 (counters, scores, flags), copies display data from offset 86 to offset 56, calls update_palette_with_delay_zero and initialize_display_buffers_full_clear, then initializes sprite parameters, bomb-related arrays starting at offset 3082 with sentinel values of 32766 and 32767, and resets player score pointers.
 - `update_bomb_jack_state_2`: Updates internal state variables based on input conditions and joystick status, including handling button presses and updating counters.
 - `initialize_animation_data`: Saves all registers, calls three subroutines (one after setting d7 to 69 and d6 to 1), reloads a pointer from offset 5556 of the structure in a6, then compares byte values at offsets 23, 37, and 21 of that pointed-to structure against constants 105, 106, and 113 respectively, restoring registers and returning.
 - `initialize_state_and_wait_vblank`: Clears several word fields in the structure pointed to by a6 (offsets 348, 346, 46 set to zero; offsets 40 and 42 set to negative one; offset 5206 set to seven), calls another routine, then enters a loop that waits for vertical blanking by polling the VHPOSR register until bit 0 is set and the VPOSR value equals 54.
@@ -202,9 +203,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `composite_sprite_bitmask_layers_2`: Composites sprite bitmask layers by iterating over 9 groups of 10 entries, using word indices from a table via a base pointer to look up source addresses in two separate data tables.
 - `composite_sprite_bitmask_layers`: Iterates over 10 groups of 9 entries, using word indices from a table via a base pointer to look up source addresses in two separate data tables, then OR-combines four longwords from each pair of sources into a destination buffer at stride 40 bytes per entry.
 - `update_fragment_positions_animations`: Iterates over fragments dispatched by type (2, 3, or others), updating each fragment's screen coordinates based on direction flags stored in the high nibble of its position word, cycling animation frame indices between bounds, and handling boundary checks against global scroll values to set new directions or deactivate fragments.
+- `update_fragment_positions_directions`: Updates each fragment's screen position by adjusting its X and Y coordinates based on a direction encoded in the upper nibble of a flags word at offset 6, cycling an animation frame index at offset 4 between values 57 and 64 when a global flag is set.
+- `update_fragment_position_and_direction`: Updates a fragment's screen position by adjusting its X and Y coordinates based on a direction encoded in the upper nibble of a flags word, cycling through four diagonal movement vectors.
 - `frag_move_eori_andi_bne_bra`: Short code fragment that copies d2 to the memory at an offset from a1, then copies the memory at an offset from a1 to d2, then exclusive-ors 1 into d2, then copies d2 to the memory at an offset from a1, then masks d2 with 1, then branches if the last result was not zero, then copies 26 to the memory at an offset from a1, then jumps to another point in the code.
 - `update_fragment_position_and_animation`: Updates fragment position by modifying coordinates based on direction flags, adjusts animation frames using sprite indices, and handles collision detection with tile boundaries while managing vertical movement constraints.
 - `process_bomb_explosion_direction`: Processes bomb explosion events by reading sprite data from a table indexed by a masked counter, writing explosion coordinates into two parallel output buffers at an offset derived from a timer value, and computing one of eight directional vectors (1 through 8) from the position delta between two coordinate pairs stored in registers a0 and a3.
+- `resolve_bomb_direction_collision`: Reads sprite data from a table indexed by the low seven bits of d0, writes position and clears a companion field in two display-buffer tables, then accumulates a global counter.
 - `frag_move_rte`: Short code fragment that copies 32 to a fixed memory address, then returns from the exception.
 - `handle_keyboard_scan_interrupt`: Saves registers and checks whether a word at offset 12 of the structure in a6 is zero; if so it reads byte 50 and dispatches on values 89 (clears a global word, sets fields at offsets 164 and 8) or 80 (sets offset 12 to 1).
 - `frag_cmp_bgt_clr_bra`: Short code fragment that compares d0 with 6, then branches if the comparison was greater, then clears d0, then jumps to another point in the code.

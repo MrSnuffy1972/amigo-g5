@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (922432 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 66 raw-word lines |
-| Functions named and described | pass, 154 of 154 named (0 author symbols), 154 of 154 described (56 by rule, 83 by the local model) |
+| Functions named and described | pass, 158 of 158 named (0 author symbols), 158 of 158 described (58 by rule, 84 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2671 of 2671 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 4096 bytes, 10 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5138 of 5138 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5172 of 5172 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 1028 |
-| code | 32666 |
-| data | 724920 |
+| asset | 512 |
+| code | 32968 |
+| data | 725134 |
 | padding | 490 |
 | unused | 163328 |
 
@@ -29,8 +29,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Lethal Zone (1991)(Infernal Byte Systems).adf:bootblock | 1 | 182 | 15 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 904 | 67 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3766 | 61 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 928 | 69 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3776 | 63 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 42 | 1 |
 | Lethal Zone (1991)(Infernal Byte Systems).adf bytes 11264-12288 (code never loaded by a reference run) | 1 | 154 | 7 |
 | Lethal Zone (1991)(Infernal Byte Systems).adf bytes 464384-464896 (code never loaded by a reference run) | 1 | 61 | 1 |
@@ -164,6 +164,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_clr_movem_rts`: Short code fragment that copies 0 to the memory at an offset from a6, then clears the memory at an offset from a5, then restores saved registers from the stack, then returns.
 - `load_address_table`: Stores four addresses from a table into offsets 4, 8, 12, and 16 of a structure in a0, then restores a1 from the stack and returns.
 - `reset_game_state_flags`: The routine sets a global variable to one, clears another global variable, and clears a two-byte field via an uninitialized pointer.
+- `load_table_entry`: Sets a 16-bit word at offset 64 of a structure in a6 to one, uses a value in d0 to fetch a 32-bit longword from a table into offset 68 of a structure in a5, clears offset 132 of a5, and sets offset 102 of a5 to all ones.
+- `init_audio_channel_state`: Sets a flag word at offset 64 of an audio structure to one, stores the low word of d0 at offset 100 and the pointer from a1 at offset 68 of a second audio structure, clears the longword at offset 132, and writes -1 as a word at offset 102.
 - `set_flagged_global_from_register`: Takes a word from a data register, sets bit six of it, and stores the result in a shared variable.
 - `reset_audio_hardware`: Clears four audio volume registers, sets a value of fifteen in a hardware register, and uses a value from a table to write a word to a specific offset in another table after performing bitwise operations.
 
@@ -179,7 +181,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_clr_rts`: Short code fragment that copies 73728 to the memory at an offset from a5, then clears the memory at an offset from a5, then returns.
 - `encode_copper_sprite_position`: Writes the start coordinate from d1 to offset 0 and the end coordinate (d1 plus d2) to offset 2 of the structure in a0, then derives flag bits by testing bit 8 of d1, bit 8 of the sum, and bit 0 of d0, adding 4, 2, or 1 accordingly to the base value from d3.
 - `read_keyboard_serial_byte`: Checks CIAA interrupt control register bit 3; if set, reads the serial data register, inverts and rotates the byte to recover the keyboard scan code into d0, then pulses CIAA control register bit 6 high for 128 iterations as a handshake.
+- `frag_st_clr_move_bsr`: Short code fragment that sets a fixed memory address to all ones, then clears a fixed memory address (2 times in a row), then copies a fixed memory address to a fixed memory address, then clears a fixed memory address (3 times in a row), then calls render_tiled_playfield_build_copper.
 - `reset_level_runtime_variables`: Clears two memory ranges with byte loops, rebuilds three Copper palette sections by writing incrementing word values paired with data from static tables through pointer-loaded destinations, zeroes numerous gameplay-related words, sets initial counter and timer defaults, stores a long pointer to a data table, then selects one word from a lookup table indexed by a global level or difficulty value.
+- `fall_through_entry_5`: Entry point part-way through straight-line code: runs two instructions (ori.b, ori.b) and then falls through into the code that follows, with no return of its own.
 - `toggle_flag_update_countdowns`: Saves all registers and the status register, writes decimal 32 to offset 156 of the structure in a5, toggles a global word by XOR with all-ones, then decrements two separate countdown words; when either reaches negative it sets its associated flag word to -1 and reloads the counter (to 2 for the first, to 4 for the second).
 - `handle_key_code_dispatch`: Calls a routine to obtain a key code in d0 and branches on it: if the code equals 25, jumps to a quit-handling block that sets a global variable to 5, clears another global word, calls an external routine, writes maximum values to two Amiga hardware registers, and jumps into chip RAM; otherwise if the code is zero it returns immediately.
 - `frag_cmpi_bne_move_rts`: Short code fragment that compares d0 with 84, then branches if the last result was not zero, then copies 30000 to a fixed memory address, then returns.

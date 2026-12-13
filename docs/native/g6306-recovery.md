@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (901200 top-level bytes in 49 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 19 raw-word lines |
-| Functions named and described | pass, 503 of 503 named (15 author symbols), 503 of 503 described (259 by rule, 151 by the local model) |
+| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 20 raw-word lines |
+| Functions named and described | pass, 514 of 514 named (15 author symbols), 514 of 514 described (264 by rule, 154 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1882 of 1882 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9041 of 9049 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9110 of 9118 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 597845 |
-| code | 32096 |
-| data | 179016 |
+| code | 32322 |
+| data | 178790 |
 | padding | 8787 |
 | unused | 83456 |
 
@@ -33,7 +33,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Ram-Handler | 2 | 475 | 31 |
 | Knight Orc (1987)(Firebird).adf:picproc | 11 | 918 | 31 |
 | Knight Orc (1987)(Firebird).adf:menu | 8 | 903 | 38 |
-| Knight Orc (1987)(Firebird).adf:game1 | 31 | 3945 | 289 |
+| Knight Orc (1987)(Firebird).adf:game1 | 31 | 4014 | 300 |
 | Knight Orc (1987)(Firebird).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 
@@ -362,8 +362,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
 - `frag_lea_move_bsr_bra`: Short code fragment that loads the address of a fixed memory address into a6, then copies 0 to d0, then calls another routine, then copies 16 to d0, then jumps to another point in the code.
 - `resolve_entity_pointers_from_structure`: Calls a subroutine, stores a pointer from a global variable into a fixed memory location and calls another routine with value 6 in d0.
+- `parse_and_resolve_address_table`: Processes a data block by calling another routine with mode 6 in a loop until a status byte becomes zero, then iterates 12 times reading 16-bit offsets from the data block at offset 18 to resolve addresses against a base table or the data block itself.
 - `initialize_entity_state_and_dispatch`: Calls a subroutine, advances a 16-bit field at offset 25953 of the structure in a4 by 8, saves the stack pointer into a global variable, and calls two more subroutines.
 - `frag_move_bmi_andi_asl_lea_movea_jmp`: Short code fragment that copies d7 to d0, then branches if the last result was negative, then masks d0 with 31, then shifts d0 left by 2, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to a1, then jumps to the address in a1.
+- `function_epilogue_7`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `emit_space_byte_and_call_helpers`: Computes an offset by subtracting a global pointer from the value in a5 into a0, then calls a routine with that pointer.
+- `fill_and_draw_loop`: Processes data in a loop using byte operations, calls subroutines for drawing, and updates counters until completion.
+- `frag_move_bsr_lea_rts`: Short code fragment that copies 4 to d0, then calls frag_jmp_11, then loads the address of a fixed memory address into a0, then calls frag_jmp_6, then returns.
+- `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_bsr_bra`: Short code fragment that calls another routine, then jumps to another point in the code.
 - `frag_bsr_move_bra`: Short code fragment that calls another routine, then copies the memory at a0 to d0, then jumps to another point in the code.
 - `frag_bsr_movea_rts`: Short code fragment that calls another routine, then copies a0 to a5, then returns.
@@ -392,6 +398,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_movea_rts`: Small routine of 2 instructions that copies a0 to a5, then returns.
 - `frag_move_beq_bsr_bra`: Short code fragment that copies the memory at a5 (advancing a5) to d0, then branches if the last result was zero, then calls another routine, then jumps to another point in the code.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_movea_move_rts`: Short code fragment that copies a location in the code to a0, then copies the memory at a6 to the memory at a0, then copies the top of the stack to a6, then returns.
+- `frag_move_bra_4`: Short code fragment that copies 1 to the memory at a6, then copies the top of the stack to d0, then jumps to another point in the code.
+- `frag_move_addi_lea_bsr_bra`: Short code fragment that copies the memory at a6 to d0, then adds 48 to d0, then copies a6 to the stack, then loads the address of a fixed memory address into a6, then copies d0 to the memory at an offset from a6, then calls initialize_entity_state_and_dispatch, then jumps to another point in the code.
+- `compute_scaled_value_and_store`: Calls a dispatch routine, then reads a 16-bit global value into d0 and computes a derived result in d1 by shifting d0 left by 8 bits, subtracting d0 from 10, shifting that difference left by 2, adding the original d0, and incrementing by 1.
 - `store_pointer_compute_end_offset`: Stores a pointer loaded from a global variable into the structure pointed to by a6, then computes an offset from two bytes at that pointer (a 16-bit word formed from the first byte and the second byte) and stores the sum of the base pointer and offset at a6+4.
 - `frag_lea_move_beq_addq_bsr_bra`: Short code fragment that loads the address of a location in the code into a0, then copies the memory at a5 (advancing a5) to d0, then copies d0 to the memory at a0, then branches if the last result was zero, then adds 1 to a5, then calls another routine, then jumps to another point in the code.
 - `frag_bsr_move_bra_2`: Short code fragment that calls another routine, then copies 7 to d0, then jumps to another point in the code.
@@ -405,6 +415,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_btst_bne_addq_bra`: Short code fragment that tests bit 7 of d4, then branches if the last result was not zero, then adds 1 to a0, then jumps to another point in the code.
 - `search_table_for_flagged_entry`: Loads a byte from a global table indexed by d6 into itself, then walks a two-byte-per-entry table checking each entry for bit 4 set and the low nibble matching d6, comparing the second byte against d7 to find a match.
 - `frag_addq_btst_beq_tst_bne_move_rts`: Short code fragment that adds 1 to a0, then tests bit 7 of d4, then branches if the last result was zero, then adds 1 to d5, then tests d4, then branches if the last result was not zero, then copies 0 to d5, then returns.
+- `set_bits_and_read_registers`: Sets bits 0 through 2 in register d4 using an OR immediate with value 7, then performs three peripheral move-word operations: reads a 16-bit value from hardware offset 515 into d0, reads from offset 2316 into d2, and reads from offset 3609 into d5.
 - `process_fragment_swap_table`: Reads three bytes from data structures via a helper routine into registers d2, d3, and d4, then iterates through a table indexed by d5 comparing entries against d4; when a match is found or the index exceeds d2, it either stores pairs of (d4, index) onto a stack pointed to by a3 in reverse order or clears a 31-byte block at a2+d3 and repopulates it from that block.
 - `compare_and_swap_table_entries`: Loads a byte from a table indexed by d5, masks it with 31, and compares it against the value in d3.
 - `frag_move_lea_addq_bra`: Short code fragment that copies d6 to d3, then loads the address of a location in the code into a0, then adds 1 to the memory at a0, then copies d5 to the memory just below a3 (moving a3 down), then copies 31 to the memory just below a3 (moving a3 down), then jumps to another point in the code.

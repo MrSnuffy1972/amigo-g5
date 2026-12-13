@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (902048 top-level bytes in 87 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 53 of 53 units identical (bytes and relocations), 63 raw-word lines |
 | Functions named and described | pass, 4036 of 4036 named (670 author symbols), 4036 of 4036 described (872 by rule, 3104 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 7166 of 7166 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 7168 of 7168 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 72895 of 72918 instructions identical in start and length, 6 mismatches |
 
@@ -83,6 +83,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
+- 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 77 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered

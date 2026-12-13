@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (935326 top-level bytes in 25 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 26 of 26 units identical (bytes and relocations), 37 raw-word lines |
-| Functions named and described | pass, 369 of 369 named (0 author symbols), 369 of 369 described (144 by rule, 146 by the local model) |
+| Functions named and described | pass, 369 of 369 named (0 author symbols), 369 of 369 described (144 by rule, 147 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2764 of 2764 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7122 of 7122 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7155 of 7155 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 38488 |
-| code | 27078 |
-| data | 795510 |
+| code | 27194 |
+| data | 795394 |
 | padding | 10 |
 | unused | 74240 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Gnome Alone (1988)(ICE).adf:bootblock | 1 | 24 | 2 |
 | logged disk load from Gnome Alone (1988)(ICE).adf boot-block load | 1 | 882 | 38 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3803 | 212 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1856 | 66 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1889 | 66 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 123 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
@@ -350,7 +350,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_rts_9`: Short code fragment that copies an address to a fixed memory address, then returns.
 - `frag_move_rts_10`: Short code fragment that copies an address to a fixed memory address, then returns.
 - `frag_move_rts_11`: Short code fragment that copies an address to a fixed memory address, then returns.
-- `frag_clr_move_rts_2`: Short code fragment that clears a fixed memory address (4 times in a row), then copies 15 to a fixed memory address, then returns.
+- `initialize_audio_channels`: Stores the base address of a chip data structure at offset 952, scans 128 bytes to find the highest value, then builds a table of 30 pointers into per-channel audio blocks spaced by a stride read from offset 42 of that structure.
 - `check_wrap_and_update_audio`: Increments a global byte counter and compares it against a threshold byte; if the counter has not exceeded the threshold, returns.
 - `update_audio_channel_periods`: Updates four audio channel period values by calling a setup routine for each of the four channels stored at consecutive 16-byte addresses starting at a fixed address, then computes a scroll offset from a global byte index multiplied by 32 plus an addition word, and calls a second routine for each channel with that offset.
 - `process_sprite_dma_channel`: Processes a sprite DMA channel structure pointed to by a6: if the slot is empty it allocates one, then combines high nibbles from bytes 0 and 2 of the structure into an 8-bit type index, looks up a 30-byte entry in a table indexed by that value, and populates fields at offsets 4, 8, 14, 16, 18, 19, 36 and 40 with sprite data including position, length and speed.

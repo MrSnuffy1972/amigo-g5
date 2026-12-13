@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (921264 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 69 raw-word lines |
-| Functions named and described | pass, 196 of 196 named (0 author symbols), 196 of 196 described (12 by rule, 182 by the local model) |
+| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 85 raw-word lines |
+| Functions named and described | pass, 200 of 200 named (0 author symbols), 200 of 200 described (12 by rule, 186 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1554 of 1554 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4810 of 4810 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4900 of 4900 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 35159 |
-| code | 18884 |
-| data | 778887 |
+| code | 19328 |
+| data | 778443 |
 | padding | 270 |
 | unused | 88064 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Lotus Esprit Turbo Challenge.adf:bootblock | 1 | 18 | 2 |
 | logged disk load from Lotus Esprit Turbo Challenge.adf boot-block load | 1 | 127 | 2 |
 | logged disk load from Lotus Esprit Turbo Challenge.adf boot-block load | 1 | 134 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4398 | 185 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4488 | 189 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 133 | 5 |
 
 ## Cases handled
@@ -129,6 +129,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_state_and_indices`: Calls three different routines in sequence, checks a global variable against 20, and based on bit tests of another global variable, modifies a counter value, performs bitwise operations on it, and updates several global variables with the value 1.
 - `initialize_global_value`: Writes a 16-bit constant value to a global memory location and returns zero in a register.
 - `initialize_dma_registers`: Sets all DMA control bits and interrupt enable bits to their maximum value, then copies a block of data from a program area to a custom chip register area.
+- `load_car_graphics_and_initialize_state`: Reads a global variable, divides it by 4, subtracts 16, and if the result is between 0 and 11, looks up a signed byte from a table at that index; if non-negative, selects one of two sprite data tables based on whether the value is less than 4, then copies 8 rows of word data (at offsets 0, 128, 256, 384, and 512 bytes) from a source structure into five destination planes spaced 32768 bytes apart.
+- `initialize_struct_entries_conditionally`: Reads a global variable, masks it with 1920, and compares against 1920; if the masked value does not equal 1920 it returns.
+- `reset_state_and_set_flag`: Stores 1920 at offset 156 and 15 at offset 150 of the structure in a6, then clears word values at offsets 168, 184, 200, and 216 to zero.
 - `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
 - `copy_render_data`: Copies 32-bit words and 16-bit words from multiple source addresses to a destination address with specific offsets, repeating this pattern 59 times while incrementing the destination pointer.
@@ -239,6 +242,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_shift_operations`: Sets up address pointers in registers a0, a1, and a2, then calls another routine and returns.
 - `multiply_and_branch`: Multiplies several values and uses a result to calculate a jump target for a function call.
 - `compute_bit_shifted_values`: Calculates a series of bit-shifted or bit-rotated values using a sequence of left-shifts and carry-bit propagation, then stores the resulting bytes into a destination buffer offset by a global variable.
+- `loop_shift_with_decrement`: Repeatedly shifts a register left and, if it becomes zero, updates a pointer and loads a new value from a table.
 - `looped_shift_with_table_lookup`: The routine repeatedly shifts an input value, using a table pointer when the value becomes zero, decrementing a short counter derived from an unable to be determined input register until it reaches minus one.
 - `traverse_hierarchical_tree_structure`: Iteratively descends through a tree or linked structure by checking for zero values and moving to a parent or child node using a series of conditional checks.
 - `initialize_and_shift_14`: Sets register d1 to 14, calls a routine, sets register d6 to 4, and then branches to address 18618.

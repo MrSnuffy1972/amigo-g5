@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (4878258 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 150 of 150 named (0 author symbols), 150 of 150 described (37 by rule, 24 by the local model) |
+| Functions named and described | pass, 151 of 151 named (0 author symbols), 151 of 151 described (38 by rule, 25 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1342 of 1342 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 2048 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2853 of 2853 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2858 of 2858 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2015207 |
-| code | 13936 |
-| data | 2849115 |
+| code | 13962 |
+| data | 2849089 |
 
 ## Code units
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Speedball 2 - Brutal Deluxe (1994)(Kixx)[budget][1876].ipf#adf:bootblock | 1 | 85 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 468 | 20 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1853 | 106 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 361 | 15 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 366 | 16 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | Speedball 2 - Brutal Deluxe (1994)(Kixx)[budget][1876].adf bytes 1024-2048 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Speedball 2 - Brutal Deluxe (1994)(Kixx)[budget][1876].ipf#adf bytes 1024-2048 (code never loaded by a reference run) | 1 | 0 | 0 |
@@ -213,7 +213,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `execute_complex_conditional_logic`: This routine performs a series of conditional checks on a global variable and executes another routine twice before entering a loop.
-- `execute_sequential_tasks`: Performs a series of conditional checks on a global variable and executes a sequence of subroutines, including data merging and memory clearing operations.
+- `frag_lea_movea_jsr_bsr`: Short code fragment that loads the address of a fixed memory address into a5, then copies a fixed memory address to a6, then calls another routine, then loads the address of a fixed memory address into a4, then calls another routine, then loads the address of a fixed memory address into a4.
+- `initialize_team_data_tables`: Clears a memory block via the system library, loads two data sources into a5 (one through an external routine at offset 16994, one processed as string data from offset 5AE00), then loops 12 times copying team data from source tables, merging it into destination tables, and writing it back to the destination tables.
 - `register_data_tables_first_group`: Loads the address of nine successive data tables in the code segment into a4 and calls a registration subroutine for each one.
 - `run_conditional_loop`: Checks a global variable against specific bit patterns and characters before executing a subroutine twice and entering a loop that calls another routine multiple times.
 - `register_data_tables_second_group`: Loads the address of eight successive data tables in the code segment into a4 and calls a registration subroutine for each one.

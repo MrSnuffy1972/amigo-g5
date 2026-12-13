@@ -5,6 +5,10 @@
 ### It Came from the Desert (1989)(MirrorSoft)(Disk 1 of 3)[h Nostalgy].adf:dshell
 (continued)
 
+- `dispatch_event_data`: Stores the scaled difference of the second and third arguments minus stored shorts at offsets 8 and 10 into offsets 12 and 14, then, when the high byte of the fourth argument is zero and a derived pointer is nonzero, calls the function pointer at offset 7dc4 with a set of derived arguments.
+- `insert_sorted_node`: Allocates a new structure via a library call, populates it with data from a source structure, and inserts it into a linked list in ascending order based on a 16-bit value at offset 10.
+- `find_matching_node`: Traverses a linked list and returns a pointer to a node if the 32-bit value at offset 4 and the byte at offset 9 match the provided arguments.
+- `remove_linked_list_node`: Searches a linked list for a node matching a specific 4-byte identifier composed of a byte and a word, then recursively traverses and frees child nodes before removing the target node from the list and calling another routine to deallocate the memory.
 - `traverse_and_free_list`: Recursively walks a linked list, calling itself on the node at offset 44 when that field is nonzero, then invokes another routine to free the current node before advancing to the next node.
 - `allocate_and_populate_object_array`: Allocates a memory block based on the sum of two short values and populates it by iterating through two separate loops that read data from a table and store pointers into the new block.
 - `check_accumulated_values`: Calls a routine with a pointer from a4 on the stack, then checks if the result in a0 is non-zero and if words at offsets -13526 and -13524 of a4 are non-zero; if all conditions are met, it clears d0 and checks if a byte at offset 4 of a0 is 1 or 2.
@@ -132,6 +136,7 @@
 - `convert_to_lowercase`: Checks if an input byte is an uppercase ASCII letter and adds a constant to convert it to lowercase if it is.
 - `compare_two_byte_strings`: The routine compares two byte strings byte by byte.
 - `initialize_memory_buffer`: Clears a block of memory by writing zero in a loop, stores the stack pointer and a library base pointer into a structure in a4, then conditionally calls routines based on a bit test and a return value from a library function.
+- `allocate_dos_memory_buffer`: Calls through a library dispatch vector to open dos.library and stores the resulting base pointer into a global variable at offset 3af8.
 - `load_constant_address`: Loads the constant value 7ffe into register a4 and returns.
 - `allocate_and_setup_buffer`: Allocates a memory block sized from a global variable, writes the four-byte signature 'XAN' to its start, and initializes several fields of the block, then branches on a returned pointer to either set up a callback chain or set flags in two words before recording further results into the block.
 - `move_d0_to_d5`: Moves the contents of register d0 into register d5.
@@ -154,6 +159,7 @@
 - `perform_32bit_division_2`: Performs a 32-bit integer division using the values in registers d0 and d1.
 - `execute_conditional_callback_3`: Checks if a pointer at an offset of a structure in a4 is non-zero, calls that routine, and then calls another routine using two values from the stack.
 - `execute_indirect_callbacks`: Loops to call a routine a number of times taken from a structure field, then calls it once more with two computed arguments, checks several flags, and executes indirect function pointers stored at various offsets.
+- `dispatch_conditional_callback_pairs`: Tests a global flag at offset 15110; if zero it checks whether a pointer at offset 15122 is nonzero, then calls an indirect function with two arguments derived from offsets 15120 and 15122, followed by a second call using values from offsets 15118 and 15114.
 - `pop_and_return_3`: Pops a longword from the stack into register D4 and then returns.
 - `close_resource_handle`: Checks if a provided index is within a valid range and if its corresponding pointer is non-zero; if so, it calls another routine to close the resource and clears the pointer, otherwise it sets a global error status and returns -1.
 - `call_library_vector_18`: Library stub: loads a library base from a global variable and calls the library function at offset minus 18 of that base, returning its result to the caller.

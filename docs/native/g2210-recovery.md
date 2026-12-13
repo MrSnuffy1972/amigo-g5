@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2704674 top-level bytes in 81 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 30 of 30 units identical (bytes and relocations), 14 raw-word lines |
-| Functions named and described | pass, 1978 of 1978 named (0 author symbols), 1978 of 1978 described (528 by rule, 1269 by the local model) |
+| Functions named and described | pass, 1983 of 1983 named (0 author symbols), 1983 of 1983 described (530 by rule, 1272 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 12062 of 12062 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 423525 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 43811 of 43814 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 43826 of 43829 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1685225 |
-| code | 147836 |
-| data | 704631 |
+| code | 147884 |
+| data | 704583 |
 | padding | 19014 |
 | unused | 147968 |
 
@@ -43,7 +43,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Disk-Validator | 1 | 386 | 1 |
 | Ram-Handler | 2 | 10 | 1 |
 | ramdrive.device | 3 | 436 | 37 |
-| It Came from the Desert (1989)(MirrorSoft)(Disk 1 of 3)[h Nostalgy].adf:dshell | 3 | 35578 | 1407 |
+| It Came from the Desert (1989)(MirrorSoft)(Disk 1 of 3)[h Nostalgy].adf:dshell | 3 | 35593 | 1412 |
 | 10 | 1 | 2 | 1 |
 | 7 | 1 | 2 | 1 |
 | diskfont.library | 13 | 830 | 53 |
@@ -671,6 +671,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_global_values_2`: Branches if a word at offset -3444 of a4 is non-zero, otherwise clears a word at offset -3444 of a4 and branches to another location.
 - `iterate_string_table`: Iterates through a table of up to 10 entries and calls another routine for each non-empty entry found.
 - `traverse_linked_list_3`: Calls a routine with a word from offset 8 of a5, moves the result to a local stack location, and then loops through a list of pointers, checking if a byte at offset 1 of each pointer is 100, while decrementing a word at offset -18 of a5.
+- `advance_linked_list_node_pointer`: Loads a pointer from a global variable at offset negative 8 relative to a5, adds 16 to it, and stores the result back.
 - `iterate_string_entries_2`: Clears three global words, calls a routine to get a pointer, and enters a loop that processes a sequence of entries by checking a byte, potentially calling a routine and updating a pointer and a global flag.
 - `iterate_and_execute_strings`: Calls process_table_entries_3, calls a routine with two values on the stack, calls another routine with three values on the stack, and if two 16-bit words at offsets relative to a4 match 17 and 4, stores a word at an offset relative to a5 and branches to another location.
 - `load_file_and_process_entries`: Loads two string references via pointer calls, opens a file using one of them, reads data into chip memory at address a fixed address with several parameterized calls, conditionally reads additional data if a word at offset -3480 exceeds 1.
@@ -968,6 +969,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_callback_table`: Checks a global pointer and executes a series of function calls from a table using data from various offsets.
 - `process_pending_event_callbacks`: Checks three global pointers to see if they contain non-zero values, then calls the routine pointed to by each with a specific argument before clearing that pointer.
 - `validate_and_initialize_subsystems`: Checks three global pointers by calling a routine with specific arguments, stores the results in a structure at offsets -24056, 2780, and 2788, and if all are non-zero, performs further calls to other routines and updates structure fields at offsets 2776, 2772, 2784, and 2788.
+- `frag_link_movea_tst_beq_pea_jsr_addq_br`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a4 to a0, then tests the memory at an offset from a0, then branches if the last result was zero, then pushes the address of a fixed memory address onto the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `function_epilogue_6`: Function exit sequence shared or jumped to by a routine: removes the stack frame with unlk, then returns to the caller.
 - `forward_to_scaled_value_2`: Loads two global pointers into registers a3 and a6 from offsets 174 and -24056 relative to a4, calls another routine, and returns after restoring the saved registers.
 - `initialize_global_structures`: Loads two global pointers and one additional pointer into registers, jumps to a fixed-address routine, restores the saved registers, and returns.
 - `invoke_structure_update`: Loads four argument registers and two global pointers, jumps to a fixed-address routine, restores the saved registers, and returns.
@@ -1636,9 +1639,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_buffer_with_zero`: Calls another routine to fill a buffer starting at the address stored at offset 10474 of a4 with the constant 32.
 - `increment_and_check_counter`: Increments a global variable and calls a function pointer if the value was zero before the increment.
 - `decrement_and_check_counter`: Decrements a global 16-bit variable and, if it becomes zero, calls the function pointer stored at offset 7c9e.
-- `dispatch_event_data`: Stores the scaled difference of the second and third arguments minus stored shorts at offsets 8 and 10 into offsets 12 and 14, then, when the high byte of the fourth argument is zero and a derived pointer is nonzero, calls the function pointer at offset 7dc4 with a set of derived arguments.
-- `insert_sorted_node`: Allocates a new structure via a library call, populates it with data from a source structure, and inserts it into a linked list in ascending order based on a 16-bit value at offset 10.
-- `find_matching_node`: Traverses a linked list and returns a pointer to a node if the 32-bit value at offset 4 and the byte at offset 9 match the provided arguments.
-- `remove_linked_list_node`: Searches a linked list for a node matching a specific 4-byte identifier composed of a byte and a word, then recursively traverses and frees child nodes before removing the target node from the list and calling another routine to deallocate the memory.
 
 The function list continues in: g2210-recovery-functions-2.md.

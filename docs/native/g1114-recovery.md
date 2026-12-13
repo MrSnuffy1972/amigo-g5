@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1827184 top-level bytes in 55 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 29 of 29 units identical (bytes and relocations), 10 raw-word lines |
-| Functions named and described | pass, 938 of 938 named (0 author symbols), 938 of 938 described (307 by rule, 427 by the local model) |
+| Functions named and described | pass, 944 of 944 named (0 author symbols), 944 of 944 described (308 by rule, 432 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4259 of 4259 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 400361 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 20377 of 20377 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 20577 of 20577 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 626671 |
-| code | 67502 |
-| data | 772455 |
+| code | 68194 |
+| data | 771763 |
 | padding | 12908 |
 | unused | 347648 |
 
@@ -49,7 +49,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 120 | 120 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 492 | 11 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3298 | 105 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3498 | 111 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1071 | 15 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
@@ -1001,7 +1001,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `modify_byte_from_table`: Subtracts 1 from a word at offset -17996 of a4, uses that value to index into a table at offset -31368 of a4, and writes the resulting byte to offset -20074 of a4.
 - `frag_cmpi_ble_addi_move_bra`: Short code fragment that compares the memory at an offset from a4 with 160, then branches if the comparison was less or equal, then adds 14 to the memory at an offset from a4, then copies 163 to the memory at an offset from a5, then jumps to another point in the code.
 - `perform_multiple_calls_with_calculated`: Sets a word at offset -2 of a5, calls three different routines at negative offsets from a4 using various calculated values and stack parameters, and branches to an earlier instruction.
+- `discard_stack_longwords_2`: Pops ten 32-bit values from the address register a0 into d0, discarding each one, then performs a no-op move of d0 to itself and falls through without returning.
 - `execute_until_zero`: Calls the function pointer at offset -32532 while two global shorts are non-zero, then calls the function pointer at offset -32712 and the one at offset -32214 with 100, then returns.
+- `process_scaled_table_entries`: Performs several initial setup calls, then enters a loop that reads a byte from a table at offset -31368 of a4, performs multiple calculations involving multiplication by 34 and addition of various constants to determine indices, and calls a routine multiple times with these calculated values.
 - `parse_string_delimiters`: Scans a buffer of 64-byte records, returning early if it finds byte 2, and otherwise replacing each semicolon delimiter with a null terminator while skipping past any byte 2, then loops forever over the records.
 - `frag_link_move_ext_bra`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a4 to d0, then sign-extends d0, then jumps to another point in the code.
 - `execute_subroutine_and_unlk_2`: Pushes a byte from a4 to the stack, calls a routine via a pointer from a4, and then updates two bytes at offsets in a4 based on the result in d0 and a comparison.
@@ -1058,6 +1060,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_tst_beq_move_bra`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was zero, then copies 4 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_clr_move_bra_2`: Short code fragment that clears the memory at an offset from a5, then copies 7 to the memory at an offset from a4, then copies the memory at an offset from a5 to the memory at an offset from a5, then jumps to another point in the code.
 - `update_grid_entry`: Writes the value 249 to a memory location in a table, then increments a counter until it reaches 8.
+- `display_win_percentage_label`: Calls a routine via a4 to draw text at fixed coordinates, then checks the sum of two words at offsets 8 and 10 of a5; if zero it branches to render a zero-percent string, otherwise it branches to compute and display the percentage value.
+- `compute_percentage_display_value`: Calls a routine via a4 passing the sum of two words at offsets 8 and 10 of a5 along with the value at offset 8 multiplied by 100, then compares those two words and stores either 25 or 30 into the word at offset -2 of a5 depending on which is larger.
+- `frag_move_bra_3`: Short code fragment that copies 25 to the memory at an offset from a5, then jumps to another point in the code.
+- `render_text_with_coordinates`: Calls a text rendering function with a string pointer from the program counter and a global value, then calls another routine via a4 passing fixed coordinates 190 and 184 along with the word at offset -2 of a5 as a color or style parameter, before unlinking the stack frame and returning.
 - `update_buffer_from_table`: Clears a local buffer of 29 bytes, then iterates through a range reading values from a table and incrementing a byte in the buffer based on comparison logic, then returns.
 - `compare_table_bytes`: Calls a routine using a pointer from a4, then compares a byte from a table at offset -19167 of a4 using indices from offsets -17782 and -17780 of a4, and performs a final test on a byte from the table.
 - `push_data_and_call`: Moves two words from offsets -18134 and -18132 of a4 to offsets -2 and -4 of a5, pushes a pointer to a string to the stack, pushes a long from offset -25322 of a4 to the stack, calls another routine, and then branches to another routine.

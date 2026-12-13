@@ -9,9 +9,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (902448 top-level bytes in 24 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 1 raw-word lines |
 | Functions named and described | pass, 1118 of 1118 named (0 author symbols), 1118 of 1118 described (45 by rule, 1069 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 6008 of 6008 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 6011 of 6011 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 78248 bytes, 15 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 39453 of 39493 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 39499 of 39499 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -34,6 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
+- 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - runtime segment an address: 345 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - imperium (1990)(electronic arts)/Imperium (1990)(Electronic Arts).adf:MUSIC.DAT: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 11 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 8 displacement, 3 immediate

@@ -8,10 +8,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (904896 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 44 of 44 named (0 author symbols), 44 of 44 described (14 by rule, 16 by the local model) |
+| Functions named and described | pass, 46 of 46 named (0 author symbols), 46 of 46 described (16 by rule, 16 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1078 of 1078 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1354 of 1354 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1361 of 1361 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Spindizzy Worlds (1989)(Activision)[cr HZ].adf:bootblock | 1 | 13 | 1 |
 | logged disk load from Spindizzy Worlds (1989)(Activision)[cr HZ].adf boot-block load | 1 | 89 | 4 |
-| logged disk load from Spindizzy Worlds (1989)(Activision)[cr HZ].adf boot-block load | 1 | 112 | 15 |
+| logged disk load from Spindizzy Worlds (1989)(Activision)[cr HZ].adf boot-block load | 1 | 119 | 17 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1140 | 24 |
 
 ## Cases handled
@@ -62,6 +62,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### logged disk load from Spindizzy Worlds (1989)(Activision)[cr HZ].adf boot-block load
 
+- `frag_bra_3`: Short code fragment that jumps to another point in the code.
+- `frag_lea_move_dbra_jmp`: Short code fragment that loads the address of a location in the code into a0, then loads the address of a fixed memory address into a2, then copies 1023 to d7, then copies the memory at a0 (advancing a0) to the memory at a2 (advancing a2), then loops back while counting down d7, then jumps to another point in the code.
 - `initialize_display_and_clear_chip_memory`: Writes four word values to offsets 146, 148, 142, and 144 of the structure in a6 (custom chip color registers), stores a pointer to a code table at offset 128, clears words at offsets 256 through 266, and then zeroes eight consecutive longwords starting at chip memory address a fixed address.
 - `frag_move_ori_rts`: Short code fragment that copies a location in the code to d0, then merges 51200 into d0, then copies d0 to a fixed memory address, then returns.
 - `frag_lea_move_rts`: Short code fragment that loads the address of a location in the code into a0, then copies a fixed memory address to the memory at a0, then copies 32767 to a fixed memory address, then returns.

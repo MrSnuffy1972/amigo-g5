@@ -8,19 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (920100 top-level bytes in 20 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 24 of 24 units identical (bytes and relocations), 37 raw-word lines |
-| Functions named and described | pass, 124 of 124 named (0 author symbols), 124 of 124 described (56 by rule, 61 by the local model) |
+| Functions named and described | pass, 108 of 108 named (0 author symbols), 108 of 108 described (54 by rule, 53 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1154 of 1154 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 12288 bytes, 18 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4304 of 4304 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 12288 bytes, 2 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 4105 of 4105 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 640 |
-| code | 32526 |
-| data | 787604 |
-| padding | 2 |
+| code | 31912 |
+| data | 788220 |
 | unused | 99328 |
 
 ## Code units
@@ -48,8 +47,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | Defenders of the Earth.adf bytes 78848-79360 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Defenders of the Earth.adf bytes 101376-106496 (code never loaded by a reference run) | 1 | 250 | 15 |
-| Defenders of the Earth.adf bytes 123904-129024 (code never loaded by a reference run) | 1 | 28 | 2 |
+| Defenders of the Earth.adf bytes 101376-106496 (code never loaded by a reference run) | 1 | 54 | 0 |
+| Defenders of the Earth.adf bytes 123904-129024 (code never loaded by a reference run) | 1 | 21 | 1 |
 | Defenders of the Earth.adf bytes 135168-136704 (code never loaded by a reference run) | 1 | 62 | 1 |
 
 ## Cases handled
@@ -263,7 +262,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Defenders of the Earth/Defenders of the Earth.adf: blocks 1727-1736 (bytes 884224-889344) outside the filesystem hold data, not code (opcode density 0.000, entropy 6.15)
 - Defenders of the Earth/Defenders of the Earth.adf: blocks 1738-1747 (bytes 889856-894976) outside the filesystem hold data, not code (opcode density 0.001, entropy 4.57)
 - Defenders of the Earth/Defenders of the Earth.adf: blocks 1749-1758 (bytes 895488-900608) outside the filesystem hold data, not code (opcode density 0.007, entropy 5.51)
-- 2 never-loaded region(s), 5632 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 3 never-loaded region(s), 10752 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 - 2 packed track region(s), 12288 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -440,27 +439,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 
-### Defenders of the Earth.adf bytes 101376-106496 (code never loaded by a reference run)
-
-- `add_16bit_values_with_carry`: Reads two pairs of bytes from a table and performs 16-bit addition with carry propagation using roxl.b and addx.b.
-- `frag_move_addq_andi_rts`: Short code fragment that copies a location in the code to d0 (2 times in a row), then adds 2 to a fixed memory address, then masks a fixed memory address with 127, then returns.
-- `initialize_sprite_table_entries`: Loops 128 times, calling another routine each iteration and storing the returned byte into a table pointed to by a0.
-- `or_combine_words_replicate_output`: Loops d7+1 times, reading four 16-bit words from the source in a2 and OR-ing them together into d1, then writing that combined word as four consecutive 16-bit values to the destination in a3.
-- `or_combine_longs_replicate_output`: Loops d7+1 times, reading four 32-bit longs from the source in a2 and OR-ing them together into d1, then writing that combined long as four consecutive 32-bit values to the destination in a3.
-- `or_combine_mixed_width_replicate_output`: Loops d7+1 times, reading three pairs of a 32-bit long and a 16-bit word from the source in a2, OR-ing the longs into d3 and the words into d2.
-- `or_combine_dual_long_replicate_output`: Loops d7+1 times, reading eight 32-bit longs from the source in a2.
-- `frag_lea_move_bsr_rts`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 919 to d7, then calls another routine, then loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 599 to d7, then calls another routine, then returns.
-- `frag_lea_move_bsr_rts_2`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 335 to d7, then calls another routine, then loads the address of a fixed memory address into a2, then copies 41 to d7, then calls another routine, then returns.
-- `frag_lea_move_bsr_rts_3`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 209 to d7, then calls another routine, then returns.
-- `frag_lea_move_bsr_rts_4`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 251 to d7, then calls another routine, then returns.
-- `frag_lea_move_bsr_rts_5`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 80 to d7, then calls another routine, then returns.
-- `combine_and_replicate_chipset_data`: Loads ten-word blocks from a source table in chip memory, OR-folds three overlapping groups of longs and words into d3, d4, and d5, then writes the combined result four times consecutively to a destination buffer via a3.
-- `frag_lea_move_bsr_rts_6`: Short code fragment that loads the address of a fixed memory address into a2, then loads the address of a fixed memory address into a3, then copies 511 to d7, then calls another routine, then returns.
-- `unpack_data_and_set_display_mode`: Calls three sub-routines in sequence to process data from two source buffers (at chip RAM offsets a fixed address and a fixed address) with iteration counts of 125, 17, and 43.
-
 ### Defenders of the Earth.adf bytes 123904-129024 (code never loaded by a reference run)
 
-- `frag_lea_moveq_move_addq_dbra_rts`: Short code fragment that loads the address of a location in the code into a0, then loads the address of a location in the code into a1, then loads 30 into d7, then copies the memory at a0 (advancing a0) to the memory at an offset from a1, then adds 4 to a1, then loops back while counting down d7, then returns.
 - `frag_move_lsr_andi_lsl_lea_adda_ror_rts`: Short code fragment that copies d1 to d0, then shifts d1 right by 4, then masks d0 with 15, then shifts d0 left by 5, then loads the address of a location in the code into a0, then adds d0 to a0, then copies a fixed memory address to d0, then copies an indexed entry from a0 to d0, then rotates d0 right by 4, then returns.
 
 ### Defenders of the Earth.adf bytes 135168-136704 (code never loaded by a reference run)

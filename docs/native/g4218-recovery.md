@@ -8,26 +8,26 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (3194288 top-level bytes in 155 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 131 raw-word lines |
-| Functions named and described | pass, 472 of 472 named (0 author symbols), 472 of 472 described (172 by rule, 288 by the local model) |
+| Functions named and described | pass, 489 of 489 named (0 author symbols), 489 of 489 described (183 by rule, 294 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3945 of 3945 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 137122 bytes, 260 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 13982 of 14012 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 14079 of 14109 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 14020 |
-| code | 21576 |
-| data | 3158665 |
-| padding | 27 |
+| asset | 14022 |
+| code | 21964 |
+| data | 3158274 |
+| padding | 28 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | game.slave | 1 | 272 | 12 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5292 | 182 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5389 | 199 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 34 | 18 |
 | LAH.RNC#unpacked (raw code file, load address unknown) | 1 | 8414 | 260 |
 
@@ -204,9 +204,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clamp_camera_and_process_inactive`: Clamps the horizontal coordinate stored at a global variable to a range defined by another global value and an offset of 320, then iterates over up to 16 entity pointers in a table, calling two subroutines on each entity whose word at offset 6 is zero.
 - `clamp_and_resolve_entity_collisions`: Clamps the horizontal position at offset 4 and vertical position at offset 82 of the structure in a0 against a global boundary table, then iterates over collision rectangles starting two words into that table, testing overlap with the entity's bounding box.
 - `resolve_linked_object_collisions`: Walks a linked list starting from a global pointer, comparing the x-position at offset 0 and y-position at offset 4 of the structure in a0 against each node's coordinates with a threshold of 5.
-- `mark_active_fragments_and_allocate_slots`: Iterates over entries pointed to by a1, and for each non-null entry with status zero at offset 6 and a nonzero word at offset 62, stores a byte value of 255 into a table indexed by that word minus one.
+- `copy_and_offset_structure_fields`: Copies a word from the structure at a0 to the destination at a1, advances the destination pointer by 10 bytes, copies and decrements the word at offset 4, and sets the word at offset 2 to negative 20.
+- `decrement_timer_and_clamp_counter`: Decrements the word at offset 4 of the structure in a0 if it is nonzero.
+- `tiny_addi_rts_3`: Small routine of 2 instructions that adds 1 to (a0), then returns.
+- `update_accumulator_and_store_offset`: Reads a global accumulator word, adds the previous value of itself to it, then adds 3.
+- `tiny_addi_rts_4`: Small routine of 2 instructions that adds 10 to (a0), then returns.
+- `scan_objects_and_allocate_fragments`: Clears a local flag array, then loops over 16 object pointers from a global table; for each active object with a nonzero word at offset 62 it sets the corresponding flag byte.
+- `frag_addi_cmpi_bgt_rts_4`: Short code fragment that adds 2 to the memory at a0, then compares the memory at a0 with 360, then branches if the comparison was greater, then returns.
+- `frag_move_rts_6`: Short code fragment that copies 32 to the memory at an offset from a0, then returns.
+- `frag_move_rts_7`: Short code fragment that copies 32 to the memory at an offset from a0, then returns.
+- `configure_audio_parameters_from_structure`: Clears a global byte, then reads position and velocity words from the structure in a0.
+- `frag_addi_cmpi_bgt_rts_5`: Short code fragment that adds 4 to the memory at a0, then compares the memory at a0 with 380, then branches if the comparison was greater, then returns.
+- `frag_move_rts_8`: Short code fragment that copies 1 to a fixed memory address, then returns.
 - `mark_active_objects_in_buffer`: Loops over a table of pointers using d7 as a counter, loading each pointer from a1 and checking that offset 6 is zero and offset 62 is nonzero.
 - `mark_active_fragments_and_allocate_2`: Tests a global byte and if zero, clears a long at a fixed address, then iterates over 16 entries in a fragment pointer table marking active slots by storing 255 into a local buffer indexed by the entry's field at offset 62 minus one.
+- `frag_addi_cmpi_bgt_rts_6`: Short code fragment that adds 2 to the memory at a0, then compares the memory at a0 with 360, then branches if the comparison was greater, then returns.
+- `frag_move_rts_9`: Short code fragment that copies 32 to the memory at an offset from a0, then returns.
 - `reset_linked_list_node_fields`: Iterates over a linked list via the pointer at offset 12 of each node.
 - `find_free_slot_in_table`: Scans up to 16 longword entries in a global table starting at a fixed address, looking for a null slot.
 - `remove_entry_from_table`: Searches up to 16 longword entries in a global table for a match with the pointer in a0.
@@ -291,9 +304,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_moveq_lea_move_dbra_rts_2`: Short code fragment that loads 15 into d0, then loads 0 into d1, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies d1 to the memory at a0 (advancing a0), then copies d1 to the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
 - `frag_moveq_lea_jsr_addi_cmpi_bne_rts_3`: Short code fragment that loads 0 into d0, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then calls another routine, then adds 2 to d0, then compares d0 with 64, then branches if the last result was not zero, then returns.
 - `step_color_nibbles_toward_target`: Reads the low nibble at offset d0 from two 16-bit source words pointed to by a0 and a1, compares them, and if they differ increments or decrements the value in a0 by one.
+- `frag_lea_move_bsr_btst_bne_rts`: Short code fragment that loads the address of a fixed memory address into a6, then copies 32767 to the memory at an offset from a6 (2 times in a row), then calls another routine (2 times in a row), then calls wait_for_blitter_interrupt, then tests bit 7 of a fixed memory address, then branches if the last result was not zero, then copies 32767 to a fixed memory address, then returns.
+- `initialize_congratulations_screen_display`: Sets up four sprite descriptor entries pointing into a character data block, zeroes a large buffer of over 13000 longs, copies a font or tile image from a source area into a display buffer in a nested loop of 255 rows by 39 columns, clears two arrays of 16 words to zero and to 4095 respectively.
 - `scale_color_table_upward`: Calls a blitter-wait routine once, then loops 16 rows by 16 columns reading 16-bit words from a source table and writing scaled results to a destination table.
 - `scale_color_table_downward_and_init`: Calls a blitter-wait routine once, then loops 8 rows by 16 columns scaling each nibble of source words by a multiplier that starts at 16 and decrements each row, writing scaled 16-bit results to the destination table.
+- `render_text_and_set_blitter_registers`: Checks a global countdown word; if zero it calls render_text_string_to_bitmap and resets the counter to 16.
 - `render_text_string_to_bitmap`: Reads characters from a null-terminated string pointed to by a global pointer, converts each non-space character into an 8-byte font glyph index, and writes the eight bytes of that glyph into eight separate rows spaced 200 bytes apart in a screen buffer.
+- `frag_tst_bpl_lea_move_rts_2`: Short code fragment that tests the memory at a0, then branches if the last result was not negative, then loads the address of a fixed memory address into a0, then copies a0 to a fixed memory address, then returns.
 - `convert_score_and_render_text`: Reads a 32-bit score from a global variable, converts it into five ASCII digit characters stored at a buffer address, then iterates over a null-terminated message string converting each character into an 8-byte font glyph written to eight rows spaced 200 bytes apart in a screen buffer.
 - `display_score_with_raster_sync`: Converts a global 32-bit score value into five ASCII digit characters at a buffer, then renders a null-terminated message string by writing each character's 8-byte font glyph into eight rows spaced 200 bytes apart in a screen buffer.
 - `wait_for_raster_line`: Busy-waits by reading the beam position registers (VPOSR/VHPOSR) until the display beam reaches a given raster line, then returns.

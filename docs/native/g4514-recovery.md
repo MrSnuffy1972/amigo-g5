@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2044082 top-level bytes in 102 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 16 of 16 units identical (bytes and relocations), 60 raw-word lines |
-| Functions named and described | pass, 622 of 622 named (0 author symbols), 622 of 622 described (312 by rule, 267 by the local model) |
+| Functions named and described | pass, 643 of 643 named (0 author symbols), 643 of 643 described (327 by rule, 273 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3454 of 3454 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 12739 of 12793 instructions identical in start and length, 26 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 12931 of 12985 instructions identical in start and length, 26 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 692606 |
-| code | 42438 |
-| data | 1309019 |
+| asset | 691609 |
+| code | 43094 |
+| data | 1309360 |
 | padding | 19 |
 
 ## Code units
@@ -38,8 +38,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | objects7 | 3 | 7 | 1 |
 | objects8 | 3 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 64 | 53 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 595 | 37 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 185 | 11 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 686 | 52 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 286 | 17 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 33 | 11 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 50 | 29 |
 
@@ -660,6 +660,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_words_loop_from_d3`: Moves a0 to d0 and tests bit 1; if set it branches away.
 - `frag_move_lsr_subq_movea_dbra_rts_4`: Short code fragment that copies d3 to d0, then copies d3 to d1, then shifts d1 right by 2, then subtracts 1 from d1, then copies d2 to a1, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d1, then returns.
 - `return_constant_13`: Returns the constant an address in d0 to the caller without any other effect.
+- `empty_stub_26`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_tst_bne_cmp_move_rts`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was not zero, then compares d0 with 37, then branches if the last result was not zero, then copies 8 to the memory at an offset from a4, then copies 50 to the memory at an offset from a4, then copies 8 to the memory at an offset from a4, then copies 50 to the memory at an offset from a4, then returns.
+- `frag_cmp_bne_move_rts`: Short code fragment that compares d0 with 35, then branches if the last result was not zero, then copies 2 to the memory at an offset from a4, then copies 50 to the memory at an offset from a4, then copies 2 to the memory at an offset from a4, then copies 50 to the memory at an offset from a4, then returns.
+- `frag_cmp_bne_move_rts_2`: Short code fragment that compares d0 with 33, then branches if the last result was not zero, then copies 4 to the memory at an offset from a4, then copies 50 to the memory at an offset from a4, then copies 4 to the memory at an offset from a4, then copies 50 to the memory at an offset from a4, then returns.
+- `frag_cmp_bne_move_rts_3`: Short code fragment that compares d0 with 20, then branches if the last result was not zero, then copies 16 to the memory at an offset from a4, then copies 99 to the memory at an offset from a4, then copies 16 to the memory at an offset from a4, then copies 99 to the memory at an offset from a4, then returns.
+- `frag_cmp_bne_move_rts_4`: Short code fragment that compares d0 with 36, then branches if the last result was not zero, then copies 64 to the memory at an offset from a4, then copies 50 to the memory at an offset from a4, then copies 64 to the memory at an offset from a4, then copies 50 to the memory at an offset from a4, then returns.
+- `frag_cmp_bne_not_rts`: Short code fragment that compares d0 with 17, then branches if the last result was not zero, then inverts the memory at an offset from a4, then returns.
+- `frag_cmp_bne_movea_eori_rts`: Short code fragment that compares d0 with 89, then branches if the last result was not zero, then copies the memory at an offset from a4 to a0, then exclusive-ors 512 into the memory at an offset from a0, then returns.
+- `frag_cmp_bmi_bhi_sub_move_rts`: Short code fragment that compares d0 with 80, then branches if the last result was negative, then compares d0 with 87, then branches if the comparison was higher (unsigned), then subtracts 80 from d0, then copies d0 to the memory at an offset from a4, then copies 1 to the memory at an offset from a4, then returns.
+- `frag_cmp_bne_lea_addq_rts`: Short code fragment that compares d0 with 88, then branches if the last result was not zero, then loads the address of the memory at an offset from a4 into a0, then adds 1 to the memory at an offset from a0, then loads the address of the memory at an offset from a4 into a0, then adds 1 to the memory at an offset from a0, then returns.
+- `empty_stub_27`: Empty routine: returns to the caller immediately without doing anything.
+- `scan_list_for_size_match`: Loads a pointer from a global variable, adds four to it, and reads a word value from another global.
+- `frag_subq_bra_2`: Short code fragment that subtracts 8 from a0, then jumps to another point in the code.
+- `clear_counter_and_wait_flag`: Saves registers d2, d3, and a2 on the stack, then clears a 16-bit word at a global variable offset from a4.
 - `send_io_request_and_close_device_2`: Checks whether a longword at offset 18 of a structure at offset -28694 from a4 is nonzero; if so it sets a command word to decimal 10 in an IO request block, stores the structure pointer into the request, calls exec.DoIO to submit it, then calls exec.CloseDevice to close the device.
 - `install_joystick_interrupt_server`: Initializes an interrupt node at offset negative 28672 from a4 by setting type to 2, priority to 9, clearing the flags field, storing a4 as the node's data pointer, and loading a handler address from a table.
 - `frag_bra_move_rts`: Short code fragment that jumps to another point in the code, then copies 49152 to a fixed memory address, then returns.
@@ -671,6 +685,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `free_chip_memory_block`: Checks that the pointer in a0 is nonzero and that the field at offset 8 of the structure it points to is also nonzero.
 - `frag_move_beq_adda_bsr_movea_moveq_jsr_2`: Short code fragment that copies a0 to d0, then branches if the last result was zero, then copies a0 to the stack, then adds 12 to a0, then calls another routine, then copies the top of the stack to a1, then loads 44 into d0, then calls another routine, then returns.
 - `iterate_and_free_table_entries`: Loops over 25 entries indexed by d2 (doubled twice for longword addressing) in a table relative to a4.
+- `frag_move_movea_jsr_movem_jmp`: Short code fragment that copies d7 to d1, then copies the memory at an offset from a4 to a6, then calls shutdown_game_and_free_resources, then restores saved registers from the stack, then jumps to another point in the code.
 - `free_linked_list_of_memory_blocks`: Looks up a pointer from a table indexed by d0 (doubled twice for longword indexing) relative to a4.
 - `free_linked_pointer_tree`: Walks a tree of pointers starting at a0, counting nodes until a null terminator is found, then frees the entire pointer block via a memory-free routine.
 - `shutdown_game_and_free_resources`: Frees color maps, copper lists, view port copper lists, and memory blocks associated with the game's graphics setup, closes open library handles via CloseLibrary and FreeMem, removes a joystick interrupt server if active, sends an I/O request to close a device, and iterates over a table of 25 entries to free them before returning.
@@ -679,6 +694,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_move_jsr`: Short code fragment that copies the memory at a0 (advancing a0) to the memory at an offset from a3, then calls another routine.
+- `setup_blt_and_copy_rows`: Calls two routines through offsets in a library pointer loaded from a global, then writes 33856 to DMACON.
+- `frag_movea_bsr_jsr_rts`: Short code fragment that copies the top of the stack to a4, then calls another routine, then copies the memory at an offset from a4 to a6, then calls another routine (2 times in a row), then returns.
+- `blit_rows_with_dma_trigger`: Loops an outer count from d2 times, and inside loops 20 times reading a byte from the buffer in a0, computing a combined offset by shifting it left seven and five bits and adding the results, forming an address relative to a2, then calling a routine through a library jump table.
+- `empty_stub_28`: Empty routine: returns to the caller immediately without doing anything.
+- `update_blt_source_destination`: Increments a 16-bit global counter and resets it to one if it exceeds ten.
+- `lookup_byte_from_grid_table`: Computes a row offset by shifting d1 right four bits and multiplying by a global stride value, then shifts d0 right four and adds one to form a column index.
 - `read_joystick_and_mouse_input`: Clears four 16-bit counters in global variables relative to a4, then reads JOY0DAT from custom chip register a fixed address (shifted right by 16 if the port flag in d0 indicates port 2).
 - `empty_stub_14`: Empty routine: returns to the caller immediately without doing anything.
 - `render_score_and_blit_sprites`: Converts a 16-bit unsigned value in d2 into four BCD digits stored in a 4-byte buffer at offset -31671 from a4, then compares the first byte to ASCII zero and skips two bytes if not equal.

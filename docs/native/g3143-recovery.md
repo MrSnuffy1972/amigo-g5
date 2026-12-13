@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901872 top-level bytes in 15 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 15 of 15 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 269 of 269 named (0 author symbols), 269 of 269 described (113 by rule, 146 by the local model) |
+| Functions named and described | pass, 270 of 270 named (0 author symbols), 270 of 270 described (114 by rule, 146 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 222 of 222 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 23500 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4590 of 4590 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4594 of 4594 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2910 |
-| code | 1154 |
-| data | 252760 |
+| code | 1160 |
+| data | 252754 |
 | padding | 1464 |
 | unused | 643584 |
 
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | CJ in the USA (1992)(Codemasters)[cr CSL].adf:USA.DAT#unpacked | 1 | 4137 | 249 |
 | CJ in the USA (1992)(Codemasters)[cr CSL].adf:bootblock | 1 | 9 | 1 |
 | logged disk load from CJ in the USA (1992)(Codemasters)[cr CSL].adf boot-block load | 1 | 96 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
@@ -367,6 +367,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_eor_pea_move_lea`: Short code fragment that exclusive-ors d6 into the memory at a6, then exclusive-ors d6 into the memory at an offset from a6, then pushes the address of a location in the code onto the stack, then copies the top of the stack to a fixed memory address, then loads the address of a location in the code into a6, then copies the memory at an offset from a6 to d0.
+- `frag_move_subq_bne`: Short code fragment that copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then subtracts 4 from d0, then branches if the last result was not zero.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

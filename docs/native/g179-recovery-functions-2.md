@@ -131,10 +131,6 @@
 - `_sp_updatexy`: Copies a 16-bit word from offset 12 of the stack frame to offset 4 of a structure pointed to by a pointer at offset 8 of a second structure, copies a 16-bit word from offset 14 of the stack frame to offset 6 of that same structure, and calls another routine if a 16-bit value at offset 16 of the stack frame is non-zero.
 - `_sp_update`: Loads a pointer from offset 8 of a5 into a2 and branches to another location if a2 is not zero, otherwise it returns.
 - `_remove_sprite`: Loads a pointer from offset 12 of a5 into a2 and branches to another location if a word at offset 16 of a5 is zero or if a specific global value is non-zero; otherwise, it checks if the pointer in a2 is non-zero and branches to another routine.
-- `traverse_and_call_list`: Compares a2 and a3 and branches if they are equal, tests if a 16-bit word at offset 12 of a3 is non-zero, and if so, pushes the pointer at offset 8 of a3 onto the stack, calls a routine via an offset of negative 30544 from the address in a4, pops the value, moves the pointer at offset 4 of a3 into a3, and branches back to the start of this routine; otherwise it returns.
-- `update_linked_list`: Checks a 16-bit word at offset 12 of a3; if zero, it calls another routine using a pointer from offset 8 of a3, then enters a loop that checks the same offset and calls another routine if zero, before finally updating two longwords at offsets -4 and -8 of a structure in a5 from a2 and calling another routine.
-- `update_structure_pointers`: Copies two longwords from a source pointer in a2 to offsets minus 4 and minus 8 of a structure in a5, calls another routine, and then conditionally performs pointer swaps or assignments between the values at offsets minus 4 and minus 8 of the structure and the value at offset 8 of the structure.
-- `copy_pointer_from_offset`: Copies a longword from an offset of minus 4 from a structure in a5 to an offset of 8 from the same structure.
 - `_calc_noise`: Sets a global value based on several conditions involving sonar status, area height, contour display settings, motor type, and propeller type, using various arithmetic operations including multiplication and division.
 - `_rand_mod`: Loads a word from an offset of 8 from a structure in a5, and if it is not greater than zero, negates it, extends it to a longword, and stores it in a global variable.
 - `update_random_seed`: Shifts a longword at a specific memory location left by one bit, and if the resulting value does not have bits 31 or 30 set, performs an XOR operation with a constant before calling another routine with a calculated shift amount in d1.
@@ -546,7 +542,6 @@
 - `_ship_attack`: Calculates a ship's new coordinates by adding an offset from a table and a value from a random number generator to its current position, calls _move_ship, and then performs conditional weapon firing logic based on a value retrieved from a table.
 - `test_global_word`: Tests a global word and branches to another routine if the word is not zero; otherwise it branches to another routine.
 - `execute_missile_fire_logic`: Checks a global word, calls another routine, and if certain bitwise and magnitude conditions are met involving a global value and a distance check, it calls other routines to fire depth, torpedo, or missiles.
-- `execute_missile_fire`: Checks a word at offset 4 of a structure in a0, calls another routine, and if a bitwise AND of the result and a word from the structure in a0 is zero, pushes a pointer from a2 onto the stack and calls another routine.
 - `_move_ship`: Updates a ship's coordinates and depth based on its current state, calculates distance to a target, and modifies several status flags within the ship structure.
 - `_distance`: Tests a word at offset 8 of a structure in a5 and, if it is not less than or equal to zero, loads it into d0.
 - `_ro_distance`: Subtracts a word at offset 18 of a structure in a2 from a global word, subtracts a word at offset 16 of the same structure from another global word, and calls another routine with these two values.
@@ -563,18 +558,10 @@
 - `_s_collide`: Compares two longwords loaded from offsets of a5 and returns if they are equal.
 - `handle_collision`: Initializes a collision response by calling a routine, calculating distance, and triggering an explosion effect.
 - `_fire_torpedo`: Calls a routine, then checks bit 0 of d0 and returns 0 if it is set, otherwise it returns 1.
-- `create_torpedo_and_calculate_angle`: Sets a word in a structure to 1, calls a print routine, calls a routine, calls a torpedo creation routine, calls a ship angle routine, and performs arithmetic to store a calculated word back into the structure.
-- `update_offset_via_a3_2`: Copies a word from offset negative 2 from a5 to offset 38 of the structure in a3, calls another routine, and then performs arithmetic on d0 using a global variable and a constant before calling another routine again.
-- `update_offset_via_a3`: Calls another routine, performs arithmetic on the result using a global variable, and stores the result at offset 36 of the structure in a3.
 - `_fire_missile`: Pushes the contents of a2 onto the stack and calls another routine, then checks bit 0 of the returned value to decide whether to clear a register or branch to another location.
-- `create_missile_and_set_angle`: Sets a word in a structure to 1, calls a print routine, calls a routine, calls a torpedo creation routine using a value from a structure, calls a ship angle routine, and stores a calculated word into the structure.
-- `update_offset_via_a2_2`: Copies a word from offset negative 2 from a5 to offset 38 of the structure in a2, calls another routine, and then performs arithmetic on d0 using a global variable and a constant before calling another routine again.
-- `update_offset_via_a2`: Calls another routine, performs arithmetic on the result using a global variable, and stores the result at offset 36 of the structure in a2.
 - `_fire_depth`: Calls a routine, checks bit 0 of the result, and if it is zero, sets d0 to 47 and branches.
-- `calculate_depth_charge`: Calculates a value by shifting d0, pushes a pointer from a global table to the stack, calls a printing routine, calls another routine, stores a modified d0 into a global variable, calls a distance routine, and stores the results into two global variables.
 - `_do_depth_charges`: Subtracts a value from a global word, calls a routine via a pointer in a4, clears the global word, and if certain bit conditions are met, updates a global word with a calculated value, calls _explode, and calls _msg_printf with a pointer from a message table.
 - `_create_torpedo`: Compares a value in a1 with the address of a global variable, calls a weapon creation routine with specific parameters, and branches.
-- `create_weapon_structure`: Calls another routine to create a weapon, then copies several fields from a structure in a5 to the new structure in a2, and if a specific byte in a5 is 1, it performs a calculation involving addition and division to update a word at offset 24 of the new structure.
 - `_move_acoustic`: Checks a word at offset 60 of a structure pointed to by a pointer at offset 76 of a structure in a2; if non-zero, it sets a word at offset 70 of the a2 structure to 1, calls another routine, and if a word at offset 8 of the a2 structure is 20, sets d0 to 7.
 - `_make_angry`: Sets a global word to one and clears five other global words at specific memory locations.
 - `_clear_weapons`: Iterates through a linked list starting from a global variable, calling a torpedo retrigger routine if a 16-bit value at offset 8 of a list element is 20, calling three different routines via pointers stored at offsets 54, 50, and 0 of the element, and updating the global variable with the next pointer in the list.
@@ -1606,3 +1593,21 @@
 - `write_byte_to_three_pointers`: Writes the same byte from a register to the memory locations pointed to by three registers.
 - `call_subroutines`: Calls two different subroutines in succession and then returns.
 - `mask_structure_byte`: Loads a pointer from offset 744 of the structure in a5 into a1, compares the byte at that pointer to 255, and if they are equal, masks the byte at that pointer with 15 and increments the pointer before branching to another routine.
+- `check_table_byte_2`: Loads two pointers from a structure in a5, fetches a byte from a table in a4 using a zeroed d0, and returns if the byte is not 255.
+- `update_data_and_branch`: Uses a scaled index in d0 to fetch a value from a table in a4, modifies bytes at a1 and a0 based on bit tests of the fetched value and a byte at a1, and branches to other routines depending on the results.
+- `update_status_flags_2`: Sets bit 0 of a byte at the address in a1, checks bit 7 of d1, and if bit 7 is not set, compares a byte from a0 against the values 24 and 23; if the byte matches neither, it sets bit 1 of the byte at the address in a1 and moves the address in a1 to a3 before branching.
+- `set_bit_and_check_flags`: Sets bit 1 of a byte at a1, then loads a byte from a0, uses it as a shifted index to load a longword from a4 into d1, and checks specific bits in d1 and a byte from a1 to decide whether to branch or update a pointer in a3.
+- `set_bit_and_branch_2`: Sets bit 2 of a byte at the location pointed to by a3 and branches to another routine.
+- `set_multiple_bits`: Sets bits 0, 1, and 2 of three consecutive bytes in memory starting at an offset from a1 and branches to another routine.
+- `decode_compressed_audio_stream`: Calculates a base division value by dividing a constant by a value at offset 28 of a structure, then iterates through a bitstream to decode compressed data into a buffer.
+- `calculate_offset_address_2`: Masks d0 with 63, checks bit 0 of the byte at the address in a2 and increments a2, and if bit 0 was not set, shifts d0 left by 3 and adds the result to a6 before branching.
+- `parse_narrator_data_stream_2`: Reads a structured data stream from a pointer in a3, extracting byte values at specific offsets to perform divisions against a value at offset 32 of a structure in a5.
+- `decode_bitstream_loop`: Enters a loop where it loads a byte from a1 and increments it, masks it with 63, tests bit 1 of the byte at a2 and increments a2, and if bit 1 is not set, it shifts the value in d0 left by 3, adds it to d1, and repeats the loop.
+- `decode_variable_bitstream_audio`: Decodes a compressed audio stream by iterating through a bitstream, calculating division values from a structure, and writing decoded bytes to a destination buffer.
+- `calculate_division_value`: Swaps d5, adds d6 to it, divides a value from a structure in a5 by the result, stores the byte in the byte before a6, decrements a1 and a2, and branches to another routine.
+- `divide_and_store_byte`: Divides a long value by 110, then stores the result in a memory location pointed to by a value from a structure, or returns if the value is 255.
+- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
+- `check_list_entry_validity`: Loads three pointers from a structure in a5, performs bitwise checks on bytes at specific offsets within that structure, and returns if a byte at offset 234 equals 255; otherwise, it calls another routine.
+- `test_bits_and_branch`: Shifts d5 left by 2, loads a longword from a table using d5 as an index into d3, and then tests bit 20 and bit 25 of d3 to perform conditional branches or move 24 into d6 and branch to another location.
+- `increment_three_pointers_2`: Increments three registers by one and branches to another routine.
+- `select_voice_parameter_and_call`: Tests various bits in d2 and d3 to select a constant value in d1, then calls another routine.

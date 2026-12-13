@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (902048 top-level bytes in 87 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 53 of 53 units identical (bytes and relocations), 63 raw-word lines |
-| Functions named and described | pass, 4036 of 4036 named (670 author symbols), 4036 of 4036 described (872 by rule, 3104 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 7276 of 7276 (100.00%) |
+| Functions named and described | pass, 4023 of 4023 named (670 author symbols), 4023 of 4023 described (872 by rule, 3091 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 8329 of 8329 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 72895 of 72918 instructions identical in start and length, 6 mismatches |
 
@@ -46,7 +46,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | loadwb | 11 | 362 | 22 |
 | db | 8 | 13310 | 1077 |
 | wait | 2 | 392 | 12 |
-| Hunt for Red October, The.adf:HFRO | 3 | 17803 | 750 |
+| Hunt for Red October, The.adf:HFRO | 3 | 17803 | 737 |
 | Port-Handler | 1 | 306 | 1 |
 | Disk-Validator | 1 | 386 | 1 |
 | Ram-Handler | 2 | 1674 | 94 |
@@ -85,7 +85,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 77 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 81 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 4 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 operand, 1 displacement, 1 branch displacement
 - Hunt for Red October, The/Hunt for Red October, The.adf: blocks 900-900 (bytes 460800-461312) outside the filesystem hold data, not code (opcode density 0.004, entropy 1.11)

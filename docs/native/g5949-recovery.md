@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901200 top-level bytes in 56 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 76 raw-word lines |
-| Functions named and described | pass, 455 of 455 named (42 author symbols), 455 of 455 described (176 by rule, 199 by the local model) |
+| Functions named and described | pass, 472 of 472 named (42 author symbols), 472 of 472 described (189 by rule, 202 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1689 of 1689 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 11982 of 11982 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 12091 of 12091 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 535569 |
-| code | 41116 |
-| data | 307761 |
-| padding | 12658 |
+| code | 41464 |
+| data | 307412 |
+| padding | 12659 |
 | unused | 4096 |
 
 ## Code units
@@ -32,7 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | loadwb | 11 | 362 | 22 |
 | icon.library | 15 | 1460 | 109 |
 | diskfont.library | 13 | 830 | 67 |
-| Amiga Karate v1.0 (1987)(Lucky-Soft).adf:  AMIGA KARATE | 94 | 8998 | 250 |
+| Amiga Karate v1.0 (1987)(Lucky-Soft).adf:  AMIGA KARATE | 94 | 9107 | 267 |
 | Amiga Karate v1.0 (1987)(Lucky-Soft).adf:spdata | 1 | 71 | 1 |
 | Amiga Karate v1.0 (1987)(Lucky-Soft).adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
@@ -470,6 +470,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `draw_text_with_wrap_offset`: Reads four long-word arguments from the stack frame, then adds 10000 to the third argument if it is below that threshold and advances a string pointer by one byte; otherwise subtracts 8 from the first argument.
 - `render_string_with_cursor_wrap`: Reads bytes from the string in a0, calls the sprite data routine for each non-zero byte, advances d0 by 8 and wraps to the next line by adding 9 to d1 when d0 exceeds 312, returning when a zero byte is found.
 - `select_sprite_data_and_copy_planes`: Selects a sprite data table pointer in a2 by comparing d2 against constants 40, 41, 38, 60, 61 and 32, computes a byte offset from d0 and d1 into a memory block via a slot allocator call, loads five plane pointers from the returned record, then calls a masked-plane copy routine with the selected source data.
+- `render_character_glyph`: Selects a character glyph bitmap address from a table based on an input value at offset 16, calculates the source bitmap coordinates using offsets 8 and 12, retrieves five plane base addresses, and copies masked bytes to multiple bit planes via a helper routine.
 - `copy_masked_bytes_to_five_planes`: For each of d0+1 rows, reads up to five bytes from a0 selecting which ones to use based on bits 0 through 4 of d6, writes the selected or zeroed values to five separate plane pointers (a1 through a5) at offset d7, advances a0 by one and d7 by forty each iteration, then loops via dbra.
 - `_CloseWorkBench`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
 - `_AutoRequest`: Saves d2-d3 and a2-a3-a6, copies six longword arguments from the stack into a0-a3 and d0-d3, jumps through the library base at offset minus 348, then restores the registers and returns.
@@ -486,13 +487,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
 - `frag_bra_3`: Short code fragment that jumps to another point in the code.
 - `frag_bra_4`: Short code fragment that jumps to another point in the code.
+- `jump_to_toggle_flag_and_call_routine`: Jump stub: passes control straight on to toggle_flag_and_call_routine.
 - `frag_move_bra_5`: Short code fragment that copies 1 to the memory at an offset from a6, then jumps to another point in the code.
 - `cycle_phase_and_render_frame`: Increments a global byte at d15 offset 136 wrapping it at 2, and when it exceeds 2 resets it to zero then calls another routine with arguments 1 and 2 before branching onward.
 - `frag_move_eori_moveq_bsr_addq_bra`: Short code fragment that copies a fixed memory address to d0, then exclusive-ors 1 into d0, then copies d0 to a fixed memory address, then loads 2 into d0, then copies d0 to the stack (2 times in a row), then calls another routine, then adds 8 to a7, then jumps to another point in the code.
 - `toggle_flag_and_call_routine`: Toggles the byte at global address a fixed address by XOR-ing it with 1, pushes constants 3 and 2 onto the stack and calls another routine, then cleans up 8 bytes of stack.
 - `run_frame_state_machine`: Increments a 16-bit counter at offset -12 of the stack frame in a6 each iteration and resets it along with six local bytes when an input byte at offset -13 equals '@' or the counter reaches 2000.
 - `render_status_bar_with_switch`: Calls a text-rendering routine with a local buffer and fixed dimensions, clears a byte at offset -2 of the frame, then reads a byte from offset 11 and uses it as an index into a four-way jump table (values 0 through 3) to select one of four rendering paths.
-- `frag_tst_bne_lea_bra`: Short code fragment that tests d0, then branches if the last result was not zero, then loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_bra_5`: Short code fragment that jumps to another point in the code.
+- `frag_bra_6`: Short code fragment that jumps to another point in the code.
+- `frag_bra_7`: Short code fragment that jumps to another point in the code.
+- `frag_bra_8`: Short code fragment that jumps to another point in the code.
+- `frag_moveq_move_pea_jsr_lea_bra`: Short code fragment that loads 10 into d0, then copies d0 to the stack, then pushes the address of the memory at an offset from a6 onto the stack, then pushes the address of a fixed memory address onto the stack, then calls copy_bytes_counted, then loads the address of the memory at an offset from a7 into a7, then jumps to another point in the code.
+- `frag_move_cmpi_bls_subq_bne_lea_bra`: Short code fragment that copies a fixed memory address to d0, then compares d0 with 0, then branches if the comparison was lower or same (unsigned), then subtracts 1 from d0, then branches if the last result was not zero, then loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_bra`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_moveq_move_pea_jsr_bra`: Short code fragment that loads the address of a fixed memory address into a0, then loads 9 into d0, then copies d0 to the stack, then pushes the address of the memory at an offset from a6 onto the stack, then copies a0 to the stack, then calls copy_bytes_counted, then loads the address of the memory at an offset from a7 into a7, then jumps to another point in the code.
+- `frag_move_tst_bne_lea_bra`: Short code fragment that copies a fixed memory address to d0, then tests d0, then branches if the last result was not zero, then loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_lea_moveq_move_pea_jsr_bra_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads 11 into d0, then copies d0 to the stack, then pushes the address of the memory at an offset from a6 onto the stack, then copies a0 to the stack, then calls copy_bytes_counted, then loads the address of the memory at an offset from a7 into a7, then jumps to another point in the code.
+- `frag_move_tst_bne_lea_bra_2`: Short code fragment that copies a fixed memory address to d0, then tests d0, then branches if the last result was not zero, then loads the address of a fixed memory address into a0, then jumps to another point in the code.
 - `render_game_text_and_blt_bitmaps`: Copies a byte string from a global table into a local buffer via a handler call, formats a numeric value with a decimal separator character, then computes two source and destination addresses by indexing into a global table with alternating bit-flip selection.
 - `initialize_player_slots_and_clear_state`: Clears the slot counter at a global byte, then for each slot below the limit sets flag bytes in several player tables to one, zeroes a word, calls the slot allocator with type three, marks the returned record fields with value one and six, and increments the counter.
 - `run_match_setup_and_input_loop`: Initializes match state by clearing global counters, toggling a flag byte, and calling a setup routine, then builds a list of up to three fighter entries by reading from a selection table and drawing each via sprite placement.
@@ -502,6 +514,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `append_two_strings`: Copies the first string argument byte by byte into the destination pointer until a null terminator is written, then decrements the destination pointer by one to overwrite that null and copies the second string argument in the same manner, restoring registers a0-a2 before returning.
 - `fill_memory_with_byte_count`: Writes the byte value from the third argument into successive bytes of the buffer pointed to by the first argument, decrementing the count from the second argument each iteration via dbra until it reaches minus one, then restores d1/a0 and returns.
 - `frag_link_movem_movea_moveq_addq_tst_bn`: Short code fragment that creates a stack frame in a6, then saves registers on the stack, then copies the memory at an offset from a6 to a0, then loads 255 into d0, then adds 1 to d0, then tests the memory at a0 (advancing a0), then branches if the last result was not zero, then restores saved registers from the stack, then removes the stack frame held in a6, then returns.
+- `search_string_in_data_block`: Reads a length byte from the first parameter, searches for a substring within a data block using two helper routines, and loops incrementing a pointer until a match is found or the search returns negative one.
+- `frag_movea_suba_move_movem_unlk_rts`: Short code fragment that copies the memory at an offset from a6 to a0, then subtracts a0 from a1, then copies a1 to d0, then restores saved registers from the stack, then removes the stack frame held in a6, then returns.
+- `compare_memory_blocks`: Compares bytes from two memory locations pointed to by parameters at offsets 8 and 12 of the stack frame, up to a count given at offset 16.
+- `frag_link_movem_movea_moveq_cmp_beq_tst`: Short code fragment that creates a stack frame in a6, then saves registers on the stack, then copies the memory at an offset from a6 to a0, then loads 0 into d0, then compares d1 with the memory at a0, then branches if the last result was zero, then tests the memory at a0 (advancing a0), then branches if the last result was zero, then adds 1 to d0, then jumps to another point in the code.
+- `function_epilogue_21`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 - `init_intuition_request`: Opens the intuition library, stores the handle in a global variable, and performs an auto request with fixed dimensions.
 - `tiny_addq_moveq_rts`: Small routine of 3 instructions that adds 1 to (a1), then loads 0 into d0, then returns.
 - `reset_ten_slots_and_init_display`: Loops ten times calling another routine with each index value, then reads a byte from a table indexed by a global variable and passes it to another routine.

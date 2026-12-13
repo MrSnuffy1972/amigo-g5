@@ -5,24 +5,6 @@
 ### narrator.device
 (continued)
 
-- `check_table_byte_2`: Loads two pointers from a structure in a5, fetches a byte from a table in a4 using a zeroed d0, and returns if the byte is not 255.
-- `update_data_and_branch`: Uses a scaled index in d0 to fetch a value from a table in a4, modifies bytes at a1 and a0 based on bit tests of the fetched value and a byte at a1, and branches to other routines depending on the results.
-- `update_status_flags_2`: Sets bit 0 of a byte at the address in a1, checks bit 7 of d1, and if bit 7 is not set, compares a byte from a0 against the values 24 and 23; if the byte matches neither, it sets bit 1 of the byte at the address in a1 and moves the address in a1 to a3 before branching.
-- `set_bit_and_check_flags`: Sets bit 1 of a byte at a1, then loads a byte from a0, uses it as a shifted index to load a longword from a4 into d1, and checks specific bits in d1 and a byte from a1 to decide whether to branch or update a pointer in a3.
-- `set_bit_and_branch_2`: Sets bit 2 of a byte at the location pointed to by a3 and branches to another routine.
-- `set_multiple_bits`: Sets bits 0, 1, and 2 of three consecutive bytes in memory starting at an offset from a1 and branches to another routine.
-- `decode_compressed_audio_stream`: Calculates a base division value by dividing a constant by a value at offset 28 of a structure, then iterates through a bitstream to decode compressed data into a buffer.
-- `calculate_offset_address_2`: Masks d0 with 63, checks bit 0 of the byte at the address in a2 and increments a2, and if bit 0 was not set, shifts d0 left by 3 and adds the result to a6 before branching.
-- `parse_narrator_data_stream_2`: Reads a structured data stream from a pointer in a3, extracting byte values at specific offsets to perform divisions against a value at offset 32 of a structure in a5.
-- `decode_bitstream_loop`: Enters a loop where it loads a byte from a1 and increments it, masks it with 63, tests bit 1 of the byte at a2 and increments a2, and if bit 1 is not set, it shifts the value in d0 left by 3, adds it to d1, and repeats the loop.
-- `decode_variable_bitstream_audio`: Decodes a compressed audio stream by iterating through a bitstream, calculating division values from a structure, and writing decoded bytes to a destination buffer.
-- `calculate_division_value`: Swaps d5, adds d6 to it, divides a value from a structure in a5 by the result, stores the byte in the byte before a6, decrements a1 and a2, and branches to another routine.
-- `divide_and_store_byte`: Divides a long value by 110, then stores the result in a memory location pointed to by a value from a structure, or returns if the value is 255.
-- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
-- `check_list_entry_validity`: Loads three pointers from a structure in a5, performs bitwise checks on bytes at specific offsets within that structure, and returns if a byte at offset 234 equals 255; otherwise, it calls another routine.
-- `test_bits_and_branch`: Shifts d5 left by 2, loads a longword from a table using d5 as an index into d3, and then tests bit 20 and bit 25 of d3 to perform conditional branches or move 24 into d6 and branch to another location.
-- `increment_three_pointers_2`: Increments three registers by one and branches to another routine.
-- `select_voice_parameter_and_call`: Tests various bits in d2 and d3 to select a constant value in d1, then calls another routine.
 - `test_bits_and_call`: Tests bit 12 of d7 and branches if clear, then tests bit 9 of d7 and branches if clear; otherwise, it loads 38 into d1, calls another routine, and branches to another location.
 - `test_bit_and_call`: Tests bit 10 of d7, and if it is clear, branches to another location; otherwise, it loads 38 into d1, calls another routine, and branches to another location.
 - `branch_on_bit_test`: Tests bit 4 of the byte at offset 1 of the structure in a3; if it is set, it branches to another routine, otherwise it loads 27 into d1, calls another routine, and branches to another routine.

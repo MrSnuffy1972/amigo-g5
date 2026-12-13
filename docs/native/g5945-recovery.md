@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (925104 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 105 raw-word lines |
-| Functions named and described | pass, 146 of 146 named (0 author symbols), 146 of 146 described (35 by rule, 92 by the local model) |
+| Functions named and described | pass, 149 of 149 named (0 author symbols), 149 of 149 described (37 by rule, 93 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3374 of 3374 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4174 of 4174 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4178 of 4178 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2343 |
-| code | 15464 |
-| data | 18635 |
+| code | 15472 |
+| data | 18627 |
 | padding | 854 |
 | unused | 887808 |
 
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1028 | 22 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 70 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 328 | 19 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 332 | 22 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1490 | 42 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 598 | 33 |
 
@@ -142,6 +142,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_blt_consecutive_pairs`: Loops four times, each iteration storing the low word of a0 into offset 2 and the high word (after swap) into offset 6 of an entry in a table at a fixed address.
 - `frag_lea_moveq_move_addq_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a1, then loads 31 into d0, then copies 384 to d1, then copies d1 to the memory at a1 (advancing a1), then adds 2 to d1, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d0, then copies an address to the memory at a1, then returns.
 - `fill_table_via_subroutine_calls`: Runs an outer loop 16 times.
+- `fill_table_from_word_source`: Reads 16-bit words sequentially from a source buffer pointed to by a0, passes each word through a helper routine that returns a result in d4, and stores that result as a 32-bit long into a destination table at global address a fixed address.
 - `frag_moveq_bsr_bra`: Short code fragment that loads 0 into d4, then loads 0 into d2, then calls another routine, then loads 4 into d2, then calls another routine, then loads 8 into d2, then jumps to another point in the code.
 - `clamp_and_shift_nibble_value`: Copies d0 into d1, shifts right by d2, masks to the low 4 bits, then checks whether d5 is zero.
 - `render_five_sprite_entries`: Loops five times, each iteration loading a longword from a table indexed by the loop counter and calling another routine to process it, then advancing a destination pointer by 898 bytes per iteration.
@@ -155,6 +156,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `unpack_chunk_with_checksum`: Copies a block of 9833 longwords from a source table at a fixed address into chip RAM at a fixed address, then reads a header from a descriptor table to obtain the output pointer (relative to a fixed address), a checksum value, and a control word.
 - `bk_refill_bit_buffer_2`: Depacker bit reader refill: fetches the previous longword of the packed stream, folds it into the checksum and shifts out its lowest bit with a marker bit entering at the top.
 - `bk_read_bits_2`: Depacker bit reader: collects the number of bits given in D1 from the bit buffer into D2, most significant first, refilling from the packed stream whenever the buffer runs empty.
+- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `return_constant`: Returns the constant an address in d0 to the caller without any other effect.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

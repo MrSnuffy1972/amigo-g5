@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (993760 top-level bytes in 15 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 73 raw-word lines |
-| Functions named and described | pass, 246 of 246 named (0 author symbols), 246 of 246 described (58 by rule, 152 by the local model) |
+| Functions named and described | pass, 249 of 249 named (0 author symbols), 249 of 249 described (58 by rule, 155 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 6190 of 6190 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 528404 bytes, 17 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9464 of 9464 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9535 of 9535 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 170426 |
-| code | 33796 |
-| data | 389929 |
-| padding | 2297 |
+| code | 33990 |
+| data | 389733 |
+| padding | 2299 |
 | unused | 397312 |
 
 ## Code units
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Gary Lineker's Hot-Shot! (1990)(Gremlin)[cr Oracle].adf:fucking | 5 | 230 | 17 |
 | Gary Lineker's Hot-Shot! (1990)(Gremlin)[cr Oracle].adf:bollocks | 1 | 178 | 6 |
-| Gary Lineker's Hot-Shot! (1990)(Gremlin)[cr Oracle].adf:complete | 2 | 363 | 12 |
+| Gary Lineker's Hot-Shot! (1990)(Gremlin)[cr Oracle].adf:complete | 2 | 434 | 15 |
 | Gary Lineker's Hot-Shot! (1990)(Gremlin)[cr Oracle].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6156 | 131 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
@@ -110,6 +110,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_structures_via_dispatch`: Sets a field at offset 616 of the structure in a2 to 1, then repeatedly calls the routine whose address is in a5 with size 232 (232) and various source pointers taken from offsets within the structure in a2 (offsets 216, 220, 220+1000, 148, 248, and 292).
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
 - `frag_move_movea_jsr_jmp`: Short code fragment that copies 232 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to the address in a6.
+- `poll_input_until_key_pressed_2`: Polls input via command type 16 dispatches, stores the result through a pointer, and loops until the value equals 13, 10, or 12 (Enter/Return keys), then increments a counter at offset 616 of the structure in a2 and tail-jumps out.
+- `poll_input_until_key_pressed`: Calls the dispatch routine through a5 with command type 16 and the current input value from the pointer in a1 against the handler at offset 224 of the structure in a2, then checks whether that value equals 13, 10, or 12; if it matches one of those three values it increments a counter at offset 616 of the structure and tail-calls through a6 with d1 set to zero, otherwise it loops back.
+- `send_command_batch_via_dispatch`: Conditionally calls the dispatch routine through a5 with command type 12 and argument from offset 604 of the structure in a2 against two different handler pointers at offsets 244 and 252, then repeats the same pattern for offset 608 against handlers at offsets 248 and 256, and finally sends command 12 with the value at offset 632 to the handler at offset 8, before tail-calling through a6.
 
 ### Gary Lineker's Hot-Shot! (1990)(Gremlin)[cr Oracle].adf:bootblock
 

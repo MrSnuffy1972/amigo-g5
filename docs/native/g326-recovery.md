@@ -8,26 +8,26 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901206 top-level bytes in 33 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 476 of 476 named (0 author symbols), 476 of 476 described (171 by rule, 303 by the local model) |
+| Functions named and described | pass, 479 of 479 named (0 author symbols), 479 of 479 described (171 by rule, 306 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2422 of 2422 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 23040 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 32691 of 32694 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 32762 of 32765 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 426163 |
-| code | 126698 |
-| data | 107717 |
-| padding | 6644 |
+| code | 126892 |
+| data | 107521 |
+| padding | 6646 |
 | unused | 233984 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Trump Castle.adf:type | 2 | 363 | 12 |
+| Trump Castle.adf:type | 2 | 434 | 15 |
 | Trump Castle.adf:Trump_Castle | 3 | 32313 | 460 |
 | Trump Castle.adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 2 |
@@ -69,6 +69,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_and_execute`: Initializes a global variable with the value one, then performs a series of function calls with specific parameters, updating memory locations and checking conditions before branching to different code sections based on comparison results.
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
 - `frag_move_movea_jsr_jmp`: Short code fragment that copies 232 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to the address in a6.
+- `query_input_state_and_dispatch`: If the flag at offset 612 of the structure in a2 is nonzero, loads the counter at offset 616 into d2, computes a value from offset 124 of a4 shifted right by 2, and calls two functions via a5 with type code 16 using pointers at offsets 296 and 216 of a2.
+- `read_character_and_check_terminators`: Reads a longword from the address in a1 into d1 and calls a function via a5 with type code 16 using the pointer at offset 224 of the structure in a2.
+- `release_paired_resources_and_exit`: If the pointer at offset 604 of the structure in a2 is nonzero, passes it as an argument along with the pointers at offsets 244 and 252 to a function via a5 with type code 12, then repeats for the pointer at offset 608 using offsets 248 and 256.
 
 ### Trump Castle.adf:Trump_Castle
 

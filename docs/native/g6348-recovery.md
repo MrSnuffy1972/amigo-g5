@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (983776 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 20 raw-word lines |
-| Functions named and described | pass, 98 of 98 named (0 author symbols), 98 of 98 described (15 by rule, 55 by the local model) |
+| Functions named and described | pass, 101 of 101 named (0 author symbols), 101 of 101 described (17 by rule, 55 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 23026 of 23026 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 47616 bytes, 55 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 25675 of 25687 instructions identical in start and length, 2 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 25690 of 25702 instructions identical in start and length, 2 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 7902 |
-| code | 86534 |
-| data | 888257 |
-| padding | 59 |
+| asset | 7827 |
+| code | 86598 |
+| data | 888266 |
+| padding | 61 |
 | unused | 1024 |
 
 ## Code units
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Motorhead (1992)(Virgin)[cr CSL].adf:bootblock | 1 | 41 | 2 |
-| logged disk load from Motorhead (1992)(Virgin)[cr CSL].adf boot-block load | 1 | 0 | 0 |
+| logged disk load from Motorhead (1992)(Virgin)[cr CSL].adf boot-block load | 1 | 15 | 3 |
 | logged disk load from Motorhead (1992)(Virgin)[cr CSL].adf boot-block load | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1089 | 15 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23066 | 25 |
@@ -66,6 +66,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `allocate_and_execute_io`: Allocates memory, sets up an I/O request structure with specific parameters, executes the I/O operation, and then enters a critical section before calling the allocated code.
 - `initialize_display`: Sets up display registers with specific values and calls a library routine twice, then saves and restores all registers before returning.
+
+### logged disk load from Motorhead (1992)(Virgin)[cr CSL].adf boot-block load
+
+- `frag_move_movem_jmp`: Short code fragment that copies 3840 to a fixed memory address, then restores saved registers from the stack, then jumps to another point in the code.
+- `frag_jsr_movem_bset_bra`: Short code fragment that calls another routine, then restores saved registers from the stack (2 times in a row), then sets bit 0 of a fixed memory address, then jumps to another point in the code.
+- `frag_movem_tst_bmi_movea_jsr_rts`: Short code fragment that saves registers on the stack, then tests d0, then branches if the last result was negative, then copies a0 to a1, then calls another routine, then restores saved registers from the stack, then returns.
 
 ### logged disk load from Motorhead (1992)(Virgin)[cr CSL].adf boot-block load
 

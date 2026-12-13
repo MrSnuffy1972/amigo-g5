@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2029172 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 147 raw-word lines |
-| Functions named and described | pass, 404 of 404 named (0 author symbols), 404 of 404 described (67 by rule, 323 by the local model) |
+| Functions named and described | pass, 404 of 404 named (0 author symbols), 404 of 404 described (66 by rule, 324 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4502 of 4502 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10910 of 12225 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10913 of 12228 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 402501 |
-| code | 49322 |
-| data | 1577276 |
+| code | 49334 |
+| data | 1577264 |
 | padding | 73 |
 
 ## Code units
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | game.slave | 1 | 78 | 6 |
 | Disk.1:bootblock | 1 | 124 | 3 |
 | logged disk load from Disk.1 boot-block load | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 11927 | 375 |
+| logged disk load from Disk.1 | 1 | 11930 | 375 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
@@ -136,7 +136,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_position_fields`: Updates position-related fields in a structure based on comparison results between two word values, setting flags and storing calculated values at specific offsets.
 - `frag_cmp_ble_move_bset_movem_rts`: Short code fragment that compares d0 with d7, then branches if the comparison was less or equal, then copies d7 to the memory at an offset from a0, then copies 1 to the memory at an offset from a0, then sets bit 1 of d6, then restores saved registers from the stack, then returns.
 - `frag_movem_move_addq_cmp_bne_clr_bra`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a0 to d0, then adds 1 to the memory at an offset from a0, then compares d0 with the memory at an offset from a0, then branches if the last result was not zero, then clears the memory at an offset from a0, then jumps to another point in the code.
-- `frag_lea_move_sub_beq_bmi_cmp_ble_bra`: Short code fragment that loads the address of a fixed memory address into a1, then copies an indexed entry from a1 to d0, then subtracts the memory at an offset from a0 from d0, then branches if the last result was zero, then branches if the last result was negative, then compares d0 with 4, then branches if the comparison was less or equal, then jumps to another point in the code.
+- `check_flag_and_compare_table_byte`: Saves registers d0 and a1 on the stack, then tests a flag byte at offset 76 of the structure in a0 and branches away if it is nonzero.
 - `frag_neg_cmp_blt_addq_bra`: Short code fragment that negates d0, then compares d0 with 4, then branches if the comparison was less, then adds 1 to the memory at an offset from a0, then jumps to another point in the code.
 - `calculate_scaled_values`: Calculates scaled values from a lookup table using a counter value, storing the results in position fields of an object structure.
 - `repeat_render_loop`: Repeats a fixed number of times, calling two routines each iteration.

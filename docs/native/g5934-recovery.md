@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (939984 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 1111 raw-word lines |
-| Functions named and described | pass, 491 of 491 named (0 author symbols), 491 of 491 described (261 by rule, 219 by the local model) |
+| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 1112 raw-word lines |
+| Functions named and described | pass, 493 of 493 named (0 author symbols), 493 of 493 described (262 by rule, 220 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4598 of 4600 (99.96%) |
 | Recovered without load address (counted in proof 1, flagged) | 1024 bytes, 8 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7014 of 7016 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7024 of 7026 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 21944 |
-| code | 46000 |
-| data | 526440 |
+| code | 46048 |
+| data | 526392 |
 | unused | 345600 |
 
 ## Code units
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Silk Worm (1988)(Tecmo)[cr Defjam - CCS - Spreadpoint].adf:bootblock | 1 | 180 | 14 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6785 | 469 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6795 | 471 |
 | Silk Worm (1988)(Tecmo)[cr Defjam - CCS - Spreadpoint].adf bytes 234496-235008 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Silk Worm (1988)(Tecmo)[cr Defjam - CCS - Spreadpoint].adf bytes 242688-243200 (code never loaded by a reference run) | 1 | 51 | 8 |
 
@@ -98,7 +98,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `reset_state_and_initialize_loop`: Clears multiple global state bytes, sets initial values including 10 and -1 at specific offsets, then loops polling a byte until it reaches 2 while clearing other fields each iteration.
+- `run_startup_and_game_loop`: Tests a parameter word for zero, then branches between a main game loop path and a frame-loop reset path.
 - `frag_tst_beq_bsr_rts`: Short code fragment that tests the memory at an offset from a6, then branches if the last result was zero, then calls another routine, then returns.
 - `process_input_state_word`: Tests a flag word at offset negative thirty-two thousand seven hundred fifty-four from a6; if nonzero, reads a counter word at offset negative thirty-two thousand four hundred sixteen, checks whether it falls in the range seventy-nine to eighty-five, and stores one and that value into two adjacent words.
 - `advance_table_on_value_change`: Reads a status word from offset -32416 of the structure in a6, clears bit 7, and compares it with a stored previous value.
@@ -225,6 +225,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `wait_for_cia_and_unpack_bitmaps`: Saves registers, sets up hardware register values through offsets of a4 including writing to offset 36 three times, then busy-waits on bit 1 of the word at offset 30 of a4.
 - `frag_bsr_move_rts_2`: Short code fragment that calls another routine (2 times in a row), then copies 249 to a fixed memory address, then copies 241 to a fixed memory address, then calls another routine, then returns.
 - `wait_for_cia_button_and_unpack_bitmaps`: Tests bit 5 of the CIAA parallel register in a busy-wait loop until it clears, then loads a mask constant into d7, unpacks interleaved bit pairs from source data pointed to by a1 into destination rows via a2 using shift and OR operations across a loop of 128 iterations per row, XORing with additional source words, and advancing through multiple bitmap planes.
+- `unpack_bitplanes_to_vram`: Reads packed chip-interleaved bitmap data from the source pointer in a1, expands each 32-bit word by masking with an alternating-bits constant and shifting to separate even and odd bit-planes, then writes the result as longwords into chip RAM at the offset computed from two header words in a0.
 - `unpack_bit_interleaved_pairs`: Reads two pairs of 32-bit words from the buffer in a1, masks each word with the alternating-bit pattern, shifts one left by one, and ORs them together to produce deinterleaved values.
 - `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `toggle_port_clock_bit`: Sets bit 2 of a fixed port register and toggles bit 0 of a global variable.
@@ -343,6 +344,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_bra_5`: Short code fragment that copies 142 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_move_bra_6`: Short code fragment that copies 10 to the memory at an offset from a5, then jumps to another point in the code.
 - `initialize_entity_with_sprite_frames`: Initializes an entity record pointed to by a5 by setting its type word at offset 0 to 335, animation speed at offset 4 to 142, frame duration at offset 100 to 50, sprite behavior code at offset 114 to 161, and state at offset 50 to 160, while installing three handler function pointers at offsets 60, 64, and 68 and setting bit 0 of the flags byte at offset 56.
+- `frag_moveq_move_bsr_rts`: Short code fragment that loads 1 into d2, then copies 192 to d0, then loads 64 into d1, then loads 2 into d3, then calls initialize_sprite_from_descriptor, then returns.
 - `initialize_object_with_conditional_color`: Clears longwords at offsets 8 and 12 of the structure in a5, stores 192 as a word at offset 54, writes two code pointers to offsets 60 and 68, then loads -65536 into d0.
 - `update_bouncing_entity_physics`: Sets a vertical velocity field at offset 24 of the structure in a5 to 2560 and a bounce counter at offset 102 to 5.
 - `frag_moveq_bra_4`: Short code fragment that loads 3 into d0, then jumps to another point in the code.

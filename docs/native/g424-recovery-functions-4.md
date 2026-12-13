@@ -938,6 +938,7 @@
 - `clear_two_bytes_then_unlink`: Clears two bytes addressed through a4 at offsets -1 and -2 after unlinking the stack frame and popping two saved values, and it branches unconditionally to that clearing path from another point.
 - `branches_to_byte_clearing_routine`: Branches unconditionally to the routine that clears two bytes addressed through a4 and unlinks the frame.
 - `clear_two_bytes_then_jump`: Unlinks the frame, pops two saved values from the stack, then clears the byte at offset -1 and the byte at offset -2 from the address in a4, and finally returns through the rts.
+- `check_global_byte_condition`: Saves register a4, loads a global pointer into it, allocates 18 bytes of stack frame, pushes a long constant address as an argument, and calls another routine.
 - `clear_structure_fields`: Sets a byte at offset minus 5 of a structure to 1, clears bytes at offsets minus 1, minus 2, and minus 3, and clears a longword at offset minus 138 of that structure.
 - `dispatch_buffer_then_jump`: Passes a global word offset by 137 to a string buffer processing routine, calls another routine twice with a 32-bit value (the second taken from the low word of the argument plus 2 in the upper half), then calls two further routines and jumps through an indirect table entry, returning afterward.
 - `jump_to_dispatch_record_by_flags`: Jump stub: passes control straight on to dispatch_record_by_flags.

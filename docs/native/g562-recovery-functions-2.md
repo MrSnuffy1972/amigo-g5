@@ -5,6 +5,7 @@
 ### Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 2 of 2).adf:Storm
 (continued)
 
+- `iterate_and_process_unit_table`: Increments a counter in a structure, calculates an offset into a table using a 16-bit multiplier, and pushes three values from the calculated addresses onto the stack before calling another routine.
 - `update_unit_tier_and_coordinates`: Iterates through a list of unit entries to calculate status tiers and coordinate values based on table lookups and bitwise checks.
 - `update_unit_status_and_tier`: Calculates various status values using fixed-point arithmetic and table lookups, then updates multiple fields in a structure, including setting a status tier based on bitmask checks and value comparisons.
 - `update_status_fields`: Stores the value 25 in three different 16-bit locations at offsets 28, 26, and 20 of a structure pointed to by a5, then branches to another routine.

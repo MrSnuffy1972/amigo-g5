@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1802464 top-level bytes in 66 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 37 of 37 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 2743 of 2743 named (0 author symbols), 2743 of 2743 described (351 by rule, 1942 by the local model) |
+| Functions named and described | pass, 2744 of 2744 named (0 author symbols), 2744 of 2744 described (351 by rule, 1943 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2111 of 2111 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 195360 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 83291 of 83291 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 83316 of 83316 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 121113 |
-| code | 258204 |
-| data | 748637 |
+| code | 258280 |
+| data | 748561 |
 | padding | 23758 |
 | unused | 650752 |
 
@@ -55,7 +55,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | icon.library | 10 | 1421 | 110 |
 | info.library | 25 | 3001 | 181 |
 | diskfont.library | 15 | 1040 | 75 |
-| Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 2 of 2).adf:RedStart | 2 | 10176 | 376 |
+| Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 2 of 2).adf:RedStart | 2 | 10201 | 377 |
 | Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 2 of 2).adf:Storm | 2 | 27117 | 627 |
 | Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 2 of 2).adf:Red | 13 | 18932 | 577 |
 | Red Storm Rising v2 (1990)(MicroProse)[cr SKR](Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
@@ -1386,7 +1386,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `read_dmacon_and_enable_dma_4`: Reads the low byte of the DMA control register into a local byte at offset -23 of the frame in a5, waits until the blitter busy bit clears, writes 1024 to the DMA control register to enable DMA channels, then calls a dos library function through the library base in a6.
 - `initialize_asset_data_structures`: Allocates memory for a central object and populates three separate arrays of structures by copying data from the allocated block using specific offsets and multipliers.
 - `dispatch_switch_cases_2`: Reads a 16-bit value from the stack, compares it against a constant, and uses it as an index into a jump table to call another routine.
-- `free_memory_and_return`: Frees memory using a pointer from a global variable and a size of 816, then returns a boolean value based on the status of d7.
+- `iterate_and_free_display_contexts`: Loops an index from 0 to 3, reading pointers from a table at offset 28672 of the global base scaled by 4 bytes per entry.
+- `close_device_and_free_memory`: Closes a device handle stored at offset 28652 of the global base, calls another routine with a pointer read from offset 14 of that structure, then frees 816 bytes of memory via exec.FreeMem.
 - `update_structure_data`: Copies a short value and two other values into a structure pointed to by an offset within a table, then calls another routine using a pointer from that structure.
 - `process_complex_update`: Checks a global value, updates a structure with data from a table, calls another routine, and then performs a second update with different parameters before calling a function through a pointer in a global variable.
 - `update_table_elements`: Loops up to four times to copy a short value and two other values from a table into a structure pointed to by another table, then calls a function through a pointer within that structure.
@@ -1824,6 +1825,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_status_flags`: Copies a word from one memory location to another and sets two other locations to one.
 - `process_unit_subtable_entries_2`: Iterates through a subtable of up to 14 entries, performing bitwise checks and value comparisons on each entry to determine if a specific routine should be called.
 - `process_unit_subtable_entries`: Iterates through a subtable of up to 14 entries, performing bitwise checks and value comparisons on each entry to determine if a specific routine should be called with three values pushed onto the stack.
-- `iterate_and_process_unit_table`: Increments a counter in a structure, calculates an offset into a table using a 16-bit multiplier, and pushes three values from the calculated addresses onto the stack before calling another routine.
 
 The function list continues in: g562-recovery-functions-2.md.

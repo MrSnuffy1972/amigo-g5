@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (901120 top-level bytes in 1 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 4 raw-word lines |
 | Functions named and described | pass, 218 of 218 named (0 author symbols), 218 of 218 described (69 by rule, 146 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3031 of 3031 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 3226 of 3226 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 5573 of 5573 instructions identical in start and length, 0 mismatches |
 
@@ -36,7 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - CJ's Elephant Antics/CJ's Elephant Antics.adf: custom-format (non-DOS) disk, 1673 non-empty blocks: matched against track-loaded segments
 - CJ's Elephant Antics/CJ's Elephant Antics.adf: the boot block reads 425984 bytes from disk offset 11264 to an address (found statically); recovered as a unit
 - CJ's Elephant Antics/CJ's Elephant Antics.adf: the boot block reads 5632 bytes from disk offset 5632 to an address (found statically); recovered as a unit
-- 7 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- 8 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 3 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 call target, 1 jump target
 - CJ's Elephant Antics/CJ's Elephant Antics.adf: 2 logged loads cover 431616 bytes of the image
 - CJ's Elephant Antics/CJ's Elephant Antics.adf: blocks 854-854 (bytes 437248-437760) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.08)

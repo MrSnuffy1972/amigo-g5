@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (929956 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 43 raw-word lines |
-| Functions named and described | pass, 367 of 367 named (0 author symbols), 367 of 367 described (187 by rule, 145 by the local model) |
+| Functions named and described | pass, 328 of 328 named (0 author symbols), 328 of 328 described (153 by rule, 143 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3073 of 3076 (99.90%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6816 of 6816 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6647 of 6647 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 35961 |
-| code | 25936 |
-| data | 793809 |
+| asset | 36402 |
+| code | 25216 |
+| data | 794088 |
 | padding | 10 |
 | unused | 74240 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Gnome Alone.adf:bootblock | 1 | 24 | 2 |
 | logged disk load from Gnome Alone.adf boot-block load | 1 | 882 | 38 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4019 | 260 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3850 | 221 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1889 | 65 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
@@ -108,7 +108,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_ori_clr_rts`: Short code fragment that merges 124 into d3, then clears a fixed memory address, then returns.
 - `scroll_position_with_wraparound`: Initializes two word fields at offsets 4 and 6 of a structure pointed to by a0, then reads a global scroll position, subtracts 184, adds 32, and stores the result.
 - `frag_cmpi_bne_move_lea_moveq_tst_rts`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was not zero, then copies 8 to a fixed memory address, then loads the address of a fixed memory address into a0, then copies 1 to the memory at an offset from a0, then copies an address to the memory at an offset from a0, then loads 1 into d0, then tests d0, then returns.
-- `frag_cmpi_bne_move`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was not zero, then copies 2 to a fixed memory address.
 - `frag_lea_move_bra`: Short code fragment that loads the address of a fixed memory address into a0, then copies 1 to the memory at an offset from a0, then copies an address to the memory at an offset from a0, then copies 2 to the memory at an offset from a0 (2 times in a row), then copies 1000 to a fixed memory address, then jumps to another point in the code.
 - `frag_bsr_move_cmpi_beq_rts_lea_bra`: Short code fragment that calls another routine, then copies 24 to a fixed memory address, then compares a fixed memory address with 10, then branches if the last result was zero, then returns, then calls another routine, then loads the address of a fixed memory address into a0, then jumps to another point in the code.
 - `initialize_state_and_branch`: Compares a global word at a fixed address with zero and branches if not equal.
@@ -174,26 +173,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `cycle_through_animation_states`: Decrements a global timer and returns if nonzero.
 - `frag_roxr_lea_cmpi_beq_rts`: Short code fragment that rotates d0 right through the extend flag by 6, then loads the address of a fixed memory address into a1, then compares the memory at an offset from a1 with 4, then branches if the last result was zero, then returns.
 - `frag_clr_move_lea_rts`: Short code fragment that clears a fixed memory address, then copies 11 to a fixed memory address, then loads the address of a fixed memory address into a0, then clears the memory at an offset from a0, then returns.
-- `frag_lea_tst_bne_rts`: Short code fragment that loads the address of a fixed memory address into a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then returns.
-- `frag_lea_clr_rts`: Short code fragment that loads the address of a fixed memory address into a0, then clears the memory at an offset from a0, then clears a fixed memory address, then returns.
 - `frag_ori_cmpa_clr_move_rts`: Short code fragment that merges 0 into the memory at a3, then compares a1 with 16889, then merges 52 into d2, then clears the memory at an offset from a0, then copies an address to the memory at an offset from a0, then copies 12 to a fixed memory address, then returns.
-- `frag_cmpi_bne_rts_2`: Short code fragment that compares a fixed memory address with 1, then branches if the last result was not zero, then returns.
-- `frag_tst_bne_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then returns.
-- `frag_move_lea_rts_2`: Short code fragment that copies 1 to a fixed memory address, then loads the address of a fixed memory address into a0, then copies 1 to the memory at an offset from a0, then returns.
-- `frag_cmpi_bne_rts_3`: Short code fragment that compares a fixed memory address with 1, then branches if the last result was not zero, then returns.
-- `frag_tst_bne_rts_2`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then returns.
-- `frag_move_lea_rts_3`: Short code fragment that copies 1 to a fixed memory address, then loads the address of a fixed memory address into a0, then copies 1 to the memory at an offset from a0, then returns.
-- `frag_cmpi_bne_rts_4`: Short code fragment that compares a fixed memory address with 1, then branches if the last result was not zero, then returns.
-- `frag_tst_bne_rts_3`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then returns.
-- `frag_move_lea_rts_4`: Short code fragment that copies 1 to a fixed memory address, then loads the address of a fixed memory address into a0, then copies 1 to the memory at an offset from a0, then returns.
-- `frag_tst_bne_rts_4`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then returns.
-- `frag_cmpi_bcs_movea_tst_bne_rts`: Short code fragment that compares a fixed memory address with 15, then branches if the carry flag is set, then copies a fixed memory address to a0, then tests the memory at an offset from a0, then branches if the last result was not zero, then returns.
-- `frag_clr_movea_move_rts`: Short code fragment that clears the memory at an offset from a0, then clears a fixed memory address (2 times in a row), then copies the memory at an offset from a0 to a1, then copies 1 to the memory at an offset from a0 (2 times in a row), then clears the memory at an offset from a1, then returns.
-- `frag_clr_rts_2`: Short code fragment that clears a fixed memory address, then returns.
 - `frag_bclr_ori_clr_rts`: Short code fragment that clears bit d3 of an indexed entry from a0, then merges 0 into a fixed memory address, then clears a fixed memory address (2 times in a row), then returns.
-- `frag_cmpi_beq_move_rts`: Short code fragment that compares the memory at an offset from a0 with 255, then branches if the last result was zero, then copies 2 to a fixed memory address, then returns.
-- `frag_move_rts_3`: Short code fragment that copies 0 to a fixed memory address, then returns.
-- `frag_move_rts_4`: Short code fragment that copies 1 to a fixed memory address, then copies 1 to the memory at an offset from a0, then returns.
 - `tick_countdown_timer_with_state_check`: Returns immediately if a global variable equals 3 or 4.
 - `frag_move_rts_5`: Short code fragment that copies 1 to a fixed memory address, then returns.
 - `frag_move_rts_6`: Short code fragment that copies 2 to a fixed memory address, then returns.
@@ -210,22 +191,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_tst_rts`: Short code fragment that tests a fixed memory address, then returns.
 - `frag_ori_bsr_cmpi_beq_rts`: Short code fragment that merges 2 into the memory at an offset from a0, then calls another routine, then compares the memory at an offset from a1 with 4, then branches if the last result was zero, then returns.
 - `frag_clr_move_lea_rts_2`: Short code fragment that clears a fixed memory address, then copies 14 to a fixed memory address, then loads the address of a fixed memory address into a0, then clears the memory at an offset from a0, then returns.
-- `frag_lea_cmpi_beq_bra`: Short code fragment that loads the address of a fixed memory address into a1, then compares the memory at an offset from a1 with 5, then branches if the last result was zero, then jumps to another point in the code.
-- `frag_bsr_tst_bne_rts`: Short code fragment that calls another routine, then tests the memory at an offset from a1, then branches if the last result was not zero, then returns.
-- `frag_lea_clr_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then clears the memory at an offset from a0, then clears a fixed memory address, then returns.
-- `clear_entity_flag_under_conditions`: Tests three global variables in sequence: one must equal 1, another byte must equal 1, and a third word must equal 6.
-- `tiny_moveq_tst_rts_3`: Small routine of 3 instructions that loads 0 into d0, then tests d0, then returns.
-- `frag_move_rts_10`: Short code fragment that copies an address to a fixed memory address, then returns.
-- `clear_flag_when_conditions_met`: Loads a base address into a0, checks that the byte at offset 56 is nonzero and that three separate global bytes (at offsets a fixed address, a fixed address, a fixed address) all equal 1.
-- `return_constant`: Returns the constant an address in d0 to the caller without any other effect.
-- `frag_move_clr_rts`: Short code fragment that copies an address to a fixed memory address, then clears a fixed memory address, then returns.
-- `frag_clr_tst_bne_rts`: Short code fragment that clears a fixed memory address, then tests a fixed memory address, then branches if the last result was not zero, then tests a fixed memory address, then branches if the last result was not zero, then returns.
-- `frag_clr_move_rts_2`: Short code fragment that clears a fixed memory address, then copies 1 to a fixed memory address, then returns.
-- `frag_clr_move_rts_3`: Short code fragment that clears a fixed memory address, then copies 1 to a fixed memory address (2 times in a row), then returns.
-- `frag_move_subq_rts`: Short code fragment that copies a fixed memory address to the memory at an offset from a0, then subtracts 8 from the memory at an offset from a0, then copies a fixed memory address to the memory at an offset from a0, then returns.
-- `frag_lea_tst_beq_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then tests the memory at an offset from a0, then branches if the last result was zero, then returns.
-- `frag_lea_tst_beq_rts_3`: Short code fragment that loads the address of a fixed memory address into a0, then tests the memory at an offset from a0, then branches if the last result was zero, then loads the address of a fixed memory address into a0, then tests the memory at an offset from a0, then branches if the last result was zero, then returns.
-- `frag_lea_eori_clr_rts`: Short code fragment that loads the address of a fixed memory address into a0, then exclusive-ors 1 into the memory at an offset from a0, then clears a fixed memory address, then returns.
 - `frag_movea_move_clr_rts`: Short code fragment that copies a fixed memory address to a0, then copies 4 to the memory at an offset from a0, then copies 1 to the memory at an offset from a0, then clears the memory at an offset from a0, then clears a fixed memory address, then returns.
 - `frag_lea_bra`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
 - `frag_lea_bra_2`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
@@ -327,10 +292,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_tst_bne_rts_move_cmp_clr`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then returns, then copies a fixed memory address to d0, then compares d0 with a fixed memory address, then branches if the last result was not zero, then returns, then copies a fixed memory address to a fixed memory address, then clears a fixed memory address.
 - `blit_sprite_data_via_copper`: Computes a source address by multiplying a global index by 420 and adding it to a base table address, then performs four successive blits using the Amiga custom chip.
 - `handle_timed_event_countdown`: Checks byte 56 of a structure in a0 and a byte at offset 59 of a pointed-to sub-structure; if both conditions pass it sets byte 56 to 1, decrements a global countdown word, and returns unless it reaches zero.
-- `frag_movem_lea_bsr_rts`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a0, then calls another routine, then restores saved registers from the stack, then returns.
-- `frag_movem_lea_bsr_rts_2`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a0, then calls another routine, then restores saved registers from the stack, then returns.
-- `frag_movem_lea_bsr_rts_3`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a0, then calls another routine, then restores saved registers from the stack, then returns.
-- `frag_movem_lea_bsr_rts_4`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a0, then calls another routine, then restores saved registers from the stack, then returns.
 - `frag_movem_lea_bsr_rts_5`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a0, then calls another routine, then restores saved registers from the stack, then returns.
 - `frag_movem_lea_bsr_rts_6`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a0, then calls another routine, then restores saved registers from the stack, then returns.
 - `frag_movem_lea_bsr_rts_7`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a0, then calls another routine, then restores saved registers from the stack, then returns.

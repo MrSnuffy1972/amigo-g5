@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (910784 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 17 raw-word lines |
-| Functions named and described | pass, 327 of 327 named (0 author symbols), 327 of 327 described (199 by rule, 126 by the local model) |
+| Functions named and described | pass, 329 of 329 named (0 author symbols), 329 of 329 described (198 by rule, 129 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3576 of 3576 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5881 of 5887 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5884 of 5890 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 285066 |
-| code | 21500 |
-| data | 66456 |
+| code | 21534 |
+| data | 66422 |
 | padding | 1698 |
 | unused | 536064 |
 
@@ -29,8 +29,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | High Noon (1997)(Seasons Classic).adf:1 | 3 | 4991 | 232 |
 | High Noon (1997)(Seasons Classic).adf:bootblock | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 788 | 86 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 86 | 6 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 791 | 87 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 96 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
 
@@ -356,6 +356,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_cmpi_bne_clr_rts`: Short code fragment that compares the memory at an offset from a3 with 131, then branches if the last result was not zero, then clears the memory at an offset from a3, then clears a fixed memory address, then returns.
 - `clear_all_state_fields`: Zeroes d0 then clears or initializes numerous bytes and words across the structure in a3, including offsets 64, 68, 80, 82, 92, 129, 115 through 119, 127, 126, 106, 108, 122, and sets several bytes to 1 at offsets 111, 114, 107, 120, 123, and 124.
 - `frag_lea_moveq_move_dbra_rts_3`: Short code fragment that loads the address of a location in the code into a0, then loads the address of the memory at an offset from a3 into a1, then loads 7 into d0, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
+- `init_struct_set_flags_and_pointer`: Sets bits 6 and 8 of a 16-bit field at offset 154 of the structure in a0, then initializes fields in the structure pointed to by a3: stores byte value 132 at offset 130, clears bytes at offsets 127 and 126, copies a word from a global table into offset 94, clears the word at offset 96, stores the a3 pointer into a global variable, and loads a pointer to a data table into offset 56.
 - `frag_lea_move_st_movea_clr_rts`: Short code fragment that loads the address of a location in the code into a0, then copies 1 to the memory at an offset from a0, then sets the memory at an offset from a0 to all ones (2 times in a row), then copies the memory at an offset from a0 to a0, then clears the memory at an offset from a0, then sets the memory at an offset from a0 to all ones, then returns.
 - `frag_subq_beq_rts_3`: Short code fragment that subtracts 1 from a fixed memory address, then branches if the last result was zero, then returns.
 - `frag_move_bsr_bra`: Short code fragment that copies 3 to a fixed memory address, then calls another routine, then jumps to another point in the code.
@@ -390,7 +391,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_lea_jsr_rts_3`: Short code fragment that copies 15444 to d0, then loads the address of a location in the code into a4, then calls another routine, then copies d0 to a fixed memory address, then returns.
 - `frag_move_lea_jsr_rts_4`: Short code fragment that copies a location in the code to d0, then copies 15444 to d1, then loads the address of a location in the code into a4, then calls another routine, then returns.
 - `frag_lea_move_adda_dbra_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a location in the code into a1, then copies 156 to d0, then copies a0 to the memory at a1 (advancing a1), then adds 660 to a0, then loops back while counting down d0, then returns.
-- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
+- `compute_scaled_coordinate_value`: Reads a longword from a global location, masks the low byte to keep only bits 1-3 then sets bit 5, multiplies the result by 3 using shifts and adds to produce a 64-bit intermediate, stores the final 32-bit product back to the same global location, and returns the high word in d0.
+- `compute_scaled_division_with_zero_guard`: Moves d0 into d2, saves d2 on the stack, and if d0 was zero branches past a subroutine call to clear d0.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

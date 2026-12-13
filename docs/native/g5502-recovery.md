@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (917078 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 152 of 152 named (0 author symbols), 152 of 152 described (37 by rule, 24 by the local model) |
+| Functions named and described | pass, 153 of 153 named (0 author symbols), 153 of 153 described (38 by rule, 25 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1342 of 1342 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 1024 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3125 of 3125 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3130 of 3130 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 8204 |
-| code | 12362 |
-| data | 896512 |
+| code | 12388 |
+| data | 896486 |
 
 ## Code units
 
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Speedball 2 - Brutal Deluxe v1.00 (1991-01-07)(Image Works)[cr CSL][f AGA Ministry][h Bomb Squad].adf boot-block load | 1 | 116 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 468 | 20 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1853 | 106 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 361 | 15 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 366 | 16 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | Speedball 2 - Brutal Deluxe v1.00 (1991-01-07)(Image Works)[cr CSL][f AGA Ministry][h Bomb Squad].adf bytes 1024-2048 (code never loaded by a reference run) | 1 | 0 | 0 |
 
@@ -220,7 +220,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `execute_complex_conditional_logic`: This routine performs a series of conditional checks on a global variable and executes another routine twice before entering a loop.
-- `execute_sequential_tasks`: Performs a series of conditional checks on a global variable and executes a sequence of subroutines, including data merging and memory clearing operations.
+- `frag_lea_movea_jsr_bsr`: Short code fragment that loads the address of a fixed memory address into a5, then copies a fixed memory address to a6, then calls another routine, then loads the address of a fixed memory address into a4, then calls another routine, then loads the address of a fixed memory address into a4.
+- `clear_and_batch_update_tables`: Clears a memory block via the Exec library, loads two data addresses into a5 for further processing, then loops 12 times copying data from tables, merging data into tables, and writing data back to tables through indirect dispatch routines.
 - `register_font_definitions_batch_one`: Loads nine different addresses of font or character data tables into a4 one after another, calling a registration subroutine each time.
 - `run_conditional_loop`: Checks a global variable against specific bit patterns and characters before executing a subroutine twice and entering a loop that calls another routine multiple times.
 - `register_font_definitions_batch_two`: Loads eight different addresses of font or character data tables into a4 one after another, calling a registration subroutine each time.

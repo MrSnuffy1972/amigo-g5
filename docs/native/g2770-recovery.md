@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2074133 top-level bytes in 37 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 16 raw-word lines |
-| Functions named and described | pass, 259 of 259 named (0 author symbols), 259 of 259 described (87 by rule, 158 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2610 of 2610 (100.00%) |
+| Functions named and described | pass, 257 of 257 named (0 author symbols), 257 of 257 described (87 by rule, 156 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2665 of 2665 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 130816 bytes, 39 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 12348 of 12348 instructions identical in start and length, 0 mismatches |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | game.slave | 1 | 62 | 5 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 182 | 16 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 182 | 14 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5713 | 172 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 38 | 3 |
@@ -37,7 +37,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - AuntArcticAdventure_v1.0/AuntArcticAdventure_v1.0.hdf: hard-disk image (AmigaDOS OFS, 2208 blocks): its filesystem parses and all 30 files in it are byte-identical to the extracted tree AuntArcticAdventure_v1.0_hdf, which is recovered file by file; no block outside the filesystem holds data
-- runtime segment an address: 117 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 172 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2415 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 33 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -70,11 +70,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_animation_data_2`: Calculates an offset using a table and copies two bytes from that location to specific memory addresses, then increments a frame counter and resets it when it reaches a threshold value.
 - `process_joystick_input`: Reads joystick and mouse button states from hardware registers, compares them with stored values, updates global variables based on the comparison results, and calls another routine using an offset calculated from those variables.
 - `frag_moveq_bra`: Short code fragment that loads 0 into d7, then jumps to another point in the code.
-- `fill_table_with_data`: Sets a global variable to -1, then calls another routine three times with different byte values from a table offset by the current index.
 - `frag_move_cmpi_beq_addq_bra`: Short code fragment that copies a location in the code to d0, then compares d0 with 49, then branches if the last result was zero, then adds 1 to a fixed memory address, then jumps to another point in the code.
 - `decrement_and_divide`: Decrements a global byte variable and performs division on the result, then calls another routine with the computed value.
 - `frag_moveq_bra_2`: Short code fragment that loads 0 into d7, then jumps to another point in the code.
-- `set_flag_and_copy_bytes`: Sets a global variable to the result of a condition code check, then uses a register value as an offset into a table to copy three bytes to another location using a routine that handles character output.
 - `frag_lea_move_clr_rts`: Short code fragment that loads the address of a fixed memory address into a5, then copies 32767 to the memory at an offset from a5 (3 times in a row), then copies an address to the memory at an offset from a5, then clears the memory at an offset from a5, then copies 34752 to the memory at an offset from a5, then clears the memory at an offset from a5, then clears a fixed memory address, then returns.
 - `initialize_dma_and_interrupts`: Sets up DMA and interrupt registers with specific values, clears certain memory locations, initializes a timer value, and jumps to another routine after setting up the stack pointer.
 - `frag_lea_clr_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then clears the memory at a0, then clears the memory at an offset from a0 (7 times in a row), then returns.

@@ -8,10 +8,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (922096 top-level bytes in 155 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 15 of 15 units identical (bytes and relocations), 19 raw-word lines |
-| Functions named and described | pass, 374 of 374 named (0 author symbols), 374 of 374 described (81 by rule, 264 by the local model) |
+| Functions named and described | pass, 395 of 395 named (0 author symbols), 395 of 395 described (86 by rule, 279 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2432 of 2432 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 119056 bytes, 27 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 11670 of 11673 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 119056 bytes, 48 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 12147 of 12150 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -40,7 +40,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1777 | 34 |
 | Clik Clak.adf:CLIK_TRAINER#unpacked | 1 | 1772 | 33 |
 | Clik Clak.adf:CLIK#unpacked | 1 | 5857 | 222 |
-| Clik Clak.adf:INTRO#unpacked | 1 | 1047 | 27 |
+| Clik Clak.adf:INTRO#unpacked | 1 | 1007 | 48 |
 | Clik Clak.adf:fine1.bmap#unpacked (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
@@ -85,8 +85,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Clik Clak/Clik Clak.adf:loader.bmap: ByteKiller EOF Data (xfd)-packed, unpacked with ancient (20876 -> 32032 bytes)
 - Clik Clak/Clik Clak.adf:fine8.bmap: ByteKiller EOF Data (xfd)-packed, unpacked with ancient (5576 -> 20752 bytes)
 - reference crashes at an address (OSHLE RUNAWAY: PC reached an address after an address (op 4EB8) A7=an address (A7)=an address, slid to exec.library -an address): 494 executed addresses of the slide through empty memory after it (an address) are not game code and are excluded from proof 4
-- runtime segment an address (play-rs-m1500): 15 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 15 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 528 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 342 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1078 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -150,7 +150,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_runtime_and_forbid`: Sets several global variables to constants (65535, 1, an address, 1), makes four calls to another routine, then calls three additional routines at different addresses.
+- `initialize_library_and_forbid_exec`: Sets several global variables to constants including 65535, 1, and a fixed address, then makes four calls to another routine followed by calls through function pointers and direct subroutines.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -506,10 +506,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_sprite_rows_to_buffer`: Reads command bytes from a table indexed by a global counter; when the byte is 1 it advances the counter twice and adjusts a destination offset by 600.
 - `decrement_delay_and_copy_sprites`: Decrements a global word counter and returns immediately if still positive.
 - `blit_two_screen_regions`: Waits for the blitter by polling bit 6 of DMACONR in a loop, then sets up two consecutive blits: each uses the same source and destination address pair (two fixed chip memory locations), zero modulo for both A and D paths, a control word from a global variable, BLTCON1 set to 2, and BLTSIZE set to 533.
-- `frag_subq_bmi_rts`: Short code fragment that subtracts 1 from a fixed memory address, then branches if the last result was negative, then returns.
-- `copy_word_records_from_table`: Sets a global byte to 3, then copies 15 consecutive words from a source table (offset by a running index) into a contiguous block of 15 word-sized globals.
-- `frag_subq_bmi_rts_2`: Short code fragment that subtracts 1 from a fixed memory address, then branches if the last result was negative, then returns.
-- `copy_three_words_from_table`: Sets a global byte to 3, then copies 3 consecutive words from a source table (offset by a running index) into three word-sized globals.
 - `advance_first_index_pair`: Reads a word from the second table indexed by one global offset, doubles it, adds 100, and stores the result to a global variable.
 - `advance_second_index_pair`: Identical logic to the first index-pair routine but uses a different set of global offset variables and writes results to different output globals.
 - `advance_third_index_pair`: Same structure as the other two index-pair routines but operates on a third pair of global offset variables and writes to yet another set of output globals.
@@ -519,12 +515,37 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `render_third_scene_with_blitter`: Loads seven data-table pointers from a third set of addresses, calls an affine transform on the point count from its structure minus one, copies four projection-coefficient words from yet another source range into the shared global destinations, then processes the structure.
 - `dispatch_via_jump_table`: Reads a word from the pointer in a0, subtracts 1, multiplies by 4 to form an index into a jump table addressed through a3, then performs an indirect jump through that table entry.
 - `configure_blit_from_rectangle`: Normalizes two rectangles given in registers d0-d3 by swapping coordinates to ensure positive width and height, setting a three-bit flag in d4 for each swap.
+- `configure_blit_dma_registers`: Compares input coordinates in d0-d3 and exits early if they match, otherwise calls a blit configuration routine and writes the resulting parameters into the custom chip BLT registers: sets BLTAMOD to the difference of two values, BLTSIZE from a computed word count, BLTCON0 from the returned control word, BLTCPTH and BLTDPTH both to the same source address in d1, and BLTAPTH to d3.
 - `transform_2d_coordinates_loop`: Loops d0 times, reading two 16-bit values from the structure pointed to by a6 each iteration.
 - `lookup_table_conditional_access`: Doubles the input value in d0 and loads a lookup table base address into a1.
 - `scale_and_offset_coordinate_loop`: Loops over a count read from the pointer in a4 minus 1 iterations.
 - `wait_blt_idle_set_bitblt`: Polls bit 6 of the DMA control register until it clears, indicating no pending blitter operation.
+- `install_ciab_timer_interrupt`: Toggles bit 1 of CIAA PRA, calls another routine via an absolute address, disables DMA and interrupts, configures CIAB timer A with a reload value of 12624 and control register to run as timer with interrupt on compare, saves the old vector at offset 120 into a global variable, installs the CIAB acknowledge handler as the new vector, then re-enables DMA and interrupts.
+- `remove_ciab_timer_interrupt_handler`: Disables interrupts, restores the previously saved vector-table entry from offset 120 back into the timer interrupt vector, clears DMA channels, acknowledges any pending CIAB interrupt by writing to its ICR, re-enables interrupts, and toggles bit 1 of CIAA port A.
 - `interrupt_handler_ciab_acknowledge`: Saves all registers on the supervisor stack, calls another routine at a fixed address, reads the CIA-A interrupt control register into d0, clears the custom interrupt request bit 13 by writing 8192 to the interrupt request register, restores all registers, and returns from exception with rte.
 - `initialize_sprite_object_fields`: Clears multiple byte fields at offsets 48 through 52, 53 through 55, 57, and 59 through 61 of the structure in a0, sets offset 58 to 1, clears word fields at offsets 40, 42, and 44, and clears long fields at offsets 20, 24, and 28.
 - `update_intro_animation_state`: Processes intro animation state by copying sprite data through pointers, writing a position word to an output buffer with horizontal clamping against boundary values from a table, decrementing frame counters, and enabling DMA via the DMACON register when starting playback.
+- `apply_intro_frame_dma_state`: Clears the byte at offset 59 of the state structure in a0, then if a global flag at offset 4 of a table pointed to by PC-relative address is zero, stores a byte from offset 8 of the command pointer in a1 into offset 58 and copies 6 bytes (a long and two words) from the source block pointed to by that command into the destination in a3.
+- `frag_tst_beq_subq_rts`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a0, then tests the memory at an offset from a0, then branches if the last result was zero, then returns.
+- `frag_clr_tst_beq_subq_bra`: Short code fragment that clears d0, then tests the memory at an offset from a1, then branches if the last result was zero, then tests the memory at an offset from a0, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a0, then jumps to another point in the code.
+- `update_sprite_animation_state_2`: Decrements a frame counter at offset 54 of the structure in a0, then writes a color byte from offset 22 into a bitmap row computed from the pointer chain through a1, advancing or reversing a sub-frame index stored at offsets 22 and 23 based on a doubled width value at offset 10.
+- `update_sprite_animation_state`: Updates sprite animation state for two objects: decrements a frame counter at offset 24 of the structure in a1, writes a color byte from offset 22 into a palette buffer indexed by that counter, and toggles two bytes when the counter wraps to zero.
+- `frag_add_cmp_bpl_move_tst_bne_bra`: Short code fragment that adds d0 to d2, then compares d1 with d2, then branches if the last result was not negative, then copies d1 to d2, then copies d2 to the memory at an offset from a0, then tests the memory at an offset from a0, then branches if the last result was not zero, then copies d2 to the memory at an offset from a3, then jumps to another point in the code.
+- `update_sprite_position_and_frame_2`: Reads a frame index from offset 44 of the sprite structure in a0, looks up a word from a table at offset 20 using that index plus a byte at offset 48 and a base word at offset 32, doubles the result to index a second lookup table, and stores the resulting word back to offset 36.
+- `update_sprite_position_and_frame`: Reads a word index from offset 42 of the structure in a0, uses it to look up a byte in a table pointed to by a1 and multiplies it by a factor at offset 12 of that structure, adding the result to a base value at offset 36.
+- `frag_lea_add_cmp_bmi_move_bra`: Short code fragment that loads the address of a location in the code into a1, then adds d2 to d3, then compares d3 with the memory at an offset from a1, then branches if the last result was negative, then copies the memory at an offset from a1 to d3, then jumps to another point in the code.
+- `frag_cmp_bpl_move_bra`: Short code fragment that compares d1 with d3, then branches if the last result was not negative, then copies d1 to d3, then jumps to another point in the code.
+- `frag_move_tst_bne_andi_rts`: Short code fragment that copies d0 to the memory at an offset from a0, then copies d3 to the memory at an offset from a0, then tests the memory at an offset from a0, then branches if the last result was not zero, then masks d3 with 63, then copies d3 to the memory at an offset from a3, then returns.
+- `parse_sprite_command_stream`: Parses a stream of opcodes from the script pointer in a2, handling command bytes 128 through 132 that configure sprite animation frame data, blitter source pointers, DMA control words, and playback speed within the structure at a0.
+- `process_sprite_command_byte`: Checks for opcode 132 at the script pointer in a2; if matched, stores the next byte into offset 51 of the structure in a0 and advances the pointer.
+- `handle_sprite_command_byte`: Checks for opcode 132 at the script pointer in a2; if matched, stores the next byte into offset 51 of the structure in a0 and advances the pointer by two bytes.
+- `advance_script_frame`: Advances the current frame pointer at offset 12 of the structure in a0 by 12 bytes, copies the word at offset 10 of the new frame into the countdown field at offset 34 and decrements it.
+- `load_sprite_frame_from_table`: Reads a byte from the pointer in a2; if nonzero, branches out.
+- `init_sprite_frame_and_dma`: Initializes fields of a sprite or blitter structure in a0: stores a computed value at offset 49, clears the word at offset 40, copies a byte from the data pointer in a2 to offset 48, and looks up a word from a table indexed by the sum of the value at offset 32 and that byte, storing it at offset 36.
+- `write_dma_control_and_copy_descriptor`: Writes a word from offset 46 of the structure in a0 to the DMACON register, then copies a 6-byte blitter descriptor from the address pointed to by a1 into the buffer in a3 and advances a2 by 2.
 - `frag_movem_bsr_move_rte_2`: Short code fragment that saves registers on the stack, then calls another routine, then copies a fixed memory address to d0, then copies 8192 to a fixed memory address, then restores saved registers from the stack, then returns from the exception.
 - `advance_intro_animation_state`: Manages intro animation state from a control structure at offset 41192, toggling a byte at offset 4 and clearing four word fields in the custom chip area when a global flag is set.
+- `frag_move_clr_lea_bra`: Short code fragment that copies 1 to the memory at a0, then copies the memory at an offset from a0 to the memory at an offset from a0, then clears the memory at an offset from a0 (2 times in a row), then loads the address of a fixed memory address into a0, then clears the memory at an offset from a0 (4 times in a row), then jumps to another point in the code.
+- `frag_lea_bsr_bra`: Short code fragment that loads the address of a location in the code into a0, then calls another routine, then loads the address of a location in the code into a0, then calls update_intro_animation_state, then loads the address of a location in the code into a0, then calls another routine, then loads the address of a location in the code into a0, then calls another routine, then jumps to another point in the code.
+- `initialize_intro_animation_frame`: If the word at offset 8 of the structure in a0 is nonzero, copies 64 longs from one table to another, sets DMACON to enable DMA channels, selects a frame entry using the low nibble of that word, and initializes four sprite objects from it.
+- `initialize_blitter_descriptors_and_clear`: If a word at offset 6 of the structure in a0 is nonzero, copies 64 longs from one table to another using a dbra loop, then for each of four descriptor blocks writes a DMA control word from offset 46 of a source structure to DMACON, copies a 6-byte blitter descriptor through a pointer chain, and stores a byte from offset 57 at offset 8 of the destination.

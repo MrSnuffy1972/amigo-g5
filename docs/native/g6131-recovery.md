@@ -7,20 +7,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (901120 top-level bytes in 1 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 209 of 209 named (0 author symbols), 209 of 209 described (51 by rule, 139 by the local model) |
+| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 6 raw-word lines |
+| Functions named and described | pass, 241 of 241 named (0 author symbols), 241 of 241 described (70 by rule, 152 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2999 of 2999 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5441 of 5441 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5718 of 5718 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 393279 |
-| code | 26916 |
-| data | 476800 |
-| padding | 541 |
+| asset | 390987 |
+| code | 28414 |
+| data | 477592 |
+| padding | 543 |
 | unused | 3584 |
 
 ## Code units
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | CJ's Elephant Antics (1991)(Codemasters)[cr CSL].adf:bootblock | 1 | 18 | 1 |
-| logged disk load from CJ's Elephant Antics (1991)(Codemasters)[cr CSL].adf boot-block load | 1 | 5324 | 206 |
+| logged disk load from CJ's Elephant Antics (1991)(Codemasters)[cr CSL].adf boot-block load | 1 | 5601 | 238 |
 | logged disk load from CJ's Elephant Antics (1991)(Codemasters)[cr CSL].adf boot-block load | 1 | 99 | 2 |
 
 ## Cases handled
@@ -166,7 +166,38 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bsr_cmpi_beq_rts_7`: Short code fragment that calls another routine, then compares a fixed memory address with 0, then branches if the last result was zero, then returns.
 - `spawn_entity_from_slot`: Checks a type byte at an indexed global table; if it equals 4, branches to another routine.
 - `store_byte_and_pointers_variant`: Stores byte value 255 at one global location indexed by d0, a long code pointer at another indexed by d2, byte value 0 at a third indexed by d0, and a second long code pointer at a fourth indexed by d2, then branches to another routine.
+- `frag_lea_move_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then copies 0 to an indexed entry from a0, then returns.
+- `frag_lea_move_rts_3`: Short code fragment that loads the address of a fixed memory address into a0, then copies 0 to an indexed entry from a0, then returns.
+- `frag_lea_move_rts_4`: Short code fragment that loads the address of a fixed memory address into a0, then copies 0 to an indexed entry from a0, then loads the address of a fixed memory address into a0, then copies 0 to an indexed entry from a0, then loads the address of a fixed memory address into a0, then copies an address to an indexed entry from a0, then returns.
+- `frag_lea_move_rts_5`: Short code fragment that loads the address of a fixed memory address into a0, then copies 0 to an indexed entry from a0, then loads the address of a fixed memory address into a0, then copies 0 to an indexed entry from a0, then loads the address of a fixed memory address into a0, then copies 0 to an indexed entry from a0, then returns.
+- `clear_four_bytes_write_constant`: Stores zero as a byte at four different global variable addresses indexed by d0.w, then writes the 32-bit constant a fixed address to a fifth global address indexed by d2.w before returning.
+- `clear_three_bytes_write_constant`: Stores zero as a byte at three different global variable addresses indexed by d0.w, then writes the 32-bit constant a fixed address to a fourth global address indexed by d2.w before returning.
+- `check_coordinate_thresholds_select_source`: Checks a self-modifying code target for equality and branches if matched, then loads two coordinate pairs from global variables into d6 and d7, selecting an alternate pair when a mode flag equals 1, and returns early unless both coordinates meet threshold values of 544 and 544 respectively.
+- `frag_cmp_bge_rts`: Short code fragment that compares d6 with 1344, then branches if the comparison was greater or equal, then returns.
+- `frag_move_clr_rts`: Short code fragment that copies an address to a fixed memory address, then copies 157 to a fixed memory address, then clears a fixed memory address, then returns.
+- `frag_cmpi_beq_rts`: Short code fragment that compares a fixed memory address with 1392, then branches if the last result was zero, then returns.
+- `frag_lea_subi_bne_move_bra`: Short code fragment that loads the address of a fixed memory address into a0, then subtracts 1 from an indexed entry from a0, then branches if the last result was not zero, then copies 448 to a fixed memory address, then jumps to another point in the code.
+- `decrement_countdown_and_spawn_check`: Increments a global word counter unless it already equals 448, calls a helper routine, then reads a word from an indexed table using d1.w.
+- `initialize_entity_slot_fields`: Sets a global word to 443, calls a helper routine, then if the returned index in d7 is not -1, stores a pointer into a table at offset from that index scaled by 4, writes 576 as a word into another indexed table, masks and adjusts d6 to produce a signed value stored back, toggles a byte flag, and conditionally writes either 1624 or 1464 as the word value based on the toggle result.
+- `frag_move_bsr_andi_subi_asl_lea`: Short code fragment that copies 1448 to an indexed entry from a0, then calls frag_moveq_move_add_rts, then masks d6 with 7, then subtracts 8 from d6, then shifts d6 left by 1, then loads the address of a fixed memory address into a0, then copies d6 to an indexed entry from a0.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_move_bne_rts`: Short code fragment that copies d0 to d0, then branches if the last result was not zero, then copies an address to an indexed entry from a0, then returns.
+- `update_entity_animation_and_clipping`: Updates sprite positions by adding two values, checks two global flags at offsets 10958 and 10962 to conditionally update sprite coordinates, toggles a direction byte in a table indexed by the entity slot, cycles an animation frame counter between 0 and 7 with wraparound, calls a rendering coordinate update routine, and initializes state flags with a timer value of 48 if a global flag at offset 10950 is nonzero.
+- `frag_cmpi_beq_move_bsr_bra_3`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was zero, then copies 60 to d6, then calls frag_lea_move_bra_5, then jumps to another point in the code.
+- `frag_lea_bra_3`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then jumps to another point in the code.
+- `frag_lea_move_rts_6`: Short code fragment that loads the address of a fixed memory address into a0, then copies an address to an indexed entry from a0, then loads the address of a fixed memory address into a0, then copies 48 to an indexed entry from a0, then returns.
+- `populate_handler_dispatch_table`: Loops 10 times writing a stub address into consecutive longword entries of a table starting at a global base.
+- `clear_five_global_flags`: Clears four separate single-byte global flags by writing zero to three of them and one to another, each indexed by the low word of d0.
+- `scroll_sprite_layer_with_blt`: Computes horizontal and vertical scroll offsets with wrapping at boundaries, then programs the Amiga blitter in two passes: first a fill of the destination region to a fixed color value, then a copy from a source tile table to the destination using copper-list mode for per-line pointer updates.
+- `frag_move_rts_5`: Short code fragment that copies 1 to a fixed memory address, then returns.
+- `clear_five_byte_flags`: Writes a zero byte to five separate global flag locations indexed by the low word of d0, using five distinct base addresses in chip memory.
+- `process_sprite_collision_response`: Checks if a sprite collision distance is within a specific range (less than 32 units), looks up a response value from a lookup table, stores it in a global variable, sets a status flag, and resets a counter before tail-branching to the sprite drawing routine.
+- `frag_move_rts_6`: Short code fragment that copies 1 to a fixed memory address, then copies 65534 to a fixed memory address, then returns.
+- `frag_cmpi_beq_rts_2`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was zero, then returns.
+- `clear_five_indexed_bytes`: Stores a zero byte at the address formed by adding d0.w to each of five separate global variable base addresses, clearing one byte per location.
+- `frag_ori_beq_bra`: Short code fragment that merges 70 into d1, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_cmpi_beq_move_rts`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was zero, then copies an address to a fixed memory address, then copies 0 to a fixed memory address, then returns.
+- `frag_move_rts_7`: Short code fragment that copies an address to a fixed memory address, then copies 0 to a fixed memory address, then returns.
 - `frag_addi_cmpi_beq_rts`: Short code fragment that adds 1 to a fixed memory address, then compares a fixed memory address with 25, then branches if the last result was zero, then returns.
 - `spawn_entity_with_type_fields`: Clears a global byte, calls two subroutines to allocate an entity slot in d7, and if the result is not -1 stores a handler address into a table at offset a fixed address indexed by d7 times 4, writes 65535 as a word into a table at offset a fixed address indexed by d7 times 2, then computes (d0 AND 7) minus 3 and stores that word into a table at offset a fixed address.
 - `initialize_entity_type_three`: Stores specific constants into multiple global fields: words including 30, a value read from a global plus 100, -30, 2, 15, 22, and 5; bytes all set to 0; a long pointer; and a long constant of an address before returning.
@@ -231,9 +262,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_scroll_coordinates_clamped`: Reads coordinate pairs from global variables based on two flag bytes, computes deltas by subtracting stored positions, shifts right by 3, applies fixed offsets of 17 and 10, stores the deltas and updates the position globals; clamps the first coordinate between 0 and 1728 and the second between 0 and a boundary value from another global.
 - `adjust_scroll_position_smoothly`: Calls a setup subroutine, selects a target word based on a flag byte, computes the difference from a stored scroll position shifted right by 3 minus 10 as a velocity, adds it to the scroll position, then increments a counter at offset 27770 by 2 and clamps it to 1728; finally clamps the scroll position between 0 and a maximum value.
 - `clamp_scroll_at_maximum_boundary`: Calls two setup subroutines, then if a counter equals 1728 updates two coordinate globals to 1728 when their respective flags are set; increments the counter by 2 and clamps it to 1728, then adjusts a scroll position toward a target value by adding 2 or clamping to the target.
+- `update_scroll_position_bounds`: Compares a global word value against 1728 and conditionally clamps two other global words at offsets from a data table.
 - `frag_bsr_cmpi_beq_addi_rts`: Short code fragment that calls another routine, then compares a fixed memory address with 1728, then branches if the last result was zero, then adds 2 to a fixed memory address, then adds 1 to a fixed memory address, then compares a fixed memory address with 40, then branches if the last result was zero, then returns.
 - `frag_move_rts_3`: Short code fragment that copies 0 to a fixed memory address, then copies 1 to a fixed memory address, then returns.
-- `frag_cmp_ble_cmpi_beq_addi_rts`: Short code fragment that compares d0 with a fixed memory address, then branches if the comparison was less or equal, then compares a fixed memory address with 1, then branches if the last result was zero, then adds 2 to a fixed memory address, then returns.
+- `frag_bsr_move_cmp_ble_cmpi_beq_addi_rts`: Short code fragment that calls conditionally_adjust_coordinate_values, then copies 1392 to d0, then compares d0 with a fixed memory address, then branches if the comparison was less or equal, then compares a fixed memory address with 1, then branches if the last result was zero, then adds 2 to a fixed memory address, then returns.
 - `frag_move_rts_4`: Short code fragment that copies d0 to a fixed memory address, then returns.
 - `conditionally_adjust_coordinate_values`: Checks two flag bytes in sequence; if each equals 1, loads a word from a global variable, calls a subroutine that modifies it, and stores the result back to the same global, first at one coordinate offset then at another.
 - `frag_move_sub_tst_bmi_rts`: Short code fragment that copies a fixed memory address to d1, then subtracts d0 from d1, then tests d1, then branches if the last result was negative, then copies a fixed memory address to d0, then returns.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901600 top-level bytes in 53 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 69 of 69 named (0 author symbols), 69 of 69 described (5 by rule, 61 by the local model) |
+| Functions named and described | pass, 76 of 76 named (0 author symbols), 76 of 76 described (10 by rule, 63 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3010 of 3010 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3741 of 3741 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3807 of 3807 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 731194 |
-| code | 13340 |
-| data | 96256 |
+| code | 13532 |
+| data | 96064 |
 | padding | 12682 |
 | unused | 48128 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Black Shadow (1987)(CRL).adf:BLACK.O | 1 | 3729 | 66 |
 | Black Shadow (1987)(CRL).adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 68 | 9 |
 
 ## Cases handled
 
@@ -123,4 +123,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_bra`: Short code fragment that jumps to another point in the code.
+- `frag_move_cmp_bne_lea_bra`: Short code fragment that copies a location in the code to d0, then copies a location in the code to d7, then compares d7 with 1, then branches if the last result was not zero, then loads the address of a location in the code into a0, then jumps to another point in the code.
+- `frag_cmp_bne_lea_bra`: Short code fragment that compares d7 with 2, then branches if the last result was not zero, then loads the address of a location in the code into a0, then jumps to another point in the code.
+- `iterate_entity_table_entries`: Loads a base address from a PC-relative pointer, advances past two words, then reads five 16-bit fields (d2 through d7) from successive offsets in the current entry.
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_move_lea_beq_bra`: Short code fragment that copies 1 to a fixed memory address, then loads the address of a location in the code into a1, then copies the memory at a1 to d1, then branches if the last result was zero, then loads the address of the memory at an offset from a1 into a1, then jumps to another point in the code.
+- `read_joystick_hardware_registers`: Clears d1, copies two input values from d2 and d3 into d4 and d5 after adding 48 to each, then reads two 16-bit values from fixed memory-mapped addresses at offsets a206 and a208 (CIAA joypad registers) into d6 and d7.
+- `frag_cmp_blt_bset_bge_bra`: Short code fragment that compares d6 with d4, then branches if the comparison was less, then sets bit 0 of d1, then compares d7 with d3, then branches if the comparison was greater or equal, then sets bit 3 of d1, then jumps to another point in the code.
+- `frag_cmp_ble_bset_move_addi_rts`: Short code fragment that compares d7 with d5, then branches if the comparison was less or equal, then sets bit 2 of d1, then copies d1 to the memory at a1 (advancing a1), then adds 16 to d2, then adds 16 to d3, then copies d2 to the memory at a1 (advancing a1), then copies d3 to the memory at a1, then returns.

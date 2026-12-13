@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (948096 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 164 raw-word lines |
-| Functions named and described | pass, 204 of 204 named (0 author symbols), 204 of 204 described (47 by rule, 154 by the local model) |
+| Functions named and described | pass, 211 of 211 named (0 author symbols), 211 of 211 described (49 by rule, 159 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4748 of 4748 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7463 of 7463 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7612 of 7612 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 16549 |
-| code | 27710 |
-| data | 7005 |
-| padding | 320 |
+| asset | 16275 |
+| code | 28326 |
+| data | 6661 |
+| padding | 322 |
 | unused | 896512 |
 
 ## Code units
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Classic Arcadia (1994)(Alternative Software)[cr DLM].adf:bootblock | 1 | 103 | 3 |
 | logged disk load from Classic Arcadia (1994)(Alternative Software)[cr DLM].adf boot-block load | 1 | 672 | 17 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3827 | 99 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3976 | 106 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2473 | 66 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 305 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
@@ -121,6 +121,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_speed_from_timer_thresholds`: Checks whether a global mode flag equals 2; if so, saves bit 1 of a speed variable, clears the variable, then compares a global timer against thresholds 12, 24, 36, 48, 57, 58, and 59 to assign progressively larger values (4, 8, 12, 16, 20, 24, 28).
 - `map_timer_to_speed_value`: Saves bit 1 of a global variable, clears that variable, then compares another global timer against thresholds 16, 32, 48, 57, 58, and 59 to select one of seven values (0, 4, 8, 12, 16, 20, or 24).
 - `update_scrolling_position`: If a global value is below 3 it returns immediately.
+- `set_scrolling_position_constants`: Assigns the constant values -14, 2, and 8 to three consecutive global variables in sequence, then returns.
 - `test_entity_against_screen_bounds`: If a global counter exceeds 272, it loops over entries of a 14-byte entity table.
 - `check_entity_overlap_with_region`: Tests a global flag and another counter before reading two coordinate values from globals and computing a bounding region by adding offsets.
 - `dispatch_command_by_code_value`: Compares the word at the address in a0 against four constants (304, 312, 320, 328) and branches to different handlers for each.
@@ -133,6 +134,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `spawn_entity_with_bounds_check`: Checks a global slot pointer; if empty and a mode flag is set, calls a random-number routine and accumulates two global offsets into position variables.
 - `initialize_sprite_block_data`: Calls a random-number routine and if the result is zero, adds constants to a global offset, calls another routine, then writes values including 4, 300, and 32 into several global variables and stores 112 through a pointer in a0.
 - `set_parameters_from_mode`: Reads a word from a global variable at offset 4e02 and branches on its value; for each case it writes a mode number (2, 3, or 4) to a global at offset 256e and sets three other globals at offsets 6390, 60a4, and 5d76 to specific constant pairs.
+- `initialize_game_state_globals`: Clears and sets numerous global variables to initial values, including writing constants like 3, 120, 2, and -56 to specific addresses.
+- `scan_tables_copy_defaults`: Scans five separate tables of 12 entries each, spaced 14 bytes apart, checking whether the first word of each entry is zero.
+- `check_bitfield_collision`: Tests a global flag and exits if zero, then checks whether a counter equals 4.
+- `frag_adda_dbra_bra`: Short code fragment that adds 128 to a0, then adds 14 to a1, then loops back while counting down d1, then jumps to another point in the code.
+- `frag_clr_rts_2`: Short code fragment that clears a fixed memory address (2 times in a row), then returns.
 - `clamp_counter_and_run_frame_update`: Clamps a global variable to a maximum of 99, then calls a subroutine that performs frame update operations including display table setup, sprite blitting, entity processing, and scrolling.
 - `build_sprite_layout_table`: Reads a frame index from a global counter, selects a source descriptor via a jump table, then loops over 3 rows and 4 columns writing sprite entries (type, x-offset, y-offset computed from a lookup table) into a buffer at offset 4eda, followed by clearing padding slots and an additional block of 11 zeroed entries.
 - `update_scroll_position_with_clamping`: If a global flag at offset 56858 is nonzero, adds or subtracts 2 from two 16-bit scroll position values depending on bits 3 and 2 of a flags byte at offset 56425.
@@ -157,6 +163,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `shift_entity_coordinates_by_delta`: Reads three global words (a lower bound, an upper bound, and a delta), then loops over entities in the structure pointed to by a1 (stride 14); for each entity it subtracts the delta from coordinates at offsets 10 and 12 if the value exceeds the lower bound, or adds the delta if the value is below the upper bound.
 - `frag_tst_beq_clr_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then clears a fixed memory address, then returns.
 - `set_mode_from_global_selector`: Reads a global word at 28186 and branches on its value: zero sets a mode variable to 2, a sub-variable to 1, and another to 7; one sets mode to 2, sub-variable to 4, and the other to 3; any other value sets mode to 1, sub-variable to 7, and the other to 3.
+- `conditionally_reset_position_value`: Reads a global variable and compares it to 416.
 - `reset_game_state_variables_2`: Initializes numerous global variables to fixed constants, selects a pair of values based on a mode selector at offset 2E18 (choosing among three sets), copies 27 words from one memory region to another in a loop, calls a helper function whose result is masked and added to 400 before storing, then clears additional globals and sets final default values.
 - `stop_all_audio_channels`: Writes the value 57394 to all four Amiga AUD0LCH through AUD3LCH registers (setting period and control bits) and writes 1 to all four AUD0LEN through AUD3LEN length registers, then calls a hardware polling routine in a loop until it returns zero, effectively silencing and waiting for all audio DMA to complete.
 - `update_camera_frame_state`: Checks an active flag, then based on a direction state (zero, one, or two) steps through frames from a lookup table at 18324, updating camera position variables and sprite coordinates while incrementing or decrementing a frame counter until it reaches a boundary value.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (906992 top-level bytes in 62 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 15 of 15 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 599 of 599 named (0 author symbols), 599 of 599 described (269 by rule, 216 by the local model) |
+| Functions named and described | pass, 606 of 606 named (0 author symbols), 606 of 606 described (273 by rule, 216 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3927 of 3927 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 11200 of 11200 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 11228 of 11228 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 75212 |
-| code | 34018 |
-| data | 350230 |
+| code | 34034 |
+| data | 350214 |
 | padding | 9260 |
 | unused | 438272 |
 
@@ -37,11 +37,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Freak Out (1993)(Zeret)[cr DLT].adf:Freakouttro.exe | 2 | 233 | 8 |
 | Freak Out (1993)(Zeret)[cr DLT].adf:ZERET | 1 | 251 | 20 |
 | icon.library | 10 | 1421 | 110 |
-| Freak Out (1993)(Zeret)[cr DLT].adf:Freak_Out | 1 | 3992 | 251 |
+| Freak Out (1993)(Zeret)[cr DLT].adf:Freak_Out | 1 | 3996 | 255 |
 | Freak Out (1993)(Zeret)[cr DLT].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 275 | 11 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1017 | 39 |
-| Freak Out (1993)(Zeret)[cr DLT].adf:Freakouttro.exe#unpacked | 1 | 1233 | 69 |
+| Freak Out (1993)(Zeret)[cr DLT].adf:Freakouttro.exe#unpacked | 1 | 1257 | 72 |
 
 ## Cases handled
 
@@ -563,6 +563,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_97`: Short code fragment that jumps to another point in the code.
 - `frag_bra_98`: Short code fragment that jumps to another point in the code.
 - `frag_bra_99`: Short code fragment that jumps to another point in the code.
+- `jump_to_dispatch_object_command_handle`: Jump stub: passes control straight on to dispatch_object_command_handler.
+- `jump_to_dispatch_object_command_handle_2`: Jump stub: passes control straight on to dispatch_object_command_handler.
+- `jump_to_dispatch_object_command_handle_3`: Jump stub: passes control straight on to dispatch_object_command_handler.
+- `jump_to_dispatch_object_command_handle_4`: Jump stub: passes control straight on to dispatch_object_command_handler.
 - `dispatch_object_command_handler`: Tests a flag byte at offset 90 of the object structure in a5; if clear, sets it to 255 and falls through to a switch on a command byte from offset 18 of the parameter structure in a6.
 - `frag_move_ext_add_bra`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a5 (2 times in a row), then copies the memory at an offset from a6 to d1, then sign-extends d1, then copies d1 to the memory at an offset from a5, then copies the memory at an offset from a5 to d0, then adds d1 to d0, then jumps to another point in the code.
 - `apply_object_command_values`: Reads a 16-bit value from offset 20 of the command structure in a6 and either adds it to the accumulator at offset 52 of the object in a5 (also storing the sum at offset 4 of the structure in a4) or overwrites that field directly, depending on the path taken.
@@ -689,6 +693,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `parse_object_definition_entry`: Reads a definition entry pointed to by a6, where byte 0 is an object type index and byte 1 is a count of linked entries.
 - `frag_tst_bne_clr_move_bra`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was not zero, then clears the memory at an offset from a4 (2 times in a row), then copies the memory at an offset from a6 to the memory at an offset from a4, then jumps to another point in the code.
 - `frag_bsr_moveq_move_add_lea_jmp`: Short code fragment that calls another routine, then loads 0 into d0, then copies the memory at an offset from a6 to d0, then adds d0 to d0, then loads the address of a location in the code into a0, then copies an indexed entry from a0 to d0, then jumps to another point in the code.
+- `clear_word_if_conditions_met_2`: If a byte at an offset of minus 5 from one pointer is not 1 and a byte at an offset of 1 from another pointer is not 0, it clears a word at offset 18 of a third structure.
+- `frag_tst_beq_move_rts_2`: Short code fragment that tests the memory at an offset from a6, then branches if the last result was zero, then copies the memory at an offset from a6 to the memory at an offset from a4, then returns.
+- `split_byte_into_nibbles_2`: If specific conditions are met, it clears a word at offset 18 of a structure and then splits a byte from offset 5 of another structure into two nibbles, storing them at offsets 24 and 25 if they are non-zero.
 - `initialize_four_contexts_and_set_register`: Repeatedly configures four data structures at offsets 160, 176, 192, and 208 from a5 by copying a word from offset 12 of each descriptor into offset 54, calling a subroutine, dispatching through a jump table indexed by a byte at offset 4, multiplying the result by a hardware value and shifting right by 6, then storing the scaled result at offset 8 of each context.
 - `increment_byte_with_wrap_check`: Loads a word from offset 32 of the structure in a4 and branches if it is zero.
 - `toggle_byte_via_pointer`: Clears a byte through a pointer and, if a pointer through the pointer is non-null, computes a bounded pointer using a word offset and a limit pointer, stores the chosen pointer back, and toggles the byte at that pointer by adding -1.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 15 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 338 of 338 named (0 author symbols), 338 of 338 described (143 by rule, 118 by the local model) |
+| Functions named and described | pass, 342 of 342 named (0 author symbols), 342 of 342 described (141 by rule, 123 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2255 of 2255 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 393120 bytes, 85 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 12135 of 12136 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 12369 of 12370 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 636 |
-| code | 41894 |
-| data | 455563 |
+| code | 42754 |
+| data | 454703 |
 | padding | 4179 |
 | unused | 398848 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | type | 2 | 117 | 2 |
 | Wait | 2 | 392 | 12 |
 | Disk-Validator | 1 | 386 | 1 |
-| Jocky Wilson's Darts Challenge (1988)(Zeppelin)[cr QTX].adf:preferences | 45 | 8441 | 235 |
+| Jocky Wilson's Darts Challenge (1988)(Zeppelin)[cr QTX].adf:preferences | 45 | 8675 | 239 |
 | Jocky Wilson's Darts Challenge (1988)(Zeppelin)[cr QTX].adf:LOADER | 2 | 39 | 2 |
 | Jocky Wilson's Darts Challenge (1988)(Zeppelin)[cr QTX].adf:bootblock | 1 | 10 | 1 |
 | Jocky Wilson's Darts Challenge (1988)(Zeppelin)[cr QTX].adf:JOCKYS (raw code file, load address unknown) | 1 | 2751 | 85 |
@@ -186,9 +186,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `increment_date_and_check_month`: Increments a sequence of ASCII digit characters stored across multiple global byte addresses, carrying from ones to tens to higher digits when each exceeds its maximum (57, 53, or 50 decimal).
 - `write_constants_to_pointer_fields`: Writes immediate byte values through post-increment and pre-decrement addressing on a0, setting fields at successive offsets to constants 40, 32, 32, 24, 24, and 24.
 - `frag_moveq_cmp_bge_bra`: Short code fragment that loads 30 into d0, then compares d0 with d2, then branches if the comparison was greater or equal, then jumps to another point in the code.
-- `increment_and_format_digits`: Increments d3 and, if the result exceeds 12, resets it to 1 and increments d4, wrapping d4 to 0 once it reaches 100.
+- `advance_wrapped_date_fields`: Tests d4 twice, conditionally advances d2, d3 and d4 with wrapping limits, passes all three values for formatting, restores registers and returns.
 - `decrement_and_clamp_display_digits`: Decrements a multi-digit decimal counter stored as ASCII bytes across several global locations, borrowing between digits when a digit drops below the character zero.
-- `clamp_and_format_digits`: The routine clamps two input values, wrapping the first value to a minimum of zero and the second value to a range with a lower bound, then calls another routine to format the two values as three decimal digits.
+- `frag_moveq_cmp_bge_bra_2`: Short code fragment that loads 30 into d0, then compares d0 with d2, then branches if the comparison was greater or equal, then loads 30 into d2, then jumps to another point in the code.
+- `frag_moveq_move_jsr_bne_cmp_bge_bra`: Short code fragment that loads 4 into d1, then copies d4 to d0, then calls negate_result_on_flag, then copies d0 to d0, then branches if the last result was not zero, then loads 29 into d0, then compares d0 with d2, then branches if the comparison was greater or equal, then loads 29 into d2, then jumps to another point in the code.
+- `decrement_wrapped_date_fields`: Limits d2 to 28, wraps d3 below one to 12 while decrementing d4, wraps negative d4 to 99, formats the fields and returns.
 - `setup_timer_message`: The routine attempts to allocate a message entry, populates fields of the allocated buffer with parameters and a computed value, and returns a status flag indicating success.
 - `manage_system_resources`: Clears two stack slots, calls a routine to obtain a resource handle stored in one global pointer, then conditionally acquires a second resource and allocates a signal mask from bit fields at offset 15 of the first structure and offset 3 of the second.
 - `setup_preference_task`: Initializes message ports and adds a task to the system using a global variable as a parameter.
@@ -252,21 +254,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `function_epilogue_2`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `copy_struct_fields_and_clear_flag`: Copies several word and byte fields at specific offsets between two memory blocks pointed to by its arguments, copies a block of 30 bytes starting at offset 128 from the source to the destination, and clears a global variable.
 - `dispatch_preference_command`: Reads a command code at offset 38 of a structure reached through two global pointers, validates it falls between 45 and 69 decimal, then uses a jump table to dispatch to one of several preference-handling cases.
-- `compute_preference_and_dispatch`: Reads a word at offset 38 of the structure in a0, subtracts 47, masks with 3, and stores the result shifted left by 10 into a global variable.
+- `frag_moveq_bra_2`: Short code fragment that loads 1 into d0, then jumps to another point in the code.
+- `copy_signed_preference_values`: Copies three 16-bit values from source offsets in a global structure to destination offsets, negating each one if the corresponding sign byte at offset 452, 458, or 464 equals decimal 45 (hyphen).
+- `cycle_option_and_check_trigger_code`: Sends a global value through a function pointer, then reads a word from a structure at offset 38, subtracts 47, masks with 3, shifts left by 10, and stores the result.
 - `toggle_bit_and_update_display`: Pushes a size constant of 8 and a global variable value onto the stack, loads a field at offset 50 from a structure pointed to by a2, and calls through a function pointer in a4.
 - `toggle_bit_shift_and_call_twice`: Reads a 16-bit field at offset 38 from a structure pointed to by a global pointer, subtracts 52, masks with 1, and stores the result shifted left by 9 into a global variable.
 - `toggle_masked_value_and_display`: Pushes a size constant of 2 and a global variable value onto the stack, loads a field at offset 50 from a structure pointed to by a2, and calls through a function pointer in a4.
-- `frag_move_movea_jsr_lea_bra`: Short code fragment that copies d0 to the stack, then copies the memory at a2 to a0, then copies the memory at an offset from a0 to the stack, then calls the routine whose address is in a4, then loads the address of the memory at an offset from a7 into a7, then jumps to another point in the code.
-- `frag_clr_jsr_addq_bra`: Short code fragment that clears the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `toggle_bit_and_refresh_display`: Sends the current value at a global offset through a function pointer to update a display field, then reads a word from a structure at offset 38, subtracts 59, masks with 1, shifts left by 7, and stores the result back.
+- `copy_bytes_and_refresh_gadgets`: Loops 30 times copying one byte from a source table at offset 5252 to two separate destination tables using indexed addressing.
 - `store_value_and_index_table_entry`: Copies a word from one global variable to another.
 - `store_value_check_and_compute_code`: Copies a word from one global variable to another, computes an index by multiplying a global counter by 44 using two 16-bit multiplies, adds it to a table base address, and calls another routine with that entry.
-- `frag_lea_bra`: Short code fragment that loads the address of the memory at an offset from a7 into a7, then jumps to another point in the code.
+- `store_value_and_refresh_gadget`: Copies a 16-bit value from one global offset to another, then computes an index by multiplying a stored word by 44 in two halves and combining the results.
 - `frag_moveq_move_cmp_bcc_addq_bra`: Short code fragment that loads 0 into d0, then copies a fixed memory address to d0, then compares d0 with a fixed memory address, then branches if the carry flag is clear, then adds 1 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then jumps to another point in the code.
 - `frag_tst_bls_subq_bra`: Short code fragment that tests a fixed memory address, then branches if the comparison was lower or same (unsigned), then subtracts 1 from a fixed memory address, then jumps to another point in the code.
 - `check_packed_value_and_call_handler`: Reads a packed 32-bit value from a global pointer in a3, checks that the upper and lower 16-bit halves are equal and match 54098.
 - `toggle_flag_and_dispatch_event`: Checks that a global byte is not 1 and that a field at offset 20 of a structure pointed to by a global pointer is not 32.
-- `frag_move_bra_3`: Short code fragment that copies d0 to the stack, then jumps to another point in the code.
-- `function_epilogue_3`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `process_key_and_check_special_code`: Checks if a global byte is nonzero and a structure field at offset 20 is not 32, then calls another routine twice with the byte value and zero while clearing the byte in between.
+- `initialize_preference_outputs`: Initializes preference indices and masks, replies to a message, configures a grid and selected record, sends five stored settings through indirect calls, dispatches operations and returns zero.
 - `dispatch_multiple_gadget_operations`: Saves registers a2 through a4, reads a parameter word from the stack, and loads a global structure pointer, a helper routine address, and a global index.
 - `frag_move_moveq_rts`: Short code fragment that copies the memory at an offset from a7 to d0, then loads 0 into d0, then returns.
 - `update_display_bounds_high`: Compares global variables to update a specific global value and calls another routine to update display fields.

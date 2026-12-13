@@ -5,6 +5,8 @@
 ### It Came from the Desert (1989)(MirrorSoft)(Disk 1 of 3)[h ESI][a].adf:dshell
 (continued)
 
+- `set_two_values`: Sets a global variable to one and writes a byte to a specific offset within a structure pointed to by another global variable.
+- `initialize_table_structure`: Calls a routine to allocate memory, updates a global pointer with the result, and copies several bytes and a long word from a table in a5 to the new structure.
 - `call_and_verify_result`: Pushes a pointer from offset 60 of a5 and a long from offset 8 of a5 onto the stack, calls another routine, and if the result in d0 is not zero and not equal to 12345, it sets d0 to 0 and returns.
 - `process_initialization_result`: Pushes a pointer from offset 60 before a5 onto the stack, calls a routine through a pointer in a4, and if the returned word is not zero and not equal to 12345, it sets the return value to zero and returns; otherwise it returns.
 - `process_recursive_data`: Calls a subroutine, stores the result in a structure at offset 4944 of a4, pushes three values from a4 onto the stack, calls another routine using those values and the stored result, and finally stores the result of that call at offset 36 of the structure in a0.
@@ -175,6 +177,7 @@
 - `call_function_via_pointer_2`: Pushes two longwords from a global structure onto the stack, calls a routine via a pointer located at an offset within that same structure, cleans up the stack, and returns.
 - `call_routine_with_three_args`: Pushes three values onto the stack, including a value from a global variable, calls a routine from a pointer, and returns.
 - `call_routine_with_different_args`: Pushes three values onto the stack, including a value from a different global variable, calls a routine from a pointer, and returns.
+- `frag_link_move_jsr_lea_unlk_rts_2`: Short code fragment that creates a stack frame in a5, then copies 64 to the stack, then copies 3 to the stack, then copies the memory at an offset from a4 to the stack, then copies 190 to the stack, then copies the memory at an offset from a4 to the stack, then calls another routine, then loads the address of the memory at an offset from a7 into a7, then removes the stack frame held in a5, then returns.
 - `apply_batch_masks`: Invokes a routine stored in a table at offset -32388 of the structure in a4 with eight different constants, then loops five times calling another routine with entries from a table at offset 8372 and five different masks, returning after the last loop.
 - `copy_nested_data_blocks`: Calls a routine with two fixed offsets, then runs a chain of nested conditional checks that each call a routine with a text pointer and two structure offsets, storing each returned value into a different location in a table.
 - `frag_moveq_bra_3`: Short code fragment that loads 1 into d0, then jumps to another point in the code.

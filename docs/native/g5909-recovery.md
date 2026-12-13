@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (918998 top-level bytes in 31 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 46 of 46 units identical (bytes and relocations), 48 raw-word lines |
-| Functions named and described | pass, 125 of 125 named (0 author symbols), 125 of 125 described (13 by rule, 107 by the local model) |
+| Functions named and described | pass, 126 of 126 named (0 author symbols), 126 of 126 described (14 by rule, 107 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3443 of 3456 (99.62%) |
 | Recovered without load address (counted in proof 1, flagged) | 35568 bytes, 2 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4779 of 5057 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4780 of 5058 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 10873 |
-| code | 17192 |
-| data | 703460 |
+| code | 17196 |
+| data | 703456 |
 | padding | 81 |
 | unused | 187392 |
 
@@ -33,7 +33,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Fallen Angel (1989)(Emerald Software)[cr VF].adf boot-block load | 1 | 96 | 3 |
 | logged disk load from Fallen Angel (1989)(Emerald Software)[cr VF].adf boot-block load | 1 | 96 | 3 |
 | logged disk load from Fallen Angel (1989)(Emerald Software)[cr VF].adf | 1 | 25 | 1 |
-| logged disk load from Fallen Angel (1989)(Emerald Software)[cr VF].adf | 1 | 47 | 1 |
+| logged disk load from Fallen Angel (1989)(Emerald Software)[cr VF].adf | 1 | 48 | 2 |
 | logged disk load from Fallen Angel (1989)(Emerald Software)[cr VF].adf | 1 | 90 | 2 |
 | logged disk load from Fallen Angel (1989)(Emerald Software)[cr VF].adf | 1 | 131 | 3 |
 | logged disk load from Fallen Angel (1989)(Emerald Software)[cr VF].adf | 1 | 102 | 1 |
@@ -155,6 +155,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### logged disk load from Fallen Angel (1989)(Emerald Software)[cr VF].adf
 
+- `jump_to_decode_joystick_direction_to_v`: Jump stub: passes control straight on to decode_joystick_direction_to_value.
 - `decode_joystick_direction_to_value`: Reads the JOY1DAT hardware register, masks bits for two directional axes, and maps the resulting combination to a numeric value stored at offset minus 2 from the frame pointer using a chain of conditional branches.
 
 ### logged disk load from Fallen Angel (1989)(Emerald Software)[cr VF].adf

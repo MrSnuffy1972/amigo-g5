@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2704652 top-level bytes in 88 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 33 of 33 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 2261 of 2261 named (0 author symbols), 2261 of 2261 described (611 by rule, 1449 by the local model) |
+| Functions named and described | pass, 2263 of 2263 named (0 author symbols), 2263 of 2263 described (611 by rule, 1449 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 11990 of 11990 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 423525 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 49313 of 49314 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 49339 of 49340 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1679625 |
-| code | 164614 |
-| data | 716586 |
+| code | 164710 |
+| data | 716490 |
 | padding | 21459 |
 | unused | 122368 |
 
@@ -47,7 +47,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Disk-Validator | 1 | 386 | 1 |
 | Ram-Handler | 2 | 10 | 1 |
 | ramdrive.device | 3 | 436 | 37 |
-| It Came from the Desert (1989)(MirrorSoft)(Disk 1 of 3)[h ESI][a].adf:dshell | 3 | 35593 | 1414 |
+| It Came from the Desert (1989)(MirrorSoft)(Disk 1 of 3)[h ESI][a].adf:dshell | 3 | 35619 | 1416 |
 | 10 | 1 | 2 | 1 |
 | 7 | 1 | 2 | 1 |
 | diskfont.library | 13 | 830 | 53 |
@@ -849,6 +849,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_command_by_type_pairs`: Clears a word at offset -31464 in the structure and checks a flag at offset -312; if that flag is nonzero it compares a command code at offset -4124 against constants 11, 25, 5, 17, 21, and 15 paired with sub-codes at offset -31800, calling a function via pointer for each matching combination.
 - `frag_clr_bra`: Short code fragment that clears the memory at an offset from a4 (2 times in a row), then jumps to another point in the code.
 - `dispatch_command_with_jump_table`: Compares a word at offset -4124 to 21 and another at offset -31800 to 5; if both match, calls two functions via pointers and reset_state_variables.
+- `reset_scroll_and_dispatch_command`: Sets a global flag to one, computes two scaled values from a global variable (multiplied by 1440 and 24) and passes them as arguments to an external routine and to clamp_subtract_value, then resets several global state variables including setting a timer to 8 and clearing a counter.
 - `initialize_local_structures`: Sets up a stack frame, initializes several local pointers with the addresses of other routines, clears various bytes and longs within the stack frame, and branches to another routine.
 - `tiny_moveq`: Small routine of 1 instruction that loads 0 into d6.
 - `tiny_moveq_2`: Small routine of 1 instruction that loads 0 into d7.
@@ -1678,7 +1679,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_parameterized_calls_2`: Checks a word at offset 4830 of a structure in a4, then performs a series of conditional calls to different function pointers using values from a4 and a5.
 - `move_long_word_2`: Moves a long word from the location pointed to by a register to a destination pointed to by another register.
 - `modify_byte_at_offset`: Writes a specific byte to a fixed offset within a structure pointed to by a global variable.
-- `set_two_values`: Sets a global variable to one and writes a byte to a specific offset within a structure pointed to by another global variable.
-- `initialize_table_structure`: Calls a routine to allocate memory, updates a global pointer with the result, and copies several bytes and a long word from a table in a5 to the new structure.
 
 The function list continues in: g2209-recovery-functions-2.md.

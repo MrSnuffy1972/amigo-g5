@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2704652 top-level bytes in 88 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 33 of 33 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 2261 of 2261 named (0 author symbols), 2261 of 2261 described (335 by rule, 1719 by the local model) |
+| Functions named and described | pass, 2263 of 2263 named (0 author symbols), 2263 of 2263 described (336 by rule, 1720 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 11959 of 11959 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 423525 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 49313 of 49314 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 49339 of 49340 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1684993 |
-| code | 164614 |
-| data | 716850 |
+| code | 164710 |
+| data | 716754 |
 | padding | 21459 |
 | unused | 116736 |
 
@@ -47,7 +47,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Disk-Validator | 1 | 386 | 1 |
 | Ram-Handler | 2 | 10 | 1 |
 | ramdrive.device | 3 | 436 | 37 |
-| It Came from the Desert (1989)(MirrorSoft)(Disk 1 of 3)[h ESI].adf:dshell | 3 | 35593 | 1414 |
+| It Came from the Desert (1989)(MirrorSoft)(Disk 1 of 3)[h ESI].adf:dshell | 3 | 35619 | 1416 |
 | 10 | 1 | 2 | 1 |
 | 7 | 1 | 2 | 1 |
 | diskfont.library | 13 | 830 | 53 |
@@ -849,6 +849,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_command_by_type_pairs`: Clears a word at offset -31464 in the structure and checks a flag at offset -312; if that flag is nonzero it compares a command code at offset -4124 against constants 11, 25, 5, 17, 21, and 15 paired with sub-codes at offset -31800, calling a function via pointer for each matching combination.
 - `frag_clr_bra`: Short code fragment that clears the memory at an offset from a4 (2 times in a row), then jumps to another point in the code.
 - `validate_and_execute`: Validates two specific word-sized values at fixed offsets in a structure, and if both match expected constants, it calls an external routine, clears a byte, resets state variables, and returns a constant value.
+- `reset_scroll_and_dispatch_command`: Sets a global flag to one, computes two scaled values from a global variable (multiplied by 1440 and 24) and passes them as arguments to an external routine and to clamp_subtract_value, then resets several global state variables including setting a timer to 8 and clearing a counter.
 - `execute_command_token_loop`: Iterates through a sequence of command tokens by calling a parsing routine and a dispatch routine.
 - `tiny_moveq`: Small routine of 1 instruction that loads 0 into d6.
 - `tiny_moveq_2`: Small routine of 1 instruction that loads 0 into d7.
@@ -1850,6 +1851,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_function_via_pointer_2`: Retrieves a function pointer from a table using an offset and executes it with two values from a global structure as arguments.
 - `call_indirect_via_pointer`: Fetches a function pointer from a location calculated by adding an offset to a value in a register, then calls that function using a value from another calculated location as its argument.
 - `call_indirect_via_offset_3`: Loads a function pointer from a table using an offset from a global variable and calls it with an argument retrieved from another global variable.
+- `frag_link_move_jsr_lea_unlk_rts_2`: Short code fragment that creates a stack frame in a5, then copies 64 to the stack, then copies 3 to the stack, then copies the memory at an offset from a4 to the stack, then copies 190 to the stack, then copies the memory at an offset from a4 to the stack, then calls another routine, then loads the address of the memory at an offset from a7 into a7, then removes the stack frame held in a5, then returns.
 - `apply_batch_masks`: Calls a routine multiple times to apply specific bitwise masks to entries in a table.
 - `copy_nested_data_blocks`: Sequentially reads multiple data blocks using a series of nested conditional checks and stores the results into a table.
 - `frag_moveq_bra_3`: Short code fragment that loads 1 into d0, then jumps to another point in the code.
@@ -2025,10 +2027,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_moveq_bra_4`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
 - `retrieve_structure_pointers`: Saves registers a2 and a3 to the stack, loads a pointer from offset 8 of a5 into a2 and a pointer from offset 12 of a5 into a3, and then sets d0 to either a2 or a3 depending on whether they are zero, before restoring the registers and returning.
 - `validate_multiple_pointers`: Tests bit 0 of a byte at offset 11 of a structure pointed to by a0 (derived from a2) and a0 (derived from a3), then calls a routine to validate both pointers before potentially setting d0 to 1.
-- `frag_bra_13`: Short code fragment that jumps to another point in the code.
-- `validate_pointer_and_branch`: Pushes two long words onto the stack, calls a routine, and if the return value in d0 is not zero, sets d0 to 1 and branches to another routine.
-- `frag_bra_14`: Short code fragment that jumps to another point in the code.
-- `check_bit_and_validate`: Tests bit 0 of a byte at offset 11 of a structure in a0, and if set, pushes two pointers onto the stack, calls a routine, and if d0 is not zero, performs memory moves and branches.
-- `frag_bra_15`: Short code fragment that jumps to another point in the code.
 
 The function list continues in: g2206-recovery-functions-2.md.

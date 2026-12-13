@@ -5,6 +5,11 @@
 ### It Came from the Desert (1989)(MirrorSoft)(Disk 1 of 3)[h ESI][a2].adf:dshell
 (continued)
 
+- `check_bit_and_validate`: Tests bit 0 of a byte at offset 11 of a structure in a0, and if set, pushes two pointers onto the stack, calls a routine, and if d0 is not zero, performs memory moves and branches.
+- `frag_bra_15`: Short code fragment that jumps to another point in the code.
+- `load_and_branch_pointer`: Loads a pointer from offset 44 of the structure in a2 into a2, moves it to d0, and branches to another routine if d0 is zero; otherwise, it pushes a3 and a2 onto the stack, calls another routine, and then branches based on the value of d0.
+- `frag_movea_bra_2`: Short code fragment that copies the memory at a2 to a2, then jumps to another point in the code.
+- `frag_moveq_bra_5`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
 - `initialize_and_check_pointer`: Sets up a stack frame, saves registers, loads three values from the structure in a5, and if the value from offset 16 of the structure in a5 is not zero, branches to another routine; otherwise it returns.
 - `calculate_and_copy_byte`: Calculates differences between signed values from a structure in a2, calls two different routines using a4, performs a signed division, and stores a byte from a table into a location on the stack.
 - `frag_moveq_bra_6`: Short code fragment that loads 0 into d0, then jumps to another point in the code.

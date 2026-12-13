@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (924582 top-level bytes in 41 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 44 of 44 units identical (bytes and relocations), 62 raw-word lines |
-| Functions named and described | pass, 216 of 216 named (0 author symbols), 216 of 216 described (46 by rule, 36 by the local model) |
+| Functions named and described | pass, 217 of 217 named (0 author symbols), 217 of 217 described (46 by rule, 36 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2406 of 2406 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 1536 bytes, 7 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4291 of 4291 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4296 of 4296 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 24330 |
-| code | 17410 |
-| data | 875466 |
+| code | 17436 |
+| data | 875440 |
 | padding | 208 |
 | unused | 7168 |
 
@@ -67,7 +67,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 335 | 15 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 340 | 16 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | Speedball 2 - Brutal Deluxe (1990)(ImageWorks)[cr CLS - RZR].adf bytes 1024-2048 (code never loaded by a reference run) | 1 | 24 | 0 |
 | Speedball 2 - Brutal Deluxe (1990)(ImageWorks)[cr CLS - RZR].adf bytes 3584-4096 (code never loaded by a reference run) | 1 | 83 | 7 |
@@ -687,6 +687,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `copy_block_and_process_data`: Waits until a global variable is not decimal 64 and bit 7 is clear, calls two sub-routines, clears bit 1 of a global flag byte, then copies 2000 longwords from a source buffer pointed to by offset 154 of a table entry to a destination buffer pointed to by offset 164 of the same table.
+- `frag_lea_movea_jsr_bsr`: Short code fragment that loads the address of a fixed memory address into a5, then copies a fixed memory address to a6, then calls another routine, then loads the address of a fixed memory address into a4, then calls another routine, then loads the address of a fixed memory address into a4.
 - `execute_sequential_tasks`: Performs a series of conditional checks on a global variable and executes a sequence of subroutines, including data merging and memory clearing operations.
 - `execute_conditional_loop`: Checks a global variable against specific bit patterns and characters before executing a subroutine twice and entering a loop that runs for sixteen iterations.
 - `run_conditional_loop`: Checks a global variable against specific bit patterns and characters before executing a subroutine twice and entering a loop that calls another routine multiple times.

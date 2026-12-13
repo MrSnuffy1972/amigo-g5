@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1806976 top-level bytes in 75 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 15 of 15 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 1028 of 1028 named (0 author symbols), 1028 of 1028 described (344 by rule, 540 by the local model) |
+| Functions named and described | pass, 1029 of 1029 named (0 author symbols), 1029 of 1029 described (345 by rule, 540 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 14262 of 14262 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 36947 of 36947 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 36949 of 36949 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1424257 |
-| code | 133462 |
-| data | 172881 |
+| code | 133468 |
+| data | 172875 |
 | padding | 19544 |
 | unused | 56832 |
 
@@ -40,7 +40,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Nuclear War (1989)(New World Computing)[cr](Disk 2 of 2).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 42 | 7 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1067 | 83 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1069 | 84 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
 
 ## Cases handled
@@ -1087,6 +1087,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `read_file_into_buffer`: Copies bytes one at a time from a source pointer into a buffer indexed by a register, looping until the accumulated count reaches a 16-bit size limit.
 - `process_directory_entry_loop`: Loops calling a sub-routine with command 260 and a buffer from the stack frame; on success, if at least 10 bytes remain, writes a 10-byte entry consisting of type 2, a pointer, a word and byte from the frame, and a flags byte ORed with 2, then increments a counter through a pointer in d6 and advances both the output pointer and index.
 - `frag_moveq_movem_unlk_rts`: Short code fragment that loads 0 into d0, then copies several registers to or from memory, then removes the stack frame held in a6, then returns.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs two instructions (andi.w, bset.b) and then falls through into the code that follows, with no return of its own.
 - `load_disk_font_table_3`: Opens a disk font file by name, reads its directory entries in a loop, and builds an in-memory table of font glyph descriptors.
 - `load_disk_font_table_2`: As library code, this routine builds a table for a disk font.
 - `frag_movea_move_jsr_addq_rts`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory just below a0 (moving a0 down) to the stack, then copies a0 to the stack, then calls another routine, then adds 8 to a7, then returns.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901472 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 47 raw-word lines |
-| Functions named and described | pass, 191 of 191 named (0 author symbols), 191 of 191 described (40 by rule, 139 by the local model) |
+| Functions named and described | pass, 194 of 194 named (0 author symbols), 194 of 194 described (40 by rule, 142 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 224 of 224 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 520708 bytes, 145 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7726 of 7734 instructions identical in start and length, 8 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7797 of 7805 instructions identical in start and length, 8 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 232 |
-| code | 3086 |
-| data | 665983 |
+| code | 3280 |
+| data | 665789 |
 | padding | 2283 |
 | unused | 229888 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Crack Down (1990)(U. S. Gold)[cr ACC].adf:Type | 2 | 117 | 2 |
+| Crack Down (1990)(U. S. Gold)[cr ACC].adf:Type | 2 | 188 | 5 |
 | Crack Down (1990)(U. S. Gold)[cr ACC].adf:part1 | 1 | 155 | 3 |
 | Crack Down (1990)(U. S. Gold)[cr ACC].adf:part2 | 1 | 156 | 3 |
 | Crack Down (1990)(U. S. Gold)[cr ACC].adf:part3 | 1 | 178 | 6 |
@@ -67,6 +67,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `frag_move_bra`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+- `poll_input_with_timeout_check`: Tests a global flag at offset 612 of the structure in a2; if nonzero it computes an address from offset 124 of a4 shifted right by two bits and calls a routine via a5 with type 16 against the pointer at offset 296, then calls again with the pointer at offset 216.
+- `read_input_until_terminator`: Reads a value from the address in a1 by calling a routine via a5 with type 16 and the pointer at offset 224 of the structure in a2 as a4.
+- `free_paired_resource_handles`: Tests two global fields at offsets 604 and 608 of the structure in a2; for each nonzero field it passes that value as d1 with type 12 to a routine via a5, freeing both the handle at offset 244 (or 248) and its pair at offset 252 (or 256).
 
 ### Crack Down (1990)(U. S. Gold)[cr ACC].adf:part1
 

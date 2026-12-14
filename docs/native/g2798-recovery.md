@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (922080 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 25 raw-word lines |
 | Functions named and described | pass, 135 of 135 named (0 author symbols), 135 of 135 described (31 by rule, 101 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3259 of 3259 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 3370 of 3370 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 4773 of 4775 instructions identical in start and length, 1 mismatches |
 
@@ -36,8 +36,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - runtime segment an address (play-lgpwide): 249 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpwide): 2063 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 752 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 2173 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 753 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 5 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 3 immediate+address, 2 immediate
 
 ## Cracktros (kept, not protection)

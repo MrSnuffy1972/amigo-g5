@@ -8,33 +8,33 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 57 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 14 of 14 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 128 of 128 named (0 author symbols), 128 of 128 described (59 by rule, 49 by the local model) |
+| Functions named and described | pass, 153 of 153 named (0 author symbols), 153 of 153 described (69 by rule, 64 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 257 of 257 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 198296 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5311 of 5313 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5843 of 5845 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 348638 |
-| code | 20518 |
-| data | 274794 |
-| padding | 17042 |
+| code | 22254 |
+| data | 273054 |
+| padding | 17046 |
 | unused | 240128 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| run | 2 | 458 | 12 |
+| run | 2 | 733 | 24 |
 | IffLoaderV2.0 | 3 | 218 | 5 |
 | execute | 2 | 117 | 2 |
 | Music | 2 | 498 | 18 |
 | cd | 2 | 282 | 5 |
 | Wait | 2 | 117 | 2 |
 | Amazed (1991)(ECP)(AU)[v Byte Bandit].adf:nomem | 2 | 33 | 1 |
-| Amazed (1991)(ECP)(AU)[v Byte Bandit].adf:copy | 2 | 319 | 24 |
+| Amazed (1991)(ECP)(AU)[v Byte Bandit].adf:copy | 2 | 576 | 37 |
 | Amazed (1991)(ECP)(AU)[v Byte Bandit].adf:cd | 2 | 282 | 5 |
 | Amazed (1991)(ECP)(AU)[v Byte Bandit].adf:LOADER | 2 | 465 | 43 |
 | Amazed (1991)(ECP)(AU)[v Byte Bandit].adf:bootblock | 1 | 218 | 10 |
@@ -76,6 +76,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `query_object_and_store_result`: Stores the value at offset 64 of the structure in a1 into offset 108, then sets up parameters (offsets 48, 52, constant 320, and a pointer from offset 1136 of another structure shifted right by 2) and calls a dispatch routine selected by value 92.
 - `initialize_object_and_clear_grid`: Stores a value from offset 28 of the structure in a1 into a grid cell indexed by the sum of offsets 36 and 40, then calls two dispatch routines with parameters at offset 92.
 - `reset_object_state_and_clear_timers`: Clears fields at offsets 128 and 132 of the structure in a1, loads four values from offsets 92 through 104 into d1–d4, then calls a dispatch routine via a5 with command 92.
+- `initialize_linked_list_node_2`: Allocates two nodes via dispatch calls (operation codes 24 and 28) and stores them at offsets 12 and 16 of the structure in a1, then copies values from arrays indexed by d1 into offsets 4 and 8.
+- `initialize_linked_list_node`: Allocates a node via a dispatch call with operation code 48, stores the result at offset 24 of the structure in a1, and sets bit 0 of the flags word at offset 32.
+- `frag_move_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then jumps to the address in a6.
+- `frag_tst_bne_lea_move_lsr_bra`: Short code fragment that tests d3, then branches if the last result was not zero, then loads the address of the memory at an offset from a4 into a3, then copies a3 to d1, then shifts d1 right by 2, then jumps to another point in the code.
+- `load_successor_pointer_from_table`: Reads the long at offset 8 of the structure in a1, shifts it left by 2, and loads the long at offset 24 of the table indexed by that value into offset 12 of the structure.
+- `frag_move_lsl_tst_bne_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then copies 1000 to d1, then jumps to another point in the code.
+- `frag_move_lsl_tst_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `copy_fragment_data_between_buffers`: Copies multiple fields from a source structure in a1 into indexed slots of the buffer in a0 (including offsets 8, 20, 48, 52, and 56), stores a constant 10 at offset 20 of the destination slot, zeroes a byte in a sub-buffer, then runs two byte-copy loops that transfer data from source-indexed regions to destination-indexed regions using counts read from the buffer.
+- `copy_bytes_between_buffers`: Reads the byte at offset 16 of the structure in a1 (shifted left by 2) from the buffer in a0 and stores it as a count at offset 28, then clears the counter at offset 32.
+- `indirect_jump_stub_3`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
+- `frag_clr_moveq_add_lsr_move_bra`: Short code fragment that clears the memory at an offset from a1, then loads 4 into d2, then adds a1 to d2, then shifts d2 right by 2, then copies d2 to the memory at an offset from a1, then jumps to another point in the code.
+- `unlink_node_from_list`: Calls a dispatch routine with operation code 24 to obtain a new index, stores it at offset 12 of the structure in a1, and clears the table slot at that index.
 
 ### IffLoaderV2.0
 
@@ -154,6 +166,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_nop_bchg_bgt_move_tst_bne_bra`: Short code fragment that pauses for one no-operation step, then flips bit d3 of the memory at an offset from a2, then branches if the comparison was greater, then copies the memory just below a0 (moving a0 down) to d0, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then copies d2 to d1, then jumps to another point in the code.
 - `frag_bra`: Short code fragment that jumps to another point in the code.
 - `follow_chain_until_zero_byte`: Loops by computing an index from the value at offset -560 from a4 shifted left by 2 plus the pointer at (a1), reads a byte from that buffer position in a0 into d2, and stores it into (a1).
+- `allocate_node_or_link_existing`: Calls a dispatch routine with operation code 16 to allocate a slot, storing the result at offset 4 of the structure in a1.
+- `frag_move_lsl_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at an offset from a2 to an indexed entry from a0, then copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at a1 to an indexed entry from a0, then copies the memory at an offset from a1 to the memory at an offset from a2, then jumps to the address in a6.
+- `store_value_and_check_sentinel`: Calls a dispatch routine with operation code 20, then stores the returned value into a table indexed by the field at offset 4 of the structure in a1.
+- `initialize_object_chip_buffers`: Allocates chip memory buffers for an object structure in a1 by dispatching through a5 with operation codes 24, 28, and 32 to fill offsets 12, 16, and 20 respectively, then clears several fields including offsets 24, 28, 440, 444, 452, and 456, stores a longword count at offset 32, and sets offset 448 to negative one.
+- `allocate_chip_buffers_for_object_3`: Allocates chip memory buffers of type 472 via dispatch calls through a5 for fields at offsets 8, 4, and 748 of the structure in a1, using base pointers loaded from offsets 244, 204, and 292 of a2.
+- `allocate_chip_buffers_for_object_2`: Allocates three chip memory buffers of type 472 via a dispatch call through a5: one for an object at offset 248 in a2, one sized from the value at offset 4 of the structure in a1 placed at offset 240 in a2, and a third using a pointer derived from offset 776 of a4 shifted right by 2.
+- `allocate_chip_buffers_for_object`: Allocates three chip memory buffers of type 472 via a dispatch call through a5: one for an object at offset 248 in a2, one sized from the value at offset 32 of the structure in a1 shifted left by 2 (with size 400) for the buffer at offset 160 in a2, and conditionally one of zero size for the buffer at offset 40 in a2.
+- `frag_moveq_move_movea_jsr_tst_beq_bra`: Short code fragment that loads 1 into d1, then copies 472 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then tests d1, then branches if the last result was zero, then loads 255 into d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `allocate_block_and_store_result`: Doubles the value at offset 32 of the structure in a1, then calls a dispatch routine with operation code 472 using that doubled value as size and the original offset-32 value as an index, storing the returned result into offset 28.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `dispatch_fragment_operations`: Calls a routine through a5 with operation code 472 and various parameters loaded from offsets 8, 12, 16, 20, and 24 of the structure in a1, selecting different base addresses from a2 at offsets 204, 244, 248, 252, and 256; then conditionally stores a shifted address value at offset 472 of the structure and clears bits at offset 440 based on flags at offsets 452 and 440.
+- `frag_lea_move_lsr_movea_jsr_bra`: Short code fragment that loads the address of the memory at an offset from a4 into a3, then copies a3 to d1, then shifts d1 right by 2, then copies d1 to d2, then copies the memory at an offset from a1 to d1, then copies 472 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to another point in the code.
+- `update_bitmask_flags_conditionally`: Tests the long at offset 440 of the structure in a1; if nonzero it calls a dispatch routine with operation code 472 using an address from offset 832 of a4 shifted right by 2.
 
 ### Amazed (1991)(ECP)(AU)[v Byte Bandit].adf:cd
 

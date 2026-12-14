@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (907216 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 26 of 26 named (0 author symbols), 26 of 26 described (1 by rule, 0 by the local model) |
+| Bytes classified (907322 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 0 raw-word lines |
+| Functions named and described | pass, 27 of 27 named (0 author symbols), 27 of 27 described (1 by rule, 1 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 863 of 863 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 924 of 924 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 940 of 940 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 10804 |
-| code | 3698 |
-| data | 685866 |
+| code | 3796 |
+| data | 685874 |
 | unused | 206848 |
 
 ## Code units
@@ -31,6 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 89 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 771 | 20 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
 
 ## Cases handled
 
@@ -39,6 +40,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - reference run ref ends at a 68000 address error (odd PC an address after an address): the harness halted there, nothing after it ran (68000 HALTED: address error at odd PC an address after an address, vector 3 an address is not a handler in RAM (the 68000 double-faults and halts); run ended at frame 12)
 - dragon breed (1989)(activision)[cr angels]/Dragon Breed (1989)(Activision)[cr Angels].adf: the boot block reads 9216 bytes from disk offset 737280 to an address (found statically); recovered as a unit
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- prefix run f1000 ignored: it logged 180964 PCs the canonical run never executed (not a prefix of it)
+- prefix run f2000 ignored: it logged 180964 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address: 89 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 716 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -82,6 +85,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - dragon breed (1989)(activision)[cr angels]/Dragon Breed (1989)(Activision)[cr Angels].adf: blocks 1694-1694 (bytes 867328-867840) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.06)
 - dragon breed (1989)(activision)[cr angels]/Dragon Breed (1989)(Activision)[cr Angels].adf: blocks 1716-1716 (bytes 878592-879104) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.06)
 - dragon breed (1989)(activision)[cr angels]/Dragon Breed (1989)(Activision)[cr Angels].adf: blocks 1738-1738 (bytes 889856-890368) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.06)
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 106 bytes, added as run-time units
 - 2 packed track region(s), 68608 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -132,3 +136,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a4, so the target is only known at run time.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_and_jump_to_chip_program`: Configures an IORequest in a1 with chip memory addresses (offsets 36, 40, 44) and issues two DoIO commands to load data into chip RAM at address a fixed address, saving all registers around the call.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2763148 top-level bytes in 174 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 53 of 53 units identical (bytes and relocations), 194 raw-word lines |
-| Functions named and described | pass, 1114 of 1114 named (0 author symbols), 1114 of 1114 described (280 by rule, 665 by the local model) |
+| Functions named and described | pass, 1118 of 1118 named (0 author symbols), 1118 of 1118 described (281 by rule, 668 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 7143 of 7143 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 34715 of 34715 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 34803 of 34803 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 571055 |
-| code | 70058 |
-| data | 2049142 |
+| code | 70306 |
+| data | 2048894 |
 | padding | 26301 |
 | unused | 46592 |
 
@@ -37,7 +37,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | TrackSel.PAK#unpacked | 1 | 747 | 32 |
 | Stat.PAK#unpacked | 1 | 590 | 18 |
 | Options.PAK#unpacked | 1 | 1508 | 95 |
-| assign | 2 | 435 | 7 |
+| assign | 2 | 456 | 9 |
 | Echo | 2 | 241 | 10 |
 | Lab | 1 | 2 | 1 |
 | Skip | 2 | 220 | 2 |
@@ -45,7 +45,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Copy | 2 | 1671 | 5 |
 | MakeDir | 1 | 112 | 1 |
 | EndIf | 1 | 2 | 1 |
-| If | 2 | 413 | 15 |
+| If | 2 | 480 | 17 |
 | IconX | 2 | 404 | 8 |
 | LinkUp.PAK#unpacked | 1 | 647 | 29 |
 | ppmore | 2 | 233 | 8 |
@@ -450,6 +450,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_assignment`: Updates a data structure field based on indexed table lookups and conditional checks, then performs additional assignments and status updates.
 - `update_assignment_fields`: Updates fields in a data structure based on indexed table lookups and conditional checks, then performs additional assignments and status updates.
 - `update_structure_fields_4`: Updates multiple fields in a data structure based on indexed values from arrays, clears certain flags, and performs several conditional operations before making multiple library calls.
+- `allocate_and_store_result`: Calls a routine with command 20, size 23, and parameters from offsets 4 and 20 of the structure in a1, storing the returned value at offset 8.
+- `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
 
 ### Echo
 
@@ -542,6 +544,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_trajectory_data`: Initializes trajectory-related data by clearing a flag, checking a condition, and setting multiple values in memory structures based on that condition.
 - `process_input_loop`: Processes input data through a series of conditional jumps and function calls, updating memory locations with results from those calls.
 - `process_input_condition`: Processes input data by comparing values in memory with constants, and based on those comparisons, either continues processing or jumps to different sections of code.
+- `read_command_and_check_status`: Calls a routine with command 20 and a pointer from offset 216 of a global structure, storing the result at offset 600 and looping while it equals 32.
+- `poll_and_dispatch_command`: Calls a routine with command 20 and a pointer from offset 216 of a global structure, storing the result at offset 600.
 
 ### IconX
 

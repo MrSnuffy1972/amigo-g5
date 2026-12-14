@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 20 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 511 of 511 named (50 author symbols), 511 of 511 described (78 by rule, 145 by the local model) |
+| Functions named and described | pass, 536 of 536 named (50 author symbols), 536 of 536 described (86 by rule, 162 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1508 of 1508 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 12503 of 12503 instructions identical in start and length, 0 mismatches |
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 271552 |
-| code | 45982 |
-| data | 102816 |
+| code | 51812 |
+| data | 96986 |
 | padding | 5122 |
 | unused | 475648 |
 
@@ -30,10 +30,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Defender (1994)(Ratsoft).adf:Defender | 6 | 5015 | 51 |
 | More | 19 | 2321 | 79 |
 | Assign | 2 | 435 | 7 |
-| EndCLI | 2 | 182 | 3 |
+| EndCLI | 2 | 208 | 3 |
 | Echo | 2 | 241 | 10 |
 | LoadWB | 12 | 536 | 30 |
-| Ram-Handler | 2 | 10 | 1 |
+| Ram-Handler | 2 | 1805 | 26 |
 | ramdrive.device | 3 | 436 | 37 |
 | mathtrans.library | 18 | 848 | 106 |
 | icon.library | 10 | 1421 | 110 |
@@ -256,6 +256,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Ram-Handler
 
 - `copy_block_then_jump_target`: Program entry: copies a block of memory through the exec library's copy routine, then makes an indirect call to a jump target that the decompiler could not resolve.
+- `copy_table_entry_to_node`: Copies four longwords from a table indexed by the value in d1 (shifted left by 2) into offsets 12, 16, 20 and 24 of the structure in a1, then uses the value stored at offset 12 as a second index to fetch one more longword into offset 28.
+- `advance_linked_list_node`: Loops by reading the next pointer at offset 24 of the structure in a1, indexing into a table via a0 with that value shifted left by 2, adding an entry from offset 4 of the indexed slot to the accumulator at offset 28 (adjusted by plus 1 then minus 8), and storing the updated node as the new current.
+- `frag_move_lsl_cmp_bge_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d2, then compares d2 with the memory at an offset from a1, then branches if the comparison was greater or equal, then copies 219 to the memory at an offset from a2, then loads 255 into d1, then jumps to the address in a6.
+- `frag_tst_bne_move_lsl_moveq_jmp`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was not zero, then copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then tests an indexed entry from a0, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `frag_move_lsl_tst_bne_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then copies 219 to the memory at an offset from a2, then loads 255 into d1, then jumps to the address in a6.
+- `update_node_boundary_fields_2`: Reads the index from offset 24 of the structure in a1, shifts it left by 2, adds the longword at offset 4 of the table entry to the value at offset 20, then subtracts 7.
+- `update_node_boundary_fields`: Reads the index from offset 0 of the structure in a1, shifts it left by 2, and stores the value at offset 24 into offset 20 of the indexed table entry via a0.
+- `initialize_structure_and_allocate`: Computes two derived values by adding constants 20 and 56 to a1 then shifting right by 2, storing them at offsets 16 and 52 of the structure.
+- `frag_move_moveq_lea_jsr_tst_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then loads 124 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `allocate_two_linked_resources`: Calls through a5 twice with d0 set to 124: first using offsets 52 and 88 of the structure in a1 (storing the result back into offset 88), then using offset 52 again.
+- `allocate_secondary_resource`: Stores a global value from offset 608 of a2 into offset 100 of the structure in a1, loads offsets 10, 12 and 92 into d3, d2 and d1 respectively, sets d0 to 124, adjusts a4 by negative 1788, and calls through a5.
+- `validate_and_allocate_secondary`: Compares values at offsets 88 and 92 of the structure in a1; if equal it sets offset 112 to minus 1 (bitwise NOT of zero).
+- `frag_move_lsl_moveq_cmp_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then loads 253 into d2, then compares d2 with an indexed entry from a0, then branches if the last result was not zero, then copies 212 to the memory at an offset from a2, then loads 0 into d1, then jumps to the address in a6.
+- `frag_moveq_move_lea_jsr_tst_bne_jmp`: Short code fragment that loads 254 into d2, then copies the memory at an offset from a1 to d1, then loads 124 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `allocate_then_free_resources`: Loads offset 16 of the structure in a1 into d1, sets d0 to 124, adjusts a4 by negative 1472, and calls through a5.
+- `check_equality_and_allocate`: Compares the longword at offset 92 of the structure in a1 with the value at offset 100; if they differ it branches onward.
+- `link_table_entries_bidirectionally`: Calls through a5 with d0 set to 124 using data from offsets 52 and 88 of the structure in a1, then copies longwords between two table entries indexed by offsets 100 and 92 (shifted left by 2) to establish bidirectional links at offsets 0, 4 and 12.
+- `allocate_and_link_table_entry`: Calls another routine with d0 set to 124 using data from offset 104 of the structure and a table at offset 1684 from a4, then calls again with offset 604 from a2 plus 6.
+- `copy_type_and_byte_fields`: Takes an index in d1, shifts it left by 2, and copies the longword at offset 20 of the indexed table entry via a0 into offset 4 of the structure in a1.
+- `frag_moveq_movea_jsr_move_tst_bne_jmp`: Short code fragment that loads 12 into d1, then loads 36 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then copies 221 to the memory at an offset from a2, then loads 0 into d1, then jumps to the address in a6.
+- `process_and_relink_table_entries`: Calls another routine with d0 set to 36 using offsets from a1 and a2, updates a global index at offset 628 by storing the structure's offset 16 into the indexed table entry, then calls again with offset 604 plus 9.
+- `lookup_and_store_table_field`: Takes an index in d1, shifts it left by 2, copies the longword at offset 20 of the indexed table entry via a0 into offset 4 of the structure in a1.
+- `frag_move_lsl_clr_tst_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then clears the memory at an offset from a2, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `search_and_allocate_free_entry`: Calls another routine with d0 set to 28 using data from offset 12 of the structure.
+- `call_with_computed_index`: Copies d2 into d3 and d1 into d2, computes an index by adding 8 to a1 then shifting right by 2, calls another routine with d0 set to 68 using that index and a4 pointing to offset minus 8 from a2, then returns the value at offset 0 of the structure in a1.
 
 ### ramdrive.device
 

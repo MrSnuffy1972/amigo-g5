@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (3499651 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 17 of 17 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 163 of 163 named (0 author symbols), 163 of 163 described (24 by rule, 62 by the local model) |
+| Functions named and described | pass, 165 of 165 named (0 author symbols), 165 of 165 described (25 by rule, 63 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1059 of 1059 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 661504 bytes, 55 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5596 of 5596 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 661504 bytes, 57 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 5612 of 5612 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 894100 |
-| code | 23012 |
-| data | 2582533 |
+| code | 23082 |
+| data | 2582463 |
 | padding | 6 |
 
 ## Code units
@@ -40,7 +40,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | DIEM (raw code file, load address unknown) | 1 | 731 | 0 |
 | GAM1 (raw code file, load address unknown) | 1 | 0 | 0 |
-| GAM2 (raw code file, load address unknown) | 1 | 1267 | 26 |
+| GAM2 (raw code file, load address unknown) | 1 | 1283 | 28 |
 | INT2 (raw code file, load address unknown) | 1 | 739 | 0 |
 | Main (raw code file, load address unknown) | 1 | 804 | 29 |
 
@@ -261,6 +261,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_and_parse_data_blocks`: Initializes disk DMA and waits for a disk interrupt, then searches a memory table for specific marker values to identify data block structures.
 - `decode_huffman_data`: Initializes a buffer with zeros and then enters a loop to decode data.
 - `compare_memory_addresses`: Compares two memory addresses and returns immediately if the first is less than or equal to the second, otherwise it does nothing.
+- `select_table_entry_by_nibble`: Reads the low nibble of the byte at offset 4 of the structure in a3; if nonzero, subtracts one, multiplies by four to index into a global table at absolute address, stores the resulting long pointer at offset 124 of the structure in a5, sets the byte at offset 34 to 4, then copies bytes from offsets 1, 2 and 3 of the pointed-to entry into offsets 119, 35 and 28 of the a5 structure respectively.
+- `frag_clr_rts`: Short code fragment that clears the memory at an offset from a5, then returns.
 
 ### Main (raw code file, load address unknown)
 

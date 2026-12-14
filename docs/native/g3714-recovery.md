@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (915532 top-level bytes in 44 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 73 raw-word lines |
-| Functions named and described | pass, 356 of 356 named (0 author symbols), 356 of 356 described (129 by rule, 213 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2080 of 2080 (100.00%) |
+| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 75 raw-word lines |
+| Functions named and described | pass, 364 of 364 named (0 author symbols), 364 of 364 described (135 by rule, 215 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2163 of 2163 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 491520 bytes, 193 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8698 of 9021 instructions identical in start and length, 2 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 8805 of 9128 instructions identical in start and length, 2 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 3985 |
-| code | 11544 |
-| data | 473177 |
+| code | 11924 |
+| data | 472797 |
 | padding | 5962 |
 | unused | 420864 |
 
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | WAIT | 2 | 392 | 12 |
 | Frankenstein (1992)(Zeppelin).adf:Frankenstein | 2 | 79 | 3 |
 | Frankenstein (1992)(Zeppelin).adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1995 | 124 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2102 | 132 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 57 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 309 | 13 |
 | Frankenstein (1992)(Zeppelin).adf:QUARTEX.an address#unpacked (raw code file, load address unknown) | 1 | 0 | 0 |
@@ -57,7 +57,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - frankenstein (1992)(zeppelin)/Frankenstein (1992)(Zeppelin).adf:QUARTEX.an address: ByteKiller Data (xfd)-packed, unpacked with ancient (8388 -> 15360 bytes)
 - frankenstein (1992)(zeppelin)/Frankenstein (1992)(Zeppelin).adf:QUARTEX.an address: ByteKiller Data (xfd)-packed, unpacked with ancient (14300 -> 35840 bytes)
 - frankenstein (1992)(zeppelin)/Frankenstein (1992)(Zeppelin).adf:QUARTEX.an address: ByteKiller Data (xfd)-packed, unpacked with ancient (7068 -> 15360 bytes)
-- runtime segment an address (play-k3r1s0): 1643 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k3r1s0): 1726 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 55 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 303 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - frankenstein (1992)(zeppelin)/Frankenstein (1992)(Zeppelin).adf:Frankenstein: ByteKiller 2.0 (xfd) stream found by ancient scan (2696 -> 63420 bytes) but only 2 of 2 sampled windows are in reference RAM: not used
@@ -227,6 +227,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `init_object_with_speed_ce40`: Calls a setup routine, stores two words from the data buffer into offsets 24 and 26 of the structure in a6, writes three long constants to offsets 2, 6, and 10, then sets both offset 32 and offset 20 to the value 52800.
 - `init_object_with_speed_6ea0`: Calls a setup routine, stores two words from the data buffer into offsets 24 and 26 of the structure in a6, writes three long constants to offsets 2, 6, and 10, then sets both offset 32 and offset 20 to the value 28320.
 - `frag_bsr_move_rts_8`: Short code fragment that calls another routine, then copies 4 to d0, then calls another routine, then copies the memory at a0 (advancing a0) to the memory at an offset from a6 (2 times in a row), then copies 26046 to the memory at an offset from a6, then copies 26248 to the memory at an offset from a6, then copies 26040 to the memory at an offset from a6, then returns.
+- `call_stub_4`: Call stub: calls a routine at a fixed address outside this code unit, then returns to its own caller.
+- `update_horizontal_position_with_bounds`: Reads a global target value and subtracts the field at offset 16 of the structure in a6 to get a signed difference.
+- `frag_move_addi_cmp_blt_clr_2`: Short code fragment that copies the memory at an offset from a6 to d0, then adds 480 to d0, then compares d0 with 1920, then branches if the comparison was less, then clears d0, then copies d0 to the memory at an offset from a6.
+- `frag_move_tst_beq_add_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then copies 9120 to d1, then tests the memory at an offset from a6, then branches if the last result was zero, then copies 11040 to d1, then adds d1 to d0, then copies d0 to the memory at an offset from a6, then returns.
+- `frag_lea_move_adda_bsr_rts_6`: Short code fragment that loads the address of a fixed memory address into a0, then copies the memory at an offset from a6 to a fixed memory address (2 times in a row), then adds the memory at an offset from a6 to a0, then copies a0 to a fixed memory address, then calls another routine, then returns.
+- `frag_bsr_move_rts_12`: Short code fragment that calls frag_move_clr_rts, then copies 5 to d0, then calls frag_move_lea_tst_beq_dbra_rts, then copies the memory at a0 (advancing a0) to the memory at an offset from a6 (2 times in a row), then copies 26326 to the memory at an offset from a6, then copies 26248 to the memory at an offset from a6, then copies 26040 to the memory at an offset from a6, then returns.
+- `advance_scroll_offset_and_horizontal`: Checks a global flag; if zero, increments the field at offset 18 of the structure in a6 by 480, wrapping it to zero when it reaches or exceeds 1920, then stores that value plus either 12960 or 14880 (selected by the direction flag at offset 22) into offset 20.
+- `frag_subq_cmp_bgt_eori_move_rts`: Short code fragment that subtracts 1 from d0, then compares d0 with the memory at an offset from a6, then branches if the comparison was greater, then exclusive-ors 1 into the memory at an offset from a6, then copies d0 to the memory at an offset from a6, then returns.
 - `initialize_struct_with_handlers_25920`: Calls two sub-routines (one passing 6 in d0), then copies two words from the buffer in a0 into offsets 24 and 26, and stores the counter at offset 14 into offset 28.
 - `initialize_struct_with_handlers_2880`: Calls two sub-routines (one passing 6 in d0), then copies two words from the buffer in a0 into offsets 24 and 26, and stores the counter at offset 14 into offset 28.
 - `call_stub_2`: Call stub: calls a routine at a fixed address outside this code unit, then returns to its own caller.

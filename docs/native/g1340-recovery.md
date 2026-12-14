@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (901264 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 140 of 140 named (0 author symbols), 140 of 140 described (41 by rule, 91 by the local model) |
+| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 4 raw-word lines |
+| Functions named and described | pass, 150 of 150 named (0 author symbols), 150 of 150 described (46 by rule, 96 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 640 of 640 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2975 of 2975 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3188 of 3188 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 232 |
-| code | 9570 |
-| data | 112609 |
+| code | 10280 |
+| data | 111899 |
 | padding | 3173 |
 | unused | 775680 |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | SetMap | 3 | 223 | 6 |
-| type | 2 | 188 | 2 |
+| type | 2 | 401 | 12 |
 | cls | 2 | 20 | 1 |
 | border | 3 | 1800 | 114 |
 | DISK-VALIDATOR | 1 | 386 | 1 |
@@ -72,6 +72,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `move_and_branch`: Moves a longword from d1 to d0 and then branches to a new location.
+- `initialize_mission_state`: Clears several fields at offsets 208, 212, 216, 224, 232, 236, and 240 of the structure in a2, then queries a mission data table indexed by a counter to load a ship type.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `frag_moveq_move_bra`: Short code fragment that loads 255 into d1, then copies d1 to the memory at an offset from a2, then jumps to another point in the code.
+- `frag_moveq_move_bra_2`: Short code fragment that loads 255 into d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `compute_table_index_and_dispatch`: Computes a byte-table index by shifting the longword at offset 216 of the structure in a1 left by two and adding the longword at offset 220, reads that byte from a0 into d2, then loads the address at offset 300 of a2 into a4, places 236 in d0, and calls through a5.
+- `read_table_byte_and_dispatch_on_result`: Computes a byte-table index by shifting the longword at offset 216 of the structure in a1 left by two and adding the longword at offset 220, reads that byte from a0 into d2, then loads the address at offset 300 of a2 into a4, places 236 in d0, and calls through a5.
+- `advance_step_and_check_completion`: Increments the longword counter at offset 220 of the structure in a1, reads a byte from a table indexed by the value at offset 216 of a1, and compares it to the counter; if the counter is greater or equal it branches away.
+- `initialize_display_and_load_resources`: Stores 1 at offset 616 of the structure in a2, then repeatedly calls a routine via a5 with command 228 in d0 and pointers from offsets 216, 220, and 148 of a2 as source.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `frag_move_movea_jsr_jmp`: Short code fragment that copies 228 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to the address in a6.
 
 ### cls
 

@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (3476580 top-level bytes in 96 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 29 of 29 units identical (bytes and relocations), 21 raw-word lines |
-| Functions named and described | pass, 2789 of 2789 named (0 author symbols), 2789 of 2789 described (986 by rule, 1614 by the local model) |
+| Byte-identical reassembly with vasm | pass, 29 of 29 units identical (bytes and relocations), 22 raw-word lines |
+| Functions named and described | pass, 2790 of 2790 named (0 author symbols), 2790 of 2790 described (986 by rule, 1615 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1040 of 1040 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 68064 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 64685 of 64685 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 64707 of 64707 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1293397 |
-| code | 211346 |
-| data | 1920470 |
+| code | 211434 |
+| data | 1920382 |
 | padding | 22183 |
 | unused | 29184 |
 
@@ -49,7 +49,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | unit:u1#packproof-None#unpacked | 6 | 4924 | 129 |
 | unit:u2#packproof-None#unpacked | 6 | 2548 | 130 |
 | unit:u3#packproof-None#unpacked | 2 | 2321 | 79 |
-| unit:u7#packproof-None#unpacked | 8 | 27096 | 1098 |
+| unit:u7#packproof-None#unpacked | 8 | 27118 | 1099 |
 | unit:u9#packproof-None#unpacked | 13 | 3872 | 150 |
 | unit:u11#packproof-None#unpacked | 6 | 2636 | 119 |
 | unit:u12#packproof-None#unpacked | 8 | 8776 | 470 |
@@ -1540,6 +1540,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_multiple_entries`: Processes multiple data entries by loading a word value from a global table, extending it to long, doubling it, and using it as an offset to load another word value.
 - `frag_move_movea_add_andi_rts`: Short code fragment that copies a3 to the stack, then copies a0 to a3, then copies 1024 to d0, then adds the memory at a3 to d0, then masks d0 with 63488, then copies d0 to the memory at a3, then copies the top of the stack to a3, then returns.
 - `initialize_rendering_context`: Initializes rendering-related data by copying values from lookup tables, clearing memory blocks, setting specific word values based on a comparison, and calls multiple subroutines.
+- `dispatch_structure_operations`: Sets bits in a word at offset negative four from a6 and toggles bit zero through seven of the preceding byte, then enters a dispatch loop that reads an operation code from a table indexed by a5 and calls corresponding handler routines for each case (zero through eight).
 - `frag_jmp_236`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_237`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_238`: Short code fragment that jumps to another point in the code.
@@ -1925,7 +1926,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_tst_bpl_neg_bra_16`: Short code fragment that copies the memory at an offset from a5 to d0, then tests d0, then branches if the last result was not negative, then copies d0 to d1, then negates d1, then jumps to another point in the code.
 - `calculate_scaled_values`: Performs scaling operations on values from memory, calculates weighted sums, and stores results in structure fields using division routines.
 - `update_and_process_structure`: Updates structure fields based on conditions, copies data between structures, and performs arithmetic operations on coordinates while managing counters.
-- `calculate_and_store_values_2`: Performs calculations involving memory addresses and values, storing intermediate results in local memory locations.
-- `process_structure_collision`: Processes collision data for a structure, updates velocity components based on comparisons, and modifies structure coordinates when certain conditions are met.
 
 The function list continues in: g543-recovery-functions-2.md.

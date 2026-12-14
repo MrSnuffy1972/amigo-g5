@@ -5,6 +5,8 @@
 ### unit:u7#packproof-None#unpacked
 (continued)
 
+- `calculate_and_store_values_2`: Performs calculations involving memory addresses and values, storing intermediate results in local memory locations.
+- `process_structure_collision`: Processes collision data for a structure, updates velocity components based on comparisons, and modifies structure coordinates when certain conditions are met.
 - `update_structure_coordinates`: Negates velocity components of a structure, performs several conditional checks on structure data, calls routines to process movement and boundary conditions, and updates position values based on calculations involving structure coordinates and memory references.
 - `check_and_negate_values`: Tests a byte value at offset 92 of a structure in a2 and branches to the end if it's non-zero.
 - `handle_boundary_conditions`: Checks boundary conditions for movement limits and updates internal counters when thresholds are exceeded, including bit flag management and conditional value adjustments.

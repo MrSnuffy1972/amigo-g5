@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (3004356 top-level bytes in 103 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 25 of 25 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 2234 of 2234 named (0 author symbols), 2234 of 2234 described (434 by rule, 1745 by the local model) |
+| Functions named and described | pass, 2236 of 2236 named (0 author symbols), 2236 of 2236 described (434 by rule, 1747 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 15715 of 15715 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 394066 bytes, 3 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 38578 of 38683 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 38645 of 38750 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 558450 |
-| code | 121218 |
-| data | 2324066 |
+| code | 121404 |
+| data | 2323880 |
 | padding | 622 |
 
 ## Code units
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | else | 2 | 117 | 2 |
 | endcli | 2 | 182 | 3 |
 | endif | 1 | 2 | 1 |
-| if | 2 | 413 | 15 |
+| if | 2 | 480 | 17 |
 | setpatch | 3 | 309 | 9 |
 | setpatch1.3 | 20 | 750 | 43 |
 | stack | 2 | 117 | 2 |

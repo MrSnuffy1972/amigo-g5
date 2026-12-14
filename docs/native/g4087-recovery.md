@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (901120 top-level bytes in 30 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 12 raw-word lines |
-| Functions named and described | pass, 143 of 143 named (0 author symbols), 143 of 143 described (82 by rule, 55 by the local model) |
+| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 13 raw-word lines |
+| Functions named and described | pass, 152 of 152 named (0 author symbols), 152 of 152 described (87 by rule, 59 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 10 of 10 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7041 of 7043 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7242 of 7244 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 231902 |
-| code | 25440 |
-| data | 154793 |
+| code | 26110 |
+| data | 154123 |
 | padding | 21529 |
 | unused | 467456 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Joe Blade (1988)(Smash 16)[cr DF].adf:players | 2 | 140 | 2 |
+| Joe Blade (1988)(Smash 16)[cr DF].adf:players | 2 | 341 | 11 |
 | Joe Blade (1988)(Smash 16)[cr DF].adf:JOE | 2 | 83 | 3 |
 | Joe Blade (1988)(Smash 16)[cr DF].adf:COPYRIGHT | 1 | 6810 | 137 |
 | Joe Blade (1988)(Smash 16)[cr DF].adf:bootblock | 1 | 10 | 1 |
@@ -56,6 +56,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `frag_move_bra`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+- `initialize_player_state`: Clears several fields (offsets 212, 216, 224, 232, 236, 240, 252, 256, and 988) in the structure pointed to by a2, then queries animation or sprite data indexed by a player index stored at offset 136 of that structure.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `frag_moveq_move_bra`: Short code fragment that loads 255 into d1, then copies d1 to the memory at an offset from a2, then jumps to another point in the code.
+- `frag_moveq_move_bra_2`: Short code fragment that loads 255 into d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `dispatch_event_code_72_78`: Computes an index into a table pointed to by a0 using the shift value at offset 216 and frame counter at offset 220 of the structure in a1, reads a byte from that table, then calls through a5 with function code 236 and the base address at offset 300 of a2.
+- `advance_frame_counter_check_limit`: Increments the longword at offset 220 of the structure in a1, then reads a byte from a table indexed by the value at offset 216 of a1 (shifted left by 2) and compares it against the incremented counter; if the counter is greater or equal it branches away.
+- `initialize_player_state_fields`: Stores 1 at offset 616 of the structure in a2 and at offset 208 of the structure in a1, then repeatedly calls through a5 with d0 set to 228 and a4 loaded from various offsets of a2 (216, 220, 148, 248, 292) or derived from a4 plus an offset.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `frag_move_movea_jsr_jmp`: Short code fragment that copies 228 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to the address in a6.
 
 ### Joe Blade (1988)(Smash 16)[cr DF].adf:JOE
 

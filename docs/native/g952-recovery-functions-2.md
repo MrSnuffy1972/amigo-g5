@@ -136,6 +136,8 @@
 - `update_and_call_logic`: Sets a 32-bit value at offset 328 of a structure in a1 to zero, checks a value in a table using an index from a1, and if that value is non-zero, performs a bitwise NOT on the value at offset 328, clears offset 364 of a1, sets a 32-bit value at offset 600 of a2 to 10, and calls a subroutine using a pointer from a5.
 - `process_data_structure`: Performs a loop that calls another routine and stores the result in a global variable at offset 600 of a structure in a2 until the result is not 32.
 - `execute_conditional_logic`: Enters a loop that calls another routine and updates a global variable at offset 600 of a2.
+- `parse_token_records_with_flags`: Loops reading token type 20 via a function pointer, storing each result into offset 600 of the structure in a2 and repeating while the value equals 32.
+- `read_tokens_and_dispatch_on_type`: Loops reading tokens of type 20 via a function pointer in a5, storing each result into a global variable at offset 600 of the structure in a2.
 
 ### setpatch
 

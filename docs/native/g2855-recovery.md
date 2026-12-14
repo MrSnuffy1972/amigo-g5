@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901360 top-level bytes in 27 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 131 of 131 named (0 author symbols), 131 of 131 described (41 by rule, 71 by the local model) |
+| Functions named and described | pass, 132 of 132 named (0 author symbols), 132 of 132 described (41 by rule, 72 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1403 of 1404 (99.93%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3467 of 3468 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3489 of 3490 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 395079 |
-| code | 12884 |
-| data | 146892 |
-| padding | 5001 |
+| code | 12878 |
+| data | 146836 |
+| padding | 5063 |
 | unused | 341504 |
 
 ## Code units
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Beat It (1988)(Softgang)[cr GSC].adf:install | 3 | 406 | 7 |
 | install | 3 | 406 | 7 |
-| Beat It (1988)(Softgang)[cr GSC].adf:Type | 2 | 140 | 2 |
+| Beat It (1988)(Softgang)[cr GSC].adf:Type | 2 | 140 | 3 |
 | Port-Handler | 1 | 306 | 1 |
 | Disk-Validator | 1 | 386 | 1 |
 | Beat It (1988)(Softgang)[cr GSC].adf:GSCINTRO | 2 | 142 | 8 |
@@ -37,14 +37,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Beat It (1988)(Softgang)[cr GSC].adf:bootblock | 1 | 118 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 
 ## Cases handled
 
 - 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address (play-rs-m1500): 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - 1 executed PCs start inside another executed instruction (overlapping-instruction idiom): decoded and counted as instruction starts
 
 ## Cracktros (kept, not protection)
@@ -82,6 +82,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer_3`: Walks a linked list to find the maximum value in a field, writes a header with that value, fills a buffer with sequential words, and sets up a stack frame for a subsequent call.
 - `frag_move_bra_3`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+- `free_channel_audio_buffers`: Frees audio channel buffers by calling a deallocation routine (function 12) for two pairs of channels, each pair guarded by a non-zero pointer check at offsets 604 and 608 in the structure pointed to by a2.
 
 ### Port-Handler
 
@@ -211,7 +212,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `sets_global_pointer_returns_minus_one`: Stores a constant into a global variable, removes 4 bytes from the stack, restores registers from memory, and returns the value -1 in d0.
+- `return_constant`: Returns the constant -1 in d0 to the caller without any other effect.
 - `frag_move_ori_eori`: Short code fragment that copies d0 to d2, then merges 0 into d0, then exclusive-ors 0 into d0, then merges 0 into d0.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
@@ -220,4 +221,4 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_move_jmp`: Short code fragment that copies a fixed memory address to d6, then jumps to another point in the code.
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.

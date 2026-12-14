@@ -6,7 +6,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901120 top-level bytes in 1 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (3604480 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 3 raw-word lines |
 | Functions named and described | pass, 63 of 63 named (0 author symbols), 63 of 63 described (17 by rule, 11 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 91 of 91 (100.00%) |
@@ -18,9 +18,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | code | 214 |
-| data | 1036 |
+| data | 2620428 |
 | padding | 798 |
-| unused | 899072 |
+| unused | 983040 |
 
 ## Code units
 
@@ -32,11 +32,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
+- leander (1991)(psygnosis)(disk 2 of 4)(1)[cr cpy]/Leander (1991)(Psygnosis)(Disk 2 of 4)(1)[cr CPY].adf: custom-format (non-DOS) disk, 1758 non-empty blocks: matched against track-loaded segments
+- leander (1991)(psygnosis)(disk 3 of 4)(2)[cr cpy]/Leander (1991)(Psygnosis)(Disk 3 of 4)(2)[cr CPY].adf: custom-format (non-DOS) disk, 1758 non-empty blocks: matched against track-loaded segments
+- leander (1991)(psygnosis)(disk 4 of 4)(3)[cr cpy]/Leander (1991)(Psygnosis)(Disk 4 of 4)(3)[cr CPY].adf: custom-format (non-DOS) disk, 1594 non-empty blocks: matched against track-loaded segments
 - Leander (1991)(Psygnosis)(Boot)[cr CPY]/Leander (1991)(Psygnosis)(Disk 1 of 4)(Boot)[cr CPY].adf: the boot block reads 4608 bytes from disk offset 209920 to an address (found statically); recovered as a unit
 - Leander (1991)(Psygnosis)(Boot)[cr CPY]/Leander (1991)(Psygnosis)(Disk 1 of 4)(Boot)[cr CPY].adf: the boot block reads 118272 bytes from disk offset 214528 to an address (found statically); recovered as a unit
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 15 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 12 immediate, 3 immediate+address
 - Leander (1991)(Psygnosis)(Boot)[cr CPY]/Leander (1991)(Psygnosis)(Disk 1 of 4)(Boot)[cr CPY].adf: 2 logged loads cover 0 bytes of the image
+- 3 packed track region(s), 2616320 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
 

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (916896 top-level bytes in 54 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 26 of 26 units identical (bytes and relocations), 26 raw-word lines |
-| Functions named and described | pass, 619 of 619 named (0 author symbols), 619 of 619 described (329 by rule, 246 by the local model) |
+| Functions named and described | pass, 623 of 623 named (0 author symbols), 623 of 623 described (331 by rule, 248 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3334 of 3334 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10085 of 10086 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10225 of 10226 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 461358 |
-| code | 41356 |
-| data | 254172 |
+| code | 41798 |
+| data | 253730 |
 | padding | 11530 |
 | unused | 148480 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| RUN | 2 | 435 | 12 |
+| RUN | 2 | 575 | 16 |
 | NOFASTMEM | 9 | 319 | 18 |
 | Pinball Magic (1989)(Loriciel)[cr PNA].adf:RES | 1 | 10 | 1 |
 | Pinball Magic (1989)(Loriciel)[cr PNA].adf:INGAME | 1 | 383 | 23 |
@@ -100,6 +100,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_object_and_display_lists_2`: Stores the value at offset 60 of the object in a1 into offset 104, then sets up parameters (a pointer from offset 52, constant 800, and the value at offset 32) with command 88 and calls through a5.
 - `initialize_object_and_display_lists`: Computes a combined index from two fields of the object in a1, stores the object's field at offset 28 into a display list entry, then calls a dispatcher routine twice with command 88 to register and unregister display entries.
 - `reset_object_and_clear_display_lists`: Calls a dispatcher routine repeatedly with command 148, then command 136, stores zero at offset 124 of the object in a1 and copies its first field to offset 128.
+- `allocate_and_initialize_element`: Allocates memory for two fields within a structure pointed to by a1 using a dispatcher routine, then initializes these fields with pointers derived from a global table.
+- `frag_move_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then jumps to the address in a6.
+- `frag_clr_moveq_add_lsr_move_bra`: Short code fragment that clears the memory at an offset from a1, then loads 4 into d2, then adds a1 to d2, then shifts d2 right by 2, then copies d2 to the memory at an offset from a1, then jumps to another point in the code.
+- `rebuild_doubly_linked_list`: Loops over a chain of nodes pointed to by a1, calling an allocator routine (via a5) with size 24 to create new nodes and size 28 for successor data, then links each new node into a doubly-linked list stored in the table at a0 using indices scaled by four.
 
 ### NOFASTMEM
 

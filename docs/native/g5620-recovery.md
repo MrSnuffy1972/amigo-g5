@@ -6,7 +6,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (913040 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (2715280 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 3 raw-word lines |
 | Functions named and described | pass, 124 of 124 named (0 author symbols), 124 of 124 described (34 by rule, 40 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1125 of 1125 (100.00%) |
@@ -19,9 +19,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | asset | 5406 |
 | code | 10150 |
-| data | 894903 |
+| data | 2481591 |
 | padding | 21 |
-| unused | 2560 |
+| unused | 218112 |
 
 ## Code units
 
@@ -41,6 +41,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - Leander (1991)(Psygnosis)[cr SR][f NTSC - crack][t +15 DC]/Leander (1991)(Psygnosis)(Disk 1 of 3)[cr SR][f NTSC - crack][t +15 DC].adf: custom-format (non-DOS) disk, 1753 non-empty blocks: matched against track-loaded segments
+- leander (1991)(psygnosis)(disk 2 of 3)[cr sr]/Leander (1991)(Psygnosis)(Disk 2 of 3)[cr SR].adf: custom-format (non-DOS) disk, 1695 non-empty blocks: matched against track-loaded segments
+- leander (1991)(psygnosis)(disk 3 of 3)[cr sr]/Leander (1991)(Psygnosis)(Disk 3 of 3)[cr SR].adf: custom-format (non-DOS) disk, 1400 non-empty blocks: matched against track-loaded segments
 - Leander (1991)(Psygnosis)[cr SR][f NTSC - crack][t +15 DC]/Leander (1991)(Psygnosis)(Disk 1 of 3)[cr SR][f NTSC - crack][t +15 DC].adf: the boot block reads 2048 bytes from disk offset 899072 to an address (found statically); recovered as a unit
 - Leander (1991)(Psygnosis)[cr SR][f NTSC - crack][t +15 DC]/Leander (1991)(Psygnosis)(Disk 1 of 3)[cr SR][f NTSC - crack][t +15 DC].adf: the boot block reads 2560 bytes from disk offset 1536 to an address (found statically); recovered as a unit
 - runtime segment an address (play-rs-m1500-unpk00): 812 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -53,7 +55,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Leander (1991)(Psygnosis)[cr SR][f NTSC - crack][t +15 DC]/Leander (1991)(Psygnosis)(Disk 1 of 3)[cr SR][f NTSC - crack][t +15 DC].adf: 2 logged loads cover 4608 bytes of the image
 - Leander (1991)(Psygnosis)[cr SR][f NTSC - crack][t +15 DC]/Leander (1991)(Psygnosis)(Disk 1 of 3)[cr SR][f NTSC - crack][t +15 DC].adf: 2 track-loaded blocks found in recovered runtime segments and classified through them
 - Leander (1991)(Psygnosis)[cr SR][f NTSC - crack][t +15 DC]/Leander (1991)(Psygnosis)(Disk 1 of 3)[cr SR][f NTSC - crack][t +15 DC].adf: blocks 2-2 (bytes 1024-1536) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.95)
-- 2 packed track region(s), 891392 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
+- leander (1991)(psygnosis)(disk 2 of 3)[cr sr]/Leander (1991)(Psygnosis)(Disk 2 of 3)[cr SR].adf: blocks 2-4 (bytes 1024-2560) outside the filesystem hold data, not code (opcode density 0.001, entropy 2.37)
+- leander (1991)(psygnosis)(disk 3 of 3)[cr sr]/Leander (1991)(Psygnosis)(Disk 3 of 3)[cr SR].adf: blocks 2-3 (bytes 1024-2048) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.67)
+- 4 packed track region(s), 2473472 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
 

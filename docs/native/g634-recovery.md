@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (916938 top-level bytes in 77 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (917000 top-level bytes in 77 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 55 of 55 units identical (bytes and relocations), 66 raw-word lines |
-| Functions named and described | pass, 2379 of 2379 named (278 author symbols), 2379 of 2379 described (477 by rule, 1698 by the local model) |
+| Functions named and described | pass, 2383 of 2383 named (278 author symbols), 2383 of 2383 described (481 by rule, 1698 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3708 of 3708 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 220825 bytes, 3 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 42095 of 42104 instructions identical in start and length, 5 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 42099 of 42108 instructions identical in start and length, 5 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 45182 |
-| code | 140754 |
-| data | 712280 |
+| code | 140778 |
+| data | 712318 |
 | padding | 17698 |
 | unused | 1024 |
 
@@ -73,9 +73,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3312 | 51 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 153 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 6 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
 | Balance of Power - The 1990 Edition (1990)(Mindscape).adf bytes 470528-471040 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Balance of Power - The 1990 Edition (1990)(Mindscape).adf bytes 603136-603648 (code never loaded by a reference run) | 1 | 88 | 1 |
 | Balance of Power - The 1990 Edition (1990)(Mindscape).adf bytes 684544-709632 (code never loaded by a reference run) | 1 | 464 | 1 |
@@ -87,11 +87,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: file devs/printers/Okidata_92 (header 5476 bytes, blocks hold 4880): its blocks are judged as raw blocks outside the filesystem
 - extended reference run ignored: it does not re-execute 409 of the 3186 PCs the canonical run logged (3234 PCs logged; the harness no longer reproduces the game), so its PCs and RAM are not used
+- 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1478 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 93 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- 5 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 3 first-run image unit(s) in 1 version group(s); 38 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
+- runtime segment an address (play-lgpc01): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 3 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 2 first-run image unit(s) in 1 version group(s); 20 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: bytes 470528-471040 look like code no run loaded: recovered position-independently (load address unknown)
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: bytes 603136-603648 look like code no run loaded: recovered position-independently (load address unknown)
 - balance of power - the 1990 edition (1990)(mindscape)/Balance of Power - The 1990 Edition (1990)(Mindscape).adf: bytes 684544-709632 look like code no run loaded: recovered position-independently (load address unknown)

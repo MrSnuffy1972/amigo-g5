@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (901120 top-level bytes in 15 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 342 of 342 named (0 author symbols), 342 of 342 described (141 by rule, 123 by the local model) |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 10 raw-word lines |
+| Functions named and described | pass, 355 of 355 named (0 author symbols), 355 of 355 described (146 by rule, 131 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2255 of 2255 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 393120 bytes, 85 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 12369 of 12370 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 12653 of 12654 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 636 |
-| code | 42754 |
-| data | 454703 |
+| code | 43658 |
+| data | 453799 |
 | padding | 4179 |
 | unused | 398848 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| type | 2 | 117 | 2 |
+| type | 2 | 401 | 15 |
 | Wait | 2 | 392 | 12 |
 | Disk-Validator | 1 | 386 | 1 |
 | Jocky Wilson's Darts Challenge (1988)(Zeppelin)[cr QTX].adf:preferences | 45 | 8675 | 239 |
@@ -55,6 +55,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `frag_move_bra`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+- `initialize_turn_state_and_process_input`: Clears several fields in the structure pointed to by a1 (offsets 212, 216, 984, 604, 608, 612, 616) and queries input or game state via repeated calls through a function pointer in a5.
+- `frag_bra_14`: Short code fragment that jumps to another point in the code.
+- `frag_moveq_move_bra`: Short code fragment that loads 255 into d1, then copies d1 to the memory at an offset from a2, then jumps to another point in the code.
+- `frag_moveq_move_bra_2`: Short code fragment that loads 255 into d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `advance_step_counter_and_check_bounds_2`: Increments the long at offset 220 of the structure in a1, multiplies the value at offset 216 by 4 to index into a byte table pointed to by a0, and reads that byte.
+- `read_key_and_dispatch_response`: Computes an index by shifting the long at offset 216 of a1 left by 2 and adding the long at offset 220, reads a byte from that position in the table pointed to by a0, then calls through a5 with command code 236 using a pointer from offset 300 of a2 shifted right by 2.
+- `advance_step_counter_and_check_bounds`: Increments the long at offset 220 of the structure in a1, multiplies the value at offset 216 by 4 to index into a byte table pointed to by a0, and compares that byte against the counter; if the counter exceeds the bound it branches away.
+- `initialize_game_state_and_load_resources`: Stores 1 at offset 616 of the structure in a2, then repeatedly calls the routine at a5 with d0 set to 228 and various pointers from offsets in a2 (216, 220, 148, 248, 292) as source data.
+- `frag_bra_15`: Short code fragment that jumps to another point in the code.
+- `frag_move_movea_jsr_jmp`: Short code fragment that copies 228 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to the address in a6.
+- `process_input_character_codes_2`: Tests the long at offset 612 of a2 and if nonzero calls through a5 three times with command code 16 to read values from different offsets (296, 216, 148) of a2.
+- `process_input_character_codes`: Reads a long from the address in a1 and passes it with d0 set to 16 and a pointer from offset 224 of a2 to the routine at a5.
+- `release_allocated_resource_handles`: Tests the long values at offsets 604 and 608 of the structure in a2; if nonzero, passes each value as d1 with d0 set to 12 and pointers from offsets 244/252 or 248/256 in a2 to the routine at a5, releasing paired resources.
 
 ### Wait
 

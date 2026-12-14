@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 91 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 169 raw-word lines |
-| Functions named and described | pass, 645 of 645 named (44 author symbols), 645 of 645 described (82 by rule, 42 by the local model) |
+| Functions named and described | pass, 647 of 647 named (44 author symbols), 647 of 647 described (83 by rule, 43 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 81 of 81 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 19373 of 19403 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 19394 of 19424 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 479295 |
-| code | 72524 |
-| data | 146476 |
+| code | 72586 |
+| data | 146414 |
 | padding | 24137 |
 | unused | 178688 |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | run | 2 | 759 | 2 |
-| assign | 2 | 435 | 7 |
+| assign | 2 | 456 | 9 |
 | iconx | 12 | 806 | 37 |
 | disk-validator | 1 | 386 | 1 |
 | ppp.prg | 2 | 2727 | 80 |
@@ -67,6 +67,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_assignment`: Updates assignment data based on conditional checks and table lookups, then performs further operations on related structures.
 - `update_assignment_data`: Updates assignment data by copying values between table entries and performing conditional operations on related structures, including clearing specific fields and modifying counters based on checks.
 - `update_pointer_table`: Updates a pointer table by copying values between entries and clearing specific fields based on conditional checks.
+- `allocate_and_store_result`: Calls a dispatch routine with operation code 20, passing fields from offset 32, 4, and 20 of the structure in a1 along with a pointer loaded from offset 192 of a2 into a4, then stores the returned value at offset 8 of that structure.
+- `indirect_jump_stub_2`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
 
 ### iconx
 

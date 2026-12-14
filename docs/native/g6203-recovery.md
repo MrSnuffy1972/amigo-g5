@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (922384 top-level bytes in 48 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 15 of 15 units identical (bytes and relocations), 22 raw-word lines |
-| Functions named and described | pass, 457 of 457 named (0 author symbols), 457 of 457 described (183 by rule, 191 by the local model) |
+| Functions named and described | pass, 474 of 474 named (0 author symbols), 474 of 474 described (189 by rule, 202 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1179 of 1179 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 31296 bytes, 111 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9895 of 11049 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10292 of 11446 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 483091 |
-| code | 44204 |
-| data | 93721 |
+| code | 45520 |
+| data | 92405 |
 | padding | 10552 |
 | unused | 290816 |
 
@@ -27,11 +27,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Evil Dawn (19xx)(Downunder Software)(PD).adf:run | 2 | 435 | 12 |
+| Evil Dawn (19xx)(Downunder Software)(PD).adf:run | 2 | 575 | 16 |
 | Evil Dawn (19xx)(Downunder Software)(PD).adf:PLAYER | 2 | 112 | 15 |
 | Evil Dawn (19xx)(Downunder Software)(PD).adf:display | 48 | 2613 | 137 |
 | Evil Dawn (19xx)(Downunder Software)(PD).adf:NOMEM | 2 | 33 | 1 |
-| Evil Dawn (19xx)(Downunder Software)(PD).adf:copy | 2 | 319 | 24 |
+| Evil Dawn (19xx)(Downunder Software)(PD).adf:copy | 2 | 576 | 37 |
 | Evil Dawn (19xx)(Downunder Software)(PD).adf:LOADER | 2 | 465 | 43 |
 | Evil Dawn (19xx)(Downunder Software)(PD).adf:Wait | 2 | 392 | 12 |
 | Evil Dawn (19xx)(Downunder Software)(PD).adf:bootblock | 1 | 10 | 1 |
@@ -86,6 +86,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_object_instance_2`: Stores a field from offset 60 of the object structure in a1 into offset 104, then issues command code 88 through the dispatch function pointer in a5 with parameters including a width constant of 320 and a handle from offset 32.
 - `initialize_object_instance`: Stores a pointer into an object table at an index derived from two offsets, issues two resource operations via command 88, then clears and populates fields of another entry in the same table using values from the source structure.
 - `dispatch_resource_operations`: Issues a sequence of calls through the function pointer in a5, each time loading command code 88 into d0 and selecting a handler table from offsets in a2, while reading fields at various offsets of the structure in a1.
+- `allocate_fragment_resources`: Allocates resources for a fragment by calling multiple allocation routines, stores pointers at offsets 12 and 16 of the structure in a1, then initializes linked list fields and flags based on whether a condition at offset 40 of the table indexed by a0 is zero or nonzero.
+- `frag_move_jmp_4`: Short code fragment that copies the memory at an offset from a1 to d1, then jumps to the address in a6.
+- `frag_clr_moveq_add_lsr_move_bra`: Short code fragment that clears the memory at an offset from a1, then loads 4 into d2, then adds a1 to d2, then shifts d2 right by 2, then copies d2 to the memory at an offset from a1, then jumps to another point in the code.
+- `unlink_node_from_linked_list`: Loops through a doubly-linked list by calling an allocator with size 24 and then size 28 to obtain new nodes, splicing each old node out of the list by updating the next-pointer of its predecessor and the previous-pointer of its successor.
 
 ### Evil Dawn (19xx)(Downunder Software)(PD).adf:PLAYER
 
@@ -275,6 +279,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_nop_bchg_bgt_move_tst_bne_bra`: Short code fragment that pauses for one no-operation step, then flips bit d3 of the memory at an offset from a2, then branches if the comparison was greater, then copies the memory just below a0 (moving a0 down) to d0, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then copies d2 to d1, then jumps to another point in the code.
 - `frag_bra`: Short code fragment that jumps to another point in the code.
 - `read_bytes_until_zero_then_jump`: Loops by computing an index as a global long at offset -560 from a4 shifted left by 2 plus the value stored at the pointer in a1, reads a zero-extended byte from a0 plus that index into d2, and stores it back as a longword at a1; repeats while the byte is nonzero.
+- `allocate_or_prepend_list_entry`: Calls an allocator with size 16 to create a new entry and stores the result at offset 4 of the structure in a1.
+- `frag_move_lsl_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at an offset from a2 to an indexed entry from a0, then copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at a1 to an indexed entry from a0, then copies the memory at an offset from a1 to the memory at an offset from a2, then jumps to the address in a6.
+- `insert_entry_and_check_key`: Calls an allocator with size 20, stores the returned pointer into a table indexed by the value at offset 4 of the structure in a1, then checks whether that table slot was previously zero to set a flag at offset 8 of the structure (all-ones if it was zero, otherwise zero).
+- `allocate_object_sub_structures_3`: Allocates three sub-structures of 24 bytes each via an allocator function pointer, storing returned pointers at offsets 12, 16, and 20 of the object in a1, then clears fields at offsets 24, 28, 440, 444, 452, and 456, stores a computed longword at offset 32, and sets offset 448 to negative one.
+- `allocate_object_sub_structures_2_2`: Allocates three sub-structures of 472 bytes each via an allocator function pointer in a5, using source data from offsets in a1 and base pointers from a global table at a2.
+- `allocate_object_sub_structures_2`: Allocates three sub-structures of 472 bytes each via an allocator function pointer in a5, using source data from offsets in a1 and base pointers derived from a2.
+- `allocate_object_sub_structures`: Allocates three sub-structures of 472 bytes each via an allocator function pointer in a5, using source data from offsets in a1 and base pointers from a2.
+- `frag_moveq_move_movea_jsr_tst_beq_bra`: Short code fragment that loads 1 into d1, then copies 472 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then tests d1, then branches if the last result was zero, then loads 255 into d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `allocate_object_substructures`: Reads a count from offset 32 of the structure in a1, multiplies it by 4, and allocates that many bytes via the allocator at offset 172 of the table in a2, storing the resulting pointer at offset 28.
+- `frag_bra_4`: Short code fragment that jumps to another point in the code.
+- `initialize_object_from_templates`: Calls multiple allocator routines with size 472 (decimal 1d8) and various source values from offsets 12, 24, 8, 16, and 20 of the structure in a1 to populate sub-object pointers.
+- `frag_lea_move_lsr_movea_jsr_bra`: Short code fragment that loads the address of the memory at an offset from a4 into a3, then copies a3 to d1, then shifts d1 right by 2, then copies d1 to d2, then copies the memory at an offset from a1 to d1, then copies 472 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to another point in the code.
+- `update_collision_mask_flags`: If the long at offset 440 of the structure in a1 is nonzero, calls an allocator with size 472 (decimal 1d8) using an address derived from offset 832 of a4.
 
 ### Evil Dawn (19xx)(Downunder Software)(PD).adf:LOADER
 

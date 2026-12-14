@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (902880 top-level bytes in 51 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 25 of 25 units identical (bytes and relocations), 21 raw-word lines |
-| Functions named and described | pass, 560 of 560 named (0 author symbols), 560 of 560 described (136 by rule, 33 by the local model) |
+| Functions named and described | pass, 584 of 584 named (0 author symbols), 584 of 584 described (147 by rule, 46 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 10646 of 10646 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 19652 of 19654 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 20033 of 20035 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 191316 |
-| code | 63916 |
-| data | 94099 |
+| code | 65098 |
+| data | 92917 |
 | padding | 7757 |
 | unused | 545792 |
 
@@ -27,30 +27,30 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Run | 2 | 435 | 12 |
+| Run | 2 | 575 | 16 |
 | Stack | 2 | 117 | 2 |
 | List | 2 | 286 | 18 |
 | WB2 | 3 | 22 | 1 |
 | Port-Handler | 1 | 306 | 1 |
 | Disk-Validator | 1 | 386 | 1 |
-| Ram-Handler | 2 | 493 | 33 |
+| Ram-Handler | 2 | 681 | 53 |
 | Star Wars (1987)(Domark).adf:MFC | 2 | 57 | 1 |
 | Star Wars (1987)(Domark).adf:starfix | 1 | 37 | 2 |
 | Star Wars (1987)(Domark).adf:starwars | 3 | 17151 | 392 |
 | Star Wars (1987)(Domark).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 47 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 94 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 95 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 80 | 80 |
 
 ## Cases handled
@@ -119,6 +119,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_entity_pointer_and_call_handler`: Copies a longword from offset 60 of a structure to offset 104 of the same structure, then calls a routine using parameters loaded from offset 132 of a second structure and offset 32 of the first structure.
 - `reset_entity_state`: Updates an entry in a table using values from a structure in a1, clears several fields in that table entry, and updates multiple fields in the structure in a1 including a pointer and a status value.
 - `update_game_state`: Calls several routines using parameters from a structure in a2, updates a 32-bit value in a1 from a register, and clears a byte in a memory buffer at an offset calculated from a1 and a4, before jumping to a location in a6.
+- `initialize_object_entry`: Initializes an object entry by copying two fields from a global table into it, allocating two handles via memory manager calls, and setting up linked-list pointers.
+- `frag_move_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then jumps to the address in a6.
+- `frag_clr_moveq_add_lsr_move_bra`: Short code fragment that clears the memory at an offset from a1, then loads 4 into d2, then adds a1 to d2, then shifts d2 right by 2, then copies d2 to the memory at an offset from a1, then jumps to another point in the code.
+- `unlink_node_from_linked_list`: Calls a function via a5 with type code 24 and stores the result at offset 12 of the node in a1, then calls again with type code 28 using the original next pointer.
 
 ### Stack
 
@@ -193,6 +197,26 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_event_type_actions_3`: Compares a value in d1 against several constants and branches to specific routines based on the match; otherwise, it returns.
 - `dispatch_event_type_actions_2`: Compares a value in d1 against several constants and branches to specific routines based on the match; otherwise, it performs a series of conditional calls to another routine.
 - `frag_bra`: Short code fragment that jumps to another point in the code.
+- `validate_code_and_call_handler`: Compares d1 against 123; if equal, loads a value from offset 24 of a1 into d2, sets d3 to an address and d1 to -216, then calls a routine via a5 with type code 20 using the pointer at offset 352 of a2.
+- `call_routine_and_store_result`: Reads a long from offset 0 of the structure in a1, calls a function via a5 with type code 20 using a pointer at offset 116 of a2 as argument, and stores the return value at offset 4 of that structure.
+- `allocate_two_fields_via_handler`: Sets d4 to 1, copies d2 into d3, sets d2 to 58, loads the long at offset 8 of a1 into d1, then calls a routine via a5 with type code 24 using the pointer at offset 428 of a2.
+- `check_sum_and_load_table_entry`: Adds 1 to the long at offset 12 of a1 and compares the result with the long at offset 16; if they differ, it branches away.
+- `frag_move_lsl_moveq_cmp_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then loads 0 into d2, then copies an indexed entry from a0 to d2, then compares d2 with the memory at an offset from a1, then branches if the last result was not zero, then copies the memory at a1 to d1, then jumps to the address in a6.
+- `frag_move_bra`: Short code fragment that copies the memory at an offset from a1 to the memory at an offset from a1, then jumps to another point in the code.
+- `copy_fields_and_call_handler`: Copies the long at offset 16 of the structure in a1 to offset 12, reads the long at offset 8 into d2, and reads the long at offset 0 into d1.
+- `frag_move_bra_2`: Short code fragment that copies the memory at an offset from a2 to the memory at a1, then jumps to another point in the code.
+- `read_byte_and_validate_range`: Shifts d1 left by 2, reads a byte from the table at a0 indexed by that offset into d3, and stores d3 as a long at offset 4 of a1.
+- `read_characters_until_delimiter`: Copies the value at offset 4 to offset 8 of the structure in a1, then loops reading bytes from a table indexed by a counter.
+- `frag_moveq_add_bra_2`: Short code fragment that loads 1 into d1, then adds the memory at an offset from a1 to d1, then jumps to another point in the code.
+- `frag_moveq_jmp`: Short code fragment that loads 255 into d1, then jumps to the address in a6.
+- `frag_tst_bne_move_bra`: Short code fragment that tests d1, then branches if the last result was not zero, then copies the memory at an offset from a2 to d1, then jumps to another point in the code.
+- `frag_move_bra_3`: Short code fragment that copies the memory at an offset from a2 to the memory at an offset from a1, then jumps to another point in the code.
+- `follow_linked_list_to_end`: Reads a long from offset 4 of the structure in a1, uses it as an index shifted left by 2 into a table at a0, and stores the result back at offset 4.
+- `frag_move_lsl_jmp`: Short code fragment that copies the memory at a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then jumps to the address in a6.
+- `frag_tst_bne_moveq_bra`: Short code fragment that tests d1, then branches if the last result was not zero, then loads 255 into d1, then jumps to another point in the code.
+- `frag_move_add_lsr_bra`: Short code fragment that copies 600 to d1, then adds a2 to d1, then shifts d1 right by 2, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `follow_index_chain_until_match`: Reads the long at offset 4 of a1, shifts it left by 2, and loads the long from that indexed position in a0 back into offset 4 of a1.
+- `copy_element_by_index_pair`: Reads two long indices from the structure in a1, shifts each left by 2, and copies the long at a0 indexed by the second index into the position indexed by the first.
 
 ### Star Wars (1987)(Domark).adf:MFC
 
@@ -608,7 +632,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_bclr_bset_adda_dbra_rts`: Short code fragment that clears bit d6 of the memory at a0, then sets bit d6 of the memory at an offset from a0 (2 times in a row), then clears bit d6 of the memory at an offset from a0, then adds d4 to a0, then loops back while counting down d1, then returns.
+- `clear_bit_across_four_bitplanes`: Loops over a pixel counter in d1, computing a bitplane address from a base pointer at offset -26244 of a4 and an offset in d2.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -624,7 +648,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `set_bits_in_four_planes`: Sets specific bits in four memory locations offset from a pointer, advancing the pointer and decrementing a counter in a loop until it reaches zero.
+- `set_bits_across_four_bitplanes`: Identical code to R3: iterates over a pixel count in d5 and a bit index in d6, setting the masked bit in all four bitplane bytes at offsets 0, 8000, 16000, and 24000 from a0.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -632,7 +656,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `set_bits_in_four_planes`: Sets specific bits in four memory locations offset from a pointer, advancing the pointer and decrementing a counter in a loop until it reaches zero.
+- `set_bits_across_four_bitplanes`: Identical code to R3: iterates over a pixel count in d5 and a bit index in d6, setting the masked bit in all four bitplane bytes at offsets 0, 8000, 16000, and 24000 from a0.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -645,7 +669,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `set_bits_in_memory`: Sets specific bits in memory locations offset by 8000, 16000, and 24000 from a pointer, decrementing a counter and shifting bit positions.
+- `set_bits_across_four_bitplanes_2`: Loops over a column counter in d0 and a bit index derived from d6 masked to 0-7, setting that bit in all four bitplane bytes at offsets 0, 8000, 16000, and 24000 from pointer a0.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -653,7 +677,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `clear_and_set_bits_3`: Clears and sets specific bits in a memory region using bit manipulation operations, then advances a pointer and repeats the process.
+- `clear_bits_and_copy_bytes_across_planes`: Iterates over a pixel counter in d0 and a bit index in d6, clearing the masked bit at offsets 0 and 24000 while setting it at offsets 8000 and 16000.
 - `bit_operations_with_loop`: Performs bit clearing and setting operations on memory locations based on calculated offsets, with nested loop control for multiple iterations.
 - `conditional_bit_modify`: Checks coordinate boundaries and performs bit manipulation on a memory location if coordinates are within valid ranges.
 

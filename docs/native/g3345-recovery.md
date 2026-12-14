@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (920100 top-level bytes in 20 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 24 of 24 units identical (bytes and relocations), 37 raw-word lines |
-| Functions named and described | pass, 108 of 108 named (0 author symbols), 108 of 108 described (54 by rule, 53 by the local model) |
+| Functions named and described | pass, 114 of 114 named (0 author symbols), 114 of 114 described (54 by rule, 59 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1154 of 1154 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 12288 bytes, 2 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4105 of 4105 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 12288 bytes, 8 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 4248 of 4248 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 640 |
-| code | 31912 |
-| data | 788220 |
+| code | 32410 |
+| data | 787722 |
 | unused | 99328 |
 
 ## Code units
@@ -47,7 +47,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | Defenders of the Earth.adf bytes 78848-79360 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Defenders of the Earth.adf bytes 101376-106496 (code never loaded by a reference run) | 1 | 54 | 0 |
+| Defenders of the Earth.adf bytes 101376-106496 (code never loaded by a reference run) | 1 | 197 | 6 |
 | Defenders of the Earth.adf bytes 123904-129024 (code never loaded by a reference run) | 1 | 21 | 1 |
 | Defenders of the Earth.adf bytes 135168-136704 (code never loaded by a reference run) | 1 | 62 | 1 |
 
@@ -262,7 +262,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Defenders of the Earth/Defenders of the Earth.adf: blocks 1727-1736 (bytes 884224-889344) outside the filesystem hold data, not code (opcode density 0.000, entropy 6.15)
 - Defenders of the Earth/Defenders of the Earth.adf: blocks 1738-1747 (bytes 889856-894976) outside the filesystem hold data, not code (opcode density 0.001, entropy 4.57)
 - Defenders of the Earth/Defenders of the Earth.adf: blocks 1749-1758 (bytes 895488-900608) outside the filesystem hold data, not code (opcode density 0.007, entropy 5.51)
-- 3 never-loaded region(s), 10752 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 2 never-loaded region(s), 5632 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 - 2 packed track region(s), 12288 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -438,6 +438,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+
+### Defenders of the Earth.adf bytes 101376-106496 (code never loaded by a reference run)
+
+- `or_combine_words_replicate_output`: Loops d7+1 times, reading four 16-bit words from the source in a2 and OR-ing them together into d1, then writing that combined word as four consecutive 16-bit values to the destination in a3.
+- `or_combine_longs_replicate_output`: Loops d7+1 times, reading four 32-bit longs from the source in a2 and OR-ing them together into d1, then writing that combined long as four consecutive 32-bit values to the destination in a3.
+- `or_combine_mixed_width_replicate_output`: Loops d7+1 times, reading three pairs of a 32-bit long and a 16-bit word from the source in a2, OR-ing the longs into d3 and the words into d2.
+- `or_combine_dual_long_replicate_output`: Loops d7+1 times, reading eight 32-bit longs from the source in a2.
+- `combine_bitmaps_and_fill_display_list`: Calls eight OR-combine-and-replicate routines to merge source chip memory blocks into destination buffers, then fills a display list at the address in a0 by reading two global variables, adding values from a table pointed to by a1, storing computed offsets and constants (including two longword addresses) into each 32-byte entry, looping with dbra on d7.
+- `combine_bitmaps_for_alternate_layout`: Calls eight OR-combine-and-replicate routines with different source-destination address pairs and iteration counts than the other routine, merging chip memory blocks into destination buffers using long, word, dual-long, and mixed-width combine variants.
 
 ### Defenders of the Earth.adf bytes 123904-129024 (code never loaded by a reference run)
 

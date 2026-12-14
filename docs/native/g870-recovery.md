@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901228 top-level bytes in 47 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 31 raw-word lines |
-| Functions named and described | pass, 493 of 493 named (17 author symbols), 493 of 493 described (58 by rule, 35 by the local model) |
+| Functions named and described | pass, 497 of 497 named (17 author symbols), 497 of 497 described (59 by rule, 38 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3768 of 3768 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 5632 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9084 of 9089 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9141 of 9146 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 592339 |
-| code | 34554 |
-| data | 132031 |
+| code | 34722 |
+| data | 131863 |
 | padding | 11232 |
 | unused | 131072 |
 
@@ -32,7 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | echo | 2 | 117 | 2 |
 | loadWb | 11 | 261 | 15 |
 | icon.library | 15 | 1463 | 112 |
-| Grid Start (1987)(Anco)[cr A-Ha].adf:copy | 2 | 622 | 35 |
+| Grid Start (1987)(Anco)[cr A-Ha].adf:copy | 2 | 679 | 39 |
 | Grid Start (1987)(Anco)[cr A-Ha].adf:Grid Start | 35 | 6198 | 316 |
 | Grid Start (1987)(Anco)[cr A-Ha].adf:bootblock | 1 | 180 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
@@ -244,6 +244,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
 - `execute_library_calls`: Calls a routine via a5 with d0 set to 16, and if d1 is zero, calls a routine via a5 twice more; otherwise, it performs memory operations using a2 and a4.
 - `frag_move_lsl_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at an offset from a2 to an indexed entry from a0, then copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at a1 to an indexed entry from a0, then copies the memory at an offset from a1 to the memory at an offset from a2, then jumps to the address in a6.
+- `allocate_two_chip_blocks`: Copies the word at offset 0 of the structure in a1 to offset 40 and copies the word at offset 4 to offset 44, then calls the allocator through a5 with command 20 (type -1) using an address from a table indexed by that value.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
 - `check_and_set_flag`: Calls a routine via a5, copies a longword from a0 to a0 using an offset in a1, and if the value is zero, sets offset 8 of a1 to all ones; otherwise, it calls a routine via a5 and jumps to a6.
 - `initialize_entity_spatial_data`: Updates three spatial index fields in a structure in a1 by calling a routine with specific offsets, clears several subsequent fields, and sets a pointer at offset 52 by shifting a value from a structure in a2.
 - `update_entity_spatial_indices`: Updates several fields in a structure in a1 by calling a routine with values from offsets 4, 8, and 24, then calculates a new index by adding a constant to a pointer and shifting it right by 2.
@@ -255,6 +257,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_entity_state_and_indices`: Checks several pointers within a structure in a1 and calls a routine via a5 using values from a2 and d1.
 - `frag_lea_move_lsr_moveq_movea_jsr_bra`: Short code fragment that loads the address of the memory at an offset from a4 into a3, then copies a3 to d1, then shifts d1 right by 2, then copies d1 to d2, then copies the memory at an offset from a1 to d1, then loads 72 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to another point in the code.
 - `process_conditional_updates`: Performs several conditional calls to a routine via a5 based on values at offsets 32, 28, 4, and 12 of a1, and finally performs a bitwise operation and jumps to a6.
+- `allocate_block_clear_flag_then_fall`: Calls the allocator through a5 with command 36 using an address from offset 108 of a4 shifted right by 2 as the size and a table entry from a0 indexed by d2, then clears the longword at offset 632 in a2 to zero.
+- `allocate_block_and_check_flag`: Calls the allocator through a5 with command 28 using the value at offset 4 of the structure in a1 as the size argument and stores the result at offset 12.
 
 ### Grid Start (1987)(Anco)[cr A-Ha].adf:Grid Start
 

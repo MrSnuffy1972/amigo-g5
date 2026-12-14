@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (907920 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 3 raw-word lines |
 | Functions named and described | pass, 128 of 128 named (0 author symbols), 128 of 128 described (47 by rule, 77 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1422 of 1422 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 1426 of 1426 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 2993 of 2993 instructions identical in start and length, 0 mismatches |
 
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- runtime segment an address (play-rs-m1500-unpk00): 1235 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01.tmp): 1239 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - mad bomber v2 (1991)(d. papworth)/Mad Bomber v2 (1991)(D. Papworth).adf:MadBomber: crunched executable decrunched by XFDMaster (Titanics Cruncher 1.1 (xfd), 78508 -> 105776 bytes), 39 of 43 windows confirmed in reference RAM: recovered as a hunk executable
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 4 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 immediate, 2 jump target
 
@@ -63,45 +63,45 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_game_state_2`: Allocates memory for game structures, initializes screen buffers with specific byte patterns, sets up object attribute tables, and configures hardware registers for graphics and input handling.
-- `initialize_game_state`: Sets multiple global variables to specific byte values and copies data from a memory location pointed to by another global variable, storing the results at various memory addresses.
+- `initialize_game_and_load_level`: Reads CIAA_PRA bit 1 into a global flag, forbids tasks, opens a library, allocates chip memory of about 65248 bytes, and initializes three bitmap planes by writing zero to the first plane column and 255 to the other two across 10240 columns.
+- `initialize_level_state_variables`: Sets several global bytes and words to fixed constants, then loads a pointer from a global address into a0 and copies six bytes and two words from the pointed-to data block into various global variables.
 - `frag_movea_bsr_rts`: Short code fragment that copies an address to a0, then copies an address to a1, then calls another routine, then copies an address to a0, then copies an address to a1, then calls another routine, then copies an address to a0, then copies an address to a1, then calls another routine, then returns.
 - `frag_moveq_movea_move_dbra_rts`: Short code fragment that loads 14 into d0, then copies an address to a0, then copies 0 to the memory at an offset from a0 (2 times in a row), then copies 0 to the memory at a0 (advancing a0), then loops back while counting down d0, then returns.
-- `handle_bomb_activation`: Processes joystick input to activate a bomb, updates global state variables based on button presses and timer conditions, and manages bomb-related counters and flags.
-- `check_input_state`: Reads joystick/mouse button status from a hardware register and updates global variables based on conditional checks, setting or clearing specific bits in those variables.
-- `process_movement_data`: Processes movement-related data by copying and transforming word values from one memory location to another through multiple iterations.
+- `run_main_game_frame_loop`: Saves all registers, checks the IntReq register for a vertical blank interrupt and returns if absent, then reads CIAA_PRA bits 6 and 7 plus POTGOR bit 10 to poll joystick fire buttons and update a toggle state byte.
+- `poll_fire_button_state`: Reads CIAA_PRA bits 6 and 7 to detect joystick fire button presses, updating a state byte at one global address and a flag byte at another.
+- `pack_sprite_flag_bytes`: Loops 8 times, reading a 16-bit word from a source table and calling a subroutine that extracts bit 0 into one byte offset and stores the remaining bits shifted right by one into another offset of a destination structure.
 - `frag_movea_move_bsr_rts`: Short code fragment that copies an address to a0, then copies an address to a1, then copies 15 to d0, then calls another routine, then returns.
-- `render_character_glyphs`: Processes character data from a source buffer by converting digits to offsets, accessing glyph data tables, and copying specific bytes to a destination buffer with calculated addressing.
-- `draw_sprite_pattern`: Calculates screen positions based on input parameters, accesses sprite pattern data from memory tables, and performs bitwise OR operations to draw patterns onto the screen buffer.
-- `render_text_line`: Processes text rendering by calculating screen positions, accessing character glyph data, and performing conditional bit operations to draw characters with specific visual effects.
-- `copy_screen_rows`: Copies byte sequences between memory locations in a loop structure, potentially handling screen buffer updates or pattern copying with conditional address adjustments based on input flags.
-- `update_object_attributes`: Updates object data structures by writing various values including coordinates, flags, and parameters to memory locations, with conditional logic that modifies values based on input conditions.
-- `copy_memory_blocks`: Copies word-sized data from two different source memory locations to a destination buffer in separate loops, performing multiple iterations to transfer complete data blocks.
-- `update_game_counters`: Updates multiple game state counters and flags based on conditional checks, then performs initialization and rendering calls before returning.
-- `update_counter_values_2`: Updates counter variables by extracting nibbles from input words, processing them through a subroutine, and storing the results back to memory locations.
-- `update_counter_values`: Increments or decrements counter variables based on conditional checks and updates other related variables, potentially managing animation frames or timing states in the game loop.
-- `handle_sound_and_display`: Manages sound playback on audio channel 1 and updates various display-related global variables based on conditional checks and counter values.
-- `copy_screen_patterns`: Copies byte data between multiple memory locations in nested loops, performing screen buffer operations by transferring character patterns from source to destination with calculated address offsets.
-- `copy_pattern_data`: Copies pattern data from multiple source locations to destination addresses, handling different offsets based on loop counters and performing byte-wise memory operations.
-- `copy_and_or_data`: Copies a large block of data from one memory location to another, then performs bitwise OR operations between corresponding bytes in two memory regions.
-- `process_bitwise_operations`: Processes data through multiple bitwise operations including OR, XOR, and AND, with different operations applied based on loop counter values.
-- `swap_and_sort_data`: Swaps data between two memory regions, performs sorting operations on word values, and updates memory locations with computed results.
-- `process_movement_flags`: Processes movement-related flags and values from input data, applying bitwise operations to set or clear specific bits in output data.
-- `update_audio_channel`: Updates audio channel parameters using table lookups and hardware register values, then sets a global flag to indicate channel activity.
-- `handle_timer_logic`: Manages timer-based logic by decrementing a counter, checking conditions, and calling another routine based on comparison results.
+- `copy_sprite_rows_to_buffer`: Reads ASCII digit characters from a0, converts each by subtracting 48 and multiplying by 14 to index into a tile data table at offset a fixed address.
+- `blit_tiles_with_masking`: Iterates over three rows of tile data, computing a destination address in a bitmap plane using a global pointer and row offset.
+- `copy_tiles_with_direction_toggle`: Computes a destination address in a bitmap plane from a global pointer, row offset, and column offset.
+- `copy_block_rows_with_skip`: Copies 279 bytes from a0 to a1 in an inner loop, repeated for 3 outer iterations.
+- `build_object_entry_list`: Loops reading a word from a1; if it equals -1 the loop exits.
+- `copy_word_arrays_to_table`: Copies 30 words from a source at address a fixed address into a destination starting at a fixed address, advancing the source by 4 bytes and the destination by 2 per iteration.
+- `advance_level_countdown_and_transitions`: Checks a global countdown byte for negative; if non-negative it decrements two separate counter bytes, calls a sprite-copy routine twice with different source tables and counts (30 then 15), and when a result equals 47 (slash) it decrements the countdown further.
+- `merge_nibble_data_with_clamp`: Reads low and high nibbles from two source words, calls a clamping subroutine on each half-byte pair, combines them into a global byte, then processes a full byte through the same clamp routine.
+- `adjust_scroll_index_with_clamp`: Tests a global byte; if zero it skips to the decrement path.
+- `update_timer_and_play_sound`: Checks CIA register bit 9; if set, finds the maximum value among 8 entries in a table and resets it to 300.
+- `copy_two_tile_maps_to_planes`: Copies two 40-by-17 byte tile maps from fixed source addresses a fixed address and a fixed address into two destination areas in a bitmap plane referenced through a global pointer.
+- `copy_tile_data_to_map_buffer`: Copies five bytes at a time from a source table into a destination buffer in a nested loop structure, iterating over an outer counter of 7 and an inner counter of 7, with each inner iteration processing 3 rows of 24 entries.
+- `copy_and_or_two_byte_buffers`: First copies 543 bytes from the buffer pointed to by a0 into the buffer pointed to by a1, then performs two passes of 543 bytes each where it ORs bytes from the source buffer into the buffer pointed to by a2.
+- `or_and_mask_map_layer_data`: Iterates over 4 layers, each time ORing 2559 bytes from a source table into a destination buffer loaded from a global pointer.
+- `sort_and_swap_word_entries`: Copies 8 words from one table to another, then for each of 7 output slots scans 6 entries in a source array to find the largest value at offset 6 of each 4-byte record.
+- `pack_flags_into_sprite_byte`: Reads a 16-bit word from a0, extracts bit 0 into offset 3 of the structure at a1 and stores the remaining bits shifted right by one into offset 1.
+- `update_audio_channel_timers`: Loops over 8 entries in a table at offset a fixed address (stride 4 bytes), checking a global index byte for a match; on match it writes a timer value from a global word plus 152 into the entry and adds a speed value from another global word to the second field, then sets bit 7 of the index byte.
+- `update_scroll_position_with_timer`: Tests a global byte for negative; if non-negative it decrements that byte, otherwise it skips the decrement.
 - `frag_andi_move_or_lsr_rts`: Short code fragment that masks a fixed memory address with 254, then copies d2 to d1, then masks d2 with 1, then merges d2 into a fixed memory address, then shifts d1 right by 1, then copies d1 to a fixed memory address, then returns.
 - `frag_move_rts`: Short code fragment that copies a fixed memory address to d0, then copies d0 to a fixed memory address, then returns.
-- `process_joystick_input`: Processes joystick input data from hardware registers, performs calculations based on input values, and updates global variables with computed results.
-- `handle_joystick_movement`: Handles joystick movement by reading button states, performing arithmetic operations on a global variable, and clamping values within specified ranges.
-- `check_and_update_state`: Checks conditions between input values and global variables, performs multiplication operations, and updates a global variable based on comparison results.
-- `update_and_reset_counter`: Updates a counter value by adding or subtracting another value, performs boundary checks, and resets counters with specific values under certain conditions.
-- `decrement_and_play_sound`: Decrements a global counter and plays a sound effect when the counter reaches zero, using audio registers to configure the sound parameters.
-- `play_sound_channel_2_3`: Configures and starts playback of a sound effect on audio channels 2 and 3 using predefined audio register values.
-- `play_sound_channel_2_3_short`: Sets up audio registers for channels 2 and 3 to play a short sound effect with specific frequency and volume settings.
-- `play_sound_channel_0_1`: Configures and starts playback of a sound effect on audio channels 0 and 1 using specific register values for length, period, and volume.
-- `play_sound_channel_0_1_long`: Sets up audio registers for channels 0 and 1 to play a longer sound effect with particular timing and volume parameters.
-- `clear_audio_flags_and_set_addresses`: Clears specific audio flag bytes and sets audio channel addresses when corresponding flags are non-zero, using a fixed address for the channel data.
-- `setup_blitter_operations`: Configures blitter registers for graphics operations including setting up memory pointers, control words, and performing multiple blitter operations with different parameters.
+- `read_mouse_horizontal_movement`: Reads the JOY0DAT register to get the mouse X delta, then adjusts a global horizontal position variable by that delta.
+- `apply_joystick_horizontal_scroll`: Reads a speed value from a global word, increments it if bit 7 of CIAA_PRA is clear.
+- `check_selection_state_conditions`: Compares a global word against another global value and returns early if they differ or if a signed byte is negative.
+- `advance_level_timer_and_state`: Adjusts a global word by adding or subtracting a speed value from another global, clamping it between bounds.
+- `start_audio_channel_zero`: Decrements a countdown byte and returns if it is still nonzero or negative.
+- `start_audio_channels_two_three`: Programs AUD2 and AUD3 with the same sample address, length 14128, period 500, and volume 64, then enables DMA for both channels.
+- `start_audio_channels_two_three_alt`: Programs AUD2 and AUD3 with a different sample address, length 16055, period 300, and volume 64, then enables DMA for both channels.
+- `start_audio_channels_zero_one`: Programs AUD0 and AUD1 with the same sample address, length 3780, period 600, and volume 64, then enables DMA for both channels.
+- `start_audio_channels_zero_one_alt`: Programs AUD0 and AUD1 with a different sample address, length 3663, period 500, and volume 64, then enables DMA for both channels.
+- `stop_all_audio_channels`: Checks four separate status bytes; for each nonzero one, sets the corresponding audio channel's sample address to a short buffer and length to 1, then clears that status byte.
+- `blit_sprite_rows_via_coprocessor`: Uses the Blitter to copy sprite data from chip memory into a work buffer in three passes: first copying source rows, then computing and storing destination coordinates based on multiplication by 40 and division by 16, and finally performing a second Blit pass with modified control registers for masking or shifting.
 - `frag_addi_btst_bne`: Short code fragment that adds 10240 to d2, then tests bit 14 of a fixed memory address, then branches if the last result was not zero.
 - `frag_move_rts_2`: Short code fragment that copies d3 to a fixed memory address, then copies d2 to a fixed memory address (2 times in a row), then copies the memory at an offset from a4 to a fixed memory address, then returns.
 - `frag_addi_btst_bne_2`: Short code fragment that adds 10240 to d4, then tests bit 14 of a fixed memory address, then branches if the last result was not zero.

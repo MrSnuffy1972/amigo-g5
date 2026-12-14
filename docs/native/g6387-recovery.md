@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (958224 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 365 of 365 named (0 author symbols), 365 of 365 described (88 by rule, 261 by the local model) |
+| Functions named and described | pass, 409 of 409 named (0 author symbols), 409 of 409 described (114 by rule, 279 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4988 of 4988 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 13312 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 11510 of 11510 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 12195 of 12195 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 1816 |
-| code | 44188 |
-| data | 910655 |
-| padding | 29 |
+| asset | 1520 |
+| code | 46756 |
+| data | 908379 |
+| padding | 33 |
 | unused | 1536 |
 
 ## Code units
@@ -28,9 +28,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Phantom Fighter (1988)(Emerald Software)[cr Steel Pulse][t +1 Steel Pulse].adf:bootblock | 1 | 6 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2752 | 101 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4879 | 130 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3820 | 132 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2879 | 107 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5129 | 147 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4128 | 153 |
 | Phantom Fighter (1988)(Emerald Software)[cr Steel Pulse][t +1 Steel Pulse].adf bytes 870912-884224 (code never loaded by a reference run) | 1 | 53 | 1 |
 
 ## Cases handled
@@ -97,6 +97,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_entry_table_loop`: Stores a global base address into offsets 0 and 4 of the block it points to, then loops 100 times calling another routine with that base address and an offset incremented by 54 bytes each iteration.
 - `allocate_display_list_entry_pool`: Calls a memory allocation routine requesting 5400 bytes and stores the result in a local variable.
 - `allocate_dle_entry`: Checks whether a global pointer equals itself as a sentinel for an empty list; if so, prints an error message about failing to allocate a DLE. Otherwise it calls an allocation routine with the global pointer, clears the longword at offset 24 of the returned block, and returns that block address.
+- `free_dle_entry`: Calls a system routine with a global variable and a parameter from the stack frame, clears a longword at offset 24 of the structure pointed to by that parameter, and stores a string address at offset 50 of the same structure.
 - `initialize_col_table_loop`: Stores a global base address into offsets 0 and 4 of the block it points to, then loops 50 times calling another routine with that base address and an offset incremented by 20 bytes each iteration.
 - `allocate_col_block_memory`: Calls a memory allocation function requesting 1000 zeroed bytes; if the result is null it prints an error message about insufficient memory for COL blocks.
 - `allocate_col_entry`: Checks whether a global pointer equals itself as a sentinel for an empty list; if so, prints an error message about failing to allocate a COL entry.
@@ -154,6 +155,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_shape_tables_and_allocate`: Calls a transpose routine six times to convert source bitfield data into destination buffers.
 - `allocate_node_and_dispatch_event`: Calls another routine with zero to allocate a node, stores the returned pointer into the structure pointed to by offset 8 of a5, then initializes the node's forward and backward pointers at offsets 4 and 0 to point to itself.
 - `initialize_object_pool_and_copy_defaults`: Allocates 39 objects of 48 bytes each by linking them into a doubly-linked free list via two allocation routines, sets each object's virtual method pointer and back-pointer, then copies default word-sized property values from multiple source tables into per-object destination buffers indexed through a table of pointers for all 8 pool slots.
+- `function_epilogue_8`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `move_homer_init`: Decrements a global byte counter, allocates a node, initializes sprite fields including position words from the caller's frame, sets control values to 5 and flags to 3, calls two external routines with coordinate data, then creates an event with a timer callback for sprite position updates.
 - `initialize_spawned_entity`: Allocates a new entity by calling an allocation routine with size 1; if the result is null it returns immediately.
 - `spawn_projectile_from_player`: Allocates a new entity node and initializes its position by adding the player's coordinates (from a global pointer) to an offset from a static table selected by a game mode flag.
 - `spawn_entity_from_template`: Decrements a global counter, allocates an entity node via a sub-allocation routine, then selects one of two data tables based on bit 7 of a status byte to copy four words of template data into the new entity's sub-structure at offset 8.
@@ -161,6 +164,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_link_movem_movea_btst_bne_unlk_rts`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then copies a fixed memory address to a0, then tests bit 3 of the memory at an offset from a0, then branches if the last result was not zero, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
 - `frag_clr_jsr_addq_movea_move_bne_bra`: Short code fragment that clears the stack, then calls another routine, then adds 4 to a7, then copies d0 to a2, then copies a2 to d0, then branches if the last result was not zero, then jumps to another point in the code.
 - `initialize_lava_missile_entity`: Reads the entity structure from offset 8 of a2 into a3, sets a long constant at offset 24 of a3, copies a word from offset 16 of a5 into offset 16 of a2, clears bytes at offsets 42 and 32 of a3, sets words at offsets 22, 24, and 26 of a2 to -1, 0, and 8 respectively, and copies two words from offsets 10 and 14 of a5 into offsets 38 and 40 of a3 as coordinates.
+- `function_epilogue_9`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `spawn_entity_with_type_check`: Decrements a byte counter at a global pointer, sets a control word to a fixed address on the entity structure, copies position and dimension words from the caller's frame, calls a system routine with the entity, then conditionally calls another system routine if a type field equals 2.
+- `frag_move_jsr_addq_bra`: Short code fragment that copies a2 to the stack, then copies a fixed memory address to the stack, then calls frag_movea_move_rts, then adds 8 to a7, then jumps to another point in the code.
 - `compute_zone_index_and_spawn_entity`: Compares the x-coordinate at offset 10 of the frame against a boundary word at offset 38 of a global structure and the y-coordinate at offset 14 against a boundary at offset 40, building a two-bit zone index from the results.
 - `spawn_entity_at_offset_from_parent`: Loads a pointer from offset 18 of the frame in a5, calls another routine with argument 100 (a random or delay value), and returns if the result is 30 or greater.
 - `spawn_projectiles_around_player`: Reads the player's coordinates from a global structure and adds offsets from a sub-structure to compute a spawn position, then checks a game-state byte against 6 and a direction flag (bit 7) to select one of two firing patterns.
@@ -178,6 +184,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `allocate_bitmap_planes_in_loop`: Allocates a structure of size 40 bytes with memory type 65536, then calls an initialization routine passing width, height, and depth parameters.
 - `free_bitmap_plane_entries`: Reads a width shifted left by 3, a height, and a count from the input structure.
 - `allocate_graphic_object_structure`: Loops from zero to a count parameter, testing each plane mask against a global table at address a990 and accumulating a match count.
+- `frag_link_tst_bne_unlk_rts`: Short code fragment that creates a stack frame in a5, then tests the memory at an offset from a5, then branches if the last result was not zero, then removes the stack frame held in a5, then returns.
+- `frag_movea_tst_bne_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then tests the memory at a0, then branches if the last result was not zero, then jumps to another point in the code.
+- `compute_and_call_trap`: Reads two words from the stack-frame structure, performs arithmetic on them (adding 15, shifting right by 3, masking), calls an external routine twice with those values and a byte at offset 9, then passes the result along with the base pointer to another external routine followed by a call with constant 14.
 - `clamp_counter_and_scroll_display`: Saves a global pointer, calls an external routine, then checks if a global byte exceeds 9; if so it clamps that byte to 9.
 - `decrement_counter_and_set_flag`: Loads a global pointer into a0, tests bit 3 of the byte at offset 4 and branches away if set.
 - `start_big_guy_sequence`: Tests bit 7 of a flags byte at offset 20 of the structure pointed to by offset 12 of the frame; if set, it clears that bit, calls two external routines with the structure pointer and a global variable, clears a global byte, sets bit 3 of a byte at offset 4 of another global structure, and calls a final routine with four arguments including a string address and a code reference.
@@ -185,6 +194,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `manage_level_progression_state`: Checks bit 3 of a flags byte in a global structure; if clear, it compares a global word counter against a threshold derived from another global value shifted left by 3 minus 320.
 - `update_viewport_scroll_and_render`: Advances a cyclic index modulo 4 to select one of four viewport entries spaced 12 bytes apart from a table at offset 43348, loads an image via load_ilbm_image_file, frees old bitmap planes via free_bitmap_plane_entries, then updates scroll offsets in word-sized steps using two loops that increment or decrement by 2 toward a target value.
 - `run_frame_update_dispatch`: Calls two subroutines, then clears bit 3 of the byte at offset 4 of a global structure.
+- `initialize_graphics_table`: Copies a global longword value to another global location, sets a word at a specific address to 16384, initializes several global words and a longword to zero, then calls two external routines with specific parameters including addresses of data tables.
 - `render_sprites_and_fill_color_table`: Calls three routines to set up and render sprite data from a source buffer.
 - `frag_link_move_unlk_rts_2`: Short code fragment that creates a stack frame in a5, then copies 32767 to a fixed memory address, then removes the stack frame held in a5, then returns.
 - `convert_packed_bcd_to_integer`: Extracts three nibbles from a 16-bit input word by shifting and masking into local bytes.
@@ -198,10 +208,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_sprite_pointer_table`: Loops eight times, storing the address of a data table into consecutive longword entries of a global pointer array starting at an Amiga hardware register address.
 - `frag_link_jsr_move_lea_unlk_rts`: Short code fragment that creates a stack frame in a5, then calls another routine, then copies 10 to a fixed memory address, then loads the address of a location in the code into a0, then copies a0 to a fixed memory address, then copies 49184 to a fixed memory address, then removes the stack frame held in a5, then returns.
 - `load_ilbm_image_file`: Opens an image file, validates TOTL, COLR, and BMFO chunk headers, copies a 32-entry color palette to a caller buffer, then allocates bitmap planes for each BMFO chunk and loads PLNE plane data into them.
+- `frag_link_clr_bra`: Short code fragment that creates a stack frame in a5, then clears the memory at an offset from a5, then jumps to another point in the code.
+- `check_linked_list_node_field`: Reads a byte from offset -1 of the frame pointer, shifts it left by 2 to form an index, adds that index to a base pointer stored at offset 8 of the frame, and tests the longword at offset 2 of the resulting address.
+- `frag_moveq_move_asl_movea_adda_jsr_addq`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a5 to d0, then shifts d0 left by 2, then copies d0 to a0, then adds the memory at an offset from a5 to a0, then copies the memory at an offset from a0 to the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_movea_move_jsr_addq_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at an offset from a0 to the stack, then calls free_bitmap_plane_entries, then adds 4 to a7, then jumps to another point in the code.
+- `frag_pea_jsr_addq_bra`: Short code fragment that pushes the address of a location in the code onto the stack, then calls frag_link_move_pea_jsr_addq_bra_2, then adds 4 to a7, then jumps to another point in the code.
+- `frag_subq_beq_bra`: Short code fragment that subtracts 1 from d0, then branches if the last result was zero, then subtracts 1 from d0, then branches if the last result was zero, then jumps to another point in the code.
+- `decrement_index_and_check_byte`: Decrements a byte at offset -1 from the frame pointer, loads a pointer from offset 8 of the frame, and compares the decremented byte against the byte at offset 1 of that pointed-to structure.
 - `copy_bytes_from_source_buffer`: Copies bytes from a source buffer into a destination table using a block-copy call, handling wrap-around when the source offset reaches 512 by splitting into two copies.
 - `transfer_buffered_bytes`: Calls a fetch routine twice to obtain a count byte and a status byte, then enters a loop that repeatedly calls the fetch routine to read bytes and writes each one to a destination buffer pointed to by a parameter, using the count to control an inner loop; when the count exceeds 127 it masks it with 127 and continues fetching, and when both the status and count are zero it exits.
 - `format_list_entry_for_display`: Pushes two fields from offsets 8 and 24 of a dereferenced structure onto the stack along with a format string referencing time and name, then calls another routine to perform formatted output.
 - `function_epilogue_4`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `print_node_flag_strings`: Walks a linked list by following the first pointer of each node until it loops back to the head, printing formatted strings for the node's fields at offsets 24 and 50, then tests four individual bits across bytes at offsets 26 and 27 to conditionally print additional flag-description strings.
+- `function_epilogue_10`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `frag_link_btst_beq_bra`: Short code fragment that creates a stack frame in a5, then tests bit 6 of a fixed memory address, then branches if the last result was zero, then jumps to another point in the code.
+- `function_epilogue_11`: Function exit sequence shared or jumped to by a routine: removes the stack frame with unlk, then returns to the caller.
+- `print_debug_status_information`: Sets up a stack frame and calls a formatted-print routine many times with string literals referencing EQE status, pending DLEs, display list contents, scheduling information, ship left/max values, and side statuses.
+- `frag_link_jsr_bra`: Short code fragment that creates a stack frame in a5, then calls another routine, then jumps to another point in the code.
 - `copy_word_array_to_local_buffer`: Loops from index 180 to 203, copying 16-bit words from a global source array indexed by the loop counter into a local destination buffer at an offset computed as the counter minus 180, doubled for word addressing.
 - `restore_and_return_d4`: Restores the value of register d4 from the stack and returns.
 - `copy_local_buffer_to_word_array`: Sets a global flag to 1, then loops from index 180 to 203 copying 16-bit words from a local buffer into a global destination array indexed by the loop counter.
@@ -306,6 +329,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_sprite_slot_entries`: Clears a global word counter, loads pointers from indexed tables using an index byte from a global address, then iterates over 16-byte sprite entries in a table.
 - `process_sprite_slot`: Reads a 16-bit type value from a 16-byte entry in a sprite table indexed by a local counter, then checks it against screen boundary values stored relative to a global variable.
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `load_indexed_pointer_from_table`: Sets up a stack frame, loads a global base address into a0, reads the byte at offset 0 of that structure, sign-extends it, shifts left by 2 to form an index, then loads a longword from a table at absolute address corresponding to that index and stores it in a local variable.
+- `call_with_popped_args`: Tests a longword loaded from an offset in the stack frame; if nonzero, pushes zero, a word at offset 4, and the base pointer onto the stack, calls an external routine, adjusts the stack by 12 bytes, increments the stack-frame pointer by 8, then branches back to repeat.
+- `frag_bra_4`: Short code fragment that jumps to another point in the code.
+- `frag_link_cmpi_bne_unlk_rts`: Short code fragment that creates a stack frame in a5, then compares a fixed memory address with 65535, then branches if the last result was not zero, then removes the stack frame held in a5, then returns.
+- `frag_move_ext_asl_lea_tst_bne_bra`: Short code fragment that copies a fixed memory address to d0, then sign-extends d0, then shifts d0 left by 2, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to the memory at an offset from a5, then tests the memory at an offset from a5, then branches if the last result was not zero, then jumps to another point in the code.
+- `frag_movea_tst_beq_addq_move_jsr_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then tests the memory at a0, then branches if the last result was zero, then copies the memory at an offset from a5 to a0, then adds 8 to the memory at an offset from a5, then copies the memory at an offset from a0 to the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_bra_5`: Short code fragment that jumps to another point in the code.
 - `spawn_bitplane_sprite_block`: Validates screen coordinates against bounds, then writes a sprite command block into a circular buffer at offset 58964 using a global index multiplied by 66.
 - `emit_sprite_no_bounds_check`: Performs the same display-list entry construction as R2 but without the initial screen-bounds check on position plus dimensions.
 - `write_display_list_entry`: Computes a tile count by rounding up a parameter divided by 8 and clearing bit 0, multiplies it by a stride value from the input structure to get an offset, then writes a display-list entry into a circular buffer at address 58964 indexed by a global counter times 66.
@@ -320,6 +350,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_cmp_bcc_asl_move_jmp`: Short code fragment that compares d0 with 5, then branches if the carry flag is clear, then shifts d0 left by 1, then copies a location in the code to d0, then jumps to another point in the code.
 - `clear_flag_and_call_handlers`: Tests bit 7 at offset 20 of the structure pointed to by offset 12 of the frame; if set, clears that bit and calls a subroutine with the structure pointer, then calls another subroutine passing a global value and the same structure pointer.
 - `frag_movea_move_add_unlk_rts`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at an offset from a5 to a1, then copies the memory at an offset from a1 to d0, then adds a fixed memory address to d0, then copies d0 to the memory at an offset from a0, then removes the stack frame held in a5, then returns.
+- `process_hanger_bit`: Increments a global animation frame counter masked to 0 through 7, computes a table index by multiplying by 80, initializes fields in the selected entry including control word a fixed address and position data from caller parameters, calls a system routine with the entry, then creates an event with two callback addresses.
+- `initialize_hanger_controller_entry`: Increments a global animation counter masked to 0 through 7, multiplies by 64 to compute an offset into a table at a fixed address, and stores caller-supplied words at offsets 44 and 46 of the resulting structure.
 - `frag_movea_move_lsr_subi_clr_dbra_rts`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to d0, then shifts d0 right by 1, then subtracts 1 from d0, then clears the memory at a0 (advancing a0), then loops back while counting down d0, then returns.
 - `wait_for_vertical_blank`: Reads the VHPOSR register to get the vertical beam position bit 9 and the VPOSR register for the lower byte of the horizontal beam counter, combines them into a 16-bit value shifted left by 5 and ORed with the masked horizontal bits, then loops until this combined value is less than 2, effectively waiting for the beam to reach a specific vertical position near the top of the display.
 - `build_sprite_vertex_data`: Reads sprite vertex offsets from linked structures, applies coordinate transforms using a multiplier at offset 10 and a shift factor from the high word of offset 8, then writes transformed 32-bit coordinates into an output buffer as pairs of 16-bit words.
@@ -358,6 +390,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_link_move_jsr_addq_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to the stack, then copies a fixed memory address to the stack, then calls another routine, then adds 8 to a7, then removes the stack frame held in a5, then returns.
 - `advance_animated_sprite_frame`: Increments a frame counter at offset 24 of a structure and compares it against a total frame count from a second structure.
 - `spawn_entity_from_parameters`: Calls an allocation routine to obtain a new entity structure; if the returned pointer is null it returns immediately.
+- `frag_link_move_bra`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_bra_3`: Short code fragment that copies the memory at an offset from a5 to the memory at an offset from a5, then jumps to another point in the code.
+- `spawn_entities_in_grid`: Loops calling spawn_entity_from_parameters with coordinates derived from stack-frame offsets, incrementing horizontal and vertical positions by dimension values from the frame, comparing against boundary sums at offsets 14/22 and 10/18 to control two nested loop exits.
 - `frag_link_move_movea_add_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies 1 to a fixed memory address, then copies the memory at an offset from a5 to a0, then copies the memory at an offset from a5 to a1, then copies the memory at an offset from a1 to d0, then adds a fixed memory address to d0, then copies d0 to the memory at an offset from a0, then removes the stack frame held in a5, then returns.
 - `update_entity_position_and_bounds`: Calls a bounds-check routine on the entity at offset 8 of the frame, then if bit 3 of the flags byte at offset 27 is set, clears bit 4 and sets a velocity magnitude to 4 instead of 1.
 - `move_entity_and_handle_bounds`: Subtracts a velocity value in d4 from the x-coordinate at offset 38 of the entity.
@@ -366,6 +401,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `adjust_scroll_and_update_offset`: Reads a byte from a global variable at offset 54984, sign-extends it, multiplies by 80 using a multiplication routine, and adds 33 to get a target value.
 - `draw_centered_numeric_display_value`: Calls another routine with constant 21 to obtain a digit count, subtracts it from 80 and halves the result to compute a horizontal centering offset.
 - `draw_six_menu_text_labels`: Calls a text-drawing routine six times in sequence, each time passing a different string address from the code segment and an incrementing slot number from 0 through 5.
+- `frag_link_clr_bra_2`: Short code fragment that creates a stack frame in a5, then clears the memory at an offset from a5, then jumps to another point in the code.
+- `launch_satellite_with_bit7_check`: Tests bit 7 of a byte at offset 7 in a global structure; if that bit is clear it branches to another routine.
+- `launch_satellite_events_loop`: Creates an event via a library call using a pointer computed from a loop counter scaled by 4 into a table at a fixed address, with a type of 2.
 - `register_timed_event_handlers`: Clears a byte in a global variable, then makes two calls through an external function pointer to register timed callbacks: the first with a 500-unit delay and a handler address, the second with a 1-unit delay and a different handler address.
 - `forward_arguments_and_format_string`: Pushes nine longword parameters from the caller's stack frame onto the stack, pushes a pointer to a data table at address a fixed address, calls a trap-seven execution routine with that pointer, discards the pushed arguments, then pushes the same table pointer again and calls a formatting routine before returning.
 - `forward_arguments_and_format_string_2`: Pushes nine longword parameters from the caller's stack frame onto the stack, pushes a pointer to a data table at address a fixed address, calls a trap-seven execution routine with that pointer, discards the pushed arguments, then pushes the same table pointer again and calls a formatting routine before returning.
@@ -378,6 +416,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `activate_audio_channel_with_params`: Pushes five arguments onto the stack: a global value from offset 53720, constants 400, 7126, 25, and 63, then calls a routine at offset 13956 to activate an audio channel with those parameters.
 - `activate_audio_channel_with_defaults`: Pushes five arguments (decimal constants 29, 324, 5259, 328, and 63) along with a global variable value onto the stack and calls another routine to activate an audio channel with those parameters.
 - `load_sound_effect_sample`: Allocates 65538 bytes via an allocation routine and stores the pointer through the output parameter at offset 12 of the frame; if allocation fails, prints a 'no memory' error message.
+- `shift_and_store_values`: Stores 96 as a word in a global location, then loops from index 1 to 7, reading the previous word in the table, shifting it right by one bit, and storing the result at the current index position in the same table.
 - `compute_scaled_table_offset`: Masks the low byte of the first stack argument to three bits, doubles it, and reads a 16-bit word from a table at offset a fixed address using that doubled index.
 - `play_sequential_audio_sample_channel_2`: Sets the DMA audio bit in DMACON from a structure field, then loops reading command bytes from a data table indexed by a frame counter at offset 12 of the structure; when the counter reaches the limit at offset 4 it resets to zero.
 - `frag_movea_move_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then copies a fixed memory address to the memory at an offset from a0, then copies the memory at an offset from a5 to a0, then copies 1000 to the memory at an offset from a0, then jumps to another point in the code.
@@ -432,8 +471,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_bsr_tst_rts`: Short code fragment that copies d1 to the stack, then calls another routine, then copies d1 to d0, then copies the top of the stack to d1, then tests d0, then returns.
 - `frag_move_bsr_tst_rts_2`: Short code fragment that copies d1 to the stack, then calls another routine, then copies the top of the stack to d1, then tests d0, then returns.
 - `perform_32bit_division`: Calculates the quotient and remainder of a 32-bit integer division using inputs in registers d0 and d1, returning the result in a concatenated 64-bit value.
+- `validate_and_clear_table_entry`: Multiplies a parameter by 6 to index into a table via a global base pointer, then checks whether the index is negative or exceeds a global limit; if out of range or the entry's longword is zero, it stores 2 in a global variable and returns -1.
+- `frag_move_and_bne_jsr_addq_clr_moveq_br`: Short code fragment that copies the memory at an offset from a2 to d0, then masks d0 with 32768, then branches if the last result was not zero, then copies the memory at a2 to the stack, then calls call_close, then adds 4 to a7, then clears the memory at a2, then loads 0 into d0, then jumps to another point in the code.
 - `multiply_32_bit_values`: Computes the full 64-bit product of two 32-bit values using the cross terms of their 16-bit halves.
 - `call_close`: Wrapper that calls the dos library function Close and returns its result to the caller.
+- `frag_jmp`: Short code fragment that jumps to another point in the code.
+- `call_un_lock`: Wrapper that calls the dos library function UnLock and returns its result to the caller.
+- `call_library_vector_414`: Library stub: loads a library base from a global variable and calls the library function at offset minus 414 of that base, returning its result to the caller.
 
 ### Phantom Fighter (1988)(Emerald Software)[cr Steel Pulse][t +1 Steel Pulse].adf bytes 870912-884224 (code never loaded by a reference run)
 

@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (927376 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 39 raw-word lines |
-| Functions named and described | pass, 302 of 302 named (0 author symbols), 302 of 302 described (100 by rule, 3 by the local model) |
+| Functions named and described | pass, 340 of 340 named (0 author symbols), 340 of 340 described (104 by rule, 3 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3226 of 3226 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 13824 bytes, 27 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7879 of 7879 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 13824 bytes, 57 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 8701 of 8701 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 14610 |
-| code | 51322 |
-| data | 828667 |
-| padding | 9 |
+| code | 54272 |
+| data | 825718 |
+| padding | 8 |
 | unused | 32768 |
 
 ## Code units
@@ -33,8 +33,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Blades of Steel.adf boot-block load | 1 | 424 | 21 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 241 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1650 | 55 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4974 | 191 |
-| Blades of Steel.adf bytes 11264-25088 (code never loaded by a reference run) | 1 | 474 | 27 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5131 | 199 |
+| Blades of Steel.adf bytes 11264-25088 (code never loaded by a reference run) | 1 | 1139 | 57 |
 
 ## Cases handled
 
@@ -278,6 +278,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_complex_command_sequence`: Copies words from a table to a destination using a loop, then executes a series of conditional branches to call various subroutines based on a command value from a structure.
 - `update_flagged_byte_loop`: Copies a byte from an offset of a4 to the stack, then if a byte at another offset of a4 is non-zero, it sets that byte to all ones, calls a routine, and checks a bitmask against two bytes at offsets of a4 to conditionally clear them and loop back.
 - `decrement_and_copy_blocks`: Copies a byte from a5 to a4, then decrements several 16-bit values at offsets from a4 and calls another routine if certain conditions are met.
+- `initialize_display_and_run_main_loop`: Clears 32 word entries of a table at offset 13862 from a4 to 65535, copies that table via a helper routine, then issues four blitter setup commands with chip resource tags 24, 99, and 25 (decimal) before entering a main loop.
+- `render_display_frames_in_loop`: Runs a repeating loop that dispatches audio parameter commands, configures blitter parameters twice with dimensions of 20 by 30 and depth 5, processes flagged list entries referencing data at offset negative 14774 from a4, copies a longword chain to COP, and copies 32 words to three destinations from offset negative 19048 from a4.
+- `frag_subq_bra`: Short code fragment that subtracts 1 from d6, then jumps to another point in the code.
+- `dispatch_commands_and_configure_blitter`: Tests a long value in d0, branching to different paths for zero or one, then calls a move helper, waits for a flag to clear, and invokes a jump vector through a4.
+- `frag_pea_jsr_addq_movem_unlk_rts`: Short code fragment that pushes the address of the memory at an offset from a4 onto the stack, then calls frag_movem_movea_lea_move_dbra_rts, then adds 4 to a7, then calls reset_counter_and_fill, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `fill_grid_with_cell_values`: Computes starting column and row indices from two global values shifted right by 3 and offsets in the stack frame, then iterates over a rectangular region calling another routine to fill each cell from a table indexed by row and column.
+- `frag_move_muls_add_bra`: Short code fragment that copies d5 to d0, then multiplies d0 by 104 (signed), then copies d0 to d6, then adds d7 to d6, then copies the memory at an offset from a5 to d4, then jumps to another point in the code.
+- `fill_columns_with_cell_routine`: Loops over a column index in d4 and a row index in d5, pushing a word from a table indexed by d6, the row index d5, and the column index d4 onto the stack, then calls another routine to fill column cells.
 - `prepare_and_call_fill_routine`: Calculates two 16-bit values by shifting bytes from a4 and stores them on the stack, pushes two constants and a longword from a4 onto the stack, and calls a routine twice using a nested routine to prepare arguments.
 - `fill_cells_with_calculated_offsets`: Calculates several 16-bit values using arithmetic on a4 and a5, then executes nested loops that call another routine to fill cells using values from a stack-based structure.
 - `process_input_and_update_display`: Calculates sprite dimensions and offsets, then enters a loop that processes character input from a global buffer, updates a text string, performs a numeric conversion for a comparison against a table, and calls routines to blit sprites, dispatch audio commands, and build display rows.
@@ -380,11 +388,28 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Blades of Steel.adf bytes 11264-25088 (code never loaded by a reference run)
 
 - `frag_ori_jmp`: Short code fragment that merges 0 into d0, then merges 132 into d1, then merges 0 into d0, then jumps to another point in the code.
+- `empty_c_function_2`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `read_joystick_port_status`: Reads the joystick port data from the CIA parallel port register, masks it with a per-port bit derived from the argument shifted left by six, and sets or clears bit four of a 16-bit value loaded from a table indexed by twice the argument.
 - `sets_bit_and_increments_counter`: Sets bit 4 of d5 then immediately tests it; if clear it branches to another routine.
 - `checks_table_entry_and_branches`: Reads a 16-bit word from a global table at an index derived from d4; if zero it skips ahead.
 - `clears_slot_and_builds_flags`: Clears a 16-bit word at an indexed offset in a global table using the index from d4, then initializes d6 to 16.
 - `polls_inputs_and_decrements_timer`: Calls another routine twice with parameters 2 and 1, storing results into two global bytes.
+- `compute_position_with_offset`: Reads byte values from multiple tables indexed by an entity index in d4, combines them with XOR and shifts to form a source index, then reads a word from a source table, adds a masked global value minus 32, and stores the result as a position; conditionally copies a second word from one of two alternate tables based on a flag.
+- `copy_word_and_apply_offset`: Copies a 16-bit value from a source table indexed by d5 into a destination table indexed by d4, then reads a global word, masks it with 31, subtracts 32, and adds the result to the just-copied destination entry.
+- `search_table_and_build_result`: Searches a word table for an entry greater than a reference value with an index up to 5, optionally inverts the count if a global flag is set, clamps it to a maximum of 3, then performs a second search against another table with a threshold offset; combines the two results into a final value using additional global comparisons.
+- `clamp_counter_and_search_table`: Tests a byte flag at an offset from a4; if nonzero it computes five minus d5 and clamps d5 to a maximum of 3.
+- `frag_cmpi_bge_move_asl_and_or_bra`: Short code fragment that compares the memory at an offset from a4 with 10, then branches if the comparison was greater or equal, then copies d5 to d0, then shifts d0 left by 2, then copies d6 to d1, then masks d1 with 3, then copies d0 to d7, then merges d1 into d7, then jumps to another point in the code.
+- `frag_cmpi_ble_moveq_bra`: Short code fragment that compares the memory at an offset from a4 with 150, then branches if the comparison was less or equal, then loads 16 into d0, then jumps to another point in the code.
+- `frag_moveq_move_movem_unlk_rts`: Short code fragment that loads 17 into d0, then copies d0 to d7, then copies d7 to d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `copy_entity_slot_from_lookup_index`: Reads a word from offset -16368 of a4, toggles bit 0, uses the result as an index into a byte table at offset -16418 to fetch a lookup value into d5.
+- `find_matching_entity_slot`: Reads a global word from offset negative 16368 of a4, toggles bit 0, then loops incrementing the value by 2 while it is less than 10 and the byte at the table indexed by that value does not match the byte at the table indexed by d4.
+- `store_entity_type_and_offset`: Stores a byte from d6 into a table indexed by d4, then tests a flag at that index; if the flag is zero it uses an offset of negative 20, otherwise positive 20, adds this to a word from a position table indexed by d6, and stores the result along with copying another word from a second table.
+- `store_offset_word_and_copy_entry`: Pops a return address from the stack, reads a 16-bit word from a table indexed by d1, subtracts 20, and stores the result at an offset in the structure pointed to by a0.
+- `frag_move_bsr_addq_movem_unlk_rts`: Short code fragment that copies d4 to the stack, then calls another routine, then adds 2 to a7, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `compute_position_from_lookup_table`: Reads a global word from offset negative 16368 of a4, toggles bit 0, then uses the result as an index into a byte table at offset negative 16418 from a4, shifts it left by 1 to form a word index.
+- `compute_combined_index_and_store`: Reads a byte from a table indexed by d4, XORs it with zero to form an index multiplied by 4, tests a flag masked to bit 0 of d4 to choose an offset of 0 or 8, then reads two words from source tables at the computed index, adds masked global values minus 32, and stores both results.
+- `compute_offsets_and_update_state`: Reads a byte from a table indexed by d4, subtracts 1, adds the result to d5 to form an index, then copies two words from separate source tables adjusted by masked values of a global word (low 5 bits and high 5 bits minus 32) into two destination tables indexed by d4.
+- `clear_slots_and_copy_coordinates`: Clears three separate byte arrays at fixed offsets from a4 indexed by d4.
 - `update_puck_timer_and_direction`: Updates a global timer by calling a pseudorandom number generator twice, adding the second result to a stored value, and stores the first result separately.
 - `frag_move_and_cmp_bne_bra`: Short code fragment that copies d4 to d0, then masks d0 with 1, then compares d0 with the memory at an offset from a4, then branches if the last result was not zero, then copies 1 to the memory at an offset from a4, then jumps to another point in the code.
 - `frag_move_ext_bra`: Short code fragment that copies 2 to the memory at an offset from a4, then copies the memory at an offset from a4 to d0, then sign-extends d0, then jumps to another point in the code.
@@ -398,10 +423,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `increment_counter_and_test_threshold`: Stores 1 into a byte at the indexed position in a2, then reads a global word masked to bit 0 and adds it to that same byte.
 - `frag_move_lea_clr_bra`: Short code fragment that copies 40 to an indexed entry from a3, then loads the address of the memory at an offset from a4 into a0, then clears an indexed entry from a0, then jumps to another point in the code.
 - `frag_tst_beq_subq_movem_unlk_rts`: Short code fragment that tests d0, then branches if the last result was zero, then subtracts 1 from d0, then branches if the last result was zero, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
-- `store_direction_and_dispatch_by_sign`: Stores a byte from d0 into a table at offset -31726 from a4 indexed by d4, then reads a signed byte from another table at offset -31742, masks it with 240, shifts left by one, and writes the result to a third table at offset -31710.
+- `populate_sprite_display_attributes`: Reads a parity bit from a global value to compute a base offset multiplied by 112, tests a flag indexed by d4 to choose between two sources for a secondary offset, then copies bytes into display attribute tables and conditionally increments a counter and fetches additional data when the copied byte is negative.
+- `populate_sprite_attribute_entries`: Computes an offset as 96 plus a masked global word added to d5, copies a byte from one table to a destination indexed by d4, then reads the next byte, adjusts it by subtracting a global value from 8, and stores it in a second destination.
 - `advance_frame_counter_and_compute_offsets`: Increments a byte counter indexed by a global index, masks it with seven to wrap at eight, then uses the result as an offset into a table selected by another global word scaled by eight.
 - `copy_word_and_compute_scaled_offset`: Copies a 16-bit word from one global table indexed by a global counter (scaled by two) into another global table indexed by the routine's parameter (also scaled by two).
 - `compute_scaled_offset_sum`: Reads a global word masked to the low 5 bits and multiplies it by 1.
+- `count_neighbors_and_initialize`: Reads a global value shifted right by 1 and branches on whether it equals 1 or 2; if so, iterates over paired entity indices comparing position words in a table to count how many neighbors satisfy a condition, then if the count is less than 3 clears three attribute bytes for the entity at index d4.
+- `initialize_attributes_for_low_index`: If d7 is less than 3, clears a byte at one offset from a4 indexed by d4, writes the value 1 to a second byte array at the same index, and writes 128 to a third byte array at the same index; otherwise it returns without modifying anything.
+- `check_conditions_and_copy_pair`: Reads a slot index from a global word, tests two byte flags and compares another global against 8.
+- `frag_move_lea_clr_movem_unlk_rts`: Short code fragment that copies the memory at an offset from a4 to d0, then loads the address of the memory at an offset from a4 into a0, then clears an indexed entry from a0, then copies d5 to d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `clamp_index_to_threshold_range`: Starts d5 at 6 and loops downward while d5 is non-negative and a word in a table at offset negative 16282 from a4 indexed by d5 is less than or equal to a word at offset negative 31230 plus the argument doubled.
+- `clamp_complement_to_maximum`: Increments d5 by 1, tests a byte flag indexed by d4; if nonzero it computes 7 minus d5 and stores the result back into d5, then clamps d5 to a maximum of 5 if it exceeds that value.
+- `compute_direction_with_threshold`: Doubles d5 into d0, then checks whether a 16-bit word in a table indexed by d4 exceeds 150; if so it sets bit 0 of the result.
+- `check_sprite_proximity_and_update`: Computes horizontal and vertical distances between two sprites using coordinate tables indexed by sprite ID, then checks if both distances are positive and less than 40 pixels.
+- `compute_sprite_tile_offset_2`: Reads a byte from a table indexed by d4 through a pointer at offset -18 of a5, then looks up a signed value in a second table via a base in a4.
+- `compute_sprite_tile_offset`: XORs two 16-bit values in a2 and a3, tests bit 0 of the result, and branches accordingly: if even, it loads a byte from a table pointed to by a5-offset-18 indexed by d4.w as one operand and subtracts a signed byte from a global lookup table (indexed by a word at a4-offset) to form the combined position in a2; if odd, it adds instead of subtracting.
+- `compute_sprite_tile_index`: Computes a combined position by adding a byte from a table indexed by a global value to a signed offset from a per-entity data structure, then calls another routine with two coordinate values and an entity index to look up a result.
+- `function_epilogue_4`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 - `generate_pseudorandom_bit_sequence`: When a global state equals 1, calls another routine twice with values derived from two accumulators, sums the results, looks up a word in a table by that sum, computes a bitmask as (1 shifted left by the second result) minus 1, and stores these values.
 - `shift_accumulator_and_add_values`: Shifts a 32-bit global value right by 1 bit and writes it back.
 - `frag_link_movem_move_tst_beq_lsr_addq_b`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then copies the memory at an offset from a5 to d4, then tests d4, then branches if the last result was zero, then shifts d4 right by 1, then adds 1 to d5, then jumps to another point in the code.

@@ -6,37 +6,43 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901120 top-level bytes in 45 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 886 of 886 named (0 author symbols), 886 of 886 described (124 by rule, 677 by the local model) |
+| Bytes classified (2703360 top-level bytes in 117 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 8 raw-word lines |
+| Functions named and described | pass, 896 of 896 named (0 author symbols), 896 of 896 described (126 by rule, 679 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 15298 of 15298 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 2042 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 27645 of 27645 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 53683 bytes, 0 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 27716 of 27716 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 679327 |
+| asset | 2253699 |
 | code | 100834 |
-| data | 107014 |
-| padding | 9849 |
-| unused | 4096 |
+| data | 288639 |
+| padding | 27420 |
+| unused | 32768 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr QTX].adf:INDY | 3 | 26094 | 773 |
-| Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr QTX].adf:type | 2 | 188 | 2 |
-| icon.library | 10 | 1424 | 110 |
+| Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr QTX].adf:INDY | 3 | 26094 | 777 |
+| Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr QTX].adf:type | 2 | 188 | 5 |
+| icon.library | 10 | 1424 | 113 |
 | Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr QTX].adf:bootblock | 1 | 10 | 1 |
 | 98.LFL (raw code file, load address unknown) | 1 | 0 | 0 |
+| 23.LFL (raw code file, load address unknown) | 1 | 0 | 0 |
+| 24.LFL (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr qtx]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr QTX].adf:Rooms/98.LFL: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- 1 never-loaded region(s), 2042 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- indiana jones and the last crusade (1989)(lucasfilm games)(disk 2 of 3)/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 2 of 3).adf:Rooms/23.LFL: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- indiana jones and the last crusade (1989)(lucasfilm games)(disk 2 of 3)/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 2 of 3).adf:Rooms/24.LFL: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- indiana jones and the last crusade (1989)(lucasfilm games)(disk 2 of 3)/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 2 of 3).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- indiana jones and the last crusade (1989)(lucasfilm games)(disk 3 of 3)/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 3 of 3).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- 3 never-loaded region(s), 53683 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -435,7 +441,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_text_condition`: Checks if a text condition is met by comparing values from tables, and if so, calls a routine to expand text with escape codes.
 - `frag_addq_cmp_bcs_pea_jsr_bra`: Short code fragment that adds 1 to d5, then compares d5 with 100, then branches if the carry flag is set, then pushes the address of a location in the code onto the stack, then calls parse_control_string, then adds 4 to a7, then jumps to another point in the code.
 - `expand_text_with_cursor`: Resolves an indexed value from a parameter, checks if it's zero, and if not, advances a record cursor and calls a text expansion routine with data from a global address.
+- `frag_pea_jsr_addq_bra`: Short code fragment that pushes the address of a location in the code onto the stack, then calls parse_control_string, then adds 4 to a7, then jumps to another point in the code.
 - `process_text_entry`: Reads a word from a structure, uses it as an index to access a table, and if the table entry is not null, increments a pointer in that entry and calls a text copying routine with the pointer value.
+- `frag_pea_jsr_addq_bra_2`: Short code fragment that pushes the address of a location in the code onto the stack, then calls parse_control_string, then adds 4 to a7, then jumps to another point in the code.
 - `call_library_with_stored_argument`: Stores its argument in a shared word, then calls a library function with a fixed set of values and calls a helper when that call returns a nonzero result.
 - `initialize_shared_tables_and_masks`: Resets shared flag and sentinel bytes, calls helpers, and clears several shared tables, setting the first hundred entries of one to one.
 - `initialize_shared_state_defaults`: Sets default values for many shared tables and scalar globals, clears a block of per-slot records, and sets fixed limits such as 319 for a right edge.
@@ -519,6 +527,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `search_range_table_2`: Clears a 16-entry table of words, then searches for a byte matching a global value or searches a range within a table to update global status flags and potentially call another routine.
 - `select_slot_data_pointer`: Sets the current data pointer to the block stored for the slot named by the argument, falling back to the shared base when that block is absent.
 - `select_and_call_slot`: It sets up a stack frame, saves d4 to the stack, loads a word from an offset of 8 from a5 into d4, compares it to 10014, and if it is higher, branches to another location; otherwise, it pushes d4 to the stack, calls another routine, adjusts the stack pointer, restores d4 from the stack, unsets the stack frame, and returns.
+- `update_global_pointer`: Saves d4 to the stack, calls another routine, restores d4, compares d0 to 255, and if not equal, loads a long value from a constant address into a global variable and clears d0 before branching.
+- `increment_pointer_value`: Loads a long pointer from a global variable into a0, reads a byte from offset 16 of that pointer, adds that byte to the long value at the pointer's address, and branches.
 - `call_helper_pass_through`: Calls a helper and returns with no other work.
 - `search_table_for_value_3`: Checks a byte from a global variable; if it is 15, it performs a descending search through a table to find a matching word and updates global variables; otherwise, it performs an ascending search through a table to find a matching word and updates global variables.
 - `clear_and_validate_table`: Clears 16 words in a table starting at a global variable, then checks if a specific byte at a global variable offset matches a condition before performing a loop to search a table for a specific byte and word combination.
@@ -829,6 +839,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `transfer_register_and_branch`: Moves the contents of register d1 into register d0 and then performs a short branch to another routine.
+- `read_input_with_line_handling`: Checks a flag at offset 612 of the structure in a2; if zero it branches ahead.
+- `process_input_character_codes`: Reads a long from the address in a1 and calls through a5 with command 16 using the table at offset 224 of the structure in a2.
+- `free_allocated_buffers`: Checks two long values at offsets 604 and 608 of the structure in a2, and for each non-zero value calls through a5 with command 12 to free the buffer pointer stored there and its companion pointer at offset plus 8.
 
 ### icon.library
 
@@ -898,12 +911,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `parse_string_and_invoke_table`: As library code, it performs a loop that updates a value based on a character in a string, then invokes a function pointer retrieved from a global variable and calls two other routines.
 - `calculate_offset_value`: As library code, it compares a 32-bit value from a stack pointer against 48 and 57, then either returns negative one, returns 57, or returns the value minus 48.
 - `return_negative_one`: This library routine sets register d0 to negative one and returns.
-- `perform_math_operations`: This library routine performs arithmetic operations involving bit shifts and modulo calculations on 32-bit values based on a comparison with a value in a register.
-- `multiply_32_bit_integers`: The library code computes the 32-bit product of two 32-bit registers using 16-bit partial products.
-- `forward_call_to_helper`: As library code, it calls one helper and returns, with no other work.
-- `call_helper_return_register`: As library code, it pushes a data register onto the stack, shifts two data registers for a helper, calls that helper, moves the helper's result into a data register, restores the saved register, and returns.
-- `invoke_table_entry`: The library code invokes a function pointer retrieved from an offset within a global variable.
-- `tiny_move_rts_2`: Small routine of 2 instructions that copies d0 to (a3)+, then returns.
 - `call_library_vector_198_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
 - `call_library_vector_210_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 - `call_library_vector_228_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 228 of that base, returning its result to the caller.
@@ -920,6 +927,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_move_rts`: Small routine of 2 instructions that copies d1 to d0, then returns.
 - `execute_library_call_with_stack`: As library code, it pushes three values from the stack onto the stack, calls a routine at a specific address, and then either sets d0 to d1 or to zero based on a comparison.
 - `copy_d1_to_d0`: Copies the contents of register d1 into register d0 and returns.
+- `perform_math_operations`: This library routine performs arithmetic operations involving bit shifts and modulo calculations on 32-bit values based on a comparison with a value in a register.
+- `rotate_32bit_value`: The library code rotates a 32-bit value left by one bit per iteration for sixteen iterations, using a carry flag to move bits between the high and low halves.
+- `multiply_32_bit_integers`: The library code computes the 32-bit product of two 32-bit registers using 16-bit partial products.
+- `forward_call_to_helper`: As library code, it calls one helper and returns, with no other work.
+- `call_helper_return_register`: As library code, it pushes a data register onto the stack, shifts two data registers for a helper, calls that helper, moves the helper's result into a data register, restores the saved register, and returns.
+- `negate_result_on_flag`: As library code, it handles the signs of two values, calls a helper, and negates the result when the flag the helper leaves in an address register is nonzero before returning.
+- `call_and_negate_on_flag`: As library code, it calls a helper, then returns its first result, or the negation of that result when the second result left in an address register is nonzero.
+- `invoke_table_entry`: The library code invokes a function pointer retrieved from an offset within a global variable.
+- `tiny_move_rts_2`: Small routine of 2 instructions that copies d0 to (a3)+, then returns.
 - `compute_string_checksum`: The library code iterates through a null-terminated byte string, updating a 32-bit accumulator with a decrementing 1s-complement-style pattern for each character.
 - `set_zero_and_branch_2`: Loads a pointer from the stack into a0, a value into d0, and a byte into d1; if the byte is not zero and does not match d0, it returns, otherwise it decrements the pointer in a0, moves it to d0, and returns.
 - `set_zero_and_branch`: As library code, it sets register d0 to zero and branches to another location.

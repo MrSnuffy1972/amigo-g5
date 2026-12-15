@@ -42,8 +42,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Xenophobe (1989)(MicroStyle)[cr Subway][t +2 Subway]/Xenophobe (1989)(MicroStyle)[cr Subway][t +2 Subway].adf: the boot block reads 2048 bytes from disk offset 454144 to an address (found statically); recovered as a unit
 - Xenophobe (1989)(MicroStyle)[cr Subway][t +2 Subway]/Xenophobe (1989)(MicroStyle)[cr Subway][t +2 Subway].adf: the boot block reads 5632 bytes from disk offset 895488 to an address (found statically); recovered as a unit
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- prefix run f150 ignored: it logged 120977 PCs the canonical run never executed (not a prefix of it)
-- prefix run f300 ignored: it logged 120977 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address (play-lgpwide): 396 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Xenophobe (1989)(MicroStyle)[cr Subway][t +2 Subway]/Xenophobe (1989)(MicroStyle)[cr Subway][t +2 Subway].adf: 3 logged loads cover 8192 bytes of the image
 - 3 packed track region(s), 891904 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)

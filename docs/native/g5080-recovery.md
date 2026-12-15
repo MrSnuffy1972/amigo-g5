@@ -6,7 +6,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (902256 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (1803376 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 4 raw-word lines |
 | Functions named and described | pass, 9 of 9 named (0 author symbols), 9 of 9 described (3 by rule, 6 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 70 of 70 (100.00%) |
@@ -19,8 +19,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | asset | 388 |
 | code | 798 |
-| data | 501198 |
-| unused | 399872 |
+| data | 1393102 |
+| unused | 409088 |
 
 ## Code units
 
@@ -32,9 +32,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - Xenophobe (1989)(MicroStyle)[cr HZ]/Xenophobe (1989)(MicroStyle)(Disk 1 of 2)[cr HZ].adf: custom-format (non-DOS) disk, 977 non-empty blocks: matched against track-loaded segments
+- xenophobe (1989)(microstyle)[2247](disk 2 of 2)/Xenophobe (1989)(MicroStyle)[2247](Disk 2 of 2).adf: custom-format (non-DOS) disk, 1740 non-empty blocks: matched against track-loaded segments
 - runtime segment an address: 70 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Xenophobe (1989)(MicroStyle)[cr HZ]/Xenophobe (1989)(MicroStyle)(Disk 1 of 2)[cr HZ].adf: blocks 880-1748 (bytes 450560-895488) outside the filesystem hold data, not code (opcode density 0.026, entropy 5.99)
-- 1 packed track region(s), 55296 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
+- xenophobe (1989)(microstyle)[2247](disk 2 of 2)/Xenophobe (1989)(MicroStyle)[2247](Disk 2 of 2).adf: blocks 2-3 (bytes 1024-2048) outside the filesystem hold data, not code (opcode density 0.012, entropy 6.72)
+- 2 packed track region(s), 945152 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
 

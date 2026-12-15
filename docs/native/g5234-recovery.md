@@ -37,8 +37,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - extended reference run ignored: it does not re-execute 16 of the 70 PCs the canonical run logged (64724 PCs logged; the harness no longer reproduces the game), so its PCs and RAM are not used
 - reference run failed (Karl 4 Nov 2026): run ext slid through memory (an address: 4 64 KB pages each with >= 29491 distinct PCs executed, 64533 of its 64724 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
-- prefix run f150 ignored: it logged 17 PCs the canonical run never executed (not a prefix of it)
-- prefix run f300 ignored: it logged 17 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address: 73 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Batman - The Caped Crusader (1988)(Ocean)[cr VF - Beyonders][t +1 Band]/Batman - The Caped Crusader (1988)(Ocean)[cr VF - Beyonders][t +1 Band].adf:game: crunched executable decrunched by XFDMaster (TetraPack 2.1 (xfd), 146252 -> 264192 bytes), 108 of 108 windows confirmed in reference RAM: recovered as a hunk executable
 - Batman - The Caped Crusader (1988)(Ocean)[cr VF - Beyonders][t +1 Band]/Batman - The Caped Crusader (1988)(Ocean)[cr VF - Beyonders][t +1 Band].adf: blocks 22-615 (bytes 11264-315392) outside the filesystem hold data, not code (opcode density 0.006, entropy 5.38)

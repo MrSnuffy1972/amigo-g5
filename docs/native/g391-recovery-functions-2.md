@@ -5,6 +5,166 @@
 ### Railroad Tycoon (1990)(MicroProse)(Disk 1 of 2).adf:game
 (continued)
 
+- `convert_nibble_to_ascii_30`: This routine swaps the nibbles of a byte and converts a nibble into its corresponding ASCII character.
+- `count_string_bytes_4`: Iterates through a null-terminated string and returns the count of bytes present before the terminator.
+- `find_optimal_index_3`: Iterates through a table of 96 multi-byte entries to find an index that minimizes the result of a recursive calculation involving a parameter and a table value.
+- `clip_and_set_pointers`: Clamps coordinate values, updates a global pointer to a structure offset with a calculated address, and calls a routine with the clamped dimensions.
+- `copy_string_with_conditional_offset`: Copies a string to a destination or an offset-based destination depending on the value found in a table or a global variable.
+- `copy_string_with_limit_33`: Calculates the length of a source string and copies it to a destination buffer while ensuring a null terminator is written.
+- `format_numeric_string_5`: selects and copies a string or string fragment from a table into a global buffer based on the magnitude of a numeric value.
+- `update_global_state_3`: Copies a portion of a passed parameter to a global variable and updates a global value using a calculation involving a previously stored global value.
+- `copy_string_to_buffer_23`: copies bytes from a source pointer to a destination pointer until a null terminator is reached.
+- `copy_strings_to_global_twice`: Copies a string into a global buffer and then copies a global buffer back into itself, performing this operation twice with different source values.
+- `check_table_flags`: Iterates through a table and calls another routine if certain bits are set in a specific offset of the current entry.
+- `evaluate_attribute_comparison_results`: Iterates through a table of data to calculate and accumulate weighted sums or comparisons, then updates a global structure or counter based on whether certain thresholds or certain ratios (such as one value being twice another) are met or failed.
+- `update_clamped_attribute_bounds`: Clamps a set of rectangular or attribute-based boundaries and applies bitwise modifications to a memory offset.
+- `convert_nibble_to_ascii_14`: Swaps the nibbles of a byte and converts a nibble into its corresponding ASCII character.
+- `accumulate_weighted_attribute_sums`: Iterates through a list of objects to check bitmask permissions and accumulate certain short-integer values into a global table.
+- `resolve_string_table_offset_2`: calculates a pointer or length-based offset from a masked table index and recursively processes a string or data entry.
+- `copy_string_elements`: Iterates through a table to copy data from a source to a global location based on certain pointer conditions.
+- `copy_string_conditionally`: copies a string or a part of a table to a destination if certain conditions or non-zero pointers are met.
+- `reset_string_table_and_flags`: Resets string pointers and bitmask flags within a table of structures.
+- `copy_string_to_buffer_29`: copies a byte from a source or table into a destination buffer, potentially handling a secondary source string.
+- `copy_string_with_limit_duplicate`: Copies a null-terminated string from a source to a destination while enforcing a length limit.
+- `branch_on_global_equality`: Checks if a global variable equals a specific value and, if so, calls another routine with a modified parameter.
+- `replace_string_characters`: fills a string with a specific character and updates a global structure with a provided parameter.
+- `find_minimum_index_5`: Iterates through a table to find and return the index where a calculated value is at its minimum.
+- `copy_null_terminated_string_5`: Copies bytes from a source pointer to a destination pointer until a null terminator is encountered.
+- `populate_balance_sheet_strings`: Populates a global string table with financial report labels and calculates or formats numeric values for a balance sheet or accounting summary.
+- `set_global_string_value`: Clears a global variable and, if a certain condition is met, writes a word to a location relative to a global variable.
+- `update_clamped_bounds`: Updates rectangle or buffer boundaries by passing clamped coordinates to a routine, modifies a byte in a structure, and resets a global flag to zero.
+- `convert_nibble_to_ascii_29`: swaps nibbles within a byte and converts a nibble to an ASCII character.
+- `recurse_with_increment_3`: Recursively calls itself while incrementing a passed parameter and then calls itself without parameters.
+- `populate_global_string_table`: Iterates through a table to copy pointers or values to a global memory area, checking certain bit-masks and a counter limit, and recursively calls itself if a non-zero counter is maintained.
+- `pass_global_to_dispatch_12`: passes a global variable and two parameters to a dispatch routine.
+- `format_numeric_string_two_digits`: Converts a numeric value into a string or masked string or updates a global variable with a value or a string or a character, specifically handling logic for two-digit or otherwise sized numeric output.
+- `copy_string_to_target`: Determines the length of a source string and copies it to a destination buffer while preventing overflow via a decrementing counter.
+- `execute_conditional_recursive_call`: Recursively calls another routine with a modified parameter if a global variable matches a specific constant, then calls another routine with a set of arguments including a global variable and a constant.
+- `handle_numeric_range_and_copy_large_range`: Checks if a value is within certain bounds and calls routines to copy or modify strings in a global buffer based on the magnitude of a value, specifically targeting values up to ten thousand.
+- `negate_if_negative_10`: Checks if a signed integer is negative and negates it if so, returning the resulting absolute value.
+- `resolve_table_index_7`: calculates a pointer or an index into a table or offset-based structure using a weighted sum of input parameters and conditional logic, then retrieves a value from that location or a related table.
+- `extract_high_byte_5`: calls another routine and returns the upper eight bits of the returned value.
+- `update_hashed_index_cache`: Takes a value from a recursive call, masks certain bits, and stores a bit-shifted version of that value into a global variable offset.
+- `replace_string_characters_3`: Replaces characters in a string with a fixed character and assigns a value to a member of a global structure.
+- `copy_string_to_buffer_22`: Copies bytes from a source pointer to a destination pointer until a null terminator is encountered.
+- `update_financial_state_and_string`: Updates global financial variables and string buffers, handling cash, bonds, and treasury stock or share values.
+- `update_global_financial_state`: Updates a global variable or pointer or table and performs arithmetic on a global variable using a scaled or bit-shifted value.
+- `set_buffer_offset`: Writes a constant value to a global variable and then restores a different constant value to that same location.
+- `copy_string_to_buffer_39`: Writes a null-terminated string into a global buffer and updates or clears certain global variables.
+- `convert_nibble_to_ascii_19`: This routine swaps the nibbles of a byte and converts a nibble into its corresponding ASCII character.
+- `clamp_value_range_2`: Clamps a provided value within a specific range or sets it to a constant if it exceeds certain bounds.
+- `traverse_string_table_indices`: calculates a pointer or offset based on a masked index or a table entry and performs a recursive lookup or copy operation.
+- `copy_string_to_global_table_copy`: Iterates through a table and copies data from a source to a global destination if a certain condition is met.
+- `parse_station_string_index`: Checks a string or buffer for a specific bit pattern and calculates an offset or pointer or resets a global variable.
+- `find_minimum_index_6`: Iterates through a table to find and return the index where a routine's return value is minimized.
+- `add_to_table_element_2`: Subtracts a value from a global variable and adds a provided value to a specific table element.
+- `copy_string_with_limit_duplicate_2`: Copies a null-terminated string from a source to a destination while ensuring a null terminator and a maximum length limit.
+- `update_graphics_property_pointer_2`: calculates a new pointer offset into a global table based on a parameter, updates a pointer in a structure, and executes a sequence of four function pointers while modifying a byte and a flag in a structure.
+- `format_numeric_string_range_2`: Selects and copies a specific string or string fragment from a lookup table into a global buffer based on the digit-length or magnitude of a numeric value.
+- `update_value_with_scaled_offset_2`: Calculates a new value based on several table lookups and arithmetic operations, then stores it in a table, clamping it to zero if it exceeds a certain limit.
+- `format_string_with_attribute_updates_2`: This routine executes a single instruction and calls a routine that copies a string and a short value into a global buffer while performing recursive parameter increments and clamping a rectangle dimension.
+- `update_display_state_parameters_3`: Updates certain global variables with passed parameters and computes a value for a global variable using a formula before calling a library routine.
+- `find_minimum_value`: Compares two values and returns the smaller of the two or a modified value.
+- `copy_null_terminated_string_9`: copies bytes from a source pointer to a destination pointer until a null terminator is encountered.
+- `initialize_structure_members`: Writes a series of constant values and calculated offsets into a global buffer or structure.
+- `modify_string_path_buffer`: Appends a string or part of a string to a global buffer or an offset within a global buffer.
+- `save_and_restore_global_param`: saves a global variable to a local temporary, updates that global variable with a new parameter, calls another routine, and then restores the original value.
+- `clamp_rectangle_dimensions_8`: Modifies a rectangle's coordinates to ensure they stay within certain bounds and updates a pointer in a structure before calling a routine.
+- `recursively_traverse_state_tree`: Checks a global variable and recursively calls itself with or without modified pointer arguments depending on the state or a branch-based check.
+- `copy_string_with_limit_36`: Calculates the length of a source string and copies it to a destination buffer, ensuring a null terminator is present and preventing overflow via a counter.
+- `call_string_formatter`: This routine calls a routine that copies a string and a short value into a global buffer while performing recursive parameter increments and clamping a value.
+- `find_maximum_value_15`: Compares two or more values and returns or updates a variable with the largest value found.
+- `copy_null_terminated_string_17`: copies bytes from a source pointer to a destination pointer until a zero byte is encountered.
+- `update_game_state_and_event_log`: Updates a global state or event log by calculating a new value based on a weighted sum and storing a pointer or identifier in a table.
+- `calculate_weighted_hash_index`: Calculates a weighted sum or hash-based index by iterating through a table and applying conditional penalties or offsets based on value comparisons.
+- `determine_return_constant`: Compares values retrieved from certain calls and checks input parameters to return a specific constant or status code.
+- `save_restore_global_value_duplicate`: Stores a global variable into a local variable and restores it after calling another routine with a new parameter.
+- `calculate_table_difference_2`: Calculates the difference between two values retrieved from a table using an offset and passes the result to another routine.
+- `update_clipping_bounds_2`: Calculates and updates temporary screen-space boundary offsets for a pattern or sprite area based on a global state or mode.
+- `resolve_string_table_index`: calculates a pointer or offset based on a masked index and a table-driven length, then recursively processes a secondary lookup or skip-table entry.
+- `shift_arithmetic_result`: Calls another routine twice and returns the right-shifted result of a fixed-point arithmetic operation.
+- `execute_function_iterations_2`: decrements a value and executes a function pointer a corresponding number of times.
+- `clip_rect_and_set_pointers`: Adjusts a rectangle's dimensions to fit within certain bounds, updates a global pointer to a structure using an offset, and calls another routine with the new dimensions.
+- `traverse_linked_table_structure`: checks a value in a table and recursively calls itself to traverse a data structure where certain bits determine an offset or a secondary pointer.
+- `insert_hash_entry_9`: Calculates a key using a value from another routine and a pointer, then calls another routine to insert it into a hash table.
+- `update_global_list`: Updates a global list or hash table by calculating an offset, potentially incrementing a global counter, and storing a value or removing an entry based on conditional checks.
+- `clamp_string_bounds_range`: Uses a string-clamping routine to restrict a pointer or range within a specified boundary, passing a global pointer and a short value as arguments.
+- `process_event_stream_and_update_state`: Initializes event flags and iterates through a table of values to update internal state or dispatch secondary routines.
+- `copy_string_with_limit_duplicate_3`: Determines the length of a null-terminated string and copies its contents to a destination while monitoring a decrementing limit.
+- `duplicate_initialization_logic`: Repeats a sequence of library-based initializations and loop-driven data processing using specific global pointers and arithmetic checks.
+- `get_absolute_value`: Checks if a signed integer is negative and returns its positive equivalent if so.
+- `resolve_table_index_8`: Calculates a value from a table or an offset-based pointer based on a value returned by another routine and a calculated index.
+- `store_hashed_index_to_global`: Calculates a hash-based offset, shifts a portion of a value, and stores it into a global variable.
+- `call_string_formatter_2`: This routine invokes a routine that copies a string and a short value into a global buffer while performing recursive parameter increments and clamping a value.
+- `update_global_state_4`: Updates a global variable with a value from a parameter and calculates a new value for a global variable based on an existing global variable.
+- `calculate_weighted_average`: Calculates a value that is a weighted average or midpoint between two previously retrieved values, with logic to handle negative inputs or certain increments.
+- `accumulate_weighted_table_sum_3`: Iterates through a table to calculate a weighted sum where table entries act as both coefficients and indices for a secondary lookup, finally adding a masked product of input parameters.
+- `update_masked_indices`: Clears a hash table entry, checks sprite clipping, rebuilds an index, and masks a value to store a right-shifted version into a global variable via an offset.
+- `clear_hash_table_entry`: Checks a bitmask or a flag within a table-based structure and, if certain conditions are met, resets a table entry or a related pointer to a certain value.
+- `search_and_update_table`: Iterates through a table looking for a specific terminator, then updates an entry with a new value and a new pointer.
+- `process_string_input_2`: Compares an input parameter against global variables and, if they do not match, executes a loop that calls various routines to update state, copy strings, and check bounds or bitmasks.
+- `search_table_for_match_5`: Iterates through a table of orid-sized entries to find a match for a provided value, returning the loop index or a failure value if the limit is reached.
+- `update_state_machine_parameters_16`: updates a state-related memory block with new or reset values based on an input command and certain global flag conditions.
+- `copy_string_to_buffer_45`: Copies a provided string to a global buffer and updates a global variable with the value of the input parameter.
+- `check_sprite_clipping_bounds`: Checks if a sprite or pattern area falls within valid screen boundaries and applies conditional offsets or bitmasks.
+- `rebuild_index_and_map_collisions_6`: Iterates through a table to detect bitmask or value changes, assigning new or existing identifiers to entries and updating a global bitmask or clearing existing flags.
+- `insert_calculated_key`: Calculates a new key by combining parameters and a value from another routine, then passes this to another routine.
+- `update_hash_table_entries_2`: Updates or inserts entries into a hash table or global list, and may clear an entry or update a global counter and a list-based value.
+- `update_table_value`: Subtracts a value from a global variable and adds that same value to an element in a table.
+- `iterate_table_and_modify`: Iterates through a table of structures to check if certain bytes match a parameter, performing conditional updates to table entries or resetting certain table members to a certain value.
+- `copy_string_with_limit_38`: Calculates the length of a source string and copies it to a destination buffer while ensuring a null terminator is present and preventing a buffer overflow.
+- `resolve_table_lookup`: Performs a conditional lookup in a table or a calculated offset based on the return value of a previous routine and bitwise checks.
+- `get_high_byte_4`: Retrieves a value from another routine and returns only its high byte.
+- `update_masked_hash_index`: Masks a value and stores a right-shifted version of it into a global variable via an offset.
+- `search_coordinate_table`: Iterates through a table of certain-length entries to find a matching pair of short integers and modifies a byte and a short at the found location.
+- `copy_string_to_buffer_48`: Copies bytes from a source pointer to a destination pointer until a null terminator is encountered.
+- `validate_tunnel_path_bounds`: Iteratively checks if a path or tunnel segment stays within valid coordinate boundaries and certain tile type restrictions.
+- `update_coordinate_table_entries`: Iterates through a table of coordinate or pointer data, updating a destination buffer with an incrementing counter while checking for valid entries.
+- `search_and_update_coordinate_table_3`: Iterates through a table of coordinate or pointer data, updating a destination buffer with an incrementing counter while checking for valid non-zero pointers.
+- `search_and_update_coordinate_table_2`: Iterates through a table of coordinate offsets to find a valid entry, updating a global coordinate pair and a related status flag if a certain condition is met.
+- `search_and_update_coordinate_table`: Iterates through a table of coordinate offsets to find a matching or valid entry, updating a global coordinate pair and a related status flag if a condition is met.
+- `update_coordinate_on_site_selection`: Iterates through a table of coordinate offsets to find a valid entry, updating a global coordinate pair and a related status flag if a certain condition is met.
+- `update_buffer_from_string`: Copies a string from a memory location to a global buffer and updates a global variable by adding a calculated value.
+- `copy_string_to_buffer_46`: Copies a string from a specific memory address to a global buffer.
+- `update_upgrade_cost_flags`: Checks a bitmask in a table to determine if an upgrade or construction action is possible, then updates the bitmask or a global value if certain conditions are met.
+- `iterate_and_update_flags`: Iterates through a loop checking a bitmask in a table and conditionally updates a global pointer or modifies a bitmask in a table.
+- `update_buffer_from_offset`: Sets a global pointer to an offset, copies a fixed number of bytes from that offset to a destination, and calls two function pointers.
+- `set_global_offset_and_call`: Stores a value into a global variable offset and then calls another routine before restoring a different value to that same offset.
+- `update_state_machine_parameters_14`: updates a state-related memory block by setting or resetting specific values or pointers based on an input command and certain bitwise checks on a global variable.
+- `copy_string_to_buffer_41`: Updates certain global flags or clears certain global variables while copying a string to a global buffer.
+- `save_restore_global`: This routine saves a global variable to a local variable, updates the global variable with a new parameter, calls another routine, and restores the original value.
+- `convert_nibble_to_ascii_27`: Swaps the nibbles of a byte and converts a nibble into its corresponding ASCII character.
+- `evaluate_sprite_clipping_bounds`: Checks if a given coordinate or pattern area falls within valid screen boundaries and calculates conditional offsets.
+- `find_minimum_index_recursive`: Recursively searches a table to find an index that minimizes a calculated value.
+- `update_layer_masks_2`: Iterates through a sequence of bit-manipulated indices to apply a bitmask, updating five separate memory buffers by masking or setting specific bits based on a source bit-pattern.
+- `insert_hash_entry_5_2`: Calculates a new key and value using input parameters and a previously returned value, then passes them to another routine.
+- `update_hash_table_2`: This routine updates or inserts or deletes entries in a hash table or a global list based on certain conditions.
+- `branch_on_global_state_6`: Checks a global or pointer-based variable and either updates a global or calls another routine with a modified or calculated pointer.
+- `update_table_and_decrement_global`: Subtracts a value from a global variable and adds that same value to an element in a table, using an index or offset provided in the parameter.
+- `clamp_and_return_param_5`: Calls a routine to clamp a range or pointer and returns a casted parameter.
+- `copy_string_with_limit_31`: Calculates the length of a source string and copies it to a destination buffer while ensuring a null terminator is present and a maximum length is not exceeded.
+- `validate_resource_attributes_3`: Checks a bitmask or flagset in a table-referenced value and executes a sequence of conditional calls or branches based on specific bit patterns.
+- `modify_global_pointer_3`: Sets a global pointer to a provided value, calls another routine, and then toggles a bit in that global pointer before calling another routine.
+- `format_numeric_string_length`: Checks if a value falls within specific ranges and calls a routine to copy or modify string buffers based on the number of digits.
+- `initialize_complex_loop`: Performs a series of library-based initializations and executes nested loops that write or process data based on certain range or value checks.
+- `resolve_table_index_5`: Calculates a memory offset using input parameters and a global base, then retrieves a value from a table or offset based on certain conditions.
+- `extract_high_byte_from_routine`: calls another routine and returns the upper eight bits of its return value.
+- `store_hashed_index_6`: Calculates a bit-shifted value from a routine result and stores it in a global variable, then returns a value from a table.
+- `execute_conditional_loops_9`: Executes conditional loops that call another routine depending on a global variable or return status.
+- `update_table_pointer_2`: Calculates an address within a global table using a provided index and an offset, then stores this address into a global variable.
+- `copy_null_terminated_string_16`: copies bytes from a source pointer to a destination pointer until a null terminator is encountered.
+- `calculate_weighted_sum`: Calculates a weighted sum by iterating through a table and adding products of table values to a running total.
+- `iterate_and_branch`: Iterates through a sequence or range, performing conditional checks and calling another routine with modified parameters.
+- `apply_clamped_graphics`: Sets certain dimensions based on a comparison and then calls a routine with calculated coordinates or offsets using a loop.
+- `traverse_linked_list_7`: recursively traverses a linked list of nodes, calling a routine on each element if the next pointer is not a certain termination value.
+- `update_table_elements_3`: Updates certain bytes in a table and a secondary table based on an offset, and clears a value in another table.
+- `process_car_type`: Checks a global variable against several literal string constants and performs string copies or value clamping while returning a modified integer value.
+- `iterate_table_and_modify_globals`: Iterates through a table of structures, performing a loop based on a value in a structure, and modifies a global or decrements a global or clears a certain memory range.
+- `remove_table_element`: Decrements a counter, updates a table, and shifts elements from a secondary table to fill a gap created by a removed item.
+- `update_max_value`: calculates an offset into a table, writes a constant to a global address, and then iterates through a secondary table to find and store the maximum value found in a sequence of bytes.
+- `clear_table_entries_2`: Iterates through a table to zero out certain memory locations and clears a byte in another table if a match is found.
+- `rebuild_index_and_map_collisions_3`: Iterates through a table to detect bitmask or value changes, assigning new or existing identifiers to entries and updating a global bitmask.
+- `clip_rectangle_dimensions_2`: Clamps certain dimension values, updates a global pointer to a table entry, and calls another routine with a calculated width and height.
 - `update_table_element`: Subtracts a value from a global variable and adds a value to a specific element in a table.
 - `calculate_clipping_rect`: Computes the intersection between a source or destination rectangle and a global viewport, updating global clipping boundaries and source/destination offsets.
 - `clamp_and_return_param_2`: Executes a routine to clamp a value within a range and returns a casted parameter.
@@ -306,6 +466,24 @@
 
 - `update_global_state`: Modifies a global variable through a series of assignments and conditional updates, while executing several other routines and performing conditional bitwise operations on a global variable.
 - `update_game_state_mode`: updates a global state variable or a pointer-based value based on a switch-case input, or modifies a secondary state variable and triggers a recursive call to itself.
+- `frag_move_clr_jsr_bra`: Short code fragment that copies 1 to a fixed memory address, then clears a fixed memory address, then calls modify_instruction_byte, then jumps to another point in the code.
+- `frag_moveq_move_jsr_bra`: Short code fragment that loads 1 into d0, then copies d0 to a fixed memory address, then calls modify_instruction_byte, then jumps to another point in the code.
+- `frag_btst_beq_clr_moveq_move_jsr_bra`: Short code fragment that tests bit 3 of a fixed memory address, then branches if the last result was zero, then clears a fixed memory address, then loads 2 into d0, then copies d0 to a fixed memory address, then calls modify_instruction_byte, then jumps to another point in the code.
+- `frag_moveq_move_jsr_bra_2`: Short code fragment that loads 3 into d0, then copies d0 to a fixed memory address, then calls modify_instruction_byte, then jumps to another point in the code.
+- `frag_btst_beq_clr_moveq_move_jsr_bra_2`: Short code fragment that tests bit 3 of a fixed memory address, then branches if the last result was zero, then clears a fixed memory address, then loads 4 into d0, then copies d0 to a fixed memory address, then calls modify_instruction_byte, then jumps to another point in the code.
+- `frag_moveq_move_jsr_bra_3`: Short code fragment that loads 5 into d0, then copies d0 to a fixed memory address, then calls modify_instruction_byte, then jumps to another point in the code.
+- `frag_btst_beq_clr_moveq_move_jsr_bra_3`: Short code fragment that tests bit 3 of a fixed memory address, then branches if the last result was zero, then clears a fixed memory address, then loads 6 into d0, then copies d0 to a fixed memory address, then calls modify_instruction_byte, then jumps to another point in the code.
+- `frag_move_jsr_bra`: Short code fragment that copies d0 to a fixed memory address, then calls jump_vector_entry_9, then jumps to another point in the code.
+- `frag_move_jsr_bra_2`: Short code fragment that copies d0 to a fixed memory address, then calls jump_vector_entry_9, then jumps to another point in the code.
+- `frag_move_jsr_bra_3`: Short code fragment that copies d0 to a fixed memory address, then calls jump_vector_entry_9, then jumps to another point in the code.
+- `frag_move_jsr_bra_4`: Short code fragment that copies d0 to a fixed memory address, then calls jump_vector_entry_9, then jumps to another point in the code.
+- `frag_move_jsr_bra_5`: Short code fragment that copies d0 to a fixed memory address, then calls jump_vector_entry_9, then jumps to another point in the code.
+- `frag_move_jsr_bra_6`: Short code fragment that copies d0 to a fixed memory address, then calls jump_vector_entry_9, then jumps to another point in the code.
+- `frag_move_jsr_bra_7`: Short code fragment that copies d0 to a fixed memory address, then calls jump_vector_entry_9, then jumps to another point in the code.
+- `frag_btst_beq_moveq_move_jsr_bra`: Short code fragment that tests bit 4 of a fixed memory address, then branches if the last result was zero, then loads 26 into d0, then copies d0 to a fixed memory address, then calls jump_vector_entry_9, then jumps to another point in the code.
+- `frag_btst_beq_moveq_move_jsr_bra_2`: Short code fragment that tests bit 4 of a fixed memory address, then branches if the last result was zero, then loads 17 into d0, then copies d0 to a fixed memory address, then calls jump_vector_entry_9, then jumps to another point in the code.
+- `frag_btst_beq_moveq_move_jsr_bra_3`: Short code fragment that tests bit 4 of a fixed memory address, then branches if the last result was zero, then loads 7 into d0, then copies d0 to a fixed memory address, then calls jump_vector_entry_9, then jumps to another point in the code.
+- `frag_btst_beq_moveq_move_jsr_bra_rts`: Short code fragment that tests bit 4 of a fixed memory address, then branches if the last result was zero, then loads 1 into d0, then copies d0 to a fixed memory address, then calls jump_vector_entry_9, then jumps to another point in the code, then copies the top of the stack to d7, then returns.
 - `toggle_global_bit`: Updates a global variable with a parameter and then flips a bit in that same global variable.
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
 - `traverse_linked_list`: Traverses a linked list while performing conditional assignments to a global variable and executing several function calls.

@@ -2,9 +2,150 @@
 
 ## Functions (part 2 of 2)
 
-### unit:u4#packproof-None#unpacked
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 (continued)
 
+- `frag_tst_beq_move_sf_rts_3`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then copies 2 to a fixed memory address (2 times in a row), then clears a fixed memory address, then returns.
+- `frag_tst_beq_move_sf_rts_4`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then copies 3 to a fixed memory address (2 times in a row), then clears a fixed memory address, then returns.
+- `frag_tst_beq_move_sf_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then copies 4 to a fixed memory address, then clears a fixed memory address, then returns.
+- `clear_structures_copy_table`: Clears several fields in structures pointed to by a5 and a6 (including setting offset 52 of a6 to 255, zeroing bytes at offsets 6104 and 6106 of a5, and copying a word from offset 6 of a6 to offset 6284 of a5), then copies 576 longwords from the table at offset 11448 in a5 to the table at offset a fixed address in a4.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `initialize_and_copy_block_data`: Calls an initialization routine, then writes 65280 to offset 52 of the structure in a6 and clears four bytes at offsets 6096, 6104, 6098, and 6106 of the base in a5.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_nop_jsr_rts`: Short code fragment that pauses for one no-operation step, then calls another routine, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `initialize_graphics_objects`: Sets up multiple graphics objects by calling rendering routines with specific parameters and stores pointers to two structures in global variables.
+- `load_data_and_set_display_mode`: Computes a pointer by adding a constant offset to the base in a4, then calls another routine with a source data address and that computed pointer.
+- `frag_move_jsr_rts`: Short code fragment that copies 65535 to the memory at an offset from a5 (4 times in a row), then copies 0 to the memory at an offset from a5 (4 times in a row), then calls another routine, then returns.
+- `allocate_buffer_and_set_display_mode`: Checks a global flag; if nonzero, calls another routine, then allocates a buffer of 8000 bytes with word size 2 via a memory allocation call using a pointer derived from the base in a4 plus offset 232.
+- `initialize_level_with_coppper_lists`: Saves all registers, loads a base from a global variable, calls another routine, then runs a loop decrementing d0 from 50.
+- `initialize_scene_with_copper_lists`: Checks a global flag; if nonzero, calls two other routines, then runs a loop decrementing d0 from 50.
+- `initialize_small_scene_with_copper_list`: Checks a global flag; if nonzero, calls two other routines, then runs a loop decrementing d0 from 50.
+- `setup_audio_and_display_pointers`: Stores a0 into two global pointer variables, checks a global flag, and if nonzero calls other routines.
+- `frag_tst_bne_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then returns.
+- `frag_movem_tst_bpl_move_bra_2`: Short code fragment that saves registers on the stack, then tests d1, then branches if the last result was not negative, then copies 63 to d1, then jumps to another point in the code.
+- `store_disk_parameter_bytes`: Adds 91 to d1 and stores the result into two global byte variables.
+- `frag_tst_nop_moveq_rts`: Short code fragment that tests a fixed memory address, then pauses for one no-operation step (2 times in a row), then loads 0 into d0, then returns.
+- `frag_movem_tst_bpl_move_bra`: Short code fragment that saves registers on the stack, then tests d1, then branches if the last result was not negative, then copies 63 to d1, then jumps to another point in the code.
+- `manage_character_counters`: Updates character counters in multiple memory locations, performs arithmetic operations on a value, and conditionally calls another routine based on a test result.
+- `empty_stub_40`: Empty routine: returns to the caller immediately without doing anything.
+- `process_input_data`: Processes input data by performing bitwise operations, updates a memory location with a constant, and conditionally calls other routines based on test results.
+- `jump_vector_entry_8`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `copy_and_process_string`: Performs string copying operations through library calls, checks for zero or specific global conditions, and calls another routine with a stack adjustment before returning a value.
+- `copy_string_with_null_termination`: Copies characters from one memory location to another until encountering a null byte, then calls a library function before returning.
+- `validate_and_copy_string`: Validates a global condition, performs string copying operations through library calls, checks for zero or specific global conditions, and calls another routine with a stack adjustment before returning a value.
+- `copy_string_to_global_4`: Copies bytes from a source buffer through a pointer to a global variable until a null terminator is encountered, then calls a routine.
+- `frag_movem_tst_beq_bne_jsr_movea_moveq`: Short code fragment that saves registers on the stack, then tests d0, then branches if the last result was zero, then tests a fixed memory address, then branches if the last result was not zero, then calls another routine, then copies a fixed memory address to a7, then loads 255 into d0, then returns.
+- `frag_tst_beq_move_jsr_bra`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was zero, then copies d1 to the stack, then copies 3840 to d1, then calls another routine, then copies the top of the stack to d1, then jumps to another point in the code.
+- `select_memory_table_entry`: Uses a lookup table to select different memory addresses based on input values and calls two routines with the selected address.
+- `retry_call_until_success`: Saves d0 on the stack, stores a0 and a1 into two global variables, then reloads them.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `return_no_operation`: The routine consists of a single instruction that immediately returns to its caller, performing no computation, no hardware register access, and no library calls.
+- `nop_padding_3`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_4`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_5`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `perform_no_operation_2`: This routine is empty and performs no actions.
+- `nop_instruction_3`: This routine performs no operations and returns immediately.
+- `nop_padding_6`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_7`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_8`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_9`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `return_immediately_6`: This routine performs no operations and returns immediately to the caller.
+- `return_immediately_8`: This is an empty routine that returns without executing any code.
+- `nop_padding_10`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_11`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_12`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_13`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_14`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_15`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `return_immediately_9`: The routine does nothing and returns to the calling code.
+- `return_immediately_10`: This routine is empty and provides no functional logic.
+- `nop_padding_16`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_17`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `return_immediately_7`: This routine is empty and returns to its caller without performing any operations.
+- `execute_empty_routine`: This routine performs no operations and returns immediately to its caller.
+- `nop_padding_18`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_19`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_20`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_21`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_22`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_23`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_24`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_25`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_26`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_27`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+
+### unit:u4#packproof-None#unpacked
+
+- `initialize_and_process_2`: Initializes global data structures, sets up signal handling, processes incoming messages, and handles file operations based on message content.
+- `cleanup_and_exit`: Checks for a global pointer and calls a routine if it's not zero, then closes a library, exits an interrupt if needed, forbids interrupts, and replies to a message before returning.
+- `frag_lea_moveq_jsr_move_beq_rts`: Short code fragment that loads the address of a location in the code into a1, then loads 0 into d0, then calls another routine, then copies d0 to the memory at an offset from a4, then branches if the last result was zero, then returns.
+- `empty_stub_30`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_31`: Empty routine: returns to the caller immediately without doing anything.
+- `validate_and_read_file`: Validates a file table entry, reads data from a file handle, and updates an error flag in a global variable based on the read operation's success or failure.
+- `process_string_buffer_2`: Processes a null-terminated string by copying characters to a managed buffer, handling overflow conditions and updating buffer pointers.
+- `handle_format_sequence`: Handles format sequence processing by reading bytes from input, checking for specific conditions, and performing conditional jumps based on comparison results with a lookup table.
+- `frag_ori_bra`: Short code fragment that merges 24576 into the memory just below a4 (moving a4 down), then merges 120 into the memory at a0, then jumps to another point in the code.
+- `frag_ori_movea_move_bra`: Short code fragment that merges 24576 into an indexed entry from a0, then merges 24576 into an indexed entry from a3, then copies the memory at an offset from a5 to a0, then copies the memory at a0 (advancing a0) to a2, then copies a0 to the memory at an offset from a5, then jumps to another point in the code.
+- `decode_hex_string`: Extracts hexadecimal digits from a source buffer and writes them to a destination buffer in reverse order, processing 8 digits total.
+- `frag_clr_bra`: Short code fragment that clears the memory at an offset from a5, then jumps to another point in the code.
+- `process_string_buffer_3`: Processes a null-terminated string by copying characters to a managed buffer, handling overflow conditions and updating buffer pointers.
+- `parse_formatted_string_2`: Initializes multiple memory locations with default values, processes input characters through a lookup table, and handles special format specifiers like digits, dots, and asterisks.
+- `frag_ori_bra_2`: Short code fragment that merges 0 into the memory just below a3 (moving a3 down), then merges 32 into the memory just below a0 (moving a0 down), then jumps to another point in the code.
+- `frag_ori_moveq_bra`: Short code fragment that merges 0 into the memory at an offset from a3, then merges 0 into the memory at an offset from a5, then loads 1 into d7, then jumps to another point in the code.
+- `frag_moveq_bra`: Short code fragment that loads 1 into d6, then jumps to another point in the code.
+- `frag_moveq_bra_2`: Short code fragment that loads 1 into d5, then jumps to another point in the code.
+- `parse_numeric_string`: Parses characters from a string, handles different format specifiers like digits, dots, and asterisks, updates pointers and memory locations based on parsed values, and performs jumps to different code paths depending on character matches.
+- `frag_ori_andi_bset_bra`: Short code fragment that merges 24576 into the memory just below a3 (moving a3 down), then masks the memory at an offset from a2 with 115, then sets bit d0 of the memory at an offset from a0, then jumps to another point in the code.
+- `copy_and_fill_buffer`: Copies data from one memory location to another while advancing both pointers, then fills the remaining space with a specific byte value.
+- `frag_move_subq_bcc_moveq_movea_bra`: Short code fragment that copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then subtracts 1 from d0, then branches if the carry flag is clear, then loads 0 into d0, then copies the memory at an offset from a5 to d0, then copies the memory at an offset from a5 to d1, then copies the memory at an offset from a5 to a0, then jumps to another point in the code.
+- `write_byte_loop`: Writes bytes from a register to memory locations pointed to by an address register, decrementing a counter until it reaches zero.
+- `frag_tst_beq_movea_lea_move_bra`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was zero, then copies the memory at a2 to a0, then loads the address of the memory at an offset from a0 into a1, then copies a1 to the memory at a2, then copies the memory at a0 to d0, then jumps to another point in the code.
+- `frag_movea_lea_move_bra`: Short code fragment that copies the memory at a2 to a0, then loads the address of the memory at an offset from a0 into a1, then copies a1 to the memory at a2, then copies the memory at a0 to d0, then copies d0 to the memory at an offset from a5, then jumps to another point in the code.
+- `advance_buffer_pointer`: Takes a pointer from a global structure, advances it by four bytes, stores the new value back, and copies data from one memory location to another while advancing both pointers.
+- `update_buffer_pointer`: Advances a pointer in a global structure and stores a value from a memory location, then conditionally updates another pointer and calls a formatting routine.
+- `process_format_data`: Takes a pointer from a global structure, advances it by four bytes, stores the new value back, and copies data from one memory location to another while advancing both pointers.
+- `process_format_buffer`: Processes a format buffer by copying data from one memory location to another while advancing both pointers, then fills the remaining space with a specific byte value.
+- `process_string_buffer`: Processes a string buffer by advancing pointers and calculating string length, then performs bounds checking against a global counter and updates internal state variables accordingly.
+- `initialize_and_copy`: Initializes a memory location with a value, advances a pointer, copies data from one address to another, and stores a byte from a register into a global variable before branching to another routine.
+- `frag_move_cmp_bge_moveq_bra`: Short code fragment that copies the memory at an offset from a5 to d0, then copies the memory at an offset from a5 to d1, then compares d1 with d0, then branches if the comparison was greater or equal, then loads 0 into d2, then copies d2 to the memory at an offset from a5, then jumps to another point in the code.
+- `update_counters_and_process`: Decrements two counters stored at offsets from a5, processes bytes from a buffer when the second counter is positive, and calls another routine with each byte value.
+- `frag_subq_blt_moveq_move_movea_jsr_addq`: Short code fragment that subtracts 1 from the memory at an offset from a5, then branches if the comparison was less, then loads 0 into d0, then copies the memory at an offset from a5 to d0, then copies d0 to the stack, then copies the memory at an offset from a5 to a0, then calls the routine whose address is in a0, then adds 4 to a7, then jumps to another point in the code.
+- `decrement_and_fetch_2`: Decrements a counter stored at an offset from the stack frame, branches if the result is negative, fetches a byte from memory, and calls another routine with that byte as parameter.
+- `decrement_and_fetch`: Decrements a counter stored at an offset from the stack frame, branches if the result is negative, fetches a byte from memory, and calls a function pointer with that byte as parameter.
+- `function_epilogue_9`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `parse_formatted_string`: Iterates through a string, calling a routine or skipping characters when a percent sign or a double percent sign is encountered, and passes characters to a routine.
+- `parse_command_line_2`: Parses command line arguments from a string, storing up to 32 argument pointers in a table, then opens a file using the first argument as the filename.
+- `frag_jmp`: Short code fragment that jumps to another point in the code.
+- `validate_and_set_flags`: Validates a condition based on memory values and flags, performs conditional operations including function calls, updates global variables, and returns a status code indicating success or failure.
+- `append_byte_to_buffer`: Appends a byte value to a managed buffer structure, updating the buffer's pointer and capacity tracking while handling overflow conditions and recursive operations.
+- `parse_data_stream_structure`: Iterates through a data buffer by advancing pointers and evaluating type tags to manage state flags.
+- `frag_movea_jsr_pea_ori_moveq`: Short code fragment that copies the memory at an offset from a4 to a7, then calls another routine, then pushes the address of a fixed memory address onto the stack, then calls another routine, then merges 0 into d0 (2 times in a row), then loads 97 into d0.
+- `open_and_execute_file`: Opens a file using the DOS library, executes a command with the file as output, closes the file if it was opened, and handles error conditions by setting global variables with error codes.
+- `convert_to_lowercase`: Converts uppercase characters in a string to lowercase by checking a lookup table and subtracting 32 from the character value when a match is found, then returns the modified string pointer.
+- `frag_moveq_move_addq_bra`: Short code fragment that loads 0 into d1, then copies d0 to d1, then copies d1 to the memory at a2, then adds 1 to a2, then jumps to another point in the code.
+- `function_epilogue_10`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `append_bounded_string`: Appends up to a limit of characters from a source string to the end of a destination string, writes a terminating zero, and returns the destination.
+- `convert_long_to_decimal_string`: Repeatedly divides the long value by ten, stores each remainder plus character zero on the stack, then copies the digits in reverse into the destination buffer and null-terminates it.
+- `format_number_as_octal`: Converts an unsigned value to octal digits by repeatedly taking its low three bits, stores the digits in a temporary stack buffer, then copies them in reverse order into the buffer given in the first argument, terminates the string with a zero byte, and returns the digit count.
+- `format_uint_as_hex_string`: Converts the unsigned long in the second argument to lowercase hexadecimal digits using a lookup table, writes them reversed into the caller's buffer, null-terminates it and returns the character count.
+- `format_signed_int_as_decimal_string`: Converts the signed long in the second argument to decimal digits on the stack, prepends a minus sign for negatives, copies the digits into the caller's buffer, null-terminates it and returns the length.
+- `parse_decimal_string_to_long`: Scans the string argument for an optional sign and decimal digits, accumulates the value in d1, stores the long through the second pointer and returns the number of characters consumed.
+- `insert_into_sorted_list`: Inserts a memory block into a sorted linked list, manages block sizes and global counters, handles boundary conditions and overlaps, and updates pointers to maintain list integrity.
+- `frag_movem_movea_move_jsr_addq_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to d7, then copies d7 to the stack, then copies a3 to the stack, then calls another routine, then adds 8 to a7, then restores saved registers from the stack, then returns.
+- `validate_file_data`: Validates file data using a lookup table and reads file contents, returning an error code if validation fails or if a global variable indicates an error condition.
+- `increment_and_store_byte`: Increments a global counter, decrements another counter, branches if the second counter goes below zero, stores a byte value in memory, and calls another routine with that byte as parameter.
+- `frag_move_moveq_pea_jsr_addq_rts`: Short code fragment that copies d7 to d0, then loads 0 into d1, then copies d0 to d1, then pushes the address of the memory at an offset from a4 onto the stack, then copies d1 to the stack, then calls another routine, then adds 8 to a7, then copies d0 to d1, then copies the top of the stack to d7, then returns.
+- `clear_and_call`: Clears a 32-bit value at offset 4276 of a structure pointed to by a4, then calls a routine with parameters from the stack and a pointer to a5 offset 12, and returns the 32-bit value at that same offset.
+- `initialize_file_handle`: Initializes a file handle entry in a table, updates related global variables based on access mode and locking status, and returns the index of the initialized entry or -1 on failure.
 - `process_memory_chain`: Processes a linked list of memory blocks, updating pointers and calling helper routines to manage the chain.
 - `validate_file_seek`: Validates a file seek operation by checking table entry existence and updating a global error flag, then returns the result of the seek operation or -1 on failure.
 - `allocate_memory_block_2`: Allocates a new memory block using exec library, initializes its fields with parameters from the stack, links it into a global list, and returns a pointer to the allocated block.

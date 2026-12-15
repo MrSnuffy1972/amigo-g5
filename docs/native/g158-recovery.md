@@ -8,33 +8,33 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901142 top-level bytes in 58 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 15 of 15 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 129 of 129 named (0 author symbols), 129 of 129 described (30 by rule, 0 by the local model) |
+| Functions named and described | pass, 154 of 154 named (0 author symbols), 154 of 154 described (40 by rule, 15 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 257 of 257 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 198296 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5315 of 5317 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5847 of 5849 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 348638 |
-| code | 20540 |
-| data | 274794 |
-| padding | 17042 |
+| code | 22276 |
+| data | 273054 |
+| padding | 17046 |
 | unused | 240128 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| run | 2 | 458 | 12 |
+| run | 2 | 733 | 24 |
 | IffLoaderV2.0 | 3 | 218 | 5 |
 | execute | 2 | 117 | 2 |
 | Music | 2 | 498 | 18 |
 | cd | 2 | 282 | 5 |
 | Wait | 2 | 117 | 2 |
 | Amazed.adf:nomem | 2 | 33 | 1 |
-| Amazed.adf:copy | 2 | 319 | 24 |
+| Amazed.adf:copy | 2 | 576 | 37 |
 | Amazed.adf:cd | 2 | 282 | 5 |
 | Amazed.adf:LOADER | 2 | 465 | 43 |
 | Amazed.adf:bootblock | 1 | 218 | 10 |
@@ -78,6 +78,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_entry_slots_and_dispatch`: Stores a longword from the structure in a1 at offset 108 into a table in a0, clears several indexed slots of that table, initializes a block of fields in the structure from other fields of the same structure, and then calls another routine.
 - `reset_entry_fields_and_dispatch`: Writes a longword from offset 28 of the structure in a1 into an indexed slot of the table in a0 and clears several indexed slots of that table, then initializes a block of fields in the structure in a1 at offsets 124 through 136 from its own values and the value at offset 28, and conditionally decrements a counter in the table.
 - `updates_linked_entry_fields`: Stores the value in register d1 at offset 128 of the buffer in a1 and copies the longword at offset 0 of the structure in a1 into offset 132.
+- `initialize_graph_node`: Allocates two sub-nodes via a dispatcher routine and stores their pointers at offsets 12 and 16 of the node structure in a1.
+- `allocate_and_link_node`: Calls a dispatcher through a5 with operation codes 48, 52, 18, -1, and others to allocate nodes and look up entries in tables indexed by the structure at a1.
+- `frag_move_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then jumps to the address in a6.
+- `frag_tst_bne_lea_move_lsr_bra`: Short code fragment that tests d3, then branches if the last result was not zero, then loads the address of the memory at an offset from a4 into a3, then copies a3 to d1, then shifts d1 right by 2, then jumps to another point in the code.
+- `load_parent_pointer`: Loads the value at offset 8 of the structure in a1, shifts it left by 2, reads the longword at that indexed offset from the table in a0, and stores it into offset 12 of the structure.
+- `frag_move_lsl_tst_bne_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then copies 1000 to d1, then jumps to another point in the code.
+- `frag_move_lsl_tst_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `copy_fragment_data_between_buffers`: Copies fields from a source descriptor in a1 into indexed slots of a destination buffer in a0, including calling a function via a5 with operation code 36 and storing the result at offset 24 of the source.
+- `copy_bytes_between_buffers`: Reads a byte count from offset 0 of the buffer indexed by offset 16 of the structure in a1, stores it at offset 28, then loops copying bytes one at a time from the source region (indexed by offset 16) to the destination region (indexed by offset 4 of the parent table entry).
+- `indirect_jump_stub_3`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
+- `frag_clr_moveq_add_lsr_move_bra`: Short code fragment that clears the memory at an offset from a1, then loads 4 into d2, then adds a1 to d2, then shifts d2 right by 2, then copies d2 to the memory at an offset from a1, then jumps to another point in the code.
+- `pop_linked_list_node`: Calls a dispatcher to allocate a new node (operation code 24), stores the result at offset 12 of the structure in a1, then if nonzero clears that slot in the array from a0, calls again with operation code 28 to retrieve a pointer, links it into arrays at offsets 4 and 0 of the indexed tables, updates offsets 8 and 0 of the structure, and loops back while offset 0 is nonzero.
 
 ### IffLoaderV2.0
 
@@ -156,6 +168,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_to_scan_loop`: Stores d1 into the longword at offset 8 of the structure in a1, tests d1, and branches to a later point in the code when it is nonzero.
 - `branch_to_scan_routine`: Performs an unconditional branch to a later point in another routine that scans zero-terminated bytes.
 - `scan_zero_terminated_bytes`: Repeatedly reads a longword from a1 as an index into the buffer in a0 scaled by a global multiplier, advancing until it reads a zero byte, then writes the byte at offset 7 of the node into that position and jumps indirectly through a table entry.
+- `allocate_single_entry`: Calls a dispatcher with operation code 16 to allocate one item, storing the result at offset 4 of the structure in a1.
+- `frag_move_lsl_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at an offset from a2 to an indexed entry from a0, then copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at a1 to an indexed entry from a0, then copies the memory at an offset from a1 to the memory at an offset from a2, then jumps to the address in a6.
+- `store_and_check_slot`: Calls a dispatcher with operation code 20, then stores the returned value into the array from a0 at the index given by offset 4 of the structure in a1.
+- `allocate_bitmap_descriptor_planes`: Allocates three bitplane memory regions through a dispatch table using operation codes 24, 28, and 32, storing the resulting pointers at offsets 12, 16, and 20 of the descriptor in a1.
+- `allocate_bitmap_planes_via_dispatch_3`: Allocates multiple bitplane memory regions through a dispatch table using operation code 472, passing plane descriptors from offsets in the structure pointed to by a1 and destination pointers derived from offsets 244, 204, and 292 of the base structure in a2.
+- `allocate_bitmap_planes_via_dispatch_2`: Calls through a5 three times with operation code 472 to allocate bitplane memory: first for a plane at offset 248 of the base structure, then for a plane at offset 240, and conditionally for a third plane derived from offset 776 shifted right by 2.
+- `allocate_bitmap_planes_via_dispatch`: Calls through a5 three times with operation code 472 to allocate bitplane memory: first for a plane at offset 248 of the base structure, then for a second plane at offset 160 sized by doubling the value at offset 32 of the descriptor and multiplying by 400, storing the result at offset 28.
+- `frag_moveq_move_movea_jsr_tst_beq_bra`: Short code fragment that loads 1 into d1, then copies 472 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then tests d1, then branches if the last result was zero, then loads 255 into d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `allocate_descriptor_bitmap_entries`: Doubles the value at offset 32 of the descriptor in a1, then calls dispatch via a5 with operation code 472 using that doubled value and the old offset-28 value as arguments, storing the result back to offset 28.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `dispatch_fragment_operations_by_type`: Calls a function via a5 with operation code 472 multiple times, passing values from offsets 12, 24, 8, 16, and 20 of the descriptor in a1 along with different base addresses loaded from offsets 204, 244, 248, 252, and 256 of the structure in a2.
+- `frag_lea_move_lsr_movea_jsr_bra`: Short code fragment that loads the address of the memory at an offset from a4 into a3, then copies a3 to d1, then shifts d1 right by 2, then copies d1 to d2, then copies the memory at an offset from a1 to d1, then copies 472 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to another point in the code.
+- `update_access_flags`: Tests the longword at offset 440 of the structure in a1; if nonzero it calls a dispatcher with operation code 472 to process an address from offset 832 of a4.
 
 ### Amazed.adf:cd
 

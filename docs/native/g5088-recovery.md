@@ -44,8 +44,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - reference run failed (Karl 4 Nov 2026): run ext slid through memory (an address: 8 64 KB pages each with >= 29491 distinct PCs executed, 121294 of its 121294 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - xenophobe (1989)(microstyle)(disk 1 of 2)[cr defjam - ccs]/Xenophobe (1989)(MicroStyle)(Disk 1 of 2)[cr Defjam - CCS].adf: the boot block reads 16384 bytes from disk offset 1024 to an address (found statically); recovered as a unit
 - xenophobe (1989)(microstyle)(disk 1 of 2)[cr defjam - ccs]/Xenophobe (1989)(MicroStyle)(Disk 1 of 2)[cr Defjam - CCS].adf: the boot block reads 4096 bytes from disk offset 17408 to an address (found statically); recovered as a unit
-- prefix run f150 ignored: it logged 121082 PCs the canonical run never executed (not a prefix of it)
-- prefix run f300 ignored: it logged 121082 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpwide): 13 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpwide): 268 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered

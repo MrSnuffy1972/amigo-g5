@@ -1,0 +1,654 @@
+# Game 5452 (Dark Seed v1.0 (1993)(Cyberdreams)(FR)[cp manual code]): code recovery summary
+
+Step 1 of the native-port process: every byte of the game recovered into named, explained, reassemblable source on Ryzen (/srv/fast/amigo/recovery/05452). Source, disassembly, data and assets stay on Ryzen; this page has numbers and names only.
+
+## Proofs
+
+| proof | result |
+|---|---|
+| Bytes classified (6307840 top-level bytes in 389 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 5 raw-word lines |
+| Functions named and described | pass, 405 of 405 named (0 author symbols), 405 of 405 described (100 by rule, 137 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 558 of 558 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 12927 of 12927 instructions identical in start and length, 0 mismatches |
+
+## Bytes by class (top level)
+
+| class | bytes |
+|---|---|
+| asset | 1046273 |
+| code | 45602 |
+| data | 4605599 |
+| padding | 88126 |
+| unused | 522240 |
+
+## Code units
+
+| file | hunks | instructions | functions |
+|---|---|---|---|
+| Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 1 of 7)[cp manual code].adf:INSTALL | 1 | 449 | 12 |
+| Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 1 of 7)[cp manual code].adf:DS | 9 | 12460 | 392 |
+| Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 1 of 7)[cp manual code].adf:bootblock | 1 | 18 | 1 |
+
+## Cases handled
+
+- Dark Seed v1.0 (1993)(Cyberdreams)(FR)[cp manual code]/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 1 of 7)[cp manual code].adf:N03B: high-entropy data file (7.73 bits/byte), classified as packed data
+- Dark Seed v1.0 (1993)(Cyberdreams)(FR)[cp manual code]/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 1 of 7)[cp manual code].adf:N03C: high-entropy data file (7.66 bits/byte), classified as packed data
+- Dark Seed v1.0 (1993)(Cyberdreams)(FR)[cp manual code]/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 1 of 7)[cp manual code].adf:B3: high-entropy data file (7.74 bits/byte), classified as packed data
+- Dark Seed v1.0 (1993)(Cyberdreams)(FR)[cp manual code]/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 1 of 7)[cp manual code].adf:M00A: high-entropy data file (7.74 bits/byte), classified as packed data
+- Dark Seed v1.0 (1993)(Cyberdreams)(FR)[cp manual code]/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 1 of 7)[cp manual code].adf:M01A: high-entropy data file (7.67 bits/byte), classified as packed data
+- Dark Seed v1.0 (1993)(Cyberdreams)(FR)[cp manual code]/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 1 of 7)[cp manual code].adf:M03A: high-entropy data file (7.63 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R04A: high-entropy data file (7.70 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R04B: high-entropy data file (7.76 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R04C: high-entropy data file (7.68 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:W1: high-entropy data file (7.74 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:N11L: high-entropy data file (7.71 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R05A: high-entropy data file (7.71 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R05B: high-entropy data file (7.72 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:N09L: high-entropy data file (7.72 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:B1: high-entropy data file (7.71 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R00A: high-entropy data file (7.72 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R00B: high-entropy data file (7.79 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R06A: high-entropy data file (7.71 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R06B: high-entropy data file (7.68 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R01A: high-entropy data file (7.72 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:N05L: high-entropy data file (7.76 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:I1: high-entropy data file (7.64 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R07A: high-entropy data file (7.68 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R07B: high-entropy data file (7.77 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R07C: high-entropy data file (7.67 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R07D: high-entropy data file (7.78 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:N00L: high-entropy data file (7.74 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:N01A: high-entropy data file (7.65 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:N01B: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R02A: high-entropy data file (7.65 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R02B: high-entropy data file (7.78 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:VC12: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (33789 -> 39748 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R08A: high-entropy data file (7.71 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R08B: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:VC16: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (36139 -> 45640 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R03A: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R03B: high-entropy data file (7.81 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:N07L: high-entropy data file (7.73 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf:R09A: high-entropy data file (7.67 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:N16L: high-entropy data file (7.72 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R26A: high-entropy data file (7.67 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R13A: high-entropy data file (7.67 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R27A: high-entropy data file (7.66 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R65A: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:N20L: high-entropy data file (7.70 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R14A: high-entropy data file (7.67 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R14B: high-entropy data file (7.74 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R36A: high-entropy data file (7.63 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R36B: high-entropy data file (7.74 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:N19A: high-entropy data file (7.73 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:N19B: high-entropy data file (7.67 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:N13L: high-entropy data file (7.71 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R31A: high-entropy data file (7.67 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R31C: high-entropy data file (7.70 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R31D: high-entropy data file (7.74 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R61A: high-entropy data file (7.66 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R31E: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R61B: high-entropy data file (7.80 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:VC06: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (19417 -> 22514 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R37A: high-entropy data file (7.66 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R10A: high-entropy data file (7.70 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R10B: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R32A: high-entropy data file (7.72 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:N06L: high-entropy data file (7.76 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R24A: high-entropy data file (7.65 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R62A: high-entropy data file (7.67 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R33A: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R25A: high-entropy data file (7.64 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R25B: high-entropy data file (7.85 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf:R63A: high-entropy data file (7.71 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:N02L: high-entropy data file (7.78 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R20A: high-entropy data file (7.75 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:F1: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R12A: high-entropy data file (7.68 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R34A: high-entropy data file (7.77 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R18A: high-entropy data file (7.70 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R64A: high-entropy data file (7.72 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R64B: high-entropy data file (7.83 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R64C: high-entropy data file (7.60 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R21A: high-entropy data file (7.73 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R19A: high-entropy data file (7.76 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:N12L: high-entropy data file (7.72 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R30A: high-entropy data file (7.75 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R22A: high-entropy data file (7.75 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R30C: high-entropy data file (7.70 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R30D: high-entropy data file (7.74 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R28A: high-entropy data file (7.68 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:VC01: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (8804 -> 12180 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:VC02: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (18690 -> 26262 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:VC03: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (13522 -> 25624 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:N22B: high-entropy data file (7.73 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:VC04: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (59818 -> 63820 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R15A: high-entropy data file (7.74 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:VC05: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (30633 -> 36898 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R15C: high-entropy data file (7.74 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:N22L: high-entropy data file (7.77 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:VC11: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (15690 -> 19600 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R16A: high-entropy data file (7.66 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R16B: high-entropy data file (7.76 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R16C: high-entropy data file (7.78 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R11A: high-entropy data file (7.67 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R11B: high-entropy data file (7.70 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:VC21: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (14643 -> 18958 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R17A: high-entropy data file (7.74 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:R17B: high-entropy data file (7.73 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf:N10L: high-entropy data file (7.74 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:R39B: high-entropy data file (7.68 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:F2: high-entropy data file (7.70 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:R42A: high-entropy data file (7.67 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:N08L: high-entropy data file (7.74 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:R42C: high-entropy data file (7.75 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:W2: high-entropy data file (7.74 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:N30L: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:R43A: high-entropy data file (7.70 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:R43B: high-entropy data file (7.80 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:N18A: high-entropy data file (7.71 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:N18B: high-entropy data file (7.76 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:B2: high-entropy data file (7.73 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:N21D: high-entropy data file (7.76 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:R44A: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:N00D: high-entropy data file (7.77 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:I2: high-entropy data file (7.61 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:R45A: high-entropy data file (7.67 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:N14L: high-entropy data file (7.74 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:R40A: high-entropy data file (7.66 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:N15D: high-entropy data file (7.74 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:VC17: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (31827 -> 45614 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:VC18: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (39499 -> 56524 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:R38A: high-entropy data file (7.65 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:VC19: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (24217 -> 32246 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:R38B: high-entropy data file (7.77 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:R41A: high-entropy data file (7.70 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:VC22: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (21924 -> 29010 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:R41B: high-entropy data file (7.70 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:VC23: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (40839 -> 56980 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:VC24: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (6680 -> 9670 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf:R39A: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R50A: high-entropy data file (7.71 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R48A: high-entropy data file (7.68 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:N09D: high-entropy data file (7.77 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:N20D: high-entropy data file (7.76 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R51A: high-entropy data file (7.68 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:N12D: high-entropy data file (7.73 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R51B: high-entropy data file (7.76 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:N26B: high-entropy data file (7.81 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:N26D: high-entropy data file (7.71 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R49A: high-entropy data file (7.71 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R49B: high-entropy data file (7.71 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R60A: high-entropy data file (7.67 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R60B: high-entropy data file (7.75 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:N05D: high-entropy data file (7.76 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R66A: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R53A: high-entropy data file (7.65 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R53C: high-entropy data file (7.71 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R53D: high-entropy data file (7.82 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R67A: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R54A: high-entropy data file (7.65 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R46A: high-entropy data file (7.72 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R68A: high-entropy data file (7.68 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:N02D: high-entropy data file (7.77 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R55A: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:N16D: high-entropy data file (7.76 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R55B: high-entropy data file (7.75 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf:R55C: high-entropy data file (7.74 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:N25B: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:N25D: high-entropy data file (7.78 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:R56A: high-entropy data file (7.65 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:R56B: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:N04A: high-entropy data file (7.71 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:N04B: high-entropy data file (7.66 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:R57A: high-entropy data file (7.66 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:R57B: high-entropy data file (7.71 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:R58A: high-entropy data file (7.69 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:R58B: high-entropy data file (7.62 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:VC07: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (23880 -> 27502 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:VC08: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (46662 -> 56988 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:VC09: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (33551 -> 40302 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:R59A: high-entropy data file (7.70 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:VC10: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (30157 -> 37354 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:N23B: high-entropy data file (7.68 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:VC13: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (36987 -> 49528 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:VC14: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (46316 -> 64946 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:N23D: high-entropy data file (7.72 bits/byte), classified as packed data
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:VC15: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (31248 -> 42974 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:VC20: (MDCS) Data Cruncher (xfd)-packed, unpacked with ancient (46534 -> 49394 bytes)
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf:N24D: high-entropy data file (7.72 bits/byte), classified as packed data
+- 5 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 3 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 immediate, 1 immediate+displacement
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 2 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 2 of 7).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 3 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 3 of 7).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 4 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 4 of 7).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 5 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 5 of 7).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 6 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 6 of 7).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- dark seed v1.0 (1993)(cyberdreams)(fr)(disk 7 of 7)/Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 7 of 7).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+
+## Cracktros (kept, not protection)
+
+- none
+
+## Copy protection found
+
+- none found
+
+## Functions
+
+
+### Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 1 of 7)[cp manual code].adf:INSTALL
+
+- `run_hard_drive_installer`: Opens dos.library, displays an installation banner, and prompts the user in French for a source disk drive letter (accepting 'O'/'N' responses) and a destination directory path.
+- `call_library_vector_48`: Library stub: loads a library base from a global variable and calls the library function at offset minus 48 of that base, returning its result to the caller.
+- `frag_move_moveq_add_jsr_rts`: Short code fragment that copies a location in the code to d1, then loads 1 into d3, then adds the memory at a0 (advancing a0) to d3, then copies a0 to d2, then calls another routine, then returns.
+- `copy_install_files_to_ram`: Loads six source file addresses into d1 and calls a helper routine for each one, copying system command files (cd, copy, delete, execute, makedir) to RAM: as indicated by the referenced text.
+- `delete_temporary_ram_files`: Loads five file addresses into d1 and calls a helper routine for each one, deleting temporary command files from RAM: as indicated by the referenced text.
+- `call_library_vector_222`: Library stub: loads a library base from a global variable and calls the library function at offset minus 222 of that base, returning its result to the caller.
+- `read_filtered_keyboard_input`: Calls library vector -204 to poll for keyboard input, then reads bytes via vector -42 and echoes via vector -48.
+- `call_library_vector_42`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
+- `write_marker_files_via_dos`: Builds a file path from the destination directory and a six-character name, then opens, writes and closes that file through DOS calls.
+- `find_first_successful_attempt`: Tries up to four times, calling two routines on each attempt, and returns the attempt number that succeeds.
+- `open_trackdisk_device_and_io`: Creates a message port, opens the trackdisk device and performs device I/O, polling the vertical position hardware register in a counted loop before removing the port.
+- `examine_volume_by_lock`: Uses library calls to examine and lock a file, then compares data from a table against specific values to return a status.
+
+### Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 1 of 7)[cp manual code].adf:DS
+
+- `open_required_libraries_2`: Opens three libraries sequentially through a stored base pointer, storing each handle into separate global variables and also copying the first library's function table pointer for later use.
+- `open_required_libraries`: Opens three libraries sequentially through a stored base pointer, storing each handle into separate global variables and also copying the first handle to another global slot.
+- `frag_lea_lsl_moveq_move_sub_add_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then shifts d0 left by 1, then loads 0 into d2, then loads 0 into d3, then copies an indexed entry from a0 to d3, then copies an indexed entry from a0 to d2, then subtracts d2 from d3, then adds a1 to d2, then returns.
+- `initialize_game_system_resources`: Tests a global flag; if nonzero it calls a cleanup routine and invokes two library functions through stored base pointers.
+- `frag_cmp_bne`: Short code fragment that compares d1 with the memory at a1 (advancing a1), then branches if the last result was not zero, then compares d0 with the memory at a1 (advancing a1), then branches if the last result was not zero.
+- `process_object_command_byte`: Calls another routine with the byte from a1, sets bit 0 of offset 5 in the slot pointed to by a2, then checks if the next command byte equals 74 (J).
+- `dispatch_scene_transition_events`: Reads two global scene identifiers and dispatches through a long chain of comparisons on their values, selecting target screen indices loaded into d0 from constants.
+- `toggle_copper_list_pointer`: Alternates between two copper list buffers, checks the vertical position register, and writes the selected list address to the copper pointer register.
+- `frag_movem_bsr_rts`: Short code fragment that saves registers on the stack, then calls another routine, then restores saved registers from the stack, then returns.
+- `process_room_transition_events`: Checks a global flag bit and a timer counter, cycles through a table of room indices to play a sound effect, then processes screen-transition events by comparing the current screen position against multiple threshold ranges to toggle visibility flags, clear state bytes, and trigger door or object interaction routines.
+- `toggle_active_slot_visibility`: Tests bit 0 at offset 5 of the object pointed to by a global pointer; if set, it sets that same bit on a second global object and returns.
+- `toggle_table_flag_bits`: Toggles bit 4 of a table entry chosen by the word index in D1 and, when the stored code is ten, toggles bit 0 of the flag byte at offset 5 in a second record found through the table.
+- `fetch_indexed_byte_from_table`: Reads the word at address 28510 into d0, adds it to the base address 2264 in a0, loads the byte there into d1 and returns.
+- `parse_and_store_screen_parameters`: Reads a longword from a global variable and compares it against 68400; if below that threshold it returns zero, otherwise it divides by 3600 and subtracts 18.
+- `compute_tile_screen_coordinates`: Reads a byte from a table indexed by d0, adds d1 to it, multiplies the sum by 9, then indexes into a second table at offset 6 to read three bytes.
+- `copy_parameters_to_structure`: Clears a global byte, then copies two words from the buffer in a0 to offsets 14 and 16 of a global structure pointed to by a1, two bytes to offsets 55 and 62, stores the constant 161 at offset 22, sets a global flag to 1, and returns.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs two instructions (btst.l, andi.l) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_2`: Entry point part-way through straight-line code: runs one instruction (ori.w) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_3`: Entry point part-way through straight-line code: runs one instruction (ori.w) and then falls through into the code that follows, with no return of its own.
+- `poll_input_and_send_key_codes`: Reads a long counter and a word input value from fixed memory; if the counter exceeds a threshold and the input byte is 64 or 11, sends key codes 9, 10, 27 or 28 via two subroutines.
+- `clear_bit0_at_a2_offset5`: Calls the routine at address 64, dereferences a2 to get a pointer, clears bit 0 of the byte at offset 5, and returns.
+- `set_bit0_at_a2_offset5`: Calls the routine at address 64, dereferences a2 to get a pointer, sets bit 0 of the byte at offset 5, and returns.
+- `toggle_bit0_at_a2_offset5`: Calls the routine at address 64, dereferences a2 to get a pointer, inverts bit 0 of the byte at offset 5, and returns.
+- `update_npc_movement_and_facing`: Updates an NPC's state by reading its flags at offset 22, cycling through facing directions (offsets 28/29) with wrapping between 0 and 8, adjusting a sprite flip bit at offset 8 of the player record, and handling special position overrides for specific NPC type IDs (55, 53, 61, 31).
+- `process_boundary_collision_and_state`: Checks whether a boundary value in d5 exceeds 5 and adjusts d7 accordingly, then tests bit 2 of the flag byte at offset 22 of the structure in a5.
+- `store_coordinates_and_compute_offset`: Stores d0 and d1 into 16-bit fields at offsets 14 and 16 of the record in a0, then computes a vertical offset by subtracting from the value at offset 10 of the structure in a5 a product derived from the value at offset 12 scaled by the result of dividing the complement of d1 minus 275 by 6.
+- `store_offset_fields_with_flag`: Clears the high bit of a flag byte in a record, sets it and subtracts four when the input byte exceeds four, then stores the resulting value plus twenty-four into three record bytes.
+- `check_line_of_sight_tile_bit`: Subtracts fixed offsets from d0-d3, steps the start coordinates toward the end by the a5 step bytes, tests the bit in the tile bitmap at a1 indexed by row and column, and returns d4 as 1 when blocked or 0 when clear.
+- `pick_nearest_visible_target`: Computes Manhattan distances from d0/d1 to entries in the table at a2, selects the closest unmarked entry, checks it against the viewport and a visibility test, updates a5 fields and the selection byte, and returns the chosen coordinates in d0/d1.
+- `calculate_direction_step_values`: Computes the absolute differences between two pairs of coordinates (d0/d2 and d1/d3), scales them by shifting left 2 and 3 bits respectively, then compares them to choose step values stored at offsets 24 and 25 of the structure in a5.
+- `frag_move_cmpi_bhi_bsr`: Short code fragment that copies 1 to the memory at an offset from a0, then compares the memory at an offset from a5 with 740, then branches if the comparison was higher (unsigned), then calls another routine, then compares the memory at an offset from a5 with 350, then branches if the comparison was higher (unsigned).
+- `halve_step_sizes`: Halves both per-axis step size bytes in a record and returns the value passed in the register.
+- `scan_bitmap_for_clear_pixel`: Saves d0-d3, checks a flag, then scans a bitplane at the pointer from a PC-relative longword using d2/d3 as coordinates, returning early when a clear bit is found or restoring d2/d3 and returning.
+- `mark_matching_table_entries`: Loops through a table starting at a global address, reading three-byte entries.
+- `restore_first_removed_entry`: Walks a three-byte-stride table at a fixed address, writes d0 into the first entry holding the value minus two, then calls two routines and returns one in d1.
+- `initialize_slot_coordinates_by_mode`: Loops through a block of eight-byte entries clearing bit 4 at offset 0, then calls a sub-routine with d0=14.
+- `set_slot_flags_if_mode_in_range`: Reads the mode byte at address 1445, sets d1 to 1 when it is between 1 and 3, calls the slot routine with d0=14, then sets bits 2 and 3 at offset 13 of a0.
+- `init_scene_after_mode_check`: Calls several setup routines, checks the mode byte, configures a2 slot fields, and when the flag at 1358 equals 254 sets bit 4 and writes display words at offsets 2, 34, 36 and 31.
+- `double_table_entry_plus_offset`: Looks up a byte in the global table at an index formed from the second input byte plus one hundred fifty-two, doubles it, and returns that value added to the first input word.
+- `dispatch_hotkey_code_actions`: Compares an input code in d2 against many distinct constant values using chained compare-and-branch tests, and for each match performs a specific action such as toggling sound channels by inverting bit 0 at offset 5 of pointer-referenced structures, cycling through slot state variables, copying word offsets into globals, selecting animation script numbers, or calling sub-routines with mode indices.
+- `handle_user_input_dispatch`: A large input dispatcher that compares a byte code in d2 against many distinct values using chained compare-and-branch tests.
+- `frag_movea_move_bsr_rts`: Short code fragment that copies a fixed memory address to a0, then copies 29 to the memory at an offset from a0, then calls another routine (2 times in a row), then copies 30 to the memory at an offset from a0, then calls another routine, then copies 29 to the memory at an offset from a0, then calls another routine, then returns.
+- `frag_jsr_eori_bra`: Short code fragment that calls another routine, then exclusive-ors 1 into a fixed memory address, then jumps to another point in the code.
+- `frag_bsr_movea_bchg_rts_moveq`: Short code fragment that calls another routine, then copies a fixed memory address to a1, then flips bit 0 of the memory at an offset from a1, then returns, then loads 10 into d0.
+- `validate_input_and_update_palette`: Clears a global word at an absolute address, compares it against d0, and returns immediately if d0 is greater (unsigned).
+- `process_pending_input_transition`: Tests a global byte; if it is nonzero and not equal to 4, clears that byte, loads a pointer from a global address, calls a setup subroutine, and clears bit 0 of the byte at offset 5 of the pointed object.
+- `initialize_scene_and_display_objects`: Sets bit 0 of a flag byte at offset 5 in a0, calls two subroutines, toggles the low bit of a global word, loads 50 into d0, and branches to another routine.
+- `dispatch_input_code_selects_action`: Compares a byte input code in d2 against 32; if below, sets global word values to 70, 34 and 46, stores 18 as a pending action code and branches to the main handler.
+- `dispatch_scene_transition_state`: Dispatches on a global state byte, toggling bit 3 of another global, calling a sound routine with constants 746 or 167, setting or clearing two global bytes to 3 or 0, flipping bit 4 of a flag byte, and loading screen pointers before branching to a common exit.
+- `swap_active_slot_coordinates`: Computes a value as 12 minus the byte at a0, calls a sub-routine with it, then allocates slot 32 via another call.
+- `frag_move_bsr_moveq`: Short code fragment that copies 955 to d0, then calls another routine, then copies 1 to a fixed memory address, then loads 0 into d0, then copies a fixed memory address to d0, then calls another routine (2 times in a row), then loads 0 into d0, then copies a fixed memory address to d0, then calls another routine.
+- `copy_screen_offsets_and_clear_flags`: Loads three pointers from a global table, sets bits in a byte field, copies word offsets into two structures, clears a bit and two global bytes, then returns.
+- `scan_byte_table_for_d0_match`: Walks a byte table at a fixed address in steps of three, comparing each entry with d0 and returning when a match or terminator byte is found.
+- `append_byte_to_input_buffer`: Calls a helper to get a buffer pointer, writes 254 to the byte before it, then stores d1 at offset two plus the current count and increments the count byte, wrapping the index past eight.
+- `remove_byte_from_input_buffer`: Calls a helper to get a buffer pointer, clears the byte before it, scans the buffer for the byte in d1 and shifts later bytes down, then decrements the count and adjusts the trailing index byte.
+- `frag_bsr_bra`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `clear_flag_and_reset_sound_channel`: Clears bit 4 of a global flag, loads the sound pointer from memory, clears bit 0 of its byte at offset 5, sets d0 to 11 and calls the sound routine.
+- `set_mode_and_configure_sound_channel`: Sets a global mode byte, loads the sound pointer, clears bit 0 at offset 5 and byte at offset 13, calls the sound routine, then writes command bytes 65 and 66 to offset 3.
+- `frag_move_bsr_movea_lea_bra`: Short code fragment that copies 3 to a fixed memory address, then calls another routine, then copies a1 to a2, then loads the address of a location in the code into a0, then copies 16947 to the memory at a0, then copies a0 to d1, then loads the address of a location in the code into a3, then jumps to another point in the code.
+- `toggle_display_and_blit_scene`: Toggles a display-mode word by XOR-ing with one, calls a palette-pointer setup routine and a blit-wait routine, then loads two sprite descriptors and clears d2 before calling a masked blitter routine to copy sprite rows to the screen.
+- `initialize_scene_and_run_timed_loops`: Initializes a series of records with fixed word values (10 and 160) until a subroutine returns zero, copies two global longwords between paired addresses, then runs nested loops that call subroutines and busy-wait on a counter value before returning.
+- `handle_input_and_animate_scene`: Stores the input code, dispatches on it to select an animation, copies six longwords into the work buffer, draws the scene, toggles the display flag and clears the input state.
+- `free_bitmap_buffers_by_size`: Reads width and height from the structure at a0, computes width times height times eight, and calls exec FreeMem on each buffer pointer for d7 plus one iterations.
+- `decode_bitplanes_to_chunky_buffers`: Reads width and height from a0, allocates three buffers via exec AllocMem, then converts bitplane data from a0 and a1 into chunky bytes using a lookup table, storing results in the allocated buffers.
+- `build_sorted_palette_lookup`: Reads 16 words from a table, sums their nibbles into a byte buffer, then repeatedly selects the largest remaining byte to build an index table and clears 16 bytes of scratch memory.
+- `dither_bitplanes_from_error_buffer`: Computes half the product of two words into a counter, then for each row compares error bytes against a threshold and sets or clears bits in four bitplane words before storing them.
+- `frag_bsr_clr_rts`: Short code fragment that calls another routine, then clears a fixed memory address, then returns.
+- `frag_bsr_clr_rts_2`: Short code fragment that calls another routine, then clears a fixed memory address, then returns.
+- `fall_through_entry_4`: Entry point part-way through straight-line code: runs one instruction (suba.l) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_5`: Entry point part-way through straight-line code: runs two instructions (movea.l, bclr.b) and then falls through into the code that follows, with no return of its own.
+- `update_object_flags`: Sets a global byte to a constant, checks if a1 is null, and if not, calls several routines and library calls, potentially clearing a global byte, checking a counter, and setting bit 0 of a byte at offset 5 of a structure pointed to by a0, then sets a global byte to a constant and clears another global byte before returning.
+- `build_sprite_control_bytes`: Calls a subroutine returning a0, writes byte 78 at a0, picks 76 or 68 based on the byte at 21074, stores it at offset 3, and returns a0 in d1.
+- `toggle_display_and_run_script`: Clears a flag byte, calls setup routines, toggles the display enable word by XOR-ing with one, conditionally runs a script or updates a global word based on a sign test and a comparison against 50, then restores the saved word and returns.
+- `select_two_palette_pointers`: Loads two palette pointers, and if the display toggle word is set swaps a0 and a1, then returns the values 34 and 46 in d0 and d1.
+- `frag_moveq_clr_cmp_bhi_rts_bsr`: Short code fragment that loads 2 into d0, then clears a fixed memory address, then compares d0 with a fixed memory address, then branches if the comparison was higher (unsigned), then returns, then calls another routine.
+- `check_flag_and_load_resources`: Calls a setup routine with argument 16, clears a global byte at offset 2A9F, and returns immediately if that byte is zero.
+- `clear_three_object_flag_bits`: Walks three pointers from a table, clears bit 0 of byte 5 of each pointed object, then clears two global flag bytes and restores d0/a0-a1.
+- `copy_position_words_to_globals`: Copies the words at offsets fourteen and sixteen of the current record into two fixed global locations.
+- `patch_version_string_and_copy_word`: Calls setup, then compares a longword at a string buffer against a version tag, rewrites it to a new tag plus byte, calls setup again, and copies a word from one global to another.
+- `clear_record_flag_after_calls`: Clears a state value and calls three subroutines, then clears bit zero of a flag byte and the byte at offset thirteen in the current record.
+- `toggle_6046_flag_twice_with_setup`: Loops twice: calls setup routine, loads address 705e into a0, clears a2, calls two library routines, toggles word at 6046, calls another routine, decrements d7.
+- `dispatch_room_id_and_run_game_loop`: Calls setup routines, compares the four-byte room id at (a0) against three known ids, prints the matching message, then runs the main loop polling counters and calling the frame and input routines until exit, finally storing 70 to the exit flag.
+- `setup_room_display_elements`: Calls a setup subroutine, passes the four-byte value R42A as an argument to another routine, then stores the byte 67 at offset 3 of the structure in a0.
+- `clear_flag_and_load_text`: Clears a global byte, loads a constant into d1 and calls setup routines with two string pointers.
+- `init_r3d0_resource_and_palette`: Clears a flag byte, loads resource id R3D0 via the resource loader, opens a screen, then writes palette and display values into the screen structure and clears a global byte.
+- `frag_lea_move_bra`: Short code fragment that loads the address of a location in the code into a2, then loads the address of a location in the code into a3, then loads the address of a location in the code into a0, then copies d1 to the memory at a0, then copies a0 to d1, then jumps to another point in the code.
+- `initialize_dark_seed_scene`: Loads two data tables by PC-relative addressing, sets mode 2 via a setup routine, clears a global flag byte, loads a value of 905 decimal and calls a delay routine, then registers two resource identifiers (ASCII 'R16C' and 'R16D') through a helper.
+- `toggle_parity_and_initialize_scene`: Calls a setup routine, invokes a library function, toggles bit 0 of a global word at offset 672A, then returns.
+- `frag_jsr_movea_move_rts`: Short code fragment that calls another routine, then copies the memory at a2 to a2, then copies a fixed memory address to a0, then copies the memory at an offset from a0 to the memory at an offset from a2, then returns.
+- `build_six_entry_panel_and_set_mode`: Initializes two subsystems, draws several 15-byte entries, sets three widget values, and stores 70 into a global mode word.
+- `clear_state_then_call_four`: Clears a state value and calls four subroutines in sequence.
+- `clear_flag_and_load_room`: Clears a byte at a fixed address, clears bit 0 of a byte at offset 5 of a structure pointed to by a global pointer, loads a four-character identifier into d1 and calls a setup routine, then calls several subroutines with data-table addresses in a0 and a1, and finally writes the value 103 as a word to a global variable.
+- `initialize_room_scene_data`: Clears a global byte, sets a four-character identifier in d1, loads string addresses into a0 and registers a5 and a2, then calls several setup routines to register text strings and initialize scene data.
+- `fall_through_entry_6`: Entry point part-way through straight-line code: runs three instructions (btst.l, andi.b, andi.b) and then falls through into the code that follows, with no return of its own.
+- `dispatch_hotspot_action`: Dispatches on an action code passed in d2 through a long chain of comparisons, selecting a screen or script index loaded into d0 from constants such as 659, 661, 734, 864 and 1264.
+- `compute_offset_and_process_step`: Computes an offset by dividing a global long at 765A by 3600 and adding a row-based correction derived from byte 7659 minus 1 times 24.
+- `load_table_byte_into_slot`: Multiplies the input byte by three, uses the result as an index into a fixed byte table, and stores the selected byte as a word in a global variable.
+- `dispatch_item_interaction_response`: Dispatches on a verb code in d3 and an item or object identifier in d2, selecting text strings from a table to display via a message routine, playing sound effects by resource number, toggling display enable flags, clearing or setting bit 0 at offset 5 of object structures pointed to by global pointers, and modifying various global state bytes and word counters accordingly.
+- `dispatch_mode_transition_handler`: Reads a global mode byte; if zero, loads 962 and branches to a shared routine.
+- `spawn_animated_object_with_retries`: Clears a flag, checks a resource, loads graphics into a5 and a2, positions a sprite from a0 offsets, then loops three times updating its frame and calling the display routine.
+- `set_mask_bits_clear_state`: Sets bits one, two, three and five in the byte just before the record at A2, sets a state value to zero, calls subroutines, then clears bit one of the global state byte before calling more subroutines.
+- `walk_slot_positions_checked`: Walks nine positions stepping by seventeen from forty-nine to two hundred twenty-six, calling subroutines at each step and choosing between two call sequences; the referenced text is the string EMPTY.
+- `frag_lea_lsl_moveq_move_adda_sub`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a2, then shifts d0 left by 1, then loads 0 into d4, then copies an indexed entry from a0 to d7, then copies an indexed entry from a0 to d4, then adds d4 to a2, then subtracts d4 from d7.
+- `repeat_calls_for_count`: Loops d7 times; each iteration reads a byte from the buffer in a2, calls a lookup routine, divides the result by 13, multiplies the quotient by 11 and adds 139 to form a screen offset in d1, then saves registers d2 through d4, calls a blit routine via an indirect jump through a library vector, restores the registers, advances d2 by d4, and decrements the loop counter.
+- `initialize_scene_resources`: Calls a setup routine, then stores the value 1006 into a global variable and calls another routine with a pointer to a data table in d3 and zero in d4.
+- `run_inventory_selection_loop`: Initializes scene resources, builds sprite control bytes from a data table of four entries, then enters a loop polling keyboard input via CIAA serial data register.
+- `dispatch_key_to_sound_handler`: Compares a key code in d0 against four values (60, 7, 42, 27); for each match it loads a different sound identifier into d0 and tail-calls one of two handler routines, or for key 60 checks a global word's sign before calling a third routine; if no value matches the routine returns.
+- `return_shared_byte_times`: This routine returns a shared byte multiplied by 164, with no other logic.
+- `return_global_times_seven`: Returns the global byte multiplied by seven as an integer.
+- `frag_bsr_lea_moveq_move_dbra_bra`: Short code fragment that calls another routine, then loads the address of a location in the code into a0, then loads 6 into d0, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d0, then calls another routine (2 times in a row), then jumps to another point in the code.
+- `frag_bsr_moveq_tst_bne_beq_rts_bra`: Short code fragment that calls another routine, then loads 1 into d0, then tests the memory at a1, then branches if the last result was not zero, then tests a fixed memory address, then branches if the last result was zero, then returns, then calls another routine, then jumps to another point in the code.
+- `serialize_state_into_output_buffer`: Copies two indexed tables into the a2 output buffer, then appends a run-length encoded list, sixteen words, and several fields from the state structures and globals.
+- `deserialize_state_from_input_buffer`: Reads bytes from a1 and a2 buffers, expands indexed entries, fills the sixteen-word table and state fields, then calls two routines and returns zero in d0.
+- `copy_screen_layout_data`: Copies bytes from a source buffer pointed to by a2 into a destination buffer pointed to by a1, using a run-length encoding scheme: it reads a count byte from a0, and if the count is not 255 it multiplies that count by a stride value in d1 to compute how many destination bytes to skip before copying the next source byte.
+- `toggle_sprite_flags_for_four_slots`: Clears bit 0 of a sprite control byte when a flag is clear, optionally plays sound 33, then for four slots clears byte 13 and toggles bits in bytes 54, 10 and 9 when their flag byte is zero.
+- `fall_through_entry_7`: Entry point part-way through straight-line code: runs two instructions (lea.l, addq.l) and then falls through into the code that follows, with no return of its own.
+- `write_two_digits_at_pointer`: Writes the last two decimal digits of a data register into a buffer addressed by an address register, filling from right to left, then stores the letter R after them.
+- `process_scene_transition_and_setup`: Reads two global scene identifiers, validates their combination against several allowed pairs, then sets up a new scene by computing slot coordinates from indexed tables, copying pointer and count fields into a transition structure at offsets 14 through 58, and calls sub-routines to initialize the display.
+- `set_flag_and_load_resources`: Stores byte 1 to a fixed address, loads a four-character identifier into d1 and calls a setup routine, then calls two more subroutines with data-table addresses in a0 and a5, stores the value 830 as a word at offset 38 of the structure in a2, and tail-branches into a cleanup-and-load routine.
+- `set_state_if_active`: When a shared state is nonzero and is either not 34 or has its top bit set, this routine sets the shared state to 48 and then to 1.
+- `frag_moveq_move_lea_adda`: Short code fragment that loads 0 into d0, then copies a fixed memory address to d0, then loads the address of a location in the code into a0, then adds d0 to a0, then loads 0 into d0, then copies the memory at a0 to d0.
+- `switch_sound_mode_and_reload`: Takes a mode value in d0, indexes into a table to read a byte, and returns immediately if the mode matches a global current-mode byte or if a global active flag is zero.
+- `save_sound_state_call_switch`: Pushes all registers and the current sound state longword, calls the sound bank switcher with d0, restores the saved sound state and all registers, then returns.
+- `fall_through_entry_8`: Entry point part-way through straight-line code: runs one instruction (andi.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_9`: Entry point part-way through straight-line code: runs one instruction (ori.b) and then falls through into the code that follows, with no return of its own.
+- `dispatch_keyboard_scan_code`: Reads the current key code, remaps comma, percent and greater-than, searches two tables and calls the matching key action before invoking the table dispatcher.
+- `build_item_display_record`: Copies item fields from a0 into a display buffer, chooses an icon code from game state, calls two routines, and stores a pointer indexed by the item number.
+- `expand_run_length_encoded_tile`: Reads run counts and values from a0, calls the plot helper for each column and row, advancing a0 by two bytes and returning when both counts are exhausted.
+- `load_six_bytes_and_call_ce`: Reads six bytes from a0 into d0, d2, d3, d5 and d6, sets d4 to four, then jumps to the routine at address ce and returns.
+- `load_dark_seed_item_image`: Checks a global flag byte; if it is zero, loads a chunky image file by calling a decompression routine with two source pointers and a destination pointer derived from a table entry whose type field at offset 3 is set to 66 decimal, then sets the global flag to 1 and stores a pointer to the loaded image data into register a5.
+- `dispatch_sound_command_from_stream`: Calls two setup routines, reads six bytes from a0 into d0-d6, and for command bytes at least 120 stores a2 into a command table; otherwise adjusts d5 and d6, optionally scans a table for d0, then calls the sound trigger routine.
+- `build_sound_channel_from_three_records`: Points a0 at inline data, calls the setup routine, loads a5 with the sound buffer, advances a0 by four and parses three records, then sets a2, calls the channel builder, triggers sound command 99 and stores the result.
+- `load_room_assets_and_draw`: Loads three resource identifiers into d1 and calls a setup routine for each, then calls data-loading subroutines with table addresses in a0 and a5; between loads it sets coordinates and dimensions in registers d0 through d7 and calls an allocation-and-init routine twice to place two scene elements at positions (86, 154) and (132, 236).
+- `lookup_six_byte_record_and_dispatch`: Saves d2-d3/a0-a1, scans a table of six-byte records for a match with the value at d1, then copies the record and dispatches on its byte fields, returning zero or minus one.
+- `copy_sixteen_words_into_record`: Copies sixteen words from the source at A0 into the record at A3 starting at offset thirty-six.
+- `complement_two_bytes_into_buffer`: Writes the bitwise complement of each of two source bytes, computed as minus one minus the byte, into the destination buffer.
+- `validate_word_puzzle_input`: Checks a global state byte and returns immediately if nonzero.
+- `read_keyboard_text_input`: Clears a buffer by writing four longwords of spaces followed by a terminator byte, then polls the CIAA keyboard serial data register in a loop; it maps each scancode through a lookup table, appends printable characters to the buffer with a terminator, handles backspace by erasing the last character, and returns when the enter key is pressed.
+- `frag_movem_move_lea_moveq_add_bsr_rts_b`: Short code fragment that saves registers on the stack, then copies d6 to a fixed memory address, then loads the address of a location in the code into a1, then loads 1 into d7, then adds a location in the code to d7, then calls another routine, then restores saved registers from the stack, then returns, then copies 32 to the memory at a2, then jumps to another point in the code.
+- `frag_bsr_bra_2`: Short code fragment that calls another routine (2 times in a row), then jumps to another point in the code.
+- `fall_through_entry_10`: Entry point part-way through straight-line code: runs one instruction (moveq) and then falls through into the code that follows, with no return of its own.
+- `nibble_subtract_and_pack_words`: Reads words from (a0), subtracts d0 from each nibble clamped at zero, repacks the nibbles into the word, stores it back, and repeats for d5+1 words.
+- `copy_16_words_from_global_to_pc_buffer`: Copies sixteen words from the global area at address 278 into the buffer just before the current program counter, advancing the source by four bytes per word, then returns.
+- `load_sixteen_words_from_arg`: Copies sixteen 16-bit words from the table at the address passed in the pointer register, starting 32 bytes before it, into the global area.
+- `frag_lea_bra`: Short code fragment that loads the address of a location in the code into a1, then jumps to another point in the code.
+- `fall_through_entry_11`: Entry point part-way through straight-line code: runs one instruction (lea.l) and then falls through into the code that follows, with no return of its own.
+- `dither_compare_two_bitmap_rows`: Compares nibbles of two bitmap rows pointed to by a0 and a1, nudging each nibble toward the other by one, packs results into words written back to a0, and repeats for sixteen rows.
+- `read_ciaa_keyboard_adjust_cursor`: Reads the CIAA keyboard serial register into d2, stores it, then compares it against direction key codes and increments or decrements d0 and d1 accordingly before returning.
+- `update_cursor_and_viewport`: Reads joystick port data and CIAA fire-button state, computes a clamped cursor position with wrap-around handling, selects one of three viewport regions based on a mode counter, then iterates a table of rectangular hit zones to determine which region the cursor falls in.
+- `process_map_object_data`: Computes a sprite data offset from a map object's index and type nibble using a 9-byte stride, then calls a helper routine to resolve the pointer.
+- `frag_moveq_lea_move_addq_dbra_rts`: Short code fragment that loads 15 into d0, then loads the address of a fixed memory address into a1, then copies the memory at a0 (advancing a0) to the memory at a1, then adds 4 to a1, then loops back while counting down d0, then returns.
+- `copy_words_via_library_call`: Saves registers, calls another routine via bsr, then loops d2 times reading a word from the address in a2 and writing it through a library call whose offset is loaded from a global variable into the buffer pointed to by a2, incrementing a2 each iteration.
+- `free_stored_pointers_loop`: Saves registers, calls a setup routine, then loops over pointers at (a2), clearing each non-null entry and calling the library function at offset -210 on it, until d2 runs out or a null pointer is found, then restores registers and returns.
+- `read_sprite_frame_dimensions`: Loads the ExecBase pointer into a6, reads a byte at offset 5 of a2 into d2 and a word at a2 into d3, multiplies d3 by the word at offset 2 of a2, advances a2 by 8 and returns.
+- `clear_two_structure_blocks`: For two structures reached through the shared table, this routine zeroes sixteen blocks of four 32-bit words, starting at offset 12 and skipping 12 bytes between blocks.
+- `set_state_and_halt`: This routine sets several shared variables to fixed values, including a mode value of six, and then enters an endless loop with no exit.
+- `copy_tile_rows_between_buffers`: Calls another routine, then copies sixteen-byte rows with a twenty-four-byte stride from two source offsets into a destination buffer, followed by copying single column bytes with a forty-byte stride from a second set of source offsets into the same destination.
+- `frag_bsr_move_rts`: Short code fragment that calls another routine, then copies an address to a fixed memory address, then returns.
+- `frag_bsr_move_rts_2`: Short code fragment that calls another routine, then copies an address to a fixed memory address, then returns.
+- `copy_nineteen_byte_rows`: Saves all registers, then for each of two structures pointed to by a shared table copies nineteen-byte rows with a stride of 21 bytes from source offset 660 to destination offset 10 in nineteen rows per block, before restoring registers and returning.
+- `handle_mode_change_requests`: Compares the byte in d0 against a cached value in d7 and exits if they match or if d0 is zero.
+- `poll_input_and_apply_palette_change`: Calls the input routine with d3 and d4, checks the pending-change flag, dispatches the palette change, waits 50 ticks if needed, and refreshes when d7 is set.
+- `init_object_from_template_if_empty`: Tests the longword at offset 8 of the a2 structure; if zero, copies word from a3 offset 20 to a2, byte from a3 offset 8 to a2 offset 5, word from a3 offset 6 to a2 offset 2, then calls the routine at 6064.
+- `frag_bsr_tst_beq_bra`: Short code fragment that calls another routine, then tests a fixed memory address, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_bsr_tst_beq`: Short code fragment that calls another routine, then tests a fixed memory address, then branches if the last result was zero, then calls another routine.
+- `reset_state_and_wait_for_input`: Clears a global byte, calls two routines, clears a global word, calls a routine, and if a certain counter is not or equal to five, calls another routine and a library call.
+- `load_and_decompress_chunky_image_2`: Reads a chunky image file via the DOS library, allocates approximately 19 KB of chip memory, parses the IFF ILBM header to extract dimensions, then decompresses the bitplane data into a separate buffer by iterating over each byte's bits and copying runs of pixels where the bit is clear.
+- `free_allocated_memory_and_clear_pointer`: Saves d0, a1 and a6, clears the byte flag at 648a, and if the pointer at 647e is nonzero calls exec FreeMem through a6 before clearing that pointer.
+- `start_async_load_of_resource_block`: If the flag at 412e and the pointer at 647e are set, passes the pointer and following long to a loader with size 447 and type 11, stores the result at 6486 and sets bytes at 7a6 and 7a9.
+- `frag_move_jsr_tst_bne_rts`: Short code fragment that copies a location in the code to d0, then calls another routine, then tests d0, then branches if the last result was not zero, then copies 48 to a fixed memory address, then copies 1 to a fixed memory address, then returns.
+- `frag_move_bsr_bra`: Short code fragment that copies d0 to the stack, then copies d1 to d0, then calls another routine, then copies the top of the stack to d0, then calls another routine (3 times in a row), then jumps to another point in the code.
+- `frag_move_bsr_moveq_bra`: Short code fragment that copies d0 to the stack, then copies d1 to d0, then calls another routine, then loads 13 into d0, then calls another routine, then copies the top of the stack to d0, then calls another routine (3 times in a row), then jumps to another point in the code.
+- `frag_movem_moveq_bra`: Short code fragment that saves registers on the stack, then loads 0 into d0, then jumps to another point in the code.
+- `draw_room_viewport_by_mode`: Saves d0-d3 and a0, tests the byte at address 412E, then selects one of two screen buffers and sizes and calls the drawing routine with d2 and d3 parameters.
+- `call_then_mask_word_bits`: Calls a subroutine, then returns the input word with bits six and seven cleared.
+- `frag_movem_bsr_rts_2`: Short code fragment that saves registers on the stack, then calls another routine (2 times in a row), then restores saved registers from the stack, then returns.
+- `frag_movem_bsr_rts_3`: Short code fragment that saves registers on the stack, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_move_bsr_rts`: Short code fragment that copies 16 to a fixed memory address, then calls another routine, then copies 64 to a fixed memory address, then returns.
+- `call_pair_poll_until_zero`: Calls two subroutines, then repeatedly calls a third until it returns zero.
+- `frag_lea_moveq_addq_cmp_beq_dbra_subq_r`: Short code fragment that loads the address of a location in the code into a1, then loads 3 into d2, then adds 6 to a1, then compares d0 with the memory at a1, then branches if the last result was zero, then adds 6 to a1, then loops back while counting down d2, then subtracts 6 from a1, then returns.
+- `dispatch_key_to_handler_table`: Checks a global flag, looks up d0 in the key table, selects a handler index from d0, reads a pointer and word from a1, calls the dispatcher with d1, and stores the result at offset 2 of a1.
+- `lookup_key_and_call_second_handler`: Calls the key table lookup, and if d2 is non-negative loads the longword at offset 8 of a1 into d0 and jumps to the second handler routine.
+- `free_four_memory_blocks`: Loops four times over six-byte entries starting at a nearby table, and for each non-null pointer calls exec FreeMem with the size word from the entry, then clears the pointer and size.
+- `open_and_load_sound_sample`: Checks a sound slot table, frees any existing sample buffer via exec.FreeMem, builds a filename, opens it with dos.Read, allocates memory with exec.AllocMem and reads the sample data into it.
+- `load_and_decompress_chunky_image`: Reads a chunky image file via the DOS library, allocates approximately 19 KB of chip memory, parses the IFF ILBM header to extract dimensions and depth, builds a 256-entry palette ramp in the buffer, then decompresses RLE-compressed planar pixel data into chunky format using a byte-copy or back-reference loop depending on a control-byte flag, with disk reads triggered when input runs out.
+- `allocate_and_copy_buffer`: Calls library offset -42 from a6 with size 15000 to allocate a memory buffer, then if the result is non-positive sets a4 to zero and returns; otherwise stores the returned pointer into a4, adds the buffer size at offset 22 of the structure in a3 to d3, and returns.
+- `compact_word_array_in_structure`: Computes the byte distance between a1 and the pointer at offset 10 of the structure in a3, halves it to get a word count, reads the current element count from offset 0 of the structure; if the count is zero it calls another routine to obtain one.
+- `advance_frame_index_in_structure`: Reads a byte at offset 9 of the structure in a3, increments it, and compares against the byte at offset 8; if within range it stores the new index back, uses it scaled by 4 to look up a pointer from a table at offset 8 of a2, writes that pointer into offset 30 of the structure, and copies the word at offset 26 into offset 0.
+- `frag_moveq_lea_move_bmi_addq_rts`: Short code fragment that loads 0 into d4, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to d0, then branches if the last result was negative, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to d4, then adds 1 to d4, then returns.
+- `draw_character_run_loop`: Reads bytes from the string at a2, converts each via a lookup call, divides by 13 and multiplies by 11 to index a glyph table, then draws each glyph using d2/d3 and advances the table pointer by d4 until d7 expires.
+- `process_dialogue_text_by_index`: Clears a global byte flag, then branches on the value in d0: values below 971 go to one handler, values 971 to 999 cycle through a counter modulo 5 and index into a table of five-byte entries starting at offset 971, and values above 999 go to another handler.
+- `display_numeric_values_on_screen`: Calls a subroutine with value 958, loads a screen buffer address into a1, writes a global byte plus 48 as an ASCII digit at offset 9 of that buffer, divides a global word by 3600 and calls the two-digit ASCII conversion routine on the quotient, then divides zero-extended d0 by 60 and converts again.
+- `convert_byte_to_two_digit_ascii`: Divides the byte in d0 by ten using unsigned division, converts both the quotient and remainder to ASCII digits by adding 48, and stores them as two bytes through a1.
+- `frag_bsr`: Short code fragment that calls another routine.
+- `frag_addq_addi_move_rts`: Short code fragment that adds 1 to a fixed memory address, then adds 13 to a fixed memory address, then copies 54 to a fixed memory address, then returns.
+- `frag_cmpi_bcs_bsr_move_rts`: Short code fragment that compares a fixed memory address with 7, then branches if the carry flag is set, then calls another routine, then copies 6 to a fixed memory address, then copies 54 to a fixed memory address, then copies 371 to a fixed memory address, then returns.
+- `frag_lea_bra_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then jumps to another point in the code.
+- `frag_lea_lsl_moveq_move_adda_sub_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then shifts d0 left by 1, then loads 0 into d3, then copies an indexed entry from a0 to d5, then copies an indexed entry from a0 to d3, then adds d3 to a1, then subtracts d3 from d5.
+- `wrap_text_into_lines`: Scans characters in a1, counts non-space characters, advances the line position by d4 per character, and when the column exceeds the limit resets the column, bumps the line counter and calls the drawing routines.
+- `blit_masked_sprite_tiles_to_bitplanes`: Owns the blitter, computes source and destination offsets from d0-d4, sets blitter control and modulo registers, then loops four times copying masked tile data into bitplanes before disowning the blitter.
+- `blit_four_tiles_with_fixed_masks`: Owns the blitter, programs fixed first and last word masks and modulo values, then loops four times copying tile data from a3 and a4 into bitplanes before disowning the blitter.
+- `stub_fixed_constant_return`: This routine returns a fixed constant with no calls or logic, which looks like table data rather than code.
+- `frag_move_bsr_rts_2`: Short code fragment that copies 1994 to a fixed memory address, then calls another routine (2 times in a row), then returns.
+- `set_global_constant`: Stores a specific constant value into a global variable.
+- `frag_moveq_bsr_move_movea_clr_rts`: Short code fragment that loads 1 into d0, then calls another routine, then copies 1802 to a fixed memory address, then calls another routine, then copies a3 to a4, then calls another routine, then copies 293 to a fixed memory address, then copies 54 to a fixed memory address, then clears a fixed memory address, then returns.
+- `configure_blitter_and_draw_twice`: Stores the value 1994 into a global word variable, calls a setup routine, copies a3 to a4, sets d0 to 78 and adds 520 to d1, then calls a blit routine.
+- `frag_bsr_2`: Short code fragment that calls another routine (4 times in a row).
+- `toggle_flag_and_clear_byte`: Calls a routine, toggles a bit in a global word, calls a routine, calls a routine, calls a routine, clears a byte in a global variable, and returns.
+- `initialize_dark_seed_scene_2`: Loads two data tables by PC-relative addressing, sets mode 2 via a setup routine, clears a global flag byte, loads a value of an address decimal into a global variable, stores ASCII strings into a buffer, calls three timed subroutines with different parameters, then frees memory and returns.
+- `set_up_text_and_display_letter_a`: Clears a byte, calls a subroutine, writes letters M and A into a buffer, sets letter B, sets a flag, adds 32 to d1 and jumps to a display routine.
+- `toggle_display_and_dither_bitmaps`: Toggles bit 0 of a global word via eori, then calls several subroutines including one that selects palette pointers.
+- `initialize_dark_seed_scene_3`: Clears a global flag, loads an identifier string, sets up UI elements via repeated calls to a text-drawing helper with varying widths and colors, then checks the global flag to branch between two initialization paths: one that configures display parameters and another that loads scene data, registers sound bank identifiers, and iterates over a table of bitmap descriptors to dither or blit them.
+- `map_character_to_font_index`: Reads a byte from the buffer pointed to by a3 and maps it through a series of comparisons: space becomes 6, apostrophe becomes 39, hyphen becomes 37, period becomes 36, digits zero through nine are offset by subtracting 21, uppercase letters are offset by subtracting 65, and lowercase letters are offset by subtracting 97.
+- `draw_centered_text_run`: Calls a text-width routine repeatedly to sum widths, then allocates a text object and writes centered x and y positions plus per-character data into its fields.
+- `initialize_scene_and_load_objects`: Calls several setup subroutines, writes byte value 4 at offset 5 and words 40 and 400 at offsets 0 and 2 of a global object structure, then loads two data pointers and calls an object-loading routine twice with zero indices.
+- `initialize_scene_with_delay`: Loads a long constant into offset 22 of the structure in a3, calls several setup subroutines passing index values and pointers, stores byte 30 and word 9 into two global variables, then waits for a duration of 100 ticks before clearing a flag byte and branching to another routine.
+- `initialize_scene_with_sprites`: Loads a long constant into offset 22 of the structure in a3, calls several setup subroutines passing index values and pointers, stores byte 38 and word 10 into two global variables, then draws five sprite-like elements by calling a drawing routine with varying parameters before toggling a display-mode word and waiting.
+- `frag_movea_move_jsr`: Short code fragment that copies the memory at an offset from a3 to a1, then copies the memory at an offset from a3 to d0, then copies a fixed memory address to a6, then calls another routine.
+- `frag_move_moveq_jsr_rts_addq_bra`: Short code fragment that copies the memory at an offset from a3 to d1, then loads 0 into d0, then copies the memory at an offset from a3 to d0, then calls another routine, then returns, then adds 4 to a7, then jumps to another point in the code.
+- `frag_move_moveq_movea_jsr_beq_rts`: Short code fragment that copies the memory at an offset from a3 to d0, then loads 0 into d1, then copies a fixed memory address to a6, then calls another routine, then copies d0 to the memory at an offset from a3, then branches if the last result was zero, then returns.
+- `read_and_parse_file_header`: Calls two setup routines, stores the returned values into offsets 34 and 14 of the structure in a3, then uses the DOS library to read eight bytes from a file into a buffer.
+- `frag_movea_moveq_rol_adda`: Short code fragment that copies the memory at an offset from a3 to a4, then copies a4 to a5, then loads 25 into d5, then rotates d5 left by 5, then adds d5 to a4.
+- `read_file_chunks_in_loop`: Loops up to the count in d7 times, reading four bytes from a file via the DOS library into the buffer at a4, then interprets those bytes as a big-endian 16-bit length.
+- `decode_and_xor_tile_bitplanes`: Reads a tile record indexed by d7, then for each set bit in its mask XORs run-length encoded bytes into four 40-byte bitplane rows at offsets from a2, advancing a0 and toggling the flip flag.
+- `frag_jmp`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_2`: Short code fragment that jumps to another point in the code.
+- `open_hdfile_and_set_flag`: Calls the AmigaDOS open routine with mode 1002 and name 61, then closes the file handle and stores 1 or 0 at address 54 depending on success.
+- `read_device_disk_label`: Checks a global flag; if zero it stores d2 into a global, calls a device scan routine, and if successful checks whether the target is unit 1006.
+- `check_flag_and_call_library_minus_36`: Tests a global flag at offset 54; if nonzero it loads the library base from a global pointer and calls the function at offset -36 of that base, returning its result in d0 with d0 zeroed.
+- `check_flag_and_call_library_minus_48`: Tests a global flag at offset 54; if nonzero it loads the library base from a global pointer and calls the function at offset -48 of that base, returning its result in d0 with d0 zeroed.
+- `frag_tst_bne_movem_jsr_bpl_moveq_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then saves registers on the stack, then calls another routine, then restores saved registers from the stack, then tests d0, then branches if the last result was not negative, then loads 1 into d0, then returns.
+- `call_library_vector_66`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
+- `dispatch_library_call_via_base`: Tests a global flag at offset 54; if nonzero it loads the library base from a global pointer and calls the function at offset -36 of that base, returning zero.
+- `frag_movea_jsr_move_moveq_rts`: Short code fragment that copies a location in the code to a6, then calls another routine, then copies d0 to d1, then loads 0 into d0, then returns, then copies a location in the code to a6, then calls another routine, then copies d0 to d1, then loads 0 into d0, then returns.
+- `scan_four_slots_for_match`: Stores d0 in a global, zeroes a counter, then repeatedly calls two helpers comparing counter against four, incrementing the counter and returning minus one if all four fail or the counter value otherwise.
+- `open_trackdisk_device_and_request`: Opens the trackdisk device through library calls, adds and removes a message port, sends an I/O request and returns the result.
+- `execute_device_io_sequence`: Performs a sequence of operations using function pointers retrieved from a global variable, involving device-related library calls.
+- `check_saved_disk_signature`: Opens and reads a disk block through the DOS library, compares the first ten bytes of the read buffer against a table entry indexed by the saved d1, and returns zero on match or minus one otherwise.
+- `fold_bytes_to_six_bits`: Adds the low and high bytes of a shared word and returns the sum masked to six bits.
+- `skip_count_terminated_entries`: Reads a count and walks past that many entries in a shared table, each entry ending in a byte of all ones.
+- `search_table_for_byte`: Iterates through a table of pointers to find an entry where a byte at a specific offset matches a given value.
+- `compact_and_sort_object_pointer_table`: Walks a table of 60 long-word pointers starting from a PC-relative address, compacting it by moving each nonzero pointer into the first empty slot and clearing the original.
+- `sort_object_table_by_priority_byte`: Walks the object pointer table and swaps adjacent entries so pointers are ordered by the byte at offset 6, leaving the table sorted in place.
+- `allocate_and_initialize_sprite_2`: Calls a helper to get a sprite type count, allocates chip memory for a sprite descriptor whose size depends on bit flags (256, 336, or 376 bytes), stores the type byte at offset 55, priority 1000 at offset 38, width and height as words, and attribute bytes at offsets 4 through 6.
+- `allocate_and_initialize_sprite`: Allocates forty bytes of chip memory for a sprite descriptor, initializes its width, height, and bitplane pointers based on the dimensions passed in registers, and copies the source pixel data into the new buffer using a blitter operation if a specific flag is set.
+- `blit_sprite_with_blitter`: Owns the blitter, programs BLTCON and pointer registers from the sprite descriptor, waits for the blit, then disowns the blitter and returns.
+- `check_hotspot_bounds_and_trigger`: Computes a screen position from the object's x and y fields, compares it against per-scene hotspot limits, and if inside, sets up a temporary graphics context and calls the trigger routine.
+- `build_compressed_index_table`: Reads three-byte entries from a source table, writing sequential indices into a destination buffer for each marker byte until a terminator, then stores the count and a zero byte.
+- `blit_compressed_tilemap_rows`: Owns the blitter, decodes run-length tile rows from a buffer, programs blitter pointers and modulo registers, and blits each tile row before releasing the blitter.
+- `process_object_visibility_and_blit`: Iterates two lists of object descriptors, toggling per-object visibility bits based on a global parity variable and checking flags at offset 5 and bitmask at offset 13; for visible objects it computes screen coordinates from offsets 14 and 16, calls blit helpers to render them, and handles special object type 120 by calling a delay routine before re-evaluating.
+- `compute_bitmask_and_copy_planes`: Disables blitter DMA, then iterates over two sets of bitmap planes (counts from offsets 34 and 2 of the source descriptor in a0) accumulating a bitmask into a local table based on whether each plane's accumulated offset exceeds 1000.
+- `compare_bitmaps_with_mask_table`: A large routine that processes bitmap data in multiple modes selected by bit tests on a mask table.
+- `perform_blitter_loop`: Acquires the blitter, iterates through a list of values to update hardware registers, and then releases the blitter.
+- `blit_masked_sprite_rows_to_screen`: Owns the blitter, sets up masked blit registers from sprite descriptors in a0/a1 and a2, then blits each row to the screen and disowns the blitter.
+- `blit_masked_rows`: Calculates bitplane masks and dimensions to perform a series of blitter operations on a specified number of rows.
+- `check_signed_value`: Compares a value stored in a data register against zero and returns if the value is negative.
+- `blit_sprite_pair_columns_swap`: Reads two sprite descriptors, computes scaled source offsets, opens the graphics library, sets blitter registers, then loops over the sprite count blitting each pair with a0 as source and a1 as destination.
+- `blit_sprite_pair_rows_swap`: Mirrors routine A with a0 and a1 roles exchanged: computes scaled offsets, opens graphics library, sets blitter registers, then loops blitting each pair with a0 as destination and a1 as source.
+- `dispatch_byte_to_two_handlers`: Saves registers, loads the global pointer at a5, and if nonzero calls one handler with d0 byte in d4, otherwise calls a second routine, then restores registers and returns.
+- `dispatch_animation_frame_via_engine`: Saves registers, calls the frame update routine, and if it returns zero sets a6 to the Exec base, clears d4, loads a5 from a2 and calls two further routines before restoring registers.
+- `build_and_launch_animation_objects`: Walks object lists at offsets from d2, increments flags and copies coordinates into each object, calls the object setup routine, then issues library calls to launch up to fifty objects.
+- `update_object_animation_frames`: Iterates through an array of up to 14 objects and decrements a frame delay counter at offset 12 for each active object.
+- `handle_object_scroll_and_action`: Tests bit 2 at offset 8 of the object in a0; if set it decrements a countdown byte at offset 53 and clears a flag when it reaches zero.
+- `allocate_and_init_sprite_slot`: Calls the allocator, takes the returned slot pointer from (a2), clamps d1 and d2 against the slot limit, stores flags, coordinates, dimensions and the frame table pointer into the slot, and returns -1 on failure.
+- `draw_rotating_sprite_ring_by_direction`: Saves registers, sets up the blitter base and graphics library pointer, then reads two global bytes for direction and mode.
+- `draw_rotated_sprite_ring`: Calls the blit setup routine repeatedly to draw a ring of sprites, stepping d1 and d3 by 240 each iteration until the angle wraps, then restores registers and returns.
+- `draw_four_sprites_with_blitter`: Calls two graphics library functions to initialize the blitter, then writes control words into the sprite structure at a3 including dimensions of 38 decimal, a mask value of negative one, and a palette entry of 1994.
+- `setup_and_draw_four_sprites`: Calls graphics library functions, sets sprite control words in a3, then loops four times adding d1 to coordinates read from a0 and a1 and blitting each sprite.
+- `frag_jmp_3`: Short code fragment that jumps to another point in the code.
+- `clamp_scaled_value_into_struct`: Scales a shared value by two byte factors taken from a structure, shifting right by seven bits after each step.
+- `find_best_matching_grid_cell`: Takes two direction words in d0 and d1, masks bit 3 from each, then examines up to four candidate cells in a grid table by multiplying an index by 52 decimal and reading the value at offset 49 of each entry.
+- `store_bit_two_flag`: Stores a register byte masked with the value two through an address register pointer.
+- `copy_global_variable`: This routine loads a value from a global variable into a register, stores that value into another global variable, and then returns.
+- `compute_scroll_offset_from_velocity`: Reads a velocity word from offset 10 of a parent structure, optionally adds a distance correction computed by calling another routine and dividing by a divisor at offset 6, then combines it with a byte at offset 44 shifted left by 8 and a scaled value from offset 18 of a child structure.
+- `store_value_when_delta_large`: Compares a 32-bit input with a stored value and, when the difference passes a fixed threshold, calls another routine and stores its result in a word field.
+- `scale_and_multiply_value`: Saves registers d2-d3, then if the word in d1 is nonzero, takes the absolute value of d0 and multiplies it by 1000 (decimal), then multiplies d1 by a global 16-bit value and calls another routine.
+- `frag_move_bra`: Short code fragment that copies d2 to d0, then jumps to another point in the code.
+- `validate_object_and_test_flags`: Loads a longword from the address in a2; if zero it branches away.
+- `frag_cmpi_bne_movea_bsr_bra`: Short code fragment that compares the memory at an offset from a2 with 1, then branches if the last result was not zero, then copies a2 to a0, then calls another routine, then jumps to another point in the code.
+- `advance_object_scroll_segment_2`: Checks if the state byte at offset 49 of the object structure in a2 equals 6, and if so loads a new pointer from the source table into offset 8, sets the width at offset 20, calls a scaling routine to compute a value stored at offset 28, and updates the state byte to 5.
+- `frag_move_bra_2`: Short code fragment that copies 4 to the memory at an offset from a2, then copies the memory at an offset from a5 to the memory at an offset from a2, then copies d2 to the memory at an offset from a2, then jumps to another point in the code.
+- `frag_cmpi_bne_movea_move_moveq_bra`: Short code fragment that compares the memory at an offset from a2 with 3, then branches if the last result was not zero, then copies the memory at an offset from a5 to a0, then copies a0 to the memory at an offset from a2, then branches if the last result was not zero, then copies 1 to the memory at an offset from a2, then loads 0 into d4, then jumps to another point in the code.
+- `advance_object_scroll_segment`: Initializes an object's scroll state by loading a segment width from the source table, setting a phase byte at offset 49 to 2, and computing a scaled pixel value via a helper call.
+- `frag_move_bra_3`: Short code fragment that copies 4 to the memory at an offset from a2, then copies d2 to the memory at an offset from a2, then jumps to another point in the code.
+- `initialize_object_scroll_from_source`: Advances a0 by 4 and stores it as a pointer at offset 8 of the object in a2.
+- `frag_moveq_move_add_bmi_cmpi_bra`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a2 to d0, then adds the memory at an offset from a2 to d0, then branches if the last result was negative, then compares d0 with 32768, then branches if the last result was negative, then copies 32768 to d0, then jumps to another point in the code.
+- `update_object_scroll_and_flags`: Clears a 16-bit field at offset 40 of the object in a2, subtracts d2 from the longword at offset 20, then calls another routine passing a2 as a0 and saves the returned word into d4.
+- `initialize_scroll_from_object_state`: Tests bit 7 at offset 16 of a3; if set it sets bit 4 at offset 50 of the object in a2 and calls another routine.
+- `frag_move_clr_movea_jsr_rts`: Short code fragment that copies 1000 to the memory at an offset from a1, then clears the memory at an offset from a1, then copies a fixed memory address to a6, then calls another routine, then returns.
+- `clear_structure_high_bits`: It runs a fixed loop three times, then clears the high bit of sixteen consecutive bytes in a global structure, and finally clears the high bit of a single byte at the start of that structure.
+- `store_pow2_mask_and_flag`: It computes a power-of-two mask from a register value and stores it into a structure, sets a flag byte, and conditionally writes a constant into a hardware register.
+- `decrement_counters_and_clear_structure`: Loads a pointer from the address in a0 into a1, then if the byte at offset 15 of that structure is not equal to 16, decrements the bytes at offsets 14 and 109 of two structures.
+- `init_struct_and_toggle_flag`: It initializes several fields of a structure with fixed values, then toggles and clears specific bits of a flag byte.
+- `frag_move_cmpi_bne_moveq_lsl_bra`: Short code fragment that copies the memory at a1 to d0, then compares d0 with 5, then branches if the last result was not zero, then loads 0 into d0, then copies the memory at an offset from a1 to d0, then shifts d0 left by 7, then copies d0 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_cmpi_bne_move_andi_or_bra`: Short code fragment that compares d0 with 37, then branches if the last result was not zero, then copies the memory at an offset from a0 to d0, then masks d0 with 16256, then merges the memory at an offset from a1 into d0, then copies d0 to the memory at an offset from a0, then jumps to another point in the code.
+- `apply_sprite_command_byte`: Dispatches on a command byte in d0; for command 6, if the word at offset 4 of the structure in a0 is zero, it clamps the byte at offset 1 of the source in a1 to a maximum of 24, stores it at offset 12, multiplies the word at offset 8 by that value divided by 8192, stores the result at offset 10, and sets bit 7 of the flags byte at offset 16.
+- `frag_cmpi_bne_move_beq_addq_bra`: Short code fragment that compares d0 with 7, then branches if the last result was not zero, then copies the memory at an offset from a1 to d0, then branches if the last result was zero, then adds 1 to d0, then copies d0 to the memory at an offset from a0, then jumps to another point in the code.
+- `clear_bit_flag_on_condition`: Compares d0 with 10 and branches away if not equal, otherwise loads a byte from offset 1 of the structure in a1 into d0 and checks it against 64.
+- `frag_bset_bra`: Short code fragment that sets bit 0 of the memory at an offset from a0, then jumps to another point in the code.
+- `frag_cmpi_bne_btst_beq_bset_bra`: Short code fragment that compares d0 with 64, then branches if the last result was not zero, then tests bit 6 of the memory at an offset from a1, then branches if the last result was zero, then sets bit 3 of the memory at an offset from a0, then jumps to another point in the code.
+- `clear_flags_and_reset_table_entries`: Clears bits 2 and 3 at offset 16 of the structure in a0, then loads a pointer to a global table into a1.
+- `frag_cmpi_bne_btst_beq_bset_bra_2`: Short code fragment that compares d0 with 65, then branches if the last result was not zero, then tests bit 6 of the memory at an offset from a1, then branches if the last result was zero, then sets bit 2 of the memory at an offset from a0, then jumps to another point in the code.
+- `frag_bclr_move_bra`: Short code fragment that clears bit 2 of the memory at an offset from a0, then copies 255 to the memory at an offset from a2, then jumps to another point in the code.
+- `frag_cmpi_bne_moveq_beq_bmi_bra`: Short code fragment that compares d0 with 81, then branches if the last result was not zero, then loads 0 into d0, then compares the memory at an offset from a1 with 64, then branches if the last result was zero, then branches if the last result was negative, then loads 1 into d0, then jumps to another point in the code.
+- `frag_move_bsr_bra_2`: Short code fragment that copies a fixed memory address to d0, then calls another routine, then jumps to another point in the code.
+- `frag_cmpi_bne_move_bra`: Short code fragment that compares d0 with 100, then branches if the last result was not zero, then copies the memory at an offset from a1 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_cmpi_bne_move_bra_2`: Short code fragment that compares d0 with 101, then branches if the last result was not zero, then copies the memory at an offset from a1 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_cmpi_bne_bsr_bra`: Short code fragment that compares d0 with 121, then branches if the last result was not zero, then calls another routine, then jumps to another point in the code.
+- `frag_cmpi_bne_bsr_bra_2`: Short code fragment that compares d0 with 123, then branches if the last result was not zero, then calls another routine, then jumps to another point in the code.
+- `frag_cmpi_bne_bset_bsr_bra`: Short code fragment that compares d0 with 126, then branches if the last result was not zero, then sets bit 1 of the memory at an offset from a0, then calls another routine, then jumps to another point in the code.
+- `frag_cmpi_bne_bclr_bsr_bra`: Short code fragment that compares d0 with 127, then branches if the last result was not zero, then clears bit 1 of the memory at an offset from a0, then calls another routine, then jumps to another point in the code.
+- `frag_cmpi_bne_bsr_rts`: Short code fragment that compares d0 with 120, then branches if the last result was not zero, then calls another routine, then returns.
+- `assemble_value_and_scale_diff`: Assembles a 16-bit value from two bytes and stores it in a voice field.
+- `signed_32bit_division`: Divides two 32-bit values by calling an unsigned divide routine, and negates the quotient when the two operands have different signs.
+- `frag_jsr_move_rts`: Short code fragment that calls another routine, then copies d1 to d0, then returns.
+- `frag_jsr_rts`: Short code fragment that calls another routine, then returns.
+- `perform_32bit_division`: Calculates the quotient and remainder of a 32-bit integer division using inputs in registers d0 and d1, returning the result in a concatenated 64-bit value.
+- `multiply_32bit_fixed_point`: The routine takes two 32-bit fixed-point values from registers and returns a 32-bit fixed-point product.
+- `interpolate_fixed_point_value_from_table`: Uses the high byte of d0 as an index into a global word table to read two adjacent entries, computes their difference scaled by the low byte of d0 (with rounding offset 128), adds the result to the first entry, sets bit 0, and performs a conditional right shift when the high byte is below 32 before returning the final value in d0.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `allocate_audio_channels_and_init_ports`: Reads channel count from d0, allocates a 68-byte-per-channel memory block via exec AllocMem, fills channel structures and message ports, opens the audio device, and returns zero on success or one on failure.
+- `free_audio_resources`: Saves a6 to the stack, calls two routines, and if a global variable is not zero, calls a routine with a pointer from a global variable and clears that global variable.
+- `init_audio_device`: Sets up the sound channel table and opens the audio device through the exec library, copying prepared data into place and handling the device's message replies.
+- `close_device_and_clear_sound_slots`: If the sound-active flag is set, clears two flag bits, calls three helpers, loops over four 52-byte sound slots clearing bit 3 and calling a stop helper, then closes the exec device and clears the active flag.
+- `activate_grid_cell_entity_2`: Activates a grid cell entity by searching a table of four entries for a matching pointer from the first argument, then stores the input direction byte and sets flags on the matched entry.
+- `activate_grid_cell_entity`: Tests bit 0 at offset 16 of the structure in a2 to select direction 0 or 1, passes that value with d2 to find_best_matching_grid_cell, and if a valid entity pointer is returned stores it in a5.
+- `send_message_and_update_input_2`: If the descriptor at a0 has a nonzero field at offset 12, retrieves a message from a port via GetMsg, fills its fields (type 3, reply port computed from offsets 4 and 8 of the descriptor), sends it via library call -30, and if the message was replied to, calls ReplyMsg; otherwise returns immediately.
+- `send_message_and_update_input`: If the descriptor at a0 has a nonzero field at offset 12, retrieves a message from a port via GetMsg, fills its fields (type 3, reply port computed from offsets 4 and 8 of the descriptor, length from offset 12), calls a function pointer from a global library base, then replies to it via ReplyMsg if the done flag is set.
+- `frag_clr_bra`: Short code fragment that clears the memory at a5, then clears the memory at an offset from a5 (4 times in a row), then jumps to another point in the code.
+- `match_entity_and_set_flag`: Looks up an entry in a global table of 52-byte records indexed by a global byte counter, verifying that the record pointer matches the object in a0 and that its type field at offset 49 is greater than 3.
+- `frag_cmp_bne_btst_move_bra`: Short code fragment that compares d0 with the memory at an offset from a2, then branches if the last result was not zero, then tests bit 3 of the memory at an offset from a0, then branches if the last result was not zero, then copies 3 to the memory at an offset from a2, then jumps to another point in the code.
+- `frag_bset_movea_rts`: Short code fragment that sets bit 2 of the memory at an offset from a2, then copies the top of the stack to a2, then returns.
+- `validate_entry_and_set_global_flag`: Checks that a global byte is nonzero and that the first record pointer in a table matches the object in a0, then tests bit 3 of the byte at offset 16 of that object.
+- `process_list_with_flags`: Loops through a linked list of structures, setting a flag byte and conditionally setting a bit while advancing pointers until a counter reaches zero.
+- `decrement_and_clear_matching_structure`: It loops through a fixed number of entries in a table of structures looking for a matching pointer.
+- `iterate_structures_and_toggle_flags`: Loops four times, calling another routine for each of four structures stored consecutively in a table whenever the first field of that structure is nonzero, advancing by a fixed stride each iteration.
+- `store_table_entry_pointer`: Stores the address of a shared table entry, selected by masking the input value and multiplying by a fixed stride, into a pointer supplied in a register.
+- `store_word_and_call_result`: Stores an input word in a shared global, calls another routine and stores its result in a second global.
+- `get_global_word`: Loads a word from a global variable into d0 and returns.
+- `frag_movea_move_lea_rts`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to d0, then loads the address of a fixed memory address into a1, then copies a0 to the memory at an offset from a1, then copies d0 to the memory at an offset from a1, then returns.
+- `update_fire_button_flag`: Calls a routine that reads a controller-port register, then sets bit one of a shared flag byte when the reading is zero and clears it otherwise.
+- `check_fire_flag_clear`: Returns one when bit one of a shared flag byte is clear, and zero otherwise.
+- `process_camera_scroll_queue_2`: Processes pending camera scroll commands by checking a flag at offset 5 of a control structure, updating a word at offset 92 and a flags byte at offset 111 of a state structure, then iterating over four entity pointers in a table of 52-byte records to set bit 7 at offset 16 of each.
+- `process_camera_scroll_queue`: Iterates through a queue of scroll commands, decrementing a timer at offset 2 of each entry and processing entries when the timer expires or a specific flag is set.
+- `check_flag_and_clear_counter`: Compares d1 with 128 and branches away if not equal, then reads a longword from offset 12 of the structure in a4, shifts it right by 8 bits, and compares the result with the word at offset 4 of the table in a2.
+- `init_script_frame_state`: Copies the 16-bit value at offset 98 of the structure in a4 to offset 100, computes the difference between the byte at offset 1 of the script data shifted left by four and that same value, storing the result at offset 102.
+- `frag_cmpi_bne_btst_beq_movea_clr_bra`: Short code fragment that compares d1 with 255, then branches if the last result was not zero, then tests bit 4 of the memory at an offset from a4, then branches if the last result was zero, then copies the memory at an offset from a4 to a0, then copies the memory at a0 to a2, then clears the memory at an offset from a4 (2 times in a row), then jumps to another point in the code.
+- `frag_bclr_bra`: Short code fragment that clears bit 0 of the memory at an offset from a4, then jumps to another point in the code.
+- `handle_command_e0_voice_play`: When the command byte in d1 equals 224 (decimal 224), extracts two 7-bit data bytes from offsets 5 and 4 of the display-list entry in a2, masks each with 127, and stores them into the voice structure pointed to by a7.
+- `dispatch_display_list_command_176`: Compares the command byte in d1 against 176 and branches away if they differ.
+- `dispatch_display_list_command_192`: Compares the command byte in d1 against 192 and branches away if they differ.
+- `process_display_list_command`: Handles command byte 160 from the display list entry in a2 by reading the sub-command at offset 4; for sub-command 1 it signals the task stored at offset 28 of the structure in a4 with the signal mask at offset 32, and for other sub-commands it branches to a separate handler.
+- `dispatch_display_list_command`: When the command byte in d0 equals 2, reads the active count at offset 108 of the structure in a4, skips if it equals 4, otherwise increments it, stores the parameter byte from d1 into the slot at offset 104 indexed by the old count, and writes the pointer a2+6 as a long into the four-longword table at offset 48 indexed by that count.
+- `decrement_active_count_and_load_next`: If the command byte in d0 equals 3 and the active count at offset 108 of the structure in a4 is nonzero, decrements that count, checks whether the entry at index (count minus 1) in the byte array starting at offset 104 is nonzero, decrements it, loads a pointer from the word table at offset 48 into a2, and clears the longs at offsets 8 and 36 of the structure before falling through to shared continuation code.
+- `frag_move_bra_4`: Short code fragment that copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_addq_bra`: Short code fragment that adds 6 to a2, then jumps to another point in the code.
+- `advance_timer_and_check_threshold`: Stores a2 into offset 44 of the structure in a4, then if the long at offset 20 is nonzero, adds the value at offset 12 to the accumulator at offset 24 and compares it against the threshold at offset 20; when the accumulator reaches or exceeds the threshold, it sums the words at offsets 100 and 102, calls a helper routine with that sum, and clears the threshold field at offset 20 to zero.
+- `compute_and_set_record_flag`: Calls two routines to compute a value from fields at offsets 102 and 100 of the structure in a4, adds them via another routine, then calls a third routine with the longword at offset 16.
+- `poll_records_and_merge_flags`: Loops over a block of records indexed by d2, testing bit 3 of the byte at offset 50 of each record; when set it copies the record pointer to a0 and calls another routine, then advances the pointer by 52 bytes.
+- `advance_table_loop_counter`: Decrements a loop counter and repeatedly advances through a shared table, skipping entries that match a marker with a zero flag.
+- `trigger_cause_and_loop`: Sets a global byte to 5, stores a value from a register into a global pointer, calls a routine, and loops if a certain global byte is not zero.
+- `initialize_and_setup_audio`: Calls a routine and, when it reports success, clears two flag bits, performs several setup and division side effects, and then stores a byte from one table into another.
+- `frag_jsr_beq_bset_rts`: Short code fragment that calls another routine, then branches if the last result was zero, then sets bit 4 of a fixed memory address, then returns.
+- `clear_bit_and_walk_table`: Clears a bit in a global variable twice, then walks a table of integers in fixed strides, invoking a routine through each entry that is not zero.
+- `frag_bset_rts`: Short code fragment that sets bit 0 of a fixed memory address (2 times in a row), then returns.
+- `select_entry_and_call_handler`: Reads a longword from offset 4 of the stack frame, compares it against a global threshold at address 2052, and branches away if negative.
+- `return_constant`: Returns the constant an address in d0 to the caller without any other effect.
+- `frag_movem_move_bra`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to d0, then copies the memory at an offset from a7 to d1, then copies the memory at an offset from a7 to d2, then copies the memory at an offset from a7 to d3, then copies the memory at an offset from a7 to d4, then jumps to another point in the code.
+- `push_registers_and_trigger_cause`: Pushes several registers onto the stack, sets a global byte to 1, stores the stack pointer in a global variable, calls a routine, and loops if a certain global byte is not zero before restoring registers and returning.
+- `frag_movem_movea_move_bra`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to d0, then copies the memory at an offset from a7 to d1, then copies the memory at an offset from a7 to d2, then copies the memory at an offset from a7 to d3, then jumps to another point in the code.
+- `post_async_reply_with_saved_registers`: Saves d2-d3/a6 and a 14-byte argument block on the stack, stores the block pointer and a request code of 2 in globals, calls exec Cause through a6, then waits until the global request code clears and returns the stored block pointer in d0.
+- `frag_move_movea_lea_jsr_tst_bne_rts`: Short code fragment that copies 3 to a fixed memory address, then copies d0 to a fixed memory address, then copies a6 to the stack, then copies a fixed memory address to a6, then loads the address of a fixed memory address into a1, then calls another routine, then copies the top of the stack to a6, then tests a fixed memory address, then branches if the last result was not zero, then returns.
+- `poll_message_and_dispatch`: Tests bit 3 of a byte at offset 50 of the structure in a0; if set, it retrieves a message from a port using exec.GetMsg, sets the message priority to 2 and clears two bytes, encodes a value from offset 46 into a longword at offset 24, then posts the message via a library call.
+- `clear_bit_and_maybe_recurse`: Clears bit 3 of a byte at offset 80 of a structure in a2, zeroes bytes at offsets 48 and 47, and if the byte at offset 47 is not equal to the byte at offset 46, it calculates an offset and calls another routine.
+- `cause_signal_and_wait`: Stores 4 in word 81c and d0 in long 81e, calls exec.Cause via a6 with a1 pointing at 878, then spins until word 81c is zero and returns the stored long 81e in d0.
+- `process_port_event_messages`: Checks a global event type flag; if it equals one, it retrieves a structure pointer, clears the flag, calls a routine to process grid cells, and if successful updates a port message table entry with direction data and sets a pending flag.
+- `send_port_messages_for_event`: When the input code equals 2, retrieves a structure from a global pointer and clears it, then calls a lookup routine to find a matching grid cell.
+- `reply_message_and_clear_flag`: Copies the pointer in a3 to a1, loads a fixed address into a6, and calls another routine through that library base (exec.ReplyMsg).
+- `frag_movea_jsr_moveq_bclr_bra`: Short code fragment that copies a fixed memory address to a6, then calls another routine, then loads 0 into d3, then copies d2 to a1, then clears bit 3 of the memory at an offset from a1, then jumps to another point in the code.
+- `initialize_structure_and_update_pointer`: Stores value 2 at offset 48 and copies the byte from offset 46 to offset 47 of the structure in d2.
+- `process_selection_by_d2_code`: When d2 equals 3, indexes into a 52-byte record table using the low two bits of a global selection value, compares the stored pointer at offset 12, and if bit 3 of the flag byte at offset 50 is set calls another routine then clears offsets 48 through 50 and the pointer; also checks a linked next-record via offset 47 against offset 46 and repeats the clear.
+- `match_record_index_and_process`: Checks whether d2 equals 4; if so it reads a global longword, masks its low 2 bits, multiplies by 52 (decimal 52) to compute an offset into a table at a fixed address, adds that offset to the table base in a2, and compares the longword at offset 12 of the selected record with the saved global value.
+- `frag_clr_bra_2`: Short code fragment that clears a fixed memory address, then jumps to another point in the code.
+- `check_d2_five_and_flag_then_call`: If d2 equals 5, clears the longword at 1294, tests bit 0 of byte 1305, and when set calls a routine and stores 1 back; returns 0 after restoring registers.
+- `allocate_buffer_pair_with_header`: Allocates a 16-byte header structure with exec.AllocMem using chip memory (attributes a fixed address), then allocates a second buffer of size d0+d1 with fast memory (attributes 2).
+- `free_linked_list_from_slot_table`: Takes a slot index in d0, doubles it twice to compute a byte offset into a global pointer table, loads the head pointer from that entry, and clears the table slot.
+- `free_two_buffers_in_record`: Uses d0 as an index multiplied by 22 to address a record in a table.
+- `reset_sound_system_by_mode`: Depending on d0 mode, frees all 64 sound slots and entries, then releases each active sample buffer, clears counters and sets timer and flag values.
+- `load_sound_bank_from_file`: Opens a file (or uses a provided handle), validates an eight-character header, reads sound sample entries allocating chip memory buffers for each via a loop, then reads instrument definitions into a 22-byte-per-entry table with associated waveform data buffers also loaded in a second loop.
+- `frag_tst_bne_moveq_rts_movea_lea_jsr`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then loads 0 into d0, then returns, then copies a fixed memory address to a6, then loads the address of a fixed memory address into a1, then calls another routine, then loads 0 into d0, then returns.
+- `frag_bsr_moveq_rts`: Short code fragment that calls another routine, then loads 0 into d0, then returns.
+- `frag_bsr_moveq_rts_2`: Short code fragment that calls another routine, then loads 0 into d0, then returns.
+
+### Dark Seed v1.0 (1993)(Cyberdreams)(FR)(Disk 1 of 7)[cp manual code].adf:bootblock
+
+- `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.

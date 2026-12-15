@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (952224 top-level bytes in 71 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 105 raw-word lines |
-| Functions named and described | pass, 416 of 416 named (0 author symbols), 416 of 416 described (185 by rule, 120 by the local model) |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 114 raw-word lines |
+| Functions named and described | pass, 472 of 472 named (0 author symbols), 472 of 472 described (230 by rule, 129 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3514 of 3514 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 1536 bytes, 9 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7208 of 7208 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7540 of 7540 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 53886 |
-| code | 49152 |
-| data | 846114 |
+| asset | 52856 |
+| code | 51708 |
+| data | 844588 |
 | unused | 3072 |
 
 ## Code units
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Shadow Dancer (1991)(U.S. Gold)[cr SR][t +4 Supplex].adf:bootblock | 1 | 36 | 1 |
 | logged disk load from Shadow Dancer (1991)(U.S. Gold)[cr SR][t +4 Supplex].adf boot-block load | 1 | 0 | 0 |
 | logged disk load from Shadow Dancer (1991)(U.S. Gold)[cr SR][t +4 Supplex].adf boot-block load | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7051 | 406 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7383 | 462 |
 | Shadow Dancer (1991)(U.S. Gold)[cr SR][t +4 Supplex].adf bytes 12800-13824 (code never loaded by a reference run) | 1 | 121 | 9 |
 | Shadow Dancer (1991)(U.S. Gold)[cr SR][t +4 Supplex].adf bytes 28672-29184 (code never loaded by a reference run) | 1 | 0 | 0 |
 
@@ -134,7 +134,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_enemy_ai_state_machine`: Reads a global input or state bitmask and dispatches enemy behavior by testing individual bits, setting animation frame at offset 13, velocity components at offsets 8-10, and direction flags on the object structure in a0.
 - `frag_move_add_bgt_bchg_lea_bra`: Short code fragment that copies the memory at an offset from a0 to d0, then adds d0 to the memory at an offset from a0, then branches if the comparison was greater, then copies 32 to the memory at an offset from a0, then flips bit 4 of the memory at a0, then loads the address of a location in the code into a1, then jumps to another point in the code.
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
-- `update_object_timer_and_state`: Tests the word at offset 8 of the structure in a0; if positive, clears bit 2 of byte 0 and checks bit 5 of byte 1.
+- `update_timer_and_advance_counter`: Checks a global variable for value four and branches away if matched, otherwise tests the 16-bit timer at offset 8 of the object in a0; if positive it clears bit 2 of the flags byte, checks bit 5 of the byte at offset 1, and either resets the timer to zero with state byte 4 at offset 13 or increments the timer by 18, clamping it to 112.
 - `frag_tst_beq_bmi_bra`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was zero, then tests the memory at an offset from a0, then branches if the last result was negative, then jumps to another point in the code.
 - `frag_bset_tst_bmi_bclr_bra`: Short code fragment that sets bit 4 of the memory at a0, then tests the memory at an offset from a0, then branches if the last result was negative, then clears bit 4 of the memory at a0, then jumps to another point in the code.
 - `frag_move_tst_bmi_rts`: Short code fragment that copies 2 to the memory at an offset from a0, then tests the memory at an offset from a0, then branches if the last result was negative, then returns.
@@ -172,6 +172,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra`: Short code fragment that jumps to another point in the code.
 - `frag_lea_bra`: Short code fragment that loads the address of a location in the code into a5, then jumps to another point in the code.
 - `process_entity_update_dispatch`: Stores two longwords of value a fixed address into a table pointed to by a5, then dispatches entity processing based on the animation frame byte at offset 13 of the entity in a0, calling a handler from a jump table indexed by that byte and subsequently setting or clearing bit 15 of the word at offset 6 depending on the byte at offset 12.
+- `dispatch_entity_update_handler`: Initializes two global words to a constant value, then checks whether the state byte at offset 13 of the object in a0 equals 16; if not, it verifies coordinate bounds and dispatches through a function-pointer table indexed by that state byte, then calls position update, timer decrement, and object copy subroutines, finally setting or clearing bit 15 of the word at offset 6 based on the flag at offset 12.
 - `frag_addq_bset_bra`: Short code fragment that adds 4 to a7, then sets bit 5 of the memory at an offset from a0, then jumps to another point in the code.
 - `frag_addq_clr_movea_bra`: Short code fragment that adds 4 to a7, then clears the memory at an offset from a0, then copies the memory at an offset from a5 to a1, then jumps to another point in the code.
 - `frag_addq_bset_move_movea_bra`: Short code fragment that adds 4 to a7, then sets bit 5 of the memory at an offset from a0, then copies 16 to the memory at an offset from a0, then copies the memory at an offset from a5 to a1, then jumps to another point in the code.
@@ -244,11 +245,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_moveq_move_movea_jmp_2`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a1 to d0, then copies a location in the code to a6, then jumps to the address in a6.
 - `initialize_object_field_loop`: Stores 12 at offset 13 and 128 at offset 46 of the object structure in a1, then loops 11 times calling another routine with a0 set to the object pointer and d7 as a counter.
 - `frag_move_rts_4`: Short code fragment that copies 8 to the memory at an offset from a1, then returns.
+- `frag_move_bsr_addq_bne_st_moveq_lea_dbr`: Short code fragment that copies 2 to d1, then calls copy_and_flag_object, then adds 2 to the memory at an offset from a0, then branches if the last result was not zero, then sets the memory at an offset from a0 to all ones, then loads 3 into d7, then loads the address of a location in the code into a6, then calls frag_move_tst_beq_sub_bgt_clr_bra, then loops back while counting down d7, then returns.
 - `frag_move_add_rts`: Short code fragment that copies the memory at an offset from a1 to the memory at an offset from a0, then adds the memory at an offset from a1 to d0, then adds the memory at an offset from a0 to d0, then copies d0 to the memory at an offset from a0, then returns.
 - `frag_move_tst_beq_sub_bgt_clr_bra`: Short code fragment that copies the memory at an offset from a0 to d0, then tests the memory at an offset from a0, then branches if the last result was zero, then subtracts d1 from d0, then branches if the comparison was greater, then clears the memory at an offset from a0, then jumps to another point in the code.
 - `frag_add_cmp_blt_move_rts`: Short code fragment that adds d1 to d0, then compares d0 with 72, then branches if the comparison was less, then copies 1 to the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then returns.
 - `copy_and_flag_object`: Copies data from one object structure to another, specifically copying the word at offset 2 and the long at offset 8 from the source to the destination.
 - `update_object_position`: Updates an object's position coordinates by adding calculated values from a source structure to its current position, then sets up object properties and flags.
+- `frag_bsr_moveq_subi_subq_bra`: Short code fragment that calls copy_and_scale_position, then loads 4 into d0, then calls frag_jmp, then subtracts 16 from the memory at an offset from a3, then subtracts 8 from the memory at an offset from a3, then jumps to another point in the code.
+- `decrement_timer_and_release_object`: Tests the 16-bit timer at offset 56 of the object in a0; if nonzero it decrements it and returns, otherwise it clears bit 0 of the flags byte, loads 3 into d0, calls a subroutine, then checks the word at offset 40 and branches to either release the object slot or continue processing.
+- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
 - `update_object_animation_state`: Decrements a countdown byte at offset 47 of the object structure in a0 by 3, then branches to another routine.
 - `frag_moveq_move_movea_jsr_bra`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a0 to d0, then copies a location in the code to a6, then calls the routine whose address is in a6, then jumps to another point in the code.
 - `frag_ori_addq_cmpi_bge_rts`: Short code fragment that merges 238 into d1, then merges 4 into d1, then merges 46 into d1, then merges 206 into d1, then merges 6 into d1, then merges 128 into d1, then adds 2 to the memory at an offset from a0, then compares the memory at an offset from a0 with 336, then branches if the comparison was greater or equal, then returns.
@@ -267,6 +272,35 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_rts_6`: Short code fragment that copies 2 to a fixed memory address, then returns.
 - `frag_bsr_movea_moveq_move_jmp`: Short code fragment that calls another routine, then copies a location in the code to a1, then loads 0 into d0, then copies the memory at an offset from a1 to d0, then copies a location in the code to a6, then jumps to the address in a6.
 - `adjust_object_position`: Clears bit 0 of a byte at offset 0 of a structure, increments a byte at offset 44 of the structure by 2, sets the byte at offset 44 to 46 if it exceeds 45, calculates a word value using a global table and a word at offset 4 of another structure, calls multiple routines, copies data from one structure to another, updates a pointer at offset 14 of the second structure, and returns.
+- `frag_clr_move_lea_bra`: Short code fragment that clears the memory at an offset from a0, then copies 8 to the memory at an offset from a0, then loads the address of a location in the code into a1, then jumps to another point in the code.
+- `frag_bsr_beq_tst_bmi_rts`: Short code fragment that calls calculate_and_set_flags, then branches if the last result was zero, then tests the memory at an offset from a0, then branches if the last result was negative, then returns.
+- `frag_clr_move_bclr_lea_bra`: Short code fragment that clears the memory at an offset from a0, then copies 12 to the memory at an offset from a0, then clears bit 2 of the memory at a0, then loads the address of a location in the code into a1, then jumps to another point in the code.
+- `frag_bsr_bne_bra`: Short code fragment that calls another routine, then branches if the last result was not zero, then jumps to another point in the code.
+- `frag_clr_move_rts_2`: Short code fragment that clears the memory at an offset from a0, then copies 16 to the memory at an offset from a0, then copies 1 to the memory at an offset from a0, then returns.
+- `process_collision_and_decrement_counters`: Calls a height-offset routine, then a collision-checking routine; if the result is nonzero it decrements a counter in d7 and branches away when it reaches zero, otherwise it calls another subroutine and decrements the byte at offset 47 of the object in a0, branching to release the object slot when that byte goes negative.
+- `frag_clr_rts_2`: Short code fragment that clears the memory at an offset from a0, then returns.
+- `frag_move_lea_bra_4`: Short code fragment that copies 4 to the memory at an offset from a0, then loads the address of a location in the code into a1, then jumps to another point in the code.
+- `frag_tst_beq_rts_4`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was zero, then returns.
+- `spawn_child_entity_from_parent`: Sets word at offset 40 to 16, increments a global counter (exiting if it equals 8), then allocates a new node from the free list.
+- `frag_tst_beq_rts_5`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was zero, then returns.
+- `frag_bclr_move_lea_bra`: Short code fragment that clears bit 6 of the memory at a0, then copies 12 to the memory at an offset from a0, then copies 16 to the memory at an offset from a0, then loads the address of a location in the code into a1, then jumps to another point in the code.
+- `frag_moveq_bsr_move_lea_bra_2`: Short code fragment that loads 1 into d0, then calls frag_jmp, then copies 16 to the memory at an offset from a0, then loads the address of a location in the code into a1, then jumps to another point in the code.
+- `frag_tst_beq_bsr_bne_rts_2`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was zero, then calls calculate_height_offset, then calls clear_flag_and_check_object_pairs, then branches if the last result was not zero, then returns.
+- `frag_subq_blt_move_lea_bra`: Short code fragment that subtracts 1 from the memory at an offset from a0, then branches if the comparison was less, then copies 20 to the memory at an offset from a0, then loads the address of a location in the code into a1, then jumps to another point in the code.
+- `frag_moveq_bsr_move_lea_bra_3`: Short code fragment that loads 7 into d0, then calls frag_jmp, then copies 24 to the memory at an offset from a0, then loads the address of a location in the code into a1, then jumps to another point in the code.
+- `frag_bsr_tst_beq_rts`: Short code fragment that calls calculate_height_offset, then tests the memory at an offset from a0, then branches if the last result was zero, then calls clear_flag_and_check_object_pairs, then calls frag_bchg_rts, then returns.
+- `frag_andi_rts_4`: Short code fragment that masks the memory at an offset from a0 with 32767, then returns.
+- `frag_move_subq_clr_lea_bra`: Short code fragment that copies 8 to the memory at an offset from a0, then subtracts 1 from a fixed memory address, then clears the memory at an offset from a0, then loads the address of a location in the code into a1, then jumps to another point in the code.
+- `frag_addq_beq_rts`: Short code fragment that adds 8 to the memory at an offset from a0, then branches if the last result was zero, then returns.
+- `frag_moveq_bsr_move_tst_beq_addq_bra`: Short code fragment that loads 1 into d0, then calls frag_jmp, then copies 4 to the memory at an offset from a0, then tests the memory at an offset from a0, then branches if the last result was zero, then copies 16 to the memory at an offset from a0, then adds 8 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_move_subi_lea_bra`: Short code fragment that copies 65520 to the memory at an offset from a0, then subtracts 24 from the memory at an offset from a0, then copies 65512 to the memory at an offset from a0, then loads the address of a location in the code into a1, then jumps to another point in the code.
+- `frag_movea_cmpi_ble_bge_bra`: Short code fragment that copies a location in the code to a1, then compares the memory at an offset from a0 with 65508, then branches if the comparison was less or equal, then compares the memory at an offset from a0 with 88, then branches if the comparison was greater or equal, then jumps to another point in the code.
+- `frag_neg_move_cmp_ble_addq_bra`: Short code fragment that negates the memory at an offset from a0, then copies the memory at an offset from a1 to d0, then compares d0 with the memory at an offset from a0, then branches if the comparison was less or equal, then copies 24 to the memory at an offset from a0, then adds 8 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_move_bsr_bne_movea_cmpi_bgt_rts`: Short code fragment that copies 65512 to the memory at an offset from a0, then calls calculate_height_offset, then calls clear_flag_and_check_object_pairs, then calls another routine, then branches if the last result was not zero, then copies a location in the code to a1, then compares the memory at an offset from a1 with 4, then branches if the comparison was greater, then returns.
+- `frag_tst_beq_rts_6`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was zero, then returns.
+- `frag_tst_beq_addq_bra`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then adds 4 to the memory at an offset from a0, then jumps to another point in the code.
+- `advance_animation_frame_and_update_sprite`: Calls height-offset, collision-processing, and flag-clearing subroutines; if no early exit occurs it increments the animation frame counter at offset 47 of the object in a0, checks whether it exceeds 40 to remove the object from its linked list, otherwise computes a sprite word index from the frame counter and a global flags variable and writes the resulting 16-bit value to offset 6.
+- `frag_move_movea_lea_bsr_bra`: Short code fragment that copies a0 to the stack, then copies a location in the code to a0, then copies 8 to the memory at an offset from a0, then loads the address of a location in the code into a1, then calls frag_move_bset_rts, then copies the top of the stack to a0, then jumps to another point in the code.
 - `frag_move_addq_bpl_clr_bsr_movea_rts`: Short code fragment that copies a0 to the stack, then copies the memory at an offset from a0 to a fixed memory address, then adds 1 to a fixed memory address, then branches if the last result was not negative, then clears a fixed memory address, then calls another routine, then copies the top of the stack to a0, then returns.
 - `update_scroll_offset_and_call_handler`: Loads a pointer from a table into a6, reads a count byte from offset 44 of the structure in a0 into d7, then adjusts the 16-bit values at offsets 56 and 20 by subtracting the low and high words respectively of the longword at offset 52 minus the words at offsets 4 and 2.
 - `frag_bsr_dbra_rts`: Short code fragment that calls another routine, then loops back while counting down d7, then returns.
@@ -308,7 +342,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_lea_bra_3`: Short code fragment that copies 4 to the memory at an offset from a0, then loads the address of a location in the code into a1, then jumps to another point in the code.
 - `frag_tst_bne_move_addi_bra`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was not zero, then copies 16 to the memory at an offset from a0, then copies 4 to the memory at an offset from a0, then tests the memory at an offset from a0, then branches if the last result was not zero, then adds 16 to the memory at an offset from a0, then jumps to another point in the code.
 - `frag_subi_bra`: Short code fragment that subtracts 16 from the memory at an offset from a0, then jumps to another point in the code.
-- `frag_bsr_bra_2`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_tst_beq_bsr_bra_2`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was zero, then calls calculate_height_offset, then jumps to another point in the code.
 - `compare_flags_and_distance_threshold`: Reads a byte from each of two pointers in a0 and a1, XORs them, and tests bit 4; if set it exits.
 - `frag_bsr_move_clr_lea_bra`: Short code fragment that calls another routine, then copies 8 to the memory at an offset from a0, then clears the memory at an offset from a0, then loads the address of a location in the code into a1, then jumps to another point in the code.
 - `frag_tst_beq_bsr_bne_subq_bra`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was zero, then calls another routine, then tests the memory at an offset from a0, then branches if the last result was not zero, then calls another routine, then branches if the last result was zero, then subtracts 1 from d7, then branches if the last result was zero, then jumps to another point in the code.
@@ -403,6 +437,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_addq_bset_move_addi_movea_moveq_bs`: Short code fragment that adds 2 to a7, then sets bit 0 of the memory at a1, then copies 24 to the memory at an offset from a0, then adds 150 to a fixed memory address, then copies the memory at an offset from a5 to a1, then loads 3 into d0, then calls another routine, then jumps to another point in the code.
 - `initialize_object_from_template`: Reads an index from a global variable, scales it by 4 to select a template entry via a table in pc-relative memory, then calls an allocation routine.
 - `frag_bra_4`: Short code fragment that jumps to another point in the code.
+- `check_timer_and_adjust_stack_pointer`: Performs a series of OR immediate operations on d1 with various byte constants, then tests the word at offset 40 of the object in a0; if nonzero it adds 4 to the stack pointer and branches to another routine.
+- `frag_subq_bra`: Short code fragment that subtracts 1 from a fixed memory address, then jumps to another point in the code.
+- `frag_subq_bmi_rts`: Short code fragment that subtracts 1 from the memory at an offset from a0, then branches if the last result was negative, then returns.
+- `frag_bclr_move_movea_bra`: Short code fragment that clears bit 0 of the memory at a0, then copies 4 to the memory at an offset from a0, then copies the memory at a5 to a1, then jumps to another point in the code.
+- `initialize_object_state_and_velocity`: Tests the word at offset 40 of the object in a0 and branches away if nonzero, otherwise sets the state byte at offset 13 to 8, copies the word at offset 20 into the timer at offset 8, loads a pointer from offset 4 of a5 into a1, compares the value at offset 56 against 192, and writes either negative 4 or positive 4 as the 16-bit velocity at offset 10.
+- `frag_move_bra_5`: Short code fragment that copies 4 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_subq_bpl_tst_beq_clr_move_bra`: Short code fragment that subtracts 1 from the memory at an offset from a0, then branches if the last result was not negative, then tests the memory at an offset from a0, then branches if the last result was zero, then clears the memory at an offset from a0 (2 times in a row), then copies 8 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_cmpi_bne_movea_btst_beq_move_bra`: Short code fragment that compares the memory at an offset from a0 with 8, then branches if the last result was not zero, then copies a location in the code to a2, then tests bit 0 of the memory at a2, then branches if the last result was zero, then copies 16 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_move_clr_movea_bra`: Short code fragment that copies 12 to the memory at an offset from a0, then clears the memory at an offset from a0, then copies the memory at an offset from a5 to a1, then jumps to another point in the code.
+- `clamp_vertical_velocity_to_bounds`: Adds the vertical velocity at offset 10 to the height value at offset 56 of the object in a0, clamps the sum between 64 and 320 by negating the velocity when out of range, stores the clamped result back to offset 56, then branches to a timer-decrement routine.
+- `update_projectile_frame_state`: Advances a word counter at offset 42 of the object in a0, looks up a jump-table entry, and if it equals 48 with a zero word at offset 52 or equals 999, loads a new animation frame pointer from a table indexed by offset 52, sets byte fields at offsets 13, 8-9, 10-11 based on a comparison of offset 56 against 192, and stores the resolved pointer into offsets 32 and 36.
+- `frag_move_bra_6`: Short code fragment that copies 65532 to the memory at an offset from a0, then jumps to another point in the code.
+- `compute_interpolated_vertical`: Reads the byte at offset 44 of the object in a0, halves it, computes a divisor from 21 minus that half-value, multiplies d0 by 6 and divides by the divisor, calls an interpolation routine with the result on the stack, subtracts 54 from the word at offset 2, adds the interpolated value back, restores the stack pointer, and tail-branches to a timer-decrement routine.
 - `calculate_interpolated_value`: Uses a lookup table to calculate an interpolated value and performs arithmetic operations to determine a final result stored in memory.
 - `clear_bitmapped_region_with_blitter`: Decrements a global word counter and resets it to 11 when negative.
 - `initialize_blitter`: Configures multiple blitter registers with specific values for graphics operations, then performs nested loops that call another routine with incrementing parameters.
@@ -447,6 +494,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_cmpi_bgt_bra`: Short code fragment that compares a fixed memory address with 128, then branches if the comparison was greater, then jumps to another point in the code.
 - `frag_cmpi_ble_bra_2`: Short code fragment that compares a fixed memory address with 128, then branches if the comparison was less or equal, then jumps to another point in the code.
 - `frag_cmpi_bgt_bne_clr_bra`: Short code fragment that compares a fixed memory address with 128, then branches if the comparison was greater, then compares a fixed memory address with 4, then branches if the last result was not zero, then clears a fixed memory address, then jumps to another point in the code.
+- `frag_btst_beq_bra`: Short code fragment that tests bit 7 of d6, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_btst_beq_bra_2`: Short code fragment that tests bit 6 of d6, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_btst_beq_bra_3`: Short code fragment that tests bit 5 of d6, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_btst_beq_bra_4`: Short code fragment that tests bit 4 of d6, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_btst_beq_bra_5`: Short code fragment that tests bit 3 of d6, then branches if the last result was zero, then jumps to another point in the code.
+- `frag_btst_beq_bra_6`: Short code fragment that tests bit 2 of d6, then branches if the last result was zero, then jumps to another point in the code.
 - `frag_move_rts_7`: Short code fragment that copies 1 to the memory at an offset from a0, then returns.
 - `frag_move_rts_8`: Short code fragment that copies 3 to the memory at an offset from a0, then returns.
 - `frag_move_rts_9`: Short code fragment that copies 127 to the memory at an offset from a0, then returns.
@@ -456,6 +509,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bclr_jmp`: Short code fragment that clears bit 7 of the memory at an offset from a4, then jumps to another point in the code.
 - `frag_st_bra`: Short code fragment that sets the memory at an offset from a0 to all ones, then jumps to another point in the code.
 - `frag_lea_jsr_jmp`: Short code fragment that loads the address of a location in the code into a0, then calls another routine, then loads the address of a fixed memory address into a0, then loads the address of a location in the code into a4, then jumps to another point in the code.
+- `fall_through_entry_2`: Entry point part-way through straight-line code: runs three instructions (ori.b, ori.b, ori.b) and then falls through into the code that follows, with no return of its own.
 - `frag_movea_move_bra_2`: Short code fragment that copies a fixed memory address to a0, then copies a fixed memory address to a1, then copies 199 to d7, then jumps to another point in the code.
 - `frag_move_lea_asl_movea_jmp`: Short code fragment that copies a location in the code to d0, then loads the address of a location in the code into a0, then shifts d0 left by 2, then copies an indexed entry from a0 to a0, then jumps to the address in a0.
 - `initialize_objects_from_spawn_table`: Clears a global counter byte, then loops from index 7 down to 0 reading word entries from a PC-relative table indexed by a global value.
@@ -464,6 +518,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_addi_jmp`: Short code fragment that adds 1000 to a fixed memory address, then jumps to another point in the code.
 - `configure_multiple_objects`: Configures multiple object instances by calling an initialization routine several times with different parameters, setting specific values in each object's memory structure including width, height, and animation data pointers.
 - `frag_move_moveq_lea_bra`: Short code fragment that copies 1632 to a fixed memory address, then loads 9 into d7, then loads the address of a location in the code into a6, then jumps to another point in the code.
+- `frag_move_moveq_lea_bra_2`: Short code fragment that copies 144 to a fixed memory address, then loads 9 into d7, then loads the address of a location in the code into a6, then jumps to another point in the code.
+- `frag_movea_bset_jmp`: Short code fragment that copies a location in the code to a0, then sets bit 1 of the memory at a0, then copies a location in the code to a0, then sets bit 1 of the memory at a0, then jumps to another point in the code.
 - `frag_moveq_jsr_move_dbra_rts`: Short code fragment that loads 4 into d0, then calls another routine, then copies the memory at a6 (advancing a6) to the memory at an offset from a0 (2 times in a row), then copies 92258 to the memory at an offset from a0, then loops back while counting down d7, then returns.
 - `frag_lea_bsr_move_rts`: Short code fragment that loads the address of a location in the code into a0, then calls another routine, then copies the memory at an offset from a0 to a fixed memory address (3 times in a row), then returns.
 - `frag_move_jsr_bsr_bne_movea_rts`: Short code fragment that copies a0 to the stack, then calls another routine (2 times in a row), then branches if the last result was not zero, then copies the top of the stack to a0, then returns.

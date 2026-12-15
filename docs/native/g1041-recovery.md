@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (5411568 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 32 of 32 named (0 author symbols), 32 of 32 described (16 by rule, 16 by the local model) |
+| Functions named and described | pass, 58 of 58 named (0 author symbols), 58 of 58 described (26 by rule, 30 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 32 of 32 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 604 of 604 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 688 of 688 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 30727 |
-| code | 2006 |
-| data | 4696224 |
+| asset | 29722 |
+| code | 4570 |
+| data | 4694665 |
 | padding | 627 |
 | unused | 681984 |
 
@@ -34,8 +34,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Universe (1994)(Core Design)(M4)[cr PSG](Disk 5 of 6).adf:bootblock | 1 | 18 | 1 |
 | Universe (1994)(Core Design)(M4)[cr PSG](Disk 6 of 6).adf:bootblock | 1 | 18 | 1 |
 | logged disk load from Universe (1994)(Core Design)(M4)[cr PSG](Disk 1 of 6).adf boot-block load | 1 | 116 | 2 |
-| logged disk load from Universe (1994)(Core Design)(M4)[cr PSG](Disk 1 of 6).adf boot-block load | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 53 | 5 |
+| logged disk load from Universe (1994)(Core Design)(M4)[cr PSG](Disk 1 of 6).adf boot-block load | 1 | 23 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 810 | 28 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 280 | 18 |
 
 ## Cases handled
@@ -163,11 +163,40 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `select_half_or_input_word`: Returns half of a second word when a flag equals one, otherwise returns the input word unchanged.
 - `index_table_and_mask_word`: Loads a word from a table indexed by a doubled value and bitwise ANDs it with a second word, then returns the result.
 
+### logged disk load from Universe (1994)(Core Design)(M4)[cr PSG](Disk 1 of 6).adf boot-block load
+
+- `frag_subq_bne_moveq_move_lsr_swap_rts`: Short code fragment that subtracts 1 from d7, then branches if the last result was not zero, then loads 16 into d7, then copies d6 to d0, then shifts d6 right by 1, then swaps the halves of d6, then copies the memory just below a2 (moving a2 down) to d6, then swaps the halves of d6, then shifts d0 right by 1, then returns.
+- `tiny_lsr_rts`: Small routine of 2 instructions that shifts d6 right by 1, then returns.
+- `lookup_table_masked_value`: The routine reads a 16-bit value from a table using an index derived from the input word, and returns that value masked with an input mask.
+
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_bra`: Short code fragment that jumps to another point in the code.
 - `manage_keyboard_interrupts`: If bit 3 of the interrupt request register is set, it manipulates keyboard serial data via the CIAA serial data register, updates the CIAA control register, clears the CIAA interrupt register, and sets bit 3 of the interrupt request register.
 - `frag_move_cmp_beq_clr_bsr_tst_bne_rts`: Short code fragment that copies the memory at an offset from a5 to d0, then compares d0 with the memory at an offset from a5, then branches if the last result was zero, then clears the memory at an offset from a5, then calls another routine, then tests the memory at an offset from a5, then branches if the last result was not zero, then returns.
+- `clear_mask_entries_swap_buffers`: Reads a count from the buffer pointed to by the pointer at offset 82 of the structure in a5, then loops that many times clearing bits via a NOT-mask ANDed into two locations (offset 0 and offset 32768) of each entry.
+- `frag_lea_move_clr_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then copies 5999 to d7, then clears the memory at a0 (advancing a0) (4 times in a row), then loops back while counting down d7, then returns.
+- `parse_text_control_codes`: Reads a null-terminated string from a pointer stored at offset 70 of a structure in a5, writing a header of four bytes (zero word, then bytes 40 and 8) into chip memory.
+- `frag_lea_move_clr_dbra_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then copies 79 to d7, then clears the memory at a0 (advancing a0), then loops back while counting down d7, then returns.
+- `check_flag_set_cop_and_call`: Tests a flag byte at offset 6 of the custom chip base and branches if nonzero, otherwise loads a longword constant from a table into address register a0, stores it to a global variable at offset 128 (COP1LCH), clears the word at offset 136 (COPJMP1), raises the supervisor status register to level 1, and calls another routine before returning.
+- `increment_nibbles_toward_target`: Compares three nibble fields (bits 0-3, 4-7, and 8-11) of d0 against the corresponding nibbles of d4, incrementing each nibble in d0 by one if it is less than the matching nibble in d4.
+- `check_fire_button_and_composite`: Contains three sub-routines.
+- `frag_movea_adda_lea_move_dbra_rts`: Short code fragment that copies the memory at an offset from a5 to a0, then adds 25748 to a0, then loads the address of a fixed memory address into a1, then copies 17999 to d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+- `or_combine_interleaved_longword_planes`: Loads a base pointer from offset 38 of the structure in a5, then loops 1264 times reading one longword from each of five planes spaced 32768 bytes apart, ORing them together and storing the result sequentially into a sixth plane at offset an address from the base.
+- `compute_bit_packing_widths`: Sets a field at offset 20 of a structure in a5 to 10, calls two subroutines, and returns.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs three instructions (lea.l, asl.w, adda.l) and then falls through into the code that follows, with no return of its own.
+- `initialize_structure_from_data_bytes`: Reads two bytes from a0 to compute a byte-address offset (low byte plus high byte times 320) added to the pointer at offset 38 of the structure in a5, storing the result at offset 58.
+- `render_text_line_into_bitmap`: Calls a width-measurement routine then iterates over characters from a0, looking up 8-bit glyph patterns from a table and writing them into a bitmap at the address computed from offsets 58, 18, and 12 of the structure in a5.
+- `measure_string_pixel_width`: Reads bytes from a0 into d1 (initialized from offset 16 of the structure in a5), accumulating each byte's width from a table indexed at a2 after subtracting 33.
+- `blit_tiles_and_copy_text_buffer`: Configures the Amiga blitter to copy four rows of 8000 bytes from chip memory at offset 38 of the structure in a5, then copies 599 words from a source pointed to by offset 90 plus offset 46 into chip RAM at address 2048.
+- `frag_btst_bne_rts`: Short code fragment that tests bit 6 of the memory at an offset from a6, then branches if the last result was not zero, then tests bit 6 of the memory at an offset from a6, then branches if the last result was not zero, then returns.
+- `iterate_fragments_apply_transform`: Runs an outer loop of 16 iterations.
+- `decrement_nonzero_nibbles`: Decrements each of three nibble fields (bits 0-3, 4-7, and 8-11) in d0 by one, but only if that nibble is not already zero.
+- `frag_move_cmp_beq_clr_rts`: Short code fragment that copies d0 to the stack, then copies the memory at an offset from a5 to d0, then compares d0 with the memory at an offset from a5, then branches if the last result was zero, then clears the memory at an offset from a5, then copies the top of the stack to d0, then returns.
+- `increment_nonzero_nibbles_unconditionally`: Increments each of three nibble fields (bits 0-3, 4-7, and 8-11) in d0 by one only when the corresponding nibble in d4 differs from that field in d0.
+- `frag_lea_moveq_move_addq_dbra_rts`: Short code fragment that loads the address of a location in the code into a1, then loads 31 into d7, then copies the memory at a0 (advancing a0) to the memory at a1, then adds 4 to a1, then loops back while counting down d7, then returns.
+- `frag_lea_move_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 11999 to d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+- `frag_lea_move_dbra_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then loads the address of a fixed memory address into a2, then copies 9999 to d7, then copies the memory at a0 to the memory at a1 (advancing a1), then copies the memory at a0 (advancing a0) to the memory at a2 (advancing a2), then loops back while counting down d7, then returns.
 - `frag_movem_lea_addq_bsr_move_rte`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a5, then adds 1 to the memory at an offset from a5, then calls another routine, then copies 16 to a fixed memory address, then restores saved registers from the stack, then returns from the exception.
 - `update_global_counter`: If the second byte of the video beam position register is less than 64, it compares a global variable with another global variable and increments or decrements the latter by 2 before calling another routine and setting bit 2 of the interrupt request register.
 

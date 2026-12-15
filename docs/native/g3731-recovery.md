@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (906832 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 3 raw-word lines |
 | Functions named and described | pass, 42 of 42 named (0 author symbols), 42 of 42 described (9 by rule, 33 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 427 of 427 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 463 of 463 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 512 bytes, 1 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1248 of 1248 instructions identical in start and length, 0 mismatches |
 
@@ -33,8 +33,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - fruitmania (1989)(bbs de saen)/Fruitmania (1989)(BBS de Saen).adf: custom-format (non-DOS) disk, 1065 non-empty blocks: matched against track-loaded segments
-- runtime segment an address (play-rs-m1500): 71 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 310 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 71 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 346 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - fruitmania (1989)(bbs de saen)/Fruitmania (1989)(BBS de Saen).adf: bytes 532480-532992 look like code no run loaded: recovered position-independently (load address unknown)
 - fruitmania (1989)(bbs de saen)/Fruitmania (1989)(BBS de Saen).adf: 1 logged loads cover 512 bytes of the image
 - fruitmania (1989)(bbs de saen)/Fruitmania (1989)(BBS de Saen).adf: 9 track-loaded blocks found in recovered runtime segments and classified through them
@@ -104,44 +104,44 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_move_jsr_btst_bne_rts`: Short code fragment that copies 34048 to a fixed memory address, then calls another routine (2 times in a row), then copies a fixed memory address to a fixed memory address, then calls another routine, then tests bit 6 of a fixed memory address, then branches if the last result was not zero, then returns.
-- `blit_graphics`: Performs multiple bit-block transfers using hardware registers to draw graphics on the screen by calculating memory addresses and setting up transfer parameters.
-- `clear_memory_blocks`: Clears two memory blocks starting at specific addresses, then opens a library and copies data between memory locations using a loop.
+- `blit_sprite_frames_to_chip_memory`: Loops 320 times reading two bytes from a table at address a fixed address to compute an offset, then sets BltApth and BltDpth to chip addresses derived from that offset plus base pointers a fixed address and a fixed address.
+- `initialize_libraries_and_copy_data`: Clears two chip memory regions from a fixed address to a fixed address and from a fixed address to a fixed address, then calls the exec library's OldOpenLibrary function with a name string at address 58616.
 - `frag_cmpi_beq_btst_bne_movea_move_rts`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was zero, then tests bit 6 of a fixed memory address, then branches if the last result was not zero, then copies a fixed memory address to a0, then copies 58444 to the memory at an offset from a0, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `read_input_and_update_dma`: Reads input from hardware registers including keyboard serial, joystick fire buttons, and mouse buttons, then updates DMA control flags based on the input values.
-- `update_display_flags`: Sets bit 0 of a global variable, clears bits 1 and 2, and updates a counter at offset 10 of a table.
-- `process_animation_frame`: Checks a flag bit, sets another flag, reads a byte from memory, clears that byte, and if the memory value is zero, writes back the original byte.
-- `handle_game_state`: Processes game state changes by calling various routines, updating global variables, and performing arithmetic operations on memory values before clearing a counter.
+- `execute_main_game_tick`: Calls multiple subroutines including sprite deactivation, frame counter toggling, score digit rendering, position bounding-box checks, DMA enable via exec, and joystick button release polling.
+- `run_main_game_loop_frame`: Stores 15999 into a global, calls another routine, sets bit 0 and clears bits 1 and 2 of a flags byte, calls a timer update routine, then loops over four countdown entries clearing bit 0 if any is zero.
+- `conditionally_deactivate_sprite_slot`: Tests bit 0 of a global flags variable; if clear it returns immediately.
+- `handle_frame_event_and_advance`: Tests bit 1 of a global flags byte and returns if clear; otherwise stores 15999 into a global, calls another routine, clears bits 2 and 3 of the flags byte, calls two more routines, adds a byte from a global to a score variable, extracts a byte from a global word shifted left by 8, builds a mask from it, ANDs the global with that mask, calls another routine, and clears the source global.
 - `frag_btst_bne_rts_bclr_jsr`: Short code fragment that tests bit 2 of a fixed memory address, then branches if the last result was not zero, then returns, then clears bit 2 of a fixed memory address, then calls another routine, then returns.
-- `update_graphics_buffer`: Calls a graphics function multiple times with specific parameters, copies data between memory locations, and then calls another graphics function with different parameters.
-- `check_collision`: Compares coordinates with stored values to determine if a collision has occurred, returning a calculated value based on position comparisons.
-- `process_input_events`: Checks for specific input conditions from hardware registers, updates counters and flags based on comparisons, and calls graphics functions to render sprites or play sounds.
-- `draw_sprite`: Calculates sprite positions and calls a graphics function to draw sprites using parameters from global variables and memory locations.
-- `manage_sprite_timers`: Manages sprite timers by decrementing countdown values in a table, calling rendering routines when timers reach zero, and performing loop operations with delay counts.
-- `update_sprite_data`: Modifies sprite data by swapping bits, performing arithmetic operations, and calling graphics functions to update sprite display properties.
+- `deactivate_sprite_slots_in_sequence`: Calls a sprite drawing routine four times with indices 3 down to 0, each time passing 0 as the second argument.
+- `check_position_against_bounding_boxes`: Compares two coordinate values from global variables against a stored previous position; if unchanged it returns zero.
+- `process_input_and_collisions`: Checks CIAA_PRA bits 7 and 6 for fire buttons and CIAA_SDR for key code 69; if both fire buttons are pressed it adds 1000 to a score variable.
+- `draw_two_sprites_via_graphics_library`: Reads a global word value, extracts its low byte and high byte separately, multiplies each by 12 and adds 192 to compute a vertical position.
+- `update_timers_and_run_subroutine`: Loops over four entries indexed from 3 down to 0; for each entry whose type byte in a table equals 14, it decrements a countdown byte and when that reaches zero calls another routine followed by a delay loop of 2640 iterations.
+- `toggle_sprite_state_and_draw_it`: Saves all registers, then toggles bit 0 of the high byte of a global word variable by XOR-ing with 1.
 - `frag_movem_movea_move_clr_addi_jsr_rts`: Short code fragment that saves registers on the stack, then copies an address to a0, then copies 2000 to d0, then clears d1, then adds 350 to d1, then calls another routine, then restores saved registers from the stack, then returns.
 - `call_enable`: Wrapper that calls the exec library function Enable and returns its result to the caller.
-- `initialize_video_tables`: Initializes multiple video-related tables by copying data from fixed memory locations to designated output addresses using looped word assignments.
-- `update_game_counter`: Increments a global counter and performs conditional operations based on its value, including setting bits in another global variable and calling animation processing routines.
+- `initialize_graphics_and_sprites`: Opens the graphics library using a name string from a global address, saves the library pointer, copies word data from four chip-memory source regions into four destination tables in loops of 31 and 15 iterations each, then creates five bitmaps via two graphics library calls (one to allocate and one to load), storing pointers between structures.
+- `toggle_sprites_on_frame_counter`: Increments a global frame counter and returns unless it equals 8000 or 16000.
 - `call_library_vector_414`: Library stub: loads a library base from a global variable and calls the library function at offset minus 414 of that base, returning its result to the caller.
-- `handle_animation_frame`: Processes animation frame data by reading from a table, calculating memory offsets, and calling a graphics function to render the current frame.
-- `update_counter_and_render`: Increments a counter, updates related data structures, and calls a graphics function to render updated animation frames based on calculated values.
-- `update_counter_byte`: Reads a byte from a table, adds a constant to it, and stores the result back to the same table location.
-- `store_video_position`: Reads video position data from hardware registers, performs bit manipulation, and stores the processed values in a memory table.
-- `render_number_string`: Converts a number to its decimal string representation and calls a graphics function multiple times with calculated parameters to render the string.
-- `play_sound_sample`: Configures audio hardware to play a sound sample by setting up DMA channels, audio registers, and waiting for a specified duration before cleanup.
-- `convert_number_to_string`: Converts a long integer value into its decimal string representation by repeatedly dividing by powers of ten and storing the resulting digits in memory.
-- `read_joystick_input`: Reads joystick movement data from hardware registers, calculates differences between current and previous positions, and updates global variables with adjusted values.
-- `update_input_flags`: Reads input status from a global variable, modifies it based on bit tests, and stores the results into a structure starting at address a fixed address.
-- `update_game_logic_2`: Updates game logic by decrementing a counter and processing animation data based on its value.
-- `manage_animation_counter`: Decrements a counter value, resets it when zero, increments another counter, and processes animation data based on the current state.
-- `update_game_logic`: Processes game state updates by reading hardware registers, performing arithmetic operations on memory values, and calling graphics rendering routines.
-- `initialize_display_buffer`: Clears a display buffer by writing zeros to its elements, updates counters, and sets a specific value in memory at an offset calculated from the counter.
-- `setup_graphics_context`: Initializes graphics parameters including coordinates, dimensions, and color values, then calls a system function to set up the graphics context.
-- `update_score_display`: Updates a score display by processing a numeric value from a global variable, calculating a new position, and calling a rendering routine multiple times.
-- `handle_input_polling`: Polls keyboard input by reading from hardware registers, processes input states through a series of conditional checks, and updates game state based on input conditions.
+- `draw_sprite_from_indexed_table`: Uses the value in d0 to index into a table at address 2672 with 8-byte stride, reading four words for position and size parameters.
+- `advance_animation_frame_and_draw_sprite`: Increments a byte counter at an indexed position in a table starting at a fixed address, wrapping it to zero when it reaches 24.
+- `advance_timer_and_draw_sprite`: Reads a byte from a table indexed by d0, adds 14 to it, and if the result is less than 42 stores it back; otherwise calls another routine to reset the byte to zero.
+- `wait_vposr_store_delayed_value`: Reads bits 0 through 5 of the vertical beam position register in a loop until the value reaches at least 54, then stores that value into three consecutive bytes starting at offset 3 of a global table.
+- `render_digit_sprites_from_score`: Converts a global score value to a decimal string via another routine, then loops three times reading one ASCII digit character from the string buffer.
+- `play_audio_sample_on_channel_zero`: Disables DMA for audio, sets AUD0LCH to the pointer in a0, divides d0 by 2 and writes it to AUD0LEN, writes d1 to AUD0PER, sets AUD0VOL to 64, then enables DMA with bit 15 set.
+- `convert_number_to_decimal_string`: Converts the unsigned long value in d0 into a 5-digit ASCII decimal string stored at the buffer pointed to by a0.
+- `read_mouse_and_update_position`: Reads two bytes from JOY0DAT at custom offsets 10 and 11 as signed deltas, subtracts them from stored previous values in global variables to compute movement, stores the new raw values, accumulates the deltas into position globals masked to 9 bits, calls another routine, then clears JOYTEST.
+- `read_joypad_register_state`: Clears a four-byte status buffer at a fixed address, then reads two joystick data registers and one trigger register.
+- `manage_game_state_and_input`: Sets a state byte to 1, tests bit 1 of a flags byte and returns if clear; otherwise saves registers, sets a graphics pointer in a library structure, calls another routine, then polls CIAA_PRA bit 6 for fire button release.
+- `update_sprite_activity_flags_periodically`: Decrements a global countdown by one; when it reaches zero, resets it to 6, increments a slot index in a global variable (wrapping at 2), then loops over 12 entries reading a byte from a table indexed by that slot.
+- `check_collisions_and_play_sounds`: Clears a counter, reads VHPOSR twice to build a base value, then loops calling another routine that decrements the counter.
+- `reset_sprites_and_advance_counter`: Clears 12 words to zero in a sprite parameter table at stride 4, adds 200 to a global score variable, then increments a slot counter.
+- `invoke_graphics_library_vector`: Saves all registers, sets up eight data registers and three address registers with constants (0, 10, 12, -1) and pointers to two memory areas, then calls the function at offset -30 in the graphics library whose base is loaded from a global variable.
+- `draw_digit_sprites_from_score`: Converts a global score value to a decimal string via another routine, then loops three times reading one ASCII digit character from the string, subtracting 48, multiplying by 12 and adding 193 to compute a sprite index, and calls a graphics library vector through a6 with parameters including pointers to two data tables.
+- `wait_for_joystick_button_release`: Polls CIAA_PRA bit 6 in a loop waiting for the fire button to be released, reading CIAA_SDR each iteration.
 
 ### Fruitmania (1989)(BBS de Saen).adf bytes 532480-532992 (code never loaded by a reference run)
 

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (923376 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 248 of 248 named (0 author symbols), 248 of 248 described (122 by rule, 101 by the local model) |
+| Functions named and described | pass, 352 of 352 named (0 author symbols), 352 of 352 described (169 by rule, 155 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1540 of 1540 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 102912 bytes, 30 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4292 of 4292 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 102912 bytes, 57 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 5574 of 5574 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| code | 15824 |
-| data | 630686 |
-| padding | 386 |
+| code | 20442 |
+| data | 626085 |
+| padding | 369 |
 | unused | 276480 |
 
 ## Code units
@@ -27,17 +27,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Full Metal Planete (1989)(Infogrames).adf:bootblock | 1 | 138 | 8 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 256 | 7 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 303 | 9 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 127 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 39 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1276 | 49 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2180 | 122 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 4 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2024 | 130 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2034 | 132 |
 | Full Metal Planete (1989)(Infogrames).adf bytes 22528-113664 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Full Metal Planete (1989)(Infogrames).adf bytes 114176-125952 (code never loaded by a reference run) | 1 | 355 | 30 |
+| Full Metal Planete (1989)(Infogrames).adf bytes 114176-125952 (code never loaded by a reference run) | 1 | 675 | 57 |
 
 ## Cases handled
 
@@ -97,6 +97,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_command_by_opcode`: Checks whether the parameter at offset 8 of the frame is nonzero and if so calls another routine with it, then returns zero.
 - `run_initialization_and_dispatch`: Stores one into a word at offset minus sixteen thousand two hundred thirty-two from a4, calls a routine with a value from a local variable and saves the result back, then calls three more routines in sequence.
 - `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `load_screen_data_entries`: Calls a helper routine with a text reference, then loops five times pushing two global pointers and fields from successive 10-byte entries in a table into a dispatch routine via jsr, and after the loop calls another routine before returning.
+- `dispatch_four_subroutine_calls`: Loads a global base pointer and makes four subroutine calls with various arguments derived from two global pointers: the first call receives an offset of 2000 from the first base plus a parameter from the stack, the second receives offsets 2008 and 40 from the respective bases, and the third receives offset 8 from the second base pointer.
 - `run_maree3_sequence`: Loads two named resources, plays a 300-iteration animation loop with sprite commands, waits for an input event, then runs a second 400-iteration animation loop that resets when a counter expires or two global flags become nonzero.
 - `frag_link_move_moveq_jsr_addq_cmp_blt_u`: Short code fragment that creates a stack frame in a5, then copies d4 to the stack, then loads 0 into d4, then calls another routine, then adds 1 to d4, then compares d4 with 100, then branches if the comparison was less, then copies the top of the stack to d4, then removes the stack frame held in a5, then returns.
 - `draw_sprite_at_position`: Computes a screen address from a word parameter multiplied by 10 added to a base in a4, saves the current value at a global offset, replaces it with another global value, then pushes four arguments onto the stack (two coordinates derived from offsets 2 and 6 of a structure plus constants 30 and 31, and two raw coordinate words) and calls a graphics library function via an indirect jump through a vector.
@@ -133,9 +135,82 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `allocate_audio_channel_entry`: Returns immediately if a global flag is nonzero.
 - `frag_link_move_add_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a4 to d0, then adds the memory at an offset from a4 to d0 (3 times in a row), then removes the stack frame held in a5, then returns.
 - `open_pak_and_increment_flags`: Calls another routine to open a PAK archive entry by name, storing the result in a global variable.
+- `allocate_audio_channel_nine_c`: Pushes parameters onto the stack including a period value of 156, channel number 8, and a data address from a global variable at offset negative 14528 from a4, then calls allocate_audio_channel_entry to set up an audio channel.
+- `allocate_audio_channel_seven_c`: Pushes parameters onto the stack including a period value of 156, channel number 7, a volume of negative 1, and two data addresses loaded from global variables at offsets negative 30700 and negative 14532 from a4, then calls allocate_audio_channel_entry.
+- `allocate_audio_channel_ten_c`: Pushes parameters onto the stack including a period value of 156, channel number 10, and two data addresses loaded from global variables at offsets negative 30688 and negative 14520 from a4, then calls allocate_audio_channel_entry.
+- `allocate_audio_channel_two_c`: Pushes parameters onto the stack including a period value of 156, channel number 2, and two data addresses loaded from global variables at offsets negative 30720 and negative 14552 from a4, then calls allocate_audio_channel_entry.
+- `allocate_audio_channel_four_c`: Pushes parameters onto the stack including a period value of 156, channel number 4, and two data addresses loaded from global variables at offsets negative 30712 and negative 14544 from a4, then calls allocate_audio_channel_entry.
+- `allocate_audio_channel_four_b`: Pushes parameters onto the stack including a period value of 156, channel number 4, and two data addresses loaded from global variables at offsets negative 30712 and negative 14544 from a4, then calls allocate_audio_channel_entry with the same configuration as another routine but placed at a different code location.
+- `allocate_audio_channel_nine_low`: Pushes parameters onto the stack including a period value of 250, channel number 9, a repeat count of 5, and two data addresses loaded from global variables at offsets negative 30692 and negative 14524 from a4, then calls allocate_audio_channel_entry.
+- `allocate_audio_channel_nine_high`: Pushes parameters onto the stack including a period value of 150, channel number 9, a repeat count of 5, and two data addresses loaded from global variables at offsets negative 30692 and negative 14524 from a4, then calls allocate_audio_channel_entry.
+- `play_indexed_sound_effect`: Reads a channel index from the caller's parameter at offset 8, uses it to look up sample and music-data pointers from two global tables via scaled indexing, then pushes eight parameters including volume 255 and period 156 onto the stack and calls allocate_audio_channel_entry.
+- `play_fixed_sound_effect_eleven`: Pushes a fixed set of eight parameters with channel number 11, period 250, and zero volume onto the stack along with two global pointers loaded from fixed offsets in the data base, then calls allocate_audio_channel_entry.
+- `empty_c_function_2`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `play_fixed_sound_effect_one`: Pushes eight parameters with channel number 1, period 156, and zero volume onto the stack along with two global pointers loaded from fixed offsets in the data base, then calls allocate_audio_channel_entry.
+- `play_indexed_sound_effect_offset`: Reads a channel index from the caller's parameter at offset 8, adds 3 to it, uses the result to look up sample and music-data pointers from two global tables via scaled indexing, then pushes eight parameters with zero volume and period 156 onto the stack and calls allocate_audio_channel_entry.
+- `play_fixed_sound_effect_twelve`: Pushes a fixed set of eight parameters with channel number 12, volume 255, period 156, and one as a flag onto the stack along with two global pointers loaded from fixed offsets in the data base, then calls allocate_audio_channel_entry.
+- `play_alternate_sound_twelve`: Pushes a fixed set of eight parameters with channel number 12, volume 255, period 250, and one as a flag onto the stack along with two global pointers loaded from fixed offsets in the data base, then calls allocate_audio_channel_entry.
+- `play_timed_sound_twelve`: Pushes eight parameters with channel number 12, period 30, volume 1, a duration of 500, and one as a flag onto the stack along with a single global pointer loaded from a fixed offset in the data base, then calls allocate_audio_channel_entry.
+- `play_reverse_timed_sound_twelve`: Pushes eight parameters with channel number 12, period 30, volume 1, a signed value of -3 as a direction or loop flag, a duration of 500, and one as another flag onto the stack along with a single global pointer loaded from a fixed offset in the data base, then calls allocate_audio_channel_entry.
+- `play_fixed_sound_effect_thirteen`: Pushes eight parameters with channel number 13, period 156, and zero volume onto the stack along with two global pointers loaded from fixed offsets in the data base, then calls allocate_audio_channel_entry.
+- `play_timed_sound_seven`: Pushes eight parameters with channel number 7, period 156, a duration of 500, and zero volume onto the stack along with a single global pointer loaded from a fixed offset in the data base, then calls allocate_audio_channel_entry.
+- `frag_link_tst_beq_move_bra`: Short code fragment that creates a stack frame in a5, then tests a fixed memory address, then branches if the last result was zero, then copies 4 to a fixed memory address, then jumps to another point in the code.
+- `fetch_table_entry_and_toggle_flag`: Reads a word index from a global variable, uses it to fetch a word from a lookup table at a fixed address into another global, then toggles bit 0 of a byte at a third global address.
+- `frag_link_movem_move_movea_bra`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then copies the memory at an offset from a5 to d4, then copies the memory at an offset from a5 to d5, then copies the memory at an offset from a5 to d6, then copies the memory at an offset from a5 to d7, then copies the memory at an offset from a5 to a2, then jumps to another point in the code.
+- `loop_blit_sprite_rows`: Loops from a counter in d4 up to and including the limit in d6, pushing registers a2, d7, d4 and d5 onto the stack each iteration and calling a sprite row clipping and blitting routine.
+- `frag_link_movem_move_tst_beq_moveq_unlk`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then copies the memory at an offset from a5 to d4, then tests the memory at an offset from a4, then branches if the last result was zero, then loads 0 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `frag_moveq_bra_2`: Short code fragment that loads 0 into d6, then loads 1 into d5, then jumps to another point in the code.
+- `sum_matching_entry_widths`: Loops over a table of 16-byte entries indexed by d5, comparing the first byte of each entry against d4.
+- `function_epilogue_7`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `frag_moveq_bra_3`: Short code fragment that loads 0 into d6, then loads 1 into d5, then jumps to another point in the code.
+- `sum_matching_entry_values_from_table`: Loops over the same 16-byte entry table indexed by d5, comparing the first byte of each entry against d4.
+- `compare_two_structures_by_width`: Takes two pointers from its stack frame (at offsets 8 and 12), reads a width field at offset 4 of each structure, doubles it, adds the value at offset 2, and compares the two results.
+- `frag_cmp_bne_move_bge_moveq_bra`: Short code fragment that compares d4 with d5, then branches if the last result was not zero, then copies the memory at an offset from a2 to d0, then compares d0 with the memory at an offset from a3, then branches if the comparison was greater or equal, then loads 1 into d0, then jumps to another point in the code.
+- `frag_move_cmp_bne_bge_moveq_bra`: Short code fragment that copies the memory at an offset from a2 to d0, then compares d0 with the memory at an offset from a3, then branches if the last result was not zero, then copies the memory at an offset from a2 to d0, then compares d0 with the memory at an offset from a3, then branches if the comparison was greater or equal, then loads 1 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_4`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_5`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_6`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
+- `frag_link_movem_moveq_movea_addq_adda_b`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then loads 0 into d4, then copies the memory at an offset from a5 to a2, then adds 8 to a2, then copies the memory at an offset from a5 to a3, then adds 16 to a3, then loads 1 into d5, then jumps to another point in the code.
+- `swap_adjacent_entries_in_array`: Loops over pairs of 8-byte elements pointed to by two pointers, calling a comparison routine on each pair.
+- `function_epilogue_8`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `draw_two_digit_number_on_screen`: Clamps a parameter at offset 12 of the stack frame to the range 0–99, then splits it into tens and units digits by dividing by 10.
+- `frag_link_move_jsr_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to the memory at an offset from a4, then calls another routine, then removes the stack frame held in a5, then returns.
 - `build_music_track_table`: Calls another routine to open a PAK archive entry by name and stores the result in a global variable.
+- `frag_link_jsr_move_addq_unlk_rts`: Short code fragment that creates a stack frame in a5, then calls another routine, then copies the memory at an offset from a4 to the stack, then calls another routine, then adds 4 to a7, then copies d0 to the memory at an offset from a4, then removes the stack frame held in a5, then returns.
+- `initialize_cia_timer_interrupt`: Writes two bytes into global variables in the data segment, stores a code pointer into another global, then calls an interrupt installation routine with vector 13.
+- `enable_cia_interrupt_and_set_dmacon`: Writes 1 to the CIA interrupt control register at address a fixed address to clear any pending interrupts, then calls an interrupt removal or installation routine with vector 13.
+- `process_menu_item_selection`: Swaps two 32-bit values in the global data structure, calls a shared helper three times, then reads a menu item type byte from offset -27498 and dispatches into a switch with cases for types 0 through 12 (mapped from ASCII characters 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y') or falls through to a bounds-checked lookup when the type is 64 or 69.
+- `frag_sub_cmp_bcc_asl_move_jmp`: Short code fragment that subtracts 64 from d0, then compares d0 with 26, then branches if the carry flag is clear, then shifts d0 left by 1, then copies a location in the code to d0, then jumps to another point in the code.
+- `validate_menu_type_and_index_item`: Checks that a menu type byte at offset negative 27488 from a4 equals 2, branching away if not; otherwise calls a ROM routine with two word arguments and a pointer to a table entry at offset negative 27718 from a4, stores the returned word locally, multiplies it by 10, adds that product to the table base address in a0 to form an indexed pointer in a2, sign-extends the index into d0, then tail-calls another routine.
+- `frag_cmp_bcc_asl_move_jmp`: Short code fragment that compares d0 with 13, then branches if the carry flag is clear, then shifts d0 left by 1, then copies a location in the code to d0, then jumps to another point in the code.
+- `frag_bra_3`: Short code fragment that jumps to another point in the code.
+- `frag_move_movem_unlk_rts`: Short code fragment that copies the memory at an offset from a5 to the memory at an offset from a4, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `frag_link_move_jsr_lea_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies 514 to the stack, then copies the memory at an offset from a4 to the stack (2 times in a row), then calls another routine, then loads the address of the memory at an offset from a7 into a7, then removes the stack frame held in a5, then returns.
+- `frag_link_move_jsr_lea_unlk_rts_2`: Short code fragment that creates a stack frame in a5, then copies 514 to the stack, then copies the memory at an offset from a4 to the stack (2 times in a row), then calls another routine, then loads the address of the memory at an offset from a7 into a7, then removes the stack frame held in a5, then returns.
+- `call_helper_with_adjusted_args`: Pushes four 16-bit arguments onto the stack: two original parameters from the frame and two copies each incremented by 3, then calls a routine through a jump table entry and discards the stack space before returning.
+- `apply_bitmask_to_four_cells`: Computes a pointer into a word array using dimensions from a byte descriptor, loads a bitmask from a lookup table indexed by the lower 4 bits of a parameter, then tests four separate bits (0, 16384, 65536, an address) of a second parameter and either ORs or ANDs the mask into each of four cells spaced by the stride.
+- `frag_and_move_ext_asl_adda_btst_beq_or`: Short code fragment that masks the memory at a3 with d6, then copies d7 to d0, then sign-extends d0, then shifts d0 left by 1, then adds d0 to a3, then tests bit 1 of d4, then branches if the last result was zero, then merges d5 into the memory at a3, then jumps to another point in the code.
+- `frag_and_move_ext_asl_adda_btst_beq_or_2`: Short code fragment that masks the memory at a3 with d6, then copies d7 to d0, then sign-extends d0, then shifts d0 left by 1, then adds d0 to a3, then tests bit 2 of d4, then branches if the last result was zero, then merges d5 into the memory at a3, then jumps to another point in the code.
+- `frag_and_move_ext_asl_adda_btst_beq_or_3`: Short code fragment that masks the memory at a3 with d6, then copies d7 to d0, then sign-extends d0, then shifts d0 left by 1, then adds d0 to a3, then tests bit 3 of d4, then branches if the last result was zero, then merges d5 into the memory at a3, then jumps to another point in the code.
+- `frag_and_movem_unlk_rts`: Short code fragment that masks the memory at a3 with d6, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `count_matching_cells_in_quad`: Computes a pointer into a word array from a byte descriptor, loads a bitmask from a lookup table indexed by the lower 4 bits of a parameter, then tests four cells spaced by the stride against that mask and accumulates a result value (1, 2, 4, or 8) for each cell whose AND with the mask is nonzero.
+- `frag_link_jsr_move_addq_unlk_rts_2`: Short code fragment that creates a stack frame in a5, then calls configure_blit_and_copy_parameters, then copies the memory at an offset from a4 to the stack (2 times in a row), then calls another routine, then adds 8 to a7, then removes the stack frame held in a5, then returns.
+- `function_epilogue_9`: Function exit sequence shared or jumped to by a routine: removes the stack frame with unlk, then returns to the caller.
+- `frag_move_jsr_lea_tst_bgt_moveq_bra`: Short code fragment that copies the memory at an offset from a5 to the stack (3 times in a row), then calls another routine, then loads the address of the memory at an offset from a7 into a7, then tests d0, then branches if the comparison was greater, then loads 255 into d0, then jumps to another point in the code.
+- `frag_move_jsr_addq_moveq_bra`: Short code fragment that copies the memory at an offset from a5 to the stack, then calls another routine, then adds 4 to a7, then loads 0 into d0, then jumps to another point in the code.
+- `initialize_dma_and_dispatch_audio_task`: Enables DMA channels by writing 15 to DMACON and sets interrupt enables to 1920 in INTENA, then pushes three arguments (7, a code address, and a pointer at offset -12096 from a4) on the stack and calls another routine to set up audio parameters.
+- `initialize_dma_and_clear_audio_slots`: Enables DMA channels by writing 15 to DMACON and sets INTENA to 1920, then calls another routine with three arguments.
+- `setup_audio_parameters_2`: Writes byte value 2 at offset 8 and byte value 216 at offset 9 of a structure pointed to by the first parameter, stores a 32-bit value from the second parameter at offset 18, then pushes the structure pointer and a third parameter onto the stack and calls another routine.
+- `frag_movem_moveq_move_bra`: Short code fragment that saves registers on the stack, then loads 0 into d0, then copies 128 to the memory at an offset from a0, then jumps to another point in the code.
+- `copy_audio_channel_data`: Reads a global pointer to an audio descriptor, copies a word from offset 8 into offset 166 of a destination computed by shifting d0 left by 4 and adding to a0, then if the long at offset 10 of the descriptor is zero loads a fallback pointer from another global and copies its first long and word at offset 6 into offsets 160 and 164 of the destination, finally storing the chosen pointer back to the global.
+- `initialize_audio_channels_and_dma`: Disables DMA by writing 15 to DMACON, then loops four times setting each audio channel's length register to 2, data address to a fixed buffer, and control to 64; afterwards loads an audio descriptor from a global pointer into channel 0's period, length, and control registers, enables DMA and interrupts, busy-waits for 100 iterations, and sets a global flag to 1.
+- `stop_audio_and_clear_dma`: Clears a global flag, disables DMA by writing 15 to DMACON, busy-waits for 100 iterations, then loops four times setting each audio channel's length register to 2 and data address to a fixed buffer, and finally writes 1920 to INTENA to enable only specific interrupts.
+- `frag_movem_moveq_move_bra_2`: Short code fragment that saves registers on the stack, then loads 0 into d0, then copies 128 to the memory at an offset from a0, then jumps to another point in the code.
+- `check_audio_channel_and_start_dma`: Computes an address by adding d0 multiplied by 17 to the base of a table at absolute address 43064, then tests the 16-bit word at offset 2 of that entry.
+- `decrement_audio_period_counter`: Decrements a 16-bit counter at offset 2 of the structure in a1 unless it equals 255, then if a word at offset 6 is nonzero adds that value to the word at offset 0 and stores the result into offset 166 of the structure pointed to by a0.
 - `start_audio_channel_playback`: Disables DMA for an audio channel by writing its bit to DMACON, waits 100 iterations, then configures the channel's period, length, and volume registers from a parameter structure, sets a flag in that structure, re-enables DMA with bit 15 set, waits again, and enables the corresponding interrupt in INTENA.
 - `stop_audio_channel_playback`: Disables the audio interrupt for a channel by writing to INTENA without bit 15, then disables its DMA bit in DMACON, waits 100 iterations, resets the channel's length register to 2 and its pointer to a default value, and clears a flag byte at offset 8 in the parameter structure.
+- `start_single_audio_channel_dma`: Reads a channel number from offset 16 of the structure in a0, writes the corresponding bit to INTENA and DMACON to enable that audio channel's DMA, busy-waits for 100 iterations, then sets the channel's length register to 2 and data address to a fixed buffer, and clears the word at offset 8.
 - `empty_c_function`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `reset_disk_and_check_counter`: Allocates 14000 bytes of chip memory via exec.AllocMem, calls two external routines and a local subroutine in sequence, then frees the allocated memory via exec.FreeMem.
 - `reset_and_initialize_disk_drive`: Toggles CIA-A port A bits to reset the disk drive, pulses CIAB port B step and motor lines ten times with an 8000-iteration delay each, then waits for the drive-ready bit in CIA-A port A.
@@ -191,14 +266,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_bset_adda_dbra_movem_rts`: Short code fragment that sets bit d1 of the memory at an offset from a0, then adds d2 to a0, then loops back while counting down d3, then restores saved registers from the stack, then returns.
+- `frag_move_bset_adda_dbra_movem_rts`: Short code fragment that copies d0 to the top of the stack, then sets bit d1 of the memory at an offset from a0, then adds d2 to a0, then loops back while counting down d3, then restores saved registers from the stack, then returns.
 - `frag_movem_move_jsr_adda_rts_4`: Short code fragment that copies several registers to or from memory, then copies d3 to the stack, then copies d1 to the stack, then copies d2 to the stack, then copies d1 to the stack, then copies d0 to the stack, then calls another routine, then adds 10 to a7, then returns.
 - `frag_btst_bne_rts`: Short code fragment that tests bit 6 of the memory at an offset from a2, then branches if the last result was not zero, then returns.
 - `frag_move_rts`: Short code fragment that copies 33792 to the memory at an offset from a2, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_adda_dbra_movem_rts`: Short code fragment that adds d2 to a0, then loops back while counting down d3, then restores saved registers from the stack, then returns.
+- `frag_move_bclr_adda_dbra_movem_rts`: Short code fragment that copies d0 to the top of the stack, then clears bit d1 of the memory at an offset from a0, then adds d2 to a0, then loops back while counting down d3, then restores saved registers from the stack, then returns.
 - `frag_movem_move_jsr_adda_rts_5`: Short code fragment that copies several registers to or from memory, then copies d3 to the stack, then copies d1 to the stack, then copies d2 to the stack, then copies d1 to the stack, then copies d0 to the stack, then calls another routine, then adds 10 to a7, then returns.
 - `frag_btst_bne_rts_2`: Short code fragment that tests bit 6 of the memory at an offset from a2, then branches if the last result was not zero, then returns.
 - `frag_move_rts_2`: Short code fragment that copies 33792 to the memory at an offset from a2, then returns.
@@ -277,6 +352,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_pea_move_jsr_addq_tst_bne_moveq_br`: Short code fragment that pushes the address of a fixed memory address onto the stack, then copies a fixed memory address to the stack, then calls another routine, then adds 8 to a7, then copies d0 to a fixed memory address, then tests a fixed memory address, then branches if the last result was not zero, then calls another routine, then loads 0 into d0, then jumps to another point in the code.
 - `initialize_disk_from_device_handle`: Pushes three arguments onto the stack: a zero, a global device handle pointer, and another zero, then calls an initialization routine.
 - `frag_moveq_bra`: Short code fragment that loads 1 into d0, then jumps to another point in the code.
+- `frag_movem_move_bra_2`: Short code fragment that copies several registers to or from memory, then copies the memory at an offset from a7 to d0, then jumps to another point in the code.
+- `frag_move_dbra_rts_2`: Short code fragment that copies the memory at a0 to d1, then copies the memory at a1 to the memory at a0 (advancing a0), then copies d1 to the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
 - `frag_movem_move_bra`: Short code fragment that copies several registers to or from memory, then copies a0 to d0, then copies the memory at an offset from a7 to d1, then jumps to another point in the code.
 - `copy_bytes_with_counter`: Copies bytes one at a time from the buffer in a1 to the buffer in a0 using a post-increment loop controlled by d1, then increments d1 by 1 and branches forward.
 - `clear_memory_block`: Clears a block of memory starting at the address in a0 one byte at a time, using a dbra loop counter, and returns.
@@ -334,7 +411,26 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `enable_dma_and_start_audio`: Writes 15 to DMACON to enable DMA channels and 1920 to INTENA to configure interrupts, then pushes three arguments (7, a data address from PC-relative memory, and an address at offset -12160 from a4) onto the stack and calls another routine to set up audio parameters.
 - `enable_dma_clear_audio_slots`: Writes 15 to DMACON and 1920 to INTENA, calls another routine with three arguments to configure audio, then loops four times clearing a 16-bit word at successive offsets of 18 bytes each starting from offset -12254 relative to a4.
 - `setup_audio_parameters`: Writes byte value 2 at offset 8 and byte value 216 (216) at offset 9 of the structure pointed to by the first stack argument, stores a long from the third stack argument into offset 18 of that structure, then calls a library function passing the structure pointer and a second stack argument.
+- `frag_movem_moveq_move_bra_3`: Short code fragment that saves registers on the stack, then loads 0 into d0, then copies 128 to the memory at an offset from a0, then jumps to another point in the code.
+- `copy_linked_list_node_to_slot`: Computes a destination address by shifting an index in d0 left by 4 bits and adding it to a0, then copies a word from offset 8 of a node pointed to by a global variable into offset 166 of the destination.
+- `frag_movem_moveq_move_bra_4`: Short code fragment that saves registers on the stack, then loads 0 into d0, then copies 128 to the memory at an offset from a0, then jumps to another point in the code.
+- `check_counter_enable_audio_dma`: Computes an index from d0 by multiplying it by five, adds that offset to a base address at 5018, and checks a 16-bit counter at offset two of the resulting structure.
+- `decrement_counter_advance_pointer`: Decrements a 16-bit counter at offset 2 of the structure in a1 by one unless it equals 255.
+- `configure_audio_dma_channel`: Reads a channel number from offset 16 of the structure in a0, enables the corresponding bit in INTENA and DMACON by shifting a mask left by that number, then busy-waits for 100 iterations.
+- `empty_c_function_3`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `reset_disk_drive_and_scan_buffer_2`: Clears bits 7 and 3 of CIA port B, sets bits 4, 5, and 6, then loops 10 times toggling bits 0 and 1 with an 8000-iteration delay between them to reset the disk drive.
+- `reset_disk_drive_and_scan_buffer`: Toggles bits 0, 1, and 2 of the CIA port B register with an 8000-iteration delay between them to reset a disk drive, then programs disk-related custom registers including DSKPTH with a pointer from d7, sets DSKSYNC and ADKCON values, enables all interrupts via INTENA, and polls INTREQ bit 1 up to an address times.
 - `frag_or_move_rts_2`: Short code fragment that merges 32768 into d1, then copies d1 to a fixed memory address, then returns.
+- `load_unit_data_and_build_links`: Clears a 128-entry word table at offset 262 of the structure in a5, reads four header bytes from a0 into offsets 0 through 3, then copies variable-length byte arrays from a0 into three sub-arrays at offsets 5, 779, and 1035.
+- `frag_move_bne_bra`: Short code fragment that copies the memory at a0 (advancing a0) to d1, then copies d1 to d0, then copies an indexed entry from a3 to d5, then branches if the last result was not zero, then copies d0 to the memory at a1 (advancing a1), then jumps to another point in the code.
+- `frag_move_bra_3`: Short code fragment that copies an indexed entry from a3 to d0, then copies 0 to the stack (2 times in a row), then jumps to another point in the code.
+- `scan_table_for_max_byte`: Loops through a byte table indexed by d2 in a3, tracking the highest unsigned byte value found so far in d0.
+- `frag_move_lea_bra`: Short code fragment that copies an indexed entry from a3 to d0, then loads the address of the memory at an offset from a5 into a6, then copies an indexed entry from a6 to d2, then copies d0 to the stack, then copies d2 to the stack, then loads the address of the memory at an offset from a5 into a6, then copies an indexed entry from a6 to d1, then jumps to another point in the code.
+- `frag_move_beq_bra`: Short code fragment that copies d2 to d1, then copies d1 to the memory at a1 (advancing a1), then copies the top of the stack to d2, then copies the top of the stack to d0, then branches if the last result was zero, then copies d2 to d1, then jumps to another point in the code.
+- `frag_move_subq_dbra_bra`: Short code fragment that copies the memory at an offset from a5 to d7, then subtracts 1 from d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d7, then jumps to another point in the code.
+- `frag_btst_bne_rts_3`: Short code fragment that tests bit 6 of the memory at an offset from a2, then branches if the last result was not zero, then returns.
+- `frag_move_rts_5`: Short code fragment that copies 33792 to the memory at an offset from a2, then returns.
+- `frag_move_rts_6`: Short code fragment that copies 1024 to the memory at an offset from a2, then returns.
 - `parse_percent_format_specifier`: Reads bytes sequentially from the buffer pointed to by a4, checking each against the percent character (37); if a byte is not zero and not 37 it branches away, but when 37 is found it reads the next byte and compares it to 100, branching again if they differ, otherwise calling another routine before looping back.
 - `frag_cmp_bne_bsr_bra_2`: Short code fragment that compares d0 with 108, then branches if the last result was not zero, then calls another routine, then jumps to another point in the code.
 - `pop_format_entry_call_handler`: Compares d0 against the value 115 (the character 's'); if not equal it exits.
@@ -358,6 +454,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_moveq_cmpa_bcs_addq_bra_2`: Short code fragment that loads 7 into d6, then compares a5 with a4, then branches if the carry flag is set, then adds 1 to a1, then jumps to another point in the code.
 - `blit_masked_pixels_to_bitplanes_3`: Reads one source byte from the buffer in a1, duplicates it into four copies, then applies per-plane AND/OR masking using four pairs of global mask bytes (at offsets 6284–6287 and 6292–6295) to produce masked and unmasked word values for each plane.
 - `update_bitmask_planes`: Loops over seven 40-byte structures pointed to by a4, applying AND/OR operations with mask data from d5 and source bytes from d0-d3 at offsets 1, 2, 16001, 16002, 32001, 32002, and 48001 within a larger memory region.
+- `copy_sequential_words_2`: Calculates a source address by adding an offset to a routine address, then copies a word and three words from that source and destination to another location before returning.
+- `wait_for_blitter`: Waits until the blitter has finished its current operation by polling the blitter-busy bit of DMACONR in a loop, then returns.
+- `frag_move_moveq_divs_btst_bne_rts`: Short code fragment that copies d0 to the stack, then loads 1 into d0, then divides d0 by d0 (signed), then tests bit 6 of a fixed memory address, then branches if the last result was not zero, then copies the top of the stack to d0, then returns.
+- `compare_two_strings_case_insensitive`: Reads one byte at a time from two separate string pointers passed on the stack, converting lowercase letters (a through z) to uppercase by subtracting 32.
+- `frag_tst_bne_moveq_bra`: Short code fragment that tests d4, then branches if the last result was not zero, then loads 0 into d0, then jumps to another point in the code.
+- `frag_bra_4`: Short code fragment that jumps to another point in the code.
+- `search_table_for_matching_string_2`: Iterates up to 50 entries of a global table with 20-byte stride, calling a case-insensitive string comparison on each entry against the pointer passed as argument.
+- `frag_adda_addq_cmp_blt_moveq_bra`: Short code fragment that adds 20 to a3, then adds 1 to d4, then compares d4 with 50, then branches if the comparison was less, then loads 255 into d0, then jumps to another point in the code.
 - `frag_link_move_muls_movea_adda_unlk_rts_2`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to d0, then multiplies d0 by 20 (signed), then copies d0 to a0, then adds a fixed memory address to a0, then copies the memory at an offset from a0 to d0, then removes the stack frame held in a5, then returns.
-- `function_epilogue_7`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `search_table_and_return_zero_on_miss`: Sets up a stack frame, saves d4, pushes the argument at offset 8 of the frame onto the stack, and calls a table-search routine that iterates up to 50 entries with a 20-byte stride.
 - `frag_move_bsr_addq_bra_2`: Short code fragment that copies d4 to the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.

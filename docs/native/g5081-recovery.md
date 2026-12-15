@@ -6,7 +6,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901120 top-level bytes in 1 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (1802240 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 1 raw-word lines |
 | Functions named and described | pass, 42 of 42 named (0 author symbols), 42 of 42 described (19 by rule, 14 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 70 of 70 (100.00%) |
@@ -19,9 +19,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | asset | 11294 |
 | code | 2050 |
-| data | 827737 |
+| data | 1719641 |
 | padding | 3207 |
-| unused | 56832 |
+| unused | 66048 |
 
 ## Code units
 
@@ -37,6 +37,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - Xenophobe (1989)(MicroStyle)[cr VF]/Xenophobe (1989)(MicroStyle)(Disk 1 of 2)[cr VF].adf: custom-format (non-DOS) disk, 1638 non-empty blocks: matched against track-loaded segments
+- xenophobe (1989)(microstyle)[2247](disk 2 of 2)/Xenophobe (1989)(MicroStyle)[2247](Disk 2 of 2).adf: custom-format (non-DOS) disk, 1740 non-empty blocks: matched against track-loaded segments
 - Xenophobe (1989)(MicroStyle)[cr VF]/Xenophobe (1989)(MicroStyle)(Disk 1 of 2)[cr VF].adf: the boot block reads 11264 bytes from disk offset 428032 to an address (found statically); recovered as a unit
 - Xenophobe (1989)(MicroStyle)[cr VF]/Xenophobe (1989)(MicroStyle)(Disk 1 of 2)[cr VF].adf: the boot block reads 5632 bytes from disk offset 439296 to an address (found statically); recovered as a unit
 - Xenophobe (1989)(MicroStyle)[cr VF]/Xenophobe (1989)(MicroStyle)(Disk 1 of 2)[cr VF].adf: bytes 11264-14848 look like code no run loaded: recovered position-independently (load address unknown)
@@ -50,8 +51,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Xenophobe (1989)(MicroStyle)[cr VF]/Xenophobe (1989)(MicroStyle)(Disk 1 of 2)[cr VF].adf: blocks 629-649 (bytes 322048-332800) outside the filesystem hold data, not code (opcode density 0.002, entropy 6.33)
 - Xenophobe (1989)(MicroStyle)[cr VF]/Xenophobe (1989)(MicroStyle)(Disk 1 of 2)[cr VF].adf: blocks 651-835 (bytes 333312-428032) outside the filesystem hold data, not code (opcode density 0.002, entropy 6.45)
 - Xenophobe (1989)(MicroStyle)[cr VF]/Xenophobe (1989)(MicroStyle)(Disk 1 of 2)[cr VF].adf: blocks 880-1748 (bytes 450560-895488) outside the filesystem hold data, not code (opcode density 0.026, entropy 5.99)
+- xenophobe (1989)(microstyle)[2247](disk 2 of 2)/Xenophobe (1989)(MicroStyle)[2247](Disk 2 of 2).adf: blocks 2-3 (bytes 1024-2048) outside the filesystem hold data, not code (opcode density 0.012, entropy 6.72)
 - 3 never-loaded region(s), 53760 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
-- 2 packed track region(s), 168960 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
+- 3 packed track region(s), 1058816 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
 

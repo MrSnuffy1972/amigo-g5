@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (932512 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 70 raw-word lines |
-| Functions named and described | pass, 412 of 412 named (0 author symbols), 412 of 412 described (153 by rule, 191 by the local model) |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 105 raw-word lines |
+| Functions named and described | pass, 745 of 745 named (0 author symbols), 745 of 745 described (301 by rule, 304 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2516 of 2516 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 49664 bytes, 2 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8917 of 8923 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 49664 bytes, 271 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 12458 of 12464 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 43894 |
-| code | 47638 |
-| data | 835850 |
+| asset | 41028 |
+| code | 59918 |
+| data | 826436 |
 | padding | 10 |
 | unused | 5120 |
 
@@ -29,14 +29,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Battle Command v1.10 (1991-04-18)(Ocean)(US).adf:bootblock | 1 | 23 | 1 |
 | logged disk load from Battle Command v1.10 (1991-04-18)(Ocean)(US).adf boot-block load | 1 | 646 | 42 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6721 | 291 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 207 | 12 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 774 | 36 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 444 | 28 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7273 | 351 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 215 | 14 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 781 | 37 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 451 | 29 |
 | Battle Command v1.10 (1991-04-18)(Ocean)(US).adf bytes 87552-88064 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Battle Command v1.10 (1991-04-18)(Ocean)(US).adf bytes 101888-102400 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Battle Command v1.10 (1991-04-18)(Ocean)(US).adf bytes 109056-118784 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Battle Command v1.10 (1991-04-18)(Ocean)(US).adf bytes 120320-159232 (code never loaded by a reference run) | 1 | 108 | 2 |
+| Battle Command v1.10 (1991-04-18)(Ocean)(US).adf bytes 109056-118784 (code never loaded by a reference run) | 1 | 32 | 3 |
+| Battle Command v1.10 (1991-04-18)(Ocean)(US).adf bytes 120320-159232 (code never loaded by a reference run) | 1 | 3043 | 268 |
 
 ## Cases handled
 
@@ -63,7 +63,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Battle Command v1.10 (1991-04-18)(Ocean)(US)/Battle Command v1.10 (1991-04-18)(Ocean)(US).adf: blocks 331-1502 (bytes 169472-769536) outside the filesystem hold data, not code (opcode density 0.007, entropy 6.86)
 - Battle Command v1.10 (1991-04-18)(Ocean)(US)/Battle Command v1.10 (1991-04-18)(Ocean)(US).adf: blocks 1506-1679 (bytes 771072-860160) outside the filesystem hold data, not code (opcode density 0.002, entropy 6.73)
 - Battle Command v1.10 (1991-04-18)(Ocean)(US)/Battle Command v1.10 (1991-04-18)(Ocean)(US).adf: blocks 1681-1759 (bytes 860672-901120) outside the filesystem hold data, not code (opcode density 0.000, entropy 4.35)
-- 4 never-loaded region(s), 49664 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 3 never-loaded region(s), 10752 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -149,6 +149,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `apply_directional_scroll_offset`: Reads a direction byte from a global at offset 10512; if nonzero, decrements a countdown at offset 10513 and increments a speed counter at offset 10510 (capped at 6) when the countdown reaches zero.
 - `apply_scroll_with_direction_flags`: Similar to the previous routine but reads four separate direction-flag bytes at offsets 10546, 10562, 10564, and 10578 instead of a single bitmask byte.
 - `read_cia_timer_as_velocity`: Reads the four timer high and low bytes from CIA chip B (time-of-day A and B counters), combines them into a signed value, negates it, divides by nine hundred thirty-two to produce a scaled result stored in a global variable, clamping to minus thirty-two thousand seven hundred sixty-eight if out of range.
+- `frag_move_cmp_beq_rts`: Short code fragment that copies a fixed memory address to d0, then compares d0 with a fixed memory address, then branches if the last result was zero, then returns.
+- `frag_move_cmp_beq_dbra_rts`: Short code fragment that copies a fixed memory address to d1, then compares d1 with a fixed memory address, then branches if the last result was zero, then loops back while counting down d0, then returns.
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `compute_clipped_scanline_spans`: Clips a rectangular region defined by a global structure (left, top, right, bottom at word offsets 0, 2, 4, 10) against a center point in d1/d2 and a radius in d7, then iterates over each affected row computing incremental horizontal spans via squared-distance arithmetic.
+- `compute_clipped_span_pair`: Computes a squared distance by conditionally swapping two 16-bit values based on sign, squaring each with multiply-signed, and subtracting via a helper routine.
+- `collect_clipped_rectangles_interleave`: Iterates over rows defined by a counter in d5, computing horizontal spans via an incremental loop, clamps each span against bounds loaded from a structure pointed to by a3 (min at offset 0, max at offset 4), and pushes valid x1/x2 coordinate pairs onto the stack buffer at a0.
+- `empty_stub_9`: Empty routine: returns to the caller immediately without doing anything.
+- `normalize_fixed_point_coordinate_pair`: Loops 16 times, each iteration comparing the upper 16 bits of d2 against a threshold derived from d4 initialized to a fixed address.
+- `compute_line_segment_bounds_3`: Tests a scanline value against bounds at offsets 2 and 6 of a structure in a3, clamps coordinates from arrays pointed to by a1 and a2 using signed multiply-divide interpolation with overflow checks via trapv.
 - `compute_line_segment_bounds_2`: Reads pairs of 16-bit coordinates from the command stream in a0, storing each pair into a global table at offset a fixed address while tracking the minimum and maximum X and Y values across all entries.
 - `compute_line_segment_bounds`: Reads a count and index bytes from the command stream in a0, then loops over that many entries indexed into a unit table in a1, computing the bounding box (minimum and maximum X and Y coordinates) of all selected units and storing each unit's 32-bit position pair into a sorted buffer at a fixed address.
 - `process_unit_movement_vectors`: Iterates over a count in d6, conditionally halving 32-bit X and Y velocity or offset pairs (d0-d1 and d3-d4) based on sign flags and helper routine results, then clamps the resulting coordinates against upper bounds stored in registers a3 and a4 using clamp helpers before storing the final position pair to the buffer pointed to by a0.
@@ -163,6 +172,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compute_camera_projection_offsets`: Reads a zoom or scale value from offset 26 of a global structure, shifts it right by 5 and negates it.
 - `validate_coordinate_pair_match`: Loads a structure pointer from a fixed address, checks that two words at offsets fourteen and thirty are both zero, then reads two coordinate pairs from offsets six and twenty-two into registers d4-d5 and d6-d7.
 - `frag_move_moveq_jmp`: Short code fragment that copies d4 to d0, then copies d5 to d1, then copies d6 to d2, then copies d7 to d3, then loads 255 into d4, then jumps to another point in the code.
+- `configure_blitter_in_loop`: Copies d1 into d4 as a loop counter, then repeatedly calls an external routine at a fixed address with blitter data from a fixed address and increments a word on the stack.
+- `execute_blitter_passes_in_loop`: Copies d1 into d5 as a loop counter and passes d4 as d2 to an external routine at a fixed address along with blitter data from a fixed address.
+- `parse_byte_stream_with_table`: Reads bytes from a buffer in a0 and compares each against 32; if less than 32 it branches away.
+- `function_epilogue_2`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `frag_move_bne_cmpi_bsr_movea_bra`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then branches if the last result was not zero, then compares a fixed memory address with 33614, then branches if the last result was not zero, then copies a0 to the stack, then calls another routine, then copies the top of the stack to a0, then jumps to another point in the code.
 - `frag_movea_jmp`: Short code fragment that copies a fixed memory address to a1, then jumps to the address in a1.
 - `frag_movea_move_subq_bne_lea`: Short code fragment that copies a fixed memory address to a1, then copies d0 to the memory at a1 (advancing a1), then copies a1 to a fixed memory address, then subtracts 1 from a fixed memory address, then branches if the last result was not zero, then loads the address of a location in the code into a1, then copies a1 to a fixed memory address, then copies a fixed memory address to d0.
@@ -170,6 +183,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `validate_and_process_input_code`: Tests whether the byte in d0 is nonzero and within the range 32 to 191.
 - `read_byte_and_store_globals`: Sign-extends d0, loads a byte from a global table indexed by d0 into d1, and branches if that byte is zero.
 - `frag_andi_add_move_lea_movea_bsr_rts`: Short code fragment that masks d0 with 63, then adds d0 to d0 (2 times in a row), then copies a0 to the stack, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to a0, then calls another routine, then copies the top of the stack to a0, then returns.
+- `frag_move_add_rts_3`: Short code fragment that copies a location in the code to d0, then adds a location in the code to d0, then copies d0 to a fixed memory address, then returns.
+- `frag_move_add_rts_4`: Short code fragment that copies a location in the code to d0, then copies a location in the code to d1, then adds a location in the code to d0, then copies d0 to a fixed memory address, then adds a fixed memory address to d1, then copies d1 to a fixed memory address, then returns.
+- `frag_move_add_rts_5`: Short code fragment that copies a location in the code to d0, then adds a location in the code to d0, then copies d0 to a fixed memory address, then returns.
+- `frag_move_add_rts_2`: Short code fragment that copies a location in the code to d0, then adds a location in the code to d0, then copies d0 to a fixed memory address, then returns.
+- `frag_moveq_move_bra`: Short code fragment that loads 0 into d0, then copies a location in the code to d0, then jumps to another point in the code.
+- `frag_moveq_move_bra_2`: Short code fragment that loads 0 into d0, then copies a location in the code to d0, then jumps to another point in the code.
+- `frag_move_add_rts_6`: Short code fragment that copies a location in the code to d0, then adds d0 to a fixed memory address, then returns.
+- `frag_move_add_rts_7`: Short code fragment that copies a location in the code to d0, then adds d0 to a fixed memory address, then returns.
+- `frag_moveq_move_rts_2`: Short code fragment that loads 0 into d0, then copies a location in the code to d0, then copies d0 to a fixed memory address, then returns.
+- `frag_moveq_move_bsr_bra`: Short code fragment that loads 0 into d0, then copies a location in the code to d0, then calls update_blit_parameter_tables, then loads 0 into d0, then copies a location in the code to d0, then jumps to another point in the code.
 - `tiny_movea_rts`: Small routine of 2 instructions that copies (a4) to a1, then returns.
 - `frag_move_add_rts`: Short code fragment that copies a location in the code to d0, then adds d0 to a fixed memory address, then copies a location in the code to a fixed memory address, then returns.
 - `frag_move_rts_3`: Short code fragment that copies a location in the code to a fixed memory address, then returns.
@@ -188,6 +211,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_st_movem_addi_move_bsr_rts`: Short code fragment that sets a fixed memory address to all ones, then saves registers on the stack, then adds 48 to d2, then copies d2 to d0, then calls another routine, then restores saved registers from the stack, then returns.
 - `frag_movem_move_beq_movea_bsr_bra`: Short code fragment that saves registers on the stack, then copies the memory at a0 (advancing a0) to d0, then branches if the last result was zero, then copies a0 to the stack, then copies a fixed memory address to a0, then calls another routine, then copies the top of the stack to a0, then jumps to another point in the code.
 - `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `frag_moveq_move_bmi_tst_beq_add_bra`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a0 to d1, then branches if the last result was negative, then tests the memory at a1 (advancing a1), then branches if the last result was zero, then adds d1 to d0, then jumps to another point in the code.
+- `empty_stub_10`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_movea_adda_moveq_move_beq_sub_bmi`: Short code fragment that copies a0 to a2, then adds the memory at an offset from a0 to a2, then loads 0 into d2, then copies the memory at a1 (advancing a1) to d2, then branches if the last result was zero, then subtracts the memory at an offset from a0 from d2, then branches if the last result was negative, then copies an indexed entry from a2 to d2, then adds d2 to d0, then jumps to another point in the code.
+- `frag_lea_add_bra`: Short code fragment that loads the address of a fixed memory address into a2, then adds d5 to a fixed memory address, then jumps to another point in the code.
+- `copy_memory_block`: Copies a block of memory from the address in a2 to the address in a1 one byte at a time, using a dbra loop counter, and returns.
 - `fall_through_entry_4`: Entry point part-way through straight-line code: runs one instruction (lea.l) and then falls through into the code that follows, with no return of its own.
 - `frag_moveq_move_movea_jmp`: Short code fragment that loads 0 into d0, then copies the memory at a0 (advancing a0) to d0, then copies a location in the code to a2, then jumps to the address in a2.
 - `dispatch_through_object_vtable`: Loads a function pointer from offset 4724 of the structure pointed to by a0 (via its vtable base) and calls it with a1 as argument, then performs an indirect jump through a jump table.
@@ -272,6 +300,25 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_addq_jmp_2`: Short code fragment that adds 2 to a0, then jumps to the address in a6.
 - `frag_movea_bra`: Short code fragment that copies a fixed memory address to a5, then jumps to another point in the code.
 - `resolve_sprite_data_pointer`: Looks up a base address from a word-indexed table using the value in d3, then adds an offset derived from the upper nibble of d2 to produce a final pointer in a5.
+- `compute_bitmask_and_dispatch`: Computes an offset from d5 and d4 using shifts and additions, reads a word from a global variable, inverts it into d7, then builds a jump-table index by multiplying another global value through successive doubling.
+- `frag_and_rts`: Short code fragment that masks the memory at an offset from a5 with d7 (4 times in a row), then returns.
+- `frag_or_and_rts`: Short code fragment that merges d6 into the memory at an offset from a5, then masks the memory at an offset from a5 with d7 (3 times in a row), then returns.
+- `frag_and_or_rts`: Short code fragment that masks the memory at an offset from a5 with d7, then merges d6 into the memory at an offset from a5, then masks the memory at an offset from a5 with d7 (2 times in a row), then returns.
+- `frag_or_and_rts_2`: Short code fragment that merges d6 into the memory at an offset from a5 (2 times in a row), then masks the memory at an offset from a5 with d7 (2 times in a row), then returns.
+- `frag_and_or_rts_2`: Short code fragment that masks the memory at an offset from a5 with d7 (2 times in a row), then merges d6 into the memory at an offset from a5, then masks the memory at an offset from a5 with d7, then returns.
+- `frag_or_and_rts_3`: Short code fragment that merges d6 into the memory at an offset from a5, then masks the memory at an offset from a5 with d7, then merges d6 into the memory at an offset from a5, then masks the memory at an offset from a5 with d7, then returns.
+- `frag_and_or_rts_3`: Short code fragment that masks the memory at an offset from a5 with d7, then merges d6 into the memory at an offset from a5 (2 times in a row), then masks the memory at an offset from a5 with d7, then returns.
+- `frag_or_and_rts_4`: Short code fragment that merges d6 into the memory at an offset from a5 (3 times in a row), then masks the memory at an offset from a5 with d7, then returns.
+- `frag_and_or_rts_4`: Short code fragment that masks the memory at an offset from a5 with d7 (3 times in a row), then merges d6 into the memory at an offset from a5, then returns.
+- `frag_or_and_rts_5`: Short code fragment that merges d6 into the memory at an offset from a5, then masks the memory at an offset from a5 with d7 (2 times in a row), then merges d6 into the memory at an offset from a5, then returns.
+- `frag_and_or_rts_5`: Short code fragment that masks the memory at an offset from a5 with d7, then merges d6 into the memory at an offset from a5, then masks the memory at an offset from a5 with d7, then merges d6 into the memory at an offset from a5, then returns.
+- `frag_or_and_rts_6`: Short code fragment that merges d6 into the memory at an offset from a5 (2 times in a row), then masks the memory at an offset from a5 with d7, then merges d6 into the memory at an offset from a5, then returns.
+- `frag_and_or_rts_6`: Short code fragment that masks the memory at an offset from a5 with d7 (2 times in a row), then merges d6 into the memory at an offset from a5 (2 times in a row), then returns.
+- `frag_or_and_rts_7`: Short code fragment that merges d6 into the memory at an offset from a5, then masks the memory at an offset from a5 with d7, then merges d6 into the memory at an offset from a5 (2 times in a row), then returns.
+- `frag_and_or_rts_7`: Short code fragment that masks the memory at an offset from a5 with d7, then merges d6 into the memory at an offset from a5 (3 times in a row), then returns.
+- `frag_or_rts`: Short code fragment that merges d6 into the memory at an offset from a5 (4 times in a row), then returns.
+- `frag_bsr_move_rts_3`: Short code fragment that calls another routine, then copies d0 to a fixed memory address, then returns.
+- `frag_move_cmp_beq_bsr`: Short code fragment that copies a fixed memory address to d0, then compares d0 with a fixed memory address, then branches if the last result was zero, then calls configure_blitter_for_sprite_transfer.
 - `configure_blitter_for_sprite_transfer`: Computes Blitter control word, source and destination pointers, modulo values, and size from the coordinate extents in d4-d7, then loops four times writing each register pair (BLTCPTH/BLTDPTH, BLTCON0/BLTBDAT, BLTSIZE) while polling DMACONR bit 6 to wait for the Blitter to become idle between writes.
 - `interleave_bitmaps_fill_region`: Interleaves two source bitmaps by selecting alternating 32-bit words with masks, then fills a large destination region in chip memory by replicating each computed word across multiple consecutive longword slots, producing a magnified or tiled graphical pattern.
 - `setup_bitplane_blit_parameters`: Normalizes source and destination coordinates by swapping if needed, computes pixel width and height in bits, then sets blitter registers for a chip-memory-to-chip-memory bitplane block copy with the appropriate modifier values and size.
@@ -297,7 +344,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_tst_bmi_movea_movem_bra`: Short code fragment that tests d4, then branches if the last result was negative, then copies a fixed memory address to a5, then copies several registers to or from memory, then jumps to another point in the code.
 - `configure_blt_registers_for_scroll`: Waits for the DMA to be idle, then programs the Amiga blitter registers (BLTCMOD, BLTDMOD, BLTADAT, BLTAFWM, BLTALWM, BLTCPTH, BLTDPTH, BLTSIZE) using parameters from a global structure and chip memory tables at offsets 12896 and 12932.
 - `frag_movea_and_or_adda_jmp`: Short code fragment that copies a1 to a2, then masks the memory at a2 with d0, then merges d2 into the memory at a2, then adds d6 to a2, then jumps to the address in a3.
-- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `fill_words_and_mask_registers`: Stores the value in d5 as twenty consecutive 16-bit words through pointer a2 using post-increment addressing, writing forty bytes total.
+- `frag_and_or_lea_dbra_rts`: Short code fragment that masks the memory at a2 with d1, then merges d3 into the memory at a2, then loads the address of the memory at an offset from a1 into a1, then loops back while counting down d4, then returns.
 - `apply_bitmask_to_screen_rows_2`: Computes a row address by adding half of d7 to d0, then loads a 16-bit mask from offset 12964 of the structure in a3.
 - `apply_bitmask_to_screen_rows`: Loops over rows, masking and combining bitmask words from a table indexed by the low nibble of d1 with values in d2 and d5 against memory at a2 using OR, AND, NOT operations; computes a horizontal span from coordinates in d0 and d6 shifted right by 4, applies an additional mask across that span via an indirect jump, then advances pointers and decrements a row counter.
 - `apply_bitmask_and_loop_shifts`: ORs a word from offset 50 of the structure in a4 into d4, ANDs it with the word at a2, then complements and re-ANDs with d5 before ORing the result back to a2.
@@ -352,16 +400,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `fall_through_entry_8`: Entry point part-way through straight-line code: runs two instructions (moveq, moveq) and then falls through into the code that follows, with no return of its own.
 - `walk_linked_list_entries`: Loads a base address from a fixed global variable into a0, adds an index offset from d0 to reach a list entry, then reads a 16-bit word from that entry.
 - `frag_moveq_move_addq_andi_add_movea_tst`: Short code fragment that loads 0 into d3, then copies the memory at an offset from a0 to d3, then adds 1 to d3, then masks d3 with 65534, then adds d3 to d1, then copies d0 to a1, then tests the memory at an offset from a1, then branches if the last result was not negative, then adds d3 to d2, then returns.
+- `frag_lea_moveq_move_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads 255 into d0, then copies 951 to d1, then copies d0 to the memory at a0 (advancing a0), then loops back while counting down d1, then returns.
+- `frag_lea_move_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 951 to d0, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
+- `frag_lea_move_dbra_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 951 to d0, then copies the memory at a1 (advancing a1) to the memory at a0 (advancing a0), then loops back while counting down d0, then returns.
 - `frag_move_movea_moveq_bsr_rts`: Short code fragment that copies the memory just below a0 (moving a0 down) to the top of the stack, then copies a fixed memory address to a0, then copies 1 to d0, then loads 1 into d1, then calls another routine, then returns.
 - `frag_move_movea_moveq_bsr_rts_2`: Short code fragment that copies a fixed memory address to a fixed memory address, then copies 0 to a fixed memory address, then copies a fixed memory address to a0, then copies 2 to d0, then loads 32 into d1, then calls another routine, then returns.
 - `compute_sector_offset_address`: Computes an aligned base address by masking the global pointer at a fixed location with a low-bit mask and adding it to the original value, then divides the original pointer by 512 using unsigned division, adds 2, and calls another routine with unit 0 and count 2.
 - `initialize_memory_buffers_from_data`: Copies a 32-byte header from a table into a global buffer pointed to by a pointer at a fixed address, fills the next 479 bytes with zeros, calls another routine, then copies up to 16895 bytes from an absolute address into the same buffer and pads the remainder with 255 bytes before calling that routine again.
+- `copy_header_and_zero_fill`: Copies a word and a longword from source a1 to destination a2, adding a0 to the longword value before storing.
 - `negate_coordinates_and_transform`: Loads a pointer from a global word at offset 7940, reads three words from offsets 4, 6, and 8 of that structure, negates two of them, pushes one onto the stack, loads a table address into a0, calls a transformation routine, then branches to another code path.
 - `frag_bsr_movem_clr_rts`: Short code fragment that calls another routine, then copies several registers to or from memory, then clears the memory at an offset from a0, then copies several registers to or from memory, then returns.
 - `compute_transform_from_index_table`: Tests a global byte flag and exits if zero.
 - `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 - `transform_block_with_rotation_matrix`: Checks a global flag byte and if set, calls three sub-routines to transform vertex data through buffers at fixed addresses; reads two rotation coefficients from a structure pointed to by a global pointer at offset 7940, then applies a 2D rotation matrix loaded from table entries indexed by the coefficient value shifted right by 4 and doubled, writing six transformed words to a global buffer starting at address 12088.
 - `compute_transform_matrix_elements`: Reads two 16-bit values from fixed table offsets at positions 17006 and 19054 using an index derived from a stack value, then performs multiple signed multiplications of those values with input registers d0 through d7.
+- `compute_transform_matrix_elements_2`: Calls compute_cross_product_terms to obtain intermediate values stored at offsets 6 through 10 of a0, then reads two words from a table indexed by d2 shifted right by 4.
 - `multiply_two_by_three_matrices`: Reads pairs of 16-bit values from two fixed tables at offsets 17006 and 19054 using three indices derived from d0, d1, and d2 (each shifted right by 4 then doubled).
 - `initialize_single_matrix_identity`: Uses an index from d0 shifted right by 4 and doubled to look up two values from fixed tables at offsets 17006 and 19054.
 - `rotate_vector_by_matrix`: Reads two 16-bit coefficients from offsets 0 and 4 of the structure in a0, then multiplies input coordinates in d0 and d1 by those coefficients using signed multiplication.
@@ -379,9 +432,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_bsr_muls_add_lsl_rts`: Short code fragment that copies 32767 to d3, then calls another routine, then multiplies d0 by d0 (signed), then multiplies d1 by d1 (signed), then multiplies d2 by d2 (signed), then adds d1 to d0, then adds d2 to d0, then calls another routine, then shifts d0 left by d5, then returns.
 - `frag_move_lea_movem_bsr_movea_bra`: Short code fragment that copies a1 to the stack, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies several registers to or from memory, then calls another routine, then copies the top of the stack to a0, then jumps to another point in the code.
 - `frag_movea_move_neg_add_bra`: Short code fragment that copies a fixed memory address to a0, then copies the memory at an offset from a0 to d0, then negates d0, then adds d0 to d0, then jumps to another point in the code.
-- `frag_move_lea_bsr_movem_movea_bra`: Short code fragment that copies a1 to the stack, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then calls another routine, then loads the address of a fixed memory address into a1, then copies several registers to or from memory, then calls another routine, then copies the top of the stack to a0, then jumps to another point in the code.
+- `apply_transform_and_scale_block`: Loads a global pointer into a0, reads a word from offset 84, saves a1 on the stack, then sets both a0 and a1 to a fixed address and calls rotate_block_pass_through_center.
 - `transform_and_scale_block_2`: Loads a pointer from a global variable, reads a word at offset 52 into d0, then calls transform_and_build_face_normals with two pointers to the same table.
-- `frag_move_lea_bsr_movea_bra`: Short code fragment that copies a1 to the stack, then loads the address of a fixed memory address into a1, then calls another routine, then copies the top of the stack to a0, then jumps to another point in the code.
+- `frag_movea_add_move_lea_bsr_bra`: Short code fragment that copies a fixed memory address to a0, then adds the memory at an offset from a0 to d1, then copies a1 to the stack, then loads the address of a fixed memory address into a1, then calls frag_lea_bsr_movea_movem_bra, then copies the top of the stack to a0, then jumps to another point in the code.
 - `frag_lea_bsr_movea_movem_bra`: Short code fragment that loads the address of a fixed memory address into a0, then calls another routine, then copies a1 to a0, then loads the address of a fixed memory address into a1, then copies several registers to or from memory, then jumps to another point in the code.
 - `frag_lea_bsr_movea_bra`: Short code fragment that loads the address of a fixed memory address into a0, then calls another routine, then copies a1 to a0, then loads the address of a fixed memory address into a1, then jumps to another point in the code.
 - `compose_transformed_block_vertices`: Calls two helper routines in sequence to transform intermediate blocks at fixed addresses.
@@ -415,6 +468,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compute_scaled_vector_components`: Loads a scalar from offset 130 of the structure in a2, multiplies five groups of three consecutive words starting at offset 2880 of a1 by that scalar (doubling each product and extracting the upper word), storing results back.
 - `compute_weighted_sum_from_scalar`: Reads a 16-bit value from offset 132 of the structure in a2, multiplies it by four separate signed constants (-1245, 193, -171, 261), doubles each product and extracts the high word, accumulating a running sum in d3.
 - `scale_vector_components_by_constants`: Multiplies the 16-bit input value in d0 by three separate 16-bit constants stored at consecutive global word addresses, doubles each 32-bit product, swaps to extract the high word, and stores the resulting 16-bit values at offsets zero, two, and four from the pointer in a3.
+- `calculate_coordinates_in_loop`: Saves d5-d7, computes offsets from a global variable and an index in a1 to set up a destination pointer.
+- `frag_lea_movea_movem_bra`: Short code fragment that loads the address of a fixed memory address into a0, then copies a0 to a1, then copies a fixed memory address to a2, then copies several registers to or from memory, then jumps to another point in the code.
+- `frag_move_lsl_lea_bra`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then copies a0 to the memory at an offset from a7, then shifts d0 left by 4, then loads the address of an indexed entry from a1 into a0, then loads the address of a fixed memory address into a1, then jumps to another point in the code.
+- `frag_move_movea_neg_add_bra`: Short code fragment that copies a1 to the stack, then copies a fixed memory address to a0, then copies the memory at an offset from a0 to d7, then negates d7, then adds d7 to d7, then copies d7 to the stack, then jumps to another point in the code.
+- `invoke_transform_scale_and_branch`: Calls a subroutine at a fixed offset, then loads a fixed address into a0 and moves a popped word from the stack into d0.
+- `frag_lea_bsr_clr_movea_bra`: Short code fragment that loads the address of a fixed memory address into a0, then calls multiply_two_by_three_matrices, then clears the memory at an offset from a0 (3 times in a row), then copies a0 to a1, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a2, then jumps to another point in the code.
+- `frag_move_rts_8`: Short code fragment that copies 0 to a fixed memory address, then returns.
 - `update_scroll_and_check_input`: Adds a 16-bit scroll offset from a global word into a structure field, calls two subroutines, stores a pointer to a static table, calls another routine with a different structure pointer, then compares two global words and sets a flag to one if the first is not negative.
 - `frag_move_or_beq_rts`: Short code fragment that copies a fixed memory address to d2, then merges a fixed memory address into d2 (2 times in a row), then branches if the last result was zero, then copies 0 to a fixed memory address, then returns.
 - `frag_sf_move_addi_bra`: Short code fragment that clears a fixed memory address, then copies a fixed memory address to d0, then adds 300 to d0, then copies d0 to a fixed memory address, then jumps to another point in the code.
@@ -425,9 +485,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_bitmask_from_threshold`: Reads a global threshold word, right-shifts it by one and negates it; then loops fourteen times writing each successive halved value into consecutive words of a table starting at a global address, substituting one when the computed value is zero; finally it multiplies negative sixteen by the original threshold, swaps, and if the result is zero writes one to the first word of that table.
 - `double_memory_pair_at_a0c`: Loads two consecutive long words from global memory starting at offset a0c into d0-d1, shifts the pair left by one bit with carry propagation across both halves using addx and swap sequences applied twice, then stores the doubled 64-bit result back to the same two memory locations.
 - `double_memory_pair_at_a1c`: Loads two consecutive long words from global memory starting at offset a1c into d0-d1, shifts the pair left by one bit with carry propagation across both halves using addx and swap sequences applied twice, then stores the doubled 64-bit result back to the same two memory locations.
-- `decode_unit_type_bytes`: Decodes a type code in d7 by selecting one of three global tables based on the high bits of d7, then reads two bytes from the selected table into d2 and d3.
+- `decode_table_byte_pair`: Tests a byte in d7 for sign and branches on its value range, masking it with constants such as 63, 127, or 15 to select one of three global pointer tables.
 - `lookup_single_byte_from_tables`: Takes a signed byte index in d0, selects one of three global table pointers based on whether the index is positive, between negative sixty-four and negative one, or below negative sixty-four; masks the index, optionally adds a global offset word and applies further masking with an offset of 112 for large values, then reads a single byte from the selected table into d0 and returns.
 - `toggle_bit_and_invert_byte`: Clears bit 0 of a global variable and branches if it was already zero.
+- `frag_bra_move_rts`: Short code fragment that jumps to another point in the code, then copies 6425 to d0, then returns.
+- `frag_move_sf_rts_2`: Short code fragment that copies 9 to a fixed memory address, then clears a fixed memory address, then returns.
 - `process_flagged_event_with_save_restore`: Tests bit 0 of a global variable and exits if clear.
 - `frag_bclr_bne_rts`: Short code fragment that clears bit 0 of a fixed memory address, then branches if the last result was not zero, then clears bit 0 of a fixed memory address, then branches if the last result was not zero, then clears bit 0 of a fixed memory address, then branches if the last result was not zero, then returns.
 - `frag_clr_rts`: Short code fragment that clears a fixed memory address (2 times in a row), then returns.
@@ -440,6 +502,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_display_list_entries`: Reads a global index, doubles it twice to compute a byte offset into a jump table, loads a pointer from that table, then iterates over word-sized entries: for each non-negative entry it reads a count and two parameters, pushes them on the stack along with the data pointer, and calls another routine in a loop decremented by the count.
 - `frag_move_bmi_jsr_add_adda_bra`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then branches if the last result was negative, then calls another routine, then copies the memory at a0 (advancing a0) to d0, then branches if the last result was negative, then copies the memory at a0 (advancing a0) to d0, then adds d0 to d0 (2 times in a row), then adds d0 to a0, then jumps to another point in the code.
 - `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_lea_bsr_move_sub_rts`: Short code fragment that loads the address of a fixed memory address into a0, then calls another routine, then loads the address of a fixed memory address into a0, then calls another routine, then copies a0 to d0, then subtracts a fixed memory address from d0, then returns.
 - `frag_move_sub_rts`: Short code fragment that copies a fixed memory address to d0, then subtracts a fixed memory address from d0, then returns.
 - `advance_forward_position_pointer`: Takes a value in d0, adds 1, masks to an even word boundary, and subtracts that result from d0.
 - `retreat_backward_position_pointer`: Takes a value in d0, adds 1, masks to an even word boundary, and subtracts that result from d0.
@@ -482,6 +545,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
 - `process_timed_command_queues`: Clears a word at offset 2460 of a global structure, checks a 16-bit counter at offset 2112, and if nonzero increments a frame counter at offset 2462 then processes four separate queue entries at offsets 2116, 2202, 2288, and 2374 by calling another routine for each nonzero entry and OR-ing the result back into the counter at offset 2112, finally masking that counter with a constant and calling yet another routine.
+- `initialize_and_poll_command_slots`: Clears a word at offset 0 of the structure in a0, sets a word at offset 74 to 1, clears offset 76, and zeroes the word at a1.
 - `process_command_stream_byte`: Tests a 16-bit counter at offset 82 of the structure in a4; if zero it skips, otherwise decrements it and returns if still nonzero.
 - `parse_command_stream_opcodes`: Reads a pointer from offset 10 of the structure in a4, falls back to offset 6 if null, decrements a byte counter at offset 18, and dispatches on opcode bytes read from the stream: opcode 128 resets fields at offsets 74 and 76, opcodes 129 through 131 store values into offsets 2, 19, and 18 respectively, and other opcodes index a table at offset 742 of the structure in a5 to set a new pointer.
 - `frag_move_bra_2`: Short code fragment that copies a3 to the memory at an offset from a4, then jumps to another point in the code.
@@ -504,7 +568,279 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_unit_timers_and_position`: Updates an animated unit's state by computing its screen position from a lookup table indexed via offset 60, decrementing per-tick timers for movement, attack cooldown, and animation frames stored at various offsets in the structure pointed to by a4.
 - `process_pending_unit_orders`: Reads a pending-orders bitmask from a global variable; if nonzero, stores it into the unit structure at offset 150 of a6, computes a shifted value (bitmask left-shifted by 7) into offset 156, and for each set bit in the mask sets a corresponding active flag and clears a counter at four evenly spaced offsets within the structure.
 
+### Battle Command v1.10 (1991-04-18)(Ocean)(US).adf bytes 109056-118784 (code never loaded by a reference run)
+
+- `configure_display_list_and_globals`: Sets bits in a word at offset 52 of the structure in a4 by OR-ing with 13884, then calls an external routine twice with different argument sets.
+- `scan_linked_list_for_match`: Walks a linked list starting from a global pointer, advancing by 44 bytes per node up to a count stored in another global.
+- `frag_tst_beq_moveq_move_jsr_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then loads 31 into d0, then loads 18 into d1, then copies 242 to d2, then loads 21 into d3, then calls another routine, then returns.
+
 ### Battle Command v1.10 (1991-04-18)(Ocean)(US).adf bytes 120320-159232 (code never loaded by a reference run)
 
 - `manage_scroll_and_camera_bounds`: Checks a global flag and, if clear, sets a mode word to eight, then compares a scroll position against two boundary values stored in a structure at offset 22 and offset 30, adjusting each by sixteen thousand when out of range.
+- `frag_clr_rts_2`: Short code fragment that clears a fixed memory address (2 times in a row), then returns.
+- `decrement_resource_counter_with_clamp`: Reads a word from offset 58 of the structure in a0, takes its absolute value, and applies a scaling formula involving a right shift by 7, multiply, add, and negate.
+- `frag_tst_beq_bclr_lea_move_bsr_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then clears bit 0 of a fixed memory address, then branches if the last result was zero, then loads the address of a fixed memory address into a0, then copies 300 to d0, then copies 65535 to d1, then calls push_entry_onto_ring_buffer, then returns.
+- `apply_scroll_delta_and_clamp`: Reads two word values from a global variable, clears it to zero, then computes scaled deltas (d0 multiplied by negative 4 and d1 multiplied by negative 2).
+- `clamp_scroll_position_to_bounds`: Adds a delta from d0 and d1 to two global word variables at offsets 9062 and 9064, then clamps the first result to the range negative 1087 through 1087 and the second to negative 1151 through 1151.
+- `clamp_coordinates_to_range`: Clamps the 16-bit values in d0 and d1 by checking whether each falls outside a range of plus or minus 64 and plus or minus 128 respectively, setting the register to zero when out of bounds.
+- `frag_move_st_rts`: Short code fragment that copies 15 to a fixed memory address (2 times in a row), then copies 0 to a fixed memory address, then sets a fixed memory address to all ones, then returns.
+- `frag_move_sf_rts`: Short code fragment that copies 131 to a fixed memory address, then copies 139 to a fixed memory address, then copies 3 to a fixed memory address, then clears a fixed memory address, then returns.
+- `frag_lea_moveq_bra`: Short code fragment that loads the address of a fixed memory address into a1, then loads the address of a fixed memory address into a2, then loads 0 into d1, then jumps to another point in the code.
+- `decode_compressed_byte_stream`: Reads bytes from a source buffer pointed to by a0, using each byte as an index into a table at a1 to push decoded bytes onto a stack at a2.
+- `frag_move_and_bra`: Short code fragment that copies the memory at a2 (advancing a2) to d0, then masks the memory at a2 with d0, then jumps to another point in the code.
+- `frag_move_or_bra`: Short code fragment that copies the memory at a2 (advancing a2) to d0, then merges d0 into the memory at a2, then jumps to another point in the code.
+- `frag_not_bra`: Short code fragment that inverts the memory at a2, then jumps to another point in the code.
+- `tiny_move_rts`: Small routine of 2 instructions that copies (a2)+ to d0, then returns.
+- `frag_lea_moveq_sf_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads 31 into d1, then clears the memory at a0 (advancing a0), then loops back while counting down d1, then loads 15 into d0, then loads the address of a fixed memory address into a0, then clears the memory at a0 (advancing a0), then loops back while counting down d0, then returns.
+- `frag_move_rts_9`: Short code fragment that copies the memory at a0 (advancing a0) to a fixed memory address, then returns.
+- `frag_move_rts_10`: Short code fragment that copies 65535 to the memory at an offset from a6, then returns.
+- `frag_movem_lea_move_rts`: Short code fragment that copies several registers to or from memory, then loads the address of a fixed memory address into a1, then copies d1 to an indexed entry from a1, then returns.
+- `frag_move_add_bcc_moveq_rts`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then adds a fixed memory address to d0, then branches if the carry flag is clear, then loads 0 into d0, then copies d0 to a fixed memory address, then returns.
+- `frag_movea_adda_move_rts`: Short code fragment that copies a0 to a1, then adds the memory at a0 (advancing a0) to a1, then copies the memory at a0 (advancing a0) to d0, then copies d0 to the memory at a1 (advancing a1), then returns.
+- `frag_move_lea_adda_bsr_movea_rts`: Short code fragment that copies 480 to d0, then copies 65535 to d1, then loads the address of the memory at an offset from a0 into a2, then adds the memory at a0 (advancing a0) to a2, then calls push_entry_onto_ring_buffer, then copies a2 to a0, then returns.
+- `frag_move_btst_bne_st_rts`: Short code fragment that copies the memory at a0 (advancing a0) to d2, then copies an indexed entry from a4 to d2, then tests bit 9 of d2, then branches if the last result was not zero, then tests bit 15 of d2, then branches if the last result was not zero, then sets an indexed entry from a1 to all ones, then returns.
+- `validate_and_store_flag`: Reads a word pointer from a0 into a5, checks that a byte at offset 9155 is nonzero, then compares a global long against a value at offset 9204 of the structure.
+- `frag_bsr_beq_st_rts`: Short code fragment that calls another routine, then branches if the last result was zero, then sets an indexed entry from a1 to all ones, then returns.
+- `tiny_adda_rts`: Small routine of 2 instructions that adds 12 to a0, then returns.
+- `check_entry_index_and_pointer`: Reads a word from a0 and computes an index by multiplying it by 6.
+- `tiny_moveq_rts_3`: Small routine of 2 instructions that loads 255 into d1, then returns.
+- `test_bits_and_compare_threshold`: Copies a4 into a5, adds a word from a0 to form an address, then reads a word and checks whether bits 15 and 14 are both set by AND-ing with 49152.
+- `tiny_addq_rts`: Small routine of 2 instructions that adds 2 to a0, then returns.
+- `frag_move_cmp_bcs_st_rts`: Short code fragment that copies a fixed memory address to d2, then compares d2 with the memory at a0 (advancing a0), then branches if the carry flag is set, then sets an indexed entry from a1 to all ones, then returns.
+- `frag_move_cmp_bcs_st_rts_2`: Short code fragment that copies the memory at a0 (advancing a0) to d2, then copies an indexed entry from a3 to d2, then compares d2 with the memory at a0 (advancing a0), then branches if the carry flag is set, then sets an indexed entry from a1 to all ones, then returns.
+- `frag_move_btst_beq_st_rts`: Short code fragment that copies the memory at a0 (advancing a0) to d2, then tests bit 1 of an indexed entry from a4, then branches if the last result was zero, then sets an indexed entry from a1 to all ones, then returns.
+- `check_unit_visibility_range`: Reads two coordinate pairs from the pointer in a0, computes absolute differences against values at offsets 22 and 30 of the structure in a2, takes the larger difference as one value and half the smaller as another, sums them, subtracts one-eighth of the sum, and if the result is within a threshold read from a0, stores a byte at the address formed by adding d0 to a1.
+- `frag_move_sub_cmp_bmi_st_rts`: Short code fragment that copies a fixed memory address to d2, then subtracts a fixed memory address from d2, then compares d2 with the memory at a0 (advancing a0), then branches if the last result was negative, then sets an indexed entry from a1 to all ones, then returns.
+- `frag_clr_sf_move_rts`: Short code fragment that clears a fixed memory address (2 times in a row), then copies 8796 to a fixed memory address, then returns.
 - `push_entry_onto_ring_buffer`: Increments a count at a global variable and, if it is below fifteen, appends an eight-byte entry (two words from d0 and d1 plus a long pointer in a0) to a circular buffer pointed to by another global.
+- `frag_tst_bne_cmpi_moveq_jmp`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then compares a fixed memory address with 13, then branches if the last result was not zero, then loads 29 into d0, then loads 4 into d1, then loads 48 into d2, then loads 33 into d3, then jumps to another point in the code.
+- `frag_moveq_move_jmp`: Short code fragment that loads 14 into d0, then loads 25 into d1, then copies 128 to d2, then copies 125 to d3, then jumps to another point in the code.
+- `empty_stub_11`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_sf_move_rts`: Short code fragment that clears a fixed memory address, then copies an address to a fixed memory address, then copies an address to a fixed memory address, then copies an address to a fixed memory address, then returns.
+- `frag_tst_beq_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then returns.
+- `iterate_and_execute_structures`: Loops up to four times over consecutive structures starting at a fixed global address, testing bit 7 of offset 2 in each structure; if the bit is clear it skips that entry, otherwise it reads a word from offset 0, scales it by 4, uses it as an index into a jump table to fetch a function pointer and calls it with the loop counter and structure pointer pushed on the stack.
+- `frag_move_beq_movea_cmpi_rts`: Short code fragment that copies a fixed memory address to d0, then branches if the last result was zero, then copies d0 to a6, then compares the memory at a6 with 1, then branches if the last result was zero, then returns.
+- `process_fragment_type_dispatch`: Reads a global flag, clears bit 0 of another global, then loads a structure pointer from a third global.
+- `frag_lea_bra_2`: Short code fragment that loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `frag_movea_moveq_move_bsr_rts`: Short code fragment that copies the memory at an offset from a0 to a0, then loads 48 into d1, then copies 240 to d0, then calls push_entry_onto_ring_buffer, then returns.
+- `frag_sf_move_rts_2`: Short code fragment that clears a fixed memory address, then copies 512 to a fixed memory address, then copies 6384 to a fixed memory address, then returns.
+- `frag_sf_move_rts_3`: Short code fragment that clears a fixed memory address, then copies 256 to a fixed memory address, then copies 6468 to a fixed memory address, then returns.
+- `frag_sf_move_rts_4`: Short code fragment that clears a fixed memory address, then copies 512 to a fixed memory address, then copies 6384 to a fixed memory address, then returns.
+- `frag_sf_move_rts_5`: Short code fragment that clears a fixed memory address, then copies 256 to a fixed memory address, then copies 6468 to a fixed memory address, then returns.
+- `check_flags_and_draw_elements`: Tests two global flag bytes in sequence, branching away if either is zero.
+- `frag_moveq_move_jsr_tst_beq_lea_jmp`: Short code fragment that loads 34 into d0, then loads 1 into d1, then copies 158 to d2, then loads 79 into d3, then calls another routine, then tests a fixed memory address, then branches if the last result was zero, then loads the address of a fixed memory address into a0, then jumps to another point in the code.
+- `check_flags_and_call_display`: Tests two global flag bytes in sequence, exiting early if either is zero; then loads a fixed address into a0 and calls another routine, followed by two consecutive calls to a drawing or display routine with different sets of four immediate parameter values loaded into d0 through d3, the second call being a tail-jump.
+- `frag_lea_jsr_moveq_move_jmp`: Short code fragment that loads the address of a fixed memory address into a0, then calls another routine, then loads 34 into d0, then loads 0 into d1, then copies 158 to d2, then loads 79 into d3, then jumps to another point in the code.
+- `empty_stub_12`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_move_sub_bcc_moveq_rts`: Short code fragment that copies a fixed memory address to d0, then copies the memory at an offset from a6 to d1, then subtracts d0 from d1, then branches if the carry flag is clear, then loads 0 into d1, then copies d1 to the memory at an offset from a6, then returns.
+- `clear_active_slot_state`: Tests a global byte at offset 25F6 and returns immediately if it is zero.
+- `frag_movea_move_add_cmpi_bls_moveq_bsr`: Short code fragment that copies a fixed memory address to a0, then copies the memory at an offset from a0 to d0, then adds a fixed memory address to d0, then compares d0 with 90, then branches if the comparison was lower or same (unsigned), then loads 90 into d0, then copies d0 to the memory at an offset from a0, then calls another routine, then copies d0 to the memory at an offset from a0, then returns.
+- `compute_scaled_table_value`: Takes a value in d0, divides it by 5760 to index into a table, reads two words from that table entry at offsets 17006 and 19054, multiplies them together, scales the product by multiplying by 3000 with a rounding constant of 32768 added, takes the absolute value if negative, and returns the result packed into both halves of d0.
+- `assign_nearby_unit_to_structure`: Checks three conditions on the structure in a6 (byte at offset 18 must be zero, words at offsets 4 and 8 must be nonzero) and verifies that a global timer value exceeds the long at offset 20 of a6, updating that field.
+- `tiny_addq_rts_2`: Small routine of 2 instructions that adds 4 to a7, then returns.
+- `project_map_objects_to_screen`: Iterates over a linked list of map objects, checking each object's two coordinate values against a per-type threshold from a lookup table (offset by 32768).
+- `calculate_transformed_coordinates`: Loops over pairs of coordinates, shifting them right by one and checking against bounds in d2 and d3.
+- `store_transformed_coordinate_pair`: Checks a global flag, then reads two base coordinates from global variables and two offsets from the structure in a1; shifts each coordinate left by 4 bits then multiplies by 3 via shift-and-add, negates the second pair, swaps to extract high words, stores five words (the incoming d2 plus four computed values) into a buffer pointed to by a global pointer, and advances that pointer by 10 bytes.
+- `fill_bitmap_rows_with_masking_2`: Checks bit 3 of the mask word at a0; if clear it returns immediately.
+- `fill_bitmap_rows_with_masking`: Loops over rows using d0 as a counter, writing word values from d1 or d3 into memory through pointer a3 while advancing a4 by 202 bytes per iteration.
+- `frag_move_addq_lea_dbra_movem_rts`: Short code fragment that copies d1 to the memory at a3, then adds 2 to d2, then loads the address of the memory at an offset from a4 into a4, then loops back while counting down d0, then restores saved registers from the stack, then returns.
+- `tiny_moveq_rts_4`: Small routine of 2 instructions that loads 255 into d0, then returns.
+- `tiny_moveq_rts_5`: Small routine of 2 instructions that loads 255 into d0, then returns.
+- `tiny_moveq_rts_6`: Small routine of 2 instructions that loads 255 into d0, then returns.
+- `find_nearest_visible_unit`: Scans two spatial grid regions around the object in a0, computing an approximate distance (using coordinate differences at offsets 22 and 30, adjusted by size values from a lookup table indexed by unit type) for each active, faction-matching neighbor whose range value passes a visibility mask stored in global variables.
+- `return_constant`: Returns the constant an address in d0 to the caller without any other effect.
+- `initialize_unit_from_template`: Reads a unit index from offset 2 of the structure in a0, looks up a template entry via a table at a fixed address, and if found modifies flag words at offsets 0 and 80 of the structure with specific bit masks.
+- `clear_pointer_array_flags`: Checks a counter at offset 164 of the structure in a0; if nonzero, iterates over an array of eight pointers starting at offset 170, clearing bit 16 in each pointed-to word when the pointer is non-negative.
+- `tiny_moveq_rts_7`: Small routine of 2 instructions that loads 255 into d0, then returns.
+- `frag_move_moveq_rts`: Short code fragment that copies the memory at an offset from a0 to a fixed memory address, then loads 255 into d0, then returns.
+- `tiny_moveq_rts_8`: Small routine of 2 instructions that loads 255 into d0, then returns.
+- `compare_unit_distances`: Tests bit 2 of a byte at offset 81 of the structure in a1 and branches if set.
+- `frag_subi_bhi_clr_moveq_rts`: Short code fragment that subtracts 7500 from the memory at an offset from a1, then branches if the comparison was higher (unsigned), then clears the memory at an offset from a1, then loads 255 into d0, then returns.
+- `frag_move_andi_rts_3`: Short code fragment that copies 1 to the memory at an offset from a0, then masks the memory at a0 with 61439, then returns.
+- `frag_move_addi_rts`: Short code fragment that copies a fixed memory address to d0, then adds 300 to d0, then copies d0 to the memory at an offset from a0, then returns.
+- `frag_movea_bra_2`: Short code fragment that copies a fixed memory address to a1, then jumps to another point in the code.
+- `frag_move_clr_rts`: Short code fragment that copies a1 to the memory at an offset from a0, then clears the memory at an offset from a0, then returns.
+- `tiny_neg_moveq_rts`: Small routine of 3 instructions that negates d4, then loads 0 into d0, then returns.
+- `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
+- `compute_scaled_distance_value_2_2`: Reads a signed word from offset 20 of a table indexed by d6 and sign-extends it into d6.
+- `compute_scaled_distance_value_2`: Computes a distance-related value by extracting a bit from d6 using d7 as an index, shifting right by d7 bits, and adding to d5.
+- `compute_scaled_distance_value`: Shifts d1 right by d2 bits and compares with d0; if d0 is greater it branches away.
+- `tiny_lsr_cmp_rts`: Small routine of 3 instructions that shifts d1 right by d2, then compares d0 with d1, then returns.
+- `frag_move_btst_sne_rts`: Short code fragment that copies a fixed memory address to d1, then tests bit 0 of d1, then sets a fixed memory address if the last result was not zero, then tests bit 1 of d1, then sets a fixed memory address if the last result was not zero, then tests bit 2 of d1, then sets a fixed memory address if the last result was not zero, then returns.
+- `insert_into_slot_table`: Computes an address in a table at a fixed chip memory location using a global index doubled twice to get a four-byte stride, stores the pointer from a0 into that slot.
+- `remove_from_slot_table`: Uses d0 doubled twice as an index to look up a pointer from a table at a fixed chip memory address.
+- `compute_distances_against_threshold`: Reads a 16-bit counter from a global variable and decrements it, exiting immediately if the result is negative.
+- `frag_movea_cmpa_beq_adda_ori_rts`: Short code fragment that copies the memory at an offset from a0 to a6, then compares a6 with 65535, then branches if the last result was zero, then adds a fixed memory address to a6, then merges 1024 into the memory at a6, then returns.
+- `frag_movea_cmpa_beq_adda_andi_move_rts`: Short code fragment that copies the memory at an offset from a0 to a6, then compares a6 with 65535, then branches if the last result was zero, then adds a fixed memory address to a6, then masks the memory at a6 with 64511, then copies the memory at an offset from a0 to the memory at an offset from a6 (2 times in a row), then returns.
+- `frag_move_rts_11`: Short code fragment that copies a fixed memory address to a fixed memory address, then returns.
+- `frag_andi_rts`: Short code fragment that masks the memory at a6 with 16383, then returns.
+- `frag_movea_bra_3`: Short code fragment that copies a fixed memory address to a0, then jumps to another point in the code.
+- `frag_lea_tst_bmi_beq_cmp_bne_rts`: Short code fragment that loads the address of the memory at an offset from a0 into a0, then tests the memory at a0, then branches if the last result was negative, then branches if the last result was zero, then compares d1 with the memory at an offset from a0, then branches if the last result was not zero, then returns.
+- `frag_ori_rts`: Short code fragment that merges 16384 into the memory at a6, then returns.
+- `frag_addq_bra_2`: Short code fragment that adds 6 to a7, then jumps to another point in the code.
+- `tiny_moveq_rts_9`: Small routine of 2 instructions that loads 255 into d0, then returns.
+- `initialize_entry_table_and_links`: Clears thirty-two six-byte entries in a fixed memory region by writing zero to each long and word field.
+- `clear_structure_field_global`: Clears a 32-bit value at offset 12 of the structure pointed to by a6 and sets a global variable to zero before returning.
+- `tiny_adda_rts_2`: Small routine of 2 instructions that adds (a6) to a6, then returns.
+- `swap_linked_list_node_forward`: Reads a global variable as a node pointer; if it is zero, pushes a5 onto the stack, calls two subroutines to locate or create a node, then restores a5.
+- `check_entries_for_zero`: Loads the address of a thirty-two-entry table at a fixed memory location, then iterates through each six-byte entry checking if the first long is zero.
+- `find_minimum_value_entry`: Reads a global threshold into d1, then scans thirty-two six-byte entries in a fixed table.
+- `frag_move_beq_movea_bne_clr_rts`: Short code fragment that copies the memory at a5 to d0, then branches if the last result was zero, then copies a fixed memory address to a0, then copies d0 to a fixed memory address, then copies d0 to a1, then copies the memory at an offset from a1 to d0, then branches if the last result was not zero, then copies a0 to the memory at an offset from a1, then clears the memory at a5, then returns.
+- `reorder_entity_linked_list_entries`: Scans up to 32 six-byte table entries starting at an absolute address for non-null pointers.
+- `frag_move_movea_bne_movem_dbra_rts`: Short code fragment that copies the memory at an offset from a0 to d0, then copies a fixed memory address to the memory at an offset from a0, then copies a0 to a fixed memory address, then copies a fixed memory address to a1, then copies d0 to the memory at a1, then branches if the last result was not zero, then restores saved registers from the stack, then loops back while counting down d7, then returns.
+- `update_structure_fields`: For each of several fields in the structure pointed to by a0, computes a scaled decrement using multiplication and bit shifting with a global variable, clamping the result to 1 if it evaluates to zero.
+- `empty_stub_13`: Empty routine: returns to the caller immediately without doing anything.
+- `update_movement_position`: Computes a scaled step from a field at offset 48 using multiplication with a global variable, clamping to 1 if zero.
+- `decrement_field_with_clamp`: Computes a scaled decrement from the field at offset 48 using multiplication with a global variable, clamping to 1 if zero.
+- `append_record_to_indexed_table_2`: Reads a count from offset 0 of the table in a2 and a capacity from offset 4; if the count is zero or exceeds capacity it returns.
+- `append_record_to_indexed_table`: Reads a word from a table indexed by a2 plus d6; if nonzero it branches away.
+- `search_table_for_nonzero_entry`: Stores an absolute address into a global variable, then tests whether the structure pointed to by a3 is null.
+- `validate_movement_point_costs`: Iterates through a linked list of entries starting from a3, filtering each entry by checking bit 11 at offset 80, requiring a non-negative value at offset 26, and constraining the value at offset 18 between two boundary registers.
+- `validate_division_bounds`: Performs two unsigned divisions of registers d5 and d6 by d4, checking for overflow and comparing each quotient against d7.
+- `frag_move_bne_bpl_movea_moveq_rts`: Short code fragment that copies an indexed entry from a3 to d1, then branches if the last result was not zero, then copies the top of the stack to d1, then branches if the last result was not negative, then copies a2 to a7, then loads 0 into d0, then returns.
+- `process_entity_type_thresholds`: Loads an entity pointer from a table indexed by d1 via a3, stores it to a global variable, and copies three words from offsets 10, 14, and 18 of the entity into globals.
+- `frag_move_lea_bmi_movea_jmp`: Short code fragment that copies an indexed entry from a2 to d1, then loads the address of a fixed memory address into a3, then copies an indexed entry from a3 to d1, then loads the address of a fixed memory address into a3, then copies an indexed entry from a3 to d0, then branches if the last result was negative, then copies d0 to a0, then jumps to another point in the code.
+- `frag_move_rts_12`: Short code fragment that copies 131 to a fixed memory address, then returns.
+- `tiny_addq_movea_rts`: Small routine of 3 instructions that adds 6 to a7, then copies a1 to a0, then returns.
+- `frag_move_rts_13`: Short code fragment that copies 4 to the memory at an offset from a0, then returns.
+- `frag_tst_bmi_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was negative, then returns.
+- `frag_move_rts_14`: Short code fragment that copies 8 to the memory at an offset from a0, then returns.
+- `frag_move_addi_rts_2`: Short code fragment that copies a fixed memory address to d0, then adds 900 to d0, then copies d0 to the memory at an offset from a0, then copies 12 to the memory at an offset from a0, then returns.
+- `frag_move_rts_15`: Short code fragment that copies 16 to the memory at an offset from a0, then returns.
+- `frag_move_addi_rts_3`: Short code fragment that copies a fixed memory address to d0, then adds 1200 to d0, then copies d0 to the memory at an offset from a0, then copies 24 to the memory at an offset from a0, then returns.
+- `frag_move_addi_clr_rts`: Short code fragment that copies a fixed memory address to d0, then adds 3600 to d0, then copies d0 to the memory at an offset from a0, then clears the memory at an offset from a0, then copies 4 to the memory at an offset from a0, then returns.
+- `frag_bsr_bmi_btst_bne_rts`: Short code fragment that calls another routine, then branches if the last result was negative, then tests bit 15 of d7, then branches if the last result was not zero, then returns.
+- `frag_clr_move_rts_2`: Short code fragment that clears the memory at an offset from a0, then copies 4 to the memory at an offset from a0, then returns.
+- `empty_stub_14`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_bsr_bpl_move_rts`: Short code fragment that calls another routine, then branches if the last result was not negative, then copies 8 to the memory at an offset from a0, then returns.
+- `frag_clr_move_rts_3`: Short code fragment that clears the memory at an offset from a0, then copies 12 to the memory at an offset from a0, then returns.
+- `frag_andi_move_rts`: Short code fragment that masks the memory at an offset from a0 with 61439, then copies 16 to the memory at an offset from a0, then returns.
+- `frag_move_clr_rts_2`: Short code fragment that copies 4 to the memory at an offset from a0, then clears the memory at an offset from a0, then returns.
+- `frag_btst_bne_rts`: Short code fragment that tests bit 12 of d7, then branches if the last result was not zero, then returns.
+- `frag_andi_move_clr_rts`: Short code fragment that masks the memory at an offset from a0 with 61439, then copies 12 to the memory at an offset from a0, then clears the memory at an offset from a0, then returns.
+- `frag_btst_bne_move_rts`: Short code fragment that tests bit 12 of d7, then branches if the last result was not zero, then copies the memory at an offset from a0 to the memory at an offset from a0, then returns.
+- `frag_move_rts_16`: Short code fragment that copies 20 to the memory at an offset from a0, then returns.
+- `frag_clr_move_rts_4`: Short code fragment that clears the memory at an offset from a0, then copies 24 to the memory at an offset from a0, then returns.
+- `frag_andi_move_rts_2`: Short code fragment that masks the memory at an offset from a0 with 61439, then copies 28 to the memory at an offset from a0, then returns.
+- `tiny_moveq_rts_10`: Small routine of 2 instructions that loads 255 into d1, then returns.
+- `frag_cmpi_bgt_rts`: Short code fragment that compares the memory at an offset from a0 with 4096, then branches if the comparison was greater, then returns.
+- `frag_move_rts_17`: Short code fragment that copies 4 to the memory at an offset from a0, then returns.
+- `frag_move_rts_18`: Short code fragment that copies 8 to the memory at an offset from a0, then returns.
+- `frag_move_rts_19`: Short code fragment that copies 48 to the memory at an offset from a0, then copies 8000 to the memory at an offset from a0, then copies the memory at an offset from a0 to the memory at an offset from a0, then returns.
+- `frag_move_addi_bra`: Short code fragment that copies the memory at an offset from a0 to the memory at an offset from a0, then copies a fixed memory address to d0, then adds 7200 to d0, then copies d0 to the memory at an offset from a0, then copies 20 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_move_rts_20`: Short code fragment that copies the memory at an offset from a0 to the memory at an offset from a0, then copies 24 to the memory at an offset from a0, then returns.
+- `frag_cmpi_bcs_btst_bne_rts`: Short code fragment that compares the memory at an offset from a0 with 0, then branches if the carry flag is set, then tests bit 12 of d7, then branches if the last result was not zero, then returns.
+- `update_status_and_clear_flags`: Reads a word from offset 130 of the structure in a0; if negative it calls another routine and tests its return value, storing the result back to offset 130 only when non-negative.
+- `frag_move_rts_6`: Short code fragment that copies 44 to the memory at an offset from a0, then copies 8000 to the memory at an offset from a0, then copies the memory at an offset from a0 to the memory at an offset from a0, then returns.
+- `frag_andi_move_rts_3`: Short code fragment that masks the memory at an offset from a0 with 61439, then copies 48 to the memory at an offset from a0, then returns.
+- `frag_move_rts_21`: Short code fragment that copies 4 to the memory at an offset from a0, then returns.
+- `frag_andi_move_rts_4`: Short code fragment that masks the memory at an offset from a0 with 32767, then copies 8 to the memory at an offset from a0, then returns.
+- `frag_move_rts_22`: Short code fragment that copies 12 to the memory at an offset from a0, then returns.
+- `frag_move_andi_rts_4`: Short code fragment that copies 16 to the memory at an offset from a0, then masks the memory at an offset from a0 with 32767, then returns.
+- `frag_move_andi_rts_5`: Short code fragment that copies 32 to the memory at an offset from a0, then masks the memory at an offset from a0 with 61439, then returns.
+- `frag_btst_bne_rts_2`: Short code fragment that tests bit 12 of d7, then branches if the last result was not zero, then returns.
+- `frag_move_addi_andi_rts`: Short code fragment that copies a fixed memory address to d0, then adds 1800 to d0, then copies d0 to the memory at an offset from a0, then copies 12 to the memory at an offset from a0, then masks the memory at an offset from a0 with 32767, then returns.
+- `frag_move_rts_23`: Short code fragment that copies 4 to the memory at an offset from a0, then returns.
+- `frag_andi_move_rts_5`: Short code fragment that masks the memory at an offset from a0 with 32767, then copies 8 to the memory at an offset from a0, then returns.
+- `empty_stub_15`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_move_tst_bne_btst_beq_bsr_rts`: Short code fragment that copies the memory at an offset from a0 to the memory at an offset from a0, then tests a fixed memory address, then branches if the last result was not zero, then tests bit 12 of d7, then branches if the last result was zero, then calls another routine, then copies 16 to the memory at an offset from a0, then returns.
+- `frag_move_andi_rts_6`: Short code fragment that copies 20 to the memory at an offset from a0, then masks the memory at an offset from a0 with 61439, then returns.
+- `frag_move_movem_subi_andi_rts`: Short code fragment that copies 2048 to d1, then copies several registers to or from memory, then subtracts 4000 from d2, then copies several registers to or from memory, then masks the memory at an offset from a0 with 61439, then copies 4 to the memory at an offset from a0, then returns.
+- `frag_movea_bsr_btst_bne_rts`: Short code fragment that copies a fixed memory address to a1, then calls another routine, then tests bit 12 of d7, then branches if the last result was not zero, then returns.
+- `frag_move_andi_rts`: Short code fragment that copies 1500 to the memory at an offset from a0, then masks the memory at an offset from a0 with 61439, then copies 8 to the memory at an offset from a0, then returns.
+- `frag_move_andi_movea_ori_rts`: Short code fragment that copies 12 to the memory at an offset from a0, then masks the memory at an offset from a0 with 61439, then copies a fixed memory address to a1, then merges 8192 into the memory at a1, then returns.
+- `frag_move_cmp_bpl_rts_2`: Short code fragment that copies a fixed memory address to d0, then compares d0 with the memory at an offset from a0, then branches if the last result was not negative, then returns.
+- `frag_movea_ori_move_addi_rts`: Short code fragment that copies a fixed memory address to a1, then merges 4096 into the memory at a1, then copies a fixed memory address to d0, then adds 360 to d0, then copies d0 to the memory at an offset from a0, then copies 16 to the memory at an offset from a0, then returns.
+- `frag_btst_bne_rts_3`: Short code fragment that tests bit 12 of d7, then branches if the last result was not zero, then returns.
+- `frag_move_andi_rts_2`: Short code fragment that copies 4096 to the memory at an offset from a0, then copies 20 to the memory at an offset from a0, then masks the memory at an offset from a0 with 61439, then returns.
+- `frag_move_rts_24`: Short code fragment that copies 24 to the memory at an offset from a0, then returns.
+- `copy_vector_components`: Copies three 16-bit values from offsets 6, 8, and 4 of the source structure in a0 to corresponding offsets in the destination structure in a1.
+- `frag_move_sub_cmpi_bgt_ori_rts`: Short code fragment that copies the memory at an offset from a0 to d0, then subtracts a fixed memory address from d0, then compares d0 with 57105, then branches if the comparison was greater, then merges 4096 into the memory at an offset from a0, then copies 57105 to d0, then copies d0 to the memory at an offset from a0, then returns.
+- `frag_btst_bne_rts_4`: Short code fragment that tests bit 12 of d7, then branches if the last result was not zero, then returns.
+- `frag_andi_move_rts_6`: Short code fragment that masks the memory at an offset from a0 with 61439, then copies 12 to the memory at an offset from a0, then returns.
+- `frag_move_addi_rts_4`: Short code fragment that copies a fixed memory address to d0, then adds 3600 to d0, then copies d0 to the memory at an offset from a0, then copies 16 to the memory at an offset from a0, then returns.
+- `frag_btst_bne_rts_5`: Short code fragment that tests bit 12 of d7, then branches if the last result was not zero, then returns.
+- `frag_andi_move_rts_7`: Short code fragment that masks the memory at an offset from a0 with 61439, then copies 20 to the memory at an offset from a0, then returns.
+- `frag_cmpi_bhi_rts`: Short code fragment that compares the memory at an offset from a0 with 2048, then branches if the comparison was higher (unsigned), then returns.
+- `frag_tst_beq_movea_move_rts`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was zero, then copies a fixed memory address to a1, then copies 16384 to the memory at a1, then copies 64 to the memory at an offset from a0, then copies 24 to the memory at an offset from a0, then returns.
+- `frag_clr_move_rts`: Short code fragment that clears the memory at an offset from a0, then copies the memory at an offset from a0 to the memory at an offset from a0, then copies 4096 to the memory at an offset from a0, then copies 28 to the memory at an offset from a0, then returns.
+- `frag_move_rts_25`: Short code fragment that copies 65535 to the memory at an offset from a0, then copies 32 to the memory at an offset from a0, then returns.
+- `init_unit_after_move_check`: Returns immediately if the short value at offset 58 of the structure in a0 is nonzero; otherwise sets the word at offset 130 to 2048, calls another routine (frag_move_bsr_rts), then stores d3 at offset 100 and d5 at offset 108 of the returned structure and sets the word at offset 78 to 8.
+- `frag_clr_move_rts_5`: Short code fragment that clears the memory at an offset from a0, then copies 4 to the memory at an offset from a0, then returns.
+- `frag_move_bsr_rts`: Short code fragment that copies 2048 to the memory at an offset from a0, then calls another routine, then copies d3 to the memory at an offset from a0, then copies d5 to the memory at an offset from a0, then copies 8 to the memory at an offset from a0, then returns.
+- `frag_move_rts_26`: Short code fragment that copies 12 to the memory at an offset from a0, then returns.
+- `frag_clr_move_rts_6`: Short code fragment that clears the memory at an offset from a0, then copies 16 to the memory at an offset from a0, then returns.
+- `frag_movea_move_andi_rts`: Short code fragment that copies a fixed memory address to a1, then copies 20 to the memory at an offset from a1, then masks the memory at an offset from a1 with 61439, then masks the memory at a0 with 61439, then returns.
+- `calculate_scaled_displacement`: Loads a pointer from a global variable at absolute address 7986 into a1, reads a word from offset 8 of that structure into d1, and zeroes registers d0 through d4.
+- `return_constant_3`: Returns the constant an address in d0 to the caller without any other effect.
+- `compute_piecewise_transform_from_d0`: Compares the unsigned word in d0 against thresholds 950, 585, 529, and 374 to select one of four piecewise arithmetic transformations.
+- `frag_move_subi_neg_mulu_swap_rts`: Short code fragment that copies 1139 to d1, then subtracts 740 from d0, then negates d0, then multiplies d0 by 7182 (unsigned), then swaps the halves of d0, then copies d0 to d2, then returns.
+- `compute_intermediate_result`: Subtracts 163 from d0, loads a constant into d1, divides it unsigned by d0, then shifts the quotient right by 4 bits and doubles it.
+- `perform_arithmetic_operations`: Subtracts 951 from d0 and negates the result.
+- `tiny_moveq_moveq_rts`: Small routine of 3 instructions that loads 0 into d1, then loads 0 into d2, then returns.
+- `initialize_struct_flags_and_fields`: Sets bit 13 of a global variable, copies the word at global offset 58 into the structure field at offset 29 in a0, then zeroes fields at offsets 30, 65, 66, 67, and 68.
+- `frag_andi_move_rts_8`: Short code fragment that masks the memory at a0 with 61439, then copies 4 to the memory at an offset from a0, then returns.
+- `update_scroll_and_clamp_offset`: Adds a global velocity word to the counter at offset 130 of the structure in a0, clamping it to 32767 if negative or calling two subroutines if it exceeds 7552.
+- `frag_move_rts_7`: Short code fragment that copies 32767 to the memory at an offset from a0, then copies 8 to the memory at an offset from a0, then copies 1 to the memory at an offset from a0, then returns.
+- `frag_move_rts_27`: Short code fragment that copies 32767 to the memory at an offset from a0, then copies 12 to the memory at an offset from a0, then returns.
+- `adjust_counter_with_clamp`: Multiplies the word at offset 130 by 24, applies a fixed-point scaling using a global variable, and uses the result to decrement the counter at offset 58.
+- `clamp_scroll_and_adjust_offset`: Adds half of a global variable to the word at offset 136, clamping the result to a maximum of 64.
+- `sum_offset_and_store_coordinates`: Loads a base address from a global variable into a1, adds the word at offset 164 of a0 to the word at offset 8 of a0 into d2, and tests bit 6 of d7.
+- `frag_move_cmp_bpl_rts`: Short code fragment that copies the memory at an offset from a0 to d2, then compares d2 with a fixed memory address, then branches if the last result was not negative, then copies a fixed memory address to the memory at an offset from a0 (3 times in a row), then returns.
+- `test_distance_and_update_target`: Tests bit 10 of d7 and exits if clear.
+- `return_constant_4`: Returns the constant an address in d0 to the caller without any other effect.
+- `tiny_moveq_rts_11`: Small routine of 2 instructions that loads 255 into d0, then returns.
+- `compute_approximate_distance_metric`: Checks whether a global timer has passed a stored deadline at offset 96.
+- `frag_cmpa_bne_rts`: Short code fragment that compares a1 with a0, then branches if the last result was not zero, then returns.
+- `find_nearest_unit_and_project`: Computes a Chebyshev-style distance between two coordinate pairs, stores it in a global variable, then iterates up to 16 entries starting from a linked list node at offset 158 of the first structure, skipping self-references and entries with bit 3 set at offset 81.
+- `call_helper_and_clear_flag_bit`: Copies a4 and a5 into d2 and d3, calls another routine via jsr, then tests the result in d4.
+- `frag_dbra_move_addq_moveq_rts`: Short code fragment that loops back while counting down d7, then copies a2 to the memory at an offset from a0, then adds 2 to a7, then loads 0 into d0, then returns.
+- `frag_andi_moveq_rts`: Short code fragment that masks the memory at an offset from a0 with 63999, then loads 0 into d0, then returns.
+- `modify_bitfield_and_store_timestamp`: Stores a global variable minus 202 into the long at offset 158.
+- `frag_movea_cmpa_bne_beq_asr_bra`: Short code fragment that copies d2 to a6, then compares a6 with d2, then branches if the last result was not zero, then copies d3 to a6, then compares a6 with d3, then branches if the last result was zero, then shifts d2 right by 1, then shifts d3 right by 1, then jumps to another point in the code.
+- `frag_movea_cmpa_bne_beq_asr_bra_2`: Short code fragment that copies d4 to a6, then compares a6 with d4, then branches if the last result was not zero, then copies d5 to a6, then compares a6 with d5, then branches if the last result was zero, then shifts d4 right by 1, then shifts d5 right by 1, then jumps to another point in the code.
+- `frag_muls_sub_rts`: Short code fragment that multiplies d5 by d2 (signed), then multiplies d4 by d3 (signed), then subtracts d5 from d4, then returns.
+- `find_nearest_pair_in_table`: Reads a count from a global variable and iterates over pairs of long values starting at a table base plus an offset.
+- `tiny_moveq_rts_12`: Small routine of 2 instructions that loads 255 into d0, then returns.
+- `validate_entry_in_first_table`: Takes an index from d0 and returns immediately if it is negative.
+- `store_pointer_into_first_table`: Executes trap 1 to obtain an index in d0, copies it to d5, and returns if the index is negative.
+- `trap_and_clear_table_entry`: Executes trap 1 to obtain an index in d0, copies it to d5, and exits if negative.
+- `execute_trap_one`: Contains a single trap instruction with vector number 1 and nothing else.
+- `find_nearest_single_in_table`: Reads a count from a global variable and iterates over single long entries starting at a table base plus an offset.
+- `tiny_moveq_rts_13`: Small routine of 2 instructions that loads 255 into d0, then returns.
+- `validate_entry_in_second_table`: Takes an index from d0 and returns immediately if it is negative.
+- `store_pointer_into_second_table`: Executes trap 1 to obtain an index in d0, copies it to d5, and returns if the index is negative.
+- `trap_and_clear_second_table`: Executes trap 1 to obtain an index in d0, copies it to d5, and exits if negative.
+- `call_distance_and_negate_result`: Executes a trap, then subtracts the long values at offsets 22 and 30 from d0 and d1 respectively, calls a library routine at an absolute address, and negates the 16-bit result in d0 before returning.
+- `frag_move_sub_jsr_neg_rts`: Short code fragment that copies the memory at an offset from a1 to d0, then subtracts the memory at an offset from a0 from d0, then copies the memory at an offset from a1 to d1, then subtracts the memory at an offset from a0 from d1, then calls another routine, then negates d0, then returns.
+- `frag_move_sub_jsr_neg_rts_2`: Short code fragment that copies the memory at an offset from a0 to d0, then copies the memory at an offset from a0 to d1, then subtracts the memory at an offset from a0 from d0, then subtracts the memory at an offset from a0 from d1, then calls another routine, then negates d0, then returns.
+- `frag_move_sub_jsr_neg_rts_3`: Short code fragment that copies the memory at an offset from a0 to d0, then subtracts the memory at an offset from a0 from d0, then copies the memory at an offset from a0 to d1, then subtracts the memory at an offset from a0 from d1, then calls another routine, then negates d0, then copies d0 to a fixed memory address, then returns.
+- `clamp_displacement_and_clear_flags`: Calls another subroutine, then reads the long at offset 104 of a0 and subtracts the long at offset 26.
+- `clamp_value_to_symmetric_range`: Shifts d1 right by 3 bits arithmetically, then reads the word at offset 62 and shifts it right by 2 to form a bound.
+- `compute_distance_and_call_routine`: Computes coordinate differences by subtracting offsets 22 and 30 from offsets 100 and 108, takes absolute values of both differences, applies an approximate distance formula using shifts and addition, then calls a library routine and negates the 16-bit result in d0.
+- `reduce_coordinate_deltas_to_fit_word`: Subtracts three longs at offsets 22, 26, and 30 of a0 from d3, d4, and d5 respectively.
+- `compute_combined_magnitude_result`: Calls a function with values from d3 and d5, negates the result into d7, squares both d3 and d5 via multiply-self, sums them into d5, calls another function on that sum, then calls the first function again with d4 and the previous result as arguments and returns its negated value.
+- `reduce_coordinate_deltas_by_halving`: Subtracts three 32-bit values loaded from offsets 22, 26, and 30 of the structure in a0 from d3, d4, and d5 respectively.
+- `compute_squared_sum_magnitude`: Squares the values in d3 and d5 by multiplying each by itself, adds them into d5, calls a function on that sum, then calls another function with d4 and the value from d2 as arguments and returns its negated result.
+- `clamp_and_update_position_fields`: Computes the difference between words at offsets 144 and 146 of the structure in a0, clamps it against the absolute value of the word at offset 54, applies a fixed-point multiplication with a global variable to produce a step of 0 or 1, then adds that step to the word at offset 146 and accumulates it into the words at offsets 82 and 84.
+- `clamp_lookup_and_adjust_offset`: Loads a value from a table indexed by the word at offset 2 of the structure in a0, clamps the input d0 against its absolute value, applies a fixed-point multiplication with a global variable to produce a step of 0 or 1, and adds that step to the word at offset 84.
+- `clamp_computed_delta_adjust_offset`: Initializes d0 to 4096, or if a global flag byte is zero computes it as a global value minus the word at offset 8 and the word at offset 162 of the structure in a0; then clamps this against a table-looked-up limit, applies a fixed-point multiplication with a global variable to produce a step of 0 or 1, and adds that step to the word at offset 162.
+- `clamp_input_adjust_offset_eight`: Subtracts the word at offset 8 from the structure in a0 into d0, clamps the result against the absolute value of the word at offset 54, applies a fixed-point multiplication with a global variable to produce a step of 0 or 1, and adds that step back to the word at offset 8.
+- `clamp_and_update_two_fields`: Subtracts the word at offset 8 from d0, clamps against the absolute value of the word at offset 54, then subtracts the word at offset 52 and clamps against one quarter of offset 54; applies a fixed-point step to update offset 52, negates that result, applies a second fixed-point step, and adds it to offset 8.
+- `clamp_input_adjust_offset_six`: Subtracts the word at offset 6 from the structure in a0 into d0, clamps the result against the absolute value of the word at offset 54, applies a fixed-point multiplication with a global variable to produce a step of 0 or 1, and adds that step back to the word at offset 6.
+- `clamp_input_adjust_offset_four`: Subtracts the word at offset 4 from the structure in a0 into d0, clamps the result against the absolute value of the word at offset 54, applies a fixed-point multiplication with a global variable to produce a step of 0 or 1, and adds that step back to the word at offset 4.
+- `clamp_adjust_two_sequential_fields`: Subtracts the word at offset 8 from d0, clamps against the absolute value of offset 54, applies a fixed-point step and adds it to offset 8; then clamps that result against twice the word at offset 58, negates and shifts left by three, subtracts the word at offset 4, clamps again against offset 54, applies a second fixed-point step, and adds it to offset 4.
+- `update_clamped_velocity_displacement`: Clamps three velocity fields in the structure at a0 against their respective limits, applies a global-variable-based fractional scaling to each non-zero value, updates position offsets using the scaled results, and propagates carry into paired 32-bit accumulators.
+- `update_velocity_with_clamping`: Clamps a velocity component at offset 58 of the structure in a0 against bounds at offsets 60 and 62, then applies a fixed-point multiplication by a global variable to derive a unit step direction.
+- `compute_weighted_2d_distance`: Computes the absolute differences between d0 and the value at offset 22 of a0, and between d1 and the value at offset 30 of a0, then ensures d0 holds the larger difference by swapping if needed.
+- `compute_weighted_3d_distance`: Loads three coordinate values from offsets 22, 26, and 30 of the structure in a1 and computes absolute differences against the corresponding offsets in a0.
+- `frag_move_clr_andi_rts`: Short code fragment that copies 9000 to the memory at an offset from a0, then clears the memory at an offset from a0 (2 times in a row), then masks the memory at an offset from a0 with 61439, then returns.
+- `frag_move_cmp_bne_ori_rts`: Short code fragment that copies the memory at an offset from a0 to d0, then compares d0 with the memory at an offset from a0, then branches if the last result was not zero, then merges 4096 into the memory at an offset from a0, then returns.
+- `update_position_from_random`: Calls another routine to obtain two random 16-bit values, sign-extends them into d0 and d1, masks the upper word with 4095 and adds 512 to form a third component in d2.
+- `frag_moveq_move_andi_rts`: Short code fragment that loads 0 into d0, then copies d0 to the memory at an offset from a0, then copies the memory at an offset from a0 to d0, then copies d0 to the memory at an offset from a0, then masks the memory at an offset from a0 with 61439, then returns.
+- `frag_clr_move_andi_rts`: Short code fragment that clears the memory at an offset from a0, then copies 256 to the memory at an offset from a0, then masks the memory at an offset from a0 with 61439, then returns.
+- `frag_movem_move_rts`: Short code fragment that copies several registers to or from memory, then copies 1024 to d1, then copies several registers to or from memory, then returns.
+- `compute_target_offset_for_unit`: Calls a spatial search routine with parameters from d0 and d1, then checks the result against a threshold at offset 154 of the structure in a0.
+- `return_constant_5`: Returns the constant an address in d0 to the caller without any other effect.
+- `frag_andi_bsr_move_rts`: Short code fragment that masks the memory at an offset from a0 with 61439, then calls another routine, then copies d0 to the memory at an offset from a0, then copies d1 to the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then copies d1 to the memory at an offset from a0, then returns.
+- `interpolate_values_from_globals`: Calls another routine to get values in d0 and d1, then reads pairs of global word variables to compute two scale factors by subtracting base values, shifting right by 8, and multiplying with d0 and d1.

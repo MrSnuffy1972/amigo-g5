@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1804348 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 14 raw-word lines |
-| Functions named and described | pass, 43 of 43 named (0 author symbols), 43 of 43 described (18 by rule, 18 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 359 of 359 (100.00%) |
+| Bytes classified (1804888 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 9 raw-word lines |
+| Functions named and described | pass, 54 of 54 named (0 author symbols), 54 of 54 described (18 by rule, 21 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 480 of 480 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 716 of 716 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 976 of 976 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 19482 |
-| code | 2456 |
-| data | 1337582 |
-| padding | 924 |
+| code | 3468 |
+| data | 1337062 |
+| padding | 972 |
 | unused | 443904 |
 
 ## Code units
@@ -31,11 +31,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Xenophobe (1989)(MicroStyle)(Disk 1 of 2)[cr Defjam - CCS].adf boot-block load | 1 | 163 | 3 |
 | logged disk load from Xenophobe (1989)(MicroStyle)(Disk 1 of 2)[cr Defjam - CCS].adf boot-block load | 1 | 186 | 17 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 81 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 70 | 4 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 77 | 4 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 93 | 8 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 272 | 12 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 224 | 15 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 85 | 3 |
 
 ## Cases handled
 
@@ -48,7 +47,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - prefix run f150 ignored: it logged 121082 PCs the canonical run never executed (not a prefix of it)
 - prefix run f300 ignored: it logged 121082 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- 330 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 5 first-run image unit(s) in 1 version group(s); 708 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
+- runtime segment an address (play-lgpwide): 13 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 268 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 93 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 77 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 20 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - xenophobe (1989)(microstyle)(disk 1 of 2)[cr defjam - ccs]/Xenophobe (1989)(MicroStyle)(Disk 1 of 2)[cr Defjam - CCS].adf: 2 logged loads cover 20480 bytes of the image
 - xenophobe (1989)(microstyle)(disk 1 of 2)[cr defjam - ccs]/Xenophobe (1989)(MicroStyle)(Disk 1 of 2)[cr Defjam - CCS].adf: blocks 880-1748 (bytes 450560-895488) outside the filesystem hold data, not code (opcode density 0.026, entropy 5.99)
 - xenophobe (1989)(microstyle)(disk 2 of 2)/Xenophobe (1989)(MicroStyle)(Disk 2 of 2).adf: blocks 2-3 (bytes 1024-2048) outside the filesystem hold data, not code (opcode density 0.012, entropy 6.72)
@@ -102,35 +104,43 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `unpack_bitstream_to_chip_memory`: Reads a packed bit stream via a refillable bit reader, decoding literal bytes (8 bits each) and back-references (a 2-bit offset selecting from two to three preceding bytes plus a variable-length count), writing the decoded output downward into chip memory starting at address a fixed address.
-- `bk_refill_bit_buffer`: Depacker bit reader refill: fetches the previous longword of the packed stream, folds it into the checksum and shifts out its lowest bit with a marker bit entering at the top.
-- `bk_read_bits`: Depacker bit reader: collects the number of bits given in D1 from the bit buffer into D2, most significant first, refilling from the packed stream whenever the buffer runs empty.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `copy_code_and_init_hardware`: Copies 2048 bytes of longwords from chip memory at a fixed address to fast memory at a fixed address, then copies 52 words from chip memory at a fixed address to the work RAM area starting at offset 140.
+- `copy_data_and_clear_hardware_registers`: Copies a block of longwords from chip RAM at a fixed address to a fixed address in a loop, then copies words from a fixed address to chip RAM offset 140.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `invoke_system_trap`: Saves all general-purpose and address registers onto the stack, writes the value 60014 to the fast memory region, then triggers a hardware trap to hand control to the operating system before restoring the saved registers and returning.
 - `frag_move_bsr_rte`: Short code fragment that copies 8192 to the status register, then calls another routine, then returns from the exception.
-- `initialize_chip_memory_and_cop`: Initializes chip memory by filling a word table with sequential values scaled by 42, copying word and byte data from ROM into chip RAM at multiple destinations, and zeroing two longword regions.
+- `initialize_chip_memory_and_coppper`: Calls a helper routine, then fills a chip memory region starting at address a fixed address with a sequence of 16-bit values (each being an incrementing counter multiplied by 42) up to address a fixed address.
 - `frag_lea_clr_cmpa_blt_moveq_rts`: Short code fragment that loads the address of a location in the code into a0, then clears the memory at a0 (advancing a0), then compares a0 with an address, then branches if the comparison was less, then loads 0 into d0, then returns.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
+- `toggle_copy_from_table`: Checks a bit in a structure and if clear, saves registers, waits for a counter to reach 200, calls a handler, toggles bits in a global variable to select source and destination pointers, copies a word from source to destination, restores registers, writes a value into a structure, and returns via exception.
+- `write_structure_fields_and_dispatch_on`: Calls another routine, then writes constants into the structure in a6: longwords at offsets 80, 84, 64, 68, a zero longword at offset 100, and a word at offset 88.
+- `write_structure_fields`: Writes five fields into the structure in a6: a longword at offset 80 from a global variable, the constants an address at offset 84, 2544 at offset 64, an address at offset 100, and 961 at offset 88, then returns.
 - `frag_btst_bne_rts`: Short code fragment that tests bit 14 of the memory at an offset from a6, then branches if the last result was not zero, then returns.
-- `read_bytes_and_call_parameter_setter`: Loops reading bytes from a table at address 60504, subtracts 32 from each byte, doubles the result, adds an address to form an argument in d0, and calls another routine with that value and a running pointer in d1 starting at an address.
-- `test_bit_and_store_parameters`: Tests bit 14 of a byte at offset 2 of the structure in a6 and branches away if set.
+- `fill_structure_from_table`: Toggles bit 1 of a global variable and loads a pointer and a constant depending on its previous value, then fills a structure in a6 with several fields.
+- `render_text_characters_from_table`: Loops reading bytes from a string table starting at a global address, subtracts 32 to index into a character-width table at offset a fixed address, multiplies by 2, and calls another routine with the computed offset in d0 and an incrementing pointer in d1.
+- `test_bit_and_write_structure_fields`: Tests bit 14 of the word at offset 2 from a6 and branches to another routine if set.
 - `initialize_data_tables`: Writes several longwords and words to a memory range starting at a fixed address, updates two global pointers, and then enters a loop that writes a sequence of longwords and words to memory based on a value from a table.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_moveq_lea_clr_dbra_move_jsr`: Short code fragment that loads 31 into d0, then loads the address of a fixed memory address into a3, then clears the memory at a3 (advancing a3), then loops back while counting down d0, then copies 384 to a fixed memory address, then calls the routine whose address is in a6.
+- `clear_color_registers_and_zero_memory`: Clears 32 color registers starting at the custom color register block using a dbra loop, writes 384 to DMACON, calls a routine through a pointer in a6, then zeroes words from offset 36 to 256 and words from a fixed address onward in loops.
+- `frag_clr_cmpa_bne`: Short code fragment that clears the memory at a0 (advancing a0), then compares a1 with a0, then branches if the last result was not zero.
+- `frag_move_lea_bsr_addq_jmp`: Short code fragment that copies 384 to a fixed memory address, then loads the address of a fixed memory address into a7, then calls another routine, then loads the address of a fixed memory address into a1, then calls another routine, then adds 1 to a fixed memory address, then calls another routine (2 times in a row), then jumps to the address in a0.
+- `frag_moveq_lea_move_add_dbra_movea_rts`: Short code fragment that loads 0 into d1, then loads the address of a location in the code into a1, then copies 357 to d0, then adds the memory at a1 (advancing a1) to d1, then loops back while counting down d0, then copies d1 to a0, then returns.
+- `frag_lea_move_rol_not_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a6, then copies 507 to d0, then copies the memory at a6 to d1, then rotates d1 left by 2, then inverts d1, then copies d1 to the memory at a6 (advancing a6), then loops back while counting down d0, then returns.
+- `initialize_disk_and_store_result`: Sets the CIA B data direction register to all outputs, calls a sub-routine, clears a global variable, then calls another routine in a loop that retries while its result is non-negative.
+- `search_string_table_match`: Searches a table of 32-byte entries starting at chip RAM address a fixed address for a null-terminated string match against the buffer pointed to by a1, using byte-by-byte comparison with cmpm.
+- `frag_moveq_st_bclr_rts`: Short code fragment that loads 3 into d0, then sets a fixed memory address to all ones, then clears bit d0 of a fixed memory address, then returns.
 - `frag_moveq_move_bclr_dbra_btst_bne`: Short code fragment that loads 3 into d0, then copies 127 to a fixed memory address, then clears bit d0 of a fixed memory address, then copies 6143 to d1, then loops back while counting down d1, then tests bit 5 of a fixed memory address, then branches if the last result was not zero, then copies a fixed memory address to d0.
-- `update_counter_and_call_handler`: Reads a new count from d0 and compares it to a global word variable.
+- `step_disk_motor_to_target_track`: Saves d0-d2, then if the track argument in d0 is nonzero clears bit 1 of CIA B PRB (motor off), reads the current track from a global word, stores the new track, computes the difference by shifting both values right by one.
 - `frag_bclr_bsr_bset`: Short code fragment that clears bit 0 of a fixed memory address, then calls another routine, then sets bit 0 of a fixed memory address.
 - `frag_move_dbra_rts`: Short code fragment that copies 3071 to d1, then loops back while counting down d1, then returns.
-- `read_disk_with_dma_polling`: Clears bit 2 of CIAB_PRB and conditionally sets bit 2 based on bit 0 of a global variable.
-- `frag_move_cmp_beq_bsr`: Short code fragment that copies a0 to the stack, then compares d0 with a fixed memory address, then branches if the last result was zero, then calls another routine (2 times in a row).
+- `read_disk_sector_with_dma_and_retry`: Clears bit 2 of CIA B PRB, checks a flag at offset 137 to decide whether to set the motor bit.
+- `copy_decoded_disk_sector_bytes`: Compares a track number in d0 against a global variable; if different it calls two other routines to update motor state and reload the disk.
 - `decode_interleaved_disk_data`: Checks for a sync marker word 17545 at the address in a0, then reads two 32-bit words from offset 48 of the structure, masks each with a fixed address, shifts one left by one and ORs them together.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `unpack_bitstream_to_chip_memory`: Reads a packed bit stream via a refillable bit reader, decoding literal bytes (8 bits each) and back-references (a 2-bit offset selecting from two to three preceding bytes plus a variable-length count), writing the decoded output downward into chip memory starting at address a fixed address.
+- `bk_refill_bit_buffer`: Depacker bit reader refill: fetches the previous longword of the packed stream, folds it into the checksum and shifts out its lowest bit with a marker bit entering at the top.
+- `bk_read_bits`: Depacker bit reader: collects the number of bits given in D1 from the bit buffer into D2, most significant first, refilling from the packed stream whenever the buffer runs empty.

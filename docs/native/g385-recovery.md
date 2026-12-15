@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (3604544 top-level bytes in 28 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 14 of 14 units identical (bytes and relocations), 11 raw-word lines |
-| Functions named and described | pass, 1244 of 1244 named (20 author symbols), 1244 of 1244 described (115 by rule, 899 by the local model) |
+| Functions named and described | pass, 1244 of 1244 named (20 author symbols), 1244 of 1244 described (116 by rule, 897 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 19912 of 19912 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 2887794 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 35346 of 35346 instructions identical in start and length, 0 mismatches |
@@ -18,19 +18,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 227856 |
-| code | 108356 |
-| data | 3130914 |
-| padding | 5834 |
+| code | 108540 |
+| data | 3130728 |
+| padding | 5836 |
 | unused | 131584 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| endcli | 2 | 182 | 3 |
+| endcli | 2 | 208 | 3 |
 | disk-validator | 1 | 386 | 1 |
-| Secret of Monkey Island, The (1990)(LucasFilm Games)(Sp)(Disk 1 of 4).adf:Install_Monkey | 13 | 3318 | 161 |
-| Secret of Monkey Island, The (1990)(LucasFilm Games)(Sp)(Disk 1 of 4).adf:Monkey_Island | 3 | 31419 | 1074 |
+| Secret of Monkey Island, The (1990)(LucasFilm Games)(Sp)(Disk 1 of 4).adf:Install_Monkey | 13 | 3327 | 161 |
+| Secret of Monkey Island, The (1990)(LucasFilm Games)(Sp)(Disk 1 of 4).adf:Monkey_Island | 3 | 31438 | 1074 |
 | Secret of Monkey Island, The (1990)(LucasFilm Games)(Sp)(Disk 1 of 4).adf:bootblock | 1 | 10 | 1 |
 | Secret of Monkey Island, The (1990)(LucasFilm Games)(Sp)(Disk 2 of 4).adf:bootblock | 1 | 10 | 1 |
 | Secret of Monkey Island, The (1990)(LucasFilm Games)(Sp)(Disk 3 of 4).adf:bootblock | 1 | 10 | 1 |
@@ -86,7 +86,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `mark_words_and_consume_argument`: Sets two word flags using d0, pops the next pointer through the a5 argument cursor into a2, then tail-branches to token parsing.
 - `parse_string_tokens_2`: Decodes a value into a buffer, then iterates through a string, checking for a sentinel or a specific byte, and potentially calls another routine or updates a pointer-based buffer or counter.
 - `parse_string_tokens`: The routine copies bytes from a source pointer to a destination pointer while checking for a sentinel or a specific byte, and potentially calls another routine or executes an indirect call based on a table lookup.
-- `copy_string_and_parse_tokens`: Calculates string length and copies bytes to a buffer while checking for a specific byte and potentially calling other routines or updating a counter.
 - `orchestrate_six_subroutines`: A routine that calls several subroutines including those for parsing compressed data, resolving pointers, and allocating sorted memory.
 - `load_and_modify_register`: Loads a word from a pointer in a register and performs bitwise or operations on a register.
 - `process_script_resource_block`: Processes a script resource block by recursively traversing sub-blocks or linked data, updating internal flags, counters, and pointers.
@@ -136,6 +135,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `iterate_callback_list`: Iterates through a list of structures, checking specific bit flags and non-zero values before calling a function pointer stored within each entry.
 - `copy_c_string`: The routine copies bytes from a source pointer to a destination pointer until a null byte is encountered, advancing both pointers and returning the original source pointer.
 - `append_digit_to_string`: Appends a digit character to a buffer and reverses the resulting string in place.
+- `format_int_as_decimal_string`: Converts the signed long in the second argument to decimal digits on the stack, prepends a minus sign for negatives, copies them into the caller's buffer, null-terminates it and returns the length.
 - `insert_into_sorted_list`: Inserts a new memory block into a sorted linked list, managing block sizes and updating a global tracking variable for total size.
 - `fetch_table_data`: Obtains an address from a table and performs a secondary call using a value from that address.
 - `copy_memory_block`: Copies a block of bytes from a source address to a destination address.
@@ -681,7 +681,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `link_node_and_update_neighbors`: Updates predecessor and successor links, merges or adjusts neighbor link values using rotated sums, and returns a rotated value derived from a predecessor.
 - `collect_and_sort_fixed_point_samples`: Allocates a temporary buffer to store pairs of pointers and fixed-point sample values, then sorts this table by the sample values using a bubble sort.
 - `initialize_stack_and_registers`: Adjusts the stack pointer, clears a word in a global variable, and clears a register before branching to another location.
-- `call_loop_counter`: Repeatedly calls a function through a pointer stored in a global variable and increments a counter until it reaches a limit stored in another global variable.
 - `perform_fixed_point_division`: Performs a complex fixed-point division using bit-shifting and masking to handle sign-based logic and normalization.
 - `find_command_node`: Walks a linked list starting at a fixed offset in a global variable until a node with a zero short field or a null pointer is found, then calls a routine to allocate and parse a command.
 - `set_global_parameters`: Stores zero into a short at a fixed offset in a global variable, stores a parameter into a word at a certain offset in a global variable, and calls a routine with a pointer to the stack.
@@ -1176,6 +1175,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `read_line_until_terminator`: Reads nonzero bytes into the a3 buffer until its length limit or byte 10 or 13 appears, using d5 as the index and retaining the latest byte in d6.
 - `terminate_buffer_and_return_length`: Writes a zero byte at a3 indexed by d5, copies d5 to d0 as the returned length, restores d5 through d7 and a3, releases the frame, and returns.
 - `scale_dimensions_by_eight`: Loads two input words and two output pointers from the stack, stores the first word multiplied by eight, stores the second multiplied by eight minus two, restores registers, and returns.
+- `jump_to_initialize_stack_and_registers`: Jump stub: passes control straight on to initialize_stack_and_registers.
 - `verify_range_and_test_bit`: Checks if a word loaded from a pointer's offset matches two different global words and, if so, calls another routine to check if a bit or value is non-zero.
 - `update_global_state_from_param`: Decrements a byte in a table indexed by a parameter, conditionally calls other routines, and writes several values to a global location.
 - `accumulate_script_chunks`: Loops while a count parameter is positive, clamping the count to a maximum, calls another routine, adds the returned value to an accumulator, and advances a pointer.

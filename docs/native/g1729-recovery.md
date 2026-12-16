@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (905984 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 17 of 17 units identical (bytes and relocations), 31 raw-word lines |
-| Functions named and described | pass, 109 of 109 named (0 author symbols), 109 of 109 described (17 by rule, 58 by the local model) |
+| Functions named and described | pass, 107 of 107 named (0 author symbols), 107 of 107 described (17 by rule, 58 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1250 of 1250 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 13824 bytes, 11 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2415 of 2415 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2832 of 2832 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 7243 |
-| code | 10296 |
-| data | 418931 |
+| code | 10238 |
+| data | 418989 |
 | padding | 10 |
 | unused | 469504 |
 
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Vroom (1991)(Lankhor)[a].adf boot-block load | 1 | 1003 | 34 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 306 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 369 | 29 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 78 | 10 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 64 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 289 | 17 |
 | Vroom (1991)(Lankhor)[a].adf bytes 819200-820224 (code never loaded by a reference run) | 1 | 35 | 1 |
 | Vroom (1991)(Lankhor)[a].adf bytes 824832-826368 (code never loaded by a reference run) | 1 | 35 | 1 |
@@ -94,7 +94,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `step_disk_head_to_track` (Vroom (1991)(Lankhor)[a].adf boot-block load +an address to an address (11776 bytes)): Moves the disk head toward a requested track one step at a time, updating disk control port bits between steps, and then waits for a status bit to clear. Kind: disk hardware/timing check. Pass path: The loop `while (bVar2 != bVar5)` must complete, meaning the head must reach the target track via the specific hardware stepping sequence (sub_0984/sub_097E) without triggering a timeout or error bit in the status register (pbVar7)..
 - `process_symbol_table_data` (Vroom (1991)(Lankhor)[a].adf boot-block load +an address to an address (11776 bytes)): Checks bits 4 and 5 of a byte at an offset from a pointer in a0, and if bit 4 is set, calls another routine to modify a bit at a pointer, then enters a loop that compares two values and calls either another routine or a routine that clears a bit at a pointer based on the comparison results. Kind: disk hardware/track check. Pass path: the code following the call (sub_1846) which proceeds to initialize hardware/DMA via an address.
-- `frag_ori_move_bclr_beq` (runtime segment an address (play-rs-m1500)): Short code fragment that merges 6 into a fixed memory address, then copies a location in the code to d0, then clears bit 0 of d0, then branches if the last result was zero, then clears bit 2 of a fixed memory address, then copies a location in the code to d1. Kind: disk hardware check. Pass path: branch taken when (uRam0001d92c & 1) == 0, i.e., when the check condition fails and bclr instruction is not executed.
 - `initialize_system_state` (runtime segment an address (play-rs-m1500)): Disables interrupts, sets a byte at a memory location, calls two unnamed routines, clears a range of memory using a loop, fills two tables with pointers and zeros using loops, updates two global pointers, and finally copies a string of bytes to a memory location before returning. Kind: disk hardware/drive identification check. Pass path: execution continues to the data loading/copying loop.
 - `frag_movem_bclr_bset_move_nop_dbra_rts` (Vroom (1991)(Lankhor)[a].adf bytes 819200-820224 (code never loaded by a reference run)): Short code fragment that saves registers on the stack, then clears bit 0 of a fixed memory address, then sets bit 0 of a fixed memory address, then copies 31 to d1, then copies a fixed memory address to d0, then pauses for one no-operation step, then loops back while counting down d0, then loops back while counting down d1, then restores saved registers from the stack, then returns. Kind: disk track/checksum. Pass path: bra.b an address (first call site) or dbra d0, an address (second call site) - both continue execution after the check passes.
 - `toggle_flag_and_delay` (Vroom (1991)(Lankhor)[a].adf bytes 824832-826368 (code never loaded by a reference run)): Clears bit 0 of a global variable, sets bit 0 of the same global variable, then performs two delay loops using values from another global variable and a counter table. Kind: disk hardware check. Pass path: clr.w an address.l.
@@ -202,9 +201,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_port_value`: Calls another routine and then writes 65535 to a port at offset 58.
 - `call_other_routine`: Calls another routine and returns.
 - `call_routine_and_set_global_flag`: Calls another routine and then stores 65535 into a global variable before returning.
-- `execute_nested_loops`: loads a value from a global variable into d0 and a constant into d1, then executes nested loops that decrement these values until they reach negative one.
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
-- `frag_ori_move_bclr_beq`: Short code fragment that merges 6 into a fixed memory address, then copies a location in the code to d0, then clears bit 0 of d0, then branches if the last result was zero, then clears bit 2 of a fixed memory address, then copies a location in the code to d1.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

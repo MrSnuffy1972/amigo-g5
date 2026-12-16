@@ -1,0 +1,1512 @@
+# Game 2329 (king's quest ii - romancing the throne (1987)(sierra)): code recovery summary
+
+## Functions (part 2 of 4)
+
+### MergeMem
+(continued)
+
+- `initialize_environment_and_parse_string`: Initializes system libraries and memory, then parses a string or quoted string, replacing certain characters like certain newline or escape sequences, and stores the result into a destination buffer.
+- `restore_patch_state_5`: Retrieves a pointer from a global structure and saves a parameter into a slot within a structure pointed to by that pointer.
+- `call_schedule_4`: Library stub: loads its arguments and the exec library base, calls Schedule and returns its result to the caller.
+- `call_reschedule_9`: Library stub: loads its arguments and the exec library base, calls Reschedule and returns its result to the caller.
+- `call_switch_3`: Library stub: loads its arguments and the exec library base, calls Switch and returns its result to the caller.
+- `call_dispatch_9`: Library stub: loads its arguments and the exec library base, calls Dispatch and returns its result to the caller.
+- `merge_memory_nodes`: Traverses a linked list of memory nodes to identify adjacent blocks that share certain attributes and a newline character, then merges them by updating the size and pointer of the preceding node.
+- `pass_params_to_subroutine_5`: Passes a global value, a parameter, and the address of an eight-byte stack slot to another routine, then restores the stack pointer and returns.
+- `call_library_vector_132_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
+- `call_library_vector_138_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 138 of that base, returning its result to the caller.
+- `call_library_vector_210_7`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_252`: Library stub: loads a library base from a global variable and calls the library function at offset minus 252 of that base, returning its result to the caller.
+- `execute_with_status_check_2`: Calls a routine using a pointer from a global variable and returns a byte from a stack-allocated buffer if the call returns one, otherwise it returns a negative error code.
+- `call_global_and_checksum_buffer_6`: Invokes a function pointer stored in a global variable, then computes a rolling checksum over a stack buffer until a null terminator is found.
+- `store_byte_and_post_increment_5`: Stores a byte from d0 to the memory location pointed to by a3, then increments the pointer in a3 by one and returns.
+
+### CLI
+
+- `parse_command_line_and_start`: Opens the DOS library and allocates a control block to parse the command line into individual argument strings, handling double quotes and asterisk-escaped characters, then calls the dispatch routine to execute the command.
+- `call_supervisor_3`: Library stub: loads its arguments and the exec library base, calls Supervisor and returns its result to the caller.
+- `call_exit_intr_2`: Library stub: loads its arguments and the exec library base, calls ExitIntr and returns its result to the caller.
+- `call_switch_4`: Library stub: loads its arguments and the exec library base, calls Switch and returns its result to the caller.
+- `call_dispatch_10`: Library stub: loads its arguments and the exec library base, calls Dispatch and returns its result to the caller.
+- `call_make_library_3`: Library stub: loads its arguments and the exec library base, calls MakeLibrary and returns its result to the caller.
+- `call_make_functions_5`: Library stub: loads its arguments and the exec library base, calls MakeFunctions and returns its result to the caller.
+- `call_find_resident_3`: Library stub: loads its arguments and the exec library base, calls FindResident and returns its result to the caller.
+- `call_enable_4`: Library stub: loads its arguments and the exec library base, calls Enable and returns its result to the caller.
+- `call_alloc_entry_4`: Library stub: loads its arguments and the exec library base, calls AllocEntry and returns its result to the caller.
+- `open_cli_window_and_run_startup`: Creates a console window and shell control block based on a specification, then executes the system startup scripts.
+- `build_linked_node_chain`: Walks a list of entries, allocating an 8-byte node for each and storing a value from the entry in it, then links the nodes together with shifted pointers.
+- `traverse_and_free_linked_list`: Recursively traverses a linked list by calling another routine on the second element of each node before freeing the node itself.
+- `parse_signed_decimal_3`: Parses a signed decimal integer from a null-terminated string by checking for a leading plus or minus sign and then accumulating digit characters into an integer, applying a negative sign if a minus sign was present.
+- `call_library_vector_198_9`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210_8`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_294_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_library_vector_414_8`: Library stub: loads a library base from a global variable and calls the library function at offset minus 414 of that base, returning its result to the caller.
+- `call_library_vector_552_8`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
+- `call_library_vector_78_8`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
+- `call_library_vector_90_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 90 of that base, returning its result to the caller.
+- `call_library_vector_96_7`: Library stub: loads a library base from a global variable and calls the library function at offset minus 96 of that base, returning its result to the caller.
+- `modular_inverse_32bit_7`: The routine performs a 32-bit modular reduction or a 16-bit modulo operation depending on the size of an input value, using repeated doubling and subtraction, and returns a combined 32-bit result.
+- `multiply_32_bit_integers_8`: Computes the 32-bit product of two 32-bit registers using 16-bit partial products and combines the results to form the final 32-bit multiplication result.
+- `frag_move_bsr_rts_3`: Short code fragment that copies d2 to the stack, then copies d1 to d2, then copies d0 to d1, then calls another routine, then copies the top of the stack to d2, then returns.
+- `frag_move_bsr_rts_4`: Short code fragment that copies d2 to the stack, then copies d1 to d2, then copies d0 to d1, then calls another routine, then copies d1 to d0, then copies the top of the stack to d2, then returns.
+- `normalize_signs_and_negate_result`: Saves d2 on the stack, takes the absolute value of d1 into d2, then takes the absolute value of d0 into d1 while tracking the sign in d0 (setting d0 to minus one if d1 was negative).
+- `call_and_negate_on_flag_4`: Calls another routine, then returns its first result or the negation of its first result if the second result left in an address register is nonzero.
+
+### InitPrinter
+
+- `initialize_fast_memory_and_parse_args_3`: The routine attempts to locate a fast memory block and then retrieves the command line arguments from the operating system.
+- `initialize_printer_buffer`: Calls another routine with a pointer to a global variable and a constant, then if the return value is non-zero, calls another routine with that return value and the global variable, and finally calls another routine.
+- `call_supervisor_4`: Library stub: loads its arguments and the exec library base, calls Supervisor and returns its result to the caller.
+- `call_exit_intr_3`: Library stub: loads its arguments and the exec library base, calls ExitIntr and returns its result to the caller.
+- `call_reschedule_10`: Library stub: loads its arguments and the exec library base, calls Reschedule and returns its result to the caller.
+
+### Diskcopy
+
+- `initialize_game_environment`: Allocates a memory block, copies a block of data from a global structure, and initializes a new structure with pointers to library functions and or certain offsets, then calls several library functions to set up system resources and command line arguments.
+- `cleanup_system_resources`: This routine executes a callback function, frees memory, and performs several operations involving system structures and library calls to release resources.
+- `parse_command_line_arguments_5`: Parses a string into individual arguments by handling whitespace and quoted substrings, storing the resulting pointers in a table, and populates a structure with metadata and function pointers derived from a global table.
+- `tiny_move_moveq_rts`: Small routine of 3 instructions that copies d0 to d5, then loads 0 into d0, then returns.
+- `initialize_disk_copy_environment`: Allocates memory and initializes structures required for a disk copying operation.
+- `dispatch_conditional_request`: Checks a global pointer, and if it is non-zero, calls another routine with that pointer and a global variable; otherwise, it calls another routine with a constant and then calls another routine with a constant.
+- `execute_callback_chain`: Checks several conditional pointers and executes them, while also iterating through a table to call functions and clear entries.
+- `manage_disk_copy_operation`: Coordinates a disk copying process by iterating through a table of data blocks, performing I/O operations, and updating progress status.
+- `dispatch_error_message`: Sets a pointer in a structure and calls a routine to handle a message based on a provided index.
+- `check_disk_change_signal_bits`: Calls the exec SetSignal function with a mask, tests bits 12 and 13 of the returned signals and the a4 flags, and returns one if a disk change was detected, otherwise zero.
+- `handle_disk_operation`: Performs conditional logic based on a structure value, potentially executing a series of function calls via pointers and returning a boolean status.
+- `compare_and_open_dos_locks`: Compares two lock values, opens DOS locks for the two path strings, stores the results, and reports an error if either lock is missing.
+- `execute_io_sequence_2`: Calls a function pointer from a memory location, then calls another function pointer from a global variable, then calls a third function pointer from a memory location, and finally calls another function pointer from a global variable.
+- `poll_status_and_allocate`: Repeatedly checks a character value and, if non-zero, performs memory allocation or error handling based on a global state.
+- `allocate_and_compact_pointer_array`: Allocates a pointer array with AllocMem, fills each slot with a further allocation, frees failed slots, compacts the array and returns the count of valid entries.
+- `format_progress_string`: Calculates a value from two structure members and calls a routine to format and display a string with remaining counts.
+- `compare_memory_blocks`: Compares two blocks of data of a specified length and returns one if they match and zero otherwise.
+- `verify_disk_contents`: Checks disk information and file existence using system calls, potentially triggering error messages or updating a global structure based on the results.
+- `search_task_list`: Iterates through a list to find a matching byte value and stores a corresponding value into a memory location.
+- `execute_dos_read`: Calls a function via a pointer and returns a status code or a value from the stack.
+- `update_structure_fields_3`: Writes a 16-bit value, a 32-bit value, and a 32-bit value into a structure at offsets 28, 36, and 40, clears two bytes at offsets 31 and 30, calls a routine to compute a product, and adds the result to a field at offset 44 of a structure.
+- `perform_io_operation`: Calls multiple function pointers from a global table and writes specific values to a provided memory structure.
+- `execute_io_sequence`: Checks a return value from a function pointer in a global variable, and if zero, calls another function pointer from that same global structure; then, it updates a 16-bit field at offset 28 of a provided structure to 4 and 5 sequentially, calling a third function pointer from the global structure between these updates.
+- `process_io_buffer`: Manages a memory buffer by performing I/O operations, copying memory blocks, and calculating string lengths based on structure data.
+- `perform_io_operation_2`: Calls a function pointer from a global variable, calls another routine with a calculated size and a constant, then calls another function pointer from a global variable and returns whether its result is zero.
+- `execute_io_sequence_3`: Evaluates conditions involving a structure and a global variable to decide whether to call a routine with specific parameters or increment a byte in a structure.
+- `find_free_node_by_key_or_name`: Walks a linked list of four-byte-scaled nodes from the library base, checking each free node against a key byte or recursing on a name string, and returns the matching node pointer or zero.
+- `copy_memory_block_2`: Copies a specified number of bytes from a source memory location to a destination memory location using a loop.
+- `draw_text_clipped_to_screen_width`: Measures the string with TextLength, clamps the pen position between 20 and the screen width minus 78, then sets the pen, moves and draws the text via graphics library calls.
+- `convert_char_to_lowercase_index`: Checks if a byte is a lowercase ASCII character and, if so, subtracts 32 to convert it to a zero-based index; otherwise, it returns the original byte value as an integer.
+- `load_byte_from_offset`: Loads a single byte from a memory location calculated by adding an offset to a value in a register and then unlocks a pointer.
+- `strip_trailing_colon_from_string`: Scans the string pointed to by the stack argument to its terminating zero, and if the last character is a colon, replaces it with a zero byte.
+- `pushes_register_to_stack`: Pushes the contents of a3 onto the stack and then loads a new pointer from an offset of 8 bytes relative to the stack pointer into a3 before branching to another routine.
+- `ensure_colon_presence`: Searches for a colon in a string, ensuring one exists, and then modifies the string by inserting a zero byte at a specific offset.
+- `allocate_task_structure`: Allocates memory for a new task and initializes its structure, setting the task priority, priority or certain flags, and a pointer to a passed parameter, then calls several library functions to manage the task and memory.
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `append_to_string_buffer`: Appends a byte or a string to a managed buffer while managing buffer capacity and pointer increments.
+- `convert_string_case`: Iterates through a null-terminated string and modifies characters based on a bitmask check against a global table.
+- `calculate_string_length_7`: The routine receives a pointer to a zero-terminated byte string and advances a pointer until it finds the terminating zero byte.
+- `compare_case_insensitive_strings`: The routine compares two byte strings character by character, converting uppercase letters to lowercase for comparison, and returns the difference between the first mismatching characters or zero if equal.
+- `reverse_engineer`: Repeatedly calls another routine, stores a byte from a register through a pointer, and then reverses a 12-byte buffer in place before terminating it with a null byte.
+- `convert_number_to_ascii`: The routine converts an integer into ASCII decimal digits using a temporary stack buffer and copies them in reverse order to a buffer.
+- `reverse_nibbles_from_table`: The routine expands a packed nibble value using a global lookup table and writes the resulting bytes in reverse order to a destination.
+- `parse_signed_decimal_4`: Parses a signed decimal integer from a string, stores the result in a memory location pointed to by a parameter, and returns the number of characters processed.
+- `push_byte_to_list`: Increments a counter in a global structure and stores a byte into a buffer pointed to by another global variable, then advances that pointer.
+- `update_global_structure`: Stores a value into a global variable and then clears another global variable after calling a nested routine.
+- `update_string_buffer_pointer`: Increments a value at an offset in a structure, loads a value from a structure, and if that value is less than one, calls another routine with a pointer, otherwise it increments a pointer in a structure and stores a byte into that pointer, and then returns.
+- `append_offset_to_string_buffer`: Calculates a value by adding an offset to a local variable and passes the result to a routine that appends data to a managed buffer, then restores a value from the stack to d7 and returns.
+- `format_and_append_string`: Resets a value in a global structure, calls a routine that parses a format string and appends it to a managed buffer, and returns a value from a global variable.
+- `fetch_table_entry_pointer`: Retrieves a pointer from a table and uses it to call another routine, returning a failure code if a global variable is non-zero.
+- `search_and_split_list`: If a parameter is valid, it traverses a linked list to find a node with a matching or larger size, potentially splitting a node and updating a global count, or calls another routine to allocate a new block and then calls another routine to initialize it and potentially calls another routine to find a suitable block.
+- `traverse_pointer_table`: Iterates through a linked list of pointers, checking specific bit flags in a byte at an offset before recursively calling another routine with data from the current node.
+- `execute_dos_write`: Calls a function via a pointer in a global structure and, if it returns a failure, retrieves an error value and stores it in a unable to be determined global variable.
+- `perform_dos_seek`: Calls a function via a pointer in a global structure to perform a seek operation.
+- `execute_dos_read_2`: Calls a function via a pointer in a global structure to perform a read operation.
+- `cleanup_display_context`: It conditionally invokes a callback when a structure field is nonzero, then writes reset values at two fixed offsets.
+- `close_file_handle`: Checks if a value at an offset in a global structure is non-zero, and if so, calls another routine before calling a function pointer located in a global structure to close a file handle.
+- `compute_fixed_point_product`: The routine takes two 32-bit fixed-point values from registers and returns their product as a 32-bit fixed-point value.
+- `perform_fixed_point_division`: Normalizes a 32-bit dividend in d0 and a 32-bit divisor in d1 by left-shifting the divisor to a certain precision, then performs a division-based calculation to return a fixed-point quotient.
+- `normalize_fixed_point_divide`: The routine divides a 32-bit dividend in d0 by a 32-bit divisor in d1 using a normalized fixed-point method.
+- `initialize_and_link_object`: Allocates a structure and populates its fields with provided arguments, a value from a function call, and a system-derived value.
+- `get_table_entry_address`: The routine checks if an index is within valid bounds and if the corresponding entry in a table is non-zero, then returns the address of that entry or a default value.
+- `invoke_auto_request_callback`: The routine calls a function pointer located within a structure pointed to by an offset from a global variable.
+- `free_linked_list_elements`: The routine traverses a linked list, calling a cleanup routine for each element, and then clears the head and tail pointers of a structure.
+- `append_to_linked_list`: The routine allocates memory for a new element, initializes its fields, and inserts it into both a head pointer and a tail pointer within a structure.
+- `clear_message_buffer`: Writes a byte and two 32-bit values to a structure pointed to by its argument and then calls another routine via a global variable table.
+- `set_message_type_and_target`: If a non-zero parameter is provided, it calls another routine via a global table and populates the returned structure with a message type, a zero byte, the original parameter, and a 16-bit value.
+- `dispatch_table_call_2`: Retrieves a pointer from a table and calls another routine, returning a failure code if a global variable is non-zero or if a write operation fails.
+- `parse_formatted_numeric_string`: Parses a string containing numeric values with various format specifiers including signs, decimal points, and base indicators.
+- `process_format_string`: Iterates through a string and calls a routine to parse numeric values when a percent sign is encountered, otherwise it skips a character and continues or returns if a null terminator is found.
+- `assign_list_node_pointer`: Checks if a structure's size or flag is invalid, then calls a routine to find a suitable node in a linked list and updates several offsets in the structure with the returned pointer or clears certain fields if no node is found.
+- `iterate_and_call_resources`: Iterates through a table of structures, checking specific bits in each entry to decide whether to call another routine recursively.
+- `insert_into_sorted_list`: Inserts a memory block into a linked list of sorted nodes, updating the list structure and a global count.
+- `fetch_and_validate_table_entry`: Retrieves an address from a table using an index and performs a secondary lookup through a pointer found at that address, returning a failure code if the initial lookup fails or if a specific global flag is set.
+- `copy_memory_block_3`: Copies a block of memory from a source address to a destination address.
+- `check_and_clear_pointer`: Checks specific bits in a return value from a routine call and, if a global pointer and a secondary routine's return value are non-zero, clears that pointer and calls another routine.
+- `call_check_and_clear_pointer`: Call stub: calls check_and_clear_pointer, then returns to its own caller.
+
+### FastMemFirst
+
+- `initialize_fast_memory_and_parse_args`: Attempts to locate a fast memory block and parses the command line string into a linked list of null-terminated argument strings, handling quoted strings and converting certain characters like 'n' or 'e' to newline or escape characters, then calls bind_expansion_drivers.
+- `find_and_copy_fastmem_block`: The routine walks a linked list of memory blocks starting from a global variable, selects the first fast-memory block with a specific type tag and the first chip-memory block with another type tag, and if both are found and different it calls another routine on the fast block and then calls another routine with the list head, the fast block and the or chip block.
+- `call_library_vector_132_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
+- `call_library_vector_234`: Library stub: loads a library base from a global variable and calls the library function at offset minus 234 of that base, returning its result to the caller.
+- `call_library_vector_138_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 138 of that base, returning its result to the caller.
+- `call_library_vector_252_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 252 of that base, returning its result to the caller.
+
+### FixFonts
+
+- `parse_command_line_arguments_2`: Retrieves the command line string from the operating system and parses it into a linked list of null-terminated argument strings, handling quoted strings and converting certain characters like 'n' or 'e' to newline or escape characters.
+- `validate_and_reformat_font_string`: Validates the length and content of a string or buffer, and if a certain condition is met, copies a portion of the buffer to a stack-allocated area before checking if a certain value exists at a specific offset and potentially calling another routine with a calculated length.
+- `copy_null_terminated_string_2`: As part of library code, this routine copies bytes from a source pointer to a destination pointer until a null terminator is encountered.
+- `find_string_end_and_call`: Iterates through a string until a null terminator is found, then calls another routine using the pointer to the terminator and a second argument passed via the stack.
+- `count_string_length_3`: Loads a pointer from a stack-based argument, then loops through the null-terminated string to calculate its length and returns the count in d0.
+- `call_library_vector_198_10`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210_9`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_306_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
+- `call_library_vector_414_9`: Library stub: loads a library base from a global variable and calls the library function at offset minus 414 of that base, returning its result to the caller.
+- `call_library_vector_552_9`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
+- `call_supervisor_5`: Library stub: loads its arguments and the exec library base, calls Supervisor and returns its result to the caller.
+- `call_exit_intr_4`: Library stub: loads its arguments and the exec library base, calls ExitIntr and returns its result to the caller.
+- `call_reschedule_11`: Library stub: loads its arguments and the exec library base, calls Reschedule and returns its result to the caller.
+- `call_init_code_2`: Library stub: loads its arguments and the exec library base, calls InitCode and returns its result to the caller.
+- `call_make_library_4`: Library stub: loads its arguments and the exec library base, calls MakeLibrary and returns its result to the caller.
+- `call_make_functions_6`: Library stub: loads its arguments and the exec library base, calls MakeFunctions and returns its result to the caller.
+- `call_init_resident_4`: Library stub: loads its arguments and the exec library base, calls InitResident and returns its result to the caller.
+- `call_alert_2`: Library stub: loads its arguments and the exec library base, calls Alert and returns its result to the caller.
+- `call_enable_5`: Library stub: loads its arguments and the exec library base, calls Enable and returns its result to the caller.
+- `call_forbid_5`: Library stub: loads its arguments and the exec library base, calls Forbid and returns its result to the caller.
+- `call_library_vector_42`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
+- `call_library_vector_48`: Library stub: loads a library base from a global variable and calls the library function at offset minus 48 of that base, returning its result to the caller.
+
+### NoFastMem
+
+- `initialize_fast_memory_and_parse_args_2`: Attempts to locate a fast memory block and parses the command line string into a linked list of null-terminated argument strings, handling quoted strings and converting certain characters like 'n' or 'e' to newline or escape characters, then calls a routine to initialize expansion drivers.
+- `install_alloc_vector_or_error`: Attempts to install a replacement memory allocation vector through the system library, checking if the existing vector is already in use and reporting an error if so.
+- `call_library_vector_294_7`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_library_vector_132_7`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
+- `call_library_vector_138_7`: Library stub: loads a library base from a global variable and calls the library function at offset minus 138 of that base, returning its result to the caller.
+- `call_library_vector_420_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 420 of that base, returning its result to the caller.
+- `call_library_vector_324_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 324 of that base, returning its result to the caller.
+- `call_library_vector_318_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 318 of that base, returning its result to the caller.
+- `set_and_call_handler_one`: Sets bit 1 and clears bit 2 of a register, then jumps to a routine pointer stored in a global variable.
+- `set_and_call_handler_two`: Sets bit 1 of a register and jumps to a routine pointer stored in a global variable.
+- `call_exit_intr_5`: Library stub: loads its arguments and the exec library base, calls ExitIntr and returns its result to the caller.
+- `call_alloc_mem_7`: Library stub: loads its arguments and the exec library base, calls AllocMem and returns its result to the caller.
+- `call_supervisor_6`: Library stub: loads its arguments and the exec library base, calls Supervisor and returns its result to the caller.
+- `call_reschedule_12`: Library stub: loads its arguments and the exec library base, calls Reschedule and returns its result to the caller.
+
+### Port-Handler
+
+- `process_amigadot_hunk_relocation`: Parses a structure containing hunk type codes to determine if a memory block requires relocation or executable loading, then updates a table of pointers and clears a range of memory.
+
+### Pipe-Handler
+
+- `initialize_expansion_driver_list`: Initializes a linked list or structure by setting certain dwords to zero or certain constants, then iterates through a list of expansion drivers to check or update buffer or pointer offsets, and potentially updates a linked list node or copies memory blocks if certain conditions or flags in a structure are met.
+- `update_linked_list_node_3`: Sets two dwords in a structure at offset 12 and 16 to the values in dwords 3 and 4 of a pointer, then clears the first dword of the structure and calls another routine.
+- `update_linked_list_node`: Sets two dwords in a structure at offset 12 and 16 to the values in dwords 3 and 4 of a pointer, then clears the first dword of the structure and sets the second dword to zero, before calling another routine recursively with a new pointer.
+- `execute_library_calls_2`: Calls a library function using a pointer from a structure, then calls another library function using a pointer from a structure, and returns a value from a structure offset 10.
+- `check_boolean_flag`: Checks if a dword at offset 116 of a structure pointed to by a pointer in a7 is non-zero, and returns 1 if it is non-zero or 0 otherwise.
+- `count_string_length_4`: Loads a pointer from a stack-relative address, then iterates through the null-terminated string, incrementing a counter until a zero byte is encountered, and returns the total count in d0.
+- `compare_string_content`: Compares two strings by masking the lower 6 bits of each byte and checking if they match, then returns 1 if the first string's masked byte is less than the second string's masked byte, or a fixed address if it is greater, or 0 if a zero-masked byte or a mismatch is found.
+- `allocate_memory_and_open_timer`: Saves a2 on the stack, pushes a size of 40 bytes and calls through a zero vector to allocate memory, stores the returned pointer into the structure pointed to by a2, then branches conditionally; if successful it returns zero in d0.
+- `open_timer_device_or_free_memory`: Calls a library vector to open the timer device; if the result is nonzero (failure), it frees a block of size 40 bytes pointed to by the pointer at a2, clears that pointer to zero, and returns 0.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `clear_timer_device`: Calls a library function with a value from a2, then calls another library function with the same value and a constant, clears the value at a2, and returns immediately.
+- `frag_movea_move_jsr_addq_rts`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies a1 to the memory at an offset from a0, then copies a0 to the memory at a1, then copies a0 to the stack, then calls another routine, then adds 4 to a7, then returns.
+- `frag_movea_move_rts`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to d0, then copies the memory at an offset from a7 to d1, then copies d0 to the memory at an offset from a0, then copies d1 to the memory at an offset from a0, then copies the memory at an offset from a7 to the memory at an offset from a0, then returns.
+- `clear_memory_block`: Clears a block of memory of a certain size by setting each byte to zero and decrementing a counter, otherwise it returns.
+- `copy_memory_block_4`: Copies a block of memory from one pointer to another using a specified count, choosing between a reverse-order copy or a forward-order copy depending on the relative addresses of the pointers.
+- `call_library_vector_198_11`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_450_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 450 of that base, returning its result to the caller.
+- `call_library_vector_294_8`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_library_vector_132_8`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
+- `call_library_vector_210_10`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_372_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
+- `call_library_vector_444_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 444 of that base, returning its result to the caller.
+- `call_library_vector_138_8`: Library stub: loads a library base from a global variable and calls the library function at offset minus 138 of that base, returning its result to the caller.
+- `call_library_vector_366_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 366 of that base, returning its result to the caller.
+- `call_library_vector_462_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 462 of that base, returning its result to the caller.
+- `call_library_vector_384_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 384 of that base, returning its result to the caller.
+- `modular_inverse_32bit_8`: The routine performs a 32-bit modular reduction or a 16-bit modulo operation depending on the size of an input value, using repeated doubling and subtraction, and returns a combined 32-bit result.
+- `multiply_32_bit_integers_9`: Computes the 32-bit product of two 32-bit registers by summing the partial products of their 16-bit halves and returns the result.
+- `frag_move_bsr_rts_5`: Short code fragment that copies d2 to the stack, then copies d1 to d2, then copies d0 to d1, then calls another routine, then copies the top of the stack to d2, then returns.
+- `frag_move_bsr_rts_6`: Short code fragment that copies d2 to the stack, then copies d1 to d2, then copies d0 to d1, then calls another routine, then copies d1 to d0, then copies the top of the stack to d2, then returns.
+- `negate_result_on_flag_2`: Calls a helper for a value and negates that value when the flag the helper leaves in an address register is nonzero.
+- `negate_result_on_nonzero_flag`: Calls a modular inverse helper with two signed 32-bit arguments taken from d0 and d1, negating each if negative before the call.
+- `check_pointer_validity`: Loads a long-word from a stack offset and checks if it is zero, otherwise it jumps to a different instruction in the routine.
+- `push_and_call_library_function`: Pushes a constant and a register onto the stack, calls another routine, and then updates a register and a stack pointer before branching.
+- `update_structure_fields`: Writes a byte and two words or long-words to a structure pointed to by a0, then returns.
+- `branch_on_null_pointer`: Loads a pointer from a stack offset into a register and branches to a different location if the pointer is not zero, otherwise it branches to another location.
+- `clear_record_fields`: Sets a byte at an offset and sets two long-word fields to minus one, then calls another routine.
+
+### Disk-Validator
+
+- `format_disk_id_string`: Converts a numeric value from a global variable into a string of ASCII digits and stores it in a buffer, then initializes a bitmask-based lookup table or bitset by iterating through a range of memory and setting or clearing bits or words.
+
+### Newcon-Handler
+
+- `initialize_loader_structure`: Initializes a structure in memory by zeroing several offsets, calculates word-aligned pointers or offsets for a relocation or executable header, and copies certain values from a source buffer or table into the structure.
+- `execute_unresolved_pointers`: Executes a sequence of four function pointers, where the last pointer is loaded from an unrecovered jump table.
+
+### FastFileSystem
+
+- `execute_filesystem_initialization`: Performs a sequence of calls to initialize filesystem parameters, update linked lists, and execute callbacks, while checking a global variable and potentially calling a library function via a pointer in a structure.
+- `frag_bsr_tst_beq_subq_rts`: Short code fragment that calls initialize_structure_members, then tests the memory at an offset from a5, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a5, then branches if the last result was zero, then returns.
+- `frag_lea_bra`: Short code fragment that loads the address of a location in the code into a0, then jumps to another point in the code.
+- `flush_cache_and_swap_list_pointers`: If the word at offset 140 of the structure in a5 is nonzero, processes dirty blocks and syncs metadata, then calls a library vector twice (commands 4 and 9) to flush disk state.
+- `initialize_filesystem_node_fields`: Saves a2 on the stack, tests the long at offset 20 of that saved value and branches if zero, checks whether the word at offset 140 of a5 is nonzero, calls two subroutines, then stores the four-byte constant for 'BUSY' into offset 112 of the structure in a5.
+- `frag_cmpi_bne_bsr_movea_moveq_rts`: Short code fragment that compares the memory at an offset from a5 with an address, then branches if the last result was not zero, then calls another routine, then copies a2 to a0, then loads 255 into d0, then calls another routine, then copies the top of the stack to a2, then returns.
+- `frag_movea_lea_bra`: Short code fragment that copies a0 to a1, then loads the address of a location in the code into a0, then jumps to another point in the code.
+- `frag_movea_lea_bra_2`: Short code fragment that copies a0 to a1, then loads the address of a location in the code into a0, then jumps to another point in the code.
+- `frag_movea_lea_bra_3`: Short code fragment that copies a0 to a1, then loads the address of a location in the code into a0, then jumps to another point in the code.
+- `frag_movea_lea_bra_4`: Short code fragment that copies a0 to a1, then loads the address of a location in the code into a0, then jumps to another point in the code.
+- `frag_movea_lea_bra_5`: Short code fragment that copies a0 to a1, then loads the address of a location in the code into a0, then jumps to another point in the code.
+- `frag_tst_bne_move_bra`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was not zero, then copies the memory at an offset from a5 to d0, then copies the memory at an offset from a5 to d1, then jumps to another point in the code.
+- `frag_move_movea_bra`: Short code fragment that copies a0 to d0, then copies the memory at an offset from a0 to a0, then jumps to another point in the code.
+- `frag_move_movea_bsr_bra`: Short code fragment that copies a0 to the stack, then copies the memory at an offset from a0 to a0, then calls traverse_and_update_table, then copies the top of the stack to a0, then copies the memory at an offset from a5 to d1, then jumps to another point in the code.
+- `frag_movea_lea_bra_6`: Short code fragment that copies a0 to a1, then loads the address of a location in the code into a0, then jumps to another point in the code.
+- `frag_movea_lea_bra_7`: Short code fragment that copies a0 to a1, then loads the address of a location in the code into a0, then jumps to another point in the code.
+- `unlink_node_from_list_head`: Tests the pointer at offset 154 of the structure in a5; if nonzero, it loads that pointer into a1 and calls two helper routines to find and unlink the node.
+- `frag_moveq_bsr_move_tst_beq_bne_movea_b`: Short code fragment that loads 5 into d0, then calls call_library_vector_456_4, then copies a2 to the stack, then tests the memory at an offset from a5, then branches if the last result was zero, then tests the memory at an offset from a5, then branches if the last result was not zero, then copies the memory at an offset from a5 to a0, then calls another routine, then jumps to another point in the code.
+- `frag_movea_adda_lea_tst_beq_bra`: Short code fragment that copies the memory at an offset from a5 to a2, then adds a2 to a2 (2 times in a row), then loads the address of the memory at an offset from a2 into a0, then tests the memory at a0, then branches if the last result was zero, then copies the memory at a0 to a0, then adds a0 to a0 (2 times in a row), then jumps to another point in the code.
+- `transfer_and_clear_data`: Copies a longword from offset 186 of a structure pointed to by a5 into the location pointed to by a0, clears a longword at offset 8 in a structure pointed to by a2, clears the longwords at offsets 122 and 186 in the structure pointed to by a5, and returns.
+- `update_linked_list_head`: If a pointer in a structure is not null, copies a value from an offset in a structure to a new location and updates a pointer in a structure to point to the original pointer, then calls a function pointer.
+- `initialize_filesystem_parameters`: Initializes a filesystem structure by copying certain metadata or block-related values from a source table, calculates block or buffer sizes, and updates several structure members, then calls another routine and potentially calls a library function via a pointer in a global structure.
+- `traverse_and_execute_callbacks`: Traverses multiple linked lists and executes function pointers stored at various offsets within a structure.
+- `pop_linked_list`: Iterates through a loop to pop elements from a linked list by updating a pointer in a table until a null pointer is encountered.
+- `validate_and_mount_filesystem`: Verifies a filesystem header for specific magic numbers and structural integrity, then traverses a linked list of blocks to mount the volume.
+- `update_buffer_parameters`: Calculates a new value by shifting a value from a structure, stores it in a buffer, copies a pointer from a structure, sets a short value, and jumps to a function pointer.
+- `calculate_pointer_offset`: Calculates an address by traversing a pointer chain through a structure and returns that address plus a constant offset.
+- `copy_buffer_and_update_linked_list`: Copies a block of memory from one location to another using a loop, then updates a pointer structure by storing the new address and a calculated size value.
+- `update_pointer_chain_and_execute`: Traverses a pointer chain and executes a sequence of function pointers if a certain condition is met.
+- `copy_and_execute`: Copies a longword from a table and then executes three consecutive function pointers.
+- `calculate_bit_density`: Calculates a cumulative value by repeatedly calling another routine in nested loops based on a value extracted from a structure, then counts the number of zero bits in a specific bitfield of a word.
+- `count_leading_zeros`: Calculates a value by counting how many times a bit can beshifted right before encountering a non-zero bit.
+- `find_next_set_bit`: Scans a bitmask or a series of bitmask words to find the next available bit, updating a counter and a pointer or structure member if a bit is found, and otherwise returns or jumps to a global exit point.
+- `check_bit_and_update_counter`: Checks a bit in a register, and if not set, increments a register, compares it to a value, and if it is less or equal, loads a pointer from a structure and a new address into a register before looping back to the start.
+- `search_and_update_bit_map`: Searches for a bit in a bitmask, and if found, clears the bit, updates a global counter, and stores a pointer and a bit index into a structure before returning.
+- `initialize_register_state`: Clears a bit in d1, stores d3 at an offset in a structure, updates a global variable, and restores registers from the stack before branching.
+- `scan_bitmask_and_increment_2`: Iterates through a bitmask or structure, clearing a bit if found, updating a counter, and updating a pointer or structure member if a bit is cleared.
+- `update_register_and_branch`: Loads a value from a structure, branches if not equal, and adds a value to d2 before branching.
+- `scan_bitmask_and_increment`: Tests a bit in a register, and if not cleared, increments a register, compares it to a value in a structure, and if it is not greater, increments a register, compares it to another register, and loops if a certain condition is met before branching.
+- `scan_and_clear_bit_map`: Scans a bitmask for a set bit, and if found, clears the bit, updates a global counter, and stores a pointer and a bit index into a structure before returning.
+- `initialize_registers_and_return`: Sets a register to a negative constant, restores several registers from the stack, and returns.
+- `calculate_fragment_details`: Computes a value based on the difference between two numbers and returns a concatenated result containing quotient, remainder, and bitwise mask information.
+- `align_value_down`: Subtracts the remainder of a value divided by a table entry from the original value.
+- `execute_subroutine_sequence_2`: Saves a register to the stack, calls a routine, loads a value from a table, sets a bit in a register, and if the bit is not set, loads a constant into a register and calls another routine before branching.
+- `decrement_and_store`: Stores a value at a calculated offset and decrements a counter in a table.
+- `check_and_set_value_2`: Checks if a word at offset 8c of a structure in a5 is zero, otherwise it calls another routine, then writes ffff to that same offset and returns.
+- `store_register_to_offset_pointer`: Stores a 32-bit value from a data register into a memory location calculated by adding an offset of 344 to a value returned by another routine.
+- `sync_block_metadata_update`: If a certain flag in a structure is non-zero, it clears that flag, then iterates through a block of memory to assign return values, clears a fixed-size buffer, copies a block of longwords, and then performs a conditional block copy of a remaining buffer size.
+- `update_and_sync_block_metadata`: Iterates through a loop to assign return values to a pointer, clears a block of memory, copies a block of longwords, calls a routine to initialize a structure, and then conditionally copies a block of memory using a loop.
+- `compute_table_index`: If the input in d0 is greater than 25 it adds one to it and subtracts 25, then divides the result by 127 and adds it back to the adjusted value, shifts that left by two bits to form a table index, and returns the longword at that offset from the table pointed to by offset 136 of the global structure in a5.
+- `unlink_and_prepend_node`: Loads a pointer from a structure member at offset 210, clears that member by replacing it with the next pointer in the list, and then prepends the removed node to a linked list located at offset 206 of a global structure.
+- `update_linked_list_head_2`: Stores a value from a global structure into a destination, sets a pointer to the stack, and updates a global structure with the new destination.
+- `clear_structure_member`: Loads a pointer from a structure, accesses a member at an offset, clears that member, and branches.
+- `copy_and_clear_pointer`: Copies a pointer from a structure to another location, then clears a member at an offset in the original structure before branching.
+- `insert_into_linked_list`: Traverses a linked list to find a specific node and performs a pointer swap to insert a new element into the list.
+- `initialize_node_pointers`: Sets multiple fields in a structure to a new pointer value and returns a constant.
+- `check_value_and_initialize_structure`: Calls a routine and, based on the return value, either clears two fields at offsets 12 and 16 of the structure in a1 and sets a local variable to zero, or sets that variable to negative one, then returns it.
+- `prepend_nodes_to_list`: Calls a library function and, if it returns a non-zero pointer, links it into a list using the value at offset 214, then loops twelve times linking further nodes using the value at offset 210 with eight-byte spacing, and returns.
+- `frag_moveq_clr_dbra_movea_cmpi_bne_bsr`: Short code fragment that loads 17 into d1, then clears the stack, then loops back while counting down d1, then copies d0 to a2, then compares the memory at an offset from a2 with 1006, then branches if the last result was not zero, then calls update_list_node_pointers_2, then jumps to another point in the code.
+- `update_list_node_pointers_2`: Updates a pointer or value within a structure or table, clears a structure member, and sets a register to negative one.
+- `clear_structure_member_and_update_list`: Clears a member of a structure, sets a register to negative one, and updates a pointer or copies a value from a structure offset to a new location, then returns.
+- `compare_and_load_pointers_and_update_list`: Calls a routine to compare a register against a constant and load two longwords from a structure, then calls a routine to copy a value from a structure offset to a new location and update a pointer in a structure.
+- `compare_and_load_pointers`: Compares d0 to a constant, otherwise loads a longword from a structure offset into d2 and another longword from a different offset into d1, then branches or adds a value from the stack to d2.
+- `check_stack_value_and_branch`: Loads a longword from a stack offset into d2, checks if it is negative, and if not, compares it to a stack offset value and branches.
+- `set_registers_and_branch_2`: Moves d2 to d3, sets d1 to 9, shifts d3 right, otherwise clears a word at offset 20 of the stack, moves a value from the stack to offset 18 of the stack, and branches to another routine.
+- `update_linked_list_node_6`: Iterates through a linked list of nodes, checking a value at an offset, and if a specific condition or certain value is met, it updates a pointer in a global variable to point to a new node while clearing a bit in a byte at an offset in a structure, then returns.
+- `set_registers_and_branch`: Calls a routine, moves a value from the stack to d0, moves d2 to the stack, moves a2 to a0, clears d1, calls another routine, and branches to another routine.
+- `update_linked_list_node_8`: Updates a linked list node by initializing a structure with metadata and pointers, and conditionally inserts a new node into a list.
+- `move_stack_and_check_bit`: Moves a longword from a stack offset to another stack offset and copies a longword from a pointer in a2 to the stack, then checks if a register equals a constant and tests bit 3 of a byte on the stack, otherwise it returns.
+- `compare_stack_values`: Loads a word into a memory location pointed to by a stack offset, calculates the difference between a value at a stack offset and another value at a stack offset, compares that result to a value at a stack offset, and if the result is not greater or equal, stores the calculated difference into a memory location at a stack offset.
+- `set_pointer_and_branch_2`: Copies a register to another register, sets a register to a constant, calls another routine, and then branches to another location.
+- `test_bit_and_branch_10`: Tests bit 2 of a byte at a stack offset and, if that bit is clear, loads a constant into a register and branches to another routine, which then calls another routine and branches elsewhere.
+- `execute_unnamed_routine_2_2`: Executes a routine that performs no visible register or memory writes or calls to other routines.
+- `execute_unnamed_routine_2`: The routine contains 43 instructions and does not perform any visible register or memory writes or calls to other routines based on the provided instruction list and caller/callee information.
+- `reset_pointer_and_branch`: Moves a4 to a0, calls a routine, clears a4, and branches to another routine.
+- `manage_linked_list_nodes_3`: Performs a series of operations including scanning a bitmask, inserting a linked list node, setting up registers, loading a pointer, and conditionally inserting a node with metadata.
+- `insert_linked_list_node_with_metadata_2`: Sets register d0 to negative one and calls a routine to conditionally insert a new node into a linked list and then initializes a structure with certain metadata.
+- `insert_linked_list_node_with_metadata`: Calls a routine to conditionally insert a new node into a linked list and then initializes a structure with certain metadata.
+- `initialize_list_and_branch`: Calls a routine to manage linked list nodes, calls a routine to traverse and modify a linked list, and calls a routine that sets d0 to negative one and branches.
+- `manage_linked_list_nodes_2`: Evaluates a return value to conditionally insert a new node into a linked list and then initializes a structure with certain metadata.
+- `setup_registers_and_branch`: Moves a4 to a0, calls a routine, writes a constant to the stack, moves a2 to a0, sets d0 to negative one, sets d1 to a constant, calls another routine, and branches to another routine.
+- `traverse_and_modify_linked_list`: Iterates through a linked list, calling another routine to clear a field at offset 6 and update a pointer, or otherwise calls another routine to set a field at offset 12 to 2.
+- `update_pointer_and_clear_field`: Loads a pointer from a register, loads a pointer from that pointer, calculates an address, calls another routine, moves a register to a pointer, calls another routine, moves a register to a pointer, clears a word at an offset, and copies a pointer from a structure to a pointer before looping back.
+- `update_pointer_and_clear_memory_2_2`: Loads a pointer from a register, loads a pointer from that pointer, compares a value against zero, and if not zero, checks a value at an offset and branches or loads a new pointer and branches.
+- `update_pointer_and_clear_memory_2`: Loads a pointer from a register, loads a pointer from that pointer, calculates an address, calls another routine, tests a register, and if not zero, moves a register to a pointer, clears a word at an offset, calculates an address, and calls another routine before branching.
+- `update_pointer_and_clear_memory`: Copies a register to another register, calls another routine, copies a register to another register, clears a word in a memory location, copies a value from a global variable to a memory location, and then branches to another location.
+- `test_and_call_pointer_handler`: Tests a word at offset 120 of the structure in a5 and branches away when it is nonzero, otherwise loads a pointer from offset 218 into a0, then calls the pointer handler and stores the result into a2.
+- `process_pointer_and_branch`: Tests a value at an offset in a structure, and if not zero, loads a pointer from a structure, calculates an address, calls another routine, moves a register to a pointer, clears a word at an offset, calculates an address, and calls another or another routine before looping back.
+- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+- `run_callback_or_loop`: If the pointer at offset 180 of the structure at offset 190 of the global structure in a5 is zero it repeatedly calls two function pointers from the structure in a6 until one returns non-zero, otherwise it calls the function pointer at that offset and returns the value at offset 10 of the result.
+- `prepare_and_call_subroutine`: Copies a register to another register, writes a constant to a memory location, loads an address into a register, pushes a register onto the stack, calls another routine, and then restores a register from the stack.
+- `copy_pointer_from_structure`: Copies a long-word from an offset in a structure to a location in a register and then branches.
+- `update_linked_list_head_2_2`: Pushes a value from a structure onto the stack, calls a routine, restores a value from the stack, stores it into a structure, and updates a global structure with a new pointer before branching.
+- `check_and_branch_on_member`: Tests a word in a structure, and if it is not zero, branches to another location; otherwise, it loads a pointer from a structure into a register and branches to another location.
+- `load_pointer_and_branch_2`: Pushes a 32-bit value from a register onto the stack, loads a new value from a structure offset into a register, and if that value is non-zero, updates a pointer and branches to another routine.
+- `validate_pointer_and_branch`: Tests a long-word in a structure, and if non-zero, loads it into a register, tests a null pointer, tests a signed value, and calls another routine if certain conditions are met.
+- `load_and_call_pointers_2`: Checks if a value at an offset in a structure is non-zero, and if so, loads a pointer from that structure, checks if a certain field in that pointer's target structure is null, and if not, calls a routine that copies a register, writes a constant to memory, and calls another routine, before finally calling a third routine and branching to another routine.
+- `load_and_call_pointers`: Loads a pointer from a structure into a register, and if it is not null, moves that pointer to another register, loads its address into another register, calls another routine, moves that pointer to a third register, calls another routine, and otherwise it branches to a different instruction.
+- `load_and_call_subroutines`: Loads a pointer from a structure in a5 into d0, and if not null, loads that pointer into a1 and an address into a0, then calls another routine, loads the pointer into a0, calls another routine, and branches to another routine.
+- `check_pointer_and_branch_3`: Loads a pointer from a structure, checks if it is null, and if not, checks if a longword at an offset of that pointer is non-negative, otherwise it loads a new pointer and branches back to the start of the routine.
+- `call_pointer_copy_and_branch`: Calls a routine that copies a long-word from a structure offset into a register and then branches to a subsequent instruction.
+- `check_pointer_and_branch_2`: Moves a pointer from a structure into a0, checks if a0 is null, checks if a longword at an offset of a0 is non-negative, and if so, moves a pointer from a0 to a0 and branches to another routine.
+- `load_pointer_and_call_routine`: Loads a pointer from a structure into a register, calls another routine, and then branches to another location.
+- `tiny_move_rts_2`: Small routine of 2 instructions that copies (a7)+ to d2, then returns.
+- `update_pointer_and_clear_word`: Saves a register to the stack, copies a pointer from a register, clears a word at an offset in that pointer, and if a certain longword is non-zero, copies a longword from a structure to that pointer and updates the structure with the new pointer before branching.
+- `set_word_and_call_2`: Loads a pointer into a register, reads a word from an offset in that pointer, compares it to a constant, and if not equal, calculates an address and writes a constant to an offset in a structure before branching.
+- `set_word_and_call`: Stores a word value into a structure and calls another routine twice.
+- `traverse_linked_nodes`: Iterates through a list of pointers, and if a pointer is non-zero, populates a new node structure with a pointer to itself, a pointer, a value, and other data, then calls other routines and returns.
+- `prepare_pointer_and_branch_2`: Compares a word at an offset of a pointer to a constant, and if not equal, loads a pointer from a structure, copies a register, calls another routine, and then checks a register before branching or calling another routine.
+- `prepare_pointer_and_branch`: Copies a register to another register, calls a routine, and then branches to another location.
+- `test_pointer_and_branch`: Moves a2 to a0, checks if a longword at an offset of a0 is non-zero, calls a routine, and branches to another routine.
+- `execute_conditional_calls_and_branch`: Checks if a register is zero or if a pointer matches a value in a structure, otherwise loads a pointer from a structure, calls another routine, loads a pointer into a register, calls another routine, and branches to another location.
+- `call_and_branch_away`: Calls a routine and then branches to another location.
+- `test_and_initialize_pointer`: Calls another routine and checks if the return value is non-zero; if zero, it sets a register to a negative constant, calls another routine, copies that value to a register, and calls a third routine before branching to another routine.
+- `initialize_structure_fields_2`: Populates several fields of a structure, including a pointer to itself plus an offset, with specific values and data from other registers, and copies a pointer from a structure to an offset before calling another routine multiple times.
+- `manage_linked_list_nodes`: Evaluates a return value to conditionally insert a new node into a linked list and then initializes a structure with various metadata and pointers.
+- `initialize_and_set_bitmask_buffer`: Initializes a buffer or array with all bits set to one using a nested loop, then sets a specific bit in a buffer based on a bitmask and index or offset derived from a global structure, and otherwise returns.
+- `check_and_increment_bounds`: Tests a byte in a structure, increments d2 and d4, and loops if d4 is less than a certain value or if certain conditions are met.
+- `test_bit_and_increment_counter`: Tests a bit in a buffer, otherwise increments d4 and compares it to a value in a structure, and loops if d4 is not greater than that value, or otherwise increments d3 and masks it before looping or incrementing d2 and branching.
+- `clear_bitmask_loop`: Clears a bit in a buffer at an offset determined by a register, decrements a register, moves a value into a register, calls another routine, loads a value from a table, clears a bit in a register, and otherwise loops back to a previous instruction.
+- `clear_bitmask_and_update_counter`: Iterates through a list of values, checking if they fall within a range, and clears corresponding bits in a bitmask table while incrementing a counter or updating a global counter or pointer-related value.
+- `traverse_and_clear_bitmask_in_structure`: Iterates through a bitmask in a buffer, clearing bits that correspond to certain values, while incrementing a counter in a structure and updates a pointer or index.
+- `update_bit_map_and_counter`: Iterates through a list of values, checking if they fall within a range, and clears corresponding bits in a bitmask table while incrementing a counter in a structure.
+- `process_fragment_data`: Calls a routine to compute fragment details, then checks a bit in a register and either branches or loads a pointer from a negative offset of a register and calls another routine.
+- `clear_bitmask_and_increment_counter`: Iterates through a bitmask in a buffer, clearing bits that correspond to certain values, while incrementing a counter in a structure and updating a secondary bitmask or pointer-based table.
+- `check_range_and_load_address`: Saves registers to the stack, compares a register against a value in a structure, and if the register is within a certain range, loads a constant address into a register and branches.
+- `set_bit_in_table`: Copies a register, masks a register, shifts a register, and sets a bit in a table at an offset determined by a register, then calls another routine and branches.
+- `load_constant_and_restore`: Loads a constant into a register and restores registers from the stack before returning.
+- `validate_header_type`: Checks if a longword at offset 32 of a structure in a0 is equal to 2 or 16, otherwise it loads a pointer into a0 and calls another routine before clearing d0 and branching to a nearby instruction.
+- `validate_structure_and_branch`: Checks a longword in a structure, and if it is not certain values, loads a pointer into a register, calls a routine, and then sets a register to zero before branching.
+- `set_register_and_branch`: Loads a constant into a register and branches to another instruction.
+- `compare_structure_members`: Compares a longword from a structure to another longword in the same structure, and if they are not equal, calls another routine and branches.
+- `tiny_moveq_rts`: Small routine of 2 instructions that loads 253 into d0, then returns.
+- `copy_and_loop_string`: Copies a null-terminated string to a new location and then executes another routine in a loop until it returns zero.
+- `format_string_from_list`: Iterates over a zero-terminated list of integers, subtracting each from a running value modulo that integer, and writes the resulting digit characters into a string starting at a0, then appends a trailing zero.
+- `process_table_and_list_2`: Executes a loop that checks return values, clears a word in a structure, checks or updates structure members, copies a string and a block of, and calls another routine.
+- `process_table_and_list`: Executes a loop that checks return values, clears a word in a structure, checks or updates structure members, copies a string and a block of data, calculates a sum of table elements, and updates a pointer or jumps to another location.
+- `move_pointer_and_branch`: Copies the value from d3 to d0, moves the address in a2 to a0, and calls another routine before branching to a nearby instruction.
+- `update_structure_members`: Writes a word to a structure, writes a longword to a structure, and writes a longword to a structure, then calls another routine and checks a byte in a structure before potentially incrementing a global variable and calling another routine.
+- `update_structure_and_loop_2`: Updates a structure member with a constant, calculates a new value and stores it in a structure, checks a value in a structure, and if it is certain, updates a structure member and calls a routine, then loops or returns based on a string null-terminator check.
+- `copy_volume_string`: Writes a byte to a structure, then copies a null-terminated string from a global variable to a stack buffer, followed by copying a block of memory from a pointer-based source, and calls another routine.
+- `copy_bytes_and_terminate`: Copies bytes from the source pointed to by a0 into the destination pointed to by a global structure, decrementing a counter in d0 until it reaches negative one, then writes a zero byte after the copied block.
+- `frag_movea_bsr_move_bne_bra`: Short code fragment that copies d0 to a2, then copies the memory at an offset from a2 to a0, then calls check_structure_and_branch, then copies d0 to d2, then branches if the last result was not zero, then copies a2 to a0, then jumps to another point in the code.
+- `frag_bsr_movea_bra`: Short code fragment that calls call_relink_with_zero_status, then copies d0 to a3, then jumps to another point in the code.
+- `frag_movea_bsr_move_bne_bra_2`: Short code fragment that copies d0 to a2, then copies the memory at an offset from a2 to a0, then calls check_structure_and_branch, then copies d0 to d3, then branches if the last result was not zero, then copies a2 to a0, then jumps to another point in the code.
+- `allocate_and_populate_disk_record`: Loads a key value from a table indexed via a2+24, then retrieves or allocates a record buffer of 73 long entries (one pointer plus 72 zeroed slots) through a library call.
+- `frag_move_bsr_tst_bne_bra`: Short code fragment that copies 296 to d0, then calls call_library_vector_198_12, then tests d0, then branches if the last result was not zero, then copies 103 to the memory at an offset from a5, then jumps to another point in the code.
+- `find_minimum_and_allocate_record_2`: Scans a table pointed to by a0 for the smallest nonzero long value, then allocates a record via a relink call and copies multiple fields from the source record into the newly allocated record structure.
+- `find_minimum_and_allocate_record`: Scans a table pointed to by a0 for the smallest nonzero long value, then allocates a record via a relink call and copies multiple fields from a source structure into it.
+- `remove_largest_element_from_sorted_list`: Reads the count at offset 528 of the structure in a3; if nonzero, it walks backward through a doubly linked list using a pointer in a4, comparing each node's key at offset 4 with d0.
+- `frag_move_cmp_beq_ble_tst_bne_movea_bra`: Short code fragment that copies d0 to the memory at a0, then compares d3 with d4, then branches if the last result was zero, then compares d2 with d4, then branches if the comparison was less or equal, then tests d2, then branches if the last result was not zero, then copies 232 to the memory at an offset from a5, then copies a2 to a0, then jumps to another point in the code.
+- `allocate_and_initialize_entry`: Allocates a 232-byte entry by doubling an index stored at offset 24 of the structure in a2, retrieves a status value via get_status_value and stores it at offsets 4 and 120, then copies multiple data blocks from the source structure in a3 into the new entry.
+- `update_pointer_and_clear_word_2`: Clears a word at offset 3 of a pointer and updates that pointer to point to a new address previously stored at an offset 178 of a structure in a5.
+- `set_d0_to_negative_one_5`: Sets d0 to negative one and branches to another routine.
+- `call_relink_and_initialize_node`: Sets d1 and d2 to 255, calls a routine to traverse a linked list, and restores d2 from the stack before returning.
+- `call_relink_routine_unreached`: Sets d1 to 255 and d2 to 0, calls a routine to traverse a linked list, and restores d2 from the stack before returning.
+- `call_relink_with_zero_status`: Sets d1 to 0 and d2 to 255, calls a routine to traverse a linked list, and restores d2 from the stack before returning.
+- `frag_move_moveq_bsr_rts`: Short code fragment that copies d2 to the stack, then loads 0 into d1, then loads 0 into d2, then calls another routine, then copies the top of the stack to d2, then returns.
+- `update_node_pointers`: Saves registers to the stack, loads a pointer into a register, loads several pointers from a structure, loads a word from a structure, compares it to a constant, and if not equal, loads different pointers from the structure and branches to another instruction.
+- `compare_register_and_branch`: Compares d3 to a constant, otherwise it branches to another instruction or loads a value into d2 and branches.
+- `update_linked_list_node_7`: Updates a linked list by copying a longword from one pointer-based location to another, clearing a pointer, and updating a pointer in a structure, then returns a value from a structure.
+- `setup_stack_and_call_routine`: Loads a longword from a structure, adjusts the stack pointer, copies registers, calls a routine, and then checks a value in a structure before restoring registers and returning.
+- `update_list_pointers_and_copy_data`: Checks a value in a structure and, if certain conditions are met, updates a pointer or a longword, then copies a sequence of 4-longword blocks from a stack-based buffer to a destination structure, and finally updates a linked list pointer or a global pointer with a value from a structure.
+- `move_register_and_branch`: Moves d2 to d0, loads a constant into d1, calls another routine, moves d0 to d4, otherwise it branches or writes a constant to a structure offset.
+- `initialize_list_node_metadata`: Initializes a structure with a value, and if a certain condition is met, copies a block of memory from the stack to a structure using a loop, then updates a linked list pointer and returns a value from a structure.
+- `update_list_pointers`: If a certain condition is met, copies a longword from one location in a structure to another, clears a pointer, and updates a pointer in a structure.
+- `move_d3_to_d0`: Moves the contents of d3 to d0 and restores d2, d3, and a2 from the stack before returning.
+- `search_and_update_buffer`: Checks a value from a routine, and if certain conditions are met, updates a longword at an offset of 8 in a structure and clears a pointer at offset 4 of that structure before returning.
+- `copy_and_branch_on_zero`: Moves a word from d4 to d3, moves a longword from d2 to d0, and sets a0 to a4, then calls another routine.
+- `copy_register_to_address`: Copies the contents of a register to a new address and then branches.
+- `move_d2_to_d0`: Moves the contents of d2 to d0 and restores d2, d3, d4, and a3, a4 from the stack before returning.
+- `traverse_and_update_structure_3`: Calls a routine, then if the return value is non-zero, enters a loop that traverses a linked list, calls a routine, and if a zero-value is encountered, clears a longword and a word at certain offsets in a structure and returns.
+- `traverse_and_update_structure_2`: Iterates through a linked list, and if a zero-value is encountered, clears a longword and a word at certain offsets in a structure and returns zero; otherwise, it updates a longword in a structure and returns a failure value.
+- `update_structure_and_restore`: Moves d4 to d3, loads a value from a structure into d4, branches if not zero, moves a3 to a0, calls a routine, clears a longword in a structure, writes a longword and a word to a structure, clears d0, restores registers from the stack, and returns.
+- `update_status_value`: Checks a word at an offset of 142 from a pointer in a5 and, if zero, sets a word at offset 228 of that pointer to 213; otherwise, if a word at offset 104 of that pointer is non-zero, it sets a word at offset 228 of that pointer to 214.
+- `load_pointer_and_check_result`: Copies the node from d0 into a2, loads a pointer from offset 20 of that node into a0, clears d0, then calls two subroutines.
+- `frag_moveq_bsr_movea_bra`: Short code fragment that loads 254 into d1, then calls update_list_head_and_pointer_2, then copies a2 to a0, then jumps to another point in the code.
+- `load_and_return_pointer_offset`: Calls a routine, loads a longword from an offset of 340 from the returned pointer onto the stack, calls another routine, and returns the previously stored longword.
+- `update_pointers_and_process_nodes`: Loads a pointer from offset 20 of the node in d0 into a0 and calls an update-list-pointers routine with d0 set to -1.
+- `validate_byte_range`: Checks if a byte from a pointer is between certain values, otherwise it sets a 16-bit value in a structure to zero and branches.
+- `validate_byte_and_set_flag`: Repeatedly masks a byte and returns early when it falls below a threshold or matches two specific values, otherwise clears a sixteen-bit value at offset two hundred twenty-eight of a structure and returns a nonzero value.
+- `validate_and_update_file_entry`: Validates a file entry by searching two linked lists for matching nodes, comparing their data buffers, and setting an error code word at offset 228 of the global structure to 203 on match or 212 on failure.
+- `check_status_and_store_error_code`: Calls a relink helper with the value in d3, retrieves a status value, then sets d0 to negative one.
+- `validate_chain_and_update_list`: Validates a pointer chain using the value in d4 with index -2, then validates a byte range from a stack buffer at offset 32 of the stack frame.
+- `copy_stack_buffer_to_node_and_manage_list`: Calls a check-and-set-value routine, then branches if a global variable is nonzero: it relinks and initializes a node from a value in d4, copies a length-prefixed byte block from the stack frame at offset 32 into offset 464 of the returned structure using a dbra loop, and calls a linked-list management routine with d1 zeroed and d2 set to minus one.
+- `frag_cmp_bne_move_movea_bsr_bra`: Short code fragment that compares d4 with d3, then branches if the last result was not zero, then copies 202 to the memory at an offset from a5, then copies d7 to a0, then calls another routine, then copies a2 to a0, then jumps to another point in the code.
+- `update_structure_and_traverse_table`: Calls an update-structure-value routine with values from d5, d4, and the stack pointer in a0, then calls a copy-and-update-pointer routine with values from d3, d4, and a pointer at offset 32 of the stack frame.
+- `copy_and_update_pointer`: Checks a value in a structure, and if a condition is met, updates a longword at an offset of 32 plus a constant in a structure, then copies a sequence of bytes from a source buffer to a destination buffer using a loop.
+- `copy_memory_loop`: Copies a sequence of bytes from a source address in a2 to a destination address starting at an offset of a certain pointer, decrementing a counter until it reaches a certain value, and calls another routine.
+- `conditionally_clear_status_bit_2`: Traverses a linked list, checking if certain values match, and if so, clears bit 5 of a byte at an offset in a structure, then calls another routine and conditionally clears a bit in a byte at an offset in a structure.
+- `conditionally_clear_status_bit`: Checks if two values are equal, and if so, calls a routine and clears bit 5 of a byte at an offset in a structure; otherwise, it calls a routine, checks if a value matches a structure member, and clears bit 5 of a byte at an offset in a structure.
+- `update_structure_value_2`: Reads a longword from a structure, and if certain conditions are met, writes that longword to a longword at an offset of 32 plus a constant in another structure before returning.
+- `store_register_to_structure`: Calls another routine, moves d3 to d0, calls another routine, sets a3 to d0, stores d6 to a structure offset, sets a0 to a3, moves d3 to d0, moves d2 to d1, calls another routine, and restores registers from the stack before returning.
+- `process_linked_list_nodes_3`: Checks a value from a routine, and if certain conditions are met, updates a longword at an offset of 8 in a structure and clears a pointer.
+- `loop_and_check_pointer`: Compares d6 to a constant, otherwise loads a pointer from a structure, checks if the pointer or its next value is null, and loops or branches.
+- `set_structure_member_and_branch`: Copies a pointer from a6 to a0, calls another routine, writes a constant to a structure offset, sets d0 to zero, otherwise it branches.
+- `execute_sequence_with_branch`: Moves a value into a register, sets a register to negative one, calls another routine, moves a register into another, and if not zero, loads a pointer into a register, calls another routine, clears a register, and otherwise branches to a previous instruction.
+- `traverse_linked_list_and_update_structure`: Iterates through a linked list by decrementing a pointer and checking for null, while updating a byte at offset 34 of a structure and calling other routines.
+- `update_registers_and_branch_2`: Moves a value from a4 to a0, compares d4 and d3, otherwise calls another routine and branches to another routine.
+- `update_registers_and_branch`: Calls a routine, moves a value from d2 to d0, calls another routine, moves d2 to d3, and branches to another routine.
+- `set_flag_and_call_sequence`: Sets a word at offset 34 of the structure in a4 to one, then calls four routines in sequence and returns negative one.
+- `validate_node_type_and_store_code`: Copies d0 into a2, reads a pointer from offset 32 of that structure into a3, and compares the word at offset 10 against decimal 28.
+- `update_node_pointers_and_status`: Updates node pointers from the structure in a2, then multiplies the returned index by 4 and reads a value at offset 4 of the resulting table entry.
+- `relink_node_and_copy_length_prefixed`: Calls a relink-and-initialize-node routine with the value in d2 as input, then compares a word at offset 8 of a structure in a2 against 28; if equal, it copies a length-prefixed byte block from the buffer in a3 into offset 360 (360) of the returned node using a dbra loop.
+- `frag_cmpi_bne_move_bra`: Short code fragment that compares d0 with 34, then branches if the last result was not zero, then copies the memory at a3 (advancing a3) to the memory at an offset from a0 (3 times in a row), then jumps to another point in the code.
+- `store_value_and_manage_nodes`: Stores the long in a3 at offset 352 of the structure pointed to by a0, then calls a check-and-set-value routine with d2 as data, zero in d1, and -1 in d2.
+- `copy_list_elements`: Sets a memory location to zero, calls another routine, and if the return value is non-zero, calls another routine, then enters a loop that copies a sequence of longwords from a structure offset to a destination, decrementing a counter, and calls another routine before returning a value from a structure.
+- `check_register_value`: Saves registers to the stack, compares a register against a constant, and if not equal, loads a pointer into a register and branches.
+- `initialize_and_branch`: Loads several pointers into registers, calls another routine, and then checks a register before potentially calling a library function and returning.
+- `manage_library_resources`: Checks a value in a structure, then initializes a data structure and conditionally runs a sequence of operations that store addresses and call function pointers and library routines.
+- `initialize_data_structure`: Writes a series of bytes and longwords to a memory location to initialize a structure.
+- `call_library_vector_198_12`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `copy_block_of_longwords`: Copies thirty-two longwords from a source memory location to a destination memory location using a loop.
+- `clear_memory_block_32_dwords`: Clears a block of memory by writing zero to thirty-two consecutive double-word entries using a loop, then returns.
+- `loop_pointer_updates`: Calls another routine, moves a register to a pointer, calls another routine, and then loops back to the start of this routine.
+- `sum_table_elements`: Iterates through a table of four-word entries and calculates the sum of all values contained within them.
+- `update_list_head_and_pointer`: If a pointer in a structure is not null, copies a value from an offset in a structure to a new location and updates a pointer in a structure.
+- `update_list_head_and_pointer_2`: Clears a register, loads a pointer from a structure, calls another routine, loads a pointer from a structure, loads a pointer from a structure, and then loops back to an earlier instruction.
+- `search_byte_in_buffer`: Searches for a byte in a buffer and returns the offset if found, otherwise returns zero.
+- `add_stack_to_d0`: Adds a word from the stack to d3 and moves the result to d0 before restoring d2 and d3 from the stack and returning.
+- `validate_pointer_chain`: Saves registers to the stack, copies registers, and if a value from a structure is non-zero, shifts it, compares it against a pointer, and branches or jumps.
+- `set_register_and_branch_5`: Compares a register against a constant, and if certain conditions or pointer-based comparisons match, sets a 16-bit value in a structure and branches.
+- `set_register_and_branch_3`: Sets d0 to a constant, calls a library function, and then sets d0 to another constant before branching.
+- `update_structure_fields_2`: Copies several longwords from a structure pointed to by a5 into a new structure pointed to by d0, then updates a longword at offset 186 of that structure with a right-shifted value from a longword at offset 186 of the source structure.
+- `traverse_and_update_table`: Traverses a table of pointers, and if a match is found, copies a longword from a structure into a table entry, then calls a function pointer if a certain member is non-zero, and calls another routine before returning a constant.
+- `check_pointer_and_calculate_offset`: Compares a value in a structure to a constant, and if not equal, checks if a pointer in a structure is non-null, compares that pointer to a register, and if not equal, updates a register with a calculated address before branching.
+- `set_structure_value`: Writes a constant word to an offset of a structure and then branches.
+- `invoke_function_pointer`: Stores the longword at offset 4 of the structure in a2 into the address in a0, calls a function pointer stored at offset 20 of that structure when it is nonzero, calls it again unconditionally, and calls another routine when several structure fields are zero.
+- `check_structure_and_branch`: Checks if a pointer is null, otherwise loads two longwords from a structure, compares a longword against a constant, and branches or writes a word to a structure based on the comparison.
+- `traverse_linked_list_and_set_flag`: Traverses a linked list and, if a certain condition is met, writes a constant to a global variable offset.
+- `load_longword_from_offset`: Loads a longword from an offset of 4 from the pointer in a0 into d0 and returns.
+- `push_and_transform_counter`: Pushes a long value from d2 onto the stack, clears d0 and d1, loads a byte from a pointer in a0 into d1, and then copies d1 into d2 before branching to another routine.
+- `transform_and_loop_on_counter`: Performs a mathematical transformation on a value and loops while a counter in d2 is not negative one.
+- `transform_ascii_to_extended`: Checks if a byte in d0 is between certain ASCII values, and if so, adds a constant to it before returning.
+- `compare_byte_sequences`: A loop that compares bytes at two pointers and continues as long as the bytes match and are non-zero, returning a failure value if they differ.
+- `check_status_flags`: Writes a constant to an offset of a pointer and returns a specific constant if two conditions regarding a structure are met.
+- `get_status_value`: Loads a value from a structure, and if certain conditions regarding that value and a structure member are met, returns a specific constant.
+- `calculate_coordinates`: Performs arithmetic on a value from a structure to derive three derived values, then stores them in two different locations.
+- `call_library_vector_456_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 456 of that base, returning its result to the caller.
+- `initialize_structure_members`: Loads pointers from a structure, writes a constant to an offset, and initializes several members of a target structure before calling another routine.
+- `insert_into_linked_list_2`: Calculates an address from a table and an index, then inserts a pointer into a linked list at that location.
+- `calculate_offset_and_compare_pointer`: Calculates an offset based on a bit-shifted value from a structure, compares a pointer, and then updates a pointer or jumps to another location.
+- `update_pointer_target`: Copies a pointer from an offset of a structure to a new location and returns.
+- `find_matching_node`: Calculates an address from a table and an index, then checks if the value at that address matches a value in d0, and if so, follows a pointer back to an earlier instruction.
+- `tiny_move_rts_3`: Small routine of 2 instructions that copies a0 to d0, then returns.
+- `copy_pointer_and_update_list`: Saves a register to the stack, clears a memory location, copies a pointer from a structure, and then updates a pointer or branches.
+- `copy_pointer_to_structure`: Copies a pointer from a register to a location pointed to by a structure member, then updates that structure member and increments a pointer.
+- `update_pointer_conditionally`: Pushes a2 onto the stack, checks if a value at offset 4 of a1 is non-zero, and if it is zero, copies a pointer from a1 to a0 before branching to another routine.
+- `update_linked_list_node_4`: Copies a pointer from a structure member to another location within a structure and then branches or updates a pointer.
+- `update_linked_list_node_2`: Copies a pointer from a structure member to another location within a structure and increments a pointer before returning.
+
+### Shell-Seg
+
+- `initialize_global_pointer_tables`: Calculates and stores word-aligned pointers to certain memory locations in a global structure, updates a global variable with a value from a table, and copies several pointers from a structure into another table-based structure before calling another routine.
+
+### Ram-Handler
+
+- `execute_copy_mem_and_jump`: Calls a function pointer retrieved from a table, then uses the result to perform a subtraction and jumps to a destination stored in a register.
+
+### Aux-Handler
+
+- `initialize_auxiliary_handler_structure`: Initializes a structure or control block by zeroing multiple offsets, calculating word-aligned pointers or sizes, and copying certain values from a source structure, then enters a loop that clears a range of memory or a table, and finally calls another routine and potentially executes an indirect jump or call.
+
+### Speak-Handler
+
+- `update_task_pointer_with_result_2`: Copies a pointer from a global variable to a register, overwrites that pointer with its own value, calls a routine, stores the stack pointer into a structure offset, calls another routine, calls a third routine, clears a register, and then branches to a different location.
+- `update_task_pointer`: Reads a pointer from a structure, writes a value to an offset in that structure, and if a certain global byte is non-zero, writes a constant to another offset in that structure and calls a library function.
+- `update_task_pointer_with_result`: Loads an address into a1, clears d0, calls a library function, and if the return value is non-zero, writes d0 to an offset of 8 in a structure before returning or branching.
+- `find_task_and_store_result`: Loads a pointer from a global variable into a6, calculates a length, calls FindTask, and stores the return value in a4 before returning.
+- `process_task_buffer`: Checks a value in a structure, and if it is below a certain threshold, updates a pointer or a counter in a structure, otherwise it clears a range of memory and updates a structure with a constant or a pointer.
+- `recursively_clear_structure_fields`: Recursively calls itself or other routines to clear or modify certain fields or pointers within a structure, including calls to library functions for freeing memory and closing devices.
+- `call_self_and_return`: Calls itself with the same two arguments, then calls itself again with a zeroed second argument and the constant 20, then calls a routine with no arguments, and returns.
+- `parse_command_string_3`: Parses a command string by opening libraries and devices, updating a structure with certain values, and searching for a colon or null terminator in a string.
+- `update_task_context_and_recurse`: Stores two parameters into a structure, updates a pointer in a linked list or task structure with a modified value, and calls another routine recursively with a pointer to the modified structure.
+- `traverse_linked_list_and_fetch_value`: Traverses a linked list by following pointers and adding a constant offset, then returns a 32-bit value located at an offset of 10 bytes from the resulting pointer.
+- `subtract_constant_from_parameter`: Subtracts 92 from a value loaded from the stack and returns the result.
+- `call_add_port_2`: Library stub: loads its arguments and the exec library base, calls AddPort and returns its result to the caller.
+- `call_alloc_mem_8`: Library stub: loads its arguments and the exec library base, calls AllocMem and returns its result to the caller.
+- `call_alloc_signal_2`: Library stub: loads its arguments and the exec library base, calls AllocSignal and returns its result to the caller.
+- `call_close_device_2`: Library stub: loads its arguments and the exec library base, calls CloseDevice and returns its result to the caller.
+- `call_close_library_2`: Library stub: loads its arguments and the exec library base, calls CloseLibrary and returns its result to the caller.
+- `call_find_task_3`: Library stub: loads its arguments and the exec library base, calls FindTask and returns its result to the caller.
+- `call_free_mem_4`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
+- `call_free_signal_2`: Library stub: loads its arguments and the exec library base, calls FreeSignal and returns its result to the caller.
+- `call_get_msg_2`: Library stub: loads its arguments and the exec library base, calls GetMsg and returns its result to the caller.
+- `call_open_device_2`: Library stub: loads its arguments and the exec library base, calls OpenDevice and returns its result to the caller.
+- `call_open_library_2`: Library stub: loads its arguments and the exec library base, calls OpenLibrary and returns its result to the caller.
+- `call_put_msg`: Library stub: loads its arguments and the exec library base, calls PutMsg and returns its result to the caller.
+- `call_rem_port_2`: Library stub: loads its arguments and the exec library base, calls RemPort and returns its result to the caller.
+- `call_wait_i_o`: Library stub: loads its arguments and the exec library base, calls WaitIO and returns its result to the caller.
+- `call_wait_port_2`: Library stub: loads its arguments and the exec library base, calls WaitPort and returns its result to the caller.
+- `process_string_and_dispatch_2`: Calculates a string length, copies a string, and uses a loop to check a structure member, calling several library and custom routines, and updating a structure member with a pointer or a returned value.
+- `parse_command_string_2`: Iterates through a string, comparing characters case-insensitively and updating various offsets in a structure or a table based on the characters, while calling a library function and another routine.
+- `parse_command_string`: Iterates through a string, comparing characters case-insensitively and updating various offsets in a structure or a table based on the characters found, such as setting or clearing flags or storing integer values.
+- `allocate_and_initialize_block_2`: Checks if a pointer is null, then calls a deallocate routine with a constant value and a second argument; if a block is returned, it stores a byte, a 16-bit value, and a 32-bit pointer into fixed offsets of that block before returning the pointer.
+- `reset_node_and_release_it_2`: If the given pointer is non-null, it sets a byte field to 255 and clears two longword fields of the structure, then passes the pointer and a word field to another routine and returns its result.
+- `allocate_indexed_record_block_2`: Obtains a slot index from an unnamed routine and, when valid, allocates a 34-byte block through a library call with flags 65537.
+- `delete_port_5`: Recursively traverses a linked list of records, marking a type byte at offset 8 as 255 and setting a long field at offset 20 to minus one, then calls routines to free memory, signals, and remove ports.
+- `copy_string_until_null_2`: Copies bytes from a source pointer to a destination pointer, continuing until a null byte is encountered, and returns the destination pointer.
+- `compare_strings_case_insensitive_5`: Compares two strings case-insensitively by masking the lower 6 bits, and returns 0 if a null terminator is found, 1 if the first string's character is less than the second, or 1 if a mismatch occurs otherwise.
+- `copy_string_after_skip_2`: Skips all bytes in a source string until a null terminator is found, then copies bytes from a second source string to that location until a null terminator is encountered, and returns the original source pointer.
+- `calculate_string_length_8`: Iterates through a string until a null terminator is found, then returns the difference between the end pointer and the start pointer.
+- `setup_and_branch`: Pushes d2 onto the stack, loads a pointer from the stack into a0, clears d0, and branches to a different location.
+- `validate_numeric_string`: Iterates through a string, checking if each character is a digit, and returns if a character outside the range of '0' to '9' or a null terminator is encountered.
+- `call_library_vector_30_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `call_library_vector_30_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `update_pointer_chain_node_7`: Stores the address of a pointer argument into the memory location pointed to by that argument, increments that stored value by four, clears the following word, and stores the original pointer value into the next word before returning.
+
+### serial.device
+
+- `tiny_moveq_rts_2`: Small routine of 2 instructions that loads 255 into d0, then returns.
+- `update_device_state`: Updates several fields in a structure, including incrementing and decrementing a counter, performing a library call, and storing a value into multiple offsets.
+- `check_status_flag`: Checks a specific bitmask against a byte in a structure and calls another routine if the condition is met.
+- `set_status_byte`: Writes a byte to an offset in a structure and, if a bitmask check on another offset in that structure passes, calls a routine via a pointer found in a secondary structure.
+- `toggle_interrupt_enable`: Sets and then clears a bit in a byte at an offset from a pointer while updating a global variable and modifying the interrupt enable bit in the interrupt enable register.
+- `check_serial_counter_value`: Clears a byte at offset 31 of a1, then compares a word at offset 30 of a1 against certain constants, branching to different locations if a match is found or otherwise branching to another routine.
+- `clear_counter_on_match`: Compares a long value in a structure to a register and, if they do not match, otherwise it clears a bit in a byte at an offset in a structure and clears a long in another structure.
+- `decrement_counter_and_clear_flag_2`: Checks a bit in a byte at an offset from a pointer, and if set, copies a pointer from a structure to a new location, updates a pointer chain, and decrements a counter in a global variable.
+- `handle_serial_event`: If a pointer matches a global pointer, it checks a short value and a byte, clears a bit in a byte, and calls a library function.
+- `decrement_counter_and_clear_flag`: The routine checks a flag byte in the structure pointed to by a1 and, if set, copies the structure’s first word through a pointer stored in the structure, updates a pointer stored at an offset from that word, decrements a short counter in a6, modifies two flag bytes in the structure and clears a byte.
+- `call_library_vector_480`: Library stub: loads a library base from a global variable and calls the library function at offset minus 480 of that base, returning its result to the caller.
+- `check_register_and_exit`: Clears a register and checks a word in a structure, returning immediately if the word is zero; otherwise it returns.
+- `execute_multiple_calls`: Performs a sequence of library calls and updates a pointer-based structure before returning a value.
+- `register_serial_device_2`: Updates a structure, checks a bitmask, and if certain conditions are met, modifies several fields in a structure, updates a global variable, and modifies the INTENA register; otherwise it links a new structure into a list and increments a counter.
+- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
+- `register_serial_device`: The routine links a serial device structure into a global device list and updates a device counter.
+- `handle_serial_interrupt_and_update_buffer`: Checks serial status flags and, if a character is available, updates a global status or buffer pointer, potentially updates a linked list of pending serial requests, and may call another routine to process or skip certain bytes.
+- `decrement_and_branch`: Decrements a word at an offset from a pointer and branches if it is not zero, otherwise it moves a byte to an offset in a structure and branches.
+- `shift_and_call_timer_routine`: Clears d0, loads a word from an offset of a6 into d0, shifts d0 left by 6, calls another routine, and then branches to another routine.
+- `update_serial_register`: Writes a constant to an offset in a structure, copies a pointer from a structure to a register, clears a word in a structure, and checks a bit in a structure before potentially decrementing a value in a structure and branching.
+- `update_serial_status`: Updates a global variable and certain counters in a structure, and if certain conditions involving a string comparison and a counter check a certain condition, it updates a pointer and clears a bit in a structure.
+- `update_serial_status_and_dispatch`: Updates a global variable and certain counters in a structure, and if certain conditions involving a string comparison and a counter check are met, clears a bit in a byte, clears a pointer, and calls an indirect routine.
+- `process_linked_list_node`: Decrements a 16-bit value in a structure, updates a pointer in a structure to point to a new node, and sets or clears bit 4 of a byte at an offset from that pointer before calling another routine and potentially calling a routine recursively.
+- `enable_interrupts`: Sets bit 15 of the interrupt enable register and restores registers from the stack before returning.
+- `check_serial_interrupt_status`: Reads a byte from a global variable and combines it with a value from a hardware register to update a global status flag.
+- `update_device_parameters_2`: Sets a global variable, calls another routine, and if certain flags are set, calls another routine again before clearing a byte in a structure and setting several 32-bit fields in a structure.
+- `check_status_and_branch`: Calls another routine and then checks if certain bits are clear in a byte within a structure, calling another routine if the condition is met.
+- `copy_serial_state`: The routine copies a 32-bit value from an offset within a structure pointed to by a register to two other offsets in the same structure, then clears a 32-bit field at a third offset.
+- `update_status_flag`: Loads a longword from a structure at offset 78 of a6, and if not zero, sets bit 2 of a byte at offset 472 of a6, then loads another longword from a structure at offset 74 of a6 and calls another routine if not zero.
+- `clear_hardware_bit_2`: Clears a bit in a byte at an offset from a pointer, calls another routine, and if a certain condition is met, sets a global variable and calls another routine via a pointer.
+- `toggle_interrupt_and_call`: Writes a value to the interrupt enable register, calls another routine, writes a different value to the interrupt enable register, and then branches to another location.
+- `clear_serial_flag`: The routine calls another routine twice and then clears a 32-bit field in a structure pointed to by an address register.
+- `update_pointer_and_branch`: Copies a pointer from a source to a destination, swaps a value, and calls another routine if a certain condition is met, otherwise it loops back to the start of this routine.
+- `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
+- `set_serial_flags_and_maybe_call`: The routine sets a flag byte in a structure pointed to by a1 and writes a constant to the next byte.
+- `update_serial_buffer_state`: Updates a byte in a structure using a value from a global variable and checks certain bits in a structure, then copies a byte from a structure and updates a byte in a structure before calling another routine if a condition is met.
+- `test_flags_and_branch`: Clears a bit and tests a bit in a structure, then checks a value in a global variable and branches if it is not certain values.
+- `set_flag_and_call_routine`: The routine sets a bit in a byte located via a pointer, calls another routine, stores a value returned in A1 into a word at an offset from the same pointer, and writes a constant to a global variable.
+- `clear_serial_flag_and_disable_interrupts`: The routine clears a flag in a byte field of a structure pointed to by a1, and if a condition on that byte and a short field is met it sets another flag in the same byte, clears a pointer field, writes a value to a global variable, and calls another routine via a pointer stored in the structure.
+- `reset_timer_and_call`: Sets a global variable to 1, and if a byte in a structure does not equal 5, clears a 32-bit field, sets a 16-bit value in a structure using a value from a register, sets a 16-bit value in a structure, and calls another routine.
+- `restore_registers`: Restores registers from the stack and returns.
+- `toggle_serial_interrupt_state`: Checks bit 7 of a byte at offset 79 of a pointer in a1; if set, it sets bit 7 of a byte at offset 69 of a structure in a6, clears bit 2 of a byte at offset 472 of a structure in a6, and checks bit 3 of that same byte; if bit 3 is clear, it clears bit 7 of a byte at offset 79 of a pointer in a1, calls another routine, and sets bit 7 of that byte; otherwise it returns.
+- `set_interrupt_condition`: Clears a bit in a structure, checks a bit in a structure, and if certain conditions involving a pointer or a bit in a structure are met, writes a byte to a structure and branches.
+- `set_interrupt_and_call`: Sets a global variable and updates the interrupt enable bit in the interrupt enable register, calls another routine, and then resets the interrupt enable bit and calls another routine via a pointer.
+- `update_device_parameters`: Checks a series of conditions on a structure, then copies several fields from a structure, modifies a byte, and calls another routine and a second routine while updating a global variable.
+- `compute_serial_status_word`: The routine builds a 16-bit status word from a byte in a structure and a flag in another structure, then stores the word into a global variable.
+- `decrement_indexed_table_lookup`: The routine checks a flag byte in a structure pointed to by a register and conditionally decrements a short index.
+- `set_byte_and_branch`: Writes the value 5 to a byte at an offset of 31 from a pointer in a register and then branches to another routine.
+- `compute_serial_divisor`: Calculates a divisor based on a value in a structure, stores it in a structure and a global variable, and modifies a bit in a structure field, potentially setting another bit or a global variable based on a condition.
+- `compute_serial_divisor_and_flags`: The routine divides an input value by the low word of another input and stores the result in a structure field, copies that field to a global variable, clears a flag bit in a byte field, and conditionally sets a high bit in the global variable and a flag bit in the byte field based on two structure bytes.
+- `configure_serial_request_parameters`: Calls a routine to get a pointer, and if not null, stores a pointer from a0 and a pointer to a global variable into a structure, writes a constant to an offset, calls another routine, and if certain conditions are met, writes a value to a structure, calls a routine, and if that returns zero, calls a routine again and performs several writes to a structure and a global variable before branching.
+- `initialize_serial_device_io_request`: Sets a byte to 114 in a structure and stores a pointer to a global variable, then sets a byte to 114 in a different structure and stores a pointer to a global variable, before calling a library function and branching to another routine.
+- `store_pointer_to_structure`: Stores a pointer from a register into a structure at an offset of 16.
+- `set_serial_device_io_request`: The routine writes a constant byte to an offset in a structure pointed to by a0, stores a pointer to a global variable at another offset, and copies two caller-provided values into two further offsets.
+- `set_serial_device_request`: The routine fills a request block in memory with a pointer to a global variable and several byte fields, then calls a function through a pointer obtained from a table.
+- `configure_serial_device`: Sets a byte in a structure, stores a pointer in a structure, and calls a library function, while also updating a pointer, setting a byte, and modifying the interrupt enable bit in the INTENA register.
+- `call_library_vector_162`: Library stub: loads a library base from a global variable and calls the library function at offset minus 162 of that base, returning its result to the caller.
+- `clear_d0_and_branch`: Clears a register and branches to a previous address.
+- `insert_node_into_list`: Clears a 32-bit value in a structure, checks certain conditions in a structure, and if met, updates a byte in a structure, updates a linked list by swapping pointers, increments a 16-bit value in a structure, and calls another routine; otherwise, it checks a bitmask and calls another routine if a condition is met.
+- `drains_serial_input_queue`: Iterates through a linked list of serial input packets, decrementing a counter and updating a pointer, while updating status flags and certain byte-masking or bit-clearing operations on a structure in a6, and calls process_serial_buffer_and_update_queue if certain conditions are met or otherwise returns.
+- `process_serial_buffer_and_update_queue`: Iterates through a circular buffer, updating a pointer and a counter, and if a certain byte value is encountered, it updates a queue or linked list, clears certain status bits in a structure, and calls another routine or returns.
+- `check_serial_bit`: Tests a bit in a structure and branches to another location if the bit is clear, otherwise it branches to another location.
+- `process_serial_input`: Calls another routine, and if the return value is zero, sets a byte at offset 31 of a1 to 9 and branches to another routine.
+- `process_serial_input_stream`: Reads a byte from a serial device and updates a pointer-based buffer or queue, decrementing a counter in a structure and potentially calling another routine or a library function to check for further input or handle buffer overflow/underflow conditions.
+- `restore_registers_and_return_8`: Restores d2 and a6 from the stack and returns immediately.
+- `identify_routine`: This routine is not empty; it contains ten instructions but the decompiler has not produced meaningful pseudo-code.
+- `modify_serial_bit`: Clears a bit in a structure and, if the bit is clear, writes a byte to an offset in a structure before branching.
+- `modify_serial_register_2`: Clears a bit in a structure and branches if it is clear, otherwise it moves a byte to an offset in a structure and branches to another location.
+- `modify_serial_register`: Sets a byte at offset 31 of a1 to 12, checks bit 0 of a byte at offset 470 of a6, and if zero, sets a byte at offset 31 of a1 to 6, clears a longword at offset 62 of a6, masks a byte at offset 470 of a5, and branches to another routine.
+- `set_bit_and_branch_3`: Writes a word to a structure offset and sets a bit in a structure, then branches.
+- `process_serial_buffer_and_interrupts`: Checks a buffer or pointer offset, updates a buffer pointer, and manages serial interrupt enable bits or calls a handler routine.
+- `toggle_serial_interrupt_enable`: Compares a byte from a structure in a6 to a register, then checks bit 1 of a byte at offset 472 in a6 to clear bit 1 of the INTENA register and enable interrupts by setting bit 15, otherwise it returns.
+- `test_status_bits`: Tests bit 5 of a byte at an offset of 472 from a6 and branches if it is cleared, then tests bit 1 of a byte at an offset of 445 from a6 and branches if it is cleared, calls another routine, then tests bit 0 of d0 and branches if it is cleared or if a branch back to the start occurs.
+- `test_bit_and_branch_11`: Tests a bit in d0, otherwise branches.
+- `test_status_bit`: Tests bit 0 of a byte at an offset of 443 from a6 and branches if it is set.
+- `set_structure_bit`: Sets bit 7 of a byte at an offset in a structure, tests a longword at an offset in a structure, and if not zero, moves a pointer from a structure to another location in that structure, otherwise it branches to a previous instruction.
+- `manage_buffer_pointers`: Loads a value from a structure, checks if a value at an offset in a structure is less than another, and if so, updates a pointer in a structure, increments a counter in a structure, and conditionally updates a pointer or branches to another routine; otherwise, it checks a value in a structure and potentially updates a pointer before calling a routine via a pointer and returning.
+- `check_structure_and_branch_2`: Tests a structure member, otherwise it copies a pointer, calls another routine, tests another structure member, otherwise it loads an address into a1, restores registers from the stack, and jumps to an offset relative to a6.
+- `test_and_restore_registers`: Tests if a word at offset 70 in a6 points to a value greater than zero, otherwise it restores d2 and a6 from the stack and returns.
+- `clear_hardware_bit`: Moves a byte from a structure at offset 34 of a6 to a structure at offset 297 of a6, clears bit 3 of a byte at offset 296 of a6, checks bit 2 of a byte at offset 69 of a6, and if zero, clears bit 6 of a longword at a fixed address and branches to another routine.
+- `update_hardware_interrupts`: Copies a byte from a structure at offset 35 of a6 to a structure at offset 473 of a6, sets bit 2 of a structure at offset 472 of a6, and if bit 2 of a structure at offset 69 of a6 is clear, sets bit 6 of a certain hardware register, otherwise if bit 7 of a structure at offset 69 of a6 is clear, sets the certain hardware register to a specific value and returns.
+- `clear_global_byte`: Clears a byte in a structure at an offset of 474 from a register and returns.
+- `set_structure_bit_and_branch`: Reads a byte from a structure, sets bit 6 of that byte, otherwise it clears a structure member, calculates a value from a structure member, writes that value to a structure, writes a constant to a structure, and calls another routine.
+- `save_registers_and_set_bit`: Saves registers to the stack, copies a pointer, clears a bit in a structure, otherwise checks a hardware register and sets a bit in a structure before branching.
+- `restore_registers_and_return_9`: Restores any previously saved longwords from the stack into certain data and address registers and returns immediately.
+- `reset_structure_and_call`: Clears bit 6 of a byte at offset 470 of a6, loads a pointer into a1, pushes a pointer and a zeroed-out long value onto the stack, restores a6, calls a routine using a pointer from a structure in a6, restores a6, pushes a pointer and a value from a structure into a1, and branches to another routine.
+
+### usa1
+
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+
+### gb
+
+- `clear_d0_and_increment_pointer`: Clears d0 and increments a pointer in a structure in a6.
+
+### parallel.device
+
+- `set_d0_to_negative_one_3`: Sets d0 to negative one and returns immediately.
+- `transfer_pointers_and_branch`: Moves a pointer from d0 to a5, copies a pointer from a6 to a structure in a5, copies a pointer from a0 to a structure in a5, and then branches to another routine if d0 is not zero.
+- `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
+- `update_structure_and_call_function`: Increments a word in a structure, saves registers, calls another routine, restores registers, and otherwise clears a bit in a structure and decrements a word in a structure before returning.
+- `store_d0_and_decrement_counter`: Stores the byte in d0 to a structure in a1 and decrements a 16-bit counter in a structure in a6 before returning.
+- `update_parallel_status`: Saves and restores registers, writes a value from a register to two offsets in a structure, and if a certain bit in a structure is set and a certain pointer is null, calls another routine before returning.
+- `update_structure_bit`: Saves a pointer from a register, loads a new pointer from an offset of that structure, checks a word at an offset, and if not zero, sets bit 3 of a byte at an offset before branching to another routine.
+- `execute_nested_library_calls`: Loads a function pointer from a structure, calls a library function, then calculates a new offset or size using a value from the structure and calls a second library function before returning the original pointer value.
+- `return_constant`: Returns the constant an address in d0 to the caller without any other effect.
+- `set_parallel_status`: Sets a byte at offset 8 of a1 to 5, saves registers to the stack, calls another routine, restores registers, and returns.
+- `execute_parallel_handler`: Saves and restores registers, calls another routine, and returns a byte from an offset in a structure.
+- `open_resource_loop`: Saves registers, loads a pointer from a resource, calls a routine, and if the return value in d0 is non-zero, repeats the process using a loop, otherwise sets d0 to 20 and restores registers before returning.
+- `check_routine_return_and_branch`: Calls a routine using a pointer from a structure in d7, and if the return value is zero, calls the same routine again and then calls a third routine if the result is still zero.
+- `execute_resource_routine`: Saves registers, loads a pointer from a resource, calls a routine, and if the return value in d0 is non-zero, jumps to a previous instruction, otherwise sets d0 to 20 and restores registers before returning.
+- `execute_two_routines_with_d0_setup`: Swaps d7 and a6, then calls a routine twice with d0 set to a specific constant before returning.
+- `update_buffer_pointer_3`: Loads a pointer from a structure into a register, copies it to another register, and otherwise returns immediately.
+- `update_buffer_pointer_2`: Calculates a new pointer by adding a longword from a structure to a pointer, then if a certain value in a structure is not equal to 3, copies a byte from a hardware register to the memory at that new pointer and branches to another address.
+- `process_buffer_data`: Checks a global variable and, if certain bits are set, decrements a counter in a loop, potentially calling a routine with a pointer from a structure, and updates a structure member or a pointer or a value.
+- `push_and_call_routine`: Pushes a 32-bit value from an offset of a pointer in a1 onto the stack, calls another routine, and then cleans up the stack.
+- `check_pointer_validity_2`: Compares a 32-bit value at an offset in a structure against a constant and branches if it is not equal to that constant or otherwise branches.
+- `loop_through_bytes`: Loads an address, sets a loop counter, and compares a byte from that address against a register, looping if the counter is not zero and branching otherwise.
+- `swap_and_test_register`: Loads a word into d0, swaps the upper and lower words of d0, loads a longword from a fixed address into d0, and if bit 2 or bit 0 of d0 is certain, branches to another routine.
+- `swap_and_branch`: Swaps the lower and upper words of d0, decrements d0 and branches if it is not zero, loads a pointer from a structure in a1 into a5, and branches to another routine.
+- `loads_pointer_from_structure_and_branches`: Loads a longword from an offset of 80 from a structure in a1 into a1, copies it to d0, and branches to another routine if d0 is non-zero; otherwise it returns.
+- `updates_buffer_byte_conditionally`: Calculates a pointer by adding an offset from a structure to a base address, checks if a value at an offset in the structure equals 3, and if not, copies a byte from a CIA register or a memory location to the calculated address before returning.
+- `update_buffer_state_2`: Checks a global variable and, if certain bits are set, calls a routine with a pointer from a structure, and potentially loops through a buffer or calls another routine.
+- `call_update_with_pointer`: Loads a 32-bit pointer from a structure offset or a global variable into the stack and calls update_global_state.
+- `check_pointer_validity_3`: Compares a 32-bit pointer at offset 36 of the structure in a1 against a value of all ones, then branches to a different routine or otherwise returns or jumps to another routine.
+- `compare_buffer_bytes`: Compares up to eight bytes from a buffer located at an offset of fifty-four from a pointer in a1 against a value in d0, otherwise it returns or branches to another routine.
+- `execute_multiple_routines_and_update_data`: Calls two routines using pointers from a structure in a1, updates a 16-bit value in a structure, and updates a pointer in a structure with a new value and a constant, then calls a third routine.
+- `test_pointer_value`: Tests if a longword at offset 80 of a1 is non-zero, otherwise it returns.
+- `update_structure_and_call_routine`: Checks a global variable's bits and either sets a 16-bit value to 1 at offset 100 of a structure or, otherwise, initializes a structure's member with 9, clears a 32-bit value, sets a 32-bit value to 10000, and calls another routine.
+- `set_structure_member`: Sets a 16-bit value to one at an offset of 100 in a structure in a5 and returns.
+- `initialize_structure_and_call_routine`: Loads a pointer from a structure in a5, sets a 16-bit value to 9, clears a 32-bit value, sets a 32-bit value to 10000, and calls a routine using a pointer from a structure in a5.
+- `clear_message_buffer_2`: Writes a byte and two 32-bit values to a structure pointed to by its argument and then calls another routine via a global variable table.
+- `allocate_node_and_check`: Saves registers, loads a pointer from a structure on the stack into a3, moves a pointer from a structure on the stack into d7 and d0, and if d0 is not zero, branches to another instruction, otherwise sets d0 to 0 and branches to another instruction.
+- `allocate_and_set_node`: It allocates memory for a structure through a library call and, if successful, initializes certain bytes and dwords from caller-held values.
+- `call_library_vector_18`: Library stub: loads a library base from a global variable and calls the library function at offset minus 18 of that base, returning its result to the caller.
+- `call_library_vector_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 6 of that base, returning its result to the caller.
+- `call_library_vector_12`: Library stub: loads a library base from a global variable and calls the library function at offset minus 12 of that base, returning its result to the caller.
+- `call_library_vector_24`: Library stub: loads a library base from a global variable and calls the library function at offset minus 24 of that base, returning its result to the caller.
+- `update_global_state`: Clears a byte at an offset, masks a byte, calls a library function, and if a pointer comparison passes, calls another routine and modifies a global variable; otherwise, it calls another routine, updates a pointer, masks a byte, and modifies a global variable based on a value in a structure.
+- `mask_global_variable`: Sets a global variable to 0, then sets certain bits of that global variable to 7, and then clears certain bits of that global variable while setting bit 2, and returns.
+- `clear_global_and_call_library`: Calls a library function with a certain value and then clears a global variable and masks its lower 3 bits.
+- `modify_device_status_and_call_library`: Checks a command type in a structure, then modifies a status byte at an offset, and calls a library function or executes a loop that modifies a byte or calls a library function depending on the command type.
+- `check_and_call_library`: Sets a byte at an offset in a structure, then if a bit in another structure or a short value in a structure is zero, calls a library function via a pointer in a structure.
+- `update_object_state_and_branch`: Checks a bitmask on a byte at offset 30 of a structure, then either clears a 16-bit value and modifies a byte or calls a library function to update a pointer and its associated status flags, or alternatively modifies a byte and calls a library function before returning a status code.
+- `update_structure_and_call_2`: Sets a byte at an offset, masks a byte, calls a library function, and if a pointer comparison passes, clears a 16-bit value, calls another routine, and modifies a global variable; otherwise, it calls a library function, updates a pointer, masks a byte, and modifies a global variable based on a value in a structure, then calls another routine and returns.
+- `update_global_and_call_library`: Sets a certain bitmask on a global variable and calls a library function using a pointer retrieved from a structure in a6.
+- `update_structure_and_call_library`: Sets a 16-bit value to zero in a structure, calls a library function, clears a global variable, and if a certain condition is met, updates a byte in a structure, calls a library function, and restores that byte before calling another library function.
+- `call_library_vector_126_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 126 of that base, returning its result to the caller.
+- `reset_parallel_device_structure`: Resets several members of a structure, including clearing certain pointers and setting a status byte, then calls a library function to check, and otherwise returns.
+- `set_byte_and_branch_2`: Sets a byte to a constant value at an offset of 31 in a structure in a3 and then branches to another location.
+- `initialize_parallel_device_structure`: Resets several members of a structure, including clearing certain pointers and setting a status byte, then calls a library function to check the device status and conditionally updates a structure member based on a bitmask check.
+- `update_parallel_device_status`: Checks a bitmask in a structure, calls a library function to retrieve a value, and then conditionally updates a structure member and calls further library functions or other routines based on the returned value and certain bitmask checks, while also modifying a global variable and interacting with CIA hardware registers.
+- `evaluate_offset_and_branch_2`: Loads a byte from an offset of 53 in a structure, masks it, and branches to another routine if the masked value minus 4 or 8 equals zero, otherwise it branches to another routine.
+- `update_parallel_device_pointer_2`: Pushes a pointer to the stack, clears a value on the stack, pushes a constant, calls another routine, restores the stack, and writes d0 to offset 3c of a structure in a2 before branching to another routine.
+- `update_parallel_device_pointer_3`: Pushes a pointer to the stack, calls another routine with a pointer to a constant, adjusts the stack pointer, and stores the return value into a longword at offset 60 of a structure in a2 before branching to another routine.
+- `update_parallel_device_pointer_4`: Pushes a pointer to the stack, calls a routine with a pointer to a constant, adjusts the stack pointer, and stores the return value into a longword at offset 60 of a structure in a2 before branching to another routine.
+- `evaluate_offset_and_branch`: Sets d0 to zero, loads a byte from a structure offset into d0, and checks if d0 minus 4 is zero or if d0 minus 8 is zero, otherwise it branches to another routine.
+- `update_parallel_device_pointer_5`: Pushes a pointer to a structure onto the stack, calls a routine with a pointer to a constant, clears a temporary storage location on the stack, and stores the return value into a longword at offset 60 of the structure in a2, then branches to another routine.
+- `update_parallel_device_pointer`: Pushes a pointer to the stack, calls another routine, and then updates a longword at offset 60 of a structure in a2 with the return value of that routine; if the new value is non-zero, it branches to another routine, otherwise it sets d0 to a bitmask and branches away.
+- `validate_parallel_device_state`: Recursively checks a chain of function pointers and return values within a structure, updating or clearing status flags and pointers at various offsets, and otherwise returns a failure value or calls other library functions or routines.
+- `execute_library_call_2`: Loads a pointer from a structure into a register, calls a library function, stores a register value into a structure, and if a certain condition is met, pushes a register onto the stack, calls another routine, and increments the stack pointer before branching to a routine that sets a register and branches elsewhere.
+- `configure_node_and_traverse_chain`: Initializes a node structure with a specific type, a pointer to a global variable, and a value, then recursively traverses a chain of function pointers while conditionally updating a structure or incrementing a counter and calling further routines or library functions.
+- `traverse_function_pointer_chain_2`: Calls a routine via a pointer in a structure, stores the result in a structure offset, and if the result is zero, calls another routine and potentially increments a 16-bit value in a structure before calling further routines or library functions.
+- `execute_library_chain_2`: Calls a routine, copies a register to a structure offset, and if a certain condition is met, calls another routine and then branches to a different location.
+- `execute_library_chain`: Calls a library function via a pointer, calls another routine with a constant, and if a certain value is zero, increments a 16-bit value in a structure, calls a library function, and calls another library function via a pointer.
+- `increment_and_call_library`: Increments a 16-bit value in a structure, calls a library function, and then calls another library function via a pointer in a structure.
+- `decrement_status_and_call`: Calls a library function, decrements a 16-bit value in a structure, and if that value reaches zero, checks a condition and potentially updates a 16-bit value in a structure before calling another routine and a library function.
+- `traverse_function_pointer_chain`: Recursively traverses a chain of function pointers stored in a structure, conditionally calling library functions or other routines based on the presence of certain pointers or byte-flags.
+- `execute_library_function_with_loop`: Calls a library function using a pointer from a structure in a3 and loops if the return value in d0 is not zero.
+- `update_device_control_structure`: Copies a byte from a source pointer, sets a byte to a constant value, and updates several longwords in a destination structure using pointers retrieved from a source structure, then returns.
+- `reset_byte_and_call_library`: If a pointer is not null and a certain byte in that pointer's structure is two, it sets that byte to zero and calls a library function via a pointer in a structure.
+- `set_values_and_call_library`: If a certain field in a structure is not zero, calls a library function, then sets two 32-bit values in a structure to all ones and calls another library function via a pointer in a structure.
+
+### clipboard.device
+
+- `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
+- `call_subroutine_via_pointer`: Saves registers and calls a subroutine using a pointer retrieved from the stack, then restores the stack pointer and returns.
+- `call_subroutine_and_return`: Calls a routine via a pointer and returns, preserving d0 and a1.
+- `decrement_and_check_counter_2`: Decrements a 16-bit value in a structure and, if it reaches zero, checks certain flags and a counter, then potentially calls another routine.
+- `set_bit_and_jump`: Performs a jump to a longword address.
+- `decrement_and_check_counter`: Pushes a2 onto the stack, loads a pointer from an offset of a2 into a2, calls another routine, writes a byte to an offset of a2, and clears a bit.
+- `push_and_call_handler`: Pushes a pointer from a1 onto the stack, calls a routine, and then adjusts the stack pointer by four bytes.
+- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
+- `evaluate_conditional_branch_2`: Saves registers, copies a pointer from the stack to a register, writes that pointer to a global location, clears a register, pushes a value, calls a library function, and updates a global register before branching or returning.
+- `evaluate_conditional_branch`: Checks if a routine returns zero, then calls a routine with a pointer to a global variable and another routine with a value derived from a register and a global variable, or calls a routine with a global variable and another routine otherwise.
+- `invoke_indirect_functions`: Executes a routine using a pointer or a library function offset via a global variable or a table.
+- `update_clipboard_buffer_size`: Calls a library function to clear a longword, then either clears a word at an offset in a structure or increments a value at an offset in a structure if a certain condition is met, and calls another library function.
+- `clear_memory_and_call_library`: Clears a longword at an offset of 14 in a structure in a3, pushes a pointer to a structure in a2 onto the stack, and calls a library function.
+- `clear_memory_word`: Clears a word at an offset relative to a register through a pointer and calls a library function.
+- `handle_font_metadata`: Recursively calls a routine to check a global variable, and if certain conditions or parameter values are met, calls a routine with a pointer to a structure and a certain offset, or calls a library function.
+- `extract_font_names`: Uses a pointer to extract or copy a string or name from a font metadata structure or table.
+- `traverse_list_and_call`: Saves registers, copies a pointer from the stack to a register, calls another routine, and then copies a pointer from an offset of that register to another register before branching.
+- `traverse_linked_list_3`: Traverses a linked list, calling a library function for each node, and finally clears a word at an offset.
+- `get_clipboard_string_from_buffer`: Checks if a buffer or linked list of buffers is active, then traverses a linked list of memory blocks to copy a sequence of bytes into a destination buffer.
+- `compare_and_calculate_offset`: Loads a longword from a structure, compares it to a value, and if certain conditions are met, calculates a new pointer or value and branches back to the start of the routine.
+- `traverse_and_copy_linked_list_buffer`: Traverses a linked list of buffers to find a target index, then copies bytes from the buffer or subsequent buffers into a destination pointer.
+- `compare_pointer_offset`: Loads a pointer from an offset in a structure, copies a register to another, and compares a value at an offset in that pointer against a register, otherwise it branches to a different instruction.
+- `compare_and_branch_on_size`: Loads a pointer from a1, compares a value in d1 with a value at an offset of that pointer, and branches if the comparison or certain condition is met.
+- `compare_and_branch_counter`: Loads a constant into d0, subtracts d3 from it, and compares d4 to d0, then if d0 is less than or equal to d4, moves d3 to d2 and branches to another location.
+- `copy_memory_with_loop`: Copies bytes from a source table to a destination pointer and loops until a counter in d2 reaches 512, then updates a1 and calculates a value in d4.
+- `move_and_branch_6`: Moves a word from d3 to d2 and then branches to another location.
+- `copy_memory_with_loop_2`: Copies a byte from a source pointer to a destination pointer, increments the destination pointer and a counter, and loops if a certain condition is met, while also calling a library function and updating a pointer in a structure.
+- `append_clipboard_buffer_node_3`: Traverses a linked list of buffer nodes to find a suitable insertion point, then copies bytes from a source pointer into the buffer or appends a new node.
+- `copy_clipboard_buffer_to_linked_list`: Iterates through a linked list of buffers to copy bytes from a source pointer into a destination buffer, or otherwise updates a global pointer and checks buffer boundaries or empty list conditions.
+- `append_clipboard_buffer_node_2`: Traverses a linked list of buffers to find a node where a size-related field satisfies a condition, then copies bytes from a source pointer into a destination buffer or otherwise updates a global pointer.
+- `append_clipboard_buffer_node`: Traverses a linked list of structures to find a node where a size-related field satisfies a condition, then copies bytes from a source pointer into the buffer or the next available node, potentially calling another routine to allocate or locate a new node if the end of the list is reached or a certain size limit is hit.
+- `traverse_and_fill_clipboard_buffer`: Traverses a linked list of structures to find a node where a size-related field (at offset 14) satisfies a condition, then copies bytes from a source pointer into a buffer at offset 18 of the target structure, potentially spanning multiple nodes, and finally updates a pointer in a structure at offset 114.
+- `copy_clipboard_buffer_to_structure_2`: Loads a pointer into a register, loads a longword from an offset of that pointer, copies a register, and then checks a longword at an offset of that pointer before branching or continuing.
+- `copy_clipboard_buffer_to_structure`: Iteratively copies bytes from a source pointer to a destination buffer located at an offset in a structure, while updating a remaining byte counter and a total byte counter in a global variable, and calls another routine to traverse a linked list or pointer chain.
+- `check_buffer_limit`: Sets d0 to 512, subtracts d4 from d0, compares d0 with a value at an offset of the stack, and if certain conditions are met, moves d4 to d2 and branches.
+- `copy_buffer_with_loop`: Copies a byte from a source pointer to a destination pointer, increments the destination pointer and a counter, and loops if a certain condition is met, while also traversing a linked list and updating a pointer in a structure.
+- `move_register_to_register`: Moves a word from d4 to d2 and branches to another location.
+- `copy_buffer_contents`: Copies bytes from a source pointer to a destination pointer, potentially looping or calling a library function, and updates a counter or a pointer.
+- `check_buffer_bits_and_call`: Saves a2 to the stack, loads a pointer from a7 offset 8, calls a library function, checks bit 7 of a byte at offset 30 of that pointer, and if bit 0 is not set, saves a2 to the stack and calls another library function before branching back.
+- `modify_byte_bits`: Clears the least significant bit and sets the most significant bit of a byte at a specific offset in a buffer, then restores a register and returns.
+- `modify_byte_bits_2`: Checks if bit 7 of a byte at offset 30 of a pointer is zero and calls another routine, then if a pointer is not equal to another pointer, clears bit 0 of a byte at offset 30 of that pointer, calls another routine, and clears bit 4 of a byte at offset 30 of that pointer.
+- `compare_values_and_branch`: Loads a pointer into a0, loads a pointer from an offset of that pointer into a1, loads a pointer from an offset of a0 into a0, checks if a pointer or a longword is null, and if a longword at an offset of a0 is not greater than a longand at an offset of a1, branches to a fixed destination, otherwise branches to another location.
+- `clear_d0_and_branch_2`: Clears a register and branches to another location.
+- `branch_to_target_address`: Performs a short branch to a fixed destination address.
+- `tiny_moveq_ext_rts`: Small routine of 3 instructions that loads 1 into d0, then sign-extends d0, then returns.
+- `copy_structure_fields`: Copies a longword, a word, and a longword from one structure or object to another and then calls another routine.
+- `modify_clipboard_status_bit`: Sets bit 5 of a byte at offset 30 of a structure pointed to by a stack-relative pointer, then checks a byte at offset 66 of a different structure to either clear bit 7 of that same status byte or branch to another routine; otherwise it returns.
+- `update_clipboard_buffer_state_6`: Updates the clipboard buffer pointer, length, and status flag based on the contents of a source structure, and checks or modifies buffer bounds.
+- `jump_to_clipboard_branch`: Performs a short branch to a fixed address, effectively acting as a jump or a redirection to another routine.
+- `update_clipboard_buffer_state_5`: Updates the clipboard buffer pointer, length, and status flag based on the contents of a source structure, and checks or modifies buffer boundaries and status flags in a clipboard structure.
+- `update_clipboard_status_flag`: Pushes a pointer from a2 onto the stack, calls another routine, adjusts the stack pointer, and writes a one to a certain offset of the structure pointed to by a2, then branches to another routine.
+- `update_clipboard_buffer_state_4`: Checks a status field in a structure to determine if the clipboard is in a certain mode, then updates buffer length, pointer, and status flags.
+- `update_clipboard_buffer_state_2`: Updates the clipboard buffer length, pointer, and status flags based on the current clipboard mode, or resets the buffer length and status if certain conditions or mode changes occur, then calls another routine and returns.
+- `update_clipboard_buffer_state_3`: Updates the clipboard buffer length, pointer, and status flags based on the current mode, or adjusts the buffer or pointer if certain conditions or certain mode-specific flags are met, and calls copy_structure_fields or another routine.
+- `update_clipboard_buffer_state`: Checks a status field in a structure to determine if the clipboard is in a certain mode, then updates buffer length, pointer, and status flags or resets the buffer state.
+- `check_buffer_overflow_limit`: Adds a value from a structure offset 44 to a value from a structure offset 36, then compares the result against a value in a structure offset 118; if the result is not less than that value, it overwrites a structure offset 32 with a value from a structure offset 36, otherwise it returns.
+- `update_buffer_size`: Calculates a new size by subtracting a value from a pointer-referenced value, stores this new size into a structure, and then adds this new size back to the original value in the structure before branching.
+- `reset_clipboard_buffer_list`: Clears a long-word at offset 32 of a structure, initializes a buffer-size-related long-word to a full mask, decrements a counter in a global variable, pushes two pointers onto the stack, calls another routine, and then conditionally updates a word in a global variable before returning.
+- `update_clipboard_buffer_status`: Checks a status field in a structure and, if certain conditions or node types are met, recursively traverses a linked list of buffer nodes to update a length counter, update a global pointer, or reset a status field to zero.
+- `copy_pointer_to_global`: Copies a pointer from an offset of 44 in a6 to a global variable, pushes two registers onto the stack, calls another routine, cleans the stack, and loops back to a previous instruction.
+- `update_status_field`: Compares a word at offset 28 in a4 to 4, and if it is not equal, writes 4 to an offset of 64 in a2 before branching to a later instruction.
+- `reset_clipboard_buffer_state_2`: Checks if a status field in a structure equals 4, then either increments a length counter by 8 or resets it to 0, clears a pointer, and calls another routine.
+- `update_structure_state_and_pointer`: Updates a structure's state or pointer based on conditional checks, clears certain memory offsets, and uses a loop to modify a byte or a short value in a structure or a global variable, then calls another routine or returns.
+- `load_pointer_and_branch`: Pushes a longword from a pointer in a2 onto the stack, loads a pointer from an offset of the pushed value into a1, loads a pointer from an offset of a1 into a2, loads a longword from a2 into d1, and branches to another routine.
+- `compare_and_branch_pointer`: Loads a longword from a2 offset 48 into d0, compares it to a longword at a0 offset 48, and if d0 is not greater than that value, moves d1 to a2 and branches back to an earlier instruction.
+- `call_library_with_arguments_2`: Clears d1, pushes a longword from an offset of a2 onto the stack, pushes a longword from a0 onto the stack, pushes a longword from an offset of a1 onto the stack, calls a library function, cleans up the stack, and pops a longword from the stack into a2 before returning.
+- `set_byte_value`: Writes a constant byte value to an offset within a structure and calls another routine.
+- `set_structure_member_2`: Loads a longword from an offset of a7 into d0, pushes d0 onto the stack, calls another routine, and cleans up the stack.
+- `update_structure_byte_from_stack`: Loads a pointer from a 4-byte offset on the stack, pushes it onto the stack, and calls a routine to write a constant byte value to an offset within the structure pointed to by that value.
+- `set_structure_member_from_stack`: Loads a pointer from a stack offset, pushes it onto the stack, and calls a routine to write a constant byte value to an offset within that structure.
+- `set_structure_member_byte`: Loads a pointer from the stack, pushes it onto the stack, and calls a routine that writes a constant byte value to an offset within the structure pointed to by that pointer, then returns.
+- `apply_sequential_structure_updates`: Loads a pointer from an offset of 8 on the stack and calls three different routines to write a constant byte to a specific offset within the structure pointed to by that pointer.
+- `update_list_head_pointer`: Loads a pointer from a structure, and if a certain pointer is null, copies a pointer from a structure offset 56 to a structure offset 48 and sets bit 4 of a byte at offset 30 of that pointer.
+- `traverse_list_offset`: Pushes a pointer to the stack, calls another routine with an incremented pointer, pushes another pointer, calls another routine, and restores registers.
+- `increment_and_traverse_list`: Loads a pointer from a structure, and if a certain pointer is null, increments a longword at an offset of 56 in a structure and stores it in a structure offset 48.
+- `traverse_list_offset_large`: Pushes a pointer to the stack, calls another routine with a significantly larger incremented pointer, pushes another pointer, calls another or another routine, and restores registers.
+- `copy_structure_field`: Copies a longword from an offset relative to a pointer to another offset in a structure, then calls a library function.
+- `copy_structure_field_offset`: Copies a longword from a different offset relative to a pointer to a field in a structure, then calls a library function.
+- `insert_clipboard_node`: Traverses a linked list of clipboard buffer nodes and, if a new node is successfully allocated, initializes its pointer, size, and flags, then updates the list or certain structure members.
+- `compare_and_update_pointer`: Compares a longword at a3 offset 14 with d2, and if d2 is not less than or equal to that value, moves d0 to a3 and branches back to an earlier instruction.
+- `manage_clipboard_buffer_nodes`: Allocates or deallocates nodes in a linked list, updates a pointer in a structure, and checks if a buffer range or certain data limits are exceeded or valid.
+- `validate_clipboard_buffer_range`: Checks if a buffer or range or data is valid by traversing a linked list, updates a flag and a pointer in a structure, and then iterates through a list of pointers to clear or modify certain flags or values.
+- `update_buffer_loop`: Pushes a3 onto the stack, calls another routine, moves d0 into a0, moves a0 into d3, cleans up the stack, and loops if d3 is not zero, otherwise it branches to another routine.
+- `reset_clipboard_buffer_state`: Resets a 16-bit value at offset 122 of a structure to zero, decrements a global 32-bit counter, and then traverses a linked list of structures to clear a 16-bit value at offset 122 and a 32-bit value at offset 118, while calling a library function with a bitmask derived from a byte at offset 9 of each list element.
+- `traverse_list_and_call_library`: Traverses a list while calling library functions, updates a structure member, and calls a library function with a bit-shifted bitmask or checks a pointer or a structure member.
+- `iterates_pointer_and_calls_library`: Iteratively calls a library function using a pointer-based argument and a bit-shifted bitmask, then recursively calls another routine, continuing until a null pointer is encountered, and finally returns a byte from an offset in a structure.
+- `increment_and_recurse_pointer`: Increments a value at a memory offset, increments a short at another offset, and recursively calls several library functions or other routines based on a conditional check.
+- `update_clipboard_structure`: Decrements a 16-bit value in a structure, and if it reaches zero, it checks certain flags and a counter, then potentially calls another routine to traverse a linked list, clearing a 16-bit value if a certain condition or end-of-list is met, and finally clears a 32-bit value at an offset in a structure.
+- `process_linked_list_and_decrement_counter`: Iterates through a linked list, potentially clearing a 16-bit value in a structure and calling another routine, then decrements a global counter and calls another routine if the counter reaches zero.
+- `store_and_branch_with_stack_cleanup`: Saves d2 to the stack, pushes a pointer, pushes a pointer from a3 offset 68, calls a routine, compares d0 with d2, cleans up the stack, clears a word at a3 offset 122, and updates a pointer before branching back.
+- `process_linked_list_nodes_2`: Iterates through a linked list, potentially clearing a 16-bit value in a structure and calling another routine, and updates a global counter or calls a library function.
+- `clear_buffer_and_decrement`: Clears two longwords in a structure and decrements a global counter, then calls a library function if a certain bit is set and a certain value is zero.
+- `set_bits_and_call_library`: Saves a2 to the stack, loads a constant into a2, checks a word at a2 offset 68, and if not zero, calls a library function, pushes a pointer, calls another routine, loads a longword from a global variable into d0, cleans up the stack, and branches back.
+- `set_byte_bit`: Sets the third bit of a byte at an offset from a register and returns zero.
+- `modify_structure_and_branch`: Pushes a2 onto the stack, loads a pointer from an offset of a2 into a2, calls another routine, writes a byte to an offset of a2, clears a bit in a byte at an offset of a2, compares a word at an offset of a2 to a constant, and if the comparison does not carry, pushes a2 onto the stack, calls another routine, and branches to another routine.
+- `call_table_index`: Calculates an offset from a value in a structure and calls a routine pointer located in a global table, then calls a library function.
+- `check_bits_and_set_byte`: Checks certain bits in a byte and, if they are not set, writes a constant byte to a structure and calls another routine.
+- `call_library_vector_132_9`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
+- `call_library_vector_138_9`: Library stub: loads a library base from a global variable and calls the library function at offset minus 138 of that base, returning its result to the caller.
+- `call_library_vector_198_13`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_210_11`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_216_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 216 of that base, returning its result to the caller.
+- `call_library_vector_234_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 234 of that base, returning its result to the caller.
+- `call_library_vector_246_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 246 of that base, returning its result to the caller.
+- `call_library_vector_252_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 252 of that base, returning its result to the caller.
+- `call_library_vector_276_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 276 of that base, returning its result to the caller.
+- `call_library_vector_294_9`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_library_vector_318_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 318 of that base, returning its result to the caller.
+- `call_library_vector_324_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 324 of that base, returning its result to the caller.
+- `call_library_vector_330_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 330 of that base, returning its result to the caller.
+- `call_library_vector_336_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 336 of that base, returning its result to the caller.
+- `call_library_vector_366_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 366 of that base, returning its result to the caller.
+- `call_library_vector_372_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
+- `call_library_vector_378`: Library stub: loads a library base from a global variable and calls the library function at offset minus 378 of that base, returning its result to the caller.
+- `call_library_vector_414_10`: Library stub: loads a library base from a global variable and calls the library function at offset minus 414 of that base, returning its result to the caller.
+- `call_library_vector_432`: Library stub: loads a library base from a global variable and calls the library function at offset minus 432 of that base, returning its result to the caller.
+- `call_library_vector_552_10`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
+- `update_pointer_chain_node_8`: Stores the address of a pointer argument into the memory location pointed to by that argument, increments that stored value by four, clears the following word, and stores the original pointer value into the word after that, then returns.
+- `call_library_vector_30_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `call_library_vector_36`: Library stub: loads a library base from a global variable and calls the library function at offset minus 36 of that base, returning its result to the caller.
+- `call_library_vector_42_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
+- `call_library_vector_48_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 48 of that base, returning its result to the caller.
+- `call_library_vector_66_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
+- `call_library_vector_72_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 72 of that base, returning its result to the caller.
+- `call_library_vector_84_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 84 of that base, returning its result to the caller.
+- `call_library_vector_90_7`: Library stub: loads a library base from a global variable and calls the library function at offset minus 90 of that base, returning its result to the caller.
+- `call_library_vector_120_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 120 of that base, returning its result to the caller.
+- `call_library_vector_174`: Library stub: loads a library base from a global variable and calls the library function at offset minus 174 of that base, returning its result to the caller.
+- `invoke_table_entry_8`: Saves registers a2-a4 and a6, loads pointers from the stack into a3, a0, and a1, loads a pointer from a global variable into a6, calls a function pointer retrieved from an offset within a global variable, restores registers, and returns.
+- `store_byte_and_increment_pointer_5`: Stores a byte from register d0 into the memory location pointed to by a3, then increments the pointer a3 by one and returns.
+
+### printer.device
+
+- `set_d0_to_negative_one_4`: Sets a register to a value representing negative one and returns.
+- `execute_indexed_pointer_logic`: Performs several memory writes, checks a condition involving a short, and calls an indexed function pointer if a certain byte or condition is met, otherwise calls other library functions and modifies a byte at a certain offset.
+- `execute_indexed_pointer`: Executes a function call using a pointer retrieved from a table and an offset calculated from a register, then restores registers and returns.
+- `update_linked_list_node_and_modify_flags`: Calls a library function, then if certain bits in a byte are not set, it may move a pointer in a linked list or call another routine; otherwise, it writes a constant byte to a structure and clears certain bits in a global byte before calling another routine.
+- `update_linked_list_node_5`: If bit 4 is set in a byte at offset 30 of a structure in a6, it moves a pointer from a structure to a new location and updates the next pointer in that structure, then calls another routine and calls a library function.
+- `manage_linked_list`: Sets bit 7 of a byte at offset 30 of a structure in a6, and if bit 7 was previously clear, performs a linked list insertion using a pointer from the structure and calls two functions through pointers retrieved from a table.
+- `execute_library_calls_sequence`: Calls a library function, and if the result is zero, calls another library function; otherwise, it stores a value in a global variable, writes a pointer to a structure, and calls another library function.
+- `call_library_vector_432_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 432 of that base, returning its result to the caller.
+- `execute_library_calls_6`: Performs a sequence of library calls using a pointer from a global variable, and if certain conditions are met, updates a global variable, copies a pointer, and runs a loop that fills a memory range with a constant value.
+- `execute_multiple_library_calls_2`: Calls a library function, then calls another routine, then calls the first library function again with three arguments, then calls another routine, then calls the first library function again with three arguments, then calls another routine, then calls the first library function again with three arguments, and finally calls a library function with a single argument.
+- `execute_handler_callback`: Pushes a1 onto the stack, calls another routine, and restores a1 from the stack before returning.
+- `execute_bit_modifications`: Calls three different routines that modify bits or check pointers, then returns.
+- `free_printer_io_resources`: Tests a word at offset 32 of the device structure in a6; if nonzero it branches away.
+- `frag_bset_moveq_rts`: Short code fragment that sets bit 7 of the memory at an offset from a6, then loads 0 into d0, then returns.
+- `open_printer_device_and_configure_port`: Increments an open-count word at offset 32 of the device structure, calls three Exec library routines to open the parallel port, retrieve its handle into a global variable, and store a pointer to offset 52 of the device in the request; then calls a settings-and-buffer routine and branches on a mode byte at offset 2489 of the device to select different configuration paths.
+- `frag_lea_bra_2`: Short code fragment that loads the address of a location in the code into a0, then jumps to another point in the code.
+- `open_parallel_port_and_copy_data`: Calls an open-disk-style routine (offset -444) with a name string from a table and a pointer at offset 108 of the device structure in a6.
+- `frag_lea_move_movea_jsr_bra`: Short code fragment that loads the address of the memory at an offset from a6 into a1, then copies a6 to the stack, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a6, then jumps to another point in the code.
+- `frag_move_movea_jsr_moveq_subq_bra`: Short code fragment that copies a6 to the stack, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a6, then loads 255 into d0, then copies d0 to the memory at an offset from a3, then subtracts 1 from the memory at an offset from a6, then jumps to another point in the code.
+- `set_parallel_status_2`: Loads a constant into d0 and calls another routine before returning.
+- `set_bit_in_byte`: Sets bit 0 of a byte at offset 61 of a structure in a6 and returns.
+- `clear_bit_in_byte`: Clears bit 0 of a byte at offset 61 of a structure in a6 and returns.
+- `check_pointer_and_branch`: Loads a pointer from a structure in a6 into a1, checks if that pointer is null, and if not, calls another routine and branches back to the start.
+- `empty_stub_9`: Empty routine: returns to the caller immediately without doing anything.
+- `jump_to_target`: Performs a long jump to a fixed address.
+- `initialize_printer_state_and_update_flags`: Initializes a structure with certain pointer or integer values, clears a range of memory, and then enters a loop that checks a bitset and updates flags in a list of pointers while calling another routine if a bit is set or if a pointer in a linked list is non-null.
+- `compare_and_branch_on_status`: Loads an address from a6 plus 94 into a1, compares a1 to d0, and if not equal, branches to another routine; otherwise, it clears bit 1 of a byte at a6 plus 248 and branches to that routine.
+- `process_bitset_and_update_flags`: A loop that checks a bit in d2, and if set, iterates through a list of pointers, setting bit 5 of a byte at offset 30 of each pointer and calling a routine via a table, then calls a library function to update d2, and if a bit in d2 is set, loops through a list of values, calling a library function and clearing bit 0 or bit 1 of a byte at a6 plus 246 if the returned value matches certain addresses.
+- `update_status_from_global`: Loads a value from a global variable and calls another routine.
+- `update_status_and_branch_3`: Loads a value from a global variable, checks if it is non-zero, and if so, sets bit 1 of a byte at offset 982 of a certain address, then either increments a pointer or sets bit 2 of a byte at offset 982 and increments a pointer, before writing a 32-bit value to a new address and calling another routine twice.
+- `adjust_stack_and_branch`: Increments the stack pointer by 8 and then branches to another routine.
+- `set_flag_and_branch`: Sets bit 1 of a byte at a6 plus 246 and loads an address from a6 plus 94 into a1, then branches to another routine.
+- `check_pointer_and_bit`: Loads a pointer from a global variable into a0, then checks a byte at an offset of that pointer and, if bit 0 is not zero, checks a byte at an offset of a6 and, if bit 0 is not zero, otherwise it returns.
+- `execute_conditional_library_logic`: A loop that calls a routine, then calls three library functions while checking a pointer, then checks if a returned value matches certain addresses to clear bit 0 or bit 1 of a byte at a6 plus 246 and calls another routine, and finally checks a byte in a global structure to return a value or checks a bitmask in a byte at a6 plus 246.
+- `test_register_and_branch`: Loads an address into a register, compares it with another register, and if not equal, clears a bit in a hardware register and calls another routine, otherwise it branches to a different instruction.
+- `compare_and_branch_pointer_2`: Loads an address into a register, compares it with a register, and if not equal, calls another routine; otherwise, it checks a register and returns or calls another routine.
+- `branch_on_pointer_value`: Calls another routine and then branches back to the start of this routine.
+- `initialize_structure_fields`: Loads a pointer into a1 from an offset of a6, writes a 16-bit value to offset 28 of that pointer, copies a 32-bit value from a global pointer to offset 32 of the pointer in a1, and clears a 32-bit value at offset 36 of the pointer in a1.
+- `clear_status_byte`: Sets a byte at offset 30 of a structure in a1 to zero and calls a routine through a pointer found in a structure.
+- `check_byte_at_offset`: Loads an address from a6 plus 176 into a1, compares a byte at offset 8 of that address to 7, and if not equal, branches to another routine; otherwise, it returns.
+- `execute_indirect_calls`: Executes two routines through pointers located within a structure.
+- `check_status_and_restore_stack`: Saves a6 to the stack, loads a pointer from a global variable, checks a byte at offset 31 of that pointer, and if not zero, sets a6 to zero, checks bit 0 and 1 of a byte at offset 982 of a6, and if those bits are not zero, sets d0 to zero and restores a6 from the stack before returning.
+- `process_pointer_and_structure`: Performs a loop that calls a routine, then calls three library functions while checking a pointer, then checks if a returned value matches certain or otherwise it returns.
+- `branch_on_pointer_comparison`: Loads an address from a6 plus 94 into a1, compares a1 to d0, and if not equal, clears bit 1 of a byte at a6 plus 246, calls a routine, and branches to another routine.
+- `branch_on_pointer_equality`: Loads an address into a register, compares it with another, and if not equal, calls a routine, then checks a register and branches or calls another routine.
+- `branch_to_middle_routine`: Calls another routine and then performs a long jump to a fixed address.
+- `branch_on_byte_comparison`: Saves d2, d3, a2, and a3 to the stack, compares a byte at offset 2489 of a6 to a constant, and if not equal, pushes a pointer onto the stack and branches to another routine.
+- `clear_bits_on_result`: Writes a value to a global variable, calls a library function, and if the return value is zero, clears bit 0 or bit 1 of a byte at an offset of a6 and calls another routine if the bit was set, otherwise it returns.
+- `clear_bits_on_library_result`: Calls a library function, and if it returns zero, clears bit 0 of a byte at a6 plus 246 and calls another routine if bit 0 was set, then clears bit 1 of a byte at a6 plus 246 and calls another routine if bit 1 was set, before returning 1; otherwise, it returns 0.
+- `return_constant_3`: Returns the constant an address in d0 to the caller without any other effect.
+- `call_nested_routines`: Pushes the contents of a1 onto the stack twice, calls another routine, cleans the stack, restores a1 from the stack, calls another routine, and returns.
+- `reset_structure_field`: Sets a byte at offset 8 of a structure in a1 to 5, saves registers to the stack, calls another routine, restores registers, and then calls another routine that checks a global variable and potentially sets a bit in a byte at offset 982 of an address, then calls another routine that saves a6 to the stack and potentially clears it, and finally returns.
+- `push_and_call_routines`: Pushes a pointer from a1 onto the stack twice, calls another routine, cleans the stack, restores a1 from the stack, calls another routine, and returns.
+- `push_a1_and_call_routine`: Pushes the contents of a1 onto the stack twice, calls another routine, restores a1 from the stack, and calls another routine before returning.
+- `dispatch_pending_entry`: Checks a condition via a routine call, and if met, populates a structure with two parameters, clears a byte at offset 302, and executes several routines through a global base.
+- `copy_and_initialize_memory_2`: Copies a block of data from a source pointer to a destination pointer, calls a library function, and then writes a byte or word to a pointer in a structure depending on a global variable check.
+- `copy_14_longs_to_stack_and_convert`: Copies 14 longs plus a word from the printer structure at offset 108 into a stack buffer, calls the conversion routine, writes one result byte and a zero to the output pointer, stores 1 in the request and returns.
+- `parse_printer_escape_sequences_3_2`: Calculates the length of a buffer, copies bytes from a source pointer to a global buffer, and scans for a specific escape character, calling another routine to handle any detected escape sequences or any remaining data.
+- `update_printer_buffer_pointer`: Loads a pointer from a memory location, updates a global pointer with the value stored at that pointer, clears a 16-bit value in a global variable, and branches to another routine.
+- `parse_printer_escape_sequences_2_2_2`: Iterates through a buffer to parse escape sequences, updating a global pointer and potentially calling a handler or a secondary routine to p.
+- `initialize_registers_to_zero`: Sets registers d0, d1, d4, and d5 to zero and then branches to another routine.
+- `jumps_to_target_routine`: Performs a short branch to a location within another routine.
+- `parse_printer_escape_sequences_3`: Iterates through a buffer to find a specific character, calling another routine to check for a match, and copies bytes from a source pointer to a destination buffer while updating a global counter and a pointer, otherwise it returns.
+- `copy_and_update_counters`: Copies a byte from a global variable to a destination, increments a counter in a global variable, and increments a counter at a certain offset in a3, then writes a 32-bit value to an offset in a3 based on a condition.
+- `clear_memory_offset`: Writes zero to a memory location offset from a pointer in a3.
+- `search_and_update_string_buffer_2`: Iterates through a table to find a matching byte, and if found, performs a series of conditional checks and updates a global variable or a string buffer with a new value or a constant.
+- `clear_string_buffer_and_branch`: Clears a 32-bit word in a global variable and performs a relative branch to another routine.
+- `map_input_to_char`: Iterates through a loop checking a register against a table, and if a match is found, writes a specific character or a modified value to a destination pointer, then calls another routine.
+- `set_byte_on_condition_2`: Compares a register to a constant and checks if another register equals a constant, otherwise it writes a byte containing all bits set to a location pointed to by a register.
+- `set_byte_on_condition`: Compares d6 to a constant, tests a byte in a2, and if it is zero, writes a byte to the location pointed to by a3, otherwise it branches to another routine.
+- `check_and_set_byte`: Tests if a 32-bit value at a specific address is zero, and if d6 equals a constant, writes a byte to a memory location pointed to by a3, then branches to another routine.
+- `compare_and_set_byte`: Compares a register to a constant and, if it matches, checks if another register equals a constant, and if so, writes a byte to a memory location pointed to by a register.
+- `write_byte_conditionally`: Compares a register to a constant, and if it matches, sets a register to a constant, then checks if a register equals a constant, and if so, loads a byte from a pointer in a2 into d0, stores it in a global variable, writes a constant to an address, and jumps to a fixed address.
+- `write_byte_on_condition`: Compares d6 to a constant, and if d6 is less than 6, or if d6 is equal to 10, it skips a write; otherwise, it loads a pointer to a table, and writes a byte from that table at an offset of d6 into a byte at an offset of a3, then branches back to the start of this routine.
+- `update_buffer_on_match`: Checks if a register is non-zero, and if not, checks if a byte at an offset of a2 is equal to a constant, and if it is greater or equal, writes a constant to a byte at an offset of a3 and branches to another instruction.
+- `process_string_and_update_buffer`: Performs a complex search through a table, updates a string buffer by shifting bytes, and modifies a character or a global variable based on certain conditions.
+- `search_and_update_string_buffer`: Searches a table for a matching byte, and if found, shifts the contents of a string buffer left by one byte, updates a global counter, and writes a character or a modified value to a buffer or a pointer.
+- `parse_printer_escape_sequences_2_2`: Iterates through a buffer to parse escape sequences, updating a global pointer and potentially calling a handler or a secondary routine to process specific control characters or character-set-related escape codes.
+- `process_printer_escape_sequences_2`: Checks a byte from a buffer for an escape character and, if found, recursively calls itself to parse or execute specific escape sequences, such as those for character substitution or printer control, and updates a global buffer or counter accordingly.
+- `parse_printer_escape_sequences`: Parses a stream of characters for escape codes (starting with certain control characters) to handle printer commands, such as character subs.
+- `process_printer_escape_sequences`: Parses a stream of characters for escape codes (starting with certain control characters) to handle printer commands, such as character substitution, or buffer management, and writes certain characters or control codes to a destination buffer.
+- `parse_string_and_output_characters`: Iterates through a string or character buffer, checking for specific control characters or matching characters against a predefined table, and writes or processes characters to an output buffer.
+- `check_string_character`: Compares a byte at a pointer to a constant and branches to another instruction if not equal, otherwise it branches to another instruction.
+- `parse_string_and_update_buffer_2`: Iterates through a source string, copying characters to a destination buffer and checking for certain control characters or length limits, while calling another routine to handle specific escape sequences or newline-related logic.
+- `process_printer_command`: Compares a byte at a pointer to a constant and branches if not equal, then tests a byte at a global address and, if non-zero, branches elsewhere, otherwise it writes a byte to a structure and branches to another instruction.
+- `process_printer_command_stream`: Iterates through a buffer of commands, writing certain control or data bytes to a destination buffer and calling a routine to output or handle characters.
+- `write_two_bytes_to_buffer`: Loads a pointer from a buffer, increments it, writes a byte (value 10) to an offset in a1, then repeats this process with a different byte (value 13) and branches to another routine.
+- `write_two_bytes_to_buffer_2`: Loads a pointer from a buffer, increments it, writes a byte (value 10) to an offset in a1, and then branches to another routine.
+- `check_and_call_string_handler`: Compares a byte at the pointer in a3 to a constant, and if not equal, otherwise it returns; if equal, it pushes two 32-bit values onto the stack and calls another routine before cleaning up the stack and branching to another routine.
+- `parse_string_and_print`: Parses a string or file path, handling backslashes and drive-letter-style syntax, and writes the resulting characters into a destination buffer while calling another routine to output characters or handle a custom output function.
+- `parse_file_path_string`: Parses a string to extract a drive or directory-style path, handling backslashes and numeric-based directory or drive identifiers, and writes the resulting characters or parsed numbers into a destination buffer while incrementing a counter in a global variable.
+- `update_pointer_and_branch_3`: Increments a register and a global pointer, then checks if a byte at a pointer is non-zero; if so, it loads a value from a pointer, checks if it is less than a constant, and if so, updates a global pointer and branches.
+- `calculate_and_branch_address`: Clears a register, loads a byte from a pointer in a3, calculates a new address using a constant and a shift, loads that address into a register, loads a pointer from a certain offset, and jumps to a fixed address.
+- `scan_for_digit_range`: Checks if a byte at an offset of a1 is a certain character, and if not, increments a1 and checks if it falls within a certain range of ASCII digits, otherwise it branches back.
+- `parse_string_and_buffer_to_output`: Parses a sequence of up to three ASCII digits into an integer, writes it to a buffer, and then enters a loop that copies bytes from a source buffer to a destination buffer while checking for specific control characters and calling another routine to handle certain escape sequences or or update a global index.
+- `copy_and_loop_buffer_data`: Loads a longword from a pointer in a2 into d0, increments the pointer in a2, then copies a byte from a1 (incrementing a1) to a destination pointed to by a5, and loops back to the start if the byte in a1 is not zero.
+- `parse_printer_escape_sequences_2`: Parses a stream of bytes, handling escape characters (27) to execute or parse specific escape sequences, and updates a global pointer or buffer.
+- `adjust_global_values`: Modifies a global variable by subtracting a calculated difference and sets another global variable to zero.
+- `copy_buffer_with_limit_check`: Sets a global variable to zero, calls another routine, and if a non-zero value is returned, checks if a certain limit is exceeded; if not, it copies bytes from a source pointer to a destination pointer while incrementing a global counter, otherwise it updates a global variable and potentially sets a global pointer.
+- `update_global_pointer`: Loads a pointer from a global variable, adds a value to it, and if the result is less than a constant, checks a byte at an offset of a7 and, if not zero, calls a routine, otherwise it branches to another instruction.
+- `update_pointer_and_set_register`: Decrements a pointer from a global variable, stores the new pointer back into a global variable, and sets a register to one.
+- `clear_register_and_branch`: Sets a register to zero and branches to another instruction.
+- `copy_bytes_from_table_to_buffer`: Copies bytes from the table at address 766 indexed by d0 into the buffer pointed to by the pointer at address 1056, incrementing that pointer, until d0 reaches d1, then returns zero in d0 and d1.
+- `clear_memory_and_branch`: Saves registers to the stack, loads several values from the stack, clears a byte at a pointer, and then branches.
+- `check_byte_and_clear_flag`: Compares a byte in d1 to a constant, and if not equal, increments a4 and clears a byte at the address in a4 plus a3, then branches to another routine.
+- `check_byte_and_set_flag`: Compares a byte in d1 to a constant and, if not equal, loads a pointer from the stack into a1 and branches to another routine; otherwise, it writes a 32-bit value of 1 to the location pointed to by a1 and branches to another routine.
+- `load_pointer_on_match`: Compares a byte in a register to a constant and, if not equal, loads a pointer from the stack into a register and branches back to a previous instruction.
+- `validate_input_characters`: Updates a byte at an offset of a pointer, then enters a loop that calls another routine to check a byte; if the byte is a certain character, it increments a pointer and clears a byte at an offset, or if the byte is a space or quote, it stores a value on the stack and continues the loop, otherwise it stores a pointer in a global variable and returns.
+- `increment_pointer_and_access_table`: Increments the value at a pointer passed in a1, then uses the original value to index into a table at a global address and returns the byte found there, calling another routine if a certain condition or a global byte-sized value is met.
+- `tiny_moveq_move_rts`: Small routine of 3 instructions that loads 0 into d0, then copies d1 to d0, then returns.
+- `set_global_counter`: Loads a pointer from a global variable, decrements that value, and stores the result into a global variable before branching to a previous instruction.
+- `scan_back_for_escape_byte_in_table`: Decrements the long at (a1) until it drops below one or the table byte indexed by it masked with 127 equals 27, then sets a flag word and returns the count.
+- `reset_printer_state_and_send_escape`: Clears printer status bytes and counters, optionally calls two subroutines to check and copy printer parameters, then stores three escape-sequence bytes and sets the state flag.
+- `copy_data_to_globals`: Copies six 16-bit values from a structure into a set of global variables.
+- `verify_global_data`: Compares a set of global variables against values in a structure and returns zero if all match, otherwise it returns a full 32-bit mask of all ones.
+- `return_constant_4`: Returns the constant an address in d0 to the caller without any other effect.
+- `search_and_process_buffer_string`: Checks a length or pointer value in a structure, and if it matches a specific constant, updates a global byte; otherwise, it recursively calls itself or other routines to scan a buffer for a specific character, potentially calling further routines or updating a global byte if a match or certain conditions are met.
+- `push_and_call_subroutine`: Pushes two values onto the stack, calls another routine, and then checks if a register value is less than or equal to a certain value, otherwise it branches to another location.
+- `process_buffer_entries`: Checks a global variable and calls another routine, then checks a byte at an offset from a pointer and either calls another routine or enters a loop that compares bytes and calls another routine, and finally calls another routine if a certain condition is met.
+- `load_address_to_register_2`: Loads an address relative to a pointer in a_6 into a2 and copies it to d1, then branches to another routine.
+- `dispatch_pending_buffer_entry`: Decrements a counter and increments a pointer in a loop, potentially calling a routine with a pointer and an offset, and checks if a certain value matches a byte or if a routine returns zero.
+- `copy_buffer_with_logic`: Calls a routine using a pointer from a global variable, then checks a register, and if certain conditions are met, enters a loop that copies bytes from a source to a destination while checking for specific byte values and updating a counter.
+- `load_and_branch_to_offset`: Loads a pointer from a global variable, sets d0 to zero, loads a word from a stack offset into d0, shifts d0 left by 2, sets a1 to that new address, loads a 32-bit value from an offset of a0 into d1, and branches back to the start of this routine.
+- `compare_and_branch_on_byte`: Compares a byte in d0 to 255 and, if not equal, branches to another routine; otherwise, it sets d0 to 255 and branches to a third routine.
+- `copy_byte_to_buffer`: A loop that copies a byte from a source to a destination, increments a pointer, and checks if the byte is a null terminator or a specific value, otherwise it returns.
+- `initialize_and_execute_handler`: Clears a local buffer, copies several fields from a structure into local registers, and calls another routine with a pointer to a value.
+- `update_structure_status_and_bounds`: Updates a status byte in a structure by checking bits in a global buffer, then calculates a new range or size and stores it in a structure offset, potentially calling another routine to retrieve a pointer or a value.
+- `test_buffer_bit_and_set_pointer`: Checks if bit 9 of a word at offset 222 in the structure is set; if so, it loads a constant value of 16 into a register, otherwise it returns or branches to a different routine.
+- `configure_buffer_flags_and_dimensions`: Sets several flags in a structure based on certain bitmask checks and hardware-related values, then calculates and stores a new buffer width and height or certain pointer-based dimensions into a structure, and calls update_buffer_dimensions_2.
+- `update_buffer_dimensions_2`: Calculates a new buffer width and height by checking or scaling certain dimensions, then updates a structure's boundary or area-based buffer sizes.
+- `update_buffer_dimensions`: Calculates new width and height or area-based buffer sizes by checking or scaling certain dimensions, then updates a structure's boundary and length fields.
+- `recalculate_buffer_bounds`: Calculates a new buffer size or boundary using a 32-bit multiplication or bit-shifting, updates a length or boundary field in a structure, and checks if the new size exceeds certain limits or if a certain bit is set in a control byte, otherwise it returns.
+- `update_buffer_bounds_and_size_3`: Calculates a new buffer size or boundary using a 32-bit multiplication or bit-shifting, updates a length or boundary field in a structure, and writes certain values to a structure relative to a6, then returns.
+- `test_and_multiply_buffer`: Tests bit 6 of a byte at a negative offset from a6; if set, it loads a longword from a negative offset in a6 into d1, moves d4 to d0, calls a 32-bit multiplication routine, moves the result to d3, and branches to another routine.
+- `update_buffer_bounds_and_size_2`: Calculates a new buffer size or boundary using a 32-bit multiplication or bit-shifting, updates a length or boundary field in a structure, and sets certain buffer or offset-related fields in a structure pointed to by a6.
+- `update_d3_with_offset`: Copies d4 to d3, adds 6 to d3, sets d1 to 12, and branches to another routine.
+- `update_d3_with_offset_plus_one`: Copies d4 to d3, adds 7 to d3, sets d1 to 15, and branches to another routine.
+- `update_buffer_bounds_and_size`: Calculates a new buffer size or boundary using a 32-bit multiplication or bit-shifting, updates a length or boundary field in a structure, and conditionally updates or resets certain flags and size-related fields in a structure pointed to by a6.
+- `recalculate_buffer_size_and_bounds_2`: Calculates a new buffer size or boundary using a 32-bit multiplication or bit-shifting, updates a length or boundary field in a structure, and conditionally updates a pointer or length field based on a global limit or a bit-test.
+- `check_bit_and_multiply`: Tests bit 6 of a value at an offset in a structure, and if set, loads a value from a structure into d1, moves d2 to d0, calls a 32-bit multiplication routine, and then adds 5 to the result in d3 before branching to another instruction.
+- `recalculate_buffer_size_and_bounds`: Calculates a new buffer size using a bit-shifted or scaled value, updates a length or boundary field in a structure, and conditionally updates or swaps pointer-related or boundary-related fields in a structure.
+- `modify_d2_d3_and_branch`: Copies d2 to d3, adds 4 to d3, copies d3 back to d2, and performs a logical right shift of 3 on d2 before branching to another instruction.
+- `update_string_buffer_bounds_2`: Checks a value against a global limit, updates a length or boundary field in a structure, and conditionally reallocates or shifts string-like buffer metadata or pointers if certain bit-flags or length conditions are met, then returns.
+- `adjust_string_buffer_bounds`: Updates the length or boundary fields of a string-like structure, potentially reallocating or shifting memory, and performs bitwise manipulations.
+- `update_string_buffer_and_bounds`: Checks a value in a global table and, if certain conditions are met, updates or reallocates a string-like structure by swapping or updating pointer-based length and buffer fields, while performing bitwise manipulations on a status flag or control byte in a structure, and calls other routines to potentially update or negate these pointer or length values.
+- `update_string_bounds_and_reallocate_2`: Updates the length or boundary fields of a string structure, potentially reallocating or shifting memory, and performs bitwise manipulations on a flag or control byte in a structure relative to a pointer in a6, then calls other routines to update or validate string pointers or bounds.
+- `update_string_bounds_and_reallocate`: Updates string boundary or length fields in a structure relative to a pointer in a6, potentially shifting or reallocating memory or updating pointers, and uses a loop to calculate a new length or boundary if certain flags or conditions are met.
+- `recalculate_string_bounds`: Updates the length or boundary fields of a string structure relative to a pointer in a6, using bit shifts and comparisons to recalculate or clamp.
+- `adjust_string_layout_bounds`: Updates string boundary or length fields in a structure relative to a pointer in a6, using bit shifts and comparisons to recalculate or clamp length or midpoint values.
+- `recalculate_string_layout_bounds_2`: Updates a string structure's length, midpoint, and boundary flags by comparing or recalculating string length or midpoint, and updates certain structure fields.
+- `recalculate_string_layout_bounds`: Updates a string structure's length, midpoint, and boundary flags by comparing or recalculating string length or midpoint, and updates certain structure members or global variables based on string length or boundary checks.
+- `update_string_layout_parameters`: Updates a string structure's length, midpoint, and boundary flags by comparing or recalculating string length or midpoint, and updates several offset-based fields in a structure using values from a global variable and other routine calls, then returns.
+- `recalculate_string_bounds_and_midpoint`: Updates a structure's length and pointer fields based on a new string length or midpoint, and checks if a character or length exceeds a threshold.
+- `update_string_bounds_and_flags`: Calculates a new string length or midpoint, updates a pointer or length field in a structure, and checks a character or length against a threshold to set a flag bit.
+- `validate_string_and_update_flags_2`: Checks a string or buffer for certain length or content conditions, updates flags in a structure, and calls other routines to perform conditional data assignments or buffer-related checks.
+- `validate_string_and_update_flags`: Checks the length of a string and certain flags in a structure, then callss reallocate_string_buffer to allocate a new memory block and copies data.
+- `validate_and_reallocate_string_buffer`: Checks the length of a string and certain flags in a structure, then callss reallocate_string_buffer to allocate a new memory block and copies the existing string content to the new location.
+- `reallocate_string_buffer`: Calculates a new buffer size based on a string length, allocates a new memory block, and copies the existing string content to the new location.
+- `allocate_and_initialize_buffer`: Checks a table for a specific bit flag, then calls another routine to allocate a buffer of a certain size, copies a source structure into this new buffer, and populates a secondary table with calculated offsets or pointers.
+- `check_buffer_initialization_conditions`: Increments d5, compares it against a word at a certain offset in a6, and if certain bit or zero flags are not set, loads a pointer from a certain offset in a6 into a1 and then loads a pointer from an offset of 8 in a1 into a0.
+- `check_and_set_bit`: Tests if a longword at a certain offset in a6-relative structure is non-zero, and if so, sets bit 6 of a word at a certain offset in a6, then branches to another routine.
+- `update_library_result_and_loop`: Checks if a pointer in a0 is non-zero, tests bit 6 of a word at a certain offset in a6, and if certain conditions are met, calls a library function and stores the returned value in a longword at a certain offset in a6 before looping back to a previous instruction.
+- `reconfigure_printer_buffer_and_mask`: Copies a block of data to a new buffer, initializes a prefix-sum or cumulative-sum table, and then applies a bitwise XOR mask or bit-shifting logic to a sequence of data or a status flag, depending on a bit in a global structure.
+- `initialize_printer_buffer_and_mask_data_2`: Copies a small block of data to a new buffer, calculates a prefix-sum or cumulative-sum table, and then applies a bitwise XOR mask to a sequence of words or longs based on a bit-masking or bit-reversal condition.
+- `initialize_printer_buffer_and_mask_data`: Calculates a buffer size, populates a table with cumulative or masked values, and then iterates through a buffer to apply bitwise XOR masking to its contents based on a status flag.
+- `set_register_and_branch_11`: Sets a register to a small constant and branches to another routine.
+- `populate_printer_buffer_and_xor`: Calculates a buffer size or offset, then loops to write a sequence of values into a buffer, applying an XOR mask to certain memory locations, and finally calls another routine to write or process the updated buffer contents.
+- `store_and_clear_register`: Stores a longword from a6 minus 280 into a memory location, clears a 16-bit register, and then branches to another routine.
+- `apply_color_mask_to_buffer`: Extracts 4-bit color components from a routine call and stores them into a buffer, then loops through a memory range to XOR a mask or a constant value into that buffer.
+- `initialize_register_and_pointer`: Loads a constant into d0, loads a pointer from a structure, and if a word at an offset of 256 in that structure does not equal 1, it branches.
+- `clear_and_load_pointer`: Clears d2, XORs d0 with d2, loads a pointer from a structure, clears d5, and branches.
+- `reallocate_printer_buffer_and_set_size_2`: XORs a buffer with a value and checks a flag, then loops through a buffer to update contents and checks flags in a structure to determine if a new buffer size or type is required, calling another routine to allocate or resize memory-based buffers or update pointers based on certain bitmask conditions or size checks, otherwise it returns.
+- `reallocate_printer_buffer_and_set_size`: Iterates through a buffer to update its contents, then checks flags in a structure to determine if a new buffer size or type is required, calls a routine to allocate memory, and updates several structure members with new size or pointer values, otherwise it returns.
+- `reallocate_printer_buffer`: Checks flags in a structure to determine if a new buffer size or a different buffer type is required, calls a routine to allocate memory, and if successful, copies data from an old buffer to a new one using a loop that decrements a counter.
+- `call_library_function_and_store_result`: Pushes a pointer onto the stack, clears d3, loads a value from an offset of a6 into d3, pushes d3 onto the stack, calls a library function, loads the return value from an offset of a6 into a register, adjusts the stack pointer, and branches to another routine if d3 is not zero, otherwise it branches to another routine.
+- `reallocate_printer_buffer_and_copy_data_2`: Checks a flag in a structure, and if certain conditions are met, calls a routine to allocate a buffer, then loops through a range of memory.
+- `reallocate_printer_buffer_and_copy_data`: Checks a flag in a structure, and if certain conditions are met, calls a routine to allocate a buffer, then loops through a range of memory to copy data from a source buffer to a destination buffer, and potentially clears or resets a portion of the buffer or calls a library function to update printer status.
+- `process_printer_buffer_and_status`: Checks a flag in a structure, and if certain conditions are met, calls a routine to allocate a buffer, then loops through a range of memory to copy data using a pointer-based routine, and potentially resets or updates status flags or counters in the structure.
+- `sync_printer_buffer_and_status_2`: Checks a flag in a structure, and if certain conditions are met, calls a routine to allocate a buffer, then loops through a range of memory to write values to that buffer, and potentially resets or clears a buffer or status flag.
+- `load_printer_status`: Loads a word from a structure into a register and branches to another instruction.
+- `sync_printer_buffer_and_status`: Checks a flag in a structure, then calls a routine to allocate a buffer, and if successful, loops through a range of memory to write values from a source pointer to a destination pointer.
+- `update_printer_buffer_and_status_2`: Updates a buffer by calling a routine that writes a byte to each pointer location, then checks a status flag and potentially clears or resets a buffer or counter.
+- `update_printer_buffer_and_status`: Iterates through a buffer to update its contents using a routine called via a pointer, then checks a status flag and potentially resets or reinitializes a memory buffer with ones or or other values, and finally calls a function pointer while updating a status bit in a structure.
+- `reset_and_reinitialize_printer_buffer`: Fills a memory buffer with ones, calls a routine via a pointer in a structure, and then enters a loop that updates a status bit, checks a condition involving a sum of two unsigned shorts, and conditionally calls another routine or fills a buffer with all ones or any other value, while also calling a routine to handle a counter or a specific error state.
+- `configure_and_iterate_printer_buffer`: Sets a value in a structure, checks a condition involving a sum of two unsigned shorts, and then enters a loop that calls another routine, potentially clearing a memory range to all ones or calling another routine recursively with modified pointers, before finally calling a routine with a returned value.
+- `increment_and_branch`: Increments a register by three and branches to another routine.
+- `traverse_buffer_and_execute_2`: Sets a value in a structure, checks a condition involving a sum of two unsigned shorts, and enters a loop that calls another routine, potentially fills a buffer with a constant, calls another routine with certain parameters, and calls another routine via a pointer.
+- `iterate_buffer_and_call`: Loops through a buffer, calling another routine for each entry, and if a certain bit is set, either fills a buffer with a constant or calls another routine with a decremented or unmodified pointer, then calls a function pointer and returns.
+- `process_linked_list_nodes`: Performs a loop that initializes a buffer with a constant, then calls another routine that searches a linked list, and if a node is found, calls a routine that computes a checksum, and if certain conditions or pointer values match, calls another routine and potentially calls a library function or branches back to the start of the routine.
+- `push_and_call_indirect`: Checks if a value at an offset of a6 is non-null, sets d3 to the value of d4, pushes d3 onto the stack, pushes a pointer relative to a6 onto the stack, calls another routine, and branches to another routine.
+- `traverse_linked_list_4`: Checks a value at an offset of a6, and if not zero, pushes a value onto the stack and calls an indirect routine, then branches to another instruction.
+- `traverse_buffer_and_execute`: Loops through a buffer, calling a routine for each entry, and if a certain bit is set, it either fills a buffer with a constant or calls another routine, while also checking a value at an offset in a structure to potentially call a routine and then call another routine passing that value.
+- `negate_result_on_flag_10`: Pushes a register to the stack, loads a value from a pointer, and calls a routine, then checks if the return value is less than a constant and, if so, sets a register to a constant and adds a value to a register, otherwise it branches back.
+- `call_subroutine_and_negate`: Calls another routine and returns its result or the negation of that result based on a value in an address register.
+- `set_printer_status_bits_from_table`: Reads a byte from the printer device structure, indexes a word table with it, and if nonzero clears bits 8-10 of the caller's longword and ORs in the table value.
+- `update_printer_settings_and_buffer`: Checks a preference or table-based string, and if a non-null string is found, it calls a library function to check a condition, potentially clears a value in a global structure, and then copies the string byte-by-byte into a global buffer before calling a library function and potentially updating a pointer or a length-related value.
+- `load_address_from_table`: Calculates an offset by shifting a register, loads an address from a table, and copies that address into another register before branching to another routine.
+- `branch_to_target_3`: Performs a branch to a different instruction.
+- `test_register_and_branch_2`: Tests a byte in a2 and otherwise branches to another routine.
+- `initialize_driver_and_copy_2`: Clears a 32-bit value in a structure, calls another routine, and if a certain value is returned, it calls another routine, updates a structure, and potentially copies a null-terminated string to a global variable before calling other routines and clearing a value in a structure.
+- `initialize_driver_and_copy`: Checks a pointer in a structure, calls another routine, and if a non-zero value is returned, calls another routine, updates a structure, and copies a null-terminated string from a global variable into a buffer before calling another routine and returning.
+- `call_dos_routines`: Calls a routine to get a pointer, then calls another routine to unlock a file, while saving and restoring registers and adjusting the stack.
+- `execute_callback_and_recurse`: Checks a global value, calls a function pointer from a table, and then calls itself with a value from a pointer if the global value is non-zero.
+- `compare_strings_case_insensitive_6`: Compares two strings case-insensitively by checking if characters are within a certain range and adjusting them, then returns a status code.
+- `set_constant_negative_one`: If d0 is not one, sets d0 to negative one and then calls return_constant_5.
+- `return_constant_5`: Returns the constant an address in d0 to the caller without any other effect.
+- `open_printer_device_and_free_buffers`: Saves registers, calls the device open vector, then frees the raster, color table and several optional buffers through the memory free routine, storing the unit number in the open structure.
+- `calculate_block_length`: Saves registers to the stack, loads several pointers and values from the stack, and calls another routine before restoring the registers and returning.
+- `unpack_bitstream_to_buffer_2`: Calculates a range, and if the range is valid, loops while a counter is not zero, calling another routine and incrementing a local variable, then returns a value.
+- `blit_rows_accumulate_byte_count`: Loops over d3 rows calling another routine with a0/d7 and a1/d5, advancing d5, a2, and d6 by d2 each pass, then returns the accumulated d6 and restores registers.
+- `set_return_value`: Sets a register to a certain value and restores registers from the stack before returning.
+- `expand_bitstream_data_3`: Saves registers to the stack, loads a pointer from a global variable into a6, loads a destination pointer from the stack into a0, loads source and size parameters from the stack into a2, a1, and d4, calls another routine, restores registers, and returns.
+- `conditionally_calls_bitstream_expansion`: Checks a word in d4 and, if non-zero, saves registers to the stack, calls another routine, restores registers, and updates a global variable with the value from d2 before branching to a subsequent instruction.
+- `expand_bitstream_data_2`: Iterates through a list of 16-bit words, left-shifting each word and inserting the high bit of the previous word or a bit derived from a pointer, then writes the resulting bits into a destination buffer or clears the buffer if a zero-word is encountered.
+- `write_long_words_to_memory`: Writes the contents of a register to eight consecutive long-word locations starting at the address stored in a pointer, then branches to another routine.
+- `shift_bitstream_and_expand_data`: Iterates through a list of 16-bit words, left-shifting each word and inserting the high bit of the previous word or a bit derived from a pointer-based value into the least significant bit.
+- `expand_bitstream_data`: Iterates through a list of 16-bit words, left-shifting each word and inserting the high bit of the previous word or a bit derived from a pointer into a destination buffer.
+- `push_and_call_registers`: Pushes d2 onto the stack, copies a block of 16 bytes from a relative offset from the stack pointer into d0-d2 and a0-a1, calls another routine, and restores d2 from the stack before returning.
+- `shift_and_copy_buffer_2`: A nested loop structure that copies bytes from a source, and a secondary loop that shifts a bit through a memory location while updating a bit flag and decrementing counters.
+- `prepare_copy_parameters`: Loads a source pointer and a destination pointer, adds a length or offset in d0 to the destination pointer, loads a byte from a source pointer into a3, moves a word from d2 to d4, and branches to another routine.
+- `copy_bytes_and_branch`: Copies a byte from a source pointer to a destination pointer and increments both pointers, then branches to another routine.
+- `set_pointer_and_branch`: Sets a pointer in a register to a new address and copies a word from a register to a destination, then branches to another routine.
+- `shift_and_copy_buffer`: Rotates a word or a bit through a memory location pointed to by a2, then decrements loop counters in d4, d5, and d1 before restoring registers and returning.
+- `execute_indirect_function`: Executes a function pointer retrieved from an offset of a global pointer.
+- `execute_indirect_function_alt`: Executes a function pointer retrieved from a different offset of a global pointer.
+- `call_get_r_g_b4`: Library stub: loads its arguments and the graphics library base, calls GetRGB4 and returns its result to the caller.
+- `call_read_pixel`: Library stub: loads its arguments and the graphics library base, calls ReadPixel and returns its result to the caller.
+- `rotate_32_bit_value`: Rotates a 32-bit value left by one bit per iteration for sixteen iterations, using a carry flag to move bits between the high and low words.
+- `rotate_32bit_value_2`: The library code rotates a 32-bit value left by one bit per iteration for sixteen iterations, using a carry flag to move bits between the high and low halves.
+- `multiply_32_bit_integers_10`: Computes the 32-bit product of two 32-bit registers by summing the partial products of their 16-bit halves.
+- `forward_call_to_helper_3`: Calls one helper and returns, with no other work.
+- `call_helper_return_register_value`: Calls a helper and returns the value the helper leaves in a data register.
+- `negate_result_on_flag_3`: Calls another routine and negates the returned value if the returned value's lower 16 bits (stored in a0) or the flag left in an address register is non-zero, then returns the result.
+- `call_and_negate_on_flag_6`: Calls a helper, then returns its first result, or the negation of that result when the second result left in an address register is nonzero.
+- `call_library_vector_198_14`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_library_vector_456_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 456 of that base, returning its result to the caller.
+- `call_library_vector_210_12`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_library_vector_534`: Library stub: loads a library base from a global variable and calls the library function at offset minus 534 of that base, returning its result to the caller.
+- `recursively_process_pointer`: Checks a bit in a byte at an offset of 21 from a pointer, then calls another routine with a new pointer and a bit-shifted value derived from a byte at an offset of 5 of a pointer-to-pointer structure.
+- `apply_attenuation_to_byte`: Loads a pointer from a structure, reads a byte from an offset of 5, shifts it left by 1, and pushes that value and two other pointers onto the stack before calling another routine.
+- `push_and_call_handler_2`: Loads a pointer from a structure, checks a bit in a structure, and if clear, pushes a value from a structure and a pointer onto the stack before calling another routine.
+- `apply_attenuation_to_block`: Pushes a 16-bit value from an offset of 88 of a structure, a pointer from an offset of 24 of that structure, and the pointer itself onto the stack before calling another routine.
+- `test_bit_and_branch_6`: Saves registers to the stack, loads pointers from a structure in a6 into a1 and a0, and if bit 0 of a byte at an offset of 79 from a1 is clear, it branches to another routine; otherwise, it sets d6 to 1 and jumps to another routine.
+- `test_bit_and_branch_4_2`: Clears d6, tests bit 1 of a byte at an offset of 79 from a1, and if bit 1 is clear, branches to another routine; otherwise, it sets d0 to 1 and branches to another routine.
+- `test_bit_and_branch_4`: Clears d0, writes it to a 16-bit location at a negative offset from a6, tests bit 2 of a byte at an offset of 79 from a1, and if bit 2 is clear, jumps to a different instruction; otherwise, it sets d0 to 1 and jumps to a different instruction.
+- `decrement_buffer_values`: A loop that calculates certain values based on bytes at an offset from a pointer, and if certain conditions or counters are met, subtracts values from bytes at that pointer or nearby offsets.
+- `decrement_buffer_byte_3`: Subtracts the contents of d4 from a byte at the address in a0, then checks a word at a negative offset from a6 and either branches or compares d1 and d3.
+- `decrement_buffer_byte_2`: It subtracts a value from a byte at an offset of 2 from a pointer, checks a value on the stack, and compares two registers, potentially setting a register to a new value before returning.
+- `decrement_buffer_byte`: Decrements a byte at an offset of 1 from a pointer, increments the pointer, and loops while a counter in a register is not zero before restoring registers and returning.
+- `test_bit_and_branch_alternative`: Saves registers to the stack, loads pointers from a structure in a6 into a1 and a0, and if bit 0 of a byte at an offset of 79 from a1 is clear, it jumps to another instruction; otherwise, it sets d5 to 1 and jumps to another routine.
+- `test_bit_and_branch_5_2`: Clears d5, tests bit 1 of a byte at an offset of 79 from a1, and if bit 1 is clear, jumps to a different instruction; otherwise, it sets d6 to 1 and branches to another routine.
+- `test_bit_and_branch_5`: Clears d6, tests bit 2 of a byte at an offset of 79 from a1, and if bit 2 is clear, jumps to a different instruction; otherwise, it sets d0 to 1 and jumps to a different instruction.
+- `apply_scaled_decrement_4`: A loop that checks certain conditions and, if met, calculates a value based on the difference between bytes and adds a bit-shifted version of that difference back to a byte at a specific offset.
+- `apply_scaled_decrement_3`: Performs a loop that updates bytes in a buffer using a scaled value, or updates bytes at certain offsets based on comparisons of d2, d3, and d4, and continues or returns based on a counter in d1.
+- `apply_scaled_decrement_2`: It loops through a buffer, updating bytes with a scaled value, and performs complex comparisons or updates certain bytes based on a comparison of values, while decrementing a counter and looping if a certain condition is met.
+- `apply_scaled_decrement`: Calculates a value based on a register, shifts it right, adds it to a byte at an offset of 1 from a pointer, and loops while a counter in a register is not zero before restoring registers and returning.
+- `check_status_bit_and_set_d0`: Saves registers to the stack, loads a pointer from a structure in a6, loads a pointer from an offset of that structure into a4, loads a pointer from a global variable into a0, tests bit 3 of a byte at an offset of a0, and if that bit is not set, sets d0 to zero before branching to another routine.
+- `set_register_and_branch_9`: Sets d0 to a negative constant, stores it on the stack, loads a pointer from a global variable into a0, compares a word at an offset of a0 to a constant, and branches or moves a constant into d0.
+- `update_string_buffer_with_transform`: Checks a bit in a structure, then enters a loop that either copies or transforms data using a lookup table and XOR-based substitution, writing the results to a destination pointer and calling another routine for each element or block.
+- `update_pointer_and_check_zero`: Loads a pointer from a structure, adds a value from a structure to a register, and branches or otherwise returns based on whether a value at a stack offset is zero.
+- `expand_bitstream_data_3_2`: Loops while a counter in a register is not equal to a certain value, calling another routine, updating a pointer, and writing a value from a source table or performing bitwise XOR-based writes to a destination buffer based on the value read from a source pointer.
+- `process_and_store_masked_byte`: Iterates through a buffer, and if a value is less than 16, stores a value from a table into a memory location; otherwise, it calculates a masked value and stores it at one of three possible offsets, then calls another routine and updates a counter.
+- `compare_and_store_byte_2`: It masks a register, compares it against a value, and if the comparison fails, it stores a byte from a register into a memory location relative to a pointer in a6.
+- `compare_and_store_byte`: Compares a value in a register against a memory address and, if the address is not less than or equal to a certain value, stores a byte from a register into a location relative to the stack pointer.
+- `process_buffer_loop`: Contains a loop that updates a register, calls another routine, and checks if a value in a register equals a certain value, otherwise it continues or exits.
+- `branch_to_target_address_2`: Performs a short branch to a target address located within another routine.
+- `copy_buffer_data_2`: It copies a 4-byte value from a source pointer to a destination pointer, calls another routine to process the data, and increments the destination pointer and a counter while a certain value is not equal to another.
+- `test_bits_and_set_register`: Saves registers to the stack, loads a pointer and a word from a structure, and tests certain bits in a register or a memory location, and if certain conditions are met, sets a register to a constant and branches.
+- `check_bit_and_branch`: Sets d3 to zero, tests bit 0 of the byte at the address in a1, and if the bit is clear, branches to another instruction; otherwise, it sets d0 to zero and branches to another instruction.
+- `set_register_and_branch_7`: Sets d0 to zero and branches to another instruction.
+- `test_bit_and_branch_2`: Tests bit 3 of the byte at offset 2 from the address in a1, and if the bit is clear, sets d3 to zero and branches to another instruction; otherwise, it sets dor zero and branches to another instruction.
+- `test_bit_and_branch`: Sets d3 to zero, tests bit 3 of a byte at the address in a1, and if that bit is not set, sets d0 to one and branches to another instruction.
+- `update_buffer_with_offset_2`: It checks if a register is not equal to one, and if so, stores a byte at an offset of 3 from a pointer in a1.
+- `update_buffer_with_offset`: Calculates a new offset by adding a value to a register, stores a byte at an offset of 3 from a pointer, and loops while a counter in a register is not zero before restoring registers and returning.
+- `update_string_buffer_from_table`: Iterates through a table of indices, replacing or adding to a destination buffer by looking up values in a source table, while performing bitwise manipulation and recursive calls to prepend or append nibbles or bytes based on the value or a flag in a structure.
+- `check_preference_value`: Sets d5 to negative orf, loads a pointer into a0, and if a certain byte at an offset of 60 from a0 is not equal to 1, it sets d0 to negative orf and jumps to another routine.
+- `copy_and_transform_buffer_2`: Checks a bit in a structure and, if certain conditions are met, loops through a buffer to either copy or add longwords or bytes, potentially performing a bitwise XOR and a bit-shift or a recursive call to another routine if a value exceeds a certain threshold.
+- `process_register_values`: Copies d2 to d1, masks the lower 4 bits of d1, copies d5 to d0, and then performs a series of comparisons and conditional branches based on the result of eor with d0 and lsr.
+- `store_byte_and_branch`: Stores a byte from d1 into a memory location at a negative offset from a6 and branches to another instruction.
+- `stores_byte_to_stack_offset`: Stores a byte from a register into a local variable at a negative offset from the stack pointer and branches to another routine.
+- `copy_long_words_with_processing`: It stores a byte from a register, pushes a value onto the stack, calls another routine, and then copies a long word from a source pointer to a destination pointer while decrementing a counter and looping if the counter is not zero.
+- `process_and_copy_longwords`: Loops through a buffer, checking a bit in a structure and potentially copying a long word, and if a certain value is or is not a certain range, writes a byte or a long word to a stack-based pointer and calls another routine, then updates pointers and a counter until a counter reaches zero.
+- `process_register_values_alt`: Copies d2 to d1, masks the lower 4 or 15 bits of d1, copies d5 to d0, and then performs a series of comparisons and conditional branches based on the result of eor with d0 and lsr.
+- `stores_byte_and_branches`: Stores a byte from a register into a location at a fixed offset relative to the stack pointer and then branches to another routine.
+- `stores_byte_and_branches_2`: Stores a byte from a register into a location at a negative offset from the stack pointer and then branches to another routine.
+- `copy_long_words_with_processing_alt`: It stores a byte from a register, pushes a value onto thestack, calls another routine, and then copies a long word from a source pointer to a destination pointer while decrementing a counter and looping if the counter is not zero.
+- `copy_scaled_long_words`: If a register is not zero, it loads a value from a table, scales it by a factor of four, and adds it to a destination buffer, looping while a counter in a register is not zero.
+- `copy_long_words`: Copies a specified number of long words from a source table to a destination buffer using a pointer and a counter.
+- `process_data_buffer`: Checks a bitmask in a structure, then loops to call a helper routine and store its return value into a buffer while decrementing a counter and advancing a pointer.
+- `render_band_rows_to_printer_buffer`: Walks a table of row counts and colour bytes, calls the band renderer for each row, stores returned bytes into the output buffer and repeats until the row counter d6 reaches zero, then flushes.
+- `process_printer_buffer_with_bounds_2_2`: Iterates through a list of 4-byte structures, using a pointer or a counter to determine the number of iterations, and calls a handler routine with a calculated position and a command type if certain byte-based threshold or boundary conditions are met or if a byte in the structure matches a certain value.
+- `process_printer_buffer_with_bounds_2`: Iterates through a buffer of 4-byte structures, checking if a byte-based boundary or threshold condition is met, and calls a handler routine with a specific command type and a calculated position.
+- `update_buffer_state`: Loads a word from a structure, adds it to a value in a structure, increments a pointer, decrements a counter, and branches to another routine or loops back.
+- `update_buffer_loop_2`: A loop that copies a word from a source pointer to a destination, checks a byte in a structure, and either updates a counter or calls another routine to update a buffer or pointer.
+- `update_buffer_state_alt`: Loads a word from a structure, adds it to a value in a structure, increments a pointer, decrements a counter, and branches to a different routine or loops back.
+- `process_printer_buffer_with_bounds`: Iterates through a buffer of 4-byte structures, checking byte-based boundary or threshold conditions and calling a handler routine with a command, a pointer, and a value, while decrementing counters and incrementing a pointer or a memory-based counter.
+- `process_buffer_with_handler`: Iterates through a buffer, performing complex conditional checks on bytes and calling a handler routine with a certain value, while updating a counter and a pointer.
+- `process_buffer_with_handler_2`: It checks certain conditions and calls a handler routine, while updating a counter, a pointer, and a value in a memory location, and loops if certain conditions involving a counter and a byte comparison are met.
+- `convert_scanline_to_printer_dot_row`: Takes a scanline number and callback pointer, reduces the line modulo the printer height at offset 24, then calls the callback with the row and command 2, followed by command 3 on success.
+- `calculate_minimum_byte_2`: Finds the minimum value among three consecutive bytes or calculates a weighted average, then scales the result and stores it in a buffer.
+- `pick_minimum_colour_byte_and_store`: Compares the first three bytes at a0, keeps the smallest value, optionally scales it when a status bit is set, and writes it to the fourth byte.
+- `swap_buffer_offsets`: Swaps two long words and two words located at specific offsets within a provided memory block.
+- `sync_buffer_offsets`: Compares two short words at specific offsets in a block and updates one if they are not equal, then calls another routine and returns.
+- `reload_baud_from_clock_divisor`: When the word at offset 110 equals the cached word at offset 88, computes offset 92 minus the word at offset 106, stores it at offset 88 and calls the swap routine.
+- `swap_long_words`: Swaps two consecutive long words at specific offsets within a provided memory block.
+- `decrement_and_wrap_counter`: Subtracts a value from a counter and, if the result is zero or negative, increments a parameter and resets the counter using a third value.
+- `expand_bitstream_data_5`: Checks flags in a structure and, depending on those flags, enters a loop that calls itself or another routine to write or expand bitstream-encoded or compressed data into a destination buffer, while clamping or decrementing certain pointer or counter values.
+- `expand_bitstream_data_4`: Checks a bit in a structure, then enters a loop that either calls another routine with a clamped value or copies a value from a routine call into a buffer while incrementing pointers and decrementing a counter.
+- `expand_bitstream_value`: Loads a 32-bit value from an offset of 4 of a structure, a 16-bit value from an offset of 84, and a 16-bit value from an offset of 88, then checks if the third value is greater than or equal to 976 and branches or extends the value into a 32-bit register.
+- `loop_and_expand_bitstream`: Loops while a register value is greater than zero, calling another routine and decrementing that register by a constant value, then returns.
+- `update_structure_field_with_loop_2`: Reads a short value from a structure in a1, checks a bitmask and a global variable, then enters a loop that calls another routine, updates a pointer, and calls another routine or calls a library function if a bit is set.
+- `update_structure_field_with_loop`: Iterates through a loop that checks bitmasks and pointer values in a structure, calls other routines to perform conditional logic, and updates a 16-bit value in a structure using a return value from a routine call, otherwise it returns.
+- `update_printer_buffer_state`: Iterates through a memory range, potentially filling a buffer with a constant value, while updating a counter and checking flags in a structure.
+- `push_pointer_and_increment_d0`: Pushes a 32-bit value from an offset of a2 onto the stack, pushes a copy of a2 onto the stack, and then sets d0 to the value of d3 plus one before branching to another routine.
+- `process_printer_buffer_loop_2_2`: Iterates through a buffer, checking a counter and a condition, and if certain flags or values match, it fills a range of memory with certain.
+- `process_printer_buffer_loop_2`: Iterates through a buffer, checking a counter and a condition, and if certain flags or values match, it fills a range of memory with certain values.
+- `process_printer_buffer_loop`: Iterates through a buffer, checking a counter and a condition, and if certain flags or values match, it fills a range of memory with certain values, increments a counter, and calls other routines to manage buffer bounds and data processing.
+- `process_buffer_with_conditional_fill`: Iterates through a memory buffer, incrementing a counter and checking a condition, and if certain flags or values match, it fills a range of memory with 65535 or calls other routines with updated pointers and counters.
+- `store_byte_sequence_2`: If a certain bitmask check passes, it calls another routine to store a single byte into a destination buffer at a 4-byte offset and loops while a counter in a register is not zero; otherwise, it calls another routine to store a sequence of four bytes into a destination buffer at a 4-byte offset and loops while a counter in a register is not zero.
+- `advance_printer_buffer_entries`: For each d3 entries, reads byte at offset 3 of a2, adds d4 and d2, calls a conversion routine, stores result back and advances a2 by four.
+- `process_printer_buffer_and_counters`: Iteratively updates a pointer and a 16-bit counter within a structure, conditionally fills a memory block with 65535, and calls other routines to manage buffer offsets and pointer-based values.
+- `pushes_pointer_and_increments_counter`: Pushes a pointer from a structure at offset 56 of a2 onto the stack, pushes a2 onto the stack, and increments a 16-bit value loaded from a relative offset of a6 before branching to another routine.
+- `update_printer_buffer_and_counters_2`: Updates a 16-bit counter and a pointer-based value in a structure, then conditionally fills a memory block with 65555 using a loop, and calls a routine, or otherwise returns.
+- `update_printer_buffer_and_counters`: Updates a 16-bit counter and a pointer-based value in a structure, then conditionally fills a memory block with 65535 using a loop, and calls other routines to check status flags or update buffer-related pointers.
+- `update_buffer_and_decrement_counter_2`: Decrements a counter and a pointer-based value, then enters a loop that conditionally updates a memory block with 65535, checks flags in a structure, and calls other routines or updates a 16-bit value at an offset relative to a pointer.
+- `iterate_and_modify_buffer_structure`: Iterates through a memory block, potentially clearing a range of memory with 65535, and calls other routines to update or rotate pointers and counters within a structure, or recursively deallocate records based on certain bit-flags or global variable states.
+- `push_pointer_and_increment_register`: Pushes a longword from an offset of 56 in a structure pointed to by a2 onto the stack, pushes a2 onto the stack, and then increments a value stored at an offset of minus two from a6 and branches to a different location.
+- `process_buffer_and_decrement_counter`: Iterates through a memory block, decrementing a counter and updating a value at an offset from a pointer, while potentially filling a memory block with certain values.
+- `process_printer_buffer_with_bounds_2_2_2`: Iterates through a memory block, decrementing a counter and updating a value at an offset from a pointer, while potentially filling a memory range with certain values and checking flags or status bits in a structure.
+- `update_buffer_and_decrement_counter`: Decrements a 16-bit counter and a 16-bit value at an offset from a pointer, then enters a loop that checks a flag, potentially fills a memory block with 65535, and calls other routines or updates a value at an offset in a structure.
+- `call_get_prefs`: Library stub: loads its arguments and the intuition library base, calls GetPrefs and returns its result to the caller.
+- `call_current_dir_2`: Library stub: loads its arguments and the dos library base, calls CurrentDir and returns its result to the caller.
+- `call_load_seg`: Library stub: loads its arguments and the dos library base, calls LoadSeg and returns its result to the caller.
+- `call_lock_2`: Library stub: loads its arguments and the dos library base, calls Lock and returns its result to the caller.
+- `call_un_load_seg`: Library stub: loads its arguments and the dos library base, calls UnLoadSeg and returns its result to the caller.
+- `call_un_lock_2`: Library stub: loads its arguments and the dos library base, calls UnLock and returns its result to the caller.
+- `rotate_three_long_words`: Performs a circular rotation of three long words stored at specific offsets within a memory block.
+- `patch_buffer_with_conditional_checks`: Iterates through a memory block, comparing or copying values from a source pointer to a destination pointer if certain conditions involving neighboring or previously checked values are met, and calls another routine to determine a new length or offset for further copying.
+- `update_buffer_and_recalculate_size_2`: Updates a buffer or memory block by copying data from a source pointer, increments a pointer and a counter in a structure, and calculates a new buffer size or limit based on a product or a decrementing counter, then calls copy_and_recalculate_buffer_size or copy_and_recalculate_buffer_size_2.
+- `copy_and_recalculate_buffer_size_2`: Copies a longword from an offset of 4 in a structure to a destination and increments that pointer, then decrements a register and loops if a register-based condition is met.
+- `reallocate_and_copy_buffer`: Checks a buffer's capacity and content, then potentially reallocates or shifts memory by copying a block of data from a source pointer to a destination pointer, while updating a size counter and a pointer in a structure.
+- `update_buffer_and_recalculate_size`: Copies a block of memory using a pointer, updates a counter in a structure, and calculates a new buffer size or limit based on the product of a counter and a value.
+- `copy_and_recalculate_buffer_size`: Copies a block of memory using a pointer, updates a counter in a structure, and calculates a new buffer size or limit based on the product of two values stored in a structure, then calls itself recursively or calls another routine.
+- `scale_and_accumulate_buffer_values`: Iterates through a buffer, scales certain 16-bit values using a conditional check against a constant, and accumulates the resulting or modified values into a destination buffer.
+- `scale_and_accumulate_buffer_values_2`: Iterates through a linked list of structures, calculating scaled or clamped values and adding them to a destination buffer.
+- `accumulate_scaled_buffer_values`: Iterates through a linked list of structures, calculating scaled or clamped values and adding them to a destination buffer.
+- `update_buffer_with_scaled_values`: Iterates through a linked list of structures, updating a buffer or array with values derived from scaling and adding previously calculated or existing buffer contents.
+- `update_buffer_and_counters_2`: Performs a loop that copies a word from a pointer-based buffer to a destination, increments the source pointer, and decrements a counter in a structure; it then enters a nested loop that calculates a value based on a byte at offset 3 of a structure, updates bytes at offset 3 and 7 of a buffer, and decrements a counter in a structure.
+- `update_buffer_and_counters`: Performs a loop that writes a byte to an offset of 3 in a buffer, updates a byte at offset 7, and modifies a short counter in a structure; it also calls a routine to check if a short counter reaches zero, and if so, increments a long pointer and checks another short counter, potentially calling another routine twice before returning.
+- `swap_and_clear_pointer`: Swaps two long words at specific offsets within a memory block and then clears the value at the new second offset.
+- `return_constant_6`: Returns the constant an address in d0 to the caller without any other effect.
+- `return_negative_one`: Returns negative one in d0.
+
+### narrator.device
+
+- `initialize_device_structure`: Loads a pointer from a global variable, calls a routine using a pointer from that global variable, and if the result is non-zero, stores the original pointer in a structure, sets a pointer in that structure to point to itself plus an offset, and initializes several structure members to zero or a pointer-to-itself-plus-offset, then calls two other routines and returns a certain value.
+- `test_and_branch_d0`: Saves registers a2 through a6 and the stack pointer, then checks if d0 is zero, otherwise it loads a constant into d0 and jumps to another routine.
+- `update_audio_device_state`: Checks a flag in a structure, calls an audio library function, and if certain conditions or counters are met, updates a structure with new status or counter values and calls another library function.
+- `update_device_state_fields_2`: Writes a value to a structure, sets a pointer to a global variable, and calls a library function, then updates counters and structure fields or sets a byte and a word if the return value is zero.
+- `update_device_state_fields`: The routine stores an input value into a structure, increments counters in the structure, copies a counter to another structure, writes several constant words and bytes to the second structure, and clears a flag bit in the first structure.
+- `set_structure_fields`: Writes a byte to a structure offset and sets a long value to all ones in a structure, then branches to another routine.
+- `update_structure_flags`: Clears bit 0 of a byte at offset 30 of a structure in a1, then checks bit 6 of a byte at offset 34 of a structure in a3; if bit 6 is not set, it loads a 32-bit value from a structure in a3 into d0 and otherwise writes a byte to offset 31 of a structure in a1 before calling a routine via a pointer in a6.
+- `update_structure_and_list`: Updates a global variable, modifies a byte in a structure, and performs a linked list insertion or replacement using a pointer from a structure, then modifies the INTENA register and potentially sets a global variable to a constant before returning.
+- `copy_byte_and_split_nibbles_2`: If a bit is clear and a byte in a structure does not match a byte in another structure, it copies that byte, splits it into two nibbles stored in a structure, and sets a byte in a structure, then calls another routine; otherwise, it sets a global variable, increments a byte in a structure, and swaps a pointer in a linked list, then decrements a byte in a structure and potentially sets a global variable.
+- `copy_byte_and_split_nibbles`: Copies a byte from one structure to another, splits it into low and high nibbles into two bytes, clears a byte in the destination structure, and calls another routine.
+- `process_narrator_linked_list`: Iterates through a linked list of structures, decrementing a global counter and disabling interrupts via the INTENA register if the counter wraps or becomes negative.
+- `decrement_speech_counter`: Decrements a byte in a global structure and, if the value wraps or becomes negative, disables interrupts by setting a bit in the certain hardware register before jumping to another routine.
+- `traverse_linked_list_and_decrement`: Traverses a linked list of pointers, calling another routine if a value in a structure in a1 matches a value in a structure in a6, then decrements a 16-bit value at offset 32 of a structure in a6 and, if the result is zero, calls a routine via a pointer in a global variable and calls another routine via a pointer in a global variable.
+- `decrement_counter_and_close`: Decrements a counter in a structure and, if it reaches zero, calls a library function via a pointer, calls another library function via a pointer, and if a bit is set in a structure, calls another routine.
+- `set_byte_and_call_handler_2`: Loads a word from a structure, and if it is not certain values, shifts it and uses it as an offset to load a pointer from a table and calls that routine.
+- `set_bit_and_branch`: Saves registers to the stack, sets a pointer, checks a word in a structure, and if not zero, sets a bit in a structure before branching.
+- `swap_pointers_and_return_value`: The routine calls library functions via a base pointer, swaps values between a pointer table and a data word, updates a pointer field, and returns a value from a table entry.
+- `process_event_type_and_update_list`: Checks a type field in a structure, updates flags in a secondary structure, and either calls a handler or updates a linked list of structures by swapping pointers and incrementing or decrementing a global counter.
+- `call_library_vector_366_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 366 of that base, returning its result to the caller.
+- `set_flags_and_invoke_handler_2`: Clears a bit in a structure, sets a word in a structure, sets a bit in a global structure, calls a library function, calls another library function, and sets a byte in a structure, then calls another routine.
+- `set_flags_and_invoke_handler`: Sets a flag bit in a structure, writes a word, sets a bit in a global structure, and calls a handler via a base pointer, then clears a byte in a structure and calls another routine.
+- `set_flag_then_clear`: Sets bit 7 in a byte at offset 34 of a structure, calls two other routines, and then clears bit 7 in the same byte.
+- `set_flag_clear_byte_then_call`: Sets bit 7 in a byte at offset 34 of a structure, calls another routine, clears bit 7 in that same byte, clears a byte at offset 31 of another structure, and calls another routine.
+- `traverse_and_decrement_counter`: Traverses a linked list of pointers, calling another routine for each node, while incrementing and then decrementing a byte in a global variable and setting a global variable to a constant if that byte reaches zero, while also modifying the interrupt enable bit in the INTENA register.
+- `decrement_counter_and_set_global`: The routine decrements a byte in a global variable area and, if the previous value was less than one, writes a constant to a global variable.
+- `modify_interrupt_and_counter`: Saves registers a3 and a6 and the stack pointer, sets the INTENA register to a constant, increments a byte at an offset of a6, and then compares a pointer or address with a value before branching or setting a bit in a structure.
+- `update_counters_and_interrupts_2`: Loads a pointer, loads a value from that pointer, and if it is not null, compares a pointer, and if they match, updates a pointer and loops back to the start; otherwise, it updates a pointer and loops back to the start.
+- `update_counters_and_interrupts`: Moves a pointer, updates a pointer, copies a value, and updates a structure field, then decrements a byte in a structure, disables interrupts if the byte reaches zero, and calls a handler.
+- `decrement_counter_and_set_global_2`: Decrements a byte in a structure via a pointer and, if the previous value was less than one, writes a constant to a global variable and returns.
+- `return_constant_7`: Returns the constant an address in d0 to the caller without any other effect.
+- `set_byte_and_call_handler`: Writes a byte to a structure offset and calls another routine.
+- `clear_flag_and_call`: Clears a byte at offset 31 of a structure in a6, then calls another routine.
+- `clear_flags_and_call_handler`: Clears a flag bit in a structure, clears a byte in another structure, and calls a handler via a base pointer.
+- `validate_and_update_speech_buffer`: Validates a series of length and offset fields against certain range limits, updates a speech buffer structure with new pointer and length values, and then scans a string buffer backwards for a comma or hyphen or a space to update a length or offset field.
+- `check_and_store_value`: Compares a 16-bit value in d1 against 392, and if it is not greater, stores it at offset 30 of the structure pointed to by a5; then loads a 16-bit value from offset 50 of the structure pointed to by a2 into d1, compares it against 65, and if it is not greater, sets d3 to -26 and jumps to another routine.
+- `update_string_offset_check_2`: Checks if a 16-bit value in d1 is less than or equal to 320, writes it to offset 28 of a structure pointed to by a5, then checks if d1 is zero or one before branching to another routine or continuing to update a string offset or buffer bounds.
+- `update_string_offset_check`: Stores a 16-bit value from d1 into offset 48 of a structure pointed to by a5, then checks if d1 is zero or one, otherwise it jumps to another routine.
+- `update_string_offset`: Stores a 16-bit value from d1 into an offset of 38 in a structure pointed to by a5, then compares a 16-bit value from a2 or a5 into d1 against 4998 and branches if it is not greater or otherwise jumps to another location.
+- `check_string_length_and_update_pointer`: Compares a 16-bit value in d1 against a constant and, if not greater, stores d1 into a 16-bit offset in a structure in a5, then checks if a 16-bit value from a structure in a2 is non-zero and, if not, jumps to a different part of the routine.
+- `scan_string_for_delimiters_2`: Scans a string buffer backwards from a pointer or offset to find a comma or a hyphen, or alternatively searches for a space, and updates a pointer or offset or length field in a structure.
+- `update_string_buffer_bounds`: Updates a length or offset field in a structure and then scans a string buffer backwards for a comma or hyphen, or alternatively searches for a space, updating a length or pointer field in the structure accordingly.
+- `set_flag_and_call_2`: Copies a long-word from one offset in a structure to another offset in the same structure and then branches to another routine.
+- `set_flag_and_call`: Sets a 32-bit value at offset 32 of a structure in a1 to zero, copies a byte from d0 to offset 31 of that structure, then calls another routine.
+- `scan_string_for_delimiters`: Scans a string backwards from a pointer or offset to find a comma or a hyphen, or alternatively searches for a space, and updates a pointer or index in a structure accordingly; otherwise it returns.
+- `shift_and_store_value_2`: Loads a long-word, copies a word, shifts it, subtracts a value, and compares a byte from a table against a constant; if the comparison fails, it loops; otherwise, it checks a bit, and if a bit is set, it stores a word in a structure, clears a long-word, and jumps to another routine.
+- `shift_and_store_value`: Loads a word from a structure in a5, shifts it right by one, stores the result back to offset 156 of that structure, clears a long-word at offset 150 of that structure, and branches to another routine.
+- `initialize_speech_buffer_and_copy_table`: Initializes a speech buffer structure by clearing certain offsets, setting a byte to 75 and another to 65, and copying a pointer from a structure in a2.
+- `initialize_speech_buffer_data`: Loads a longword from an offset of 24 in a structure, writes a byte from it to an offset of 67 in another structure, sets a register to 34, sets another register to 65537, and calls a routine.
+- `initialize_speech_buffer_structure`: Initializes a structure with a pointer to a global variable, sets a length field, and calls two routines to populate certain fields.
+- `calculate_buffer_size`: Copies a byte from offset 68 of a structure in a2 to d0, doubles d0, multiplies d0 by 68, sets d1 to a constant, calls a routine, and if d0 is not zero, sets d0 to a constant before branching to another routine; otherwise it branches to another routine.
+- `copy_word_table_to_buffer`: Stores a pointer in a global variable and copies 34 words from a table in a global variable to a buffer pointed to by an argument, writing each word twice per iteration, repeating for a count derived from a byte in a global variable.
+- `frag_btst_andi`: Short code fragment that tests bit d0 of d2 (2 times in a row), then masks d3 with 2, then masks d3 with 3, then tests bit d1 of d4.
+- `handle_io_and_free_resources`: Writes a byte and a word to a global variable, calls a routine via a global variable, conditionally calls two other routines via the same global variable, clears a word in the global variable and returns a combined value.
+- `check_value_and_return`: Tests a word at an offset of a5 and, if it is greater than zero, sets d3 to zero before returning.
+- `parse_narrator_command_string`: Parses a string or command sequence, updating a buffer or table with command-related metadata and a calculated offset, and updates a counter or pointer-based state in a structure.
+- `adjust_and_branch_on_value`: Negates a register, adds a constant, and branches or otherwise returns based on a comparison of a register against a constant.
+- `process_narrator_string_character`: Parses a string or buffer, checking for control characters and updating a secondary buffer with character or formatting metadata.
+- `update_narrator_buffer_and_check_string`: Updates a buffer with a byte from a register, manages a buffer index, and scans a string or buffer for a specific terminator or character while updating a length or offset field in a structure.
+- `check_buffer_flag`: Compares a byte in d1 to 5, and if it is not equal, sets bit 5 in a memory location calculated from a6 and d3, then branches to another routine.
+- `update_buffer_flag`: Compares a byte in d1 to a constant, and if it is not equal to that constant, sets bit 4 in a memory location calculated from a6 and d3, then jumps to another routine.
+- `update_narrator_buffer_index`: Writes a byte from d1 to a memory location calculated from a2 and d3, increments d3, and if d1 is not one or two or if d3 is less than five-hundred-twelve, it subtracts a longword from a structure offset in a5 from a0, stores the result in a structure offset in a5, and otherwise returns.
+- `compare_buffer_range`: Subtracts a longword from an offset of 146 in a structure from a pointer in a0, compares the result to a word at an offset of 156 in a structure, and if the result is not greater than or equal, clears a byte at an offset of 51 in a structure and a byte at an offset of 102 in a structure before branching to another routine.
+- `increment_pointer_value`: Copies a pointer from a register to a temporary register, subtracts a constant value from that pointer, and then increments the resulting pointer by one before returning.
+- `update_narrator_buffer_state_2`: Clears a register, loads a byte from a table, and if it is not zero, otherwise it decrements a counter and jumps to another routine.
+- `update_narrator_buffer_state`: Checks a bitmask in a table and, if a condition is met, resets a sequence of bytes in a buffer and increments a counter, then calculates a difference and stores it in a global variable before returning a 32-bit value.
+- `store_register_to_memory_2`: Stores a 16-bit register value into a global variable and sets the condition codes.
+- `update_string_flags`: Iterates through a null-terminated string, checking a bitmask in a table, and sets bit 4 of a byte or a byte at a relative offset in the string or a nearby structure based on certain bit-test results.
+- `mask_and_set_bit`: Masks certain bits in d2, and if the result is zero, branches to another routine; otherwise it sets bit 4 of a byte at offset -3 of a structure in a0 and branches to another routine.
+- `check_and_set_bit_2`: Loads a long-word from a table, masks certain bits, and if the result is zero, branches to another routine; otherwise it compares a byte at offset -2 of a structure in a1 to a constant, and if it does not match, branches to another routine; otherwise it sets bit 4 of a byte at offset -3 of a structure in a0 and branches to another routine.
+- `empty_stub_10`: Empty routine: returns to the caller immediately without doing anything.
+- `apply_text_formatting_attributes_2`: Iterates through a source string, checking for specific control characters and applying bitwise flags or bitwise modifications to a destination buffer, or setting a bit in a separate buffer, then returns.
+- `apply_text_formatting_attributes`: Iterates through a string in memory, checking for specific control characters and applying bitwise flags (such as bit 7 or bit 6) to a destination buffer or a secondary table, while skipping or processing certain characters based on a lookup table.
+- `apply_text_formatting_to_buffer`: Iterates through a source string, looking up formatting flags in a table, and applies bitwise modifications to a destination buffer, including setting high bits and masking certain bits based on the presence of specific control characters or flag-driven logic, then returns or otherwise returns if a termination or error flag is encountered.
+- `update_d5_register`: Subtracts the value in d2 and one from the value in d0, then stores the result in d5 and branches to another routine.
+- `empty_stub_11`: Empty routine: returns to the caller immediately without doing anything.
+- `validate_and_advance_string_buffer`: Iteratively compares a source buffer against a target string, checking for end-of-string markers and specific bit flags in the buffer, and calls compare_and_skip_string_segments or other routines to advance or validate the buffer pointer or write a byte from the buffer to a target memory location if certain conditions are met; otherwise, it returns or loops.
+- `compare_and_skip_string_segments`: Compares a source string or buffer against a target string, skipping or advancing pointers based on certain bit flags or end-of-string markers, and calls another routine or returns otherwise.
+- `check_buffer_byte`: Increments d1, checks if a byte at offset 6 of the pointer in a0 is equal to 255, and if not, calls another routine; otherwise it returns or branches to another routine.
+- `test_buffer_bit`: Tests bit 5 of a byte at an offset of 3 from the pointer in a0 and branches to another routine if the bit is not set.
+- `test_bit_with_table_lookup`: Loops reading a byte from a buffer and a word from a table indexed by a word, modifies the word based on bits in the byte, and exits when a specific bit is set or a termination condition is met.
+- `check_buffer_size`: Loads a word from a structure in a5, compares it against 512, and if it is less than that value, sets the certain flags in the status register and branches to another routine.
+- `shift_bytes_and_clear_fields`: Increments a word counter in a structure and shifts bytes backward in three buffers by a computed count, then writes a byte from a register and two zero bytes to the new ends of the buffers.
+- `execute_multiple_subroutines_2`: Calls a sequence of seven different subroutines and clears d0 before returning.
+- `update_pointer_and_clear_byte`: Loads a pointer from offset 40 of a structure in a5 into a6, checks if a byte at the address in a6 is equal to 255, and if not, loads a pointer from offset 40 of a structure in a5 into a6 and writes 160 to offset 7 of that pointer's structure, then returns.
+- `clear_and_advance_pointer`: Clears a byte at offset 7 of the structure in a6, increments a6 by 8, and branches to another routine.
+- `check_buffer_end_byte`: Loads three pointers from a structure in a5, reads a byte from the first pointer, and if that byte is not 255, otherwise it returns.
+- `decode_buffer_stream_3`: Decodes a stream of bytes by checking a bit, potentially updating a destination pointer and a status byte, and calls routines to handle pointer increments and stream decoding.
+- `decode_buffer_stream_2`: Decodes a stream of bytes by checking a bit, potentially updating a destination pointer and a status byte, and calls routines to handle pointer increments or flag setting, while looping if a certain byte value is not encountered.
+- `decode_buffer_stream`: Decodes a stream of bytes, updating a destination pointer and a status byte, and calls routines to handle pointer increments or flag settings based on certain bit patterns or end markers.
+- `test_and_set_bit_six`: Tests bit 6 of d1 and, if it is set, sets bit 2 or bit 5 of a byte at the address in a2, otherwise it branches to another routine.
+- `set_buffer_bit_flag`: Tests bit 5 of d1 and, if it is set, sets bit 2 or bit 5 of a byte at the address in a2 and branches to another routine.
+- `set_buffer_flag`: Sets bit 2 of a byte at the address in a2, increments a2 by 1, and branches to another routine.
+- `increment_three_pointers`: Increments three different pointers in a0, a1, and a2 by 1 and branches to another routine.
+- `calculate_set_size`: Calculates a value based on a count of certain bytes found in a table and calls a routine that stores a longword from d0 into a structure in a5 and updates a pointer at offset 54 of that structure.
+- `allocate_and_store_pointer`: Stores a longword from d0 into a structure in a5, calculates a new address based on d0, stores that new address into offset 54 of the structure in a5, calls a memory allocation routine, and if d0 is not zero, sets the certain flags in the status register and increments a7 before returning.
+- `update_buffer_pointer`: Stores a longword from d0 into a structure in a5, checks a byte at offset 219 of that structure, and if not zero, loads a new pointer from a structure in a5, calls another routine, and if d0 is not zero, stores that value back into a structure in a5 before returning.
+- `expand_string_to_buffer_with_attributes`: Iterates through a source buffer, decoding or expanding certain byte values into a multi-byte sequence, and writes the resulting characters and associated attribute or formatting bytes into a destination buffer.
+- `expand_string_to_buffer`: Iterates through a source buffer, decoding or expanding certain byte values into a multi-byte sequence, and writes the resulting characters and associated metadata or control bytes into a destination buffer.
+- `parse_string_to_buffer`: Reads a sequence of bytes from a source pointer, decoding or expanding certain byte values into a multi-byte sequence (including a byte, a byte, a byte, and a byte) that is written to a destination buffer, and terminates or skips certain bytes if a certain value is encountered.
+- `interpolate_buffer_values_3`: Traverses a list of pointers, and if certain conditions involving a table and a flag are met, performs a loop that calculates and writes interpolated values to a buffer, otherwise it increments pointers and continues the loop.
+- `check_buffer_flags`: Shifts a register, loads a value from a table using an offset, and if certain bits are set, increments a pointer and loops back to a previous instruction.
+- `interpolate_buffer_values_2`: Performs a weighted interpolation or a blending of a byte or word between two memory locations and updates a pointer, then loops or returns.
+- `interpolate_buffer_values`: Performs a weighted interpolation or blending of a byte or word between two memory locations and updates a pointer, then loops or returns based on a counter or a terminator byte.
+- `increment_a6_and_branch`: Increments a6 by 1 and branches to another routine.
+- `update_string_table_from_stream`: Iterates through a stream of bytes, using certain bits to index a table and calculating a range or value, then writes zeroed or initialized entries into a destination table or structure.
+- `update_table_from_stream_3`: Reads a byte from a source pointer, masks it, and uses it to index a table, then checks bits in a table entry and loops or otherwise returns.
+- `update_table_from_stream_2`: Reads a byte from a pointer in a0 and writes that byte to a table at an offset determined by a byte in d7, then loops to process further bytes or otherwise returns.
+- `update_table_from_stream`: Reads a byte from a pointer in a0, writes that byte to a table at an offset determined by a byte in d7, and branches or otherwise returns.
+- `parse_narrator_command_stream_2`: Iterates through a command stream to update a table of values, clearing or setting bytes and words in a buffer or table based on length or pointer values found in the stream, and returns if an end-of-stream marker is encountered.
+- `parse_narrator_command_stream`: Iterates through a stream of bytes, parsing command or data length or pointer values, and updates a table of values or a buffer with zeroed or specific byte values.
+- `calculate_remaining_buffer_size`: Calculates a remaining byte count by subtracting two byte-sized values from a third byte-sized value, stores the result in a register, and branches to another routine.
+- `increment_pointer_and_loop_2`: Increments a pointer in a6 by 8, then checks a loop counter in d1 and branches back to the start of the routine if d1 is not zero, otherwise it clears a byte at offset 2 of a6, sets a byte at offset 3 of a6, and sets d1 and d4 before branching.
+- `increment_pointer_and_loop`: Increments a pointer in a6 by 8, then checks a loop counter in d1 and branches back to the start of the routine if d1 is not zero, otherwise it sets d1 to zero, moves a byte from d3 to d1, and branches to another routine.
+- `clear_and_copy_loop`: Clears a word in a structure, clears a byte at an offset, and loops if bit 31 of d5 is not set, copying a word from d6 to a structure and incrementing a0 before branching to another routine.
+- `initialize_loop_parameters`: Clears d1, d4, and d3, and copies a byte from d0 to d1 before branching to another routine.
+- `copy_triple_pointers_conditionally`: Loops through a list of pointers, and if a bit in a global variable lookup is not set, copies a byte and a word to three different memory locations, then writes a terminator byte to those locations before returning.
+- `write_byte_to_three_pointers`: Writes the same byte from a register to the memory locations pointed to by three registers and then loads a pointer from the stack into a register.
+- `call_subroutines_sequentially`: Calls two different subroutines and then returns.
+- `mask_buffer_end_byte`: Checks if the byte at the pointer stored at offset 744 in the structure in a5 is equal to 255; if not, it applies a bitmask of 240 to that byte and otherwise returns.
+- `check_buffer_end`: Loads a pointer from a structure in a5, reads a byte from that pointer, and if the byte is not equal to a certain value, branches to another routine; otherwise, it returns.
+- `process_status_flags`: Iterates through a buffer, checking bits in a table-referenced value, and updates a byte at a pointer or a byte at an offset with specific bit flags, or calls a routine to update status flags.
+- `update_status_flags_2`: Sets bit 1 of a byte at an offset from a pointer, then enters a loop that checks a table or buffer, potentially setting bit 2 or bit 0 of a byte.
+- `update_status_flags`: Sets bit 1 of a byte at an offset from a pointer, then enters a loop that checks a table or buffer, potentially setting bit 2 or bit 0 of bytes in a buffer and branching to another routine or returning if a terminator or specific value is found.
+- `set_bit_and_branch_2`: Sets bit 2 of a byte at the address in a3 and branches to another routine.
+- `set_multiple_bits_and_branch`: Sets bit 0 of a byte at offset -2 of a1, sets bit 1 of a byte at offset -1 of a1, sets bit 2 of a byte at offset -1 of a1, and branches to another routine.
+- `distribute_division_results_to_buffer`: Calculates a base division value and then iterates through a bit-encoded or compressed data stream, calculating and storing or distributing division-based results into a destination buffer at an offset relative to a pointer.
+- `calculate_weighted_offset`: Masks a byte in d0, checks a bit in a byte at the pointer in a2 and increments that pointer, and if the bit was set, shifts d0 left and adds it to a6 before branching to another routine.
+- `distribute_division_results_2_2`: Iterates through a buffer to calculate weighted offsets and stores the result of a division (from a structure member divided by a value read from the buffer) into a destination buffer.
+- `distribute_division_results_2`: Iterates through a buffer, calculating a weighted offset and performing a division of a value from a structure by a divisor, then stores the result.
+- `distribute_division_results`: Iterates through a buffer, calculating a weighted offset and performing a division of a value from a structure by a divisor, then storing the resulting byte into a destination buffer.
+- `calculate_division_loop`: Swaps d5, adds d6 to d5, divides d7 (loaded from a pointer in a5) by d5, stores the byte result in a structure, decrements a1 and a2, and loops if a branch back to an earlier instruction occurs.
+- `update_pointer_and_check_limit`: Loads a pointer from a structure, increments it, and checks if a byte at that pointer equals a certain value, otherwise it continues or returns.
+- `empty_stub_12`: Empty routine: returns to the caller immediately without doing anything.
+- `traverse_string_with_conditional_calls`: Iterates through a sequence of bytes using three pointers, checking specific bits in a table or a byte, and calls itself recursively if certain bit patterns or character values are encountered, otherwise it returns or continues the loop.
+- `check_bits_and_branch`: Shifts d5 left by two, loads a longword from a pointer in a4, checks a bit in d3, and if a certain bit is not set, loads a constant into d6 and branches.
+- `increment_three_pointers_and_branch`: Increments a1, a0, and a3 by 1 and branches to another routine.
+- `parse_text_stream_control_codes`: Iterates through a stream of encoded characters, checking specific bits in a control register and inspecting a lookup table or character offsets to decide whether to call other routines or skip certain control sequences.
+- `test_bits_and_call_routine`: Tests bits in a register and, if certain bits are clear, loads a constant into a register and calls another routine before branching or otherwise returning.
+- `test_bit_and_branch_8`: Tests bit 7 of d7 and, if clear, loads 38 into d1, calls another routine, and then branches to another routine.
+- `test_bit_and_branch_7`: Tests bit 4 of d7 and branches or otherwise tests bit 2 of a memory location, then loads a constant into d1, calls another routine, and branches.
+- `test_bit_and_call_subroutine`: Tests if bit 11 of a register is set; if not, it loads a constant into a register and calls another routine, otherwise it jumps to a different location.
+- `decode_text_stream_with_scaling`: Decodes a stream of encoded characters into a destination buffer, applying a scaling or offset adjustment based on a lookup table and conditional logic, and calls another routine to handle certain control or formatting characters.
+- `test_bit_and_branch_3`: Tests bit 1 of d6 and d7, and if bit 1 is clear in either, branches to another location; otherwise, it loads 16 into d1, calls another routine, and branches to another location.
+- `decode_text_stream_2`: Sets d1 to 22, calls another routine, and then branches to another location.
+- `decode_text_stream`: Decodes a stream of encoded characters from a source buffer into a destination buffer, using a lookup table and conditional logic to handle bit-shifted or modified characters, and calls another routine recursively or otherwise if certain bit flags or character ranges are encountered, otherwise it returns.
+- `compute_scaled_shifted_product`: The routine multiplies the low word of an input register by a word input and returns a combined value formed from the high word of the product and the low word shifted right by five bits after adding a constant.
+- `initialize_and_clear_buffers`: The routine stores several offsets relative to a base pointer into a global structure, increments a few of those pointers, clears a set of word fields, then zeroes six blocks of memory by iterating a fixed count.
+- `increment_and_call_subroutines`: Increments a 16-bit value at an offset of 136 in a structure in a5, then calls several subroutines and clears the condition codes before returning.
+- `process_encoded_text_stream_3`: Checks a bit in a memory location, tests a bit in a register, and if a certain condition is unable to be met, masks a register and increments a pointer or modifies a byte in a destination buffer.
+- `process_encoded_text_stream_2`: Checks a bit in a memory location, tests a bit in a register, and if a certain condition is met, masks a register and increments a pointer and a counter before loading a new byte from a memory location and branching to a previous instruction.
+- `process_encoded_text_stream`: Reads a stream of encoded bytes, applying a bitwise transformation and a scaling factor to certain values, and writes the resulting bytes to a destination buffer while updating a global counter and a pointer.
+- `set_flag_and_store_indices`: The routine ORs a constant into a byte addressed by a base pointer and an index, then stores two short values derived from an index and a conditional copy into fields of a global structure.
+- `process_string_control_tags`: Iterates through a buffer of control bytes and characters, updating a destination string or buffer based on certain bit-flags and control-character-driven logic, then performs a secondary loop to modify bytes in a secondary buffer using a pointer-based or index-based approach.
+- `modify_byte_based_on_bit_2`: Loads a word from a table using a scaled index, checks a bit, and if a certain condition is met, writes a byte to a location relative to a pointer in a6, otherwise it branches to another routine.
+- `modify_byte_based_on_bit`: Checks bit 4 of a byte at an offset relative to a pointer in a6, and if certain conditions or bit-masking results are met, modifies a byte at a certain offset in a6.
+- `update_structure_pointers`: Decrements three pointers in a6-based structure, copies the first pointer to offset 124, the second to offset 132, and the third to offset 128, then moves d4 into d0 and branches to another location.
+- `update_byte_on_condition_2`: Sets a bit in a byte at an offset relative to a pointer, copies a register to another register, and checks if a byte at an offset in a table equals certain values, otherwise it sets a register to a constant, or-s a constant into a byte at an offset, and branches to a previous instruction.
+- `update_byte_on_condition`: Checks bit 5 of a byte at an offset relative to a4, and if certain conditions or a comparison or a certain sign or a certain value check fails, clears a byte at an offset relative to a6.
+- `swap_and_clear_byte_flags`: Swaps a byte between two positions in a table addressed by a base pointer and an index, clears the source byte when the positions differ, and then decrements an index, otherwise it returns.
+- `load_pointer_and_counter`: Loads a pointer from a global variable into a1 and moves a value from d4 into d0, then calls another routine.
+- `set_bits_in_loop`: Sets a bit in a range of memory using a loop that decrements a counter.
+- `or_mask_into_buffer_with_early_exit`: The routine selects a mask based on a control byte, then ORs that mask into a series of bytes in one buffer while checking a flag in another buffer and returning early if the flag is set.
+- `set_tile_and_mask`: The routine updates a byte in a screen buffer using a mask derived from a map byte, and optionally masks and sets a flag in another byte based on a scan leftwards in a second buffer.
+- `accumulate_table_entries`: Reads a short value from a structure in a5, and if a certain field is zero, calls several routines and then enters a loop that adds a short value to a sequence of words in a table.
+- `clamp_and_store_char`: Calculates a value based on several registers, clamps it between a lower and upper bound, and stores the resulting byte at an address formed from a pointer in a5 and an offset in d5w.
+- `clamp_value_and_store_char`: The routine clamps a short input to a lower and upper bound and stores the resulting byte at an address formed from a base pointer and an index.
+- `adjust_table_values_loop_2`: Performs a multi-pass modification of a byte array, where the first pass applies a scaled difference or constant, the second pass scans backward to apply a scaled absolute difference between current and previous valid entries, and a third pass applies a scaled offset based on a masked value from a secondary table, otherwise it returns.
+- `adjust_table_values_loop`: Repeatedly computes an absolute difference between two table entries, scales it and adds the result to a destination byte, and scans backwards through a range using flag bits to locate entries, then updates a table entry based on a flag and a scaled difference.
+- `compute_scaled_char_values_3`: Iterates backwards through a range of indices, calculating scaled character values using multiplication and bit-shifting, and writes results to a destination buffer.
+- `compute_scaled_char_values_2`: Adds 64 to a register, shifts it right by 7, and then calls another routine that loops over a range of indices to compute scaled values using multiplication.
+- `compute_scaled_char_values`: Loops over a range of indices, using flag bits to select entries and computing scaled character values from two tables with multiplication and shifts, then copies and modifies a byte from a table before returning.
+- `load_pointers_and_register`: Loads a pointer from an offset 104 of a structure in a5 into a0, loads a pointer from offset 112 of a structure in a5 into a1, and copies a word from offset 158 of a structure in a5 into d0 before branching to another routine.
+- `update_string_attribute_table_2`: Updates a secondary attribute table by calculating a scaled, bit-shifted offset based on values in a primary attribute table and a third table, then applies this or a related value to a byte in the secondary attribute table.
+- `update_table_with_arithmetic`: Adds a constant to d2, shifts it right, and adds the result to a byte in a table, then loads a byte from a6-based address, extends it to a word, and performs a signed multiplication before branching.
+- `modify_table_with_arithmetic`: Adds 64 to d2, shifts d2 right by 7, and adds the result to a byte in a table at a6-based offset, then clears d2, loads a byte from a6-based offset into d2, subtracts 110, multiplies d2 by a negative constant, and either subtracts 64 or branches to another location.
+- `modify_memory_and_branch_2`: Adds 64 to d2, shifts d2 right by 7, and adds the result to a byte in a table, then performs several arithmetic operations on d2 and branches.
+- `modify_memory_and_branch`: Adds 64 to a register, shifts it right by 7, and adds the result to a byte in a table, then performs several subtractions and an addition involving a table and a register before branching to another routine.
+- `add_to_memory_and_branch`: Adds a byte from d2 to a byte at an offset relative to a2 and then branches to another routine.
+- `update_string_attribute_table`: Iterates through a string or table, applying a scaling factor and bit-shifted offset to certain bytes, and updates a secondary attribute table based on the maximum value found in a range of bytes.
+- `modify_string_attributes_with_offset_2`: Adds 64 to d2, shifts d2 right by 7, and adds the result to a byte in a table, then extends d2, multiplies it by d7, and performs arithmetic before branching.
+- `modify_string_attributes_with_offset`: Iterates backwards through a string buffer, applying bitwise-calculated offsets or modifications to bytes in a destination buffer based on certain bit-flags or values found in a source attribute table, and checks for a maximum value in a secondary buffer.
+- `update_string_display_attributes`: Iterates backwards through a string or buffer, applying bitwise-calculated offsets or modifications to bytes in a destination buffer based on certain bit-flags and a maximum-value check, then returns.
+- `apply_attribute_scaling_to_string`: Iterates backwards through a range of memory, calculating a scaled, bit-shifted offset or a fixed offset based on values in a primary attribute table, and updates a secondary attribute table.
+- `multiply_and_branch_on_sign`: Loads a byte from a table indexed by a2 and d0, sign-extends it, multiplies it by 102, and then either branches or subtracts 64 before branching to another routine.
+- `modify_register_and_store_byte`: Adds 64 to d1, shifts d1 right by 7, and adds the result to a byte at a memory location indexed by d0 and a3, then branches to another routine.
+- `adjust_tile_heights_with_mask`: Iterates over a range using a register as a counter, updates a running maximum in a register, and then copies a modified byte from a source buffer to a destination buffer using a loop.
+- `load_pointers_and_branch_2`: Loads a pointer from a global variable into a2, loads another pointer from a global variable into a0, clears d1, and sets d0 to a value from d4 before branching to another routine.
+- `modify_buffer_with_scaled_value`: Iterates backwards through a buffer, and if a certain bit is set in a byte, calculates a new value based on a constant and a byte from another buffer, then adds a bit-shifted version of that value to the buffer.
+- `scale_buffer_by_signed_factor`: Adds 64 to d1, shifts d1 right by 7, and adds the result to a byte at a memory location indexed by d0 and a2, then loops backwards through d0 until it returns.
+- `modify_buffer_with_offset_and_mask`: Iterates backwards through a buffer, applying a subtraction-based offset to bytes if a specific bit is set, then enters a second loop that performs conditional byte-swapping, bit-masking, and arithmetic adjustments to multiple buffers based on bit-checks and a counter-based loop that calls itself recursively.
+- `swap_and_modify_buffer_bytes`: Iterates using a register as a counter, swaps bytes between two buffers, subtracts a value from a byte in a buffer, and then adds a constant to a byte in a buffer.
+- `update_buffer_with_masked_bits_2`: Iterates through a buffer, copying bytes and applying bitwise masks or arithmetic adjustments to a destination buffer, while checking a bitmask in a secondary table to determine if further processing or error-correction or bit-shifting or value-adjustment or copying should occur, and calls another routine to handle certain conditions.
+- `update_buffer_with_masked_bits`: Iterates using a register as a counter, copies a byte from one buffer to another, and then adds a bit-shifted, masked version of a byte from a third buffer to a byte in a buffer.
+- `load_address_and_call`: Loads a long address into a4 and calls another routine, then branches to another routine.
+- `load_address_and_branch_3`: Loads a constant address into a4, calls another routine, and then branches to another address.
+- `load_pointer_from_table`: Loads a longword from a table offset by a value in a5 into a4, moves a constant into d6, moves d5 into d0, and branches to another routine.
+- `transform_and_find_maximum_2`: Iterates backwards through a buffer to apply a bitmask-based weight and copy bytes, then searches for a range of bytes that does not have a specific bit set, calculates a scaled value based on the range length, and performs a secondary pass to copy and offset bytes in a destination buffer while updating a running maximum or setting a terminator byte.
+- `transform_and_find_maximum`: Decrements d0 in a loop if a bit is set in a table, then copies a range of bytes from one buffer to another while subtracting a calculated constant and adding 5, and if a certain byte equals backspace, it finds a maximum value in a buffer and writes a calculated byte to a global variable.
+- `copy_and_transform_buffer`: Copies a range of bytes from one buffer to another while subtracting a constant, then if a certain byte equals backspace, it finds a maximum value in a buffer, calculates a scaled value, and writes it to a destination buffer and a secondary buffer, otherwise it writes a constant or a different constant to a buffer.
+- `prepare_accumulation_registers`: Clears two registers and moves a value from a register into another register before branching.
+- `accumulate_bytes_and_write_results`: The routine accumulates bytes from a source area into a register, keeps a running maximum, derives a scaled character value, and writes that value and a derived value to several destination buffers with a conditional copy.
+- `decrement_and_initialize_pointers`: Loads three pointers from a structure in a5, decrements each pointer by one, and branches to another routine while moving a 16-bit value from d4 into d0.
+- `modify_string_with_complex_scaling`: Iterates backwards through a string, checking bit flags in a table-based lookup, and applies a scaled, bit-shifted offset to multiple destination pointers or string buffers based on calculated values.
+- `modify_string_with_scaled_value_3`: Loads a pointer from a5-based offset, loads a byte from that pointer, and if the value minus a constant multiplied by a constant is not positive, it subtracts a constant and branches to another routine.
+- `modify_string_with_scaled_value_2`: Iterates backwards through a string, checking for specific bit patterns and using a table-based lookup to calculate a value, then modifies certain string buffers or pointers.
+- `modify_string_with_scaled_value`: Iterates backwards through a string, checking for specific bit patterns and using a table-based lookup to calculate a value, then modifies characters in a string or a secondary buffer by adding or subtracting a bit-shifted version of that calculated value.
+- `setup_string_loop_range`: Copies d4 to d7, decrements d7, and if d7 does not equal d0, sets d7 to 64 and loops back to a previous instruction.
+- `set_register_and_branch_6`: Sets d7 to 86 and branches to another routine.
+- `calculate_scaled_offset_2`: Sets d7 to 26, loads a pointer from offset 120 of a structure in a5 into a3, loads a pointer from offset 100 of a structure in a5 into a6, clears d2, loads a byte from a memory location pointed to by a3 and d0 into d2, sign-extends d2 to a word, multiplies d2 by 26, and if the result is negative, subtracts 64 from d2 before branching to another routine.
+- `apply_scaled_attribute_offset`: Adds 64 to a register, shifts it right by 7, and adds or subtracts this value from bytes at an offset in two different buffers before looping backwards using a counter in d0.
+- `branch_to_next_routine`: Performs an unconditional branch to another address.
+- `copy_and_adjust_bytes_with_feedback`: The routine copies bytes between buffers, updates a feedback value by multiplying it with a table entry and shifting, subtracts the feedback from a byte, and writes adjusted bytes to two output areas.
+- `execute_multiple_subroutines_3`: Clears all eight data registers, then performs a series of calls to other routines using pointers derived from an offset of 40 in a structure in a5 and an offset of 40 in a6, finally calling another routine if a byte at offset 219 of the structure in a5 is non-zero.
+- `call_subroutine_with_offsets`: Loads a pointer from a global variable, adds a constant offset, and calls another routine, repeating this process twice more with different offsets before returning.
+- `interpolate_and_store_bytes`: Reads two bytes from a buffer, computes a scaled difference based on an index, accumulates the result, and stores successive byte results into the buffer at regular intervals.
+- `scan_for_sentinel_byte`: Increments d1 by 8 and reads a byte from a table at a0 plus d1, then checks if that byte equals 255 and branches back to an earlier instruction if it does not.
+- `check_condition_and_increment_pointer`: If d6 does not equal a certain value and d1 does not equal 8, it adds 8 to a0 and branches back to a previous instruction.
+- `execute_interpolation_subroutine`: Calls another routine and then performs an unconditional branch.
+- `skip_padding_bytes_2`: Increments d1 by 8 and checks if a byte at a0 plus d1 is zero or 255, branching back to an earlier instruction if the byte is neither zero nor 255.
+- `skip_padding_bytes`: If d1 does not equal 8, it adds 8 to a0 and branches back to a previous instruction.
+- `skips_string_padding`: Increments a pointer or a global variable by a fixed amount if a certain number of null bytes are encountered, otherwise it returns if a certain byte value is detected.
+- `parse_string_control_codes`: Iterates through a buffer, using certain bit patterns or characters to advance a pointer or copy blocks of data from a table into a destination string, potentially modifying bytes or inserting tab characters.
+- `process_buffer_and_string`: Iterates through a buffer, potentially updating a pointer and modifying bytes, and if certain bit patterns or characters like an asterisk or plus sign are found, it calculates a new pointer and copies a fixed number of bytes from a source to a destination.
+- `offset_source_pointer`: Shifts a register left by 3, adds it to a pointer, and then performs an unconditional branch.
+- `modify_index_value`: Shifts a value in d3 right by two, and if the result equals 42, sets d3 to 96 and jumps to another address; otherwise, it jumps to another address.
+- `update_index_value`: Compares d3 to 43 and, if it is not equal, branches to another routine; otherwise, it sets d3 to 97 and branches to another address.
+- `update_index_on_match`: If d3 does not equal 44, it branches to another routine; otherwise, it sets d3 to 98 and branches to another address.
+- `copy_bytes_with_offset`: Iterates using a register as a counter, copies bytes from a source buffer to a destination buffer while incrementing the source pointer, and then performs an unconditional branch.
+- `initialize_table_pointers`: Loads several pointers or addresses relative to a5 or a constant into a0, a1, a2, a4, and a6, and sets certain registers to constant values before branching to another routine.
+- `set_bit_and_check_byte`: Sets bit 31 of d4, clears d0 and d2, reads a byte from a table into d0, and if that byte does not equal d5, otherwise it returns.
+- `parse_string_descriptor_table`: Iterates through a table of descriptors, using a byte-masked value to determine if it should perform a block copy of 8-byte chunks or calculate a new pointer and apply bitwise masks and bit-shifts to a target buffer.
+- `parse_string_table_entries`: Iterates through a table of string or data descriptors, updating a target buffer or structure with bit-masked or bit-shifted values, and copies blocks of bytes if a certain byte value is one or two.
+- `calculate_scaled_index_offset`: Multiplies the value in register d2 by eight and adds the result to the pointer in a6, then branches to another routine.
+- `update_buffer_values_2`: Loops through a buffer, copying bytes from a global table using a pointer, and increments the pointer by 8 or skips 8 bytes if a certain byte value is encountered, or stops if a certain byte value is encountered.
+- `update_buffer_values`: Loops through a buffer, copying a byte from a source pointer to a destination pointer, and then increments the source pointer by 6 before branching back to an earlier instruction.
+- `empty_stub_13`: Empty routine: returns to the caller immediately without doing anything.
+- `prepare_read_parameters`: Sets several registers to zero or small constants, calculates a value in d2 by shifting d1, loads a byte from a6-based offset into d3, and if that byte does not equal a constant, it branches to another routine; otherwise it returns immediately.
+- `update_parameter_byte`: Adds a byte from an offset of 24 in a structure to a value in d0, then loops to repeat this for a certain number of iterations, finally storing a bit-shifted version of d0 back to the same offset in the structure and adjusting the stack pointer.
+- `calculate_buffer_index_2`: Loads a byte from a structure offset, compares it to a constant, and returns or branches to another routine based on the comparison.
+- `calculate_buffer_index`: Performs a loop that calculates a value based on a running sum, updates a byte in a structure at an offset, and increments a pointer by 8, continuing until a certain byte in a table matches a value in a register.
+- `scan_string_buffer`: Loads several pointers into a0, a2, a4, and a6, clears d2 and d0, reads a byte from a buffer into d0, and if that byte is not 255, otherwise it returns, otherwise it loops back to a previous instruction.
+- `process_string_buffer_2`: Iterates through a buffer, checking for specific characters and updating a byte in a structure or performing a right-shift and addition to a byte in a structure, then returns or continues if a certain byte is not certain value.
+- `modify_structure_byte`: Decrements a register, adds a constant to a byte at an offset in a structure, increments a pointer by 8, and loops using a decrementing register before branching to another routine.
+- `modify_structure_byte_2`: Sets a register to a negative constant and branches to an earlier instruction in another routine.
+- `prepares_loop_counter_and_jumps`: Loads a signed constant of negative two hundred fifty or or negative two hundred fifty-four into a register and jumps to a previous instruction in another routine.
+- `prepares_branch_target`: Loads a signed constant into a register and branches to a location within a previously called routine.
+- `set_structure_byte`: Decrements a register, writes a constant byte to a byte at an offset in a structure, increments a pointer by 8, and loops using a decrementing register before branching to another routine.
+- `adjust_structure_byte`: Decrements a register, reads a byte from a structure, modifies it by subtracting a constant and shifting right, writes the result back to a byte at an offset in that structure, increments a pointer by 8, and loops using a decrementing register before branching to another routine.
+- `decode_nibble_checksum_bytes`: Reads a pointer and a count from a structure pointed to by a5 and processes a byte array in two passes, computing a checksum from low or high nibbles and writing the result back into the third byte of each group while masking the appropriate nibble.
+- `update_signal_and_loop`: Loads a pointer from a global variable, calls a routine using a pointer from that global variable, stores the result in a structure, calls another routine using a pointer from the global variable, stores the result in a structure, calls another routine using a pointer from the global or a structure, updates a global variable with a bitmask, and then enters an infinite loop that calls another routine.
+- `update_status_byte`: Checks a bit in a byte at an offset in a structure and returns if set; otherwise, it sets a bit, calls another routine, and potentially updates a global pointer if a certain value is not returned.
+- `clear_bits_in_byte`: Clears bit 1 and bit 0 of a byte at an offset in a structure pointed to by a2.
+- `setup_speech_buffer_and_dma`: Initializes a table of pointers, calculates a buffer size, and configures a structure with a DMA-ready string buffer and a bitset, then calls a routine to clear a memory block and sets a bit in a byte at offset 108 of a structure.
+- `initialize_string_buffer_and_set_dma`: Copies a block of memory, clears a portion of a structure, and sets a bit in a byte at offset 108 of a structure.
+- `update_string_buffer_with_encoded_values`: Iterates through a buffer, calculating new byte values by summing or masking bytes from a source table and writing the results to a destination buffer, while decrementing a counter in a structure and recursively calling itself or another routine when the counter reaches zero.
+- `parse_string_and_execute_callbacks`: Parses a string or a sequence of bytes from a buffer, updating a global structure, and if a specific bit in a flag or a certain byte value is encountered, it clears that flag, sets a hardware register, and executes a list of function pointers from a table.
+- `decode_string_with_table_lookups`: Iterates through a source buffer, calculating new byte values by masking or summing bytes from a table and writing the results to a destination buffer, while updating a counter or pointer in a structure.
+- `parse_string_and_execute_callbacks_2_2`: Iterates through a buffer to parse a sequence of bytes, updating a structure or a global variable, and calls a sequence of callback function.
+- `parse_string_and_execute_callbacks_2`: Iterates through a buffer to parse a sequence of bytes, updating a structure or a global variable, and calls a sequence of callback functions if a specific condition or end-marker is met.
+- `modify_register_and_branch`: Decrements a register, and if it is not negative, writes a register value to a structure offset before branching to another location.
+- `execute_dma_sequence`: Checks a bit in a structure, potentially clears it and sets a hardware register, then loops through a list of function pointers, calling each one, and finally checks the bit again to potentially set a hardware register.
+- `enable_dma_if_flag_set`: Tests a flag byte in a structure pointed to by a5 and, if set, writes a value to a custom hardware register that enables DMA channels by setting bit 15 of DMACON.
+- `process_interrupt_logic`: Increments a global byte, checks a byte against a value in a structure, and if they do not match, updates a structure, checks several conditions involving pointers and values, and if certain conditions are met, updates a structure, modifies a linked list, and calls another routine; otherwise, it decrements a global byte and potentially updates a global variable before returning.
+- `decrement_counter_and_enable_interrupts`: Reads a byte from an offset in a structure pointed to by a6, decrements it and writes it back, and if the byte was zero or one before the decrement, it writes a value to a global variable that sets the INTENA register with bit 15 set, which enables interrupts.
+- `calculate_address_offset`: Reads a byte from a structure, multiplies it by sixty-eight, and if a certain bit in a global variable is not set, calculates a new pointer address by adding this offset to a pointer retrieved from a structure and then returns.
+- `update_status_and_hardware`: Sets a bit in a structure, calls another routine, and if a certain bit is not set, potentially writes a value to a hardware register and loops through a counter to call another routine.
+- `update_status_bit`: Checks a bit in a structure, and if set, writes a value to a hardware register, then loops through a counter to potentially set a bit in a structure and return, or otherwise writes a value to a hardware register and returns.
+- `set_status_bit`: Sets bit 2 in a byte at an offset in a structure and then branches back to an earlier instruction.
+
+### generic
+
+- `return_constant_8`: Returns the constant an address in d0 to the caller without any other effect.
+- `return_constant_9`: Returns the constant an address in d0 to the caller without any other effect.
+- `return_constant_10`: Returns the constant an address in d0 to the caller without any other effect.
+- `return_zero_2`: Returns a constant zero value.
+
+### ramdrive.device
+
+- `initialize_d0_with_max_byte`: Loads d0 with a value where all bits are set and then returns.
+- `return_constant_21`: Returns the constant an address in d0 to the caller without any other effect.
+- `return_constant_22`: Returns the constant an address in d0 to the caller without any other effect.
+- `initialize_ramdrive_device_3`: Checks if a library is open, then iterates through a list of device structures to find a specific device, copies a header or signature, and initializes a global buffer with a certain length or content.
+- `initialize_buffer_and_copy_data`: Copies a sequence of bytes from a source pointer to a global buffer, then initializes a secondary buffer with a specific length or content, and subsequently copies a block of instructions and data into a new memory area while updating several pointers and a status flag.
+- `allocate_ramdrive_buffers`: Calculates a required buffer size based on a table-driven value, initializes a device structure with pointers to internal buffers and control fields, and links it into a global list.
+- `initialize_ramdrive_device`: Initializes a device structure by storing pointers to internal buffers and control fields, and links it into a global list.
+- `initialize_ramdrive_device_2`: Moves a pointer from a register to another register, loads a constant into a register, calls a routine, moves a pointer from a register to another register, loads a constant from a memory location into a register, and calls another routine before branching to a new location.
+- `traverse_linked_list_6`: Sets a global variable, increments a byte in a structure, and traverses a linked list while checking a bit in a structure, then calls another routine and decrements the previously modified byte.
+- `mask_and_enable_interrupts`: Checks if a longword is zero, otherwise subtracts a longword from it, masks the lower bits, moves the result to a register, calls a library function, decrements a byte in a global variable, and if a certain condition is met, sets bit 15 of the certain hardware register and restores registers.
+- `empty_stub_14`: Empty routine: returns to the caller immediately without doing anything.
+- `clear_global_register`: Clears a register and branches to another routine.

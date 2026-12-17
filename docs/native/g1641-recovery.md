@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 8424 |
-| code | 61280 |
-| data | 1706912 |
+| code | 61552 |
+| data | 1706640 |
 | padding | 2168 |
 | unused | 24576 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| EndCLI | 2 | 117 | 2 |
+| EndCLI | 2 | 208 | 2 |
 | Echo | 2 | 117 | 2 |
 | Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 1 of 2).adf:QUARTEX | 3 | 1803 | 75 |
 | Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 1 of 2).adf:RR | 6 | 16228 | 805 |

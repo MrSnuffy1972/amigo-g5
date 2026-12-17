@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (4522080 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 222 of 222 named (0 author symbols), 222 of 222 described (107 by rule, 93 by the local model) |
+| Functions named and described | pass, 219 of 219 named (0 author symbols), 219 of 219 described (107 by rule, 90 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1239 of 1239 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4415 of 4415 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4421 of 4421 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 4661 |
-| code | 12920 |
-| data | 3518994 |
+| code | 12924 |
+| data | 3518990 |
 | padding | 417 |
 | unused | 985088 |
 
@@ -30,9 +30,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Cytadela (1995)(Ariola Soft)(AGA)(Pl)[cr RYL](Disk 1 of 5).adf:CYTADELA | 3 | 141 | 9 |
 | Cytadela (1995)(Ariola Soft)(AGA)(Pl)[cr RYL](Disk 1 of 5).adf:bootblock | 1 | 12 | 1 |
 | logged disk load from Cytadela (1995)(Ariola Soft)(AGA)(Pl)[cr RYL](Disk 1 of 5).adf boot-block load | 1 | 161 | 4 |
-| logged disk load from Cytadela (1995)(Ariola Soft)(AGA)(Pl)[cr RYL](Disk 1 of 5).adf boot-block load | 1 | 808 | 52 |
+| logged disk load from Cytadela (1995)(Ariola Soft)(AGA)(Pl)[cr RYL](Disk 1 of 5).adf boot-block load | 1 | 812 | 50 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1166 | 43 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2110 | 110 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2112 | 109 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 2 |
 
@@ -141,12 +141,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_roxr_bra_10`: Short code fragment that copies the memory just below a0 (moving a0 down) to d5, then rotates d5 right through the extend flag by 1, then jumps to another point in the code.
 - `frag_move_roxr_bra_11`: Short code fragment that copies the memory just below a0 (moving a0 down) to d5, then rotates d5 right through the extend flag by 1, then jumps to another point in the code.
 - `frag_move_roxr_bra_12`: Short code fragment that copies the memory just below a0 (moving a0 down) to d5, then rotates d5 right through the extend flag by 1, then jumps to another point in the code.
-- `extract_bitstream_and_copy_bytes`: Extracts a sequence of bits from a source buffer in a0 by shifting and rotating through the carry flag, uses the resulting value as an index to copy bytes from a source to a destination, and decrements a counter in d2.
 - `frag_move_roxr_bra_13`: Short code fragment that copies the memory just below a0 (moving a0 down) to d5, then rotates d5 right through the extend flag by 1, then jumps to another point in the code.
 - `frag_move_roxr_bra_14`: Short code fragment that copies the memory just below a0 (moving a0 down) to d5, then rotates d5 right through the extend flag by 1, then jumps to another point in the code.
 - `frag_move_roxr_bra_15`: Short code fragment that copies the memory just below a0 (moving a0 down) to d5, then rotates d5 right through the extend flag by 1, then jumps to another point in the code.
 - `frag_moveq_sub_move_add_jmp`: Short code fragment that loads 13 into d0, then subtracts an indexed entry from a2 from d0, then copies d0 to d1, then adds d0 to d0, then adds d1 to d0, then adds d0 to d0, then jumps to another point in the code.
-- `extract_bits_and_copy_bytes`: Extracts a sequence of bits from a source buffer in a0 using a bit-shifting loop and uses the resulting value as an index to copy bytes from a table in a1 to a destination buffer in a1.
 - `frag_move_roxr_bra_16`: Short code fragment that copies the memory just below a0 (moving a0 down) to d5, then rotates d5 right through the extend flag by 1, then jumps to another point in the code.
 - `frag_move_roxr_bra_17`: Short code fragment that copies the memory just below a0 (moving a0 down) to d5, then rotates d5 right through the extend flag by 1, then jumps to another point in the code.
 - `frag_move_roxr_bra_18`: Short code fragment that copies the memory just below a0 (moving a0 down) to d5, then rotates d5 right through the extend flag by 1, then jumps to another point in the code.
@@ -232,7 +230,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `apply_bitmask_to_buffer`: Copies a pointer to a global variable, then loops through a buffer to perform bitwise OR and AND operations on specific byte offsets within a structure.
 - `expand_compressed_bitstream_data`: Reads a variable-length bitstream from a source buffer to extract indices, which are then used to fetch values from a lookup table and write them to a destination buffer.
 - `expand_bitstream_data`: Extracts a variable-length bit sequence from a bitstream in a0 to calculate an index, then uses that index to copy a specified number of bytes from a table in a1 to a destination buffer in a2.
-- `decode_bitstream_and_expand_data`: Extracts a sequence of bits from a buffer in a0 to form a value, then uses that value as an index to copy bytes from a table in a1 to a destination buffer, decrementing the destination pointer for each byte.
 - `extract_bitstream_and_decode_data`: Reads a sequence of bits from a memory buffer pointed to by a0, using bitwise shifts and rotations to reconstruct values, and uses these values to perform lookups and write data to a destination buffer pointed to by a1.
 - `frag_ori_bra_2`: Short code fragment that merges an address into d0, then jumps to another point in the code.
 - `search_and_populate_table`: Searches through a list of words for a value greater than a threshold, then calculates addresses and populates a global array with values derived from a table and multiplications.

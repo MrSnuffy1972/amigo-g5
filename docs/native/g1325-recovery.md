@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901190 top-level bytes in 122 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 547 of 547 named (0 author symbols), 547 of 547 described (75 by rule, 65 by the local model) |
+| Functions named and described | pass, 554 of 554 named (0 author symbols), 554 of 554 described (77 by rule, 70 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 11674 of 11674 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 20004 of 20004 instructions identical in start and length, 0 mismatches |
@@ -18,16 +18,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 645766 |
-| code | 77114 |
-| data | 142403 |
-| padding | 28227 |
+| code | 77762 |
+| data | 141754 |
+| padding | 28228 |
 | unused | 7680 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| CD | 2 | 282 | 5 |
+| CD | 2 | 494 | 12 |
 | IML | 3 | 19694 | 538 |
 | Night Shift.adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 3 |
@@ -57,6 +57,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_game_state_2`: Updates game state variables by processing memory locations, performing bit changes, and calling routines based on conditional checks.
 - `process_game_state`: Processes game state variables by reading from memory locations, performing shifts and tests, and calling routines based on conditional checks.
 - `initialize_game_state_2`: Initializes various game state variables and performs multiple subroutine calls with different parameters based on conditional checks.
+- `clear_cell_and_check_counter`: If the register d4 is nonzero branches away; otherwise writes zero as a byte into a global buffer at an index computed from d2 shifted left by 2, decrements the word at offset 8 of the structure in a1, and compares it to the value at address a1.
+- `spawn_object_from_chain`: Copies the value at address a1 into offset 12, then if that value is zero follows a chain of two indexed lookups through global tables to compute values stored at offsets 16 and 20, reads a byte from the buffer at the index in offset 20 shifted left by 2, increments it, and stores the result at offset 24.
+- `initialize_object_from_template`: Copies fields from a template structure into the object at a1 by calling a copy routine four times with type codes 28, 32, and 40, storing results at offsets 16, 20, and 28.
+- `frag_move_moveq_movea_jsr_tst_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then loads 48 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `check_collision_and_advance`: Calls a copy routine with type code 48 using an address derived from a4 minus 84, and if the result is nonzero computes a value at offset 24 as 2 plus the longword at offset 612 of the structure in a2.
+- `scan_and_copy_row_data`: Reads a byte from a global buffer at an index computed from the field at offset 4 shifted left by 2 plus the counter at offset 32, compares it to 58, and if not equal increments the counter and writes byte 47 at that position.
+- `frag_move_lsl_moveq_add_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then loads 0 into d2, then copies an indexed entry from a0 to d2, then adds the memory at an offset from a1 to d2, then copies the memory at an offset from a1 to d3, then shifts d3 left by 2, then copies d2 to an indexed entry from a0, then loads 255 into d1, then jumps to the address in a6.
 
 ### IML
 

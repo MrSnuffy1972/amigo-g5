@@ -5,6 +5,70 @@
 ### It Came from the Desert (1989)(MirrorSoft)(Disk 1 of 3)[h ESI][a3].adf:dshell
 (continued)
 
+- `update_table_value`: decrements a counter in a table and adds the value at a specific offset to another location within the same table.
+- `load_and_initialize_resource_structure`: Loads a data block from a source, validates a specific magic signature, and populates a destination structure with metadata and memory pointers.
+- `compare_null_terminated_strings`: iterates through two null-terminated strings and returns the difference between two values read from the end of the sequence.
+- `restore_stack_and_return`: Creates a stack frame, moves a value from a memory location at offset 12 of a5 into d4, restores d4 from the stack, and returns.
+- `empty_c_function_11`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_12`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_13`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_14`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_15`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `allocate_and_initialize_node`: Allocates a memory block, initializes its fields with specific values, and inserts it into a linked list.
+- `traverse_linked_list_with_comparison`: Iterates through a linked list by comparing a parameter against the contents of each node using a function pointer.
+- `empty_c_function_2`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_3`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `clear_structure_pointers`: Checks two specific offsets in a structure for non-zero values to execute a routine and then clears those offsets.
+- `update_and_call_structure`: Reads a value from a structure field, adds one to it, stores the result back, then calls a routine with the updated value and stores a constant at offset 38 of the structure.
+- `unlink_and_reset_list`: Traverses a linked list to execute a routine on each element before clearing the head pointer of the list.
+- `return_immediately_3`: This routine performs an immediate return from the current procedure.
+- `copy_data_to_table_3`: A routine that calls another routine to copy data into a table.
+- `update_linked_list_node`: Updates the contents of a node within a linked list by copying several fields from a source structure to a target structure.
+- `process_conditional_update`: Checks a value at an offset and, if non-zero, calls another routine using values from a structure.
+- `call_and_clear_pointer`: Calls a routine via a pointer found in a structure and then clears that pointer by setting it to zero.
+- `update_structure_fields`: Calls a routine via a pointer and, if the return value is non-zero, copies several values from one structure into another and clears two fields.
+- `populate_structure_fields_2`: Calls a function to retrieve a pointer and then populates several fields within that structure using results from multiple subsequent routine calls.
+- `copy_partial_fields`: Calls a routine via a pointer and, if the return value is non-zero, copies two values from one structure into another.
+- `shift_and_store_longword`: Loads a longword from offset 16 of the structure in a5 into d0, performs an arithmetic shift right by 16 bits, stores the result in a word at offset 9860 of the structure in a4, and if that word is not zero, branches to an earlier instruction; otherwise it stores 1 in that word and branches to another routine.
+- `store_shifted_word`: Extracts the upper bits of a word from a structure, stores them as a short in a different location, and clears a global variable.
+- `calculate_difference_and_store`: Compares a value from a structure with a global variable and, if they differ, stores the difference as a short in a structure and clears a global variable.
+- `set_bit_in_byte`: Sets the second bit of a byte located at an offset within a structure.
+- `frag_movea_andi_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then masks the memory at an offset from a0 with 65533, then jumps to another point in the code.
+- `execute_conditional_logic`: Checks a bit in a structure and, if set, calls another routine with one or two arguments, then calls a third routine and updates two global variables.
+- `execute_conditional_update`: Checks a bit in a structure and, if set, calls another routine with one or two arguments, then updates two global variables and stores two shifted values into a structure.
+- `set_word_to_max`: Stores the value zero-fully-ones as a word into a location within a structure.
+- `store_shifted_value`: Extracts the upper bits of a word from a structure and stores them as a short in a global variable.
+- `store_word_from_structure`: Calls a routine to retrieve a pointer and then stores a long value from a source structure into that pointer's offset.
+- `store_clamped_short`: Retrieves a pointer via a function call and stores a high-word value into a specific offset, setting it to one if the value is zero.
+- `store_two_high_words`: Retrieves a pointer via a function call and stores the high words of two different long values into two consecutive offsets.
+- `store_clamped_values`: Retrieves a pointer and stores the lesser of two values into two separate offsets, comparing source values against values found in a table.
+- `set_global_flag_one`: Calls another routine and then sets a byte at a specific offset in a global structure to one.
+- `set_global_flag_zero`: Sets a byte at a specific offset in a global structure to zero.
+- `decrement_global_short`: Calculates a value by taking the high word of a long and subtracting one, then stores it in a global structure.
+- `copy_data_loop`: Copies thirty-two words from a source to a destination table using an index, then calls another routine and updates two global values.
+- `copy_data_to_table_2`: Copies a series of words from a source structure into a destination table using a loop and then updates several global short values.
+- `swap_table_entries_by_index`: Swaps two 16-bit words in a table at offset 642 of the global structure, using indices derived from long values at offsets 16 and 20 of the frame structure shifted right by 16 bits.
+- `frag_move_moveq_asr_asl_lea_bra`: Short code fragment that copies the memory at an offset from a5 to d0, then loads 16 into d1, then shifts d0 right by d1, then shifts d0 left by 1, then loads the address of the memory at an offset from a4 into a0, then copies the memory at an offset from a5 to an indexed entry from a0, then copies 1 to the memory at an offset from a4, then jumps to another point in the code.
+- `execute_callback_logic`: Checks if a pointer at an offset in a table is non-null and if a byte at offset 15 of a structure in a5 is 16, then pushes several values from a5 onto the stack and calls a function pointer retrieved from a table at 10788.
+- `recurse_unconditionally`: The routine immediately calls itself, creating an infinite recursion loop.
+- `copy_buffer_from_source`: copies a sequence of words from a source address to a destination buffer and sets a global flag or clears a global variable.
+- `recurse_unconditionally_2`: The routine calls itself immediately without any conditional logic, resulting in an infinite recursion loop.
+- `decrement_and_loop`: Decrements a value in a structure and enters a loop that increments another value until a limit is reached or a condition is met.
+- `traverse_and_update_list_2`: Iterates through a linked list to perform conditional updates, increments various fields within each node, and manages counters through function calls.
+- `allocate_and_initialize_linked_node`: Allocates memory for a new structure and recursively initializes its members by populating pointers, short integers, and bitmasks.
+- `traverse_linked_list_3`: recursively traverses a linked structure, calling functions on child elements and releasing memory for each node.
+- `search_and_store_pointers`: Iterates through a table to find matching short values and stores the subsequent pointer into a destination array.
+- `search_pointer_list`: Searches through a list of pointers and returns a pointer or an incremented pointer based on a condition checked against a byte in a structure.
+- `test_bounding_box_overlap`: Checks if two rectangular structures overlap by comparing their horizontal and vertical boundaries.
+- `check_overlap_condition_2`: Compares the boundaries of two structures to determine if they overlap, storing the structures in global variables if they do.
+- `check_overlap_condition`: Compares the sum of two short values from two different structures against a third value to determine if they overlap, storing the structures in global variables if they do.
+- `compare_and_store_values`: Compares a value from one memory location against the sum of two other values and, if the condition is met, stores two registers into a global structure.
+- `store_register_values`: Stores two values from registers into specific memory locations.
+- `validate_and_return`: Sets up a stack frame, retrieves pointers from the structure in a5, calls test_bounding_box_overlap, and then either returns or sets d0 to 1 and returns.
+- `frag_bra_12`: Short code fragment that jumps to another point in the code.
+- `push_and_call_subroutine`: Pushes two 32-bit values onto the stack, calls another routine, and branches to another routine based on the value in d0.
+- `frag_movea_bra`: Short code fragment that copies the memory at a3 to a3, then jumps to another point in the code.
+- `frag_moveq_bra_4`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
 - `retrieve_structure_pointers`: Saves registers a2 and a3 to the stack, loads a pointer from offset 8 of a5 into a2 and a pointer from offset 12 of a5 into a3, and then sets d0 to either a2 or a3 depending on whether they are zero, before restoring the registers and returning.
 - `validate_multiple_pointers`: Tests bit 0 of a byte at offset 11 of a structure pointed to by a0 (derived from a2) and a0 (derived from a3), then calls a routine to validate both pointers before potentially setting d0 to 1.
 - `frag_bra_13`: Short code fragment that jumps to another point in the code.

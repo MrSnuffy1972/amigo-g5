@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (905664 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 13 raw-word lines |
-| Functions named and described | pass, 54 of 54 named (0 author symbols), 54 of 54 described (18 by rule, 12 by the local model) |
+| Functions named and described | pass, 60 of 60 named (0 author symbols), 60 of 60 described (20 by rule, 12 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 102 of 102 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 2048 bytes, 6 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1175 of 1175 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 2048 bytes, 12 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 1226 of 1226 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2679 |
-| code | 4758 |
-| data | 892077 |
-| padding | 6 |
+| code | 4936 |
+| data | 891900 |
+| padding | 5 |
 | unused | 6144 |
 
 ## Code units
@@ -32,7 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf boot-block load | 1 | 147 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 374 | 25 |
 | Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf bytes 1024-2048 (code never loaded by a reference run) | 1 | 129 | 6 |
-| Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf bytes 283136-284160 (code never loaded by a reference run) | 1 | 10 | 0 |
+| Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf bytes 283136-284160 (code never loaded by a reference run) | 1 | 61 | 6 |
 
 ## Cases handled
 
@@ -52,7 +52,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - super hang on (1988)(activision)[cr defjam - ccs][t +2 band]/Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf: blocks 556-569 (bytes 284672-291840) outside the filesystem hold data, not code (opcode density 0.044, entropy 5.42)
 - super hang on (1988)(activision)[cr defjam - ccs][t +2 band]/Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf: blocks 571-640 (bytes 292352-328192) outside the filesystem hold data, not code (opcode density 0.048, entropy 6.31)
 - super hang on (1988)(activision)[cr defjam - ccs][t +2 band]/Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf: blocks 644-1759 (bytes 329728-901120) outside the filesystem hold data, not code (opcode density 0.002, entropy 4.74)
-- 1 never-loaded region(s), 1024 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -137,3 +136,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_game_objects`: Sets up game object data structures by writing specific word values to memory locations pointed to by a2, then performs several library calls to initialize system components and handles joystick input status through CIAA_PRA register.
 - `frag_bsr_addi_suba`: Short code fragment that calls another routine, then adds 384 to d2, then subtracts d4 from a2.
 - `frag_movea_move_jsr_adda_rts`: Short code fragment that copies a3 to a1, then copies d2 to d0, then copies d3 to d1, then calls another routine, then copies a2 to a0, then copies d4 to d0, then calls another routine, then adds d4 to a2, then returns.
+
+### Super Hang On (1988)(Activision)[cr Defjam - CCS][t +2 Band].adf bytes 283136-284160 (code never loaded by a reference run)
+
+- `frag_move_btst_beq_rts`: Short code fragment that copies a fixed memory address to d0, then tests bit 5 of d0, then branches if the last result was zero, then copies 32 to a fixed memory address, then returns.
+- `frag_addq_bne_move_rts_2`: Short code fragment that adds 1 to the memory at a0, then branches if the last result was not zero, then copies 156 to the memory at a0, then adds 1 to the memory just below a0 (moving a0 down), then branches if the last result was not zero, then copies 196 to the memory at a0, then adds 1 to the memory just below a0 (moving a0 down), then returns.
+- `calculate_division_result`: Performs arithmetic operations on a global variable, including subtraction, negation, and division by seven, then stores the result in another global variable and sets a bit in the condition codes register.
+- `frag_tst_bne_move_rts_2`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then copies 0 to the condition codes, then returns.
+- `frag_moveq_mulu_move_subq_lsr_2`: Short code fragment that loads 7 into d2, then multiplies d2 by a location in the code (unsigned), then copies d2 to d3, then subtracts 1 from d2, then shifts d3 right by 1.
+- `frag_move_rts_2`: Short code fragment that copies d2 to a fixed memory address, then copies d3 to a fixed memory address, then returns.

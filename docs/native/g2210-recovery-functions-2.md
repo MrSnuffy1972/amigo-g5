@@ -5,6 +5,41 @@
 ### It Came from the Desert (1989)(MirrorSoft)(Disk 1 of 3)[h Nostalgy].adf:dshell
 (continued)
 
+- `check_asset_index_validity`: Tests a 16-bit word at offset negative 456 from a pointer in a4; if the value is zero, it clears d0 and returns, otherwise it unlinks the stack frame and returns.
+- `check_global_shorts`: Checks the short value at offset 8830 of the structure in a4 and calls a routine when it is non-zero, then checks the short value at offset 8824 and calls another routine when it is non-zero.
+- `call_routines_based_on_test`: Calls a routine at offset -32568 of a4, and if a word at offset -20274 of a4 is not zero, calls another routine at offset -32502 of a4.
+- `sync_structure_values`: Reads two words from a nested structure reached through the pointer at offset -13552 and compares them with the words at offsets -13550 and -13548, storing the latter values into the nested structure whenever they differ.
+- `initialize_animation_resources`: Attempts to allocate and initialize animation bitmaps and views by calling other routines with parameters from a structure.
+- `swap_and_process_pointers`: Calls the function pointer at offset -32220, swaps the four-byte values at offsets -13380 and -13376 and the four-byte values at offsets -13552 and -13548, then loops calling the function pointer at offset -31818 while the word at offset -13516 is non-zero.
+- `decrement_and_check_counter_2`: If a word at offset -13568 of a4 is non-zero, it decrements that word and, if the result is zero, calls another routine; otherwise it continues.
+- `traverse_and_clear_structure`: Recursively traverses a linked structure, calling functions on child elements and clearing several pointers in a structure.
+- `process_linked_lists`: Iterates through two linked lists to call a function pointer for each node and clear a bit in the node, then performs a series of operations involving a structure in a4 and a function pointer provided in a5.
+- `perform_indirect_call`: Performs an indirect call using a calculated address based on an offset and a register value.
+- `allocate_and_initialize_list`: Calls a library function with the constant 40 and 65536.
+- `call_dual_functions`: Executes two function pointers using a provided parameter, the second one including a constant value.
+- `manage_linked_list_node`: Calls a routine with two parameters, and if the result is non-zero, it performs several other calls to manipulate a linked list node, including setting a word at offset 10 of the node to 1.
+- `manage_linked_list_node_2`: Clears a word at offset -13540 of a4, then checks a byte at offset 8 of a5; if non-zero, it replaces the pointer at offset 8 of a5 with a constant address, otherwise it traverses a linked list by calling a routine with a pointer from offset -4 of a5 and the value at offset 4 of that pointer, potentially calling another routine if the result is non-zero.
+- `set_bit_and_check_pointer`: Sets bit 2 of a byte at offset 11 of a structure pointed to by a0, which was loaded from offset 8 of a5, then checks if a longword at offset 12 of a0 is non-zero.
+- `update_blitter_parameters_2`: Clears bit 1 of a word at offset 10 of a structure in a0.
+- `process_parameter_callbacks`: Clears a word at offset -13540 of a4 and calls a routine via a pointer in a2 if a longword at offset 12 of a2 is non-zero.
+- `dispatch_parameter_callbacks`: If the parameter is non-zero it calls the function pointer at offset -32130 with the parameter plus 12, then calls the function pointer at offset -31932 with the word at offset 56 of the parameter and the constant 128 when that word is non-zero, and finally returns the result of calling that function pointer with the parameter and the constant 60.
+- `clear_pointer_after_call`: Checks if the longword at offset 12 of a structure in a2 is non-zero; if so, it calls another routine with that value and then clears the longword at offset 12 of the structure in a2.
+- `update_structure_and_unlink`: Calls another routine, calls another routine, retrieves a pointer from a structure, calls another routine to update a pointer in a structure, and calls another routine to remove a node from a linked list.
+- `traverse_and_clear_list`: Walks a linked list using the head pointer at offset -13544 of the structure in a4, calling another routine on each node and advancing to the next node until the pointer is zero.
+- `clear_global_shorts`: Clears six different word values at various offsets within the structure in a4 and then calls another routine.
+- `copy_and_update_table_2`: Copies a block of thirty-two words from one memory area to another based on a condition, and manages two global flags through conditional routine calls.
+- `pack_nibbles_to_table`: Reads bytes from a source table and packs their high nibbles or certain bit patterns into a destination table.
+- `clear_destination_table`: Sets a range of memory worth 32 bytes to zero.
+- `generate_scaled_table`: Stores one at offset 10440 and copies the non-zero words at offsets -172 and -178 into offsets 10438 and 10436, then loops 32 times rotating the source words left by four bits, storing the high nibbles into a table and storing the difference of the nibbles divided by the first copied value into a second table.
+- `update_and_restore_table`: Decrements a counter and, if it reaches zero, either copies a block of memory or performs a series of subtractions and bitwise operations to update a table.
+- `recursively_check_and_copy`: Checks if the longword at offset 8 of a5 is non-zero.
+- `copy_memory_block`: Copies a certain number of words from a source pointer to a destination pointer.
+- `process_and_sync_list`: Walks four 8-byte entries and, when a byte at offset 3 differs from the one at offset 7 and the word at offset 1 equals 36 and the incremented word exceeds 16383, it wraps the value and shifts bytes in a table pointed to by a4 plus 28ca.
+- `initialize_index_table`: Loops 32 times storing the left shift by one of the loop counter into successive bytes of a table at offset 28ca of the structure in a4.
+- `copy_data_to_table`: Copies two sets of data from a source table into a destination table for four iterations, then calls another routine.
+- `initialize_buffer_with_zero`: Calls another routine to fill a buffer starting at the address stored at offset 10474 of a4 with the constant 32.
+- `increment_and_check_counter`: Increments a global variable and calls a function pointer if the value was zero before the increment.
+- `decrement_and_check_counter`: Decrements a global 16-bit variable and, if it becomes zero, calls the function pointer stored at offset 7c9e.
 - `dispatch_event_data`: Stores the scaled difference of the second and third arguments minus stored shorts at offsets 8 and 10 into offsets 12 and 14, then, when the high byte of the fourth argument is zero and a derived pointer is nonzero, calls the function pointer at offset 7dc4 with a set of derived arguments.
 - `insert_sorted_node`: Allocates a new structure via a library call, populates it with data from a source structure, and inserts it into a linked list in ascending order based on a 16-bit value at offset 10.
 - `find_matching_node`: Traverses a linked list and returns a pointer to a node if the 32-bit value at offset 4 and the byte at offset 9 match the provided arguments.

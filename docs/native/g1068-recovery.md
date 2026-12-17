@@ -6,41 +6,54 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (935088 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 70 raw-word lines |
-| Functions named and described | pass, 365 of 365 named (0 author symbols), 365 of 365 described (23 by rule, 316 by the local model) |
+| Bytes classified (3638448 top-level bytes in 21 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 70 raw-word lines |
+| Functions named and described | pass, 389 of 389 named (0 author symbols), 389 of 389 described (29 by rule, 330 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 784 of 784 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 5120 bytes, 49 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6164 of 6164 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6529 of 6529 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 32363 |
-| code | 21004 |
-| data | 810767 |
+| code | 21308 |
+| data | 2871775 |
 | padding | 810 |
-| unused | 70144 |
+| unused | 712192 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf:bootblock | 1 | 49 | 2 |
+| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 2 of 4).adf:bootblock | 1 | 28 | 1 |
+| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 3 of 4).adf:bootblock | 1 | 28 | 1 |
+| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 4 of 4).adf:bootblock | 1 | 28 | 1 |
 | logged disk load from Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf boot-block load | 1 | 116 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5402 | 312 |
-| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf bytes 1024-6144 (code never loaded by a reference run) | 1 | 866 | 49 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5402 | 333 |
+| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf bytes 1024-6144 (code never loaded by a reference run) | 1 | 878 | 49 |
 
 ## Cases handled
 
 - mortal kombat ii (1994)(acclaim)[cr psg](disk 1 of 4)[a2]/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf: custom-format (non-DOS) disk, 1621 non-empty blocks: matched against track-loaded segments
+- mortal kombat ii (1994)(acclaim)[cr psg](disk 2 of 4)/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 2 of 4).adf: custom-format (non-DOS) disk, 1536 non-empty blocks: matched against track-loaded segments
+- mortal kombat ii (1994)(acclaim)[cr psg](disk 3 of 4)/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 3 of 4).adf: custom-format (non-DOS) disk, 1624 non-empty blocks: matched against track-loaded segments
+- mortal kombat ii (1994)(acclaim)[cr psg](disk 4 of 4)/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 4 of 4).adf: custom-format (non-DOS) disk, 860 non-empty blocks: matched against track-loaded segments
 - mortal kombat ii (1994)(acclaim)[cr psg](disk 1 of 4)[a2]/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf: the boot block reads 18944 bytes from disk offset 817152 to an address (found statically); recovered as a unit
 - runtime segment an address: 784 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - mortal kombat ii (1994)(acclaim)[cr psg](disk 1 of 4)[a2]/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf: bytes 1024-6144 look like code no run loaded: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 immediate
 - mortal kombat ii (1994)(acclaim)[cr psg](disk 1 of 4)[a2]/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf: 2 logged loads cover 24064 bytes of the image
 - mortal kombat ii (1994)(acclaim)[cr psg](disk 1 of 4)[a2]/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf: blocks 22-1595 (bytes 11264-817152) hold a RNC1: Rob Northen RNC1 Compressor stream (805888 -> 32000 bytes)
+- mortal kombat ii (1994)(acclaim)[cr psg](disk 2 of 4)/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 2 of 4).adf: blocks 11-11 (bytes 5632-6144) outside the filesystem hold data, not code (opcode density 0.000, entropy 1.46)
+- mortal kombat ii (1994)(acclaim)[cr psg](disk 2 of 4)/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 2 of 4).adf: blocks 22-1556 (bytes 11264-797184) hold 13 packed streams (RNC1: Rob Northen RNC1 Compressor) found by scanning, 99% of the bytes
+- mortal kombat ii (1994)(acclaim)[cr psg](disk 3 of 4)/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 3 of 4).adf: blocks 11-11 (bytes 5632-6144) outside the filesystem hold data, not code (opcode density 0.000, entropy 4.32)
+- mortal kombat ii (1994)(acclaim)[cr psg](disk 3 of 4)/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 3 of 4).adf: blocks 22-1644 (bytes 11264-842240) hold a RNC1: Rob Northen RNC1 Compressor stream (830976 -> 32000 bytes)
+- mortal kombat ii (1994)(acclaim)[cr psg](disk 4 of 4)/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 4 of 4).adf: blocks 11-11 (bytes 5632-6144) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.33)
+- mortal kombat ii (1994)(acclaim)[cr psg](disk 4 of 4)/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 4 of 4).adf: blocks 22-879 (bytes 11264-450560) hold a RNC1: Rob Northen RNC1 Compressor stream (439296 -> 204106 bytes)
+- mortal kombat ii (1994)(acclaim)[cr psg](disk 4 of 4)/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 4 of 4).adf: blocks 881-881 (bytes 451072-451584) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.10)
 
 ## Cracktros (kept, not protection)
 
@@ -55,7 +68,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `reset_and_toggle_port_bit` (runtime segment an address): Sets a value in the custom hardware register, then checks a signed word at a negative offset from a6; if negative, it clears a bit in a port register and immediately sets the same bit back using a bit index derived from a value at a negative offset from a6. Kind: disk hardware timing/sync check. Pass path: the branch where the if-condition is false (skipping the CIAB_PRB bit manipulation).
 - `initialize_hardware_settings` (Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf bytes 1024-6144 (code never loaded by a reference run)): Saves registers, calls another routine, and if the result is zero, writes values to custom hardware registers, calculates a value using division, and calls two other routines. Kind: disk hardware/sync check. Pass path: the branch where bVar1 is false (unaff_D4 != 0).
 - `nop_routine_2` (Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf bytes 1024-6144 (code never loaded by a reference run)): The routine is empty and performs no operations. Kind: sabotage path. Pass path: sub_0CEE.
-- `update_and_test_register_bits` (Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf bytes 1024-6144 (code never loaded by a reference run)): Modifies bits in a hardware register through multiple clear and set operations, with conditional branches that test specific bit states and control program flow. Kind: disk hardware check. Pass path: branch taken when CIAB_PRB check passes (bclr.b #an address, d0 executed).
 
 ## Functions
 
@@ -64,6 +76,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `configure_boot_memory`: The routine calls another routine via a global variable and, if the result is non-zero, writes several words through a pointer in a1, clears a flag in a1 and repeats until a byte in a1 is zero, then calls two routines via global variables and finally calls the routine obtained earlier, returning its result.
 - `configure_boot_memory_2`: The routine calls another routine via a global variable and, if the result is non-zero, writes several words through a pointer in a1, clears a global variable, calls another routine via the global variable, calls a fixed address routine, and calls another routine via the global variable.
+
+### Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 2 of 4).adf:bootblock
+
+- `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 3 of 4).adf:bootblock
+
+- `boot_entry_2`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 4 of 4).adf:bootblock
+
+- `boot_entry_3`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
 
 ### logged disk load from Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf boot-block load
 
@@ -96,6 +120,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_and_process_data`: Pushes a0 to the stack, calls another routine, restores the value to a1, and then copies several words from a1 to a destination at offset 292.
 - `calculate_scaled_values`: Performs arithmetic on values from a structure in a2, calls another routine, stores results in several global variables and a structure in a6, and finally stores a multiplication result into a long value at an offset of 10 in a2.
 - `return_from_subroutine`: The routine performs a single stack operation to return control to a calling function.
+- `update_structure_and_call_subroutines`: Sets bit 4 of a global variable, copies several words from a structure in a1 to a new location in a3, performs arithmetic to update several values in a structure in a6 and a global variable, and calls several other routines.
 - `copy_and_adjust_words`: Copies word values from one memory location to another while applying conditional negation and bit manipulation operations to specific words during the transfer process.
 - `frag_lea_bsr_bra`: Short code fragment that loads the address of a fixed memory address into a0, then calls initialize_data_tables, then loads the address of a fixed memory address into a0, then calls another routine, then jumps to another point in the code.
 - `clear_buffer_with_multiplication`: Multiplies three global values, then enters a loop that clears words in a buffer pointed to by a0 until a counter reaches zero.
@@ -155,11 +180,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_global_flag_bit`: Calls another routine and then sets a specific bit in a global variable.
 - `update_status_flags`: Tests a long value at a global variable and, if it is zero, stores d0 and d1 into two global variables, calculates an address based on d0, calls another routine if bit 5 of a byte at offset 501 is clear, and finally sets bit 6 of bytes at offsets 9a7 and 501.
 - `modify_byte_via_pointer`: Reads a byte from the address pointed to by a0 and performs bitwise OR operations on various registers before branching to another routine.
+- `load_sound_effect_sample`: Looks up a sound effect entry by index in d0 from a jump table, validates the pointer chain, then calls a helper routine with the sample data address.
+- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
 - `poll_four_slots_return_pair_2`: Iterates through a global table and calls a routine for each entry that is not a sentinel value, returning a pair of values.
 - `return_registers`: Returns the current contents of two registers as a single concatenated value.
 - `initialize_resource_table`: Copies a source table to a global destination, then checks a magic signature to perform pointer relocation and offset adjustments on a secondary table.
 - `jump_to_update_sprite_position_and_dma`: Jump stub: passes control straight on to update_sprite_position_and_dma.
 - `branch_to_handler`: Performs a short branch to another location.
+- `jump_to_copy_memory_block_unrolled`: Jump stub: passes control straight on to copy_memory_block_unrolled.
 - `jump_to_update_intena_register`: Jump stub: passes control straight on to update_intena_register.
 - `jump_to_conditional_ram_update`: Jump stub: passes control straight on to conditional_ram_update.
 - `initialize_dma_state_2`: Clears a memory location, sets a global variable to a specific value, and writes a value to a DMA controller register.
@@ -177,6 +205,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_dma_one_and_globals`: Clears a 16-bit global variable, sets the DMA controller register to one, and writes two hundred fifty-five to another global variable.
 - `reset_dma_config`: Clears a memory location, sets a global variable to a specific value, and writes to the DMA controller register.
 - `reset_dma_and_globals`: Clears a global variable, sets a global variable to a new value, and modifies the DMA controller register.
+- `reset_audio_state_parameters`: Clears a global variable and sets two other global variables to specific constant values.
 - `set_audio_volume`: Calculates an offset by shifting the value in d1 left by 4 and adding it to the address of the audio volume register, then stores the word from d0 at that location.
 - `initialize_audio_and_load_data`: Sets a value in the audio period register, calls copy_table_and_set_flags, copies a block of 64 words from a source to a destination, performs a series of memory clears on four tables, and populates a structure with offsets and values derived from a data block.
 - `copy_table_and_set_flags`: Copies 64 bytes from a global variable to a table, then sets a global variable based on several sentinel checks and finally stores a constant to a global variable.
@@ -206,6 +235,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_memory_block_unrolled_2`: Copies a block of data from a source pointer in a2 to a destination pointer in a1 using an unrolled sequence of longword moves, where the number of copied words is determined by a value in d0.
 - `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `copy_memory_block_unrolled`: Copies a block of memory from a source address to a destination address using an unrolled loop that processes multiple words or longwords at a time.
+- `expand_bitmask_table`: Uses a bitmask to selectively copy words from a source table into a destination table across multiple iterations.
 - `expand_bitmask_table_to_destination`: Iterates through a table of pointers, using a bitmask to selectively copy words from a source table into a destination buffer.
 - `expand_bitmask_and_fill`: Calls a routine to expand a bitmask, then calls another routine to fill sixteen words, and finally branches to another routine.
 - `fill_sixteen_words`: fills a block of sixteen words starting at a specific memory location with a value provided in a register.
@@ -246,6 +276,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `duplicate_pointers_to_table`: Copies the 32-bit values from registers a0, a1, and a2 into a table at a specific location, with each value being written twice consecutively.
 - `copy_word_to_memory`: Copies a word from a source pointer to a destination pointer.
 - `search_for_value`: Iterates through a table of integers to check if a value matches a certain entry.
+- `tiny_addq_moveq_rts`: Small routine of 3 instructions that adds 4 to a7, then loads 255 into d0, then returns.
 - `write_interleaved_data_3`: Iterates through a loop to write a sequence of incrementing or modified values to a memory location.
 - `write_interleaved_data_2`: Writes a word and a zeroed word to a memory location pointed to by a register.
 - `write_interleaved_data`: Writes a series of words to a memory location by interleaving values from two registers and incrementing a base value.
@@ -255,12 +286,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `calculate_scaled_product`: Calculates a value by multiplying two bytes from a table at an offset derived from register d0, then scales the result by 32 and 47.
 - `parse_and_execute_data_stream`: Iterates through a data stream, performing conditional arithmetic on a value and calling clamp_and_increment_value or decrement_byte_at_offset_one based on specific byte markers, then returns.
 - `clamp_and_increment_value`: Compares d4 to a constant and clamps it if it is larger, then enters a loop that increments d5 and subtracts a value from d4 until d4 is no longer negative.
+- `process_buffer_loop`: Adds a longword from a buffer to d4, performs a logical shift left on d5, runs a loop, performs a bitwise OR between d4 and d5, stores the result in d4, and restores registers before returning.
 - `format_and_store_data`: Processes data by formatting hexadecimal values and storing three bytes, with calls to helper routines for string formatting and memory storage operations.
 - `store_three_bytes`: Stores the bytes from registers d1, d2, and d3 into three consecutive memory locations starting at a fixed address.
 - `copy_and_pad_string`: Copies a sequence of bytes from a source buffer to a destination buffer using a length in d7, then pads the remaining space in the destination with spaces if specific bits are set in d0.
 - `format_hex_string`: Converts a 32-bit value into a decimal-like string representation by iterating through nibbles and writing characters to a destination buffer.
+- `load_three_bytes`: Loads three consecutive bytes from a source buffer into registers d1, d2, and d3.
 - `decode_scaled_data_stream_2`: Parses a data stream by checking for specific control bytes, performing scaled arithmetic using values from tables, and updating a global variable with the calculated results.
+- `decode_scaled_data_stream`: Reads a byte from a data stream and uses it as an index into a table to calculate a value, which is then multiplied by a scale factor derived from the data stream and added to a running total.
+- `update_offset_and_check_status`: Adds a scaled value derived from a 16-bit word in a global variable to another global variable, increments a byte in a register, and compares it against a byte at offset 7 of a structure in a1.
+- `parse_nested_data_structure`: Iterates through a multi-level data structure, clearing bytes in a nested loop and updating a global pointer based on values read from the structure.
+- `increment_pointer_and_branch`: Increments a longword in a register by one, adds a word from another register to that same register, and performs a short branch to another routine.
+- `branch_on_byte_value`: Compares a byte in register d0 to 255 and 254, branching to different locations if either match, otherwise it branches to another routine.
+- `increment_counter_and_update_global`: Increments a value in a global variable by a calculated amount based on a value from a pointer, then increments a byte in a structure at offset 7 and checks if it matches a target value; if the target value is reached and a byte at the address in a2 is 255, it resets the counter to zero, otherwise it decrements the counter.
+- `calculate_offset_and_pointer`: Calculates a memory offset by multiplying a byte from a buffer by a value from a table and adding a constant, then stores the result in a global variable and returns a pointer to a new location in a3.
+- `calculate_and_fetch_table_index`: Reads a byte from a data stream, performs arithmetic to calculate a scale factor based on the difference between two global values, and uses the result to fetch a longword from a table using a shifted index.
 - `find_string_length`: Iterates through a string in a buffer to find the position of a null terminator and returns a calculated value based on its offset.
+- `process_data_stream_with_conditional_flag`: Checks a bit in a global variable and compares a byte at a negative offset from a pointer to 32; if both conditions are met, it calls another routine and updates the global variable bit based on the result's sign.
+- `clear_bit_and_branch`: Clears bit 0 of a word at a memory location and then performs a relative branch.
 - `update_bitmask_buffer`: Calculates a target address in a buffer and performs a series of bitwise operations to update bytes based on four source bytes and a calculated mask.
 - `dispatch_table_entry`: Calculates an index by negating and shifting a word from d0, uses it to fetch a pointer from a table in a0, and calls the address in a0 if a bit in d1 is set.
 - `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
@@ -333,6 +376,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `concatenate_memory_bytes`: The routine reads three consecutive bytes from a pointer and concatenates them into a single value.
 - `generate_bitmask_table`: Iterates through a list to calculate and store bitmask values and related metadata into a table.
 - `execute_conditional_logic_loop`: Performs a sequence of assignments and conditional checks on a global variable, including a loop that executes subroutines based on the state of that variable.
+- `clear_memory_block_2`: Clears several 16-bit and 8-bit global variables and writes the values 8, 1, and 15 to specific memory locations.
 - `preserve_and_execute_sequence`: Pushes two words from global memory onto the stack, clears a word at a global address, calls several routines, and restores the original words from the stack to their global locations before returning.
 - `decrement_conditional_global`: Decrements a global variable if its bit 5 is not set.
 - `swap_bytes_if_positive`: Loads a value from a table using a scaled index, then checks if that value is positive to perform a byte swap or otherwise assigns a constant to a global variable.
@@ -374,6 +418,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_data_and_loop`: Pushes a0 to the stack, loads a word from a table into d0, loads three values into a2, a3, and a pointer, checks a bit in a value from a3, and enters a loop that decrements d0.
 - `pop_and_return_zero`: Calls another routine, pops a longword from the stack into a0, clears d0, and returns.
 - `update_structure_and_traverse_list`: Updates a pointer in a structure, clears an offset 52 word, and then traverses a linked list of words to clear specific offsets in each node.
+- `copy_data_to_structure`: Stores a 32-bit value from a pointer into a structure at an offset determined by a 16-bit value, then stores another 32-bit value at a subsequent offset.
 - `empty_stub_2`: This routine is empty and performs no operations other than returning.
 - `load_table_pointers`: Loads a word from a table into a0, calls another routine, and then loads a different word from the table into a0.
 - `update_byte_with_flag`: Checks if a byte at a pointer in a0 is negative; if so, it fetches a value from a table using a pointer and an index, sets bit 7, and writes it to a0, or alternatively sets bit 7 of a decremented value from a global variable into a0.

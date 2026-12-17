@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 164633 |
-| code | 12820 |
-| data | 95105 |
+| code | 13048 |
+| data | 94877 |
 | padding | 3954 |
 | unused | 628736 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Hyper Viper (1996)(L. Carminati)[h ALE].adf:type | 6 | 230 | 17 |
 | Hyper Viper (1996)(L. Carminati)[h ALE].adf:HyperViper | 12 | 2593 | 109 |
 | Hyper Viper (1996)(L. Carminati)[h ALE].adf:bootblock | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 466 | 39 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 513 | 39 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 
 ## Cases handled

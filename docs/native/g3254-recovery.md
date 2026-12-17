@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (903488 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 248 of 248 named (0 author symbols), 248 of 248 described (77 by rule, 148 by the local model) |
+| Functions named and described | pass, 247 of 247 named (0 author symbols), 247 of 247 described (77 by rule, 147 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2273 of 2273 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 4850 of 4850 instructions identical in start and length, 0 mismatches |
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 733159 |
-| code | 19574 |
-| data | 79224 |
+| code | 19590 |
+| data | 79208 |
 | padding | 2923 |
 | unused | 68608 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Croins (1997)(L. Carminati).adf:1 | 8 | 4309 | 200 |
 | Croins (1997)(L. Carminati).adf:bootblock | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 514 | 46 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 517 | 45 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 
 ## Cases handled
@@ -289,7 +289,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `reset_copper_and_copy_words`: Tests a global state byte; if it equals 2, writes a copper list address to COP1LC and clears the state byte, otherwise performs additional sub-routine calls before writing the same copper list address and clearing the state.
 - `call_free_mem_2`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
 - `start_copper_list_3`: Points the copper at a new copper list by writing its address to COP1LC, then returns.
-- `initialize_chipset_and_interrupts`: Clears a block of memory pointed to by a0 in a loop, calls a subroutine, then initializes Amiga chipset registers including COP1 jump location, DMA control, bit-plane control, and interrupt enable.
 - `handle_ciaa_keyboard_interrupt`: Checks CIAA interrupt control register for bits 7 and 3, verifies custom INTENAR bit 14 and masked INTREQR bit 3.
 - `set_clear_modifier_bits`: Reads a byte from a global variable into d1, then compares the value in d0 against ten specific constants and sets or clears bits 7, 6, 5, 4, or 3 of d1 accordingly.
 - `frag_bsr_moveq_move_rts`: Short code fragment that calls another routine (2 times in a row), then loads 30 into d7, then calls another routine, then copies 159 to a fixed memory address, then returns.

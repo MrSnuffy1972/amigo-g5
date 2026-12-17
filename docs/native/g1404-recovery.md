@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1014362 top-level bytes in 22 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 23 of 23 units identical (bytes and relocations), 268 raw-word lines |
-| Functions named and described | pass, 1039 of 1039 named (0 author symbols), 1039 of 1039 described (433 by rule, 563 by the local model) |
+| Functions named and described | pass, 1035 of 1035 named (0 author symbols), 1035 of 1035 described (431 by rule, 562 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 12629 of 12629 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 26039 of 26039 instructions identical in start and length, 0 mismatches |
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 35240 |
-| code | 91890 |
-| data | 678834 |
+| code | 91916 |
+| data | 678808 |
 | padding | 14 |
 | unused | 208384 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | F1 (1993)(Domark)[cr CSL].adf:bootblock | 1 | 131 | 7 |
 | logged disk load from F1 (1993)(Domark)[cr CSL].adf boot-block load | 1 | 1340 | 34 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9589 | 337 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9598 | 333 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
@@ -409,10 +409,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_beq_ble_bra`: Short code fragment that copies the memory at an offset from a3 to d5, then branches if the last result was zero, then copies the memory at an offset from a3 to d5, then branches if the comparison was less or equal, then copies 270 to d5, then jumps to another point in the code.
 - `compute_indexed_offset_value`: Clears d5, loads the byte at offset 43 of the structure in a3 into d5, doubles it to use as an index into a word table, and loads that word back into d5.
 - `clamp_speed_and_dispatch_input`: Clamps a 16-bit value at offset 156 of the structure in a3 by adding 25 and capping it at 120, then returns.
-- `frag_clr_rts_5`: Short code fragment that clears the memory at an offset from a3, then returns.
-- `frag_move_beq_bge_bra`: Short code fragment that copies the memory at an offset from a3 to d5, then branches if the last result was zero, then copies the memory at an offset from a3 to d5, then branches if the comparison was greater or equal, then copies 65266 to d5, then jumps to another point in the code.
-- `compute_offset_from_direction_table`: Clears d5, loads a byte from offset 43 of the structure in a3 into d5, doubles it, then reads a word from a PC-relative table indexed by d5 and negates the result.
-- `frag_move_subi_cmp_bge_rts`: Short code fragment that copies 65416 to d5, then subtracts 25 from d1, then compares d1 with d5, then branches if the comparison was greater or equal, then copies d5 to d1, then copies d1 to the memory at an offset from a3, then returns.
 - `clamp_counter_and_clear_flag`: Clears a word at offset 226 of the structure in a3, then tests the word at offset 200; if non-negative it returns.
 - `frag_move_blt_addi_tst_beq_addq_cmpi_br`: Short code fragment that copies the memory at an offset from a3 to d1, then branches if the comparison was less, then adds 18 to d1, then tests the memory at an offset from a3, then branches if the last result was zero, then adds 4 to d1, then compares d1 with 95, then branches if the comparison was less, then copies 94 to d1, then jumps to another point in the code.
 - `frag_clr_move_rts_2`: Short code fragment that clears d1, then copies d1 to the memory at an offset from a3, then returns.

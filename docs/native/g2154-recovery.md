@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 3366 |
-| code | 81892 |
-| data | 32152 |
+| code | 82164 |
+| data | 31880 |
 | padding | 3102 |
 | unused | 781312 |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Battle Chess (1988)(Interplay)[cr Unit A - WOW][v SystemZ].adf:Icon.Library | 15 | 1463 | 112 |
-| Battle Chess (1988)(Interplay)[cr Unit A - WOW][v SystemZ].adf:EndCLI | 2 | 117 | 2 |
+| Battle Chess (1988)(Interplay)[cr Unit A - WOW][v SystemZ].adf:EndCLI | 2 | 208 | 2 |
 | Battle Chess (1988)(Interplay)[cr Unit A - WOW][v SystemZ].adf:Chesstodh0 | 3 | 1450 | 72 |
 | Battle Chess (1988)(Interplay)[cr Unit A - WOW][v SystemZ].adf:Battlechess | 3 | 21831 | 678 |
 | Battle Chess (1988)(Interplay)[cr Unit A - WOW][v SystemZ].adf:LoadWB | 11 | 362 | 22 |

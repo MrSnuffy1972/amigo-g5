@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2808288 top-level bytes in 121 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 1032 of 1032 named (36 author symbols), 1032 of 1032 described (249 by rule, 705 by the local model) |
+| Functions named and described | pass, 1015 of 1015 named (36 author symbols), 1015 of 1015 described (234 by rule, 703 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3440 of 3440 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 11288 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 31341 of 31630 instructions identical in start and length, 0 mismatches |
@@ -18,9 +18,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 2080879 |
-| code | 141014 |
-| data | 374955 |
-| padding | 28144 |
+| code | 141132 |
+| data | 374836 |
+| padding | 28145 |
 | unused | 183296 |
 
 ## Code units
@@ -36,8 +36,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1403 | 108 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 45 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1416 | 91 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 55 | 4 |
 | Patrician, The (1992)(Ascon)(Disk 1 of 3).adf:Patrician#unpacked | 4 | 1072 | 58 |
 | mdat.2 (raw code file, load address unknown) | 1 | 0 | 0 |
 
@@ -1007,23 +1007,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `adjust_counter`: Reads a counter value from a global variable, shifts it left by two bits, then uses it as an offset to read a word from a table.
 - `scale_table_offset_value_2`: Calculates an offset into a table using a value from a global variable multiplied by 38, retrieves a 16-bit value from offset 14 of that table entry, multiplies it by a value from a global variable, adds a value from a global variable, and stores the result in that global variable.
 - `add_and_shift_table_values_2`: Adds a 16-bit value from offset 6 of a table to a 16-bit value from offset 8 of the same table, adds this to a 16-bit value in a global variable, shifts the result left by 1, and stores it in the global variable.
-- `update_counter_3`: Loads a value from memory, shifts it left twice, uses it as an offset to load another value, adds 5000 to it, loads a value from a table using a register, checks a bit in that value, and performs conditional updates based on comparisons.
-- `compare_and_update`: Compares memory values with register contents using multiple conditional jumps, updates counters and memory locations based on comparison results in a complex control flow.
-- `frag_lsr_addi_divu_andi_cmpi_blt_move_r`: Short code fragment that shifts d3 right by 8, then adds 1 to d3, then divides d2 by d3 (unsigned), then masks d2 with 65535, then compares d2 with 129, then branches if the comparison was less, then copies 13 to a fixed memory address, then returns.
-- `frag_cmpi_blt_move_rts`: Short code fragment that compares d2 with 65, then branches if the comparison was less, then copies 12 to a fixed memory address, then returns.
-- `frag_cmpi_blt_move_rts_2`: Short code fragment that compares d2 with 33, then branches if the comparison was less, then copies 11 to a fixed memory address, then returns.
-- `frag_cmpi_blt_move_rts_3`: Short code fragment that compares d2 with 25, then branches if the comparison was less, then copies 10 to a fixed memory address, then returns.
-- `frag_cmpi_blt_move_rts_4`: Short code fragment that compares d2 with 20, then branches if the comparison was less, then copies 9 to a fixed memory address, then returns.
-- `frag_cmpi_blt_move_rts_5`: Short code fragment that compares d2 with 19, then branches if the comparison was less, then copies 8 to a fixed memory address, then returns.
-- `frag_move_rts_2`: Short code fragment that copies 7 to a fixed memory address, then returns.
-- `frag_move_lsr_cmp_bgt_rts`: Short code fragment that copies a fixed memory address to d2, then copies a fixed memory address to d3, then shifts d2 right by 4, then compares d3 with d2, then branches if the comparison was greater, then copies 0 to a fixed memory address, then returns.
-- `frag_lsr_divu_andi_cmpi_blt_move_rts`: Short code fragment that shifts d3 right by 8, then divides d2 by d3 (unsigned), then masks d2 with 65535, then compares d2 with 129, then branches if the comparison was less, then copies 0 to a fixed memory address, then returns.
-- `frag_cmpi_blt_move_rts_6`: Short code fragment that compares d2 with 65, then branches if the comparison was less, then copies 1 to a fixed memory address, then returns.
-- `frag_cmpi_blt_move_rts_7`: Short code fragment that compares d2 with 33, then branches if the comparison was less, then copies 2 to a fixed memory address, then returns.
-- `frag_cmpi_blt_move_rts_8`: Short code fragment that compares d2 with 25, then branches if the comparison was less, then copies 3 to a fixed memory address, then returns.
-- `frag_cmpi_blt_move_rts_9`: Short code fragment that compares d2 with 20, then branches if the comparison was less, then copies 4 to a fixed memory address, then returns.
-- `frag_cmpi_blt_move_rts_10`: Short code fragment that compares d2 with 19, then branches if the comparison was less, then copies 5 to a fixed memory address, then returns.
-- `frag_move_rts_3`: Short code fragment that copies 6 to a fixed memory address, then returns.
 - `update_accumulator_2`: Compares two calculated values derived from memory contents, swaps values if the first is less than or equal to the second, and updates multiple global variables with computed results.
 - `initialize_flags_2`: Sets a specific word value in memory to a fixed constant, updates values in tables based on comparison results, and stores processed data into global variables.
 - `initialize_flags`: Loads a word value from memory, clears bit 2 of that value, stores it back, then calls several routines and compares a value with 5 to determine if to return or continue processing.

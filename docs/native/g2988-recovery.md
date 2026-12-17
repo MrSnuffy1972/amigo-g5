@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (908788 top-level bytes in 18 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 282 of 282 named (0 author symbols), 282 of 282 described (68 by rule, 173 by the local model) |
+| Functions named and described | pass, 285 of 285 named (0 author symbols), 285 of 285 described (70 by rule, 174 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 298 of 298 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9312 of 9312 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9315 of 9315 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 412901 |
-| code | 36032 |
-| data | 184288 |
+| code | 36040 |
+| data | 184280 |
 | padding | 4207 |
 | unused | 271360 |
 
@@ -31,12 +31,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:256 | 1 | 350 | 11 |
 | Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:MegaEcho | 2 | 192 | 11 |
 | QUARTZ | 1 | 3 | 1 |
-| Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:MemoryAGA | 10 | 3810 | 106 |
+| Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:MemoryAGA | 10 | 3811 | 107 |
 | Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:. | 2 | 233 | 8 |
-| Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:MemoryECS | 10 | 3802 | 106 |
+| Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:MemoryECS | 10 | 3803 | 107 |
 | Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 35 | 2 |
-| Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:.#unpacked | 3 | 216 | 5 |
+| Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:.#unpacked | 3 | 217 | 6 |
 
 ## Cases handled
 
@@ -230,6 +230,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_character_data`: Validates a game data file using a magic number, scans character definitions to calculate volume and pitch values, and structures character position, size, and data offsets into a table.
 - `reset_audio_hardware`: Clears a global word variable to zero, sets the DMA controller register with a value from memory, writes a longword value to an offset of 120 in a structure pointed to by a0, and sets four audio volume registers to zero before returning.
 - `frag_movem_lea_movea_btst_beq_pea_jmp`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a0, then copies a fixed memory address to a6, then tests bit 0 of the memory at an offset from a6, then branches if the last result was zero, then loads the address of a location in the code into a5, then pushes the address of a location in the code onto the stack, then jumps to another point in the code.
+- `tiny_rte`: Small routine of 1 instruction that returns from the exception.
 - `frag_move_movem_rts`: Short code fragment that copies d0 to the memory at a0, then restores saved registers from the stack, then returns.
 
 ### Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:.
@@ -350,6 +351,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_character_data_2`: Validates a game data file using a magic number, scans character definitions to calculate volume and pitch values, and structures character position, size, and data offsets into a table.
 - `reset_audio_hardware_2`: Clears a global word variable to zero, sets the DMA controller register with a value from memory, writes a longword value to an offset of 120 in a structure pointed to by a0, and sets four audio volume registers to zero before returning.
 - `call_supervisor_dispatch`: Saves registers d0, a0, a5, and a6 on the stack, loads a global pointer into a0 and the system library base into a6, tests bit 0 of an offset in the system structure, and if set pushes two addresses onto the stack and jumps through an offset in the system library base to invoke a supervisor dispatch.
+- `tiny_rte_2`: Small routine of 1 instruction that returns from the exception.
 - `frag_move_movem_rts_2`: Short code fragment that copies d0 to the memory at a0, then restores saved registers from the stack, then returns.
 
 ### Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:bootblock
@@ -364,6 +366,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:.#unpacked
 
 - `initialize_system_resources`: Saves the stack pointer into a global data structure, enters supervisor state, checks for an FPU via the AttnFlags bit 0, then opens graphics.library and four other libraries.
+- `init_graphics_resources`: Closes a library, opens graphics.library by name, loads a view from a resource structure and calls several setup functions on it, saving the view pointer and its dimensions in the resource structure at offsets 12, 16, and 20.
 - `toggle_bits_loop`: Loops with a counter from 3 to 7, clearing bit N of the byte at offset 256 of the structure in a4, calling another routine, then setting bit 7 and bit N of that same byte while calling the other routine again after each change.
 - `frag_moveq_move_cmp_beq_dbra_rts`: Short code fragment that loads 1 into d1, then copies the memory at an offset from a6 to d2, then compares d2 with the memory at an offset from a6, then branches if the last result was zero, then loops back while counting down d1, then returns.
 - `initialize_game_state`: Initializes various game state variables including counters and flags, then performs conditional updates to memory addresses based on bit tests.

@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 782 of 782 named (0 author symbols), 782 of 782 described (611 by rule, 17 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 7244 of 7244 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9457 of 9457 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9469 of 9469 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 32898 |
-| code | 42942 |
-| data | 5188225 |
+| code | 43014 |
+| data | 5188153 |
 | padding | 15 |
 
 ## Code units
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | game.slave | 1 | 910 | 72 |
-| tube | 5 | 7874 | 117 |
+| tube | 5 | 7886 | 117 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 59 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 197 | 197 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 165 | 165 |

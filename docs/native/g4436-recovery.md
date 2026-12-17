@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901832 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 43 of 43 named (0 author symbols), 43 of 43 described (12 by rule, 24 by the local model) |
+| Bytes classified (901906 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
+| Functions named and described | pass, 44 of 44 named (0 author symbols), 44 of 44 described (12 by rule, 25 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 577 of 577 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1424 of 1424 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1437 of 1437 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 382557 |
-| code | 5264 |
+| code | 5338 |
 | data | 167701 |
 | padding | 1222 |
 | unused | 345088 |
@@ -31,12 +31,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Monaco (19xx)(-).adf:intro | 3 | 1178 | 35 |
 | Monaco (19xx)(-).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 
 ## Cases handled
 
 - 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 17 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - monaco (19xx)(-)/Monaco (19xx)(-).adf:monaco: Titanics Cruncher 1.1 (xfd) stream found by ancient scan (115788 -> 391636 bytes) but only 1 of 89 sampled windows are in reference RAM: not used
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 74 bytes, added as run-time units
 
 ## Cracktros (kept, not protection)
 
@@ -103,3 +105,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `restore_runtime_context_return_minus_one`: Sets d0 to minus one, removes four stack bytes, stores a runtime pointer, restores d2 through d7 and a2 through a6, then returns.
 - `execute_system_calls`: Executes system calls through the Amiga OS library interface by preparing parameters and calling functions multiple times.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `cold_reboot_via_expansion_reset`: Calls the expansion library's reset function with a chip memory allocation size of an address bytes, then calls the graphics library's loadview to load a view at chip address an address.

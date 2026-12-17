@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (905920 top-level bytes in 59 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 1290 of 1290 named (0 author symbols), 1290 of 1290 described (788 by rule, 453 by the local model) |
+| Functions named and described | pass, 1299 of 1299 named (0 author symbols), 1299 of 1299 described (793 by rule, 457 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 870 of 870 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 19534 of 19534 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 19625 of 19625 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 514943 |
-| code | 71258 |
-| data | 304428 |
+| asset | 514614 |
+| code | 71606 |
+| data | 304409 |
 | padding | 14267 |
 | unused | 1024 |
 
@@ -32,7 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Disk-Validator | 1 | 386 | 1 |
 | Pioneer Plague (1988)(Mandarin Software).adf:Plague | 113 | 17317 | 1164 |
 | Pioneer Plague (1988)(Mandarin Software).adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 723 | 60 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 814 | 69 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
 
 ## Cases handled
@@ -1316,13 +1316,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_game_data`: Prepares data for a game operation by pushing parameters onto the stack, calling a processing routine, and conditionally executing another routine based on comparison results.
 - `initialize_sound_system`: Initializes the sound system by calling library functions twice with specific parameters, setting up audio hardware registers and preparing for sound output.
 - `frag_moveq_move_rts_2`: Short code fragment that loads 0 into d0, then copies d0 to a fixed memory address (2 times in a row), then returns.
+- `allocate_memory_and_iterate_counter`: Allocates 16 bytes of memory via the graphics library, clears a global variable and a 16-bit counter at offset -2 from frame pointer a5, then loops while the counter is less than 29.
+- `frag_jsr_moveq_move_movem_unlk_rts_2`: Short code fragment that calls jump_vector_entry_13, then loads 1 into d0, then copies d0 to a fixed memory address, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
 - `frag_clr_rts_2`: Short code fragment that clears a fixed memory address, then returns.
+- `clear_counters_and_loop_with_delay`: Clears two 16-bit global variables to zero, then loops while both remain zero and a counter at offset 8 of the stack frame is greater than zero; inside the loop it calls a helper routine that returns a value in d0, exits early if that value is not negative one, otherwise calls through a function pointer from a table, then calls two more routines.
+- `frag_jsr_moveq_move_movem_unlk_rts_3`: Short code fragment that calls jump_vector_entry_15, then loads 0 into d0, then copies d0 to a fixed memory address (2 times in a row), then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `allocate_memory_and_store_parameters`: Calls another routine, then allocates 16 bytes of memory via the graphics library using a pointer to a global buffer address in a0 and a table address in a1.
 - `frag_clr_jsr_moveq_move_rts_2`: Short code fragment that clears a fixed memory address, then calls jump_vector_entry_13, then calls another routine, then loads 1 into d0, then copies d0 to a fixed memory address, then returns.
 - `update_display_coordinates_3`: Updates display coordinates by calculating positions based on input values, storing byte-sized components into memory locations while incrementing a counter until reaching a limit.
 - `function_epilogue_37`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 - `process_graphics_data`: Loads data from global addresses, performs arithmetic operations, calculates memory addresses, reads byte values, and calls another routine with three word parameters before incrementing a counter and looping back.
 - `frag_move_add_movea_adda_clr_movem_unlk_2`: Short code fragment that copies a fixed memory address to d0, then copies d0 to d1, then adds d1 to d1, then copies d1 to a0, then adds 68296 to a0, then clears the memory at a0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
 - `calculate_coordinates`: Loads data from global addresses, performs arithmetic operations on byte values, updates memory locations, and calls another routine with three word parameters.
+- `dispatch_through_jump_table`: Sets up a stack frame, loads the graphics library base into a6, and calls offset -456 in that library.
+- `frag_movea_jsr_clr_movem_unlk_rts`: Short code fragment that copies a fixed memory address to a6, then calls another routine, then clears a fixed memory address, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
 - `frag_moveq_move_rts_3`: Short code fragment that loads 0 into d0, then copies d0 to a fixed memory address (3 times in a row), then returns.
 - `dma_configuration_update`: Sets up multiple DMA registers including BLTCON0, BLTCON1, BLTSIZE, and others, configures display and graphics hardware through direct memory writes, and updates various data structures in global memory while managing a counter that controls execution flow.
 - `conditional_byte_operations`: Performs conditional checks on a word value from the stack, loads data from global addresses, calculates byte sums with bitwise operations, and stores results in specific stack offsets while potentially branching to another routine.
@@ -1352,6 +1359,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_movea_jsr_move_movem_unlk_rts_3`: Short code fragment that copies a fixed memory address to a6, then calls another routine, then copies 1024 to a fixed memory address, then copies a fixed memory address to a6, then calls another routine, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
 - `update_graphics_positions`: Updates graphics positions by calculating and storing coordinates in memory locations, then calls another routine to process these updated positions before incrementing a counter.
 - `frag_movea_jsr_move_movem_unlk_rts_4`: Short code fragment that copies a fixed memory address to a6, then calls another routine, then copies 1 to a fixed memory address, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `jump_vector_entry_20`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_21`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_4`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.

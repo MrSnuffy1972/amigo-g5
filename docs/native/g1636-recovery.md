@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (908320 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 13 raw-word lines |
-| Functions named and described | pass, 91 of 91 named (0 author symbols), 91 of 91 described (20 by rule, 9 by the local model) |
+| Functions named and described | pass, 93 of 93 named (0 author symbols), 93 of 93 described (21 by rule, 10 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 721 of 721 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 512 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1385 of 1385 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1414 of 1414 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1536 |
-| code | 5522 |
-| data | 542198 |
+| code | 5644 |
+| data | 542076 |
 | padding | 152 |
 | unused | 358912 |
 
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 33 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 77 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 592 | 48 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 621 | 50 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 89 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 137 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
@@ -55,7 +55,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address (play-rs-m1500): 134 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500-unpk00): 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - robocop (1987)(ocean)[cr qtx][t +1 freestyle]/Robocop (1987)(Ocean)[cr QTX][t +1 Freestyle].adf: bytes 2048-2560 look like code no run loaded: recovered position-independently (load address unknown)
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate+displacement
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate+displacement, 1 jump target
 - robocop (1987)(ocean)[cr qtx][t +1 freestyle]/Robocop (1987)(Ocean)[cr QTX][t +1 Freestyle].adf: 3 logged loads cover 3072 bytes of the image
 - robocop (1987)(ocean)[cr qtx][t +1 freestyle]/Robocop (1987)(Ocean)[cr QTX][t +1 Freestyle].adf: 1 track-loaded blocks found in recovered runtime segments and classified through them
 - robocop (1987)(ocean)[cr qtx][t +1 freestyle]/Robocop (1987)(Ocean)[cr QTX][t +1 Freestyle].adf: blocks 2-2 (bytes 1024-1536) outside the filesystem hold data, not code (opcode density 0.020, entropy 4.81)
@@ -221,6 +221,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `build_four_segment_pointer_pairs`: Reads a base longword, writes its high and low words into four eight-byte records, increases the base by 8000 for each record, and returns.
 - `disable_interrupts_and_save_vectors`: Disables interrupts by clearing specific hardware registers, saves three existing interrupt vectors, installs new interrupt handlers including one for keyboard input, and then calls two setup routines before returning.
 - `start_copper_list`: Points the copper at a new copper list by writing its address to COP1LC, then returns.
+- `handle_blitter_interrupt`: Reads the IntReqReq register at a fixed address and checks for bit 7 (the blitter done interrupt).
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `frag_bsr_movea_jmp`: Short code fragment that calls another routine, then copies a fixed memory address to a0, then copies a0 to a1, then jumps to another point in the code.
 - `configure_blit_from_pointer`: Writes fixed blitter masks, control and modulo values to hardware registers, sets up source and destination pointers from global variables, and configures a fixed size register value.
 - `process_data_blocks`: Processes 16-bit data values by performing bit manipulation operations on source data and writing results to destination locations, then copies additional data chunks with specific memory offsets.

@@ -7,8 +7,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1849072 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 91 raw-word lines |
-| Functions named and described | pass, 378 of 378 named (0 author symbols), 378 of 378 described (198 by rule, 167 by the local model) |
+| Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 93 raw-word lines |
+| Functions named and described | pass, 379 of 379 named (0 author symbols), 379 of 379 described (198 by rule, 168 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5601 of 5601 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 9027 of 9027 instructions identical in start and length, 0 mismatches |
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 8282 |
-| code | 34802 |
-| data | 1805948 |
+| code | 34866 |
+| data | 1805884 |
 | padding | 40 |
 
 ## Code units
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Super Cars II (1991)(Gremlin)[cr Hyperion](Disk 1 of 2).adf:bootblock | 1 | 155 | 8 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8872 | 370 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8888 | 371 |
 
 ## Cases handled
 
@@ -392,6 +392,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `validate_header`: Checks the header signature from a data structure and validates its type, returning early if it's not a recognized format.
 - `frag_move_moveq_add_bne_addx_roxr_dbra`: Short code fragment that copies a location in the code to d1, then loads 0 into d7, then adds d0 to d0, then branches if the last result was not zero, then copies the memory just below a0 (moving a0 down) to d0, then copies 255 to the condition codes, then adds d0 and the extend flag to d0, then rotates d7 right through the extend flag by 1, then loops back while counting down d1, then returns.
 - `process_data_structure`: Processes a data structure by reading header information, copying data blocks, and executing function pointers from a table while managing counters and offsets.
+- `process_data_structure_helper`: A small helper routine of 16 instructions, reached by address reference from a data-processing routine.
 - `looped_shift_with_table_lookup`: The routine repeatedly shifts an input value, using a table pointer when the value becomes zero, decrementing a short counter derived from an input register until it reaches minus one.
 - `frag_moveq_bra_3`: Short code fragment that loads 0 into d6, then jumps to another point in the code.
 - `frag_moveq_bra_4`: Short code fragment that loads 1 into d6, then jumps to another point in the code.

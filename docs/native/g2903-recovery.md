@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1036468 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 162 raw-word lines |
-| Functions named and described | pass, 224 of 224 named (0 author symbols), 224 of 224 described (136 by rule, 86 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2154 of 2154 (100.00%) |
+| Functions named and described | pass, 221 of 221 named (0 author symbols), 221 of 221 described (133 by rule, 86 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2223 of 2223 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 4647 of 4647 instructions identical in start and length, 0 mismatches |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | game.slave | 1 | 210 | 13 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4402 | 192 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4402 | 189 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 35 | 19 |
 
 ## Cases handled
@@ -36,7 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - BlackLamp_v1.0_0826/BlackLamp_v1.0_0826_hdf/BlackLamp/Disk.1: raw disk image (417280 bytes, no filesystem): matched against track-loaded segments in 256-byte chunks
 - BlackLamp_v1.0_0826/BlackLamp_v1.0_0826.hdf: hard-disk image (AmigaDOS OFS, 1088 blocks): its filesystem parses and all 8 files in it are byte-identical to the extracted tree BlackLamp_v1.0_0826_hdf, which is recovered file by file; no block outside the filesystem holds data
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 2000 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2065 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 7 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 immediate, 2 branch displacement, 1 address, 1 operand, 1 displacement
 - BlackLamp_v1.0_0826/BlackLamp_v1.0_0826_hdf/BlackLamp/Disk.1: 86 track-loaded chunks found in recovered runtime segments and classified through them
@@ -173,7 +173,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_vertical_gap_and_add_random_bit`: Adds 36 to the vertical coordinate at offset 20 of the structure in a0 and compares against the same offset in a1, returning early if not greater.
 - `frag_lea_movea_clr_bsr_bmi_move_rts`: Short code fragment that loads the address of a fixed memory address into a2, then copies the memory at an offset from a2 to a2, then clears the memory at a2, then calls another routine, then branches if the last result was negative, then copies 44 to the memory at a2, then returns.
 - `check_vertical_gap_with_d7_threshold`: Adds 40 to the vertical coordinate at offset 20 of the structure in a0 and compares against the same offset in a1, returning early if not greater.
-- `frag_move_sub_bmi_bsr_and_add_rts`: Short code fragment that copies 288 to d0, then subtracts the memory at an offset from a1 from d0, then subtracts the memory at an offset from a0 from d0, then branches if the last result was negative, then calls another routine, then masks d0 with 8, then adds d0 to d7, then returns.
 - `flip_direction_and_wrap_coordinate`: Checks that a global word at address corresponding to offset in d0 is at least 208 and that the horizontal coordinate at offset 18 of a1 is non-negative.
 - `compute_masked_value_into_d7`: Compares a 16-bit word at offset 20 of the structure in a1 against thresholds 56 and 160, returning constant 8 or 4 in d7 for out-of-range values.
 - `frag_move_rts`: Short code fragment that copies 65520 to the memory at an offset from a1, then copies 60 to the memory at an offset from a1, then copies 34340 to the memory at an offset from a1, then returns.
@@ -208,9 +207,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_fragment_movement_and_update`: Checks bit 6 of a byte at offset negative fifteen plus an index from the structure in a1 and adjusts d0 accordingly, then iterates over a table of 24-byte entries setting bit 7 on each flag byte, copying position data into a destination buffer with coordinate offsets applied, and conditionally calls another routine based on global state variables before writing final values to the output structure in a0.
 - `frag_move_subq_bra_2`: Short code fragment that copies 255 to a fixed memory address, then subtracts 8 from d0, then jumps to another point in the code.
 - `tiny_add_sub_rts`: Small routine of 3 instructions that adds 28 to d0, then subtracts 17 from d1, then returns.
-- `frag_tst_bpl_btst_bne_moveq_beq`: Short code fragment that tests d2, then branches if the last result was not negative, then tests bit 6 of an indexed entry from a1, then branches if the last result was not zero, then loads 76 into d0, then tests an indexed entry from a1, then branches if the last result was zero, then tests an indexed entry from a1.
 - `frag_beq_sub_rts`: Short code fragment that branches if the last result was zero, then subtracts 34 from d1, then returns.
-- `frag_add_sub_rts_tst_bpl_moveq`: Short code fragment that adds 20 to d0, then subtracts 17 from d1, then returns, then tests d2, then branches if the last result was not negative, then subtracts 32 from d1, then loads 80 into d0, then returns.
 - `frag_tst_bpl_beq_sub_rts_2`: Short code fragment that tests d2, then branches if the last result was not negative, then tests an indexed entry from a1, then branches if the last result was zero, then subtracts 31 from d1, then returns.
 - `frag_tst_bpl_moveq_bsr_bne_addq_rts_2`: Short code fragment that tests d2, then branches if the last result was not negative, then loads 88 into d0, then calls another routine, then branches if the last result was not zero, then adds 4 to d0, then returns.
 - `frag_btst_beq_sub_rts_2`: Short code fragment that tests bit 6 of an indexed entry from a1, then branches if the last result was zero, then subtracts 17 from d1, then returns.

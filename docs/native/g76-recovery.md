@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (532276 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 21 raw-word lines |
-| Functions named and described | pass, 757 of 757 named (0 author symbols), 757 of 757 described (215 by rule, 324 by the local model) |
+| Functions named and described | pass, 783 of 783 named (0 author symbols), 783 of 783 described (237 by rule, 328 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5561 of 5561 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 16146 of 16146 instructions identical in start and length, 0 mismatches |
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 458426 |
-| code | 53206 |
-| data | 20416 |
+| code | 53618 |
+| data | 20004 |
 | padding | 228 |
 
 ## Code units
@@ -34,10 +34,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 80 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 246 | 6 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6905 | 230 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6960 | 243 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 51 | 29 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 372 | 16 |
-| mathtrans.library:mathtrans.library#unpacked | 3 | 7155 | 246 |
+| mathtrans.library:mathtrans.library#unpacked | 3 | 7210 | 259 |
 
 ## Cases handled
 
@@ -425,7 +425,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_word_and_branch`: Clears a 16-bit word at offset 186 of a structure in a4 and then branches to another routine.
 - `set_flag_then_library_forward`: Sets the same flag word to 1 and calls an unnamed routine, which in turn calls library function at offset -378 for the value in the caller's frame.
 - `dispatch_command_code_switch`: Dispatches a command code below 128.
-- `tiny_unlk_rts`: Small routine of 2 instructions that removes the stack frame held in a5, then returns.
+- `frag_bra_19`: Short code fragment that jumps to another point in the code.
+- `frag_bra_20`: Short code fragment that jumps to another point in the code.
+- `frag_bra_21`: Short code fragment that jumps to another point in the code.
+- `frag_bra_22`: Short code fragment that jumps to another point in the code.
+- `frag_bra_23`: Short code fragment that jumps to another point in the code.
+- `frag_bra_24`: Short code fragment that jumps to another point in the code.
+- `frag_bra_25`: Short code fragment that jumps to another point in the code.
+- `frag_bra_26`: Short code fragment that jumps to another point in the code.
+- `frag_bra_moveq_move_clr_jsr`: Short code fragment that jumps to another point in the code (2 times in a row), then loads 1 into d0, then copies d0 to the memory at an offset from a4, then loads 5 into d0, then copies d0 to the memory at an offset from a4, then clears the memory at an offset from a4, then calls initialize_structure_defaults, then jumps to another point in the code.
+- `initialize_transform_state_c`: Stores constants 2, 5, 0, -1, and 450 into specific offsets of the structure in a4, copies two words from offsets 2304 and 2306 to offsets 10594 and 10596, zeroes offsets 10880 and 10898, then branches forward to shared continuation code.
+- `initialize_transform_state_d`: Stores constants 3, 5, and 0 into specific offsets of the structure in a4, copies two words from offsets 2304 and 2306 to offsets 10594 and 10596, zeroes offsets 10880 and 10898, then branches forward to shared continuation code.
+- `frag_cmpi_bne_move_bra`: Short code fragment that compares the memory at an offset from a4 with 6, then branches if the last result was not zero, then copies the memory at an offset from a4 to d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_moveq_bra`: Short code fragment that copies the memory at an offset from a4 to the memory at an offset from a4, then loads 6 into d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_bsr_nop_unlk_rts`: Short code fragment that calls redraw_panel_and_restore_pointers, then pauses for one no-operation step, then removes the stack frame held in a5, then returns.
 - `set_sprite_frames_by_state`: Sets frame indices on two sprite records according to the state value, which is 1, 2 or 3, then calls an unnamed routine with fixed values 108 and 199 and a state-dependent pointer.
 - `refresh_grid_cells_when_flagged`: When its refresh flag is set, loops over a 32 by 15 grid, reads a value per cell from a table, combines it with two unnamed routine results and a library function at offset -582 masked to the low four bits, and passes each cell to an unnamed routine.
 - `fill_grid_cells_set_flag`: Loops over a 32 by 15 grid, computes each cell value from a library function at offset -582 and two unnamed routine results, decrements nonzero components, and passes each cell to an unnamed routine.
@@ -706,7 +719,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_bra`: Short code fragment that copies 1 to the memory at an offset from a4, then jumps to another point in the code.
 - `check_and_decrement`: Checks a global counter for positive values and a specific memory location for a particular value, decrements the counter if both conditions are met, then calls a library function.
 - `frag_link_move_cmpi_bcc_subi_blt_bge_as`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to d1, then compares d1 with 128, then branches if the carry flag is clear, then subtracts 80 from d1, then branches if the comparison was less, then compares d1 with 10, then branches if the comparison was greater or equal, then shifts d1 left by 2, then jumps to another point in the code.
-- `function_epilogue_6`: Function exit sequence shared or jumped to by a routine: removes the stack frame with unlk, then returns to the caller.
+- `frag_bra_27`: Short code fragment that jumps to another point in the code.
+- `frag_bra_28`: Short code fragment that jumps to another point in the code.
+- `frag_bra_29`: Short code fragment that jumps to another point in the code.
+- `frag_bra_30`: Short code fragment that jumps to another point in the code.
+- `frag_bra_31`: Short code fragment that jumps to another point in the code.
+- `frag_bra_32`: Short code fragment that jumps to another point in the code.
+- `frag_bra_33`: Short code fragment that jumps to another point in the code.
+- `frag_bra_34`: Short code fragment that jumps to another point in the code.
+- `frag_bra_moveq_move_clr_jsr_2`: Short code fragment that jumps to another point in the code (2 times in a row), then loads 1 into d0, then copies d0 to the memory at an offset from a4, then loads 5 into d0, then copies d0 to the memory at an offset from a4, then clears the memory at an offset from a4, then calls frag_moveq_move_rts, then jumps to another point in the code.
+- `initialize_transform_state_a`: Stores constants 2, 5, 0, -1, and 450 into specific offsets of the structure in a4, copies two words from offsets 2304 and 2306 to offsets 10594 and 10596, zeroes offsets 10880 and 10898, then branches forward to shared continuation code.
+- `initialize_transform_state_b`: Stores constants 3, 5, and 0 into specific offsets of the structure in a4, copies two words from offsets 2304 and 2306 to offsets 10594 and 10596, zeroes offsets 10880 and 10898, then branches forward to shared continuation code.
+- `frag_cmpi_bne_move_bra_2`: Short code fragment that compares the memory at an offset from a4 with 6, then branches if the last result was not zero, then copies the memory at an offset from a4 to d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_moveq_bra_2`: Short code fragment that copies the memory at an offset from a4 to the memory at an offset from a4, then loads 6 into d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_bsr_nop_unlk_rts_2`: Short code fragment that calls process_transform_data, then pauses for one no-operation step, then removes the stack frame held in a5, then returns.
 - `execute_transform_operations_2`: Executes a series of mathematical transformations using library calls, updates flags in global memory, and stores computed values to specific locations.
 - `set_transform_flags_2`: Sets specific flag values in memory locations pointed to by global variables, prepares parameters for a library call, and executes the transformation operations.
 - `set_transform_flags`: Sets specific flag values in memory locations pointed to by global variables, prepares parameters for a library call, and executes the transformation operation.

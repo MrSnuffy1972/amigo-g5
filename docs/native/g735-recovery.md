@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (912160 top-level bytes in 28 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 14 raw-word lines |
-| Functions named and described | pass, 793 of 793 named (0 author symbols), 793 of 793 described (93 by rule, 196 by the local model) |
+| Functions named and described | pass, 792 of 792 named (0 author symbols), 792 of 792 described (93 by rule, 195 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 998 of 998 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 21798 of 22582 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 21868 of 22653 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 394766 |
-| code | 85220 |
-| data | 248669 |
+| code | 85404 |
+| data | 248485 |
 | padding | 6865 |
 | unused | 176640 |
 
@@ -31,8 +31,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Deluxe Galaga.adf:SMore | 2 | 233 | 8 |
 | Deluxe Galaga.adf:GALAGA | 3 | 20331 | 728 |
 | Deluxe Galaga.adf:bootblock | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 407 | 24 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 471 | 23 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 27 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 | Deluxe Galaga.adf:Pack#unpacked | 2 | 782 | 7 |
 | Deluxe Galaga.adf:SMore#unpacked | 1 | 549 | 13 |
@@ -825,7 +825,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_and_compare`: Loads a global pointer and compares the byte it points to with ten, branching if equal to skip an increment operation.
 - `update_counter`: Updates a global counter variable with the value in d3 if it's greater than the current value, then increments a pointer and branches back to the start of the routine.
 - `function_epilogue_4`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
-- `memory_type_check`: Checks the memory type of addresses in a list using the system library function, and calls another routine when the memory type does not match a specific flag.
 - `function_epilogue_5`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `decode_pattern_data_3`: Reads bit patterns from a source buffer and writes them to a destination table, using a global variable as a loop counter and updating pointers.
 - `decode_pattern_data_2`: Reads bit patterns from a source buffer and writes them to a destination table, using a global variable as a loop counter and updating pointers based on bit testing results.

@@ -6,33 +6,110 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901232 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 3 of 3 named (0 author symbols), 3 of 3 described (0 by rule, 1 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 14 of 14 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 29 of 29 instructions identical in start and length, 0 mismatches |
+| Bytes classified (2709296 top-level bytes in 88 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 22 raw-word lines |
+| Functions named and described | pass, 43 of 43 named (0 author symbols), 43 of 43 described (11 by rule, 1 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 147 of 147 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 51641 bytes, 0 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 567 of 567 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| code | 104 |
-| data | 527366 |
-| padding | 2 |
-| unused | 373760 |
+| asset | 1575363 |
+| code | 2168 |
+| data | 711757 |
+| padding | 17576 |
+| unused | 402432 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][t +1 FLT].adf:bootblock | 1 | 7 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 414 | 29 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
+| 23.LFL (raw code file, load address unknown) | 1 | 0 | 0 |
+| 24.LFL (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][t +1 FLT].adf: custom-format (non-DOS) disk, 1028 non-empty blocks: matched against track-loaded segments
-- runtime segment an address: 14 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 118 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500-unpk00): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500-unpk00): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500-unpk00): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500-unpk00): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500-unpk00): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500-unpk00): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 15 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500-unpk00): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- indiana jones and the last crusade (1989)(lucasfilm games)(disk 2 of 3)/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 2 of 3).adf:Rooms/23.LFL: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- indiana jones and the last crusade (1989)(lucasfilm games)(disk 2 of 3)/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 2 of 3).adf:Rooms/24.LFL: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][t +1 FLT].adf: blocks 286-330 (bytes 146432-169472) outside the filesystem hold data, not code (opcode density 0.026, entropy 6.23)
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][t +1 FLT].adf: blocks 341-348 (bytes 174592-178688) outside the filesystem hold data, not code (opcode density 0.006, entropy 6.92)
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][t +1 FLT].adf: blocks 352-358 (bytes 180224-183808) outside the filesystem hold data, not code (opcode density 0.009, entropy 7.02)
@@ -111,6 +188,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][t +1 FLT].adf: blocks 1716-1718 (bytes 878592-880128) outside the filesystem hold data, not code (opcode density 0.008, entropy 6.16)
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][t +1 FLT].adf: blocks 1727-1730 (bytes 884224-886272) outside the filesystem hold data, not code (opcode density 0.006, entropy 6.70)
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][t +1 FLT].adf: blocks 1738-1759 (bytes 889856-901120) outside the filesystem hold data, not code (opcode density 0.002, entropy 5.28)
+- indiana jones and the last crusade (1989)(lucasfilm games)(disk 2 of 3)/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 2 of 3).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- indiana jones and the last crusade (1989)(lucasfilm games)(disk 3 of 3)/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 3 of 3).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- 2 never-loaded region(s), 51641 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 - 53 packed track region(s), 314880 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -131,4 +211,83 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `copy_interleaved_words_to_planes`: Deinterleaves four consecutive words per step from a source buffer into four destination planes spaced 8000 bytes apart, advancing 40 bytes per destination row and 160 bytes per source row.
-- `transform_memory_block`: Iterates through a block of 9000 words starting at a specific memory address, masking each word to its lowest byte and shifting the result left by seven bits before storing it back in the next word position.
+- `frag_lea_move_andi_lsl_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then copies 8999 to d7, then copies the memory at a0 to d0, then masks d0 with 255, then shifts d0 left by 7, then copies d0 to the memory at a0 (advancing a0), then loops back while counting down d7, then returns.
+- `frag_tst_beq_move_rts`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was zero, then copies 8 to a fixed memory address, then returns.
+- `frag_movea_move_clr_dbra_rts`: Short code fragment that copies an address to a0, then copies 6719 to d7, then clears the memory at a0 (advancing a0) (2 times in a row), then loops back while counting down d7, then returns.
+- `frag_lea_moveq_clr_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads 31 into d7, then clears the memory at a0 (advancing a0), then loops back while counting down d7, then returns.
+- `copy_and_clear_blocks`: Copies 829 longwords from a source table at address an address into a destination buffer pointed to by a global pointer, then clears 1169 longwords in the destination.
+- `frag_lea_moveq_movem_clr_bsr_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a1, then loads the address of a fixed memory address into a0, then loads 9 into d7, then saves registers on the stack, then clears d7, then calls another routine, then restores saved registers from the stack, then loads the address of the memory at an offset from a0 into a0, then loops back while counting down d7, then returns.
+- `frag_clr_move_bne_rts`: Short code fragment that clears d0, then copies the memory at a1 (advancing a1) to d0, then branches if the last result was not zero, then returns.
+- `frag_lea_cmpi_bne_move_bcs_subi_bra`: Short code fragment that loads the address of a fixed memory address into a6, then compares d0 with 63, then branches if the last result was not zero, then copies 91 to d0, then compares d0 with 65, then branches if the carry flag is set, then subtracts 65 from d0, then jumps to another point in the code.
+- `frag_lea_cmpi_bcs_subi_bra`: Short code fragment that loads the address of a fixed memory address into a6, then compares d0 with 48, then branches if the carry flag is set, then subtracts 48 from d0, then jumps to another point in the code.
+- `frag_cmpi_bne_move_bra`: Short code fragment that compares d0 with 32, then branches if the last result was not zero, then copies 28 to d0, then jumps to another point in the code.
+- `frag_cmpi_bne_move_bra_2`: Short code fragment that compares d0 with 46, then branches if the last result was not zero, then copies 10 to d0, then jumps to another point in the code.
+- `render_font_glyph_planes`: Reads a glyph index from a rotating global counter via a lookup table, then for each of seven rows OR-combines bytes from four source planes spaced 8400 bytes apart and writes the result into destination planes spaced 5376 bytes apart using AND-mask/OR-merge operations.
+- `frag_lea_move_adda_clr_bne_rts`: Short code fragment that loads the address of a fixed memory address into a4, then copies a fixed memory address to d0, then adds d0 to a0, then clears d0, then copies the memory at a1 (advancing a1) to d0, then branches if the last result was not zero, then returns.
+- `frag_lea_cmpi_bcs_subi_bra_2`: Short code fragment that loads the address of a fixed memory address into a6, then compares d0 with 65, then branches if the carry flag is set, then subtracts 65 from d0, then jumps to another point in the code.
+- `frag_lea_cmpi_bcs_subi_bra_3`: Short code fragment that loads the address of a fixed memory address into a6, then compares d0 with 48, then branches if the carry flag is set, then subtracts 48 from d0, then jumps to another point in the code.
+- `frag_cmpi_bne_move_bra_3`: Short code fragment that compares d0 with 32, then branches if the last result was not zero, then copies 28 to d0, then jumps to another point in the code.
+- `frag_cmpi_bne_move_bra_4`: Short code fragment that compares d0 with 46, then branches if the last result was not zero, then copies 10 to d0, then jumps to another point in the code.
+- `merge_bitplanes_with_mask`: Loops 6 times reading bytes from five source planes spaced at offsets of negative 8400, 0, 8400, 16800, and 25200 from a base pointer, ORs them together to form a mask, then applies that mask via AND-then-OR to merge the plane data into five destination locations spaced 8000 bytes apart.
+- `frag_movem_bsr_rts`: Short code fragment that saves registers on the stack, then calls another routine, then restores saved registers from the stack, then returns.
+- `initialize_audio_registers`: Initializes multiple audio register fields in a global structure with zero or default values, clears several word and long values, sets volume registers, and configures DMA control.
+- `frag_movem_bsr_rts_2`: Short code fragment that saves registers on the stack, then calls another routine, then restores saved registers from the stack, then returns.
+- `initialize_audio_registers_2`: Initializes multiple audio register fields in a global structure with zero or default values, clears several word and long values, sets volume registers to zero, and configures audio hardware control.
+- `clear_audio_registers`: Initializes multiple audio register fields in a global structure with zero or default values, clears several word and long values, sets volume registers to zero, and enables DMA channels by setting bit 15 of the DMA control register.
+- `load_audio_parameters`: Copies data from a source buffer to specific offsets within a global audio structure, including long values and word values, then sets a flag to one.
+- `process_audio_dma`: Processes audio DMA operations by checking conditions on audio parameters, writing audio data to custom registers, enabling DMA channels, and performing delay loops before updating audio settings.
+- `frag_movem_bsr_rts_3`: Short code fragment that saves registers on the stack, then calls another routine (2 times in a row), then restores saved registers from the stack, then returns.
+- `process_audio_data_2`: Processes audio data by reading commands from a buffer, updating pointers, handling different command types, and managing sequence state transitions.
+- `save_registers_and_call`: Saves multiple registers on the stack, then calls another routine twice in sequence, and finally restores the saved registers from the stack.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `update_flags`: Modifies specific bits in a global variable using bitwise AND operations with immediate values, then stores the results at two different offsets within the same global structure.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `store_byte_with_bounds_checks`: Stores a byte value into multiple offsets of a structure pointed to by a5, including offsets -3, -2, -1, 8198, and 8322, applying different bit masks at each offset.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `update_flags`: Modifies specific bits in a global variable using bitwise AND operations with immediate values, then stores the results at two different offsets within the same global structure.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `process_audio_data`: Processes audio data by updating counters and memory locations, performs calculations involving short values and bit operations, and calls a trap function when certain conditions are met.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `set_audio_status`: Sets audio status bytes at memory locations offset 2082 and 2006 relative to a5 register, clears specific bits in d0 and stores the result at the beginning of the stack frame.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `process_audio_data`: Processes audio data by updating counters and memory locations, performs calculations involving short values and bit operations, and calls a trap function when certain conditions are met.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `set_audio_status`: Sets audio status bytes at memory locations offset 2082 and 2006 relative to a5 register, clears specific bits in d0 and stores the result at the beginning of the stack frame.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `process_audio_data`: Processes audio data by updating counters and memory locations, performs calculations involving short values and bit operations, and calls a trap function when certain conditions are met.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `set_audio_status`: Sets audio status bytes at memory locations offset 2082 and 2006 relative to a5 register, clears specific bits in d0 and stores the result at the beginning of the stack frame.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `process_audio_data`: Processes audio data by updating counters and memory locations, performs calculations involving short values and bit operations, and calls a trap function when certain conditions are met.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `set_audio_status`: Sets audio status bytes at memory locations offset 2082 and 2006 relative to a5 register, clears specific bits in d0 and stores the result at the beginning of the stack frame.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `initialize_sprite_entries_from_table`: Loops over a count in d7, advancing the structure pointer in a6 by 54 bytes per iteration.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_ori_lea_dbra_rts`: Short code fragment that merges 124 into the memory at a4, then merges 8 into d1, then loads the address of the memory at an offset from a6 into a6, then loops back while counting down d7, then returns.

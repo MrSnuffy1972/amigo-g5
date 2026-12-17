@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (909136 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 95 raw-word lines |
-| Functions named and described | pass, 52 of 52 named (0 author symbols), 52 of 52 described (3 by rule, 41 by the local model) |
+| Bytes classified (1810524 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 95 raw-word lines |
+| Functions named and described | pass, 63 of 63 named (0 author symbols), 63 of 63 described (9 by rule, 42 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 765 of 765 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1318 of 1320 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1424 of 1426 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 27487 |
-| code | 4904 |
-| data | 869065 |
-| unused | 7680 |
+| code | 5148 |
+| data | 1759969 |
+| unused | 17920 |
 
 ## Code units
 
@@ -28,14 +28,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Super Cars II (1991)(Gremlin)[cr SKR](Disk 1 of 2)[t +9 Setrox].adf:bootblock | 1 | 106 | 5 |
 | logged disk load from Super Cars II (1991)(Gremlin)[cr SKR](Disk 1 of 2)[t +9 Setrox].adf boot-block load | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 202 | 7 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 218 | 11 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 83 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 162 | 6 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 871 | 33 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 873 | 37 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 54 | 2 |
 
 ## Cases handled
 
 - super cars ii (1991)(gremlin)[cr skr](disk 1 of 2)[t +9 setrox]/Super Cars II (1991)(Gremlin)[cr SKR](Disk 1 of 2)[t +9 Setrox].adf: custom-format (non-DOS) disk, 1743 non-empty blocks: matched against track-loaded segments
+- super cars ii (1991)(gremlin)[cr skr](disk 2 of 2)/Super Cars II (1991)(Gremlin)[cr SKR](Disk 2 of 2).adf: custom-format (non-DOS) disk, 1738 non-empty blocks: matched against track-loaded segments
 - super cars ii (1991)(gremlin)[cr skr](disk 1 of 2)[t +9 setrox]/Super Cars II (1991)(Gremlin)[cr SKR](Disk 1 of 2)[t +9 Setrox].adf: the boot block reads 25600 bytes from disk offset 872448 to an address (found statically); recovered as a unit
 - runtime segment an address: 60 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 81 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -43,7 +46,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 581 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate
 - super cars ii (1991)(gremlin)[cr skr](disk 1 of 2)[t +9 setrox]/Super Cars II (1991)(Gremlin)[cr SKR](Disk 1 of 2)[t +9 Setrox].adf: 1 logged loads cover 25600 bytes of the image
-- 2 packed track region(s), 866816 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
+- RAMSCAN: 2 confirmed routine segment(s) from the run-end RAM image, 268 bytes, added as run-time units
+- 3 packed track region(s), 1756672 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
 
@@ -71,6 +75,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `toggle_status_bit`: Compares a 16-bit value at a global offset to 25, and if equal, toggles the least significant bit of a 16-bit value at another global offset.
 - `update_memory_blocks`: Adds 65537 to four consecutive 32-bit words starting at a specific memory address and applies a bitwise AND with an address to each result.
 - `populate_pointer_table`: Iterates through a table of 16 16-bit values, uses a byte from a second table to calculate an index, and stores a series of calculated 32-bit pointers into a destination table.
+- `frag_moveq_move_rts`: Short code fragment that loads 255 into d0, then copies a fixed memory address to a fixed memory address, then returns.
+- `tiny_moveq_rts`: Small routine of 2 instructions that loads 255 into d0, then returns.
+- `frag_addq_move_rte`: Short code fragment that adds 1 to a fixed memory address, then copies 1 to a fixed memory address, then copies 4 to the memory at an offset from a6, then returns from the exception.
+- `frag_move_lea_clr_dbra_rts`: Short code fragment that copies 13202 to d0, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then clears the memory at a0 (advancing a0), then clears the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
 - `decode_keyboard_to_control_bits`: Reads CIAA keyboard serial data, rotates and inverts the scan code, tracks qualifier keys, updates five control bits for press or release, acknowledges INTREQ, and returns from exception.
 - `clear_cia_control_bit`: Clears bit six of the first CIA control register, writes an all-ones value to a shared register, and saves the previous byte.
 
@@ -110,6 +118,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `fill_memory_with_value_2`: fills a block of memory with a specific byte value using a decrementing counter.
 - `fill_memory_with_value`: Fills a block of memory with a specific byte value using a decrementing counter.
 - `fill_memory_with_value_loop`: Fills a block of memory with a specific byte value using a loop that decrements a counter.
+- `accumulate_and_store_shifted_values`: Accumulates shifted bit values from input data, stores the results in a memory buffer with calculated offsets, and performs multiple memory writes with specific addressing patterns.
+- `shift_and_store_values`: Processes byte input data by performing iterative shifting operations, accumulates results in registers, and stores the final values in a memory buffer with calculated offsets.
+- `process_bit_data`: Processes 16 bytes from a source pointer by shifting and accumulating values into four 16-bit registers, then stores the results at specific offsets in a destination buffer.
 - `partial_transpose_bitplane_words`: Reads a sequence of bytes and extracts certain bit positions into a set of destination words.
 - `init_eight_table_entries`: Initialises eight consecutive eight-byte table entries, writing a fixed word and the value seven into each.
 - `set_audio_registers`: Performs two loops that write specific 16-bit values to the audio hardware registers at offset 1984, then restores d7 from the stack before returning.
@@ -122,3 +133,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `start_audio_dma_channels`: Clears a global, performs delays, enables audio DMA channels, and loads four audio location pointers from a table.
 - `parse_music_row_entry`: Parses one four-byte entry of music data for an audio channel.
 - `apply_channel_effect_tick`: Updates a music channel's period or pitch using a predefined effect type, such as a periodic pitch cycle, a linear period slide, or a table-driven frequency change, while clamping the resulting period to a minimum value or a target limit.
+- `clear_d7_and_return`: Sets d7 to zero and returns without touching memory or other registers.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `verify_disk_data_checksum`: Checks bit 5 at offset 3841 of the structure in a5 and returns if set, otherwise initializes the disk DMA (disk track, cylinder, sectors) and reads ten blocks of 512 bytes from chip memory.

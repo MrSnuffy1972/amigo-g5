@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (907232 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 10 raw-word lines |
-| Functions named and described | pass, 114 of 114 named (0 author symbols), 114 of 114 described (37 by rule, 42 by the local model) |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 12 raw-word lines |
+| Functions named and described | pass, 121 of 121 named (0 author symbols), 121 of 121 described (41 by rule, 45 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 532 of 533 (99.81%) |
-| Recovered without load address (counted in proof 1, flagged) | 4096 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2194 of 2195 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 4096 bytes, 6 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 2252 of 2253 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 289 |
-| code | 8676 |
-| data | 777947 |
+| code | 8880 |
+| data | 777743 |
 | unused | 120320 |
 
 ## Code units
@@ -29,9 +29,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Nicky Boum (1992)(Microids).adf:bootblock | 1 | 18 | 1 |
 | logged disk load from Nicky Boum (1992)(Microids).adf boot-block load | 1 | 418 | 36 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 41 | 5 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1714 | 71 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1724 | 72 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
-| Nicky Boum (1992)(Microids).adf bytes 822272-826368 (code never loaded by a reference run) | 1 | 2 | 0 |
+| Nicky Boum (1992)(Microids).adf bytes 822272-826368 (code never loaded by a reference run) | 1 | 50 | 6 |
 
 ## Cases handled
 
@@ -154,6 +154,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_clr_cmp_bhi_rts`: Short code fragment that clears a fixed memory address, then compares d0 with a location in the code, then branches if the comparison was higher (unsigned), then returns.
 - `read_joystick_input`: Reads joystick movement and fire button states from hardware registers, processes the data to determine directional input and button presses, and stores the result in a global variable while updating a counter based on the fire button status.
 - `check_joystick_input`: Tests bit 7 of a hardware register and conditionally updates several global variables based on memory contents.
+- `initialize_object_from_source`: Copies the first long word from the structure pointed to by a0 into the destination structure in a6, stores that pointer at offsets 8 and 16 of a6, writes byte value 2 at offset 9 of a6, and copies the long word at offset 46 of the source to offset 20 of a6.
 - `initialize_dma_transfer`: Sets up DMA transfer parameters including disk length, disk path, interrupt enable, interrupt request, disk sync, and audio data control registers.
 - `initialize_disk_dma`: Initializes disk DMA parameters and sets up interrupt control based on joystick input, then updates counter and coordinate values in a data structure.
 - `frag_addq_subi_bgt_bsr_movem_rts`: Short code fragment that adds 1 to the memory at an offset from a1, then subtracts 11 from the memory at an offset from a1, then branches if the comparison was greater, then calls another routine, then restores saved registers from the stack, then returns.
@@ -188,3 +189,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+
+### Nicky Boum (1992)(Microids).adf bytes 822272-826368 (code never loaded by a reference run)
+
+- `frag_tst_beq_move_bclr_addq_rts`: Short code fragment that tests the memory at an offset from a6, then branches if the last result was zero, then copies 2 to the memory at an offset from a6, then clears bit 2 of the memory at an offset from a6, then copies a location in the code to d0, then adds 6 to d0, then copies d0 to the memory at an offset from a6, then returns.
+- `frag_clr_swap_rts`: Short code fragment that clears the memory at a4, then swaps the halves of d2, then swaps the halves of d3, then returns.
+- `frag_clr_swap_rts_2`: Short code fragment that clears the memory at a4, then swaps the halves of d2, then swaps the halves of d3, then returns.
+- `compute_tile_grid_offset`: Computes a byte offset by shifting d2 right by 4, multiplying by 50, adding two 16-bit values from offsets 28 and 30 of the structure in a5, and adding d3 shifted right by 4.
+- `copy_sprite_properties_with_position`: Reads a packed coordinate pair from offset 54 of the source in a3 and adds the low and high words separately to 16-bit fields at offsets 34 and 32 of the destination in a4.
+- `frag_ori_move_suba_movem_rts`: Short code fragment that merges 252 into the memory at a4 (advancing a4), then merges 0 into d1, then copies the memory at an offset from a7 to the memory just below a0 (moving a0 down), then merges 0 into the memory just below a4 (moving a4 down), then subtracts the memory at a0 from a5, then restores saved registers from the stack, then returns, then restores saved registers from the stack, then returns.

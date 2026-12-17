@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (905360 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 49 of 49 named (0 author symbols), 49 of 49 described (27 by rule, 7 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 357 of 357 (100.00%) |
+| Bytes classified (905456 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 1 raw-word lines |
+| Functions named and described | pass, 50 of 50 named (0 author symbols), 50 of 50 described (28 by rule, 7 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 365 of 365 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1153 of 1153 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1163 of 1163 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 3598 |
-| code | 3940 |
-| data | 644609 |
-| padding | 2333 |
+| code | 3978 |
+| data | 644615 |
+| padding | 2385 |
 | unused | 250880 |
 
 ## Code units
@@ -35,10 +35,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Oxxonian (1988)(Time Warp)[cr PNA].adf:strategy_game | 2 | 16 | 1 |
 | Oxxonian (1988)(Time Warp)[cr PNA].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 258 | 6 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
 
 ## Cases handled
 
 - runtime segment an address: 254 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500-unpk01): 8 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - oxxonian (1988)(time warp)[cr pna]/Oxxonian (1988)(Time Warp)[cr PNA].adf: blocks 33-42 (bytes 16896-22016) outside the filesystem hold data, not code (opcode density 0.000, entropy 4.63)
 - oxxonian (1988)(time warp)[cr pna]/Oxxonian (1988)(Time Warp)[cr PNA].adf: blocks 55-64 (bytes 28160-33280) outside the filesystem hold data, not code (opcode density 0.004, entropy 4.53)
 - oxxonian (1988)(time warp)[cr pna]/Oxxonian (1988)(Time Warp)[cr PNA].adf: blocks 77-86 (bytes 39424-44544) outside the filesystem hold data, not code (opcode density 0.004, entropy 4.46)
@@ -201,3 +203,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `advance_cursor_copy_record`: Counts down a delay counter and, every seventh call, advances a cursor through a byte table to its next entry.
 - `program_blitter_fill_setup`: Waits for the blitter to become idle, then writes zero and constant words to its registers and address values to its pointer fields, setting up a fixed blit.
 - `update_wave_offsets_table`: Updates a table of positions with wrap-around steps, reversing their direction on a periodic counter.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_moveq_movea_jsr_move_jmp`: Short code fragment that loads 0 into d2, then loads 0 into d3, then copies 5120 to a6, then calls another routine, then copies an address to d1, then loads 0 into d2, then loads 0 into d3, then copies 5120 to a6, then calls another routine, then jumps to another point in the code.

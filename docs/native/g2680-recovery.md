@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901216 top-level bytes in 17 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 114 of 114 named (0 author symbols), 114 of 114 described (38 by rule, 75 by the local model) |
+| Bytes classified (901290 top-level bytes in 18 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 1 raw-word lines |
+| Functions named and described | pass, 115 of 115 named (0 author symbols), 115 of 115 described (38 by rule, 76 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 751 of 751 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 359792 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4809 of 4809 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4822 of 4822 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 246345 |
-| code | 27420 |
+| code | 27494 |
 | data | 425544 |
 | padding | 3763 |
 | unused | 198144 |
@@ -33,6 +33,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Amiga Poker.adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
 | Amiga Poker.adf:total (raw code file, load address unknown) | 1 | 0 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 
 ## Cases handled
 
@@ -41,6 +42,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Amiga Poker/Amiga Poker.adf:total: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 jump target
 - Amiga Poker/Amiga Poker.adf: blocks 922-928 (bytes 472064-475648) outside the filesystem hold data, not code (opcode density 0.033, entropy 3.07)
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 74 bytes, added as run-time units
 - 1 never-loaded region(s), 359792 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -183,3 +185,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `sets_global_pointer_returns_minus_one`: Stores a constant into a global variable, removes 4 bytes from the stack, restores registers from memory, and returns the value -1 in d0.
 - `frag_move_ori_eori`: Short code fragment that copies d0 to d2, then merges 0 into d0, then exclusive-ors 0 into d0, then merges 0 into d0.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `reset_chipset_and_jump_boot`: Opens the expansion library and calls its reserved function with a chipset register base address, then writes two 16-bit values to hardware registers at offsets 4 and 4012.

@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (908554 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 23 raw-word lines |
-| Functions named and described | pass, 25 of 25 named (0 author symbols), 25 of 25 described (10 by rule, 10 by the local model) |
+| Functions named and described | pass, 57 of 57 named (0 author symbols), 57 of 57 described (21 by rule, 28 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 143 of 143 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 4096 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 695 of 695 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1252 of 1252 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 25492 |
-| code | 2734 |
-| data | 683935 |
-| padding | 809 |
+| asset | 23856 |
+| code | 4818 |
+| data | 683488 |
+| padding | 808 |
 | unused | 195584 |
 
 ## Code units
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Cosmic Bouncer (1988)(ReadySoft)[cr QTX].adf:bootblock | 1 | 22 | 2 |
 | logged disk load from Cosmic Bouncer (1988)(ReadySoft)[cr QTX].adf boot-block load | 1 | 92 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 509 | 16 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1066 | 48 |
 | Cosmic Bouncer (1988)(ReadySoft)[cr QTX].adf bytes 394240-398336 (code never loaded by a reference run) | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 43 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
@@ -101,6 +101,38 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `process_input_and_update_state`: Checks input status from hardware registers including joystick/mouse fire buttons, updates game state variables based on input conditions, and manages interrupt flags for system response by modifying interrupt enable and request registers.
+- `frag_move_rte_2`: Short code fragment that copies 6144 to a fixed memory address, then returns from the exception.
+- `load_constant_and_return`: Loads the value 23 into register d0, executes a long sequence of no-operation instructions as padding or delay, then returns.
+- `configure_audio_dma_channel`: Checks bit 0 of a global variable and if set, writes to Amiga custom chip audio DMA registers for channel 2: sets the DMA control to enable audio DMA, loads a source address from a global variable into the audio length counter register, sets period to 428 and volume to 64, runs two delay loops of 160 iterations each, then disables audio DMA and sets the audio length to 1.
+- `frag_move_clr_rts`: Short code fragment that copies 500 to a fixed memory address, then copies 1 to a fixed memory address, then clears a fixed memory address, then returns.
+- `frag_move_rts_2`: Short code fragment that copies 1 to a fixed memory address, then returns.
+- `frag_move_bsr_rts`: Short code fragment that copies 45 to a fixed memory address, then calls another routine, then returns.
+- `frag_move_rts_3`: Short code fragment that copies 1 to a fixed memory address, then returns.
+- `frag_move_rts_4`: Short code fragment that copies a location in the code to a fixed memory address (2 times in a row), then copies 68 to a fixed memory address, then returns.
+- `frag_move_rts_5`: Short code fragment that copies a location in the code to a fixed memory address (2 times in a row), then copies 36 to a fixed memory address, then returns.
+- `frag_move_rts_6`: Short code fragment that copies 2 to a fixed memory address, then returns.
+- `frag_move_rts_7`: Short code fragment that copies 1 to a fixed memory address, then returns.
+- `frag_move_rts_8`: Short code fragment that copies 1 to a fixed memory address (2 times in a row), then returns.
+- `frag_clr_rts`: Short code fragment that clears a fixed memory address (2 times in a row), then returns.
+- `initialize_rendering_data_structures`: Calls another routine, then computes a base memory address from several global variables using multiplication by 40 and addition; conditionally adjusts the address based on comparisons of two global counters against thresholds 57 and 13.
+- `update_position_byte_values`: Reads a 16-bit value from one global variable and stores its low byte to two separate byte locations, adding 8 before storing to the second; reads another 16-bit global variable and stores its low byte to two more locations, adding 20 before storing to the last one.
+- `frag_tst_beq_lea_bpl_bsr_clr_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then loads the address of a fixed memory address into a0, then tests a fixed memory address, then branches if the last result was not negative, then loads the address of a fixed memory address into a0, then calls another routine, then clears a fixed memory address, then returns.
+- `setup_blitter_transfer_operations`: Saves all registers, waits for the blitter by polling bit 6 of DMACONR, then loops twice configuring blitter source and destination pointers from a table entry and a chip memory address, setting BLTCON0 to a fixed address and BLTSIZE to 916, advancing the source pointer by 560 bytes each iteration.
+- `configure_blitter_and_load_bitmap`: Calls another routine to set up blitter transfer operations, saves all registers, stores a0 into a global variable, then makes five library calls through a base pointer loaded from a table: one with command 6, one with command 1, one with command 7 and value 41 in d1, one with command 2, and one with command 38 using a different data source.
+- `update_movement_counters_forward`: Calls another routine to get a status word, then tests bits 1 and 9 of that word to increment or decrement a horizontal counter in a global variable with bounds checks against 209 and 64; also tests parity-derived bits from the status word to adjust a vertical counter with bounds at 184 and 45.
+- `update_movement_counters_reverse`: Calls another routine to get a status word, then tests bits 1 and 9 in reversed order compared to a similar routine: bit 1 decrements the horizontal counter (bounded at 64) while bit 9 increments it (bounded at 209); parity-derived bits adjust the vertical counter downward from 184 or upward toward 45.
+- `configure_blitter_loop_with_offsets`: Reads a byte from a table, multiplies it by 276 to compute a source address offset added to a base, then runs an outer loop of 10 iterations each containing an inner loop of 2 blitter operations that wait for the blitter, set destination and source pointers, BLTCON0 to a fixed address, and BLTSIZE to 1474, advancing source by 92 bytes and destination by 16000 per operation.
+- `init_bouncer_object`: Reads a command stream, validates a global identifier, then for each of two bouncers computes an offset by multiplying an index by 1068 into a base table and copies two words from the computed location into a destination structure.
+- `update_bouncer_positions_and_wrap`: Updates two bouncer objects by computing their positions from a base address and an index multiplied by 264, storing the result as four word fields in each output structure.
+- `store_constants_into_structure_fields`: Loads the constant 18540 into d1, copies it as four separate words into offsets 2, 6, 10, and 14 of the structure pointed to by a2, stores the long a fixed address at address 18540, clears a word at offset 8 of the structure in a0, then branches unconditionally to another location.
+- `read_two_bits_and_increment_counter`: Saves all registers, loads a buffer pointer from offset 4 of the structure in a0 into a1, reads two words from offsets 10 and 12 into d0 and d1, then calls another routine to shift 2 bits from the word stream.
+- `frag_cmp_bne_subq_bra`: Short code fragment that compares d3 with 2, then branches if the last result was not zero, then subtracts 1 from d7, then jumps to another point in the code.
+- `extract_bits_and_store_sprite_data`: Compares d3 with 3 and branches if not equal; when equal it calls another routine to shift 10 bits from the word stream into d0, masks d3 to 10 bits and checks for 1023 before subtracting 32, then stores d1 at offset 12, d0 at offset 10, and a1 at offset 4 of the structure in a0 before restoring registers and returning.
+- `shift_bits_from_word_stream`: Takes a bit count in d2 and reads 16-bit words from the buffer pointed to by a1, shifting them left into d0 one bit at a time; when the shift counter reaches zero it loads the next word and resets the counter to 16, continuing until all requested bits are shifted, then returns the upper 16 bits of the result in d3.
+- `handle_keyboard_interrupt`: Reads the CIA-A interrupt control register and, if bit 3 is set, reads the keyboard serial data register, sets bit 6 of the CIA-A control register, calls another routine, and then clears bit 6 again.
+- `toggle_bit_in_color_register_array`: Loads address 19786 into a0, complements d0, rotates it right by 1 bit, copies d0 to d1, and tests bit 7; if set it branches to another routine.
+- `clear_bitmask_and_wait_for_blank`: Masks d0 to 3 bits and d1 to 4 bits, then clears one bit in a bitmask array indexed by those values at address in a0.
+- `copy_bytes_and_jump_chip`: Disables interrupts by masking the status register to 9984, clears all three interrupt request registers at a fixed address, a fixed address, and a fixed address by writing 32767, then copies bytes from a source address in chip RAM to destination 32768 until the source pointer reaches 28574, and finally jumps to address 32768.
 - `frag_clr_cmpa_bne_movea_subq_jmp`: Short code fragment that clears the memory at a0 (advancing a0), then compares a0 with 32768, then branches if the last result was not zero, then copies 32896 to a0, then compares a0 with an address, then branches if the last result was not zero, then copies a fixed memory address to a0, then subtracts 2 from a0, then jumps to the address in a0.
 - `frag_move_tst_bmi_rts`: Short code fragment that copies a fixed memory address to d0, then tests a fixed memory address, then branches if the last result was negative, then returns.
 - `frag_move_rts`: Short code fragment that copies a location in the code to d0, then returns.

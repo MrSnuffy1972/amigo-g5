@@ -7,8 +7,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1849340 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 41 of 41 units identical (bytes and relocations), 207 raw-word lines |
-| Functions named and described | pass, 242 of 242 named (0 author symbols), 242 of 242 described (98 by rule, 132 by the local model) |
+| Byte-identical reassembly with vasm | pass, 41 of 41 units identical (bytes and relocations), 209 raw-word lines |
+| Functions named and described | pass, 274 of 274 named (0 author symbols), 274 of 274 described (115 by rule, 145 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4208 of 4210 (99.95%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 5399 of 5399 instructions identical in start and length, 0 mismatches |
@@ -17,10 +17,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | class | bytes |
 |---|---|
-| asset | 163075 |
-| code | 20564 |
-| data | 1652995 |
-| padding | 9122 |
+| asset | 162907 |
+| code | 21940 |
+| data | 1651777 |
+| padding | 9132 |
 | unused | 3584 |
 
 ## Code units
@@ -28,10 +28,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | game.slave | 1 | 143 | 13 |
+| logged disk load from Disk.1 | 1 | 225 | 16 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 234 | 20 |
-| logged disk load from Disk.1 | 1 | 174 | 14 |
+| logged disk load from Disk.1 | 1 | 303 | 20 |
+| logged disk load from Disk.1 | 1 | 339 | 30 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 228 | 7 |
@@ -117,6 +117,25 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### logged disk load from Disk.1
 
+- `initialize_cia_hardware_registers`: Loads a chip pattern into d5, reads two 16-bit values from global variables to compute a bitmask in d3, and writes it to the CIA PRA register.
+- `frag_move_rts_4`: Short code fragment that copies 255 to the memory at an offset from a4, then copies 191 to the memory at an offset from a4, then copies 223 to the memory at an offset from a4, then copies 239 to the memory at an offset from a4, then copies 247 to the memory at an offset from a4, then copies 255 to the memory at an offset from a4, then returns.
+- `frag_btst_beq_moveq_bsr_bra_2`: Short code fragment that tests bit 4 of the memory at an offset from a4, then branches if the last result was zero, then loads 1 into d0, then calls another routine, then jumps to another point in the code.
+- `frag_clr_rts_2`: Short code fragment that clears a fixed memory address, then returns.
+- `calculate_signed_difference_delta`: Copies a value from d0 to d6 and subtracts a global variable stored at an absolute address.
+- `frag_move_ori_bra_2`: Short code fragment that copies a fixed memory address to d1, then merges 128 into d1, then jumps to another point in the code.
+- `pulse_cia_port_reset_line`: Reads the current state of the CIA PRA, sets bits 7 and 1 to generate a specific control pattern, and writes it to the port.
+- `process_data_block_loop`: Masks d0 and d1 to 16 bits, then loops d1 times: each iteration calls another routine that may branch on a negative result, stores the value 2 into an absolute address in chip RAM, saves registers on the stack, calls two subroutines with early exit on negative status, increments d0 by 1, and repeats.
+- `frag_movea_movem_subq_bmi_bne_st_bra`: Short code fragment that copies the top of the stack to a0, then restores saved registers from the stack, then subtracts 1 from a fixed memory address, then branches if the last result was negative, then branches if the last result was not zero, then sets a fixed memory address to all ones, then jumps to another point in the code.
+- `configure_floppy_disk_controller`: Writes a sequence of specific configuration values to offsets within the structure pointed to by a5, likely setting up DMA and command registers.
+- `frag_move_moveq_rts_2`: Short code fragment that copies 16384 to the memory at an offset from a5, then loads 255 into d4, then returns.
+- `verify_chip_memory_checksum`: Checks for a specific signature at an absolute address and calls a subroutine to compute a checksum of a data block.
+- `tiny_moveq_rts_2`: Small routine of 2 instructions that loads 255 into d4, then returns.
+- `frag_lsr_move_subq_eor_dbra_and_rts`: Short code fragment that shifts d1 right by 2, then copies the memory at a0 (advancing a0) to d0, then subtracts 2 from d1, then copies the memory at a0 (advancing a0) to d2, then exclusive-ors d2 into d0, then loops back while counting down d1, then masks d0 with d5, then returns.
+- `frag_move_and_add_or_rts`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then copies the memory at a0 (advancing a0) to d1, then masks d0 with d5, then masks d1 with d5, then adds d0 to d0, then merges d1 into d0, then returns.
+- `unpack_nibble_data_pairs`: Iterates through a source buffer pointed to by a0, reading 32-bit words and masking them with a global value in d5.
+
+### logged disk load from Disk.1
+
 - `update_cia_port_and_wait`: Sets bits in a CIA register based on a value in a register, writes three bytes to the CIA port B, and then enters a loop that waits for bit 5 of CIA port A to be set while decrementing a counter.
 - `write_port_sequence_clearing_bits`: Writes six port values in turn to the same byte register at a fixed offset, each with a different single bit cleared, and ends with all bits set.
 - `frag_btst_beq_moveq_bsr_bra`: Short code fragment that tests bit 4 of the memory at an offset from a4, then branches if the last result was zero, then loads 1 into d0, then calls another routine, then jumps to another point in the code.
@@ -151,9 +170,25 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `configure_cia_registers`: Writes specific byte values to several CIA interrupt control and control registers, stores a word at offset 154 of a structure in a5, and updates two global variables with longword values before returning.
 - `update_keyboard_status`: Reads a byte from the keyboard serial register, modifies it through bitwise operations, and stores the result at an offset from a table.
 - `frag_move_btst_beq_rte`: Short code fragment that copies d0 to the stack, then copies a fixed memory address to d0, then tests bit 0 of d0, then branches if the last result was zero, then copies 1 to a fixed memory address, then copies 0 to a fixed memory address, then copies 8192 to the memory at an offset from a5, then copies the top of the stack to d0, then returns from the exception.
+- `frag_movea_adda_lea_move_add_dbra_rts`: Short code fragment that copies a fixed memory address to a0, then adds 10 to a0, then loads the address of a fixed memory address into a1, then copies 15 to d0, then copies the memory at a0 (advancing a0) to d1, then adds d1 to d1, then copies d1 to the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
+- `process_input_command_stream`: Initializes masks and reads a pointer from a global variable, then checks specific bits in the data structure.
+- `zero_fill_buffer_block`: Loops d3 times, each iteration writing sixteen 16-bit zero words from d1 through the post-increment pointer in a1 to clear a block of memory.
+- `frag_and_sub_move_asr_add_neg_jmp`: Short code fragment that masks d0 with d5, then subtracts d0 from d2, then copies d0 to d3, then shifts d3 right by d6, then masks d0 with d4, then adds d0 to d0, then negates d0, then jumps to another point in the code.
+- `copy_word_block_buffers`: Loops d3 times, each iteration copying sixteen 16-bit words from the source buffer at a0 to the destination buffer at a1 using post-increment addressing.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_subq_bmi_move_dbra_rts`: Short code fragment that subtracts 1 from d2, then branches if the last result was negative, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d2, then returns.
 - `clear_and_process_table`: If a global variable is non-zero, it clears 999 blocks of 8 bytes each starting from that variable.
 - `xor_shifted_rows_into_plane`: Walks a grid of 16-bit source words, shifting each non-zero word by a bit count and XOR-ing its two 16-bit halves into destination words.
+- `frag_clr_move_addq_add_tst_beq_rts`: Short code fragment that clears a fixed memory address, then copies d0 to the stack, then adds 1 to a fixed memory address, then copies a fixed memory address to d0, then adds d0 to a fixed memory address, then tests a fixed memory address, then branches if the last result was zero, then copies the top of the stack to d0, then returns.
+- `frag_bsr_dbra_rts`: Short code fragment that calls another routine, then loops back while counting down d0, then returns.
+- `frag_move_ori_tst_beq_rts`: Short code fragment that copies the memory at a2 to the memory just below a1 (moving a1 down), then merges 120 into d0, then copies an indexed entry from a6 to the memory just below a2 (moving a2 down), then tests a fixed memory address, then branches if the last result was zero, then copies 1 to a fixed memory address, then returns.
+- `frag_tst_beq_clr_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then clears a fixed memory address, then returns.
+- `frag_move_movea_bsr_dbra_rts`: Short code fragment that copies 12210 to a fixed memory address, then copies a2 to a3, then copies 15 to d2, then calls another routine (3 times in a row), then loops back while counting down d2, then returns.
+- `frag_bsr_bra`: Short code fragment that calls another routine (2 times in a row), then jumps to another point in the code.
+- `frag_movea_move_bsr_addq_dbra_rts`: Short code fragment that copies a fixed memory address to a1, then copies a3 to a2, then copies 15 to d0, then copies the memory at a2 (advancing a2) to d1, then calls another routine (3 times in a row), then adds 2 to a1, then loops back while counting down d0, then returns.
+- `compare_low_nibble_values`: Masks the lower 4 bits of two 16-bit values in d3 and d1 and compares them.
+- `compare_high_nibble_values`: Masks bits 4 through 7 of two 16-bit values in d3 and d1 and compares them.
+- `compare_byte_high_bits`: Masks bits 8 through 11 of two 16-bit values in d3 and d1 and compares them.
 
 ### logged disk load from Disk.1
 

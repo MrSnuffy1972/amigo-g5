@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (9109241 top-level bytes in 134 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 17 of 17 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 2349 of 2349 named (0 author symbols), 2349 of 2349 described (312 by rule, 2007 by the local model) |
+| Functions named and described | pass, 2347 of 2347 named (0 author symbols), 2347 of 2347 described (311 by rule, 2006 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 10975 of 10975 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 7826943 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 48404 of 48620 instructions identical in start and length, 0 mismatches |
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 1087683 |
-| code | 148642 |
-| data | 7872709 |
+| code | 148786 |
+| data | 7872565 |
 | padding | 207 |
 
 ## Code units
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | IndianaJonesAtlantisAdv.slave | 1 | 2308 | 156 |
-| atlantis | 30 | 45841 | 1791 |
+| atlantis | 30 | 45880 | 1789 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 419 | 373 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 50 | 28 |
@@ -1253,7 +1253,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `insert_linked_list_node`: The routine computes a value from the argument node using another routine, stores the result in the node's second word, then walks a linked list held in a global variable to find the insertion point before the node and links the node into the list.
 - `build_and_sort_entry_table`: The routine builds a small table of dialogue entries by repeatedly calling another routine to obtain a length and a pointer, storing up to ten entries in a global table, then sorts the entries by the length field using an insertion sort and accumulates a cumulative value for each entry.
 - `free_memory_and_return_2`: Loops a number of times determined by a global variable and calls a function pointer from a global variable.
-- `free_memory_and_return`: The routine calls exec.FreeMem to release a memory block and then returns to its caller.
 - `calculate_string_length_3`: Receives a pointer to a zero-terminated byte string and advances a pointer until it finds the terminating zero byte.
 - `copy_struct_array_then_tail_bytes_2`: Copies a block of structures from a source pointer to a destination pointer and then copies a trailing byte tail.
 - `build_32bit_from_byte_array`: The routine reads four bytes from the byte array pointed to by its argument and concatenates them into a 32-bit value, returning the constructed value.
@@ -1283,7 +1282,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_other_routine_with_offset`: The routine calls another routine, passing an adjusted value derived from an incoming pointer.
 - `store_result_by_threshold`: The routine reads a word from a structure pointed to by a pointer in a register, compares it with a constant, and calls a function through a pointer in a global table.
 - `call_set_function_2`: The routine loads the exec library base and arguments and calls SetFunction, returning its result.
-- `call_set_function`: Library stub: loads its arguments and the exec library base, calls SetFunction and returns its result to the caller.
 - `self_calling_stub`: The routine performs a self call with the same routine as argument twice and then returns.
 - `identify_device_and_open_library`: The routine calls two indirect functions from a global table, stores their return values into fields of a structure pointed to by an argument, and then conditionally writes small constants into two word fields of the same structure before invoking a third indirect function and copying a dword field into another field, returning a flag.
 - `close_device_and_library`: The routine checks a flag in a global variable and, if set, calls another routine via a function pointer table.
@@ -1688,5 +1686,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `recursive_call`: The routine consists of a single call to another routine and then returns.
 - `call_self_and_return`: The routine calls another routine and then returns.
 - `scale_table_lookup_2`: The routine reads a global counter, masks it to select an index, increments the counter, and if the index is zero it loads a two-byte value from a small table indexed by the counter and calls another routine with that value.
+- `process_scale_tables_2`: The routine iterates over a set of scale tables and, when a table entry is active, decrements a counter and removes the corresponding entry.
 
 The function list continues in: g272-recovery-functions-2.md.

@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (415003 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 141 raw-word lines |
-| Functions named and described | pass, 789 of 789 named (0 author symbols), 789 of 789 described (282 by rule, 361 by the local model) |
+| Functions named and described | pass, 798 of 798 named (0 author symbols), 798 of 798 described (283 by rule, 369 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3683 of 3683 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 15441 of 16499 instructions identical in start and length, 0 mismatches |
@@ -17,10 +17,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | class | bytes |
 |---|---|
-| asset | 330785 |
-| code | 69024 |
-| data | 15069 |
-| padding | 125 |
+| asset | 329295 |
+| code | 71288 |
+| data | 14293 |
+| padding | 127 |
 
 ## Code units
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | ActionFighter.slave | 1 | 53 | 6 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 9567 | 538 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6833 | 230 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7323 | 239 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 13 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
@@ -638,15 +638,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `queue_entry_after_timer`: When no blocking flags are set it counts a timer down and reloads it from a table.
 - `update_sprite_channel_state`: Updates sprite channel state by calculating vertical distance and adjusting animation frame indices based on direction.
 - `step_script_table_state`: Switches on a mode value: mode one clears an entry flag when a range check fails, and mode two clears an activity flag when a position passes a limit.
-- `frag_move_rts_10`: Short code fragment that copies 0 to the memory at an offset from a0, then returns.
 - `copy_table_entries`: iterates through a table to find matching byte values and copies data from one memory location to another while updating a counter.
 - `sort_entries_by_key_field`: Clears a 1568-byte work block, then copies active entries from the table into it in order of a key byte, one slot at a time, and links them with sorted indices.
 - `copy_work_entries_back`: Copies the work block of entry records back into the entry table, as the mirror of the copy done before sorting.
 - `call_then_return_stub`: Calls one routine and returns.
 - `spawn_entries_by_type`: In state two, when a table entry's position is at or below a computed limit, it advances the table cursor.
 - `initialize_entry_table_slots`: Calls a function via a jump table pointer, masks the result to three bits and adjusts it by subtracting 3 when greater than 5 then adding 270.
+- `frag_lea_moveq_tst_beq_addq_cmp_bne_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads 0 into d0, then tests the memory at an offset from a0, then branches if the last result was zero, then loads the address of the memory at an offset from a0 into a0, then adds 1 to d0, then compares d0 with 16, then branches if the last result was not zero, then returns.
+- `initialize_entity_with_random_check`: Calls a function via a jump table at offset 4232 in the supervisor base, then tests bit 0 of d7 to select either 32 or 272 into d1.
+- `scan_array_and_branch_to_init`: Loads the address of a global entity array into a0 and clears d0.
+- `initialize_entity_variant_with_random`: Calls a function via a jump table at offset 4232 in the supervisor base, then tests bit 0 of d7 to select either 32 or 272 into d1.
+- `scan_array_and_branch_to_init_two`: Loads the address of a global entity array into a0 and clears d0.
+- `initialize_entity_variant_two_random`: Calls a function via a jump table at offset 4232 in the supervisor base, then tests bit 0 of d7 to select either 32 or 272 into d1.
 - `empty_stub_10`: Empty routine: returns to the caller immediately without doing anything.
-- `initialize_four_entry_subslots`: Clears byte at offset 94 of the structure in a0, then loops 4 times initializing sub-entries starting at offset 98.
+- `find_free_slot_and_initialize_entity`: Loads the address of a global entity array into a0, then loops up to 16 times advancing by 98 bytes per entry until it finds one whose word at offset 0 is zero.
+- `find_free_slot_and_init_variant_entity`: Loads the address of a global entity array into a0, then loops up to 16 times advancing by 98 bytes per entry until it finds one whose word at offset 0 is zero.
+- `frag_bsr_lea_moveq_tst_beq_addq_cmp_bne`: Short code fragment that calls sort_entries_by_key_field, then loads the address of a fixed memory address into a0, then loads 0 into d0, then tests the memory at an offset from a0, then branches if the last result was zero, then loads the address of the memory at an offset from a0 into a0, then adds 1 to d0, then compares d0 with 16, then branches if the last result was not zero, then returns.
+- `initialize_two_entities_with_random_check`: Compares d0 against 14 and exits if greater.
+- `find_free_slot_and_init_type_four_entity`: Loads the address of a global entity array into a0, then loops up to 16 times advancing by 98 bytes per entry until it finds one whose word at offset 0 is zero.
 - `run_callbacks_for_active_entries`: In state two it either advances a counter or clears a flag bit on free entries.
 - `frag_tst_bne_clr_rts_3`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was not zero, then clears the memory at an offset from a0, then returns.
 - `clear_entry_and_update_channel`: Clears byte at offset 62 and words at offsets 14 and 16 of the structure in a0, sets byte at offset 80 to -1, stores a long constant at offset 20, and clears word at offset 24.

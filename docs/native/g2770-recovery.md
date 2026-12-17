@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (2074133 top-level bytes in 37 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 16 raw-word lines |
-| Functions named and described | pass, 257 of 257 named (0 author symbols), 257 of 257 described (87 by rule, 156 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2665 of 2665 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 130816 bytes, 39 functions |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 17 raw-word lines |
+| Functions named and described | pass, 276 of 276 named (0 author symbols), 276 of 276 described (97 by rule, 165 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2667 of 2667 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 130816 bytes, 54 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 12348 of 12348 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 781165 |
-| code | 60024 |
-| data | 1232915 |
+| asset | 781109 |
+| code | 61274 |
+| data | 1231721 |
 | padding | 29 |
 
 ## Code units
@@ -29,10 +29,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | game.slave | 1 | 62 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 182 | 14 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5713 | 172 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5818 | 176 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 38 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 44 | 23 |
-| aunt_arctic_adventure (raw code file, load address unknown) | 1 | 6292 | 39 |
+| aunt_arctic_adventure (raw code file, load address unknown) | 1 | 6537 | 54 |
 
 ## Cases handled
 
@@ -135,15 +135,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `render_text_with_blitter_v2`: Processes a sequence of characters through a lookup table, waits for DMA completion, configures blitter registers for multiple operations with different parameters, and advances memory pointers for rendering.
 - `check_and_render_sprites`: Reads a value from a global variable, compares it with another global variable, and if they are equal, calls a rendering routine using a table address.
 - `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+- `store_pointer_and_set_flag_word`: Stores 2 at offset 1266 of the structure in a6, saves a2 into offset 1142, clears offset 1146, then ORs d0 with bit 15 and writes it to offset 1146 twice.
 - `frag_move_addi_rts`: Short code fragment that copies 54067 to d2, then adds 29014 to d2, then returns.
-- `tiny_moveq_rts_2`: Small routine of 2 instructions that loads 255 into d0, then returns.
-- `frag_moveq_subq_cmpi_beq_bsr_dbra_rts`: Short code fragment that loads 64 into d1, then subtracts 6 from a0, then compares the memory at a0 with an address, then branches if the last result was zero, then calls another routine, then loops back while counting down d1, then returns.
-- `validate_data_pattern`: Performs bitwise operations on data from memory locations, compares results with counters, and validates patterns through a loop of 1632 iterations.
-- `tiny_swap_move_rts`: Small routine of 3 instructions that swaps the halves of d3, then copies d3 to d6, then returns.
+- `frag_moveq_bsr_movea_cmp_bne_adda_bra`: Short code fragment that loads 16 into d0, then calls frag_move_addi_rts, then copies a2 to a0, then calls another routine, then compares d2 with the memory at a0, then branches if the last result was not zero, then adds 2 to a0, then jumps to another point in the code.
+- `frag_cmpi_bne`: Short code fragment that compares the memory at a0 (advancing a0) with an address, then branches if the last result was not zero.
+- `search_buffer_for_matching_pattern`: Builds a mask from constant a fixed address and searches a buffer pointed to by a0 for two consecutive words matching the masked pattern, combining them via shift-left-1 and OR. If no match is found after scanning 1024 words across 16 blocks from an offset of 11264 past a2, it calls another routine to clear state.
 - `frag_bsr_move_clr`: Short code fragment that calls another routine, then copies a2 to the memory at an offset from a6 (2 times in a row), then clears the memory at an offset from a6 (2 times in a row), then copies 65535 to the memory at an offset from a6 (2 times in a row), then clears the memory at an offset from a6, then copies 6640 to the memory at an offset from a6, then copies 6656 to the memory at an offset from a6.
 - `frag_btst_bne_rts`: Short code fragment that tests bit 14 of the memory at an offset from a6, then branches if the last result was not zero, then returns.
 - `frag_bclr_bra`: Short code fragment that clears bit 2 of the memory at a5, then jumps to another point in the code.
-- `tiny_moveq_rts_3`: Small routine of 2 instructions that loads 0 into d1, then returns.
+- `set_bit_and_branch_to_handler`: Sets bit 2 of the byte at a5, then tail-branches to another routine.
+- `frag_move_btst_beq_bsr_addi_bra`: Short code fragment that copies the memory at a3 to d0, then tests bit 4 of d0, then branches if the last result was zero, then calls frag_btst_bne_rts_2, then adds 1 to d5, then calls another routine, then jumps to another point in the code.
+- `frag_bset_subi_bra`: Short code fragment that sets bit 1 of the memory at a5, then subtracts 1 from d5, then jumps to another point in the code.
+- `frag_bclr_nop_bset_bra`: Short code fragment that clears bit 0 of the memory at a5, then pauses for one no-operation step (2 times in a row), then sets bit 0 of the memory at a5, then jumps to another point in the code.
+- `frag_move_nop_dbra_rts`: Short code fragment that copies d7 to the stack, then copies 3840 to d7, then pauses for one no-operation step, then loops back while counting down d7, then copies the top of the stack to d7, then returns.
 - `frag_btst_bne_rts_2`: Short code fragment that tests bit 5 of the memory at a3, then branches if the last result was not zero, then returns.
 - `fall_through_entry`: Entry point part-way through straight-line code: runs three instructions (moveq, moveq, lsl.w) and then falls through into the code that follows, with no return of its own.
 - `initialize_dma_transfer`: Clears a memory region starting at a fixed offset from a6, calculates a difference between two word values, and sets bits in a hardware register based on the magnitude of that difference.
@@ -303,14 +307,29 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_memory_block`: Clears a block of memory by setting each byte to zero, iterating through a specific number of bytes and locations.
 - `copy_table_data`: Calculates an offset from a global table and copies several bytes from that table into a destination structure at specific intervals.
 - `validate_and_copy_compressed_table`: First checks for a magic constant at a0 and if absent calls another routine in a loop 64 times.
+- `set_state_with_delay_loop`: Stores 2 into a global word at offset 1266 of the structure in a6, saves the pointer from a2 into offset 1142, clears offset 1146, then ORs bit 15 into d0 and writes it to offset 1146 twice.
+- `validate_header_and_extract_value`: Builds a 16-bit mask by adding 29014 to 54067 in d2.
+- `search_buffer_for_matching_pattern_2`: Builds a mask from constant a fixed address and searches a buffer pointed to by a0 for two consecutive words matching the masked pattern, combining them via shift-left-1 and OR. If no match is found after scanning 1024 words across 16 blocks from an offset of 11264 past a2, it calls another routine to initialize state structure fields.
 - `initialize_state_structure_fields`: Calls another routine via bsr, then stores a2 into two longword fields at offsets 1190 and 1194 from a6, clears words at offsets 1210 and 1212, sets words at offsets 1178 and 1180 to -1, clears the word at offset 1176, and stores constants 6640 and 6656 at offsets 1174 and 1198 from a6.
 - `check_flag_bits_and_return`: Tests bit 14 of a byte at offset 1096 from a6 and branches back to itself if set, otherwise returns.
+- `frag_bclr_bra_2`: Short code fragment that clears bit 2 of the memory at a5, then jumps to another point in the code.
+- `set_bit_and_branch_to_handler_2`: Sets bit 2 of the byte at a5, then branches to another routine.
+- `frag_move_btst_beq_bsr_addi_bra_2`: Short code fragment that copies the memory at a3 to d0, then tests bit 4 of d0, then branches if the last result was zero, then calls another routine, then adds 1 to d5, then calls another routine, then jumps to another point in the code.
+- `frag_bset_subi_bra_2`: Short code fragment that sets bit 1 of the memory at a5, then subtracts 1 from d5, then jumps to another point in the code.
+- `frag_bclr_nop_bset_bra_2`: Short code fragment that clears bit 0 of the memory at a5, then pauses for one no-operation step (2 times in a row), then sets bit 0 of the memory at a5, then jumps to another point in the code.
+- `frag_move_nop_dbra_rts_2`: Short code fragment that copies d7 to the stack, then copies 3840 to d7, then pauses for one no-operation step, then loops back while counting down d7, then copies the top of the stack to d7, then returns.
+- `frag_btst_bne_rts_moveq_lsl`: Short code fragment that tests bit 5 of the memory at a3, then branches if the last result was not zero, then returns, then loads 3 into d0, then loads 14 into d1, then shifts d0 left by d1.
 - `open_libraries_and_set_up_main_loop`: Stores an initial value at offset 1264 from a6, clears a large block of memory starting near address a fixed address down to zero in word-sized steps, then reads joystick or mouse data from JOY0DAT and JOY1DAT registers.
 - `load_music_module_and_initialize`: Calls graphics.library BltBitMap via a library function pointer, then stores one of several module addresses into a global pointer depending on which path is taken.
 - `update_audio_channels_and_dispatch`: Increments a global frame counter and when it reaches 6, resets DMA control, clears audio channel length registers for all four channels if their flags are set, advances a pattern offset by 16 wrapping at 1024 to advance a song position, and checks whether the pattern index matches a target to signal completion.
 - `dispatch_command_from_structure`: Reads the low nibble of byte at offset 2 from a6 as a command code and branches to handle commands 0 through 15.
 - `update_audio_channel_parameters`: Checks a6 against several known addresses and returns early with a pointer in a4 if matched, otherwise computes an audio sample offset from a global index and byte at a table offset, then calls another routine four times to configure each of the four audio channels at hardware addresses starting at a fixed address.
 - `process_audio_channel_state`: Copies data from a source pointed to by a0 plus d1 into a structure, checks a nibble field shifted right by 4, and if nonzero indexes into tables using that value multiplied by 30 to load parameters.
+- `frag_move_nop_dbra_rts_3`: Short code fragment that copies 2500 to d7, then pauses for one no-operation step, then loops back while counting down d7, then returns.
+- `delay_using_countdown_loop`: Calls a fragment that loads 2500 into d7 and loops with DBRA as a delay, then calls another unnamed routine.
+- `frag_btst_bne_rts_3`: Short code fragment that tests bit 5 of a fixed memory address, then branches if the last result was not zero, then returns.
+- `encode_audio_samples_for_dma_transfer`: Begins with three NOPs followed by an RTS. The main path stores a value at a global address, writes two long constants to a buffer via a1, then splits each 32-bit word into even and odd bit fields using masks a fixed address and a fixed address, storing them separately.
+- `write_audio_data_via_dma`: Calls a routine to count table entries and convert them, then tail-branches to that same routine.
 - `count_table_entries_and_convert`: Scans a table pointed to by a1 counting entries until a negative byte is found; if a match with d0 is found first, it converts the count to decimal digits and stores them as ASCII characters in a buffer.
 - `frag_lea_moveq_movem_bsr_rts`: Short code fragment that loads the address of a location in the code into a6, then loads the address of a location in the code into a0, then loads 0 into d0, then copies several registers to or from memory, then calls another routine (5 times in a row), then returns.
 - `count_and_hash_string`: Counts characters in a null-terminated string, calculates a hash value using multiplication, addition, and bit masking operations with a fixed divisor, then stores the result.

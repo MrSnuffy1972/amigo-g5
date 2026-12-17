@@ -5,7 +5,6 @@
 ### atlantis
 (continued)
 
-- `process_scale_tables_2`: The routine iterates over a set of scale tables and, when a table entry is active, decrements a counter and removes the corresponding entry.
 - `find_best_phonetic_match_2`: The routine iterates over a table of 16-bit entries and a byte string, computing a distance metric for each entry using three byte values and a global variable table.
 - `copy_struct_array`: The routine copies a fixed-size structure from a source pointer to a destination pointer using a repeat count stored in the second field of the source structure.
 - `copy_bytes_from_source`: The routine copies a number of bytes from a source pointer to a destination pointer.

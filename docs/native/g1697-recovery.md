@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (910460 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 10 raw-word lines |
-| Functions named and described | pass, 507 of 507 named (0 author symbols), 507 of 507 described (56 by rule, 73 by the local model) |
+| Functions named and described | pass, 515 of 515 named (0 author symbols), 515 of 515 described (62 by rule, 75 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 6690 of 6690 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 19052 of 22502 instructions identical in start and length, 0 mismatches |
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 87206 |
-| code | 83924 |
-| data | 694779 |
+| code | 84308 |
+| data | 694395 |
 | padding | 7 |
 | unused | 44544 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Blues Brothers, The (1991)(Titus)[cr Company][t +5 Legend].adf:bootblock | 1 | 31 | 1 |
 | logged disk load from Blues Brothers, The (1991)(Titus)[cr Company][t +5 Legend].adf boot-block load | 1 | 92 | 2 |
 | logged disk load from Blues Brothers, The (1991)(Titus)[cr Company][t +5 Legend].adf boot-block load | 1 | 470 | 15 |
-| logged disk load from Blues Brothers, The (1991)(Titus)[cr Company][t +5 Legend].adf boot-block load | 1 | 19574 | 488 |
+| logged disk load from Blues Brothers, The (1991)(Titus)[cr Company][t +5 Legend].adf boot-block load | 1 | 19695 | 496 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2335 | 1 |
 
 ## Cases handled
@@ -520,6 +520,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_cia_registers`: Saves registers, clears and sets bits in the CIAA register, and enters a loop that calls other routines to increment or decrement a global byte based on bitwise comparisons of d0 and the global byte.
 - `pulse_control_byte_with_delay`: Sets and clears bits of a control byte in a fixed sequence, then runs a delay loop of 3584 iterations.
 - `set_control_bits_delay`: Clears one bit and sets another in a control byte, then runs the same delay loop of 3584 iterations.
+- `compare_and_dispatch_counters`: Reads a 16-bit global variable into d0 and compares it against -1; if equal, calls another routine.
+- `frag_bsr_bra`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_move_bsr_clr_btst_bne_rts`: Short code fragment that copies 246 to the memory at a6, then copies 247 to the memory at a6, then calls another routine, then clears d0, then copies a fixed memory address to d0, then tests bit 4 of d0, then branches if the last result was not zero, then clears a fixed memory address, then returns.
+- `frag_move_beq_subi_bsr_rts`: Short code fragment that copies a fixed memory address to d0, then branches if the last result was zero, then copies 246 to the memory at a6, then copies 247 to the memory at a6, then subtracts 1 from a fixed memory address, then calls another routine, then returns.
+- `frag_movem_move_cmp_beq_dbra_rts`: Short code fragment that saves registers on the stack, then copies 245 to d0, then copies a fixed memory address to d1, then compares d1 with a fixed memory address, then branches if the last result was zero, then loops back while counting down d0, then restores saved registers from the stack, then returns.
+- `process_input_and_check_values`: Reads a 16-bit global variable into d0 and compares it against 82; if not equal, stores bytes 244 and 245 through a6, increments the global variable by one, calls another routine, and returns.
+- `function_epilogue_4`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 - `reset_global_and_call_helper`: Clears a shared variable and calls a helper routine.
 - `load_name_table_entries`: Calculates a destination buffer address based on a maximum length found in a table, then copies a series of name entries into that buffer.
 - `initialize_audio_channels`: Performs a series of loops and assignments to populate a table with values from other memory locations and interacts with audio hardware registers.

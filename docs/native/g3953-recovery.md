@@ -6,7 +6,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1126776 top-level bytes in 98 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (2027896 top-level bytes in 167 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 16 of 16 units identical (bytes and relocations), 11 raw-word lines |
 | Functions named and described | pass, 447 of 447 named (0 author symbols), 447 of 447 described (129 by rule, 308 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1521 of 1523 (99.87%) |
@@ -17,11 +17,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | class | bytes |
 |---|---|
-| asset | 802575 |
+| asset | 1393381 |
 | code | 96726 |
-| data | 187009 |
-| padding | 22546 |
-| unused | 17920 |
+| data | 273433 |
+| padding | 41124 |
+| unused | 223232 |
 
 ## Code units
 
@@ -47,6 +47,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - hot rubber (1991)(palace)(disk 1 of 2)/Hot Rubber (1991)(Palace)(Disk 1 of 2).adf:SPR_END.IM1: high-entropy data file (7.63 bits/byte), classified as packed data
+- hot rubber (1991)(palace)[cr skr](disk 2 of 2)/Hot Rubber (1991)(Palace)[cr SKR](Disk 2 of 2).adf:SPR_END.IM1: high-entropy data file (7.63 bits/byte), classified as packed data
 - extended reference run ignored: it does not re-execute 1453 of the 1559 PCs the canonical run logged (262238 PCs logged; the harness no longer reproduces the game), so its PCs and RAM are not used
 - reference run failed (Karl 4 Nov 2026): run ext slid through memory (an address: 8 64 KB pages each with >= 29491 distinct PCs executed, 262101 of its 262238 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - prefix run f150 ignored: it logged 262132 PCs the canonical run never executed (not a prefix of it)
@@ -56,6 +57,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - GP.PRG: code lead from fmtread (108936 bytes, hunk exe), 0 of 47 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
 - u0#packproof-None: code lead from fmtread (108936 bytes, hunk exe), 0 of 47 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 11 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 7 jump target, 4 immediate
+- hot rubber (1991)(palace)[cr skr](disk 2 of 2)/Hot Rubber (1991)(Palace)[cr SKR](Disk 2 of 2).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
 - hot rubber (1991)(palace)(disk 1 of 2)/Hot Rubber (1991)(Palace)(Disk 1 of 2).adf:GP.PRG: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 
 ## Cracktros (kept, not protection)

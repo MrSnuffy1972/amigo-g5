@@ -7,8 +7,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1369456 top-level bytes in 16 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 14 raw-word lines |
-| Functions named and described | pass, 875 of 875 named (0 author symbols), 875 of 875 described (361 by rule, 17 by the local model) |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 15 raw-word lines |
+| Functions named and described | pass, 877 of 877 named (0 author symbols), 877 of 877 described (362 by rule, 18 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 8114 of 8114 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 13226 of 15120 instructions identical in start and length, 0 mismatches |
@@ -18,9 +18,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 368317 |
-| code | 55900 |
-| data | 945116 |
-| padding | 123 |
+| code | 56498 |
+| data | 944517 |
+| padding | 124 |
 
 ## Code units
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | PacMan | 6 | 12539 | 365 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 441 | 356 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 28 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 690 | 27 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 866 | 29 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 65 | 36 |
 
@@ -886,6 +886,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `append_d0_byte_to_a3`: Writes the low byte of d0 to the address in a3, advances a3 by one byte, and returns.
 - `store_and_test_control_word`: Stores d0 as a word in the runtime control location, tests that same word, branches to itself while nonzero, and returns when zero.
 - `pacman_key_hardware_setup`: Uses three library vectors while referencing the PACMAN.KEY text and reads the VHPOSR hardware register during runtime setup.
+- `translate_key_and_check_checksum`: Translates an ASCII key code (A-Z, 0-9, space, or punctuation characters) into an internal index by subtracting base offsets and adding 26 for digits, then copies seven bytes at stride 40 from a source table entry to a destination buffer.
 - `test_object_proximity_and_flags`: Rejects objects with bits 4, 1, or 3 set at a6 offset 36, compares coordinate differences at offsets 0 and 4 against 8, and returns minus one only when the status word is zero.
 - `advance_object_slot_or_return_zero`: Advances a6 by 100 bytes, decrements d1 and branches back while entries remain, otherwise clears d0 and returns.
 - `clear_longword_at_a0`: Clears the longword addressed by a0 and returns immediately.
@@ -905,6 +906,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_player_record_fields`: Writes 140, a global word, 8 and 3 into fields through a6, clears byte and long fields using d4, optionally clears a separate word, and returns.
 - `restore_registers_after_data_words`: Performs immediate and fixed-field writes including a4 and a6 offsets, restores d0 through d7 and a0 through a6 from the stack, then returns.
 - `setup_blitter_transfer`: Saves registers, checks a byte from a table, and if not zero, checks bit 6 of a custom register twice; if the bit is not set, it loads a value from a table into d0, writes it to a Blitter register, and sets several Blitter control and size registers.
+- `frag_andi_moveq_move_addi_dbra_addq_rts`: Short code fragment that masks d0 with 65535, then loads 0 into d2, then loads 6 into d3, then copies an indexed entry from a1 to an indexed entry from a0, then adds 40 to d0, then adds 200 to d2, then loops back while counting down d3, then adds 1 to a0, then returns.
 - `write_word_pairs_to_table`: Performs three loops using a dbra instruction, where each loop loads a 32-bit value from a table, splits it into two 16-bit words using a swap, and writes those words to offsets 2 and 6 of a structure at a specific address.
 - `initialize_two_descriptor_blocks`: Splits a loaded longword between d7 and d6, fills two descriptor structures with buffer pointers and minus one flags, writes paired words to a0 and a1, clears a status word, and returns.
 - `store_half_of_34`: Loads 34 into d0, copies it to d1, shifts d1 right once, stores decimal 17 through a0, and falls through without a local return.

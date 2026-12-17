@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (908788 top-level bytes in 18 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 285 of 285 named (0 author symbols), 285 of 285 described (70 by rule, 174 by the local model) |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 10 raw-word lines |
+| Functions named and described | pass, 301 of 301 named (0 author symbols), 301 of 301 described (77 by rule, 175 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 298 of 298 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9315 of 9315 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9423 of 9423 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 412901 |
-| code | 36040 |
-| data | 184280 |
+| code | 36376 |
+| data | 183944 |
 | padding | 4207 |
 | unused | 271360 |
 
@@ -31,9 +31,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:256 | 1 | 350 | 11 |
 | Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:MegaEcho | 2 | 192 | 11 |
 | QUARTZ | 1 | 3 | 1 |
-| Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:MemoryAGA | 10 | 3811 | 107 |
+| Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:MemoryAGA | 10 | 3865 | 115 |
 | Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:. | 2 | 233 | 8 |
-| Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:MemoryECS | 10 | 3803 | 107 |
+| Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:MemoryECS | 10 | 3857 | 115 |
 | Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 35 | 2 |
 | Bubble Pop Memory (1997)(Software of Sweden)(AGA).adf:.#unpacked | 3 | 217 | 6 |
@@ -227,6 +227,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_and_clamp_against_bound`: Stores d2 into the word at offset 2 of the structure in a2, then loads an upper bound from offset 30; if the bound is zero or the value at offset 0 equals it, branches away.
 - `frag_add_cmp_blt_move_rts`: Short code fragment that adds the memory at an offset from a2 to d2, then compares d2 with d1, then branches if the comparison was less, then copies d1 to d2, then copies d2 to the memory at a2, then copies d2 to the memory at an offset from a5, then returns.
 - `frag_clr_bra_2`: Short code fragment that clears d1, then jumps to another point in the code.
+- `frag_cmpi_bhi_move_clr_rts`: Short code fragment that compares d1 with 31, then branches if the comparison was higher (unsigned), then copies d1 to the memory at an offset from a0, then clears the memory at an offset from a2, then returns.
+- `frag_move_andi_divu_subi_clr_rts`: Short code fragment that copies an address to d0, then masks d1 with 255, then divides d0 by d1 (unsigned), then subtracts 948 from d0, then copies d1 to the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then clears the memory at an offset from a2, then returns.
+- `frag_ori_asr_clr_rts`: Short code fragment that merges 191 into d1, then shifts d1 right by 8, then clears the memory at an offset from a2, then returns.
+- `frag_move_sub_cmpi_bgt_clr_rts`: Short code fragment that copies the memory at a2 to d0, then subtracts d1 from d0, then compares d0 with 107, then branches if the comparison was greater, then copies 108 to d0, then copies d0 to the memory at a2, then clears the memory at an offset from a2, then returns.
+- `frag_move_add_cmpi_blt_clr_rts`: Short code fragment that copies the memory at a2 to d0, then adds d1 to d0, then compares d0 with 908, then branches if the comparison was less, then copies 907 to d0, then copies d0 to the memory at a2, then clears the memory at an offset from a2, then returns.
+- `frag_lea_add_move_clr_rts`: Short code fragment that loads the address of a location in the code into a4, then adds d1 to d1, then copies 65535 to an indexed entry from a4, then clears the memory at an offset from a2, then returns.
+- `frag_ori_move_add_cmpi_ble_moveq_clr_rt`: Short code fragment that merges 117 into the memory at a1, then copies the memory at an offset from a2 to d2, then adds d1 to d2, then compares d2 with 64, then branches if the comparison was less or equal, then loads 64 into d2, then copies d2 to the memory at an offset from a2, then clears the memory at an offset from a2, then returns.
+- `frag_move_sub_bge_moveq_clr_rts`: Short code fragment that copies the memory at an offset from a2 to d2, then subtracts d1 from d2, then branches if the comparison was greater or equal, then loads 0 into d2, then copies d2 to the memory at an offset from a2, then clears the memory at an offset from a2, then returns.
 - `load_character_data`: Validates a game data file using a magic number, scans character definitions to calculate volume and pitch values, and structures character position, size, and data offsets into a table.
 - `reset_audio_hardware`: Clears a global word variable to zero, sets the DMA controller register with a value from memory, writes a longword value to an offset of 120 in a structure pointed to by a0, and sets four audio volume registers to zero before returning.
 - `frag_movem_lea_movea_btst_beq_pea_jmp`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a0, then copies a fixed memory address to a6, then tests bit 0 of the memory at an offset from a6, then branches if the last result was zero, then loads the address of a location in the code into a5, then pushes the address of a location in the code onto the stack, then jumps to another point in the code.
@@ -348,6 +356,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_and_clamp_value`: Stores d2 into a word at offset 2 of the structure in a2, then loads a limit from offset 30 and exits if zero; otherwise loads the word at offset 0 into d2, subtracts the word at offset 24 if greater than the limit, and clamps d2 to the limit if it still exceeds it.
 - `frag_add_cmp_blt_move_rts_2`: Short code fragment that adds the memory at an offset from a2 to d2, then compares d2 with d1, then branches if the comparison was less, then copies d1 to d2, then copies d2 to the memory at a2, then copies d2 to the memory at an offset from a5, then returns.
 - `frag_clr_bra_4`: Short code fragment that clears d1, then jumps to another point in the code.
+- `frag_cmpi_bhi_move_clr_rts_2`: Short code fragment that compares d1 with 31, then branches if the comparison was higher (unsigned), then copies d1 to the memory at an offset from a0, then clears the memory at an offset from a2, then returns.
+- `frag_move_andi_divu_subi_clr_rts_2`: Short code fragment that copies an address to d0, then masks d1 with 255, then divides d0 by d1 (unsigned), then subtracts 948 from d0, then copies d1 to the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then clears the memory at an offset from a2, then returns.
+- `frag_ori_asr_clr_rts_2`: Short code fragment that merges 191 into d1, then shifts d1 right by 8, then clears the memory at an offset from a2, then returns.
+- `frag_move_sub_cmpi_bgt_clr_rts_2`: Short code fragment that copies the memory at a2 to d0, then subtracts d1 from d0, then compares d0 with 107, then branches if the comparison was greater, then copies 108 to d0, then copies d0 to the memory at a2, then clears the memory at an offset from a2, then returns.
+- `frag_move_add_cmpi_blt_clr_rts_2`: Short code fragment that copies the memory at a2 to d0, then adds d1 to d0, then compares d0 with 908, then branches if the comparison was less, then copies 907 to d0, then copies d0 to the memory at a2, then clears the memory at an offset from a2, then returns.
+- `frag_lea_add_move_clr_rts_2`: Short code fragment that loads the address of a location in the code into a4, then adds d1 to d1, then copies 65535 to an indexed entry from a4, then clears the memory at an offset from a2, then returns.
+- `clamp_counter_set_flag`: Sets bit 7 and bits 2 and 0 of the byte pointed to by a1, then adds the value in d1 to a 16-bit counter at offset 2 of the structure in a2.
+- `frag_move_sub_bge_moveq_clr_rts_2`: Short code fragment that copies the memory at an offset from a2 to d2, then subtracts d1 from d2, then branches if the comparison was greater or equal, then loads 0 into d2, then copies d2 to the memory at an offset from a2, then clears the memory at an offset from a2, then returns.
 - `load_character_data_2`: Validates a game data file using a magic number, scans character definitions to calculate volume and pitch values, and structures character position, size, and data offsets into a table.
 - `reset_audio_hardware_2`: Clears a global word variable to zero, sets the DMA controller register with a value from memory, writes a longword value to an offset of 120 in a structure pointed to by a0, and sets four audio volume registers to zero before returning.
 - `call_supervisor_dispatch`: Saves registers d0, a0, a5, and a6 on the stack, loads a global pointer into a0 and the system library base into a6, tests bit 0 of an offset in the system structure, and if set pushes two addresses onto the stack and jumps through an offset in the system library base to invoke a supervisor dispatch.

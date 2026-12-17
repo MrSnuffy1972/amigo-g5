@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (906256 top-level bytes in 38 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 12 raw-word lines |
-| Functions named and described | pass, 302 of 302 named (0 author symbols), 302 of 302 described (121 by rule, 146 by the local model) |
+| Functions named and described | pass, 346 of 346 named (0 author symbols), 346 of 346 described (152 by rule, 158 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 594 of 594 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 40968 bytes, 166 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5917 of 5917 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 40968 bytes, 209 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 6296 of 6296 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 623902 |
-| code | 22292 |
-| data | 115567 |
+| code | 23624 |
+| data | 114235 |
 | padding | 8815 |
 | unused | 135680 |
 
@@ -30,8 +30,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Crystal Palace (19xx)(Computec Verlag).adf:bootblock | 1 | 7 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 129 | 5 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1013 | 127 |
-| Crystal Palace (19xx)(Computec Verlag).adf:game (raw code file, load address unknown) | 1 | 4747 | 166 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1014 | 128 |
+| Crystal Palace (19xx)(Computec Verlag).adf:game (raw code file, load address unknown) | 1 | 5125 | 209 |
 
 ## Cases handled
 
@@ -79,6 +79,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `frag_bra`: Short code fragment that jumps to another point in the code.
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `jump_to_frag_movem_lea_move_bsr_rts`: Jump stub: passes control straight on to frag_movem_lea_move_bsr_rts.
 - `frag_bra_3`: Short code fragment that jumps to another point in the code.
 - `frag_bra_4`: Short code fragment that jumps to another point in the code.
 - `frag_bra_5`: Short code fragment that jumps to another point in the code.
@@ -355,21 +356,64 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decrement_nibbles_in_table`: Decrements a global variable and, if it reaches zero, iterates through a table to decrement specific nibbles of 16-bit values at addresses pointed to by a0, updating a global variable based on changes.
 - `frag_move_andi_beq_bne_rts_2`: Short code fragment that copies the memory at an offset from a5 to d0, then masks d0 with 65536, then branches if the last result was zero, then copies the memory at an offset from a5 to d0, then masks d0 with 65536, then branches if the last result was not zero, then returns.
 - `frag_bsr_move_clr_rts_2`: Short code fragment that calls another routine, then copies 416 to the memory at an offset from a5, then copies a0 to the memory at an offset from a5, then clears the memory at an offset from a5, then copies 33184 to the memory at an offset from a5, then returns.
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `decrement_counter_reload_retry`: Decrements a 16-bit counter at offset 16 of the structure pointed to by a6; if still non-negative it returns immediately, otherwise it reloads the counter from a table entry loaded via a5, clears a flag byte at offset 9 of the structure, and then calls a subroutine up to eight times in sequence, exiting early whenever that flag byte becomes nonzero after any call.
+- `fall_through_entry_2`: Entry point part-way through straight-line code: runs one instruction (addq.l) and then falls through into the code that follows, with no return of its own.
+- `frag_cmpi_bcs_bne_st_move_bra`: Short code fragment that compares the memory at an offset from a0 with 144, then branches if the carry flag is set, then compares the memory at an offset from a0 with 254, then branches if the last result was not zero, then sets the memory at an offset from a0 to all ones, then copies the memory at an offset from a0 to d0, then jumps to another point in the code.
+- `frag_lea_st_tst_beq_subq_rts`: Short code fragment that loads the address of a location in the code into a1, then sets the memory at an offset from a1 to all ones, then tests the memory at an offset from a0, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a0, then returns.
+- `dispatch_event_from_script`: Reads a 16-bit index at offset 104 of the structure in a0, doubles it twice to form a word offset into a pointer table at offset 40, and loads a 32-bit event record from that table into the frame at offset 12 of a6.
+- `frag_andi_add_jmp`: Short code fragment that masks d0 with 15, then adds d0 to d0 (2 times in a row), then jumps to another point in the code.
+- `frag_addq_bra_2`: Short code fragment that adds 1 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_tst_beq_cmpi_subq_bra_3`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was zero, then compares the memory at an offset from a0 with 255, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a0, then jumps to another point in the code.
+- `frag_st_bra_2`: Short code fragment that sets the memory at an offset from a0 to all ones, then jumps to another point in the code.
+- `frag_move_subq_bra_4`: Short code fragment that copies the memory at an offset from a6 to d0, then subtracts 1 from d0, then copies d0 to the memory at an offset from a0, then copies the memory at an offset from a6 to the memory at an offset from a0, then jumps to another point in the code.
+- `frag_addq_rts`: Short code fragment that adds 1 to the memory at an offset from a0, then returns.
+- `frag_st_rts_2`: Short code fragment that sets the memory at an offset from a0 to all ones, then returns.
+- `frag_move_bsr_bra_2`: Short code fragment that copies the memory at an offset from a6 to d0, then calls process_ride_event_selection, then jumps to another point in the code.
 - `resolve_sprite_pointer_table_2`: Reads seven 16-bit signed indices from a sprite entry buffer indexed by a value at offset 4 of the entity in a5, and for each non-negative index stores the corresponding pointer (resolved through a table at offset 38 of a6 plus chip-base a4) into the entity struct at successive offsets.
 - `resolve_sprite_pointer_table`: Reads seven 16-bit signed indices (one initially in d0, then six loaded via movem from the buffer in a0) and stores each raw value into the object structure at a5.
+- `frag_clr_movem_rts_2`: Short code fragment that clears the memory at an offset from a6, then restores saved registers from the stack, then returns.
+- `frag_movea_tst_bmi_subq_bra`: Short code fragment that copies the memory at an offset from a5 to a4, then tests the memory at an offset from a5, then branches if the last result was negative, then subtracts 1 from the memory at an offset from a5, then jumps to another point in the code.
+- `process_pending_event_then_dispatch`: Clears bytes at offsets 60 and 61 of the structure in a5, then if the longword at offset 84 is nonzero, clears it along with offset 60, calls process_ride_event_selection, and copies byte 61 into byte 60.
 - `dispatch_opcode_from_table`: Loads a 32-bit value from a table indexed by a doubled word at offset 16 of the structure in a5, stores it into offset 12 of the structure in a6, then reads the low byte from that location and clears it.
 - `frag_addq_bra`: Short code fragment that adds 1 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_move_subq_bpl_movem_rte`: Short code fragment that copies the memory at an offset from a5 to a fixed memory address, then subtracts 1 from the memory at an offset from a5, then branches if the last result was not negative, then copies 255 to the memory at an offset from a5, then copies the memory at an offset from a5 to a fixed memory address, then restores saved registers from the stack, then returns from the exception.
+- `frag_move_cmp_bcc_bra_3`: Short code fragment that copies the memory at an offset from a6 to d0, then compares d0 with the memory at an offset from a5, then branches if the carry flag is clear, then copies the memory at an offset from a6 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_cmp_bcc_bra_4`: Short code fragment that copies the memory at an offset from a6 to d0, then compares d0 with the memory at an offset from a5, then branches if the carry flag is clear, then copies the memory at an offset from a6 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_tst_beq_cmpi_subq_bra_4`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was zero, then compares the memory at an offset from a5 with 255, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a5, then jumps to another point in the code.
+- `frag_st_addq_bra_2`: Short code fragment that sets the memory at an offset from a5 to all ones, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_subq_bra_5`: Short code fragment that copies the memory at an offset from a6 to d0, then subtracts 1 from d0, then copies d0 to the memory at an offset from a5, then copies the memory at an offset from a6 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_tst_bne_addq_bra`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was not zero, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
 - `copy_event_byte_and_dispatch`: Copies a byte from offset 5 of the structure in a5 to offset 12 of the structure in a6, reads a byte from offset 9 of a5, shifts it left by 4 bits, ORs it into offset 14 of a6, loads the long at offset 12 of a6 into d0, calls another routine with that value, then branches to a shared dispatch point.
+- `frag_move_lea_bra`: Short code fragment that copies the memory at an offset from a5 to d2, then loads the address of a location in the code into a1, then jumps to another point in the code.
+- `frag_moveq_lea_bra`: Short code fragment that loads 0 into d2, then loads the address of a location in the code into a1, then jumps to another point in the code.
+- `compute_fragment_scroll_offset`: Looks up a word from a 64-entry table indexed by the sum of two bytes (one from offset 5 of the entity structure in a5 and one from offset 13 of the fragment structure in a6), scales it by a speed value formed from offsets 10 and 14, and stores the result at offset 40 of the entity; if the flag at offset 48 is zero, also copies it to offset 88.
+- `frag_move_tst_bne_bra_2`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a5, then tests the memory at an offset from a5, then branches if the last result was not zero, then copies the memory at an offset from a6 to the memory at an offset from a5, then jumps to another point in the code.
+- `store_byte_and_word_fields`: Stores a byte from offset 13 of the structure in a6 into offset 22 of the structure in a5, sets the byte at offset 23 to 1, copies a word from offset 40 of a6 into offset 48 of a5, and conditionally copies a word from offset 40 of a5 into offset 50 when the word at offset 48 is zero.
+- `store_byte_fields_conditionally`: Stores a byte from offset 13 of the structure in a6 into offset 38 of the structure in a5, stores that same value shifted right by one bit into offset 39, and copies a byte from offset 15 of a6 into offset 32 of a5.
+- `frag_move_addq_bra_5`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a5 (4 times in a row), then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_clr_bra`: Short code fragment that clears the memory at an offset from a5 (4 times in a row), then jumps to another point in the code.
+- `frag_tst_bmi_bne_move_bra`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was negative, then branches if the last result was not zero, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `update_timed_countdowns_and_accumulators`: Decrements three countdown timers at offsets 3, 39, and 35 of the structure in a5, reloading each from its configured value and applying side effects (negating offset 80, toggling then incrementing offset 32) when they expire.
+- `frag_move_addi_mulu_lsr_cmp_beq_bcc_bra`: Short code fragment that copies the memory at an offset from a5 to d2, then adds 256 to d2, then multiplies d0 by d2 (unsigned), then shifts d0 right by 8, then compares d0 with d1, then branches if the last result was zero, then branches if the carry flag is clear, then jumps to another point in the code.
+- `frag_tst_beq_subq_bra`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was zero, then tests the memory at an offset from a5, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a5, then jumps to another point in the code.
+- `clamp_scroll_position_bounds`: Copies the byte at offset 28 of the structure in a5 to offset 29, loads the byte at offset 30 into d0, and compares it with the position at offset 24.
+- `frag_move_clr_bra_4`: Short code fragment that copies the memory at an offset from a5 to the memory at an offset from a5, then clears the memory at an offset from a5, then jumps to another point in the code.
+- `update_scroll_position_and_scale`: Adds a byte from offset 31 of the structure in a5 to the position counter at offset 24, then decrements a countdown at offset 28 of the structure in a6 and reloads it from offset 29 when it reaches zero.
 - `process_ride_event_selection`: Reads an event code byte at offset 12 of the input structure in a6, uses the low nibble of the byte at offset 14 to index into a pointer table (entries are 4 bytes apart) to select a game-state structure in a5, then branches on whether the event code equals 252.
 - `process_negative_event_code`: When the game-state flag at offset 60 is clear and d0 holds a negative event code, dispatches on specific values: for code -9 copies speed/direction bytes from the input structure in a6 into offsets 28-31 of the game state in a5; for other negative codes it writes corresponding fields.
 - `apply_event_selection_data_2`: Compares d0 with 246 and branches if not equal; when equal, reads a byte from offset 13 of the input structure in a6, masks it to clear bit 0, stores it at offset 38 of the entity in a5, shifts it right by one and stores the result at offset 39, copies a byte from offset 15 of the input to offset 32 of the entity, sets a flag byte at offset 33 to 1, clears a word at offset 36, then branches into another routine.
 - `frag_cmp_bne_clr_bra`: Short code fragment that compares d0 with 245, then branches if the last result was not zero, then clears the memory at an offset from a5, then jumps to another point in the code.
 - `apply_event_selection_data`: If the event code in d0 is below 191, copies speed and direction bytes from the input structure in a6 into the game state in a5, resolves a pointer through a lookup table indexed by the direction byte, resets several state fields to zero or one, writes a word from offset 70 of the game state to both the Amiga INTENA and INTREQ registers at a fixed address and a fixed address, and sets a flag at offset 54.
 - `apply_ride_selection_parameters`: Copies a direction byte from offset 13 of the input structure in a6 to offset 34 of the game state in a5, sets a flag at offset 35 to one, and clears the counter at offset 48.
-- `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `write_dmacon_intena_from_table`: Saves a5 on the stack, masks d0 to its low 4 bits, doubles it twice to form a byte index into a pointer table, and loads the corresponding entry into a5.
+- `initialize_scroll_direction_state`: Saves a5 and a6, loads two global data addresses into them, writes a word value of 1 to one global, stores the low byte of d0 at offset 27 and the high byte at offsets 28 and 29 of the structure in a6.
+- `frag_move_clr_movem_rts`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a6, then clears the memory at an offset from a6, then clears the memory at an offset from a5, then restores saved registers from the stack, then returns.
+- `frag_lea_rts`: Short code fragment that loads the address of a location in the code into a0, then returns.
+- `load_entity_pointer_from_table`: Saves registers d1 through d3 and a4 through a6, loads two global table addresses into a6 and a4, copies d0 to d2, and reads a pointer from offset 0 of the structure in a6 into a5.
 - `update_table_entry_with_masked_value`: Reads a pointer from offset 46 of the structure in a6, uses d2 shifted left by 3 as an index into it, and selects a byte at offset 2 or 4 depending on whether the byte at offset 10 of the structure in a6 is negative.
 - `frag_clr_rts_2`: Short code fragment that clears the memory at an offset from a6 (2 times in a row), then returns.
 - `reset_audio_and_interrupt_state`: Saves a6, clears a byte at offset 18 and a word at offset 50 of one structure, then calls another routine four times with different structure pointers.
+- `frag_movem_lea_move_bsr_rts_2`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a6, then copies d0 to the memory at an offset from a6, then calls update_entity_sprite_and_reset_state, then restores saved registers from the stack, then returns.
 - `frag_movem_lea_ori_move_bsr_rts_2`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a6, then merges 256 into d0, then copies d0 to the memory at an offset from a6, then calls another routine, then restores saved registers from the stack, then returns.
 - `update_entity_sprite_and_reset_state`: Updates sprite coordinates and properties for an entity by reading from a base structure indexed via offset 25 of the entity in a6, then conditionally copies data from another table entry if bit 0 of byte 24 is set.

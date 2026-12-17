@@ -8,17 +8,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (907552 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 14 raw-word lines |
-| Functions named and described | pass, 28 of 28 named (0 author symbols), 28 of 28 described (2 by rule, 24 by the local model) |
+| Functions named and described | pass, 30 of 30 named (0 author symbols), 30 of 30 described (2 by rule, 26 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 730 of 730 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1224 of 1224 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1304 of 1304 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 7589 |
-| code | 4004 |
+| asset | 7307 |
+| code | 4286 |
 | data | 1815 |
 | padding | 704 |
 | unused | 893440 |
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Ball Game, The (1991)(Electronic Zoo)[cr CSL].adf:bootblock | 1 | 49 | 1 |
 | logged disk load from Ball Game, The (1991)(Electronic Zoo)[cr CSL].adf boot-block load | 1 | 99 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 318 | 11 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 398 | 13 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 735 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 2 |
 
@@ -70,6 +70,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `increment_and_clamp_sprite_counter_2`: Loads the address of a global structure via PC-relative addressing, then increments a byte at offset 20 of that structure.
 - `copy_alternating_sprite_data_blocks`: Toggles a flag byte at offset 121 of the structure in a5 to select between two source tables, then loops 10 times copying bytes from the chosen source into four interleaved destination arrays at offsets 154, 309, 463, and 621 of the structure in a1, advancing both pointers by one byte each iteration.
 - `copy_alternating_block_data_rows`: Toggles a flag at offset 126 of the structure in a5 to choose between two source tables, then loops 7 times copying bytes from the selected source into four interleaved destination arrays at offsets 154, 309, 463, and 621; if the flag was previously set it instead writes fixed values (1, 0, 15, 15) to offsets 88-91 and sets a byte at offset 130.
+- `clear_buffer_and_copy_tile_data`: Clears a byte buffer by writing zeros from the end down to index 28 (subtracting 28 from a global count), then sets bit 7 of the byte at offset 3.
+- `clear_buffer_and_copy_sprite_data`: Clears a byte buffer by writing zeros from the end down to index 28 (subtracting 28 from a global count), then copies bytes from a source table into the buffer using a stride of 16.
 - `blit_sprite_rows_from_table`: Reads a signed byte from the list in a0; if non-negative it decrements the value, uses it as an index into a table at address 54c28 (multiplied by 64), and copies 16 pairs of words into two interleaved destination buffers spaced 40 bytes apart, then advances past the byte and repeats until a negative terminator is found.
 - `update_bitmask_bitmap_planes`: If a global frame counter is negative it returns immediately; otherwise it copies a 2-by-112 grid of 40-byte entries from a source table into a bitmap buffer at offset 1732, clears the following region to zero, increments the frame counter by 8, and for counters above 56 calls a sub-routine that merges bitmask data into four planar bitmaps using bitwise OR and AND-NOT operations across rows spaced 8000 bytes apart.
 - `merge_bitmask_into_bitmap_planes`: Reads row count, column count, and offsets from a descriptor indexed by d0 in a1, then for each row loads four words of source data, computes their bitwise OR complement as a mask, and AND-OR merges each word into four bitmap planes spaced 8000 bytes apart across the number of columns.

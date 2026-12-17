@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 392 of 392 named (0 author symbols), 392 of 392 described (64 by rule, 268 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2452 of 2452 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8866 of 8891 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 8868 of 8893 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 281276 |
-| code | 31224 |
-| data | 262942 |
+| code | 31496 |
+| data | 262670 |
 | padding | 5806 |
 | unused | 323072 |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Amazing Spider-Man, The (1990)(Empire Software)[h Dragon Inc].adf:ReadMe | 1 | 47 | 1 |
-| Amazing Spider-Man, The (1990)(Empire Software)[h Dragon Inc].adf:Exit | 2 | 117 | 2 |
+| Amazing Spider-Man, The (1990)(Empire Software)[h Dragon Inc].adf:Exit | 2 | 208 | 2 |
 | Amazing Spider-Man, The (1990)(Empire Software)[h Dragon Inc].adf:Boot | 1 | 43 | 1 |
 | Amazing Spider-Man, The (1990)(Empire Software)[h Dragon Inc].adf:Comic | 5 | 1111 | 64 |
 | Amazing Spider-Man, The (1990)(Empire Software)[h Dragon Inc].adf:TRIO | 2 | 228 | 11 |

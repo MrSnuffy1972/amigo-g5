@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (3103926 top-level bytes in 33 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 55 raw-word lines |
-| Functions named and described | pass, 580 of 580 named (0 author symbols), 580 of 580 described (138 by rule, 435 by the local model) |
+| Functions named and described | pass, 605 of 605 named (0 author symbols), 605 of 605 described (158 by rule, 440 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4293 of 4293 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 10409 of 10409 instructions identical in start and length, 0 mismatches |
@@ -17,9 +17,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | class | bytes |
 |---|---|
-| asset | 460237 |
-| code | 34816 |
-| data | 2608709 |
+| asset | 459563 |
+| code | 35592 |
+| data | 2608607 |
 | padding | 164 |
 
 ## Code units
@@ -33,7 +33,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | fly | 1 | 7942 | 402 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 140 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 303 | 27 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 68 | 36 |
 
 ## Cases handled
@@ -630,7 +630,32 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
-- `empty_stub_9`: Empty routine: returns to the caller immediately without doing anything.
+- `build_opcode_dispatch_table`: Fills a 256-entry longword table in memory starting at a3 with the address of a default handler by looping 256 times.
+- `frag_move_bra_15`: Short code fragment that copies d0 to the memory just below a2 (moving a2 down), then jumps to another point in the code.
+- `frag_move_bra_16`: Short code fragment that copies the memory just below a6 (moving a6 down) to the memory just below a2 (moving a2 down) (3 times in a row), then jumps to another point in the code.
+- `decode_literal_copy_tokens`: Reads opcode bytes backward from a0 and dispatches through a jump table in a4 based on the low 2 bits.
+- `frag_move_bra_17`: Short code fragment that copies 3073 to d3, then jumps to another point in the code.
+- `frag_move_bra_18`: Short code fragment that copies 37889 to d3, then jumps to another point in the code.
+- `frag_move_bra_19`: Short code fragment that copies 29697 to d3, then jumps to another point in the code.
+- `decode_wide_literal_copies`: Sets a base offset in d3 to either 21505 or 13313 depending on which entry point is reached, then reads a count byte backward from a0 and a second byte to form a 16-bit source address masked to 13 bits.
+- `frag_move_bra_20`: Short code fragment that copies 63 to d3, then jumps to another point in the code.
+- `frag_move_bra_21`: Short code fragment that copies 126 to d3, then jumps to another point in the code.
+- `frag_move_bra_22`: Short code fragment that copies 189 to d3, then jumps to another point in the code.
+- `frag_move_bra_23`: Short code fragment that copies 252 to d3, then jumps to another point in the code.
+- `frag_move_bra_24`: Short code fragment that copies 315 to d3, then jumps to another point in the code.
+- `frag_move_bra_25`: Short code fragment that copies 378 to d3, then jumps to another point in the code.
+- `frag_move_bra_26`: Short code fragment that copies 441 to d3, then jumps to another point in the code.
+- `frag_move_bra_27`: Short code fragment that copies 504 to d3, then jumps to another point in the code.
+- `frag_move_bra_28`: Short code fragment that copies 567 to d3, then jumps to another point in the code.
+- `frag_move_bra_29`: Short code fragment that copies 630 to d3, then jumps to another point in the code.
+- `frag_move_bra_30`: Short code fragment that copies 693 to d3, then jumps to another point in the code.
+- `frag_move_bra_31`: Short code fragment that copies 756 to d3, then jumps to another point in the code.
+- `decode_short_literal_copies`: Sets a base offset of 819 in d3, then reads one byte backward from a0.
+- `decode_compressed_byte_stream`: Reads tokens from the backward-compressed stream at a0: when the first byte is nonzero it extracts a 6-bit repeat count and a 2-bit selector, reads a 4-byte value via four backward bytes rotated into d4, writes that value eight bytes below a2, adds a table-derived offset to an additional byte read from the stream, subtracts it from d4, and loops for the repeat count.
+- `frag_move`: Short code fragment that copies the memory at a3 (advancing a3) to the memory at a4 (advancing a4) (4 times in a row), then does the same 4 steps again.
+- `frag_dbra_bra`: Short code fragment that loops back while counting down d3, then loops back while counting down d1, then jumps to another point in the code.
+- `frag_move_2`: Short code fragment that copies the memory just below a3 (moving a3 down) to the memory just below a4 (moving a4 down) (4 times in a row), then does the same 4 steps again.
+- `frag_dbra_movem_rts`: Short code fragment that loops back while counting down d3, then loops back while counting down d1, then restores saved registers from the stack, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

@@ -18,17 +18,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 1551782 |
-| code | 68326 |
-| data | 129174 |
-| padding | 7598 |
+| code | 68676 |
+| data | 128823 |
+| padding | 7599 |
 | unused | 46080 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Future Wars - Time Travellers (1989)(U. S. Gold)[cr](Disk 1 of 2).adf:setpatch | 24 | 833 | 45 |
-| Future Wars - Time Travellers (1989)(U. S. Gold)[cr](Disk 1 of 2).adf:endcli | 2 | 117 | 2 |
+| Future Wars - Time Travellers (1989)(U. S. Gold)[cr](Disk 1 of 2).adf:setpatch | 24 | 859 | 45 |
+| Future Wars - Time Travellers (1989)(U. S. Gold)[cr](Disk 1 of 2).adf:endcli | 2 | 208 | 2 |
 | Future Wars - Time Travellers (1989)(U. S. Gold)[cr](Disk 1 of 2).adf:delphine | 3 | 18767 | 581 |
 | Future Wars - Time Travellers (1989)(U. S. Gold)[cr](Disk 1 of 2).adf:add21k | 3 | 480 | 33 |
 | Future Wars - Time Travellers (1989)(U. S. Gold)[cr](Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |

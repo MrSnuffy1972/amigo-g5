@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 741985 |
-| code | 113222 |
-| data | 794287 |
+| code | 113408 |
+| data | 794101 |
 | padding | 28650 |
 | unused | 174080 |
 
@@ -28,10 +28,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | D-Generation (1991)(Mindscape)[cr Nemesis][t +6 Legend](Disk 1 of 2).adf:Legend | 2 | 83 | 3 |
-| stack | 2 | 117 | 2 |
+| stack | 2 | 154 | 2 |
 | else | 2 | 192 | 2 |
 | setpatch | 3 | 307 | 7 |
-| endcli | 2 | 182 | 3 |
+| endcli | 2 | 208 | 3 |
 | setpatch1.3 | 20 | 749 | 42 |
 | endif | 1 | 2 | 1 |
 | if | 2 | 413 | 15 |

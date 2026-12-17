@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (908728 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 58 of 58 named (0 author symbols), 58 of 58 described (29 by rule, 25 by the local model) |
+| Functions named and described | pass, 67 of 67 named (0 author symbols), 67 of 67 described (33 by rule, 30 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 289 of 289 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 1536 bytes, 16 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 945 of 945 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 1536 bytes, 18 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 1083 of 1083 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 8166 |
-| code | 4592 |
-| data | 872930 |
+| asset | 7870 |
+| code | 5220 |
+| data | 872598 |
 | unused | 23040 |
 
 ## Code units
@@ -28,9 +28,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Obliterator (1988)(Psygnosis)[cr].adf:bootblock | 1 | 130 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 166 | 16 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 325 | 12 |
-| Obliterator (1988)(Psygnosis)[cr].adf bytes 11264-12800 (code never loaded by a reference run) | 1 | 313 | 16 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 193 | 17 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 411 | 18 |
+| Obliterator (1988)(Psygnosis)[cr].adf bytes 11264-12800 (code never loaded by a reference run) | 1 | 338 | 18 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
 
 ## Cases handled
@@ -100,12 +100,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `delay_loop_with_trap`: Executes a countdown loop that makes repeated trap calls with a fixed counter value, then returns immediately after completing the iterations.
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_bset_btst_movem_movea_bra`: Short code fragment that sets bit d1 of the memory at an offset from a0, then tests bit d2 of the memory at an offset from a0, then saves registers on the stack, then copies the memory at an offset from a5 to a1, then copies the memory at an offset from a5 to a0, then jumps to another point in the code.
-- `advance_memory_pointers`: Moves data pointers forward by fixed offsets and calls another routine multiple times to perform memory operations on those locations.
+- `configure_blitter_dma_channels`: Loads two pointers from a global variable at offsets -24 and -20 of the frame pointer, then calls a blitter DMA configuration routine five times in succession, advancing both source and destination pointers by 8000 decimal between each call.
 - `configure_blitter_dma`: Writes specific values to various blitter control registers including DMA configuration, bitplane control, and addressing parameters to prepare for graphics operations.
 - `copy_memory_blocks`: Copies data between memory locations using multiple nested loops with different step sizes and performs memory transfers in a complex pattern across several blocks.
 - `frag_move_subq_bne_rts`: Short code fragment that copies d1 to the stack, then copies 12288 to d1, then subtracts 1 from d1, then branches if the last result was not zero, then copies the top of the stack to d1, then returns.
 - `frag_movem_movea_ext_lea_cmp_beq_adda_b`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a5 to a0, then sign-extends d0, then loads the address of the memory at an offset from a0 into a1, then compares d1 with the memory at a1, then branches if the last result was zero, then adds 12 to a1, then jumps to another point in the code.
 - `frag_sub_asl_add_move_lea_movem_rts`: Short code fragment that subtracts the memory at an offset from a1 from d0, then shifts d0 left by 2, then adds the memory at an offset from a1 to d0, then copies an indexed entry from a0 to d0, then loads the address of an indexed entry from a0 into a0, then restores saved registers from the stack, then returns.
+- `clamp_viewport_coordinates`: Stores two input values from d0 and d1 into a four-word global structure, then adds the word at offset 0 of the table in a1 shifted left by 3 to the third word and the word at offset 2 incremented by 1 to the fourth word.
 - `execute_trap_sequence`: Executes a sequence of trap instructions with specific delay values, then calls another routine multiple times before looping back to repeat the process.
 - `short_delay_loop`: Runs a brief countdown loop that executes trap instructions with a fixed counter value, then returns immediately after completing the iterations.
 - `frag_move_lea_dbra_rts`: Short code fragment that copies 137 to d0, then loads the address of a location in the code into a0, then loads the address of a fixed memory address into a1, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d0, then returns (2 times in a row).
@@ -125,6 +126,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_sf_bra`: Short code fragment that clears the memory at an offset from a0, then jumps to another point in the code.
 - `frag_st_bra`: Short code fragment that sets the memory at an offset from a0 to all ones, then jumps to another point in the code.
 - `frag_sf_bra_2`: Short code fragment that clears the memory at an offset from a0, then jumps to another point in the code.
+- `configure_audio_channel_from_descriptor`: Disables audio DMA via ADKCON, stores the descriptor index into a global variable, and sets an active flag byte in a parallel table indexed by that value.
+- `initialize_blitter_sprite_entry`: Clears byte 24 of the structure in a1, writes d2 to DMACON, stores 64 as a word through a0, then copies 11 words from a table indexed by d0 into the structure at a1 using a loop.
+- `frag_moveq_move_lea_subq_bmi_adda_bra`: Short code fragment that loads 0 into d7, then copies a location in the code to d7, then copies d7 to d1, then loads the address of a location in the code into a1, then subtracts 1 from d1, then branches if the last result was negative, then adds 38 to a1, then jumps to another point in the code.
+- `setup_audio_channel_dma`: Clears byte 24 of the structure in a1, stores d0 into byte 21, enables DMA via DMACON with bit d7 set, then masks d0 to 7 bits and indexes a table with stride 10 to read a byte into offset 18.
+- `frag_move_addi_rts`: Short code fragment that copies the memory at an offset from a0 to d0, then adds 9216 to d0, then copies d0 to the memory at an offset from a6, then copies 512 to the memory at an offset from a6, then returns.
+- `frag_move_dbra_rts_3`: Short code fragment that copies 256 to d0, then loops back while counting down d0, then returns.
 - `rotate_and_shift_data`: Rotates data through two word locations using rotate left operations, then returns a calculated value based on input.
 - `disable_dma_channels`: Clears the DMA control register to disable all DMA channels by setting bit 15 to zero.
 
@@ -132,6 +139,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `initialize_hardware`: Initializes hardware registers including CIA port directions, DMA control, interrupt enable, and interrupt request registers.
 - `setup_graphics_registers`: Initializes multiple graphics hardware registers including bitplane pointers, display window settings, and coprocessor addresses with fixed values.
+- `frag_lea_move_nop_2`: Short code fragment that loads the address of a location in the code into a0, then copies a0 to a fixed memory address, then pauses for one no-operation step (2 times in a row), then copies 9984 to the status register, then pauses for one no-operation step (2 times in a row).
+- `reset_and_jump_to_chipset`: Raises the interrupt priority level to 7, disables all DMA by writing 32767 to DMACON then re-enables specific channels with 33296, clears all pending interrupts, sets the stack pointer to absolute address an address, and clears 32 words starting at the color register area.
 - `frag_move_jsr_dbra_movea_rts_btst_bne_2`: Short code fragment that copies a0 to the stack, then calls another routine (2 times in a row), then loops back while counting down d0, then copies the top of the stack to a0, then returns, then tests bit 5 of a fixed memory address, then branches if the last result was not zero, then returns.
 - `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 - `output_port_sequence`: Writes specific byte values to a CIA port register in sequence, followed by a countdown loop for timing delay.

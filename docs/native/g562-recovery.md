@@ -76,8 +76,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - reference run failed (Karl 4 Nov 2026): run play-rs-m3000 slid through memory (an address: 126 64 KB pages each with >= 29491 distinct PCs executed, 2060755 of its 2062861 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - reference run failed (Karl 4 Nov 2026): run play-rs-menu slid through memory (an address: 126 64 KB pages each with >= 29491 distinct PCs executed, 2060755 of its 2062861 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - reference run failed (Karl 4 Nov 2026): run play-rs-mixed slid through memory (an address: 126 64 KB pages each with >= 29491 distinct PCs executed, 2060755 of its 2062861 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
-- prefix run f100 ignored: it logged 178027 PCs the canonical run never executed (not a prefix of it)
-- prefix run f50 ignored: it logged 56 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered

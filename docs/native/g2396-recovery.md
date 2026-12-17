@@ -7,10 +7,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1099035 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 21 raw-word lines |
-| Functions named and described | pass, 365 of 365 named (0 author symbols), 365 of 365 described (109 by rule, 227 by the local model) |
+| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 22 raw-word lines |
+| Functions named and described | pass, 373 of 373 named (0 author symbols), 373 of 373 described (115 by rule, 229 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4580 of 4580 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 21248 bytes, 166 functions |
+| Recovered without load address (counted in proof 1, flagged) | 21248 bytes, 170 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 8912 of 8912 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 274651 |
-| code | 32632 |
-| data | 791705 |
+| code | 32946 |
+| data | 791391 |
 | padding | 47 |
 
 ## Code units
@@ -32,8 +32,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 46 | 26 |
-| OSEmu.400 (raw code file, load address unknown) | 1 | 3066 | 166 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 96 | 30 |
+| OSEmu.400 (raw code file, load address unknown) | 1 | 3114 | 170 |
 
 ## Cases handled
 
@@ -276,7 +276,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `nop_padding_18`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_19`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_20`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `open_library_and_patch_memory`: Opens the dos.library by name through the exec base in the system variable at offset 4 of the resident library list, stores the returned library pointer into a global variable, then patches four immediate word values at specific offsets within a structure pointed to by a field of the library's internal table.
 - `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
+- `fall_through_entry`: Entry point part-way through straight-line code: runs one instruction (asr.b) and then falls through into the code that follows, with no return of its own.
+- `fall_through_entry_2`: Entry point part-way through straight-line code: runs one instruction (ori.b) and then falls through into the code that follows, with no return of its own.
+- `frag_pea_move_tst_andi_rts`: Short code fragment that pushes the address of a location in the code onto the stack, then copies the top of the stack to a fixed memory address, then copies 136 to a fixed memory address, then tests a fixed memory address, then masks a fixed memory address with 191, then copies 8 to a fixed memory address, then copies 49160 to a fixed memory address, then returns.
 
 ### OSEmu.400 (raw code file, load address unknown)
 
@@ -290,10 +294,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_movem_movea_jsr_rts`: Short code fragment that saves registers on the stack, then copies a location in the code to a0, then calls another routine, then restores saved registers from the stack, then returns.
 - `frag_movem_move_rts`: Short code fragment that saves registers on the stack, then copies an indexed entry from a1 to d1, then copies d0 to an indexed entry from a1, then copies d1 to d0, then restores saved registers from the stack, then returns.
 - `set_global_variables`: Sets a global variable to a specific value and then calls a system trap function before returning.
+- `frag_movea_move_andi_jmp`: Short code fragment that copies the top of the stack to a0, then copies a7 to the user stack pointer, then copies d0 to a7, then masks the status register with 57343, then jumps to the address in a0.
 - `set_message_fields`: Calls a routine via a table and, if the call returns a non-zero pointer, writes a byte value, a pointer from a register, and a word from a register into fields of the structure pointed to by the returned pointer.
+- `frag_move_beq_moveq_movea_jmp`: Short code fragment that copies a0 to d0, then branches if the last result was zero, then loads 255 into d0, then copies d0 to the memory at a0, then copies d0 to the memory at an offset from a0, then loads 0 into d0, then copies the memory at an offset from a0 to d0, then copies a0 to a1, then jumps to another point in the code.
+- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
 - `setup_object_with_properties`: Allocates memory for an object, sets specific properties including a byte value, clears a field, writes a byte from a register, and initializes linked list fields of the allocated structure.
 - `frag_moveq_movea_jsr_clr_bra`: Short code fragment that loads 34 into d0, then copies a0 to a1, then calls another routine, then clears the top of the stack, then jumps to another point in the code.
 - `clear_object_flags`: The routine clears a flag field in a structure pointed to by a pointer.
+- `set_interrupt_enable_bit`: Sets a single bit in the 32-bit interrupt-enable mask at offset 18 of the custom interrupts structure pointed to by offset 276 of the exec base, using the bit number supplied in d0.
 - `frag_cmpi_beq_movea_move_bclr_rts`: Short code fragment that compares d0 with 255, then branches if the last result was zero, then copies the memory at an offset from a6 to a1, then copies the memory at an offset from a1 to d1, then clears bit d0 of d1, then copies d1 to the memory at an offset from a1, then returns.
 - `frag_movea_move_and_not_or_rts`: Short code fragment that copies the memory at an offset from a6 to a0, then copies the memory at an offset from a0 to the stack, then masks d0 with d1, then inverts d1, then masks d1 with the memory at an offset from a0, then merges d0 into d1, then copies d1 to the memory at an offset from a0, then copies the top of the stack to d0, then returns.
 - `frag_move_tst_bne_movea_rts`: Short code fragment that copies a1 to the stack, then tests the top of the stack, then branches if the last result was not zero, then copies a fixed memory address to a0, then copies the memory at an offset from a0 to d0, then returns.

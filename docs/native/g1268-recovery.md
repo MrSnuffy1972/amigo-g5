@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (970264 top-level bytes in 89 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 41 of 41 units identical (bytes and relocations), 224 raw-word lines |
-| Functions named and described | pass, 477 of 477 named (0 author symbols), 477 of 477 described (154 by rule, 295 by the local model) |
+| Functions named and described | pass, 478 of 478 named (0 author symbols), 478 of 478 described (154 by rule, 296 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 8975 of 8975 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 13314 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 14812 of 14814 instructions identical in start and length, 0 mismatches |
@@ -18,24 +18,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 724204 |
-| code | 57688 |
-| data | 92915 |
-| padding | 13025 |
+| code | 58202 |
+| data | 92399 |
+| padding | 13027 |
 | unused | 82432 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| TYPE | 2 | 363 | 12 |
+| TYPE | 2 | 434 | 12 |
 | WM | 2 | 3 | 1 |
 | Rotox (1990)(U. S. Gold)[cr Mayhem - Inner City].adf:rox1pb | 1 | 233 | 14 |
 | Rotox (1990)(U. S. Gold)[cr Mayhem - Inner City].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2768 | 88 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2808 | 89 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4358 | 119 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 937 | 29 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 980 | 29 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2207 | 46 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
@@ -57,7 +57,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 31 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1449 | 62 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1466 | 62 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 49 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
@@ -267,6 +267,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_cmp_beq_addi_move_clr_bra`: Short code fragment that compares d1 with d2, then branches if the last result was zero, then adds 1 to d1, then copies d0 to the memory at a0 (advancing a0), then clears d0, then jumps to another point in the code.
 - `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `update_global_byte_from_key_code`: Stores the low byte of d0 into a global variable; if bit 7 is clear, performs a table lookup from a base address indexed by the lower 7 bits of d0 and stores the result in another global byte, then sets a flag.
+- `set_ciab_direction_and_clear_bit`: Sets bits 3 through 7 of the CIA-A Peripheral Data register at a fixed address (configuring those pins as outputs), then clears bit 3 plus a variable offset stored in a global word at PC-relative address 8540 from the same data register.
 - `process_disk_file_entry`: Initializes CIAA and CIAB data-direction registers, patches a self-modifying code operand by adding 28416 to a global pointer, then calls subroutines for disk initialization and file lookup.
 - `seek_disk_track_by_division`: Divides the input value in d0 by 11 (using divu), compares the quotient with a global variable at offset a fixed address, and returns immediately if they match.
 - `verify_disk_sector_checksums`: Configures the floppy disk controller via custom registers to read sectors, searching for synchronization marks and retrying up to ten times per sector.

@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (947238 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 77 raw-word lines |
-| Functions named and described | pass, 265 of 265 named (0 author symbols), 265 of 265 described (48 by rule, 79 by the local model) |
+| Functions named and described | pass, 284 of 284 named (0 author symbols), 284 of 284 described (60 by rule, 86 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5629 of 5629 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 9216 bytes, 7 functions |
+| Recovered without load address (counted in proof 1, flagged) | 9216 bytes, 25 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 9069 of 9082 instructions identical in start and length, 4 mismatches |
 
 ## Bytes by class (top level)
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 27517 |
-| code | 58268 |
-| data | 417539 |
+| code | 59900 |
+| data | 415907 |
 | padding | 10 |
 | unused | 443904 |
 
@@ -31,17 +31,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Rick Dangerous II (1990)(Micro Style)[cr PDX].adf boot-block load | 1 | 212 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2093 | 65 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6088 | 176 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6101 | 177 |
 | Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 11264-11776 (code never loaded by a reference run) | 1 | 33 | 2 |
 | Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 209408-209920 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 216576-217088 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 224768-226304 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 231936-232960 (code never loaded by a reference run) | 1 | 0 | 0 |
+| Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 216576-217088 (code never loaded by a reference run) | 1 | 102 | 9 |
+| Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 224768-226304 (code never loaded by a reference run) | 1 | 44 | 0 |
+| Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 231936-232960 (code never loaded by a reference run) | 1 | 38 | 0 |
 | Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 233472-233984 (code never loaded by a reference run) | 1 | 128 | 3 |
-| Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 237056-239104 (code never loaded by a reference run) | 1 | 244 | 1 |
-| Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 241664-242176 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 244224-245760 (code never loaded by a reference run) | 1 | 218 | 1 |
-| Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 249856-250368 (code never loaded by a reference run) | 1 | 0 | 0 |
+| Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 237056-239104 (code never loaded by a reference run) | 1 | 308 | 1 |
+| Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 241664-242176 (code never loaded by a reference run) | 1 | 34 | 5 |
+| Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 244224-245760 (code never loaded by a reference run) | 1 | 337 | 5 |
+| Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 249856-250368 (code never loaded by a reference run) | 1 | 20 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
@@ -84,7 +84,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - rick dangerous ii (1990)(micro style)[cr pdx]/Rick Dangerous II (1990)(Micro Style)[cr PDX].adf: blocks 497-883 (bytes 254464-452608) outside the filesystem hold data, not code (opcode density 0.003, entropy 6.77)
 - RAMSCAN: 3 confirmed routine segment(s) from the run-end RAM image, 54 bytes, added as run-time units
 - 1 executed PCs start inside another executed instruction (overlapping-instruction idiom): decoded and counted as instruction starts
-- 6 never-loaded region(s), 4608 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 2 never-loaded region(s), 2048 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 - 3 packed track region(s), 202240 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -318,6 +318,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `mask_bytes_add_constant`: Masks the byte at offset minus one from a2 with 22, the byte at offset minus two from a2 with 33, and the byte at offset minus three from a2 with 33.
 - `disable_dma_interrupts_and_clear_buffer`: Writes all bits to DMACON and INTENA to disable DMA and interrupts, then zeroes a large block of memory starting at the buffer address before returning.
 - `start_copper_list`: Points the copper at a new copper list by writing its address to COP1LC and strobing COPJMP1 so it starts at once, then returns.
+- `frag_move_rts_4`: Short code fragment that copies an address to a fixed memory address, then copies 2 to a fixed memory address, then returns.
 - `frag_movem_addi_bsr_jsr_move_rte`: Short code fragment that saves registers on the stack, then adds 1 to a fixed memory address, then calls another routine (2 times in a row), then restores saved registers from the stack, then copies 32 to a fixed memory address, then returns from the exception.
 - `enable_dma_and_interrupts_set_supervisor`: Writes the DMA and interrupt enable masks to the custom chip registers, sets the supervisor bit in the status register and clears all interrupt requests before returning.
 - `enable_bitplane_dma_clear_blitter_control`: Enables bitplane DMA via DMACON, sets both blitter first and last word masks to all ones and clears the blitter control registers before returning.
@@ -373,6 +374,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `install_trap_handler`: Writes the address of the current routine into a specific memory location and executes a trap to trigger a custom interrupt handler, then enters an infinite loop.
 - `copy_self_to_ram`: Disables interrupts and DMA, sets the stack pointer to a high memory location, and copies a block of data from a local source to a destination in high memory before jumping to that destination.
 
+### Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 216576-217088 (code never loaded by a reference run)
+
+- `frag_move_addq_bclr_bset_rts_2`: Short code fragment that copies d1 to a fixed memory address, then copies the memory at an offset from a6 to d0, then adds 3 to d0, then clears bit d0 of d1, then copies d1 to a fixed memory address, then sets bit d0 of d1, then copies d1 to a fixed memory address, then returns.
+- `frag_moveq_move_bclr_bsr_rts_2`: Short code fragment that loads 255 into d1, then copies d1 to a fixed memory address, then clears bit 7 of d1, then calls another routine, then copies 200 to d0, then calls another routine, then returns.
+- `adjust_joystick_counter_with_loop`: Saves d2 into d3, calls another routine, then reads a signed word from a local table indexed by twice the value at offset -36 of the structure in a6.
+- `poll_fire_button_or_clear_table`: Tests bit 4 of CIAA_PRA (joystick port A at a fixed address); if set, it loops 85 times calling another routine with d0 equal to 3 and d1 equal to -1, then sets d0 to 30.
+- `set_joystick_direction_bits`: Calls another routine that returns a value in d1; if d1 is negative it skips ahead.
+- `frag_bsr_move_rts_3`: Short code fragment that calls another routine, then copies d0 to a fixed memory address, then returns.
+- `toggle_joystick_port_bit`: Reads a word from offset -36 of the structure in a6 and uses it as a bit index to clear one bit in CIAB_PRB (port B data register at a fixed address).
+- `frag_bsr_btst_bne_subq_rts_2`: Short code fragment that calls another routine, then tests bit 0 of a fixed memory address, then branches if the last result was not zero, then subtracts 1 from d0, then branches if the last result was not zero, then returns.
+- `frag_move_rts_5`: Short code fragment that copies 8 to a fixed memory address, then copies 204 to a fixed memory address, then copies 2 to a fixed memory address, then returns.
+
 ### Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 233472-233984 (code never loaded by a reference run)
 
 - `copy_tile_rows_from_tileset`: Shifts a word right by 1 in place, updates a global variable through arithmetic involving shifts by 5 and 3 with masking, then calls two sub-routines in sequence: first one to select a tileset plane and copy eight rows of four bytes each into a destination buffer, then another to read a byte index from a buffer, multiply by 16, offset into a table, and copy four longwords per iteration.
@@ -383,9 +396,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `empty_region_returns_immediately`: The routine consists of a single return instruction and does nothing else; it is located in a region of the disk image that is never loaded during normal gameplay.
 
+### Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 241664-242176 (code never loaded by a reference run)
+
+- `frag_lea_rts_4`: Short code fragment that loads the address of the memory at an offset from a0 into a0, then returns.
+- `frag_move_addi_lea_adda_rts_2`: Short code fragment that copies a0 to a fixed memory address, then adds 4 to a fixed memory address, then copies the memory at an offset from a0 to d2, then loads the address of a fixed memory address into a0, then adds d2 to a0, then returns.
+- `frag_movea_rts_2`: Short code fragment that copies a fixed memory address to a0, then returns.
+- `frag_lea_rts_5`: Short code fragment that loads the address of the memory at an offset from a0 into a0, then returns.
+- `compute_table_address_or_checksum`: Multiplies d2 by 88 (decimal) and adds the result to a base address in a2 to form an indexed pointer, then returns.
+
 ### Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 244224-245760 (code never loaded by a reference run)
 
 - `blit_three_memory_blocks_sequentially`: Performs three blitter transfers, each copying 12304 words.
+- `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `frag_move_lea_bsr_movea_rts_2`: Short code fragment that copies a0 to the stack, then loads the address of a fixed memory address into a0, then calls another routine, then copies the top of the stack to a0, then returns.
+- `process_sprite_coordinate_arrays`: Contains three code paths: the first copies 16 words from a source pointed to by a0 into chip memory at a fixed address, doubling each word and storing the pointer in a global variable.
+- `compare_counters_and_clear_flag`: Reads a global word counter into d0 and another global word into d1, decrements d1 by 1, then compares it against the first counter.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

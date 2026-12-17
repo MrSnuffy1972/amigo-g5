@@ -6,7 +6,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901520 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (3604880 top-level bytes in 38 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 16 of 16 units identical (bytes and relocations), 3 raw-word lines |
 | Functions named and described | pass, 2979 of 2979 named (139 author symbols), 2979 of 2979 described (256 by rule, 2593 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 390 of 390 (100.00%) |
@@ -19,9 +19,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | asset | 253168 |
 | code | 163246 |
-| data | 374716 |
-| padding | 6454 |
-| unused | 103936 |
+| data | 2913640 |
+| padding | 8586 |
+| unused | 266240 |
 
 ## Code units
 
@@ -47,6 +47,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - king's quest i - quest for the crown (1990)(sierra)(disk 1 of 4)[cr skr][a]/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][a].adf:RESOURCE.001: high-entropy data file (7.69 bits/byte), classified as packed data
+- king's quest i - quest for the crown (1990)(sierra)(disk 2 of 4)/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 2 of 4).adf:RESOURCE.002: high-entropy data file (7.69 bits/byte), classified as packed data
+- king's quest i - quest for the crown (1990)(sierra)(disk 3 of 4)[cr skr]/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 3 of 4)[cr SKR].adf:RESOURCE.003: high-entropy data file (7.69 bits/byte), classified as packed data
+- king's quest i - quest for the crown (1990)(sierra)(disk 4 of 4)[cr skr]/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 4 of 4)[cr SKR].adf:RESOURCE.004: high-entropy data file (7.69 bits/byte), classified as packed data
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500-unpk00): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 20 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -54,6 +57,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - king's quest i - quest for the crown (1990)(sierra)(disk 1 of 4)[cr skr][a]/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][a].adf:s/SkidRow: crunched executable decrunched by XFDMaster (PowerPacker 3.0 (xfd), 2916 -> 11652 bytes), 5 of 5 windows confirmed in reference RAM: recovered as a hunk executable
 - self-modifying code at an address (17 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 4 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 4 displacement
+- king's quest i - quest for the crown (1990)(sierra)(disk 2 of 4)/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 2 of 4).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- king's quest i - quest for the crown (1990)(sierra)(disk 3 of 4)[cr skr]/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 3 of 4)[cr SKR].adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- king's quest i - quest for the crown (1990)(sierra)(disk 4 of 4)[cr skr]/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 4 of 4)[cr SKR].adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
 
 ## Cracktros (kept, not protection)
 

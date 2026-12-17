@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901264 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 150 of 150 named (0 author symbols), 150 of 150 described (46 by rule, 96 by the local model) |
+| Functions named and described | pass, 152 of 152 named (0 author symbols), 152 of 152 described (48 by rule, 96 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 640 of 640 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3188 of 3188 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3199 of 3199 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 232 |
-| code | 10280 |
-| data | 111899 |
+| code | 10306 |
+| data | 111873 |
 | padding | 3173 |
 | unused | 775680 |
 
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | DISK-VALIDATOR | 1 | 386 | 1 |
 | nitro | 1 | 3 | 1 |
 | cosy | 2 | 24 | 4 |
-| Total Eclipse (1989)(Incentive Software)[b].adf:2 | 1 | 304 | 7 |
+| Total Eclipse (1989)(Incentive Software)[b].adf:2 | 1 | 315 | 9 |
 | Total Eclipse (1989)(Incentive Software)[b].adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 2 |
@@ -225,6 +225,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_display_registers`: Checks a bit in a hardware register, decrements a counter in a global variable, and if not zero, enters a loop that calls a routine three times to process bytes from three different pointers before updating hardware color registers with swapped values from a table.
 - `process_display_buffer`: Allocates memory, performs several library calls to manage data, executes a loop that performs bitwise transformations and swaps on data, and uses a jump table to call a routine via a pointer.
 - `open_library_and_loop`: Opens a library and then executes a routine from that library fifty times using a loop.
+- `frag_rol_mulu_move_asr_rts`: Short code fragment that rotates d3 left by d2, then multiplies d1 by the memory at a4 (advancing a4) (unsigned), then copies d5 to d7, then copies 48367 to the top of the stack, then shifts d6 right by d2, then copies the memory at an offset from a0 to d1, then returns.
+- `frag_moveq_move_and_rts`: Short code fragment that loads 116 into d4, then copies the memory just below a6 (moving a6 down) to the memory at a0 (advancing a0), then masks the top of the stack with d4, then returns.
 - `copy_nested_data`: This routine performs nested loops to transfer data between two memory areas using word-based assignments and bit manipulation.
 - `double_word_table_entries`: Doubles each of sixteen words from one global table into a second table, then copies four further words into separate globals.
 - `copy_global_block_to_buffer`: Copies a block of 8000 longwords, 32000 bytes, from a global area into the buffer held in a global pointer.

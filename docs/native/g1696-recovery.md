@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (908752 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 54 of 54 named (0 author symbols), 54 of 54 described (3 by rule, 1 by the local model) |
+| Bytes classified (908854 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 2 raw-word lines |
+| Functions named and described | pass, 55 of 55 named (0 author symbols), 55 of 55 described (3 by rule, 2 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 914 of 914 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1569 of 1569 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1587 of 1587 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 10037 |
-| code | 7228 |
+| code | 7330 |
 | data | 803935 |
 | unused | 87552 |
 
@@ -32,6 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 929 | 31 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 421 | 17 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
 
 ## Cases handled
 
@@ -74,6 +75,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - blues brothers, the (1991)(titus)[cr company][t +3 slipstream]/Blues Brothers, The (1991)(Titus)[cr Company][t +3 Slipstream].adf: blocks 1585-1592 (bytes 811520-815616) outside the filesystem hold data, not code (opcode density 0.002, entropy 4.33)
 - blues brothers, the (1991)(titus)[cr company][t +3 slipstream]/Blues Brothers, The (1991)(Titus)[cr Company][t +3 Slipstream].adf: blocks 1628-1666 (bytes 833536-853504) outside the filesystem hold data, not code (opcode density 0.006, entropy 5.33)
 - blues brothers, the (1991)(titus)[cr company][t +3 slipstream]/Blues Brothers, The (1991)(Titus)[cr Company][t +3 Slipstream].adf: blocks 1668-1668 (bytes 854016-854528) outside the filesystem hold data, not code (opcode density 0.027, entropy 1.86)
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 102 bytes, added as run-time units
 
 ## Cracktros (kept, not protection)
 
@@ -154,3 +156,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a4, so the target is only known at run time.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_copper_lists_set_vectors`: Loads two copper lists into chip memory via two library calls, each specifying a load command with a length, destination address, and source address, then jumps to the first loaded list at chip memory address a fixed address.

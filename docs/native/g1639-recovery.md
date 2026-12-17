@@ -8,17 +8,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1803504 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 978 of 978 named (0 author symbols), 978 of 978 described (336 by rule, 543 by the local model) |
+| Functions named and described | pass, 977 of 977 named (0 author symbols), 977 of 977 described (336 by rule, 543 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 6824 of 6824 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 16751 of 16751 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 16749 of 16749 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| code | 55828 |
-| data | 1718325 |
+| code | 56096 |
+| data | 1718057 |
 | padding | 1703 |
 | unused | 27648 |
 
@@ -26,9 +26,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| EndCLI | 2 | 117 | 2 |
+| EndCLI | 2 | 208 | 2 |
 | Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf:boot | 2 | 23 | 1 |
-| Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf:rr | 6 | 16245 | 799 |
+| Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf:rr | 6 | 16243 | 798 |
 | Rocket Ranger (1988)(MirrorSoft)(Disk 1 of 2)[cr Miami Byte][b].adf:bootblock | 1 | 192 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
@@ -246,7 +246,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_state_table_entry`: Updates a pointer in a structure using a value from another structure, then uses a value from that structure to branch to a specific routine in a jump table.
 - `calculate_and_store_values_2`: Performs arithmetic operations on values from tables, stores results in memory locations, and updates structure fields with calculated values.
 - `complex_parameter_setup_and_call`: Sets up multiple parameters on the stack, calls several functions with different argument counts, stores results in memory locations, performs arithmetic operations, and branches to a fixed address.
-- `function_epilogue`: Function exit sequence shared or jumped to by a routine: puts the result in d0, removes the stack frame with unlk, then returns to the caller.
+- `tiny_unlk_rts`: Small routine of 2 instructions that removes the stack frame held in a5, then returns.
 - `branch_on_index_and_jump`: Compares d0 to a constant, and if d0 is not less than 4, shifts d0 left and uses it to index a table of jump targets to perform a jump.
 - `increment_and_call_handler`: Increments a short at offset minus 20338 of a4, pushes several values from the stack, calls a routine using a pointer from offset 8 of a5, and restores the stack pointer before branching to another routine.
 - `run_medium_logic_sequence`: Calls a routine, and if the result is non-zero, calls another routine using a pointer from a table, and if that result is non-zero, calls a third routine using a pointer from a table, then calls a fourth routine using a pointer from a table, and finally returns a value.
@@ -726,7 +726,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compare_byte_and_return_pointer`: Loads a pointer and a byte, compares the byte to a value, and if they match, returns a pointer decremented by one.
 - `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
 - `initialize_and_call_library`: Calls a routine that loads the constant 32766 into a4, clears a range of memory, checks a bit in a global variable, and calls library functions or other routines based on certain conditions.
-- `load_dos_library`: Loads the DOS library using a string reference and stores the result in a global variable, then branches based on the result being zero or non-zero.
 - `load_constant_address`: Loads the constant address 32766 into a4 and returns.
 - `parse_string_tokens`: Parses a string or a sequence of quoted strings, skipping whitespace and copying non-whitespace or quoted content into a destination buffer, then calls a routine to calculate a buffer size and a second routine to populate a table with pointers to these strings or a shared value.
 - `tiny_move`: Small routine of 1 instruction that copies d0 to d0.

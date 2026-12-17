@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (908624 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 20 raw-word lines |
 | Functions named and described | pass, 73 of 73 named (0 author symbols), 73 of 73 described (17 by rule, 38 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 686 of 686 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 690 of 690 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 29696 bytes, 3 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1889 of 1889 instructions identical in start and length, 0 mismatches |
 
@@ -43,7 +43,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address (play-lgpwide): 242 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpwide): 54 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpwide): 99 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 103 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpwide): 19 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - International Soccer (1993)(Zeppelin Platinum)/International Soccer (1993)(Zeppelin Platinum).adf: bytes 543744-555008 look like code no run loaded: recovered position-independently (load address unknown)
 - International Soccer (1993)(Zeppelin Platinum)/International Soccer (1993)(Zeppelin Platinum).adf: bytes 558592-576512 look like code no run loaded: recovered position-independently (load address unknown)

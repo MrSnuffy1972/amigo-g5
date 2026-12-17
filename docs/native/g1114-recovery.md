@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1827184 top-level bytes in 55 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 29 of 29 units identical (bytes and relocations), 10 raw-word lines |
-| Functions named and described | pass, 1004 of 1004 named (0 author symbols), 1004 of 1004 described (326 by rule, 472 by the local model) |
+| Functions named and described | pass, 1015 of 1015 named (0 author symbols), 1015 of 1015 described (329 by rule, 481 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4259 of 4259 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 400361 bytes, 3 functions |
+| Recovered without load address (counted in proof 1, flagged) | 400361 bytes, 2 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 21831 of 21831 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -18,9 +18,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 626671 |
-| code | 72216 |
-| data | 767739 |
-| padding | 12910 |
+| code | 73826 |
+| data | 766128 |
+| padding | 12911 |
 | unused | 347648 |
 
 ## Code units
@@ -30,14 +30,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | More | 19 | 2321 | 79 |
 | Type | 2 | 434 | 15 |
 | Assign | 2 | 435 | 7 |
-| EndCLI | 2 | 182 | 3 |
-| Dir | 2 | 653 | 33 |
+| EndCLI | 2 | 208 | 3 |
+| Dir | 2 | 764 | 35 |
 | Echo | 2 | 241 | 10 |
 | Lab | 1 | 2 | 1 |
 | Execute | 2 | 117 | 2 |
 | Copy | 2 | 1436 | 72 |
 | Makedir | 2 | 211 | 4 |
-| CD | 2 | 282 | 5 |
+| CD | 2 | 494 | 12 |
 | EndIf | 1 | 2 | 1 |
 | If | 2 | 480 | 17 |
 | IconX | 12 | 806 | 37 |
@@ -49,12 +49,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 120 | 120 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 492 | 11 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3498 | 111 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3621 | 114 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1071 | 15 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
 | TV Sports Basketball (1990)(Cinemaware)[cr PNA](Disk 1 of 2).adf:pgame.BOLT (raw code file, load address unknown) | 1 | 0 | 0 |
-| TV Sports Basketball (1990)(Cinemaware)[cr PNA](Disk 2 of 2).adf:Fluff.BOLT (raw code file, load address unknown) | 1 | 47 | 3 |
+| TV Sports Basketball (1990)(Cinemaware)[cr PNA](Disk 2 of 2).adf:Fluff.BOLT (raw code file, load address unknown) | 1 | 95 | 2 |
 | TV Sports Basketball (1990)(Cinemaware)[cr PNA](Disk 2 of 2).adf:pgame.BOLT (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
@@ -217,7 +217,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_event_type_codes`: Reads a long value at offset 552 of the structure in a1 and compares it against six constant codes (35, 37, 39, 40, 63, 124), branching to different handlers based on which code matches.
 - `frag_moveq_add_bra_2`: Short code fragment that loads 1 into d1, then adds the memory at an offset from a1 to d1, then jumps to another point in the code.
 - `frag_bra_11`: Short code fragment that jumps to another point in the code.
-- `indirect_jump_stub_10`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
+- `initialize_structure_with_random_values`: Clears offset 12 of the structure in a1, computes a value from d2 shifted left by 2 minus 1 and stores it at offset 16.
+- `frag_addq_move_cmp_bge_moveq_jmp`: Short code fragment that adds 1 to the memory at an offset from a1, then copies the memory at an offset from a1 to d1, then compares d1 with the memory at an offset from a1, then branches if the comparison was greater or equal, then loads 255 into d1, then jumps to the address in a6.
+- `initialize_and_fill_data_structure`: Writes bytes from offsets 11 and 15 of the structure in a1 into the buffer at a0 using an index from offset 12 of a1.
 - `invoke_library_functions_with_constants`: Sets d1 to 1 and d0 to 16, loads a pointer from offset 116 of a2 into a4, and calls through a5.
 - `push_value_onto_stack_frame`: Reads the index from offset 4 of a1, shifts it left by 2 to form a byte offset, stores the long at global offset 632 into the buffer in a0 at that offset, then stores the first long from a1 into the buffer four bytes higher.
 - `frag_bne_moveq_jmp`: Short code fragment that branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
@@ -347,6 +349,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_and_update_entity_data`: Calculates and stores several word-aligned offsets into a structure pointed to by a1, then performs a series of calls to a routine in a5 using various offsets and parameters from a1 and a2 to update state and check table values.
 - `process_indexed_data_2`: Performs several calls to a routine in a5 using offsets from a2 and a4, and uses an index from a1 to access and store a value from a table into offset 608 of a2.
 - `update_state_and_jump`: Performs multiple calls to a routine in a5 using offsets from a2 and a4, updates offset 600 of a2 with the value from offset 608 of a2, and then jumps to the address in a6.
+- `clear_buffer_and_finalize_structure`: Tests d4 and branches if nonzero, otherwise writes zero into the buffer in a0 at an index from d2 shifted left by 2.
+- `setup_structure_from_parent_chain`: Copies the value at address a1 into offset 12, then if that value is zero loads three linked values by shifting and indexing into global data at a0 through offsets 16 and 20 of the structure.
+- `initialize_structure_from_tables`: Calls a helper three times via function pointer in a5 to load values into offsets 16, 20, and 28 of the structure pointed by a1 from tables at offsets 140, 40, and 0 of a2.
+- `frag_move_moveq_movea_jsr_tst_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then loads 48 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `validate_and_compare_buffer_values`: Calls a helper via function pointer in a5 with type 48 using an a4 offset of -84, then if the result is nonzero adds 2 to a global at offset 612 of a2 and stores it at offset 24 of the structure.
+- `fill_structure_with_byte_values`: Reads a byte from the buffer in a0 at an index computed from offsets 4 and 32 of the structure in a1, compares it to 58, and if not equal increments offset 32 and writes byte 47 into the buffer.
+- `frag_move_lsl_moveq_add_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then loads 0 into d2, then copies an indexed entry from a0 to d2, then adds the memory at an offset from a1 to d2, then copies the memory at an offset from a1 to d3, then shifts d3 left by 2, then copies d2 to an indexed entry from a0, then loads 255 into d1, then jumps to the address in a6.
 
 ### EndIf
 
@@ -1048,6 +1057,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `scale_table_entries`: If the second parameter word is zero it stores zero, otherwise it loops over the range and for each of eight slots writes either zero or the source value scaled by six plus 31 into a destination table, then returns the loop counter.
 - `resolve_state_index_by_table`: Looks up a value in a table indexed by a counter in the structure in a4 and, if it matches the argument and is less than 8, returns it unchanged.
 - `store_indexed_word`: Reads a word from a table indexed by a value at offset -17940 of the structure in a4 and stores it into the word at offset -2 of the structure in a5, then returns.
+- `frag_cmpi_bne_jsr_moveq_bra`: Short code fragment that compares the memory at an offset from a4 with 17, then branches if the last result was not zero, then calls frag_link_move_ext_bra, then loads 8 into d0, then jumps to another point in the code.
+- `handle_opponent_selection_input`: Tests a global word and branches if zero, then reads a byte from a table indexed by a decremented global word into another global.
+- `display_team_selection_screen`: Pushes string pointers and coordinates onto the stack and calls a text-drawing routine via a4 to display two messages.
+- `frag_moveq_bra_3`: Short code fragment that loads 8 into d0, then jumps to another point in the code.
+- `process_state_from_table_index`: Reads a word from a global variable at offset -17996 of a4, decrements it by 1, uses it as an index into a byte table at offset -31368 to load a value into a global word.
 - `initialize_and_loop_clear`: Writes three words to specific offsets from a4, enters a loop that clears a word at offset 336 from an address calculated using a5 and a4, and repeats this eight times.
 - `clamp_and_decrement_value_2`: Calculates a value by subtracting 32 from a 16-bit word at offset -20104 of a4 and dividing by 8, then uses this to index into a table at a4; if a specific byte at that index is zero and the calculated value is non-negative, it decrements the value at offset -20104 of a4 and loops.
 - `frag_cmpi_bge_move_bra`: Short code fragment that compares the memory at an offset from a4 with 38, then branches if the comparison was greater or equal, then copies 42 to the memory at an offset from a4, then copies the memory at an offset from a4 to the memory at an offset from a4, then jumps to another point in the code.
@@ -1056,8 +1070,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `search_table_for_pattern`: Walks a table of 60-byte records, inspecting the first byte and scanning inner bytes until it finds a matching slot, then returns a combined value of the found index and a pointer offset.
 - `empty_c_function_7`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `modify_byte_from_table`: Subtracts 1 from a word at offset -17996 of a4, uses that value to index into a table at offset -31368 of a4, and writes the resulting byte to offset -20074 of a4.
-- `frag_cmpi_ble_addi_move_bra`: Short code fragment that compares the memory at an offset from a4 with 160, then branches if the comparison was less or equal, then adds 14 to the memory at an offset from a4, then copies 163 to the memory at an offset from a5, then jumps to another point in the code.
-- `perform_multiple_calls_with_calculated`: Sets a word at offset -2 of a5, calls three different routines at negative offsets from a4 using various calculated values and stack parameters, and branches to an earlier instruction.
 - `discard_stack_longwords_2`: Pops ten 32-bit values from the address register a0 into d0, discarding each one, then performs a no-op move of d0 to itself and falls through without returning.
 - `execute_until_zero`: Calls the function pointer at offset -32532 while two global shorts are non-zero, then calls the function pointer at offset -32712 and the one at offset -32214 with 100, then returns.
 - `process_scaled_table_entries`: Performs several initial setup calls, then enters a loop that reads a byte from a table at offset -31368 of a4, performs multiple calculations involving multiplication by 34 and addition of various constants to determine indices, and calls a routine multiple times with these calculated values.
@@ -1165,6 +1177,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### TV Sports Basketball (1990)(Cinemaware)[cr PNA](Disk 2 of 2).adf:Fluff.BOLT (raw code file, load address unknown)
 
-- `copy_four_entries_from_table`: Loops up to 4 times (counter in d7).
 - `clear_indexed_entry_field`: Computes an address by adding the sign-extended word in d0 multiplied by 22 to a base offset of 62 from a6, then clears the byte at that address minus 32757.
 - `clear_memory_and_reset_hardware`: Loops d0 times writing a zero word through a0 and incrementing a0 each iteration.

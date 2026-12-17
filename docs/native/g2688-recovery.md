@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1822732 top-level bytes in 42 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 20 of 20 units identical (bytes and relocations), 449 raw-word lines |
-| Functions named and described | pass, 187 of 187 named (0 author symbols), 187 of 187 described (81 by rule, 93 by the local model) |
+| Functions named and described | pass, 192 of 192 named (0 author symbols), 192 of 192 described (83 by rule, 96 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1027 of 1027 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 5120 bytes, 22 functions |
+| Recovered without load address (counted in proof 1, flagged) | 5120 bytes, 24 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 3969 of 3970 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 27056 |
-| code | 34172 |
-| data | 1622041 |
+| code | 35566 |
+| data | 1620647 |
 | padding | 199 |
 | unused | 139264 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 1 of 2).adf:bootblock | 1 | 20 | 2 |
 | Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 2 of 2).adf:bootblock | 1 | 10 | 1 |
 | logged disk load from Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 1 of 2).adf boot-block load | 1 | 92 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3511 | 158 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3557 | 161 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
@@ -42,11 +42,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 | Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 1 of 2).adf bytes 721408-721920 (code never loaded by a reference run) | 1 | 35 | 2 |
-| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 1 of 2).adf bytes 724480-726016 (code never loaded by a reference run) | 1 | 80 | 2 |
-| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 1 of 2).adf bytes 736768-737280 (code never loaded by a reference run) | 1 | 51 | 7 |
+| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 1 of 2).adf bytes 724480-726016 (code never loaded by a reference run) | 1 | 198 | 3 |
+| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 1 of 2).adf bytes 736768-737280 (code never loaded by a reference run) | 1 | 62 | 7 |
 | Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 2 of 2).adf bytes 721408-721920 (code never loaded by a reference run) | 1 | 35 | 2 |
-| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 2 of 2).adf bytes 724480-726016 (code never loaded by a reference run) | 1 | 80 | 2 |
-| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 2 of 2).adf bytes 736768-737280 (code never loaded by a reference run) | 1 | 51 | 7 |
+| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 2 of 2).adf bytes 724480-726016 (code never loaded by a reference run) | 1 | 198 | 3 |
+| Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 2 of 2).adf bytes 736768-737280 (code never loaded by a reference run) | 1 | 62 | 7 |
 
 ## Cases handled
 
@@ -204,6 +204,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_coordinates`: Processes a loop that updates memory locations with calculated values based on input registers and a table lookup, then returns the original register values.
 - `frag_movem_lea_move_mulu_movea_bsr_rts`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a0, then copies the memory at a0 (advancing a0) to d1, then copies the memory at a0 (advancing a0) to d0, then multiplies d0 by the memory at a0 (advancing a0) (unsigned), then copies the memory at a0 to a0, then calls another routine, then restores saved registers from the stack, then returns.
 - `execute_bitfield_operations`: Processes a sequence of bitfield operations by loading values from memory, performing multiplication, and calling a handler routine for each iteration.
+- `loop_blitter_register_writes`: Saves registers d4-d7, a0-a1, and a5 on the stack, then loads a count from a local table into d7 and a value from offset 2 of that table into d4.
+- `swap_registers_and_call_blitter`: Saves d5 on the stack, then performs four rounds of pairwise register swaps among d0, d1, d2, and d3 using d5 as a temporary, calling a helper routine after each swap.
+- `frag_movem_bsr_cmp_beq_subq_addq_bra`: Short code fragment that saves registers on the stack, then calls another routine, then compares d5 with d4, then branches if the last result was zero, then subtracts 1 from d4, then subtracts 1 from d0, then subtracts 1 from d1, then adds 1 to d2, then adds 1 to d3, then jumps to another point in the code.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `frag_movem_move_swap_adda_addq_dbra_rts`: Short code fragment that saves registers on the stack, then copies a0 to d2, then copies d2 to the memory at an offset from a1, then swaps the halves of d2, then copies d2 to the memory at an offset from a1, then adds d0 to a0, then adds 8 to a1, then loops back while counting down d1, then restores saved registers from the stack, then returns.
 - `fall_through_entry_2`: Entry point part-way through straight-line code: runs one instruction (btst.l) and then falls through into the code that follows, with no return of its own.
 - `frag_ori`: Short code fragment that merges 0 into d5, then merges 0 into d6 (4 times in a row), then merges 0 into d0.
@@ -229,7 +233,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `configure_render_settings`: Configures render settings by calculating values based on input coordinates and storing them at specific memory locations within a structure pointed to by a5.
 - `frag_btst_bne_rts_3`: Short code fragment that tests bit 6 of the memory at an offset from a5, then branches if the last result was not zero, then returns.
 - `frag_cmp_bne_rts`: Short code fragment that compares d2 with d0, then branches if the last result was not zero, then compares d3 with d1, then branches if the last result was not zero, then returns.
-- `calculate_coordinates`: Computes coordinate values from input registers and stores packed 16-bit words in memory locations, performing bit shifting and masking operations during the process.
 - `frag_bsr_rts`: Short code fragment that calls another routine (4 times in a row), then returns.
 - `initialize_table_entries`: Initializes a table of entries by setting specific word values at predetermined memory offsets, repeating this operation a fixed number of times.
 - `frag_lea_move_bsr`: Short code fragment that loads the address of a location in the code into a0, then loads the address of a location in the code into a1, then loads the address of a location in the code into a2, then copies a location in the code to d2, then calls another routine, then copies a location in the code to d2.
@@ -314,6 +317,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 1 of 2).adf bytes 724480-726016 (code never loaded by a reference run)
 
+- `copy_words_and_decode_blitter`: Copies count 16-bit words from the buffer in a0 into a global table at a fixed address using a dbra loop, then tests a global flag and returns if nonzero.
 - `fall_through_entry_3`: Entry point part-way through straight-line code: runs one instruction (subq.w) and then falls through into the code that follows, with no return of its own.
 - `frag_moveq_lsr_bne_move_roxr_addx_dbra_2`: Short code fragment that loads 0 into d0, then shifts d7 right by 1, then branches if the last result was not zero, then copies the memory just below a5 (moving a5 down) to d7, then rotates d7 right through the extend flag by 1, then adds d0 and the extend flag to d0, then loops back while counting down d1, then returns.
 
@@ -334,6 +338,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### Amoeba Strip 69 (1991)(Muffbusters)[cr M12][t +2 Legend](Disk 2 of 2).adf bytes 724480-726016 (code never loaded by a reference run)
 
+- `copy_words_and_decode_blitter_2`: Copies count 16-bit words from the buffer in a0 into a global table at a fixed address using a dbra loop, then tests a global flag and returns if nonzero.
 - `fall_through_entry_4`: Entry point part-way through straight-line code: runs one instruction (subq.w) and then falls through into the code that follows, with no return of its own.
 - `shift_and_accumulate`: Loads zero into a register, shifts another register right by one bit, branches if the result is non-zero, copies memory below a pointer to the second register, rotates that register right through the carry flag, adds the carry to the first register, and loops while decrementing a counter.
 

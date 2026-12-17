@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (860608 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 10 raw-word lines |
-| Functions named and described | pass, 47 of 47 named (0 author symbols), 47 of 47 described (11 by rule, 26 by the local model) |
+| Functions named and described | pass, 54 of 54 named (0 author symbols), 54 of 54 described (16 by rule, 26 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 102 of 102 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1013 of 1013 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1043 of 1043 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1685 |
-| code | 5006 |
-| data | 847771 |
+| code | 5210 |
+| data | 847567 |
 | padding | 2 |
 | unused | 6144 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Distant Armies - A Playing History of Chess (1988)(Eagle Tree Software)[cr Band][a].adf:bootblock | 1 | 40 | 2 |
 | logged disk load from Distant Armies - A Playing History of Chess (1988)(Eagle Tree Software)[cr Band][a].adf boot-block load | 1 | 129 | 6 |
 | logged disk load from Distant Armies - A Playing History of Chess (1988)(Eagle Tree Software)[cr Band][a].adf boot-block load | 1 | 469 | 16 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 375 | 23 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 405 | 30 |
 
 ## Cases handled
 
@@ -100,6 +100,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_tst_bne_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then returns.
+- `frag_tst_bne_move_rts_2`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then does the same 2 steps again (2 more times), then copies 0 to the condition codes, then returns.
+- `frag_tst_bmi_move_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was negative, then copies 0 to the condition codes, then returns.
+- `frag_move_rts_2`: Short code fragment that copies 1 to the condition codes, then returns.
+- `frag_move_bsr_bcc_bcs_rts`: Short code fragment that copies 236 to a fixed memory address, then calls another routine, then branches if the carry flag is clear, then calls another routine, then branches if the carry flag is set, then returns.
+- `frag_tst_bne_dbra_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then loops back while counting down d0, then returns.
+- `frag_mulu_lsl_add_rts`: Short code fragment that multiplies d1 by 5 (unsigned), then shifts d1 left by 3, then adds d0 to d1, then returns.
+- `frag_ori_rte`: Short code fragment that merges 8192 into the top of the stack, then returns from the exception.
 - `frag_btst_bne_rte`: Short code fragment that tests bit 4 of a fixed memory address, then branches if the last result was not zero, then tests bit 5 of a fixed memory address, then branches if the last result was not zero, then tests bit 6 of a fixed memory address, then branches if the last result was not zero, then returns from the exception.
 - `wait_for_interrupt_flag`: Polls the interrupt request register until one bit is set, then writes the same bit back to acknowledge it.
 - `frag_clr_move_rts`: Short code fragment that clears a fixed memory address (2 times in a row), then copies 4178 to a fixed memory address, then copies 252 to a fixed memory address, then copies 13 to a fixed memory address, then copies 1 to a fixed memory address, then copies 130 to a fixed memory address, then copies 32776 to a fixed memory address, then returns.

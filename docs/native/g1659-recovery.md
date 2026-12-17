@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (912544 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 108 of 108 named (0 author symbols), 108 of 108 described (40 by rule, 50 by the local model) |
+| Bytes classified (913308 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 0 raw-word lines |
+| Functions named and described | pass, 124 of 124 named (0 author symbols), 124 of 124 described (44 by rule, 54 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1293 of 1293 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 4608 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3049 of 3049 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 4608 bytes, 2 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 3211 of 3211 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 562 |
-| code | 20352 |
-| data | 876266 |
+| code | 20954 |
+| data | 876428 |
 | padding | 4 |
 | unused | 15360 |
 
@@ -30,7 +30,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Space Harrier (1989)(Grandstand)[cr Melnok].adf:bootblock | 1 | 41 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2653 | 84 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 355 | 20 |
-| Space Harrier (1989)(Grandstand)[cr Melnok].adf bytes 20480-25088 (code never loaded by a reference run) | 1 | 0 | 0 |
+| Space Harrier (1989)(Grandstand)[cr Melnok].adf bytes 20480-25088 (code never loaded by a reference run) | 1 | 57 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 27 | 5 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 35 | 5 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 31 | 3 |
 
 ## Cases handled
 
@@ -54,6 +58,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - space harrier (1989)(grandstand)[cr melnok]/Space Harrier (1989)(Grandstand)[cr Melnok].adf: blocks 118-119 (bytes 60416-61440) outside the filesystem hold data, not code (opcode density 0.035, entropy 2.69)
 - space harrier (1989)(grandstand)[cr melnok]/Space Harrier (1989)(Grandstand)[cr Melnok].adf: blocks 122-635 (bytes 62464-325632) outside the filesystem hold data, not code (opcode density 0.002, entropy 5.13)
 - space harrier (1989)(grandstand)[cr melnok]/Space Harrier (1989)(Grandstand)[cr Melnok].adf: blocks 637-1759 (bytes 326144-901120) outside the filesystem hold data, not code (opcode density 0.001, entropy 4.94)
+- RAMSCAN: 4 confirmed routine segment(s) from the run-end RAM image, 764 bytes, added as run-time units
 - 1 never-loaded region(s), 4608 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -183,3 +188,34 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_lea_move_rts`: Short code fragment that loads the address of a location in the code into a2, then copies an indexed entry from a2 to d0, then copies an indexed entry from a2 to d1, then copies d0 to the memory at an offset from a0, then copies d1 to the memory at an offset from a0, then copies 1 to the memory at an offset from a0, then returns.
 - `decrement_counter_and_write_dma`: Multiplies a value from a register by ten, then, when a counter byte at offset 37 of the structure addressed by A0 is nonzero, decrements that counter.
 - `clear_and_set_globals_2`: It clears several global variables and writes fixed values into two more of them.
+
+### Space Harrier (1989)(Grandstand)[cr Melnok].adf bytes 20480-25088 (code never loaded by a reference run)
+
+- `add_bcd_digit_pairs`: Adds four BCD byte values from a source area at offsets 784 through 787 of the structure in a6 to corresponding destination bytes at offsets 780 through 783 using abcd, processing least-significant byte first.
+- `blit_column_pairs_with_masks`: Waits for the blitter idle bit, sets BLTCON0 to 4042 and mask/modulo registers, then loops over pairs of columns performing four blits per iteration with source pointers offset by 10648, 21296, and 31944 bytes from a base in a0, advancing the base by 2 each pass until a counter in d6 is exhausted.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `unpack_disk_sector_header`: Multiplies an index in d0 by 6 to address a table entry, reads a 32-bit value from the table, and stores it at offset minus 4 from a4.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `frag_move_and_ori_rts`: Short code fragment that copies a fixed memory address to d4, then masks d4 with 192, then merges 8 into d4, then copies d4 to a fixed memory address, then copies 127 to a fixed memory address, then returns.
+- `frag_move_moveq_addq_bclr_ori_andi_and`: Short code fragment that copies the memory at an offset from a4 to d4, then loads 255 into d1, then adds 3 to d4, then clears bit d4 of d1, then merges 249 into the memory at a5, then masks the memory at a5 with 135, then merges 120 into the memory at a5, then masks the memory at a5 with 127, then masks the memory at a5 with d1, then returns.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_move_and_lsr_btst_beq_rts`: Short code fragment that copies d7 to d6, then masks d7 with 255, then copies d7 to a fixed memory address, then shifts d6 right by 8, then copies d6 to a fixed memory address, then tests bit 0 of a fixed memory address, then branches if the last result was zero, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+- `compute_track_and_sector_index`: Divides a position counter by eleven to get a track value, sets a flag when the track has not changed since last time, and stores the remainder as the current sector and the following index as the next sector.
+- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
+- `configure_floppy_disk_controller`: Writes DSKLEN to 16384, DSKSYNC to 17545, and loads DSKPTH from the pointer at offset 12 of a4, then configures ADKCON in two steps (26112 then 38144), enables DMA via DMACON with value 33296, sets INTREQ to request interrupt 2, writes DSKLEN twice more with 39168, and calls a subroutine.
+- `frag_move_btst_beq_rts`: Short code fragment that copies the memory at an offset from a0 to d1, then tests bit 1 of d1, then branches if the last result was zero, then copies 2 to the memory at an offset from a0, then copies 16384 to the memory at an offset from a0, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `pack_interleaved_bit_pairs`: Computes a destination pointer from a word at offset 28 of a4 subtracted from another value, multiplied by 512, then loops 128 times reading longwords from two source buffers at offsets 48 and 512 of a0, masking each with d5, shifting the first left by one bit, OR-ing them together, and storing the result to consecutive longwords at the computed destination.
+- `copy_sector_bytes_with_count`: Copies bytes from a source buffer to a destination buffer until a remaining count reaches zero or the 512-byte limit is hit, then stores the updated pointer and remaining count.
+- `frag_ori_andi_rts`: Short code fragment that merges 248 into the memory at a5, then masks the memory at a5 with 135, then merges 248 into the memory at a5, then returns.

@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2469362 top-level bytes in 199 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 47 raw-word lines |
-| Functions named and described | pass, 1888 of 1888 named (0 author symbols), 1888 of 1888 described (467 by rule, 1351 by the local model) |
+| Functions named and described | pass, 1887 of 1887 named (0 author symbols), 1887 of 1887 described (467 by rule, 1350 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 28365 of 28375 (99.96%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 76497 of 76703 instructions identical in start and length, 0 mismatches |
@@ -35,7 +35,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 469 | 391 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 808 | 51 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1241 | 96 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 354 | 26 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 354 | 25 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1636 | 97 |
 | PDY-STC.EXE#unpacked | 1 | 66 | 4 |
 
@@ -1948,7 +1948,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `handle_dma_operations`: Manages DMA control register settings and reads video position registers to synchronize display operations with hardware state.
 - `frag_move_cmpi_bne_bsr_rts`: Short code fragment that copies the memory at an offset from a0 to d2, then compares d0 with 10, then branches if the last result was not zero, then calls handle_dma_operations, then copies d1 to the memory at an offset from a0, then copies d2 to the memory at an offset from a0, then returns.
 - `blit_masked_sprite_column_to_bitmap_2`: Validates a sprite index against two bounds, advances the destination row, then loops copying eight masked source bytes per row into the bitmap using d3/d2 masks and d1/d0 strides.
-- `load_game_data`: Loads game data from a specific offset in a global variable into a buffer pointed to by another global variable, using a library function call with a fixed parameter.
 - `check_input_device_active_2`: Reads a global variable to determine if the mouse or joystick ports are active by checking specific bit flags.
 - `frag_move_tst_beq`: Short code fragment that copies a fixed memory address to d1, then tests d0, then branches if the last result was zero, then copies a fixed memory address to d1.
 - `parity_bit_from_d1_low_bits`: Copies d1 to d2, shifts d2 right one bit and XORs into d1, then tests bit 8 and the shifted-out low bit to return 255, 1 or 0 in d0.

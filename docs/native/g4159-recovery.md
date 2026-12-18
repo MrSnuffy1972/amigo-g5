@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (922370 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 16 raw-word lines |
-| Functions named and described | pass, 91 of 91 named (0 author symbols), 91 of 91 described (25 by rule, 63 by the local model) |
+| Functions named and described | pass, 92 of 92 named (0 author symbols), 92 of 92 described (25 by rule, 63 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1523 of 1523 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3054 of 3055 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3061 of 3062 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 7706 |
-| code | 13174 |
-| data | 163547 |
+| code | 13196 |
+| data | 163525 |
 | padding | 1175 |
 | unused | 736768 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | King of the Barbarians (19xx)(Unicorns)[cr Trilogy][t Trilogy].adf:KOTB | 2 | 177 | 6 |
 | King of the Barbarians (19xx)(Unicorns)[cr Trilogy][t Trilogy].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2764 | 70 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2771 | 71 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 92 | 9 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 2 |
@@ -94,6 +94,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decrement_counter`: Decrements a word value in a global variable and branches to a label if the result is negative.
 - `update_character_state`: Updates character state based on global flags and conditions, managing counters and transitions between different states while handling movement and action logic.
 - `frag_move_and_asl_add_movea_rts`: Short code fragment that copies d0 to the stack, then masks d0 with 15, then shifts d0 left by 2, then adds an address to d0, then copies d0 to a2, then adds the memory at a2 (advancing a2) to d2, then adds the memory at a2 to d3, then copies the top of the stack to d0, then returns.
+- `frag_and_asl_add_movea_rts`: Short code fragment that masks d0 with 15, then shifts d0 left by 2, then adds an address to d0, then copies d0 to a2, then adds the memory at a2 (advancing a2) to d2, then adds the memory at a2 to d3, then returns.
 - `copy_tile_data_4`: Clears memory in a designated area, calculates address offsets based on input parameters, and copies tile data between multiple locations using specific addressing modes and loop counters.
 - `update_string_characters`: Updates characters in a string by incrementing values and handling overflow conditions, with a loop that decrements a counter until it reaches zero.
 - `frag_movea_jsr_cmpa_bne_rts`: Short code fragment that copies an address to a0, then copies 49617 to a3, then calls another routine, then compares a0 with an address, then branches if the last result was not zero, then returns.

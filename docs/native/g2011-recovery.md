@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (909972 top-level bytes in 42 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (910032 top-level bytes in 42 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 414 of 414 named (0 author symbols), 414 of 414 described (111 by rule, 108 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1342 of 1342 (100.00%) |
+| Functions named and described | pass, 426 of 426 named (0 author symbols), 426 of 426 described (114 by rule, 111 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1344 of 1344 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 15200 of 15200 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 15320 of 15320 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 625444 |
-| code | 51642 |
-| data | 219613 |
+| code | 52006 |
+| data | 219309 |
 | padding | 10713 |
 | unused | 2560 |
 
@@ -31,13 +31,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Disk-Validator | 1 | 386 | 1 |
 | Populous (1989)(Electronic Arts)[cr Unicorn].adf:Populous | 3 | 3642 | 135 |
 | UNICORN | 2 | 24 | 4 |
-| Populous (1989)(Electronic Arts)[cr Unicorn].adf:populous.prg | 7 | 8131 | 75 |
+| Populous (1989)(Electronic Arts)[cr Unicorn].adf:populous.prg | 7 | 8247 | 86 |
 | icon.library | 10 | 1421 | 110 |
 | Populous (1989)(Electronic Arts)[cr Unicorn].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
 | unit:u0#packproof-None#unpacked | 18 | 1365 | 77 |
 
 ## Cases handled
@@ -46,10 +46,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- 3 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 0 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - populous (1989)(electronic arts)[cr unicorn]/Populous (1989)(Electronic Arts)[cr Unicorn].adf:more: PowerPacker 2.3 (xfd) stream found by ancient scan (5096 -> 8640 bytes) but only 0 of 5 sampled windows are in reference RAM: not used
 - u0#packproof-None: code lead from fmtread (8640 bytes, hunk exe), 0 of 5 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
+- self-modifying code at an address (15 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 jump target
 - populous (1989)(electronic arts)[cr unicorn]/Populous (1989)(Electronic Arts)[cr Unicorn].adf:more: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 
@@ -273,11 +274,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `validate_and_set_coordinates`: Validates coordinate ranges and sets tile coordinates in a structure, performing boundary checks and value adjustments.
 - `update_manx_structure`: Updates a data structure based on conditions involving coordinates, counters, and global variables, setting specific flags and values depending on comparisons and branch outcomes.
 - `initialize_manx_structure`: Initializes a complex data structure with various parameters including offsets, values, and arrays of coordinates for DMA operations.
+- `clear_two_globals`: The routine stores zero into two global variables and then returns.
+- `check_serial_byte_readiness`: Loads a longword from offset 10 of the structure in a5 and branches if it is zero, then compares it against 255 and branches if greater.
+- `wait_for_serial_byte`: The routine loops calling a bounds-check routine and waiting for a condition on a global flag, then processes a byte stream using pointers and a counter, updating a global flag and a short field, and returns a combined value when a condition is met.
+- `measure_null_terminated_string_length`: Reads the argument pointer from offset 4 of the stack frame and scans forward byte by byte until it finds a zero terminator, computing the string length as the difference between the end position and the start.
 - `allocate_and_init_manx_runtime`: Allocates a runtime block, writes the MANX signature, sets up stack and heap fields, opens the runtime library and calls the exit handler.
 - `parse_command_line`: The routine reads a command string from a global variable, allocates a temporary buffer and copies the string into it, then tokenises the buffer into words handling quoted strings and whitespace, storing the token pointers in a newly allocated table.
 - `copy_string_with_limit_2`: The routine copies bytes from a source pointer to a destination pointer, stopping at a null terminator or when a counter in the third argument reaches -1.
 - `copy_string_with_padding_2`: Copies a string from one location to another while padding remaining space with null bytes up to a specified length.
+- `multiply_32_bit_values`: The routine takes two 32-bit values from registers and returns a 64-bit product formed from the high and low 16-bit halves of each operand.
 - `release_window_object`: The routine stores a window object reference in a global variable and then opens a window using the WINDOW text and icon.library.
+- `frag_tst_beq_neg_movem_rts`: Short code fragment that tests d4, then branches if the last result was zero, then negates d0, then restores saved registers from the stack, then tests d0, then returns.
+- `adjust_signed_division_result`: The routine calls another routine and conditionally negates the returned value based on the sign of an input, then combines the result with another input to form a 64-bit value.
+- `perform_64bit_division`: The routine divides a 64-bit dividend in two registers by a 32-bit divisor, using a loop that doubles the divisor with carry propagation when the high word of the divisor is non-zero, and a simpler 32-bit division path when the high word is zero.
+- `divide_64_bit_unsigned_integer`: Performs a 16-iteration restoring division of a 64-bit dividend in d0:d1 by a 32-bit divisor, shifting the dividend left one bit at a time and subtracting the divisor when the partial remainder is large enough, setting each quotient bit accordingly.
 - `release_all_window_resources`: Iterates over all entries in a table of six-byte records by calling another routine for each index, then frees the entire table via a memory-free helper.
 - `free_single_table_entry`: Computes a pointer into a table of six-byte entries from an index argument and a base pointer in a global variable, then validates the index against bounds.
 - `call_library_vector_36_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 36 of that base, returning its result to the caller.
@@ -287,6 +297,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_library_vector_60`: Library stub: loads a library base from a global variable and calls the library function at offset minus 60 of that base, returning its result to the caller.
 - `frag_jmp_move_movea`: Short code fragment that jumps to another point in the code, then copies the memory at an offset from a7 to d1, then copies the memory at an offset from a4 to a6, then jumps to another point in the code.
 - `call_library_vector_108_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 108 of that base, returning its result to the caller.
+- `call_library_vector_30_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
 - `call_library_vector_414_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 414 of that base, returning its result to the caller.
 - `call_library_vector_354`: Library stub: loads a library base from a global variable and calls the library function at offset minus 354 of that base, returning its result to the caller.
 - `call_library_vector_198_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
@@ -294,6 +305,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_library_vector_132_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
 - `call_library_vector_210_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
 - `call_library_vector_372_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
+- `call_library_vector_444`: Library stub: loads a library base from a global variable and calls the library function at offset minus 444 of that base, returning its result to the caller.
 - `call_library_vector_552_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
 - `call_library_vector_378_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 378 of that base, returning its result to the caller.
 - `call_library_vector_384_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 384 of that base, returning its result to the caller.
@@ -428,11 +440,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `return_immediately_stub`: Returns immediately without any work.
+- `frag_move_movem_rts`: Short code fragment that copies an address to a fixed memory address, then copies several registers to or from memory, then returns.
+- `frag_move_ori_eori`: Short code fragment that copies d0 to d2, then merges 0 into d0, then exclusive-ors 0 into d0, then merges 0 into d0.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_move_movem_rts`: Short code fragment that copies an address to a fixed memory address, then copies several registers to or from memory, then returns.
+- `return_immediately_stub`: Returns immediately without any work.
 
 ### unit:u0#packproof-None#unpacked
 

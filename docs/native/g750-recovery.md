@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (906592 top-level bytes in 55 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 27 of 27 units identical (bytes and relocations), 41 raw-word lines |
-| Functions named and described | pass, 1613 of 1613 named (0 author symbols), 1613 of 1613 described (713 by rule, 648 by the local model) |
+| Byte-identical reassembly with vasm | pass, 27 of 27 units identical (bytes and relocations), 48 raw-word lines |
+| Functions named and described | pass, 1630 of 1630 named (0 author symbols), 1630 of 1630 described (723 by rule, 655 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 6049 of 6049 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 319264 bytes, 20 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 33246 of 33247 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 33422 of 33423 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 276684 |
-| code | 108408 |
-| data | 181907 |
+| code | 108902 |
+| data | 181413 |
 | padding | 12425 |
 | unused | 327168 |
 
@@ -34,20 +34,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Disk-Validator | 1 | 386 | 1 |
 | Newcon-Handler | 1 | 2022 | 2 |
 | FastFileSystem | 1 | 3573 | 250 |
-| Shell-Seg | 1 | 995 | 15 |
+| Shell-Seg | 1 | 1077 | 22 |
 | Ram-Handler | 2 | 1805 | 129 |
 | Aux-Handler | 1 | 632 | 1 |
 | Speak-Handler | 22 | 905 | 42 |
-|             | 2 | 435 | 7 |
+|             | 2 | 456 | 9 |
 | Space Chase v2.0 (19xx)(P. Hubert)[cr Piranhas].adf:intro | 2 | 119 | 3 |
-| mathtrans.library | 17 | 848 | 106 |
+| mathtrans.library | 17 | 859 | 107 |
 | icon.library | 10 | 1421 | 110 |
 | translator.library | 2 | 490 | 50 |
 | info.library | 25 | 3001 | 181 |
-| mathieeedoubbas.library | 3 | 1476 | 132 |
+| mathieeedoubbas.library | 3 | 1478 | 133 |
 | version.library | 2 | 41 | 7 |
 | diskfont.library | 15 | 1040 | 76 |
-| mathieeedoubtrans.library | 2 | 3879 | 142 |
+| mathieeedoubtrans.library | 2 | 3939 | 148 |
 | Space Chase v2.0 (19xx)(P. Hubert)[cr Piranhas].adf:SpaceChase | 28 | 6530 | 228 |
 | Space Chase v2.0 (19xx)(P. Hubert)[cr Piranhas].adf:bootblock | 1 | 6 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 832 | 30 |
@@ -446,6 +446,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_31`: Short code fragment that jumps to another point in the code.
 - `process_memory_entry`: Loads a memory entry from a table using an offset, processes it with another table entry, and calls a handler routine before branching based on a condition.
 - `frag_move_lsl_tst_bne_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `load_two_bytes_and_compare`: Reads a byte from a table in a0 indexed by d1 shifted left by 2 into d4, reads another byte indexed by d2 shifted left by 2 into d6, stores both at offsets 8 and 12 of the structure in a1, then compares them; if the second is greater than or equal to the first it branches to another routine, otherwise it falls through to a nearby address.
+- `read_table_bytes_compare_nine`: Reads bytes from a table in a0 indexed by scaled offsets derived from fields at offsets 4, 16 and 24 of the structure in a1, stores values into offsets 20, 24 and 28, calls another routine via a5 with value 40 in d0, then compares a fetched byte against 9; if equal it zeroes d1 and jumps out via a6.
+- `frag_tst_beq_move_jmp`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was zero, then copies the memory at an offset from a1 to d1, then jumps to the address in a6.
+- `frag_moveq_add_bra_2`: Short code fragment that loads 1 into d1, then adds the memory at an offset from a1 to d1, then jumps to another point in the code.
+- `check_byte_values_and_compare_fields`: Reads a byte from a table in a0 indexed by the value at offset 16 of the structure in a1 (shifted left by 2), increments it, then reads another byte from the same table at that incremented index plus the value at offset 4 shifted left by 2; if that second byte equals 9 it branches away, otherwise it compares the longwords at offsets 8 and 12 of the structure and jumps through a6 with d1 zeroed if they are equal.
+- `frag_move_cmp_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then compares d1 with the memory at a1, then branches if the last result was not zero, then loads 255 into d1, then jumps to another point in the code.
+- `frag_moveq_jmp_2`: Short code fragment that loads 1 into d1, then jumps to the address in a6.
 
 ### Ram-Handler
 
@@ -637,6 +644,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_enemy_links_2`: Updates enemy data structure links by copying values between array elements and clearing specific fields based on conditional checks, then proceeds to initialize or reset certain enemy state variables.
 - `update_enemy_links`: Updates enemy data structure links by copying values between array elements and clearing specific fields based on conditional checks, then performs additional operations on linked data.
 - `update_enemy_data`: Updates enemy data structures by copying values between array elements and clearing specific fields based on conditional checks, then performs several subroutine calls with different parameters before jumping to an unresolved address.
+- `invoke_two_library_functions`: Calls a function via an indirect pointer with command 20, argument from offset 20 of the structure in a1, and parameters 32(a1) and constant 23; stores the result at offset 8.
+- `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
 
 ### Space Chase v2.0 (19xx)(P. Hubert)[cr Piranhas].adf:intro
 
@@ -752,6 +761,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_lea_movem_adda_move_jsr_rts`: Short code fragment that loads the address of a fixed memory address into a0, then saves registers on the stack, then adds a fixed memory address to a0, then copies d6 to d1, then copies d7 to d0, then calls the routine whose address is in a0, then saves registers on the stack, then restores saved registers from the stack (2 times in a row), then returns.
 - `frag_movem_adda_move_jsr_rts`: Short code fragment that saves registers on the stack, then adds a fixed memory address to a0, then copies d7 to d0, then calls the routine whose address is in a0, then copies d0 to d7, then restores saved registers from the stack, then returns.
 - `convert_long_to_float_exponent`: Converts the long in d6 into a packed float-like value in d6 and d4, handling sign, zero, normalization loop and exponent adjustment, then returns.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 
 ### icon.library
 
@@ -1114,6 +1124,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_movea_jsr_tst_beq_clr_rts`: Short code fragment that copies the memory at an offset from a6 to a0, then calls the routine whose address is in a0, then tests d0, then branches if the last result was zero, then clears d0, then returns.
 - `increment_counter_clear_bit_2`: Library code that increments a 16-bit value at a specific offset from a base pointer and clears a single bit in a byte at another offset from the same pointer.
 - `frag_movea_jsr_subq_btst_bne_clr_rts`: Short code fragment that copies the memory at an offset from a6 to a0, then calls the routine whose address is in a0, then subtracts 1 from the memory at an offset from a6, then tests bit 3 of the memory at an offset from a6, then branches if the last result was not zero, then clears d0, then returns.
+- `tiny_clr_rts_8`: Small routine of 2 instructions that clears d1, then returns.
 - `raise_ieee_exception_code`: Stores two into a 16-bit field of the structure at A0, then, depending on the low byte of the exception code in D7, deliberately divides by zero or raises the overflow trap.
 - `frag_cmpi_bge_rts`: Short code fragment that compares d7 with 7168, then branches if the comparison was greater or equal, then returns.
 - `frag_cmpi_bge_bra`: Short code fragment that compares d7 with 7680, then branches if the comparison was greater or equal, then jumps to another point in the code.
@@ -1383,6 +1394,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_and_compare_3`: Loads a word value from memory at a calculated address, compares it with an immediate value, and branches based on the comparison result.
 - `process_data_values`: Processes data values based on comparisons with fixed constants, storing and moving data between memory locations while handling conditional branches and calling other routines.
 - `frag_cmpi_beq_move_tst_bmi_rts_17`: Short code fragment that compares d7 with 51456, then branches if the last result was zero, then copies the memory at a1 to d0, then tests the memory at a0, then branches if the last result was negative, then copies the top of the stack to d7, then returns.
+- `store_doubles_and_test_sign`: Library code that stores two longwords from d0 and d1 into memory at a1, then tests the word at a0; if non-negative it writes constant 29440 to offset 10 of a0, loads that word into d7, compares it with 35072 branching on equality, checks its sign, and otherwise calls another routine before looping back to re-test the word at a0.
+- `frag_cmpi_beq_move_tst_bmi_rts_19`: Short code fragment that compares d7 with 51456, then branches if the last result was zero, then copies the memory at a1 to d0, then copies the memory at a1 to d1, then tests the memory at a0, then branches if the last result was negative, then copies the top of the stack to d7, then returns.
+- `store_doubles_and_test_sign_variant`: Library code identical in structure to R2: stores two longwords from d0 and d1 into memory at a1, tests the word at a0 for negativity, writes constant 29440 to offset 10 of a0 if non-negative, loads it into d7, compares with 35072 branching on equality, checks sign, and otherwise calls another routine before looping back to re-test the word at a0.
+- `frag_cmpi_beq_move_tst_bmi_rts_20`: Short code fragment that compares d7 with 51456, then branches if the last result was zero, then copies the memory at a1 to d0, then copies the memory at a1 to d1, then tests the memory at a0, then branches if the last result was negative, then copies the top of the stack to d7, then returns.
+- `store_doubles_and_test_sign_third`: Library code that stores two longwords from d0 and d1 into memory at a1, tests the word at a0 for negativity, writes constant 29440 to offset 10 of a0 if non-negative, loads it into d7, compares with 35072 branching on equality, checks sign, and otherwise calls another routine before looping back to re-test the word at a0.
+- `frag_cmpi_beq_move_tst_bmi_rts_21`: Short code fragment that compares d7 with 51456, then branches if the last result was zero, then copies the memory at a1 to d0, then copies the memory at a1 to d1, then tests the memory at a0, then branches if the last result was negative, then copies the top of the stack to d7, then returns.
 - `process_ieee_double`: Moves a longword from a structure into address register a0, loads another value from memory, stores a fixed word value at an offset, compares a word with a constant, and branches based on the comparison result.
 - `load_and_process_2`: Loads longword values from the stack into memory locations and performs conditional operations based on comparisons, including handling negative values through branching.
 - `process_stack_data`: Moves longword values from the stack to memory locations pointed to by a1, performs conditional operations based on word comparisons, and executes branches depending on the results of those comparisons.
@@ -1543,37 +1560,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_and_init`: Copies data from one location to another based on a counter value, then initializes multiple structures with specific values and calls library functions.
 - `copy_and_process_data`: Copies data from a source buffer to a local stack area, then processes color components and stores them in a structured format using bit manipulation and multiplication.
 - `update_counter`: Increments a counter stored at offset -2 in a linked structure, checks if it exceeds 31, and if not, calls a routine from a table before continuing the loop.
-- `update_object_counters`: Updates counters for objects in a data structure, decrementing values at specific offsets and triggering traps when counters reach zero, while managing nested loops through indexed accesses.
-- `initialize_counter_table`: Initializes a counter table by clearing three 16-bit counters for each of 32 entries, then increments a global counter and performs bounds checking.
-- `frag_jmp_16`: Short code fragment that jumps to another point in the code.
-- `frag_jmp_17`: Short code fragment that jumps to another point in the code.
-- `frag_jmp_18`: Short code fragment that jumps to another point in the code.
-- `frag_jmp_19`: Short code fragment that jumps to another point in the code.
-- `frag_jmp_20`: Short code fragment that jumps to another point in the code.
-- `frag_jmp_21`: Short code fragment that jumps to another point in the code.
-- `frag_bra_21`: Short code fragment that jumps to another point in the code.
-- `store_and_call`: Stores a pointer from a global table to a structure field, then calls two library routines using addresses from another global table, and finally stores a word value from a register to the structure field at offset 8.
-- `update_timer_entry`: Updates a timer entry by decrementing its value and managing linked list pointers, then clears a structure and returns.
-- `update_collision_data`: Updates collision-related data by decrementing a value at a specific offset, performing a conditional trap if the result is negative, then copying eight longwords from one memory location to another with a loop.
-- `process_input_event`: Reads a keyboard input event from a global variable, maps its value to a specific byte, and stores that byte at an offset in a structure pointed to by a register.
-- `process_input_event_2`: Reads a keyboard input event from a global variable, maps its value to a specific byte, and stores that byte at an offset in a structure.
-- `update_collision_state`: Updates collision detection state based on position differences and velocity calculations, setting specific flags in a structure depending on comparison results.
-- `copy_and_process_data_2`: Copies data from one memory location to another, processes input events, and updates structure fields based on keyboard input.
-- `update_entity_state`: Updates the state of an entity by checking a condition flag, modifying a status byte, and managing linked list pointers.
-- `update_collision_data_2`: Updates collision-related data by decrementing a value at a specific offset, performing a conditional trap if the result is negative, then calls another routine to process input events and update collision state based on position differences and velocity calculations.
-- `process_collision`: Checks for a collision flag in a structure, performs arithmetic operations on velocity components if the flag is set, and updates a value in another structure based on comparison results.
-- `update_collision_data_3`: Decrements a value at a specific offset and performs a conditional trap if the result is negative, then continues with collision-related updates.
-- `poll_and_update_entity_state`: Loops while a global pointer at offset -6 is nonzero: calls two library functions (offsets -18 and -72), reads the 16-bit value at offset 8 of the pointed-to structure, and if it does not exceed the returned value, pushes the address at offset 74 of that structure and calls another routine to update entity state before repeating.
-- `initialize_and_install_handler_b`: Tests bit 0 of a byte at offset -2 from a different global base; if clear, calls a library function (offset -6), clears the long at offset -6, calls another library function (offset -18) with tag -16, pushes the address of another routine onto the stack and calls a third library function (offset -108) to install it as an interrupt handler, then returns.
-- `frag_jmp_22`: Short code fragment that jumps to another point in the code.
-- `jump_to_update_maximum_value`: Jump stub: passes control straight on to update_maximum_value.
-- `frag_jmp_23`: Short code fragment that jumps to another point in the code.
-- `frag_jmp_24`: Short code fragment that jumps to another point in the code.
-- `frag_jmp_25`: Short code fragment that jumps to another point in the code.
-- `frag_jmp_26`: Short code fragment that jumps to another point in the code.
-- `frag_jmp_27`: Short code fragment that jumps to another point in the code.
-- `frag_jmp_28`: Short code fragment that jumps to another point in the code.
-- `frag_jmp_29`: Short code fragment that jumps to another point in the code.
-- `frag_jmp_30`: Short code fragment that jumps to another point in the code.
 
 The function list continues in: g750-recovery-functions-2.md.

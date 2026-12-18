@@ -5,6 +5,38 @@
 ### Space Chase v2.0 (19xx)(P. Hubert)[cr Piranhas].adf:SpaceChase
 (continued)
 
+- `update_object_counters`: Updates counters for objects in a data structure, decrementing values at specific offsets and triggering traps when counters reach zero, while managing nested loops through indexed accesses.
+- `initialize_counter_table`: Initializes a counter table by clearing three 16-bit counters for each of 32 entries, then increments a global counter and performs bounds checking.
+- `frag_jmp_16`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_17`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_18`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_19`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_20`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_21`: Short code fragment that jumps to another point in the code.
+- `frag_bra_21`: Short code fragment that jumps to another point in the code.
+- `store_and_call`: Stores a pointer from a global table to a structure field, then calls two library routines using addresses from another global table, and finally stores a word value from a register to the structure field at offset 8.
+- `update_timer_entry`: Updates a timer entry by decrementing its value and managing linked list pointers, then clears a structure and returns.
+- `update_collision_data`: Updates collision-related data by decrementing a value at a specific offset, performing a conditional trap if the result is negative, then copying eight longwords from one memory location to another with a loop.
+- `process_input_event`: Reads a keyboard input event from a global variable, maps its value to a specific byte, and stores that byte at an offset in a structure pointed to by a register.
+- `process_input_event_2`: Reads a keyboard input event from a global variable, maps its value to a specific byte, and stores that byte at an offset in a structure.
+- `update_collision_state`: Updates collision detection state based on position differences and velocity calculations, setting specific flags in a structure depending on comparison results.
+- `copy_and_process_data_2`: Copies data from one memory location to another, processes input events, and updates structure fields based on keyboard input.
+- `update_entity_state`: Updates the state of an entity by checking a condition flag, modifying a status byte, and managing linked list pointers.
+- `update_collision_data_2`: Updates collision-related data by decrementing a value at a specific offset, performing a conditional trap if the result is negative, then calls another routine to process input events and update collision state based on position differences and velocity calculations.
+- `process_collision`: Checks for a collision flag in a structure, performs arithmetic operations on velocity components if the flag is set, and updates a value in another structure based on comparison results.
+- `update_collision_data_3`: Decrements a value at a specific offset and performs a conditional trap if the result is negative, then continues with collision-related updates.
+- `poll_and_update_entity_state`: Loops while a global pointer at offset -6 is nonzero: calls two library functions (offsets -18 and -72), reads the 16-bit value at offset 8 of the pointed-to structure, and if it does not exceed the returned value, pushes the address at offset 74 of that structure and calls another routine to update entity state before repeating.
+- `initialize_and_install_handler_b`: Tests bit 0 of a byte at offset -2 from a different global base; if clear, calls a library function (offset -6), clears the long at offset -6, calls another library function (offset -18) with tag -16, pushes the address of another routine onto the stack and calls a third library function (offset -108) to install it as an interrupt handler, then returns.
+- `frag_jmp_22`: Short code fragment that jumps to another point in the code.
+- `jump_to_update_maximum_value`: Jump stub: passes control straight on to update_maximum_value.
+- `frag_jmp_23`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_24`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_25`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_26`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_27`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_28`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_29`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_30`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_31`: Short code fragment that jumps to another point in the code.
 - `frag_bra_22`: Short code fragment that jumps to another point in the code.
 - `initialize_error_handlers`: Sets up multiple error handler pointers in a global structure at various offsets, including entries for 'Address Fehler', 'Bereichsfehler', 'Division durch Null', and other runtime error messages.

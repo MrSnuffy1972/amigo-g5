@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901200 top-level bytes in 49 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 20 raw-word lines |
-| Functions named and described | pass, 514 of 514 named (15 author symbols), 514 of 514 described (264 by rule, 154 by the local model) |
+| Functions named and described | pass, 532 of 532 named (15 author symbols), 532 of 532 described (274 by rule, 162 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1882 of 1882 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9110 of 9118 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9274 of 9282 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 597845 |
-| code | 32322 |
-| data | 178790 |
+| code | 32832 |
+| data | 178280 |
 | padding | 8787 |
 | unused | 83456 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Knight Orc (1987)(Firebird).adf:more | 71 | 2097 | 110 |
 | Port-Handler | 1 | 306 | 1 |
 | Disk-Validator | 1 | 386 | 1 |
-| Ram-Handler | 2 | 475 | 31 |
+| Ram-Handler | 2 | 639 | 49 |
 | Knight Orc (1987)(Firebird).adf:picproc | 11 | 918 | 31 |
 | Knight Orc (1987)(Firebird).adf:menu | 8 | 903 | 38 |
 | Knight Orc (1987)(Firebird).adf:game1 | 31 | 4014 | 300 |
@@ -211,6 +211,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_command_code_range`: Compares the command code in d1 against constants 25 through 34, branching to different handlers for each matched value; codes below 25 or at or above 34 fall through to a default handler.
 - `dispatch_command_code_value`: Compares the command code value in d1 against constants 82, 87, 1005, 1006, 1007 and 1008, branching to a corresponding handler for each match, or falls through to a default handler.
 - `frag_bra`: Short code fragment that jumps to another point in the code.
+- `query_two_fields_via_handler`: Calls a routine through a5 with function code 24 using the value at offset 8 of the structure in a1 and the base at offset 428 of a2, storing the result at offset 12; if zero it forces offset 12 to 1.
+- `check_counter_and_load_entry`: Adds 1 to the value at offset 12 of the structure in a1 and compares it with the long at offset 16; if they differ it branches forward.
+- `frag_move_lsl_moveq_cmp_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then loads 0 into d2, then copies an indexed entry from a0 to d2, then compares d2 with the memory at an offset from a1, then branches if the last result was not zero, then copies the memory at a1 to d1, then jumps to the address in a6.
+- `frag_move_bra_5`: Short code fragment that copies the memory at an offset from a1 to the memory at an offset from a1, then jumps to another point in the code.
+- `copy_field_and_invoke_handler`: Copies the long at offset 16 of the structure in a1 to offset 12, loads offsets 8 and 0 into d2 and d1, then calls a routine through a5 with function code 32.
+- `frag_move_bra_6`: Short code fragment that copies the memory at an offset from a2 to the memory at a1, then jumps to another point in the code.
+- `read_byte_and_validate_range`: Shifts d1 left by 2 to form an index, reads a byte from the table in a0 at that index into d3, stores it at offset 4 of the structure in a1, and writes 210 to a global variable at offset 620 of a2.
+- `read_character_codes_in_loop`: Copies the long at offset 4 to offset 8, then loops starting with counter 1 stored at offset 12.
+- `frag_moveq_add_bra`: Short code fragment that loads 1 into d1, then adds the memory at an offset from a1 to d1, then jumps to another point in the code.
+- `frag_moveq_jmp`: Short code fragment that loads 255 into d1, then jumps to the address in a6.
+- `frag_tst_bne_move_bra`: Short code fragment that tests d1, then branches if the last result was not zero, then copies the memory at an offset from a2 to d1, then jumps to another point in the code.
+- `frag_move_bra_7`: Short code fragment that copies the memory at an offset from a2 to the memory at an offset from a1, then jumps to another point in the code.
+- `follow_pointer_chain_to_zero`: Loads the long at offset 4 of the structure in a1, shifts it left by 2, and reads a long from the table in a0 at that index back into offset 4.
+- `frag_move_lsl_jmp`: Short code fragment that copies the memory at a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then jumps to the address in a6.
+- `frag_tst_bne_moveq_bra`: Short code fragment that tests d1, then branches if the last result was not zero, then loads 255 into d1, then jumps to another point in the code.
+- `frag_move_add_lsr_bra`: Short code fragment that copies 600 to d1, then adds a2 to d1, then shifts d1 right by 2, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `follow_chain_with_validation`: Loads the long at offset 4, shifts left by 2, reads from the table in a0 back into offset 4, then checks if that entry is zero.
+- `copy_table_entry_by_index`: Reads the long at offset 0 of the structure in a1, shifts it left by 2 for an index, reads the long at offset 4 and shifts it left by 2 for a second index, then copies the long from the first indexed position in the table at a0 to the second indexed position.
 
 ### Knight Orc (1987)(Firebird).adf:picproc
 

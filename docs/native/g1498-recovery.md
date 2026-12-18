@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (903056 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 6 raw-word lines |
-| Functions named and described | pass, 39 of 39 named (0 author symbols), 39 of 39 described (3 by rule, 1 by the local model) |
+| Functions named and described | pass, 38 of 38 named (0 author symbols), 38 of 38 described (3 by rule, 1 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 107 of 107 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1216 of 1217 instructions identical in start and length, 1 mismatches |
@@ -32,7 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Dragon Breed (1989)(Activision)[cr Angels][t +2 RZR].adf boot-block load | 1 | 514 | 25 |
 | logged disk load from Dragon Breed (1989)(Activision)[cr Angels][t +2 RZR].adf boot-block load | 1 | 7 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 108 | 6 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 108 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 383 | 3 |
 
 ## Cases handled
@@ -152,7 +152,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `advance_bcd_timer_every_fifty`: When a flag byte is clear, it increments a frame counter and every fifty steps advances a packed decimal value by one unit with carry, adjusting the digits and capping the tens digit.
 - `perform_bit_manipulation`: Performs a series of bitwise operations and shifts on the contents of d0 and returns a 32-bit result.
 - `process_cia_interrupt_input`: Triggers a custom chip interrupt and checks the CIAA interrupt status register for bit 3.
-- `bitwise_or_three_tables`: Performs a loop of 10,973 iterations, performing a bitwise OR of three longwords from three different tables and storing the result in a fourth table.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (931824 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 18 raw-word lines |
-| Functions named and described | pass, 134 of 134 named (0 author symbols), 134 of 134 described (26 by rule, 106 by the local model) |
+| Functions named and described | pass, 135 of 135 named (0 author symbols), 135 of 135 described (27 by rule, 106 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3498 of 3498 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 1536 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5026 of 5026 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 1536 bytes, 1 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 5032 of 5032 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 12540 |
-| code | 48790 |
-| data | 316518 |
+| code | 48810 |
+| data | 316498 |
 | padding | 504 |
 | unused | 553472 |
 
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
-| Bones Brigade (1989)(Genesis Software)[t +2 ATZ].adf bytes 73728-74752 (code never loaded by a reference run) | 1 | 0 | 0 |
+| Bones Brigade (1989)(Genesis Software)[t +2 ATZ].adf bytes 73728-74752 (code never loaded by a reference run) | 1 | 6 | 1 |
 | Bones Brigade (1989)(Genesis Software)[t +2 ATZ].adf bytes 112640-113152 (code never loaded by a reference run) | 1 | 1 | 0 |
 
 ## Cases handled
@@ -232,3 +232,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `initialize_hardware_registers`: Initializes hardware registers based on bit test conditions, writes constant values to memory locations, and jumps to another routine after setting up system state.
+
+### Bones Brigade (1989)(Genesis Software)[t +2 ATZ].adf bytes 73728-74752 (code never loaded by a reference run)
+
+- `frag_movea_lea_move_dbra_rts`: Short code fragment that copies a4 to a3, then loads the address of a fixed memory address into a2, then copies 1023 to d0, then copies the memory at a2 (advancing a2) to the memory at a3 (advancing a3), then loops back while counting down d0, then returns.

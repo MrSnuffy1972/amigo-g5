@@ -6,29 +6,29 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1807144 top-level bytes in 78 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 1016 of 1016 named (0 author symbols), 1016 of 1016 described (341 by rule, 635 by the local model) |
+| Bytes classified (1806976 top-level bytes in 77 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 17 of 17 units identical (bytes and relocations), 3 raw-word lines |
+| Functions named and described | pass, 1028 of 1028 named (0 author symbols), 1028 of 1028 described (344 by rule, 634 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 13865 of 13865 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 36938 of 36938 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 37230 of 37230 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1424461 |
-| code | 133434 |
-| data | 182203 |
-| padding | 19942 |
+| code | 134248 |
+| data | 181217 |
+| padding | 19946 |
 | unused | 47104 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Run | 2 | 458 | 12 |
-| Assign | 2 | 435 | 7 |
+| Run | 2 | 733 | 24 |
+| Assign | 2 | 456 | 9 |
 | EndCLI | 2 | 182 | 3 |
 | Echo | 2 | 241 | 10 |
 | Nuclear War (1989)(New World Computing)[cr PNA](Disk 1 of 2).adf:Nuclear war | 3 | 5081 | 134 |
@@ -44,7 +44,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 42 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1067 | 83 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 34 | 2 |
 
 ## Cases handled
 
@@ -56,7 +55,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address (play-k2-rs-m1500): 8 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate
 - nuclear war (1989)(new world computing)[cr pna](disk 1 of 2)/Nuclear War (1989)(New World Computing)[cr PNA](Disk 1 of 2).adf: blocks 1738-1748 (bytes 889856-895488) outside the filesystem hold data, not code (opcode density 0.000, entropy 4.17)
-- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 168 bytes, added as run-time units
 
 ## Cracktros (kept, not protection)
 
@@ -83,6 +81,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_field_and_call_function_92`: Copies the long at offset 64 of the structure in a1 into offset 108, then calls function number 92 via an indirect jump through a5 with parameters loaded from offsets 48 and 52 of the structure and a constant 320.
 - `initialize_unit_and_clear_messages`: Stores a value from offset 28 of the structure in a1 into a table indexed by the sum of offsets 36 and 40, then clears several fields at offsets 76, 92 through 108, and copies values from offsets 4, 8, 12, 72 to offsets 112 through 124.
 - `reset_unit_and_clear_messages`: Clears a global variable, copies the first long of the structure in a1 to offset 132, loads four longs from offsets 92 through 104 into d1-d4, then calls the dispatcher with command 92.
+- `initialize_unit_entry`: Initializes a unit entry by copying linked-list pointers from global tables indexed by a unit number, allocating two sub-structures via dispatch-table calls, setting an active flag based on a table lookup at offset 40, and linking the new entry into forward and backward lists in the global arrays.
+- `resolve_linked_list_entry`: Allocates a node via the dispatch table, sets bit 0 of the flags at offset 32 in the structure pointed to by a1, then walks a linked list indexed from the base in a0 using indices stored at offsets within the structure.
+- `frag_move_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then jumps to the address in a6.
+- `frag_tst_bne_lea_move_lsr_bra`: Short code fragment that tests d3, then branches if the last result was not zero, then loads the address of the memory at an offset from a4 into a3, then copies a3 to d1, then shifts d1 right by 2, then jumps to another point in the code.
+- `load_linked_list_successor`: Reads the index at offset 8 of the structure in a1, shifts it left by 2, loads the longword at that indexed offset from the base table in a0 plus 24, and stores the result into offset 12 of the structure.
+- `frag_move_lsl_tst_bne_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then copies 1000 to d1, then jumps to another point in the code.
+- `frag_move_lsl_tst_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `copy_fragment_data_between_buffers`: Copies fields from a source structure in a1 into indexed slots of a buffer in a0 using four-times-index addressing, calls another routine via a5 with the result stored at offset 24 of the source, then loops byte-by-byte to copy two blocks from the buffer into sub-areas selected by offsets within the same buffer, incrementing a counter at offset 32 each iteration.
+- `copy_bytes_via_indirect_table`: Reads a byte at offset 16 (times 4) of the structure in a1 from the buffer in a0 and stores it as a length at offset 28, then loops from index 0 while that index is less than or equal to the stored length.
+- `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
+- `frag_clr_moveq_add_lsr_move_bra`: Short code fragment that clears the memory at an offset from a1, then loads 4 into d2, then adds a1 to d2, then shifts d2 right by 2, then copies d2 to the memory at an offset from a1, then jumps to another point in the code.
+- `allocate_and_link_free_list_node`: Calls the dispatch routine with operation code 24 to allocate a slot, stores the returned index into offset 12 of the structure in a1, clears that slot in the base table at a0, then calls the dispatch routine with operation code 28 to retrieve a pointer.
 
 ### Assign
 
@@ -93,6 +103,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_unit_movement_order`: Looks up a unit entry from a table indexed by an index stored at offset 492 of the state structure, retrieves its type via offset 12 and checks whether the type equals one; if not and another condition on the current unit's data is met, it calls a routine with command code 204 using a buffer at offset 1220 of a secondary structure, then sets a counter at offset 476 to twenty.
 - `reassign_unit_to_new_slot_2`: Copies the long at offset 12 of the array indexed by the old index at offset 472 into offset 8 of the array indexed by the new index at offset 496, then calls a routine with function code 516 to update display entries for both the old and new unit slots.
 - `reassign_unit_to_new_slot`: Copies the long at offset 12 of the array indexed by the old index at offset 472 into offset 8 of the array indexed by the new index at offset 492, writes 1 at offset 4 and the old index at offset 12 of that destination entry, then clears the old index.
+- `allocate_disk_resource_pair`: Calls through a5 with operation code 20 (allocate) using parameters from offsets 4, 20, and 32 of the structure in a1, storing the result at offset 8.
+- `indirect_jump_stub_2`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
 
 ### EndCLI
 
@@ -1133,8 +1145,3 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_move_movea_jsr_or_movem_rts`: Short code fragment that copies a fixed memory address to d0, then copies a fixed memory address to a1, then copies a fixed memory address to a6, then copies a fixed memory address to a5, then calls the routine whose address is in a5, then merges d0 into a fixed memory address, then restores saved registers from the stack, then returns.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `allocate_and_check_system_resource`: Saves d6 on the stack, masks d7 with 127, and calls a system routine at address a fixed address; if overflow is not set it pushes d7, copies it to d6, loads constant a fixed address into d7, and calls another system routine at a fixed address.
-- `allocate_check_and_release_resource`: Saves d6 on the stack and calls a system routine at a fixed address; if overflow is not set it pushes d7, copies it to d6, loads constant a fixed address into d7, and calls another system routine at a fixed address.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 23 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 471 of 471 named (26 author symbols), 471 of 471 described (192 by rule, 198 by the local model) |
+| Functions named and described | pass, 477 of 477 named (26 author symbols), 477 of 477 described (197 by rule, 199 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3076 of 3076 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 161950 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 12183 of 12184 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 12296 of 12297 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 435410 |
-| code | 40684 |
-| data | 234789 |
+| code | 40774 |
+| data | 234699 |
 | padding | 5405 |
 | unused | 184832 |
 
@@ -33,7 +33,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | loadwb | 12 | 535 | 30 |
 | Disk-Validator | 1 | 386 | 1 |
 | icon.library | 10 | 1421 | 110 |
-| Blood 'n Bullets (1989)(Palace).adf:BloodnBullets | 4 | 8926 | 289 |
+| Blood 'n Bullets (1989)(Palace).adf:BloodnBullets | 4 | 8958 | 295 |
 | Blood 'n Bullets (1989)(Palace).adf:bootblock | 1 | 54 | 1 |
 | BloodnBullets.ALL (raw code file, load address unknown) | 1 | 0 | 0 |
 
@@ -376,6 +376,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_pea_bsr_addq_tst_beq_unlk_rts`: Short code fragment that copies 1 to the memory at an offset from a6, then pushes the address of the memory at an offset from a6 onto the stack, then copies the memory at an offset from a6 to the stack, then calls another routine, then adds 8 to a7, then copies d0 to the memory at an offset from a6, then tests d0, then branches if the last result was zero, then removes the stack frame held in a6, then returns.
 - `frag_movea_cmpi_bne_clr_bra`: Short code fragment that copies the memory at an offset from a6 to a0, then compares the memory at an offset from a0 with an address, then branches if the last result was not zero, then clears the memory at an offset from a6, then jumps to another point in the code.
 - `read_chunk_and_jump_table`: Reads an IFF chunk header from the file handle in the parameter structure, stores the tag in d7, then uses a computed offset into a local jump table to branch to one of several handlers based on the tag value.
+- `process_file_operation_request_2`: Tests a word at offset -42 from a6 and returns immediately if it is zero.
+- `frag_moveq_move_bra`: Short code fragment that loads 247 into d0, then copies d0 to the memory at an offset from a6, then jumps to another point in the code.
+- `frag_movea_pea_jsr_addq_move_bra`: Short code fragment that copies the memory at an offset from a6 to a1, then copies the memory at an offset from a1 to a0, then pushes the address of the memory at an offset from a6 onto the stack, then calls the routine whose address is in a0, then adds 4 to a7, then copies d0 to the memory at an offset from a6, then jumps to another point in the code.
+- `frag_pea_jsr_addq_move_bra`: Short code fragment that pushes the address of the memory at an offset from a6 onto the stack, then calls the routine whose address is in a0, then adds 4 to a7, then copies d0 to the memory at an offset from a6, then jumps to another point in the code.
 - `process_file_operation_request`: Checks whether a four-byte tag at offset -16 from a6 equals a specific constant; if not, it clears a word at offset -42.
 - `function_epilogue_15`: Function exit sequence shared or jumped to by a routine: puts the result in d0, removes the stack frame with unlk, then returns to the caller.
 - `frag_link_cmpa_bcc_jmp_3`: Short code fragment that creates a stack frame in a6, then compares a7 with a fixed memory address, then branches if the carry flag is clear, then jumps to another point in the code.
@@ -383,6 +387,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_prop_chunk_tag`: Checks stack space, reads an IFF chunk header from the file handle at offset 8 of the parameter structure, and compares the returned tag against the four-character constant for PROP. If it matches, stores negative nine at offset 20 of that structure and returns negative nine; otherwise it falls through to a continuation path.
 - `frag_link_movem_cmpa_bcc_jmp`: Short code fragment that creates a stack frame in a6, then saves registers on the stack, then compares a7 with a fixed memory address, then branches if the carry flag is clear, then jumps to another point in the code.
 - `read_chunk_dispatch_by_tag`: Reads an IFF chunk header from the file handle pointed to by offset 8 of a6, stores the result in d7, then scans a table of eight four-character tags using a decrementing counter starting at 24.
+- `frag_addq_move_bra`: Short code fragment that adds 4 to a7, then copies d0 to d7, then jumps to another point in the code.
+- `frag_move_jsr_addq_bra`: Short code fragment that copies the memory at an offset from a6 to the stack, then calls the routine whose address is in a0, then adds 4 to a7, then copies d0 to d7, then jumps to another point in the code.
 - `store_d7_to_structure`: Stores the value of d7 into a field at offset 20 of a structure pointed to by a6.
 - `frag_link_movem_cmpa_bcc_jmp_2`: Short code fragment that creates a stack frame in a6, then saves registers on the stack, then compares a7 with a fixed memory address, then branches if the carry flag is clear, then jumps to another point in the code.
 - `read_chunk_and_branch_table`: Reads an IFF chunk header from the file handle at offset 8 of a6, stores the tag in d7, then iterates over eight entries using a counter starting at 24 decremented by 8 each step.

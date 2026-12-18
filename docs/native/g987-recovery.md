@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (912400 top-level bytes in 17 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 204 of 204 named (0 author symbols), 204 of 204 described (69 by rule, 123 by the local model) |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 2 raw-word lines |
+| Functions named and described | pass, 214 of 214 named (0 author symbols), 214 of 214 described (74 by rule, 128 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2950 of 2950 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 32768 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7272 of 7272 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7556 of 7556 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 555400 |
-| code | 23536 |
-| data | 71251 |
+| code | 24246 |
+| data | 70541 |
 | padding | 3653 |
 | unused | 258560 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| type | 2 | 188 | 2 |
+| type | 2 | 401 | 12 |
 | starsmittel | 2 | 177 | 7 |
 | shades | 2 | 208 | 7 |
 | add21K | 3 | 480 | 33 |
@@ -64,6 +64,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `move_and_branch`: Moves the contents of d1 to d0 and then branches to another location.
+- `reset_entity_and_process_animations`: Clears multiple fields of the entity structure in a1 (offsets 212, 216, 848, 864, 880, 896) and calls a helper routine via a function pointer to read values into offsets 600, 860, and 876, setting offset 888 to 20 on zero results.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `frag_moveq_move_bra`: Short code fragment that loads 255 into d1, then copies d1 to the memory at an offset from a2, then jumps to another point in the code.
+- `frag_moveq_move_bra_2`: Short code fragment that loads 255 into d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `fetch_step_byte_and_dispatch`: Computes an index by shifting the value at offset 216 of the structure in a1 left by 2 bits and adding the value at offset 220, reads a byte from that computed offset into a buffer pointed to by a0, then calls through a5 with type code 236 using a pointer derived from offset 748 of a4.
+- `fetch_byte_and_branch_on_code`: Computes an index by shifting the value at offset 216 of the structure in a1 left by 2 bits and adding the value at offset 220, reads a byte from that offset into d2 via a buffer in a0, then calls through a5 with type code 236 using a pointer from offset 300 of a2.
+- `advance_step_and_check_boundary`: Increments a step counter at offset 220 of the structure in a1, computes an index by shifting the value at offset 216 left by 2 bits, and reads a byte from a table in a0 at that index.
+- `initialize_object_and_load_resources`: Sets a global counter at offset 616 of the structure in a2 to 1, then repeatedly calls through a5 with type code 228 and pointers from offsets 216, 220, and 148 of a2.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `frag_move_movea_jsr_jmp`: Short code fragment that copies 228 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to the address in a6.
 
 ### starsmittel
 

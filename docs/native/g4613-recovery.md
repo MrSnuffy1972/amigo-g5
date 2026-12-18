@@ -8,29 +8,29 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 26 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 14 of 14 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 390 of 390 named (0 author symbols), 390 of 390 described (165 by rule, 187 by the local model) |
+| Functions named and described | pass, 405 of 405 named (0 author symbols), 405 of 405 described (171 by rule, 196 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 117 of 117 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 40064 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9351 of 9351 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9711 of 9711 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 415470 |
-| code | 31480 |
-| data | 125695 |
-| padding | 7451 |
+| code | 32582 |
+| data | 124588 |
+| padding | 7456 |
 | unused | 321024 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| run | 2 | 479 | 13 |
+| run | 2 | 768 | 25 |
 | stack | 2 | 117 | 2 |
 | delete | 2 | 718 | 34 |
-| type | 2 | 363 | 12 |
+| type | 2 | 434 | 15 |
 | assign | 2 | 410 | 7 |
 | endcli | 2 | 182 | 3 |
 | dir | 2 | 721 | 37 |
@@ -74,6 +74,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_object_state_transition`: Copies the value at offset 64 of the object in a1 to offset 108, then calls a dispatch routine via function pointer with parameters including offset 48, offset 52, and constant 320.
 - `reset_object_state_2`: Stores an object pointer into a table indexed by two summed values, invokes two dispatch routines via function pointers with parameters from offsets 92, 96, 100, and 104 of the object in a1, then clears multiple fields in a secondary array indexed by offset 12.
 - `reset_object_state`: Calls a routine via a function pointer with parameters from offsets 92, 96, 100, and 104 of the object in a1, then stores the result at offset 128 and copies the first longword to offset 132.
+- `initialize_linked_list_node_2`: Allocates memory via a dispatch table, links the new node into a doubly-linked list using indices from the structure in a0 and fields at offset 20 of the node, then initializes additional sub-lists for child nodes by allocating and linking them based on flags read from the parent structure.
+- `initialize_linked_list_node`: Allocates memory via a dispatch table, links the new node into a doubly-linked list using indices from the structure in a0 and fields at offsets 24, 28, and 36 of the node in a1, sets flag bits in offset 32, and stores a computed mask value at offset 44 of a sibling entry.
+- `frag_move_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then jumps to the address in a6.
+- `frag_tst_bne_lea_move_lsr_bra`: Short code fragment that tests d3, then branches if the last result was not zero, then loads the address of the memory at an offset from a4 into a3, then copies a3 to d1, then shifts d1 right by 2, then jumps to another point in the code.
+- `load_parent_pointer_from_table`: Reads the index at offset 8 of the structure in a1, shifts it left by 2, loads the corresponding longword from offset 24 of the table in a0 into offset 12 of the node, and if that index was zero loads an address from offset 344 of a4 into d1 before branching onward.
+- `frag_move_lsl_tst_bne_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then copies 1000 to d1, then jumps to another point in the code.
+- `frag_move_lsl_tst_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `copy_sprite_data_between_buffers`: Reads a word pointer from offset 8 of the source structure in a1, calls another routine through a5 with function code 36 and a base address at offset 352 of a4, then stores the result at offset 24 of a1.
+- `copy_byte_array_between_buffers`: Reads a count byte from the source buffer indexed by offset 16 of a1, stores it at offset 28 of a1, then loops copying that many bytes one at a time from the source region in a0 to a destination region computed via the pointer at offset 4 of a0, incrementing a counter at offset 32 each iteration.
+- `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
+- `frag_clr_moveq_add_lsr_move_bra`: Short code fragment that clears the memory at an offset from a1, then loads 4 into d2, then adds a1 to d2, then shifts d2 right by 2, then copies d2 to the memory at an offset from a1, then jumps to another point in the code.
+- `unlink_node_from_circular_list`: Allocates a new node via a dispatch call, stores its index at offset 12 of a1, clears the corresponding table slot in a0, links it into a circular doubly-linked list by updating forward and backward pointers through the table in a0, then loops back if the next node pointer is nonzero before jumping to the address in a6.
 
 ### stack
 
@@ -131,6 +143,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `allocate_level_resources`: Sets a global flag at offset 616 of the structure in a2, then repeatedly calls a routine via a5 with size 232 to allocate or load resources from pointers stored at offsets 216, 220, and 148 of the structure in a2.
 - `frag_bra_4`: Short code fragment that jumps to another point in the code.
 - `frag_move_movea_jsr_jmp`: Short code fragment that copies 232 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to the address in a6.
+- `read_input_with_menu_check`: Tests a flag at offset 612 of the global structure in a2, branching away if zero.
+- `read_input_until_confirm_key`: Calls another routine through a5 with function code 16 to read an input value, then compares it against 13 (return), 10 (line feed), and 12 (form feed).
+- `free_conditional_resources_via_dispatch`: Tests two global variables at offsets 604 and 608 of a2; if either is nonzero it passes that value as an argument with command code 12 to two different dispatch handlers, then unconditionally frees the resource at offset 632 through another handler before jumping to the address in a6.
 
 ### assign
 

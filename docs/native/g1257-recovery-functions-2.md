@@ -5,6 +5,10 @@
 ### Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 1 of 8).adf:prog
 (continued)
 
+- `save_regs_call_indirect`: Saves registers d7 and a6 on the stack, sets d7 to one, then calls the routine pointed to by the global variable at offset 29590 below a4 through that pointer.
+- `double_call_through_table`: Calls another routine twice through a pointer obtained from a table using an offset from a register, preserving registers across both calls, then returns the value that was originally in the input register.
+- `increment_counter_when_zero`: Compares d0 to zero and, when equal, increments the 16-bit value at offset 29592 below a4, otherwise it returns.
+- `call_indirect_table_entry`: Loads an indirect-call pointer from offset 29610 below a4 and jumps to the routine stored there, restoring a6 and d7 from the stack before returning.
 - `wait_for_input_change`: Disables interrupts, then saves a short flag and two byte flags in a structure and sets a global byte.
 - `call_indirect_from_table`: Checks d0 against the values 255 and 15, forcing it to 15 when it is 255 or lower, then loads an indirect-call pointer from offset 29610 below a4 and jumps to the stored routine before restoring a6 and d7.
 - `call_routine_and_invoke_pointer`: Calls the routine at 153a4 and, when d0 is negative one, saves a6 and d7, sets d7 to eleven, calls the routine pointed to by the global variable at offset 29590 below a4, restores d7 and a6, and returns.

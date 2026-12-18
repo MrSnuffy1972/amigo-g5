@@ -6,22 +6,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901568 top-level bytes in 24 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 2384 of 2384 named (139 author symbols), 2384 of 2384 described (291 by rule, 2010 by the local model) |
+| Bytes classified (7209408 top-level bytes in 58 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 2 raw-word lines |
+| Functions named and described | pass, 2388 of 2388 named (139 author symbols), 2388 of 2388 described (291 by rule, 2010 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 17787 of 17787 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 50086 of 50086 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 466630 bytes, 0 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 50531 of 50531 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 209162 |
-| code | 169686 |
-| data | 460043 |
-| padding | 5845 |
-| unused | 56832 |
+| asset | 211878 |
+| code | 169920 |
+| data | 6296537 |
+| padding | 14465 |
+| unused | 516608 |
 
 ## Code units
 
@@ -33,23 +33,49 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 1 of 8).adf:Trial | 3 | 1809 | 122 |
 | Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 1 of 8).adf:amiga3v.drv | 3 | 889 | 38 |
 | Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 1 of 8).adf:mt32.drv | 3 | 564 | 45 |
-| Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 1 of 8).adf:prog | 3 | 38447 | 1792 |
+| Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 1 of 8).adf:prog | 3 | 38512 | 1796 |
 | Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 1 of 8).adf:amigasnd.drv | 3 | 3107 | 166 |
 | Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 1 of 8).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 53 | 53 |
+| Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 4 of 8).adf:RESOURCE.004 (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
+- quest for glory 2 - trial by fire (1992)(sierra)(disk 4 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 4 of 8).adf: file RESOURCE.000 (header 233341 bytes, blocks hold 32696): its blocks are judged as raw blocks outside the filesystem
 - quest for glory 2 - trial by fire (1992)(sierra)(disk 1 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 1 of 8).adf:RESOURCE.000: high-entropy data file (7.72 bits/byte), classified as packed data
 - quest for glory 2 - trial by fire (1992)(sierra)(disk 1 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 1 of 8).adf:RESOURCE.001: high-entropy data file (7.70 bits/byte), classified as packed data
+- quest for glory 2 - trial by fire (1992)(sierra)(disk 4 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 4 of 8).adf:RESOURCE.004: high-entropy data file (7.83 bits/byte), classified as packed data
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 2 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 2 of 8).adf:RESOURCE.000: high-entropy data file (7.72 bits/byte), classified as packed data
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 2 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 2 of 8).adf:RESOURCE.002: high-entropy data file (7.83 bits/byte), classified as packed data
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 3 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 3 of 8).adf:RESOURCE.000: high-entropy data file (7.72 bits/byte), classified as packed data
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 3 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 3 of 8).adf:RESOURCE.003: high-entropy data file (7.83 bits/byte), classified as packed data
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 5 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 5 of 8).adf:RESOURCE.000: high-entropy data file (7.72 bits/byte), classified as packed data
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 5 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 5 of 8).adf:RESOURCE.005: high-entropy data file (7.95 bits/byte), classified as packed data
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 6 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 6 of 8).adf:RESOURCE.000: high-entropy data file (7.72 bits/byte), classified as packed data
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 6 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 6 of 8).adf:RESOURCE.006: high-entropy data file (7.89 bits/byte), classified as packed data
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 7 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 7 of 8).adf:RESOURCE.000: high-entropy data file (7.72 bits/byte), classified as packed data
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 7 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 7 of 8).adf:RESOURCE.007: high-entropy data file (7.86 bits/byte), classified as packed data
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 8 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 8 of 8).adf:RESOURCE.000: high-entropy data file (7.72 bits/byte), classified as packed data
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 8 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 8 of 8).adf:RESOURCE.008: high-entropy data file (7.80 bits/byte), classified as packed data
 - reference run failed (Karl 4 Nov 2026): run play-rs-m1500 slid through memory (an address: 7 64 KB pages each with >= 29491 distinct PCs executed, 110591 of its 111628 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - reference run failed (Karl 4 Nov 2026): run play-rs-m3000 slid through memory (an address: 7 64 KB pages each with >= 29491 distinct PCs executed, 110591 of its 111628 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - reference run failed (Karl 4 Nov 2026): run play-rs-menu slid through memory (an address: 7 64 KB pages each with >= 29491 distinct PCs executed, 110591 of its 111628 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - reference run failed (Karl 4 Nov 2026): run play-rs-mixed slid through memory (an address: 7 64 KB pages each with >= 29491 distinct PCs executed, 110591 of its 111628 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 18 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- quest for glory 2 - trial by fire (1992)(sierra)(disk 4 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 4 of 8).adf:RESOURCE.004: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 4 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 4 displacement
+- quest for glory 2 - trial by fire (1992)(sierra)(disk 4 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 4 of 8).adf: blocks 883-883 (bytes 452096-452608) outside the filesystem hold data, not code (opcode density 0.008, entropy 6.83)
+- quest for glory 2 - trial by fire (1992)(sierra)(disk 4 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)(Disk 4 of 8).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 2 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 2 of 8).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 3 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 3 of 8).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 5 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 5 of 8).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 6 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 6 of 8).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 7 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 7 of 8).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- quest for glory 2 - trial by fire (1992)(sierra)[cr skr](disk 8 of 8)/Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 8 of 8).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- 1 never-loaded region(s), 466630 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 3 packed track region(s), 244736 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
 
@@ -1226,13 +1252,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `empty_c_function_26`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `frag_move_bsr_addq`: Short code fragment that copies the memory at an offset from a5 to the stack, then calls recursive_call_with_offset, then adds 4 to a7.
 - `store_result_and_retry`: Calls a routine with a global variable and the decimal constant 1006, storing the returned value at offset 23532 of the structure in a4.
+- `open_aux_device`: Attempts to open an auxiliary device using a specific parameter, stores the result in a global variable, and calls a format parsing function if successful.
 - `call_indirect_with_stack_value`: Stores a value from memory at an offset from a5 to a global location, links a5 with stack space, decrements a stack value, and calls an indirect function using parameters from the stack.
 - `format_and_call_indirect`: Formats a string into a buffer using a text reference, decrements a stack value, and calls an indirect function with parameters from the stack and a global structure.
+- `format_and_write_message_2`: Formats a string message using stack arguments and writes the formatted string to an output device with length calculation.
+- `format_and_write_message_3`: Formats a string using stack arguments, calculates its length, and writes the result to an output device.
 - `set_message_text`: Calls a routine four times with the same pointer read from a global variable and different second arguments, which are two constant string addresses, the address of a stack byte, and another constant.
 - `call_routine_via_table_2`: Pushes a long value read from offset 23532 before the frame pointer, calls the routine at the address stored in the global table slot at that offset, then cleans up the stack and returns.
 - `initialize_game_state_3`: Sets a local byte to ten, calls another routine with no arguments, calls another routine with the second parameter and stores the returned short, then calls another routine with the first and second parameters and the returned short, then calls another routine with the first parameter, the address of the local byte and the constant one, and finally calls another routine with no arguments.
 - `push_and_call_routine_2`: Pushes a value from offset 8 of a5 and a value from a global variable onto the stack, then calls another routine.
 - `dispatch_error_call`: Calls a routine via an indirect table using a pointer and a constant, stores the result in a location at offset negative 23524 from a4, and if that value is zero, calls another routine with a constant pushed onto the stack.
+- `set_message_text_2`: Calls another routine four times with the same first argument loaded from a global variable at a fixed negative offset from a4 and different second arguments, which include two constant values, the address of a stack byte, and another constant value.
 - `load_and_dispatch_segment`: Loads a program segment and stores the result, then if it failed formats a 'Couldn't find %s' message and returns zero.
 - `process_global_flag_pair`: Calls a routine twice, then checks a global variable and, when it is non-zero, calls another routine with two short values taken from two global variables and clears the first of them.
 - `loop_over_structure_entries`: Loops while a word in the structure in a4 is non-zero, calling several routines with values from the returned pointer and, when a second result is non-zero, passing it to two more routines before repeating.
@@ -1519,9 +1549,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `add_two_calls_result`: Computes the difference of the first and second 16-bit halves of two input values, calls the 64-bit multiply routine on each difference, stores both products, adds them together, and returns the combined result.
 - `dispatch_byte_and_store_words`: Saves a6 and a0 on the stack, loads a byte from offset 8 of its frame and returns when it is nonzero, otherwise it calls a routine via a pointer at offset 10 and stores d1 at offsets 14 and 18 of the frame.
 - `store_function_result_bytes`: Stores an input pointer into a global variable, calls another routine through a pointer taken from that global variable, writes the lower four bytes of the 64-bit result into four consecutive bytes of a global variable, and returns a 64-bit value assembled from parts of that result.
-- `save_regs_call_indirect`: Saves registers d7 and a6 on the stack, sets d7 to one, then calls the routine pointed to by the global variable at offset 29590 below a4 through that pointer.
-- `double_call_through_table`: Calls another routine twice through a pointer obtained from a table using an offset from a register, preserving registers across both calls, then returns the value that was originally in the input register.
-- `increment_counter_when_zero`: Compares d0 to zero and, when equal, increments the 16-bit value at offset 29592 below a4, otherwise it returns.
-- `call_indirect_table_entry`: Loads an indirect-call pointer from offset 29610 below a4 and jumps to the routine stored there, restoring a6 and d7 from the stack before returning.
 
 The function list continues in: g1257-recovery-functions-2.md.

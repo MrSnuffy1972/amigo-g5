@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 30 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 464 of 464 named (25 author symbols), 464 of 464 described (273 by rule, 155 by the local model) |
+| Functions named and described | pass, 465 of 465 named (25 author symbols), 465 of 465 described (274 by rule, 155 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5353 of 5353 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 12684 of 12684 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 12973 of 12973 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 173053 |
-| code | 42030 |
-| data | 175959 |
+| code | 42066 |
+| data | 175923 |
 | padding | 8830 |
 | unused | 501248 |
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Car v2.0 (1989)(A. Bjerin)[cr VF].adf:Type | 2 | 434 | 12 |
 | Disk-Validator | 1 | 386 | 1 |
 | Car v2.0 (1989)(A. Bjerin)[cr VF].adf:intro | 1 | 89 | 3 |
-| Car v2.0 (1989)(A. Bjerin)[cr VF].adf:car | 30 | 12045 | 447 |
+| Car v2.0 (1989)(A. Bjerin)[cr VF].adf:car | 30 | 12054 | 448 |
 | Car v2.0 (1989)(A. Bjerin)[cr VF].adf:bootblock | 1 | 10 | 1 |
 
 ## Cases handled
@@ -83,6 +83,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `transform_input_values_2`: Saves and restores register values from the stack, performs conditional arithmetic operations on input parameters, and calls routines to process game state with multiple parameters.
 - `execute_wrapped_processing`: Calls another routine, retrieves a value from a subsequent call, and then calls a third routine with five parameters including the retrieved value.
 - `process_and_transform_values_2`: Performs complex bitwise manipulations and conditional logic on input values, handles mathematical operations including shifts and rotations, and calls various routines based on comparison results.
+- `frag_link_move_bsr_jsr_unlk_rts`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to the stack (2 times in a row), then calls bit_manipulate_and_store, then copies an address to d2, then copies an address to d3, then calls frag_movem_bsr_rts, then removes the stack frame held in a5, then returns.
 - `bit_manipulate_and_store`: Performs bitwise rotations and conditional logic based on input bitmasks, calls two different routines depending on the input state, and returns immediately.
 - `process_input_values`: Loads two long values from the stack frame into registers d0 and d1, calls a function with these values, and branches based on the result.
 - `process_and_transform_values`: Processes input values through multiple mathematical operations including bitwise manipulation, conditional shifts, and arithmetic calculations before returning a transformed result.

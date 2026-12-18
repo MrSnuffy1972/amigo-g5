@@ -7,8 +7,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1317918 top-level bytes in 16 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 112 raw-word lines |
-| Functions named and described | pass, 324 of 324 named (0 author symbols), 324 of 324 described (28 by rule, 225 by the local model) |
+| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 185 raw-word lines |
+| Functions named and described | pass, 326 of 326 named (0 author symbols), 326 of 326 described (28 by rule, 227 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2849 of 2849 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 393536 bytes, 97 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 10042 of 10055 instructions identical in start and length, 4 mismatches |
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 5129 |
-| code | 39354 |
-| data | 580509 |
+| code | 40440 |
+| data | 579423 |
 | padding | 2238 |
 | unused | 690688 |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Rick Dangerous (1989)(Micro Style)[cr QTX][a].adf:rickdangrous | 2 | 165 | 8 |
-| Run | 2 | 435 | 12 |
+| Run | 2 | 687 | 14 |
 | type | 2 | 156 | 3 |
 | Wait | 2 | 395 | 13 |
 | Rick Dangerous (1989)(Micro Style)[cr QTX][a].adf:rick | 2 | 207 | 8 |
@@ -38,7 +38,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3891 | 158 |
 | logged disk load from Rick Dangerous (1989)(Micro Style)[cr QTX][a].adf | 1 | 6 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 2 |
-| unit:u0#packproof-None#unpacked | 1 | 4297 | 97 |
+| unit:u0#packproof-None#unpacked | 1 | 4371 | 97 |
 
 ## Cases handled
 
@@ -92,6 +92,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialise_object_block_and_dispatch`: Copies a field of the structure in a1 into its offset 104 slot, makes an indirect call through a5, and stores the returned value at offset 28 of the structure.
 - `initialise_game_object_state`: Writes an indexed block of zeroed and computed longwords into a table through the pointer in a0, using the index read from the structure in a1, and stores several fields of the structure at offsets 68 to 128, including a sentinel value of minus one.
 - `dispatch_indirect_call_sequence`: Makes a series of indirect calls through the code pointer in a5 interleaved with stores of d1 and a value copied from a1 into the structure at a1 at longword offsets 31 and 32, conditionally tests a longword at a1 and a longword at offset 72 to skip calls, clears a longword in a table indexed by offset 44 plus offset 40, and ends with an indirect call through an unrecovered jump target.
+- `test_flag_and_branch`: Tests bit 0 of a byte at offset 0 in the structure pointed to by a2, toggles bit 3 of a byte at offset 1766 in the structure pointed to by a1, then loads 46 into d2 and branches conditionally.
+- `initialize_entity_from_template`: Reads source and destination indices from the structure in a1, copies byte data between two indexed tables via computed offsets, calls an allocation routine through a5 with function code 24 to create a new entry, then calls another routine through a5 with function code 28 to initialize it.
 
 ### type
 

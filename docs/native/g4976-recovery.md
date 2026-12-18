@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (952224 top-level bytes in 71 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 124 raw-word lines |
-| Functions named and described | pass, 453 of 453 named (0 author symbols), 453 of 453 described (208 by rule, 112 by the local model) |
+| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 126 raw-word lines |
+| Functions named and described | pass, 484 of 484 named (0 author symbols), 484 of 484 described (216 by rule, 119 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3089 of 3089 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 5120 bytes, 11 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7573 of 7573 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 5120 bytes, 15 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 7852 of 7852 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 46456 |
-| code | 49498 |
-| data | 848588 |
+| asset | 45601 |
+| code | 51130 |
+| data | 847811 |
 | padding | 2 |
 | unused | 7680 |
 
@@ -30,10 +30,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf:bootblock | 1 | 51 | 1 |
 | logged disk load from Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf boot-block load | 1 | 107 | 2 |
 | logged disk load from Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf boot-block load | 1 | 250 | 11 |
-| logged disk load from Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf boot-block load | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7024 | 428 |
-| Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf bytes 12800-13824 (code never loaded by a reference run) | 1 | 121 | 9 |
-| Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf bytes 19456-22016 (code never loaded by a reference run) | 1 | 17 | 1 |
+| logged disk load from Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf boot-block load | 1 | 90 | 9 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7190 | 446 |
+| Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf bytes 12800-13824 (code never loaded by a reference run) | 1 | 130 | 11 |
+| Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf bytes 19456-22016 (code never loaded by a reference run) | 1 | 31 | 3 |
 | Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf bytes 28672-29184 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf bytes 35840-36864 (code never loaded by a reference run) | 1 | 3 | 1 |
 
@@ -60,7 +60,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics]/Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf: blocks 122-123 (bytes 62464-63488) outside the filesystem hold data, not code (opcode density 0.025, entropy 3.28)
 - Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics]/Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf: blocks 126-1605 (bytes 64512-822272) hold 69 packed streams (BK: ByteKiller, C: Compact) found by scanning, 90% of the bytes
 - Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics]/Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf: blocks 1628-1738 (bytes 833536-890368) outside the filesystem hold data, not code (opcode density 0.000, entropy 4.38)
-- 3 never-loaded region(s), 4096 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 2 never-loaded region(s), 1536 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -95,6 +95,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_cmp_beq_addi_dbra_rts_2`: Short code fragment that copies 9 to d6, then copies 26 to d5, then copies 0 to d4, then compares d4 with a fixed memory address, then branches if the last result was zero, then adds 1 to d4, then adds 1 to d5, then loops back while counting down d6, then copies d5 to a fixed memory address, then returns.
 - `copy_word_table_entries_with_wrap`: Runs an outer loop of 2 iterations over a global pointer table, advancing by 20 bytes each time.
 - `copy_words_and_wrap_table_pointers`: Nested loop copies 16-bit words from a source pointed to by a4 into a destination buffer at a0, advancing the source pointer through an offset table indexed by a2 and a data pointer in a1 that is advanced by indirect offsets.
+
+### logged disk load from Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf boot-block load
+
+- `frag_move_sub_mulu_rts`: Short code fragment that copies d3 to d1, then subtracts the memory at an offset from a6 from d1, then copies 512 to d0, then multiplies d1 by d0 (unsigned), then returns.
+- `frag_movea_moveq_lea_move_dbra_rts`: Short code fragment that copies a5 to a0, then loads 10 into d1, then loads 0 into d0, then loads the address of the memory at an offset from a0 into a0, then copies d0 to the memory at a0, then loops back while counting down d1, then returns.
+- `frag_move_andi_add_or_rts`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then copies the memory at a0 (advancing a0) to d1, then masks d0 with an address, then masks d1 with an address, then adds d0 to d0, then merges d1 into d0, then returns.
+- `xor_fold_and_mask_table`: XOR-folds ten consecutive 32-bit words starting at offset 8 of the structure in a5 into a running accumulator, then masks the result with a fixed address and returns it in d0.
+- `bitwise_mix_store_word`: Combines a 16-bit input word with a mask derived from its own low bits, optionally clears bit 15 depending on a flag byte located before the output pointer, and stores the resulting word through that pointer.
+- `start_disk_dma_read`: Programs the custom chip registers for disk DMA: sets ADKCON, DMACON, DSKSYNC, DSKPTH, DSKLEN twice, and starts a read of d0/2 words from a0.
+- `frag_moveq_move_tst_rts`: Short code fragment that loads 0 into d0, then copies 2 to a fixed memory address, then copies 16384 to a fixed memory address, then tests d0, then returns.
+- `update_hardware_conditionally`: Writes 1024 to a global variable, checks a 16-bit value at an offset of -30 from a6, and if negative, clears and then sets a bit in a global variable at offset -36 from a6 using a value derived from d1 and a hardware register.
+- `compute_ciab_mask_from_table_2`: It derives a bit mask from a global variable by clearing one bit chosen by a frame-relative index, and also clears a second bit when a related table entry has its low bit set.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -269,6 +281,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_clr_subq_bra`: Short code fragment that copies 12 to the memory at an offset from a0, then clears the memory at an offset from a0, then subtracts 8 from the memory at an offset from a0, then jumps to another point in the code.
 - `spawn_object_from_parent`: Reads bits 6-7 of the byte at offset 46 of a0, uses them to index a table that sets the byte at offset 45, then clears bit 7 and branches if it was not set.
 - `frag_move_movea_bra_5`: Short code fragment that copies an address to the memory at an offset from a0, then copies a3 to a0, then jumps to another point in the code.
+- `frag_bsr_beq_move_bra`: Short code fragment that calls another routine, then branches if the last result was zero, then copies 65376 to the memory at an offset from a0, then jumps to another point in the code.
+- `update_object_with_proximity_check`: Calls a value-check routine and stores -64 at offset 8 of the object in a0 if it returns nonzero, then checks proximity against a global pointer.
+- `jump_to_release_object_slot`: Jump stub: passes control straight on to release_object_slot.
 - `frag_bsr_bclr_bne_rts`: Short code fragment that calls another routine, then clears bit 7 of the memory at an offset from a0, then calls another routine, then branches if the last result was not zero, then returns.
 - `frag_subq_move_addq_clr_moveq_rts`: Short code fragment that subtracts 1 from the memory at an offset from a0, then copies 16 to the memory at an offset from a0, then copies 12 to the memory at an offset from a0, then adds 8 to the memory at an offset from a0, then clears the memory at an offset from a0, then loads 255 into d0, then returns.
 - `frag_lea_moveq_move_movea_btst_beq_bset`: Short code fragment that loads the address of a location in the code into a5, then loads 0 into d0, then copies the memory at an offset from a0 to d0, then copies an indexed entry from a5 to a5, then tests bit 0 of a fixed memory address, then branches if the last result was zero, then sets bit 6 of the memory at a5, then jumps to another point in the code.
@@ -288,11 +303,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_moveq_move_movea_jmp_2`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a1 to d0, then copies a location in the code to a6, then jumps to the address in a6.
 - `set_state_and_call_loop`: If a condition is not met, stores 12 into the byte at offset 13 of a1 and -128 into the byte at offset 46.
 - `frag_move_rts_4`: Short code fragment that copies 8 to the memory at an offset from a1, then returns.
+- `frag_move_bsr_addq_bne_st_moveq_lea_dbr`: Short code fragment that copies 2 to d1, then calls copy_and_flag_object, then adds 2 to the memory at an offset from a0, then branches if the last result was not zero, then sets the memory at an offset from a0 to all ones, then loads 3 into d7, then loads the address of a location in the code into a6, then calls frag_move_tst_beq_sub_bgt_clr_bra, then loops back while counting down d7, then returns.
 - `frag_move_add_rts`: Short code fragment that copies the memory at an offset from a1 to the memory at an offset from a0, then adds the memory at an offset from a1 to d0, then adds the memory at an offset from a0 to d0, then copies d0 to the memory at an offset from a0, then returns.
 - `frag_move_tst_beq_sub_bgt_clr_bra`: Short code fragment that copies the memory at an offset from a0 to d0, then tests the memory at an offset from a0, then branches if the last result was zero, then subtracts d1 from d0, then branches if the comparison was greater, then clears the memory at an offset from a0, then jumps to another point in the code.
 - `frag_add_cmp_blt_move_rts`: Short code fragment that adds d1 to d0, then compares d0 with 72, then branches if the comparison was less, then copies 1 to the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then returns.
 - `copy_and_flag_object`: Copies data from one object structure to another, specifically copying the word at offset 2 and the long at offset 8 from the source to the destination.
 - `update_object_position`: Updates an object's position coordinates by adding calculated values from a source structure to its current position, then sets up object properties and flags.
+- `tick_countdown_and_update_object`: Tests a 16-bit counter at offset 56 of the object in a0; if nonzero it decrements it and returns, otherwise clears bit 0 of the flags byte and calls a dispatch routine with value 2.
+- `frag_bsr_moveq_subi_subq_bra`: Short code fragment that calls copy_and_scale_position, then loads 4 into d0, then calls frag_jmp, then subtracts 16 from the memory at an offset from a3, then subtracts 8 from the memory at an offset from a3, then jumps to another point in the code.
+- `decrement_counter_and_dispatch_type`: Tests the 16-bit value at offset 56 of the object in a0; if nonzero it decrements it and returns.
+- `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
 - `process_sprite_frame_and_state`: Processes a sprite or entity object pointed to by a0: sets bit d3 in a flag byte at offset 18 of the structure, then checks a global variable.
 - `frag_moveq_move_movea_jsr_bra`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a0 to d0, then copies a location in the code to a6, then calls the routine whose address is in a6, then jumps to another point in the code.
 - `frag_ori_addq_cmpi_bge_rts`: Short code fragment that merges 238 into d1, then merges 4 into d1, then merges 46 into d1, then merges 206 into d1, then merges 6 into d1, then merges 128 into d1, then adds 2 to the memory at an offset from a0, then compares the memory at an offset from a0 with 336, then branches if the comparison was greater or equal, then returns.
@@ -311,6 +331,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_rts_6`: Short code fragment that copies 2 to a fixed memory address, then returns.
 - `frag_bsr_movea_moveq_move_jmp`: Short code fragment that calls another routine, then copies a location in the code to a1, then loads 0 into d0, then copies the memory at an offset from a1 to d0, then copies a location in the code to a6, then jumps to the address in a6.
 - `adjust_object_position`: Clears bit 0 of a byte at offset 0 of a structure, increments a byte at offset 44 of the structure by 2, sets the byte at offset 44 to 46 if it exceeds 45, calculates a word value using a global table and a word at offset 4 of another structure, calls multiple routines, copies data from one structure to another, updates a pointer at offset 14 of the second structure, and returns.
+- `frag_ori_bset_rts`: Short code fragment that merges 6 into the memory at an offset from a4, then merges 44 into the memory at a0 (advancing a0), then sets bit 0 of the memory at a0, then returns.
+- `dispatch_object_type_via_table`: Checks a global state byte against 16 and a separate global flag; if either condition is met it returns.
+- `frag_move_bsr_bne_bra`: Short code fragment that copies the memory at a0 (advancing a0) to the memory just below a2 (moving a2 down), then calls check_proximity_and_trigger_action, then branches if the last result was not zero, then jumps to another point in the code.
+- `frag_clr_move_rts_2`: Short code fragment that clears the memory at an offset from a0, then copies 16 to the memory at an offset from a0, then copies 1 to the memory at an offset from a0, then returns.
+- `frag_move_subq_clr_lea_bra`: Short code fragment that copies 8 to the memory at an offset from a0, then subtracts 1 from a fixed memory address, then clears the memory at an offset from a0, then loads the address of a location in the code into a1, then jumps to another point in the code.
+- `frag_ori_move_bsr_bne_movea_cmpi_bgt_rt`: Short code fragment that merges 6 into d4, then copies 65512 to the memory at an offset from a0, then calls calculate_height_offset, then calls check_proximity_and_trigger_action, then calls process_object_flags, then branches if the last result was not zero, then copies a location in the code to a1, then compares the memory at an offset from a1 with 4, then branches if the comparison was greater, then returns.
+- `advance_animation_frame_counter`: Calls height-offset calculation, collision processing, and flag processing in sequence.
+- `frag_move_movea_lea_bsr_bra`: Short code fragment that copies a0 to the stack, then copies a location in the code to a0, then copies 8 to the memory at an offset from a0, then loads the address of a location in the code into a1, then calls frag_move_bset_rts, then copies the top of the stack to a0, then jumps to another point in the code.
 - `frag_move_addq_bpl_clr_bsr_movea_rts`: Short code fragment that copies a0 to the stack, then copies the memory at an offset from a0 to a fixed memory address, then adds 1 to a fixed memory address, then branches if the last result was not negative, then clears a fixed memory address, then calls another routine, then copies the top of the stack to a0, then returns.
 - `adjust_position_and_call_subroutine`: Loads a pointer table address into a6, reads the count from the byte at offset 44 of a0 into d7.
 - `frag_bsr_dbra_rts`: Short code fragment that calls another routine, then loops back while counting down d7, then returns.
@@ -448,6 +476,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_addq_bset_move_addi_movea_moveq_bs`: Short code fragment that adds 2 to a7, then sets bit 0 of the memory at a1, then copies 24 to the memory at an offset from a0, then adds 150 to a fixed memory address, then copies the memory at an offset from a5 to a1, then loads 3 into d0, then calls another routine, then jumps to another point in the code.
 - `initialize_object_from_table_entry`: Reads a global index, scales it by 4 to select a table entry in a4, calls an initialization routine with value 4, copies words from the table into offsets 56, 52, 40 (doubled), and 20 of the object in a0, sets bit 0, stores a fixed address at offset 14, and loops back.
 - `frag_bra_6`: Short code fragment that jumps to another point in the code.
+- `initialize_object_from_type_data`: Loads a pointer from a table indexed by the word at offset 52 of the object in a0 into a5, and copies a byte from a second table into offset 44.
+- `compute_scaled_offset_and_interpolate`: Sets bits in memory via a3 pointer and the object, then computes a scaled value by reading the byte at offset 44, halving it, subtracting from 15 plus 6 to form a divisor, multiplying an input by 6, dividing by that divisor, and passing the result to an interpolation routine.
 - `calculate_interpolated_value`: Uses a lookup table to calculate an interpolated value and performs arithmetic operations to determine a final result stored in memory.
 - `configure_blitter_clear_tiles`: Decrements a global word counter and resets it to 11 when it goes negative, then configures blitter control and mask registers for a clear operation with a destination modulo of 40.
 - `initialize_blitter`: Configures multiple blitter registers with specific values for graphics operations, then performs nested loops that call another routine with incrementing parameters.
@@ -538,10 +568,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bsr_btst_bne_subq_rts`: Short code fragment that calls another routine, then tests bit 0 of a fixed memory address, then branches if the last result was not zero, then subtracts 1 from d0, then branches if the last result was not zero, then returns.
 - `frag_btst_bne_subq_beq`: Short code fragment that tests bit 0 of a fixed memory address, then branches if the last result was not zero, then subtracts 1 from d0, then branches if the last result was zero.
 - `frag_move_rts_3`: Short code fragment that copies 8 to a fixed memory address, then copies 204 to a fixed memory address, then copies 2 to a fixed memory address, then returns.
+- `frag_move_dbra_moveq_rts`: Short code fragment that copies 65535 to d0, then loops back while counting down d0, then loads 255 into d0, then returns.
+- `bk_refill_bit_buffer`: Depacker bit reader refill: fetches the previous longword of the packed stream, folds it into the checksum and shifts out its lowest bit with a marker bit entering at the top.
 
 ### Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf bytes 19456-22016 (code never loaded by a reference run)
 
 - `reset_cia_keyboard_and_delay`: Reads the CIA-A keyboard serial data register, stores a rotated complement of that byte to a global variable, configures the CIA-A timer low and high bytes to zero and one respectively, sets bit 6 of the CIA-A control register then sets bit 0.
+- `copy_color_palette_entries_2`: Copies 8 consecutive longwords from the source buffer in a0 into three destinations: the COLOR00-BK color register block starting at offset 0, the COLOR16-BGCOLL block starting at offset 32, and a table beginning at a PC-relative address.
+- `frag_move_st_rts_2`: Short code fragment that copies a0 to a fixed memory address, then copies d0 to a fixed memory address, then sets a fixed memory address to all ones, then returns.
 
 ### Shadow Dancer (1991)(U.S. Gold)[cr EP][t +3 Sensics].adf bytes 35840-36864 (code never loaded by a reference run)
 

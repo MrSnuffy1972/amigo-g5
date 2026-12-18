@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (9610878 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (9610894 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 28 raw-word lines |
-| Functions named and described | pass, 73 of 73 named (0 author symbols), 73 of 73 described (21 by rule, 33 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 328 of 328 (100.00%) |
+| Functions named and described | pass, 73 of 73 named (0 author symbols), 73 of 73 described (20 by rule, 34 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 581 of 581 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1234 of 1234 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1338 of 1338 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 4001923 |
-| code | 4414 |
-| data | 5604541 |
+| asset | 4001549 |
+| code | 4782 |
+| data | 5604563 |
 
 ## Code units
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Super Cars (1990)(Gremlin)[1527](Disk 1 of 2).adf:bootblock | 1 | 268 | 22 |
 | Super Cars (1990)(Gremlin)[1527](Disk 1 of 2).ipf#adf:bootblock | 1 | 268 | 22 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 359 | 12 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 463 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 327 | 16 |
 
@@ -39,9 +39,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Super Cars (1990)(Gremlin)[1527]/Super Cars (1990)(Gremlin)[1527](Disk 2 of 2).adf: custom-format (non-DOS) disk, 1758 non-empty blocks: matched against track-loaded segments
 - Super Cars (1990)(Gremlin)[1527]/Super Cars (1990)(Gremlin)[1527](Disk 2 of 2).ipf decoded by disk-analyse to a 901120-byte disk image (tracks: T0.0-79.1: Unformatted*)
 - Super Cars (1990)(Gremlin)[1527]/Super Cars (1990)(Gremlin)[1527](Disk 2 of 2).ipf#adf: custom-format (non-DOS) disk, 1758 non-empty blocks: matched against track-loaded segments
-- runtime segment an address: 174 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 416 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 153 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 164 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Super Cars (1990)(Gremlin)[1527]/Super Cars (1990)(Gremlin)[1527](Disk 1 of 2).adf: blocks 2-1759 (bytes 1024-901120) hold ASCII text
 - Super Cars (1990)(Gremlin)[1527]/Super Cars (1990)(Gremlin)[1527](Disk 1 of 2).ipf#adf: blocks 2-1759 (bytes 1024-901120) hold ASCII text
 - Super Cars (1990)(Gremlin)[1527]/Super Cars (1990)(Gremlin)[1527](Disk 2 of 2).adf: blocks 2-1759 (bytes 1024-901120) hold ASCII text
@@ -112,16 +112,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `frag_clr_move_rts`: Short code fragment that clears the memory at an offset from a1, then copies the memory at a3 to the memory at an offset from a6, then clears the memory at an offset from a3 (2 times in a row), then returns.
 - `frag_cmp_ble_move_add_rts`: Short code fragment that compares d0 with a location in the code, then branches if the comparison was less or equal, then copies a location in the code to d0, then copies d0 to the memory at an offset from a1, then copies the memory at an offset from a3 to d0, then adds the memory at an offset from a3 to d0 (2 times in a row), then copies d0 to the memory at an offset from a1, then returns.
-- `decrement_timer_and_check_mask`: Decrements a 16-bit counter at offset 3 of the structure in a3 if it is positive; when it reaches zero, resets it to its original value and stores two words (with bit 15 set on one) into offsets 150 through 156 of the structure in a6.
+- `decrement_countdown_and_load_word`: Decrements a 16-bit counter at offset 6 of the structure in a3; when it reaches zero, loads a word from offset 2 into a global variable at offset 150 with bit 15 set, then sets the counter to 32767 and loads another word from offset 4 into globals at offsets 154 and 156.
 - `decrement_counters_and_flip_sign`: Decrements two counters in a channel structure and accumulates other fields into a running total; it returns early while the first counter is still nonzero, and when the second counter expires it reloads it from another structure and flips the sign of a field.
 - `mask_interrupt_status_bits`: Masks a global value with a fixed bit pattern, shifts it right seven bits and stores the result, then returns the input word unchanged; the listed facts also name the DMA and interrupt enable and request registers as touched.
-- `poll_global_word_and_decrement_counters`: Reads a global word at PC-relative offset 310 into d0 and branches back if it is zero.
-- `reset_event_and_copy_track_word`: Clears a 16-bit field at offset 10 of the structure pointed to by a1, then copies a 16-bit word from the table in a3 into offset 150 of the structure in a6 and zeroes the next word at offset 6 of that table entry.
-- `process_scripted_event_sequence`: Processes a scripted event sequence stored as bytecode in a structure pointed to by a4, using a countdown at offset 9 to pace events and a pointer at offset 1 to walk through the byte stream.
-- `dispatch_byte_command_to_structure`: Reads a command byte from the stream in a3 and dispatches on its value: values below 137 use a two-level lookup table to set a pointer at offset 14 of the structure in a4; values 192 through 198 each toggle or clear specific flag bytes and copy subsequent data bytes into fields at offsets 16, 21, 22, 31, 33, 43, 45, and 66 of the structure.
+- `decrement_counters_and_clear_flag`: Reads a 16-bit value from a global variable at PC-relative offset 310, decrements a second global at offset 312, then decrements a third global at offset 308; if the last result is non-negative it branches back to re-read the first value, otherwise it clears a byte at a global near PC-relative offset -1016 and branches away.
+- `initialize_race_track_state`: Calls another routine to mask interrupt status bits, sets bit 1 of the CIAA PRA register, stores timing values at offsets 156 and 154 in the structure pointed to by a6, then uses a byte from D0 as an index into a table of word-sized offsets to compute four base addresses for track segments spaced 68 bytes apart.
+- `clears_track_segment_state`: Clears a 16-bit word at offset 10 of the track segment structure pointed to by a1, then copies a 16-bit value from the table in a3 into a global variable at offset 150 of the data in a6 and zeroes a word at offset 6 of that table entry.
+- `process_segment_event_stream`: Processes a segment event stream by decrementing a frame counter at offset 9, parsing command bytes (254 sets a parameter byte, 255 terminates the segment, 253 stores a signed value, values below negative 16 reload the frame counter, others write to a global table), and when the frame counter expires looks up a sprite pointer from a command byte via a lookup table.
+- `process_object_command_byte`: Reads a command byte from the stream in a3 and dispatches on its value: low values select a sprite pointer via two lookup tables into offset 14 of the structure in a4; values below negative 64 store a masked nibble at offset 56; specific codes in the range negative 64 to negative 58 set or clear flags at offsets 31, 42, and 43 and copy operand bytes into fields at offsets 32 through 34, 44 through 47, and 66.
 - `update_timer_counter`: When a timer flag is set, updates a slope value from a 16-bit delta when its sign bit is set and clears that bit; then either accumulates the value into an output short and decrements a byte counter, or decrements a second counter while it is nonzero.
-- `update_timed_event_with_bounds_check`: Checks that two flag bytes at offsets 48 and 51 of the structure in a4 are nonzero, then decrements a countdown byte at offset 50.
-- `fall_through_entry`: Entry point part-way through straight-line code: runs two instructions (btst.l, ori.b) and then falls through into the code that follows, with no return of its own.
+- `advance_segment_timer_and_reload`: Checks that two flag bytes at offsets 48 and 51 in the structure pointed to by a4 are nonzero, then decrements a counter at offset 50; when it reaches zero, it decrements the byte at offset 51, reloads the counter from offset 49, adds two 16-bit values at offsets 52 and 54, and if the sum is negative relative to a word at offset 12 of a pointer stored at offset 26, it clears the byte at offset 51.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

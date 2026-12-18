@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2703360 top-level bytes in 117 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 916 of 916 named (0 author symbols), 916 of 916 described (131 by rule, 268 by the local model) |
+| Functions named and described | pass, 912 of 912 named (0 author symbols), 912 of 912 described (131 by rule, 268 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 14893 of 14893 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 53683 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 28246 of 28246 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 28242 of 28242 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2253699 |
-| code | 102694 |
-| data | 287843 |
+| code | 102598 |
+| data | 287939 |
 | padding | 27380 |
 | unused | 31744 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3).adf:INDY | 3 | 26094 | 773 |
+| Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3).adf:INDY | 3 | 26064 | 769 |
 | Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3).adf:endcli | 2 | 208 | 2 |
 | icon.library | 10 | 1424 | 110 |
 | Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3).adf:loadwb | 12 | 536 | 30 |
@@ -607,8 +607,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `install_callback_and_configure`: Sets two global variables to fixed values, stores the addresses of a shared record and of a routine into a global control block, then calls a library function with a constant argument.
 - `call_library_with_global_pointer`: Passes a fixed argument of 5 and the address of a global block to a library function and returns.
 - `forward_argument_to_routine`: Forwards its single argument to one routine and returns that same value unchanged, acting as a thin wrapper.
-- `compare_pointers_and_return_first_pointer`: Pushes a 16-bit value and two pointers from a structure onto the stack, calls a comparison routine, and returns the first pointer in d0.
-- `compare_pointers_and_return_second`: Pushes a 16-bit value and two pointers from a structure onto the stack, calls a comparison routine, and returns the second pointer in d0.
 - `clamp_value_to_limit`: Calls routines to read a value from a structure and to compute a size from two of its fields, passes the results on, and returns the reported value capped at 64000.
 - `tiny_move`: Small routine of 1 instruction that copies d0 to d5.
 - `build_room_file_name_list`: Walks a linked list of records, copying each name with a trailing colon into a table of up to nine string slots, then looks up a room file by name and sets a failure flag when neither lookup succeeds.
@@ -715,7 +713,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `read_file_and_check_error`: The decompiler output was unavailable, so this description covers only the listed calls: it calls the DOS read wrapper, the error-query wrapper and one further routine.
 - `safe_memory_copy`: Copies a counted block of bytes from source to destination, copying backwards when the destination lies above the source so that overlapping areas are preserved.
 - `open_dos_library_or_alert`: Opens the DOS library by name through the executive library, first calling the supervisor entry when a flag is set; if the open fails it calls the alert routine, otherwise it calls one further routine.
-- `initialize_dos_library`: Initializes a DOS library object using a string reference and stores its result in a global variable at offset 104.
 - `return_from_library_attempt`: This routine is an empty function that serves as a return point following a call to an operating system library function.
 - `initialize_manx_object`: Allocates a block sized by a count times six bytes, writes the four-character marker MANX into a header, sets its initial state fields, makes DOS wrapper calls for the current directory, input, output and file opening, and runs a setup routine on the result.
 - `parse_command_line_arguments`: Splits a command line into arguments at spaces, honouring double-quoted text and doubled quotes, copies the arguments into a newly allocated buffer, and builds a pointer array of them ending with a null entry.
@@ -758,7 +755,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_global_data_block`: Passes a shared four-byte block and its size to one routine, forwards the returned value to a second routine, then calls a third routine.
 - `call_function_pointer`: Calls a shared function pointer when it is set, then calls one further routine.
 - `process_global_state_updates`: Runs one state-update pass: it calls a helper for each entry of a table when that table exists, invokes a stored callback when set, clears or writes several shared pointers, and when a status bit is set calls a supervisor-level library routine before finishing its updates.
-- `process_global_state_updates_2`: Processes global state updates by checking several conditions and calling library functions with parameters loaded from specific memory locations.
 - `nop_padding_sequence_2`: This routine is empty and consists of padding instructions used to align subsequent code or data.
 - `close_file_slot`: Closes the file held in an entry of the open-file table unless the entry is marked as shared, then clears the entry.
 - `call_close`: Wrapper that calls the dos library function Close and returns its result to the caller.

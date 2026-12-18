@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901120 top-level bytes in 21 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 7 raw-word lines |
-| Functions named and described | pass, 1566 of 1566 named (0 author symbols), 1566 of 1566 described (792 by rule, 716 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 81 of 81 (100.00%) |
+| Bytes classified (901184 top-level bytes in 22 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 7 raw-word lines |
+| Functions named and described | pass, 1577 of 1577 named (0 author symbols), 1577 of 1577 described (799 by rule, 720 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3791 of 3791 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 30651 of 30651 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 30678 of 30678 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 606534 |
-| code | 114668 |
-| data | 175076 |
+| code | 114784 |
+| data | 175024 |
 | padding | 4842 |
 
 ## Code units
@@ -29,18 +29,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | echo | 2 | 117 | 2 |
 | Port-Handler | 1 | 308 | 1 |
 | Disk-Validator | 1 | 332 | 1 |
-| Ram-Handler | 1 | 1020 | 43 |
+| Ram-Handler | 1 | 1020 | 55 |
 | narrator.device | 3 | 3782 | 268 |
 | translator.library | 2 | 490 | 50 |
-| Alien Strike (1987)(Diamond Games).adf:zaftig | 2 | 11993 | 339 |
+| Alien Strike (1987)(Diamond Games).adf:zaftig | 2 | 12009 | 332 |
 | Alien Strike (1987)(Diamond Games).adf:puppychow | 2 | 12593 | 861 |
 | Alien Strike (1987)(Diamond Games).adf:bootblock | 1 | 16 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 6 |
 
 ## Cases handled
 
 - alien strike (1987)(diamond games)/Alien Strike (1987)(Diamond Games).adf: file Pic5 (header 12288 bytes, blocks hold 12688): its blocks are judged as raw blocks outside the filesystem
 - alien strike (1987)(diamond games)/Alien Strike (1987)(Diamond Games).adf: file PIC9 (header 48164 bytes, blocks hold 3904): its blocks are judged as raw blocks outside the filesystem
-- reference crashes at an address (OSHLE RUNAWAY: PC reached an address after an address (op 4E47) A7=an address (A7)=an address, slid to exec.library -an address): 557 executed addresses of the slide through empty memory after it (an address) are not game code and are excluded from proof 4
+- runtime segment an address (play-rs-m1500-unpk00): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - alien strike (1987)(diamond games)/Alien Strike (1987)(Diamond Games).adf: blocks 2-21 (bytes 1024-11264) outside the filesystem hold data, not code (opcode density 0.005, entropy 7.13)
 - alien strike (1987)(diamond games)/Alien Strike (1987)(Diamond Games).adf: blocks 30-32 (bytes 15360-16896) outside the filesystem hold data, not code (opcode density 0.012, entropy 6.98)
 - alien strike (1987)(diamond games)/Alien Strike (1987)(Diamond Games).adf: blocks 929-929 (bytes 475648-476160) outside the filesystem hold data, not code (opcode density 0.004, entropy 6.42)
@@ -116,6 +117,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_moveq_lea_jsr_jmp`: Short code fragment that copies the memory at an offset from a2 to the memory at an offset from a1, then loads 254 into d2, then copies the memory at an offset from a1 to d1, then loads 68 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then jumps to the address in a6.
 - `frag_move_moveq_lea_jsr_tst_bne_bra_3`: Short code fragment that copies d3 to d2, then copies the memory at an offset from a1 to d1, then loads 24 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
 - `update_grid_data_2`: Copies data between memory locations based on calculated offsets, updates counters and status flags, and performs conditional jumps based on comparison results.
+- `frag_tst_bne_move_bra`: Short code fragment that tests d1, then branches if the last result was not zero, then copies the memory at an offset from a2 to d1, then jumps to another point in the code.
+- `frag_move_bra_7`: Short code fragment that copies the memory at an offset from a2 to the memory at an offset from a1, then jumps to another point in the code.
+- `update_pointer_entry`: Loads a long value from memory at offset 4 of a1 into d1, shifts it left by two bits, then copies a value from a0 indexed by that shifted value to offset 4 of a1.
+- `frag_move_lsl_jmp`: Short code fragment that copies the memory at a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then jumps to the address in a6.
+- `frag_move_bra_8`: Short code fragment that copies the memory at an offset from a2 to the memory at an offset from a1, then jumps to another point in the code.
+- `validate_and_update_entry`: Loads a long value from offset 8 of a1 into d1, shifts it left by two bits, and copies a value from a0 indexed by that shifted value to offset 8 of a1.
+- `frag_moveq_movea_jsr_move_tst_bne_bra_2`: Short code fragment that loads 6 into d1, then loads 24 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `initialize_and_process_4`: Loads a long value from memory at offset 56 of a2 into a4, then calls another routine through a5.
+- `frag_tst_bne_moveq_bra`: Short code fragment that tests d1, then branches if the last result was not zero, then loads 255 into d1, then jumps to another point in the code.
+- `frag_move_add_lsr_bra`: Short code fragment that copies 600 to d1, then adds a2 to d1, then shifts d1 right by 2, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `compare_and_copy_entry`: Loads a long value from offset 4 of a1 into d1, shifts it left by two bits, and copies a value from a0 indexed by that shifted value to offset 4 of a1.
+- `swap_memory_entries`: Loads a long value from offset 0 of a1 into d1, shifts it left by two bits, loads a long value from offset 4 of a1 into d2, shifts it left by two bits, and copies a value from a0 indexed by the first shifted value to a0 indexed by the second shifted value.
 - `frag_nop_clr_move_bra`: Short code fragment that pauses for one no-operation step, then clears the memory at an offset from a1, then copies d2 to the memory at an offset from a1, then jumps to another point in the code.
 - `copy_structure_elements`: Moves data between memory locations using calculated addresses derived from register values and array indices, then increments a counter and performs a conditional branch.
 
@@ -449,10 +462,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_indirect_jump`: Calculates an offset from input parameters, performs bounds checking, and executes an indirect jump to a function pointer based on that offset.
 - `trigger_trap_seven`: Moves a value from one register to another, sets a register to a fixed value, executes a system trap, and returns with the set value.
 - `initialize_exception_structure`: Initializes an exception handling structure by copying data from stack locations to a structure at a pointer, updating several fields in that structure, and returning with conditional logic.
-- `frag_move_cmpi_bne_jmp`: Short code fragment that copies the memory at an offset from a6 to d5, then compares d5 with 15, then branches if the last result was not zero, then copies the user stack pointer to a0, then copies the memory at an offset from a0 to the memory at an offset from a6, then jumps to another point in the code.
-- `frag_move_cmpi_bne_clr_jmp`: Short code fragment that copies the memory at an offset from a6 to d5, then compares d5 with 16, then branches if the last result was not zero, then clears the memory at an offset from a6 (2 times in a row), then jumps to another point in the code.
-- `frag_move_cmpi_bcs_jmp`: Short code fragment that copies the memory at an offset from a6 to d5, then compares d5 with 9, then branches if the carry flag is set, then copies the user stack pointer to a0, then copies the memory at a0 to the memory at an offset from a6, then jumps to another point in the code.
-- `initialize_structure_and_return`: Copies data from stack locations to a structure at a pointer, updates several fields in that structure, and returns from an exception handler.
 - `function_epilogue`: Function exit sequence shared or jumped to by a routine: removes the stack frame with unlk, then returns to the caller.
 - `frag_movea_move_ext_addi_rts`: Short code fragment that copies a fixed memory address to a7, then copies a fixed memory address to d0, then copies d0 to the stack, then copies a fixed memory address to d5, then sign-extends d5, then adds 501 to d5, then copies d5 to d0, then returns.
 - `check_stack_and_trap`: Calculates a stack address based on input parameters, compares it against a value in a structure, and executes a system trap if the condition is met.
@@ -461,13 +470,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `restore_context_via_pointer`: Saves the current stack pointer, pushes several values onto the stack, restores registers from a location pointed to by an offset in a structure, and returns from an exception.
 - `setup_interrupt_handler`: Sets the interrupt mask to a specific value, restores a data register from the stack, compares it with a fixed byte value, and branches if they don't match.
 - `frag_tst_subq_bne_andi_or_rte`: Short code fragment that tests the top of the stack, then subtracts 2 from d0, then branches if the last result was not zero, then masks the top of the stack with 63743, then merges d1 into the top of the stack, then returns from the exception.
-- `frag_subq_bne_move_rte`: Short code fragment that subtracts 1 from d0, then branches if the last result was not zero, then copies d1 to the top of the stack, then returns from the exception.
-- `frag_subq_bne_move_rte_2`: Short code fragment that subtracts 1 from d0, then branches if the last result was not zero, then copies 8192 to the status register, then returns from the exception.
-- `frag_subq_bne_nop_rte`: Short code fragment that subtracts 1 from d0, then branches if the last result was not zero, then pauses for one no-operation step, then returns from the exception.
-- `frag_subq_bne_move_jsr_rte`: Short code fragment that subtracts 1 from d0, then branches if the last result was not zero, then copies d1 to d0, then calls another routine, then returns from the exception.
-- `setup_stack_and_jump`: Clears several stack locations, copies fixed addresses to the stack, sets up a pointer in a register, and branches to a jump target.
 - `frag_movea_move_moveq_rts`: Short code fragment that copies a fixed memory address to a7, then copies a fixed memory address to d0, then copies d0 to the stack, then loads 0 into d0, then returns.
-- `frag_move_suba_andi_rte`: Short code fragment that copies a0 to the user stack pointer, then subtracts a6 from a6, then masks the top of the stack with 55551, then returns from the exception.
 - `multiply_and_store_results`: Performs several 16-bit multiplications using values from a structure in a6, performs additions with carry, and stores the resulting long values back into the structure at offsets 8 and 12.
 - `divide_and_accumulate`: Carries out division operations on long values from a structure in a6, handles overflow conditions with specific bit manipulation, and stores the quotient and remainder back into the structure at offsets 8 and 12.
 - `perform_fixed_point_arithmetic`: Performs fixed-point arithmetic operations on input values, including bit manipulation, multiplication, addition, and division, then stores the result back to memory with conditional adjustments.
@@ -770,6 +773,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_bsr_addq_jmp`: Short code fragment that copies a fixed memory address to the stack, then copies 1 to the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
 - `frag_move_bsr_addq_jmp_2`: Short code fragment that copies a fixed memory address to the stack, then copies 2 to the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
 - `update_alien_counter`: Decrements a counter in a table and clears a global variable when the counter reaches zero, then performs conditional operations based on the counter's value.
+- `frag_btst_move_clr_bsr_addq_jmp`: Short code fragment that tests bit d0 of d2, then copies a fixed memory address to the stack, then clears the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `frag_move_bsr_addq_jmp_3`: Short code fragment that copies a fixed memory address to the stack, then copies 1 to the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `process_battle_turn_cycle`: Updates render data, processes object frames, and toggles an active player index.
 - `initialize_structure_data`: Initializes multiple fields in a data structure based on calculated values from global variables and input parameters, then increments counters and sets flags.
 - `frag_move_jmp_3`: Short code fragment that copies 4 to a fixed memory address (2 times in a row), then jumps to another point in the code.
 - `frag_move_jmp_4`: Short code fragment that copies 5 to a fixed memory address (2 times in a row), then jumps to another point in the code.
@@ -1597,9 +1603,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_jmp_256`: Short code fragment that jumps to another point in the code.
 - `frag_move_cmpi_bls_jmp`: Short code fragment that copies 3 to a fixed memory address (2 times in a row), then copies 4 to a fixed memory address, then compares a fixed memory address with 15, then branches if the comparison was lower or same (unsigned), then jumps to another point in the code.
 - `frag_move_add_lea_cmpi_bcc_addq_bra_2`: Short code fragment that copies a fixed memory address to d5, then adds d5 to d5, then loads the address of a fixed memory address into a4, then copies 1 to an indexed entry from a4, then compares a fixed memory address with 15, then branches if the carry flag is clear, then adds 1 to a fixed memory address, then jumps to another point in the code.
-- `frag_move_jmp_13`: Short code fragment that copies 3 to a fixed memory address (2 times in a row), then copies 2 to a fixed memory address, then jumps to another point in the code.
-- `initialize_game_objects_3`: Sets specific values in global variables, performs multiplication and address calculations, then calls multiple routines with various parameters including word and byte values from memory locations.
-- `frag_jmp_257`: Short code fragment that jumps to another point in the code.
-- `initialize_game_state_4`: Sets a global variable to 1, loads a word value from a table, multiplies it by 100, calculates an address offset, pushes that address onto the stack, calls a routine, and then checks a condition to either branch or continue execution.
 
 The function list continues in: g2656-recovery-functions-2.md.

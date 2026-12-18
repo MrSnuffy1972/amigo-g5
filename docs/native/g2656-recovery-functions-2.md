@@ -5,6 +5,10 @@
 ### Alien Strike (1987)(Diamond Games).adf:puppychow
 (continued)
 
+- `frag_move_jmp_13`: Short code fragment that copies 3 to a fixed memory address (2 times in a row), then copies 2 to a fixed memory address, then jumps to another point in the code.
+- `initialize_game_objects_3`: Sets specific values in global variables, performs multiplication and address calculations, then calls multiple routines with various parameters including word and byte values from memory locations.
+- `frag_jmp_257`: Short code fragment that jumps to another point in the code.
+- `initialize_game_state_4`: Sets a global variable to 1, loads a word value from a table, multiplies it by 100, calculates an address offset, pushes that address onto the stack, calls a routine, and then checks a condition to either branch or continue execution.
 - `frag_jmp_258`: Short code fragment that jumps to another point in the code.
 - `frag_clr_tst_bne_move_jmp`: Short code fragment that clears a fixed memory address (2 times in a row), then tests a fixed memory address, then branches if the last result was not zero, then copies 1 to a fixed memory address (2 times in a row), then jumps to another point in the code.
 - `frag_move_cmpi_bne_clr_jmp_3`: Short code fragment that copies a fixed memory address to d5, then compares d5 with 2, then branches if the last result was not zero, then clears a fixed memory address (2 times in a row), then jumps to another point in the code.
@@ -56,3 +60,12 @@
 ### Alien Strike (1987)(Diamond Games).adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `frag_move_jmp_14`: Short code fragment that copies 7 to the stack, then jumps to another point in the code.
+- `frag_move_jmp_15`: Short code fragment that copies 8 to the stack, then jumps to another point in the code.
+- `frag_move_jmp_16`: Short code fragment that copies 9 to the stack, then jumps to another point in the code.
+- `frag_move_jmp_17`: Short code fragment that copies 10 to the stack, then jumps to another point in the code.
+- `frag_move_jmp_18`: Short code fragment that copies 11 to the stack, then jumps to another point in the code.

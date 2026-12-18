@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (901120 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 6 raw-word lines |
-| Functions named and described | pass, 718 of 718 named (120 author symbols), 718 of 718 described (183 by rule, 514 by the local model) |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 7 raw-word lines |
+| Functions named and described | pass, 728 of 728 named (120 author symbols), 728 of 728 described (188 by rule, 519 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1507 of 1507 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 14467 of 14595 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 14680 of 14808 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 340407 |
-| code | 54250 |
-| data | 85975 |
+| code | 54960 |
+| data | 85265 |
 | padding | 3208 |
 | unused | 417280 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Type | 2 | 188 | 2 |
+| Type | 2 | 401 | 12 |
 | setfont | 23 | 877 | 39 |
 | cls | 3 | 19 | 1 |
 | border | 3 | 1800 | 114 |
@@ -57,6 +57,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `move_and_branch`: Moves a longword from one register to another and then performs a relative branch.
+- `initialize_type_from_definition_table`: Clears several fields (offsets 208, 212, 632, 604, 608, 612) in the structure pointed to by a2 and the type definition structure in a1, then reads entries from a definition table indexed by a counter at offset 216 of a1 via repeated calls that return values in d0 and pointers in a0/a1.
+- `frag_bra_5`: Short code fragment that jumps to another point in the code.
+- `frag_moveq_move_bra`: Short code fragment that loads 255 into d1, then copies d1 to the memory at an offset from a2, then jumps to another point in the code.
+- `frag_moveq_move_bra_2`: Short code fragment that loads 255 into d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `read_type_byte_and_dispatch`: Computes an index by shifting the word at offset 216 of the structure in a1 left by two and adding the value at offset 220, then reads a byte from the table in a0 at that index into d2.
+- `dispatch_type_byte_result`: Computes an index from offsets 216 and 220 of the structure in a1, reads a byte from the table in a0 at that index into d2, then calls through a5 with command code 236 in d0 and a4 loaded from offset 300 of a2.
+- `advance_type_sequence_index`: Increments a counter at offset 220 of the structure in a1, then reads a byte from a table indexed by the value at offset 216 of a1 and compares it to the counter; if the counter exceeds the table entry it branches away.
+- `initialize_type_data_structures`: Sets a global flag at offset 616 of the structure in a2 to 1, then repeatedly calls a routine via a5 with type code 228 and source pointers from offsets 216, 220, and 148 of the structure in a2, storing results into fields at offsets 208 of a1 and 600 of a2.
+- `frag_bra_6`: Short code fragment that jumps to another point in the code.
+- `frag_move_movea_jsr_jmp`: Short code fragment that copies 228 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to the address in a6.
 
 ### setfont
 

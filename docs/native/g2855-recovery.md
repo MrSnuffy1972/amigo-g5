@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (901360 top-level bytes in 27 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 132 of 132 named (0 author symbols), 132 of 132 described (41 by rule, 72 by the local model) |
+| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 4 raw-word lines |
+| Functions named and described | pass, 141 of 141 named (0 author symbols), 141 of 141 described (46 by rule, 76 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1403 of 1404 (99.93%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3489 of 3490 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3690 of 3691 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 395079 |
-| code | 12878 |
-| data | 146836 |
+| code | 13548 |
+| data | 146166 |
 | padding | 5063 |
 | unused | 341504 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Beat It (1988)(Softgang)[cr GSC].adf:install | 3 | 406 | 7 |
 | install | 3 | 406 | 7 |
-| Beat It (1988)(Softgang)[cr GSC].adf:Type | 2 | 140 | 3 |
+| Beat It (1988)(Softgang)[cr GSC].adf:Type | 2 | 341 | 12 |
 | Port-Handler | 1 | 306 | 1 |
 | Disk-Validator | 1 | 386 | 1 |
 | Beat It (1988)(Softgang)[cr GSC].adf:GSCINTRO | 2 | 142 | 8 |
@@ -82,6 +82,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer_3`: Walks a linked list to find the maximum value in a field, writes a header with that value, fills a buffer with sequential words, and sets up a stack frame for a subsequent call.
 - `frag_move_bra_3`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+- `initialize_entity_state`: Clears multiple fields at offsets 212, 216, 220, 600, 636, 640, and 644 of the structure in a2, then conditionally reads indexed values from a table pointed to by a0 using an index from offset 216 of the structure in a1.
+- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `frag_moveq_move_bra_2`: Short code fragment that loads 255 into d1, then copies d1 to the memory at an offset from a2, then jumps to another point in the code.
+- `frag_moveq_move_bra_3`: Short code fragment that loads 255 into d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `dispatch_event_code_from_table`: Computes an index by combining the value at offset 216 of a1 (shifted left by two) with the counter at offset 220, reads a byte from a table in a0 at that index, and calls a function pointer in a5 with code 236 as argument.
+- `advance_step_counter_and_check_bounds`: Increments a 32-bit counter at offset 220 of a1, then reads a byte from a table in a0 indexed by the value at offset 216 of a1 (shifted left by 2) and compares it to the counter; if the counter is greater or equal, it branches away.
+- `initialize_sub_resources_via_dispatcher`: Sets a global flag at offset 616 of the structure in a2 to 1, then repeatedly calls the routine at a5 with command 228 and pointers loaded from offsets 216, 220, 148, 248, and 292 of a2.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `frag_move_movea_jsr_jmp`: Short code fragment that copies 228 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to the address in a6.
 - `free_channel_audio_buffers`: Frees audio channel buffers by calling a deallocation routine (function 12) for two pairs of channels, each pair guarded by a non-zero pointer check at offsets 604 and 608 in the structure pointed to by a2.
 
 ### Port-Handler

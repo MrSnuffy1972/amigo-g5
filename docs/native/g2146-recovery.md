@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901760 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 988 of 988 named (0 author symbols), 988 of 988 described (148 by rule, 118 by the local model) |
+| Functions named and described | pass, 992 of 992 named (0 author symbols), 992 of 992 described (148 by rule, 118 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5100 of 5100 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 26068 of 26070 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 26164 of 26166 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2905 |
-| code | 85072 |
-| data | 31311 |
+| code | 85084 |
+| data | 31299 |
 | padding | 3208 |
 | unused | 779264 |
 
@@ -29,8 +29,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Battle Chess (1988)(Interplay)[cr QTX][v Byte Bandit][a2].adf:Icon.Library | 15 | 1463 | 109 |
 | Battle Chess (1988)(Interplay)[cr QTX][v Byte Bandit][a2].adf:EndCLI | 2 | 208 | 2 |
-| Battle Chess (1988)(Interplay)[cr QTX][v Byte Bandit][a2].adf:ChessToDH0 | 3 | 1972 | 105 |
-| Battle Chess (1988)(Interplay)[cr QTX][v Byte Bandit][a2].adf:BattleChess | 3 | 21827 | 640 |
+| Battle Chess (1988)(Interplay)[cr QTX][v Byte Bandit][a2].adf:ChessToDH0 | 3 | 1974 | 107 |
+| Battle Chess (1988)(Interplay)[cr QTX][v Byte Bandit][a2].adf:BattleChess | 3 | 21830 | 642 |
 | Battle Chess (1988)(Interplay)[cr QTX][v Byte Bandit][a2].adf:LoadWB | 11 | 362 | 22 |
 | Battle Chess (1988)(Interplay)[cr QTX][v Byte Bandit][a2].adf:bootblock | 1 | 231 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 98 | 98 |
@@ -38,7 +38,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - runtime segment an address: 52 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 6 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 5 immediate, 1 branch displacement
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 7 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 6 immediate, 1 branch displacement
 
 ## Cracktros (kept, not protection)
 
@@ -199,6 +199,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_disk_status_field`: Marks the disk status as unset with minus one and returns the stored disk value.
 - `build_command_packet_buffer`: Clears a 132-byte buffer, copies the argument string into it after a leading byte, and sets two bytes of the packet to fixed values.
 - `fill_bytes_with_value`: Fills a memory block with a given byte value, counting down through a 32-bit length.
+- `setup_dos_context`: Initializes a DOS context by loading a pointer from memory at offset 3456 into a1, calling a library function with -408(a6), storing the result at offset 322 of a4, and branching based on the zero flag of the result.
 - `return_from_subroutine`: This routine is empty and performs only a return instruction.
 - `allocate_tagged_dos_context`: Allocates a block sized from a stored count and returns early if the allocation fails.
 - `tiny_move`: Small routine of 1 instruction that copies d0 to d5.
@@ -224,6 +225,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compute_string_length`: Walks a zero-terminated byte string from its start address until it finds the terminator, then returns the number of bytes before it.
 - `call_optional_hook_then_forward`: If a function pointer stored in the base-register block is set, it calls that pointer first, then passes its argument to a helper routine.
 - `release_program_resources`: Releases in turn a table of allocated entries, a set of blocks and handles held in globals, and library or device resources, skipping any that are unset.
+- `execute_callback_chain_6`: Checks two conditions in memory at offsets 338(a4) and 354(a4), performs conditional jumps, pushes values onto the stack, calls functions via indirect table lookup, and handles library vector calls with specific parameters.
 - `tiny_move_unlk_rts`: Small routine of 3 instructions that copies (a7)+ to d4, then removes the stack frame held in a5, then returns.
 - `close_table_entry_handle`: Looks up an entry in a table by index and returns an error status, after recording an error code, when the index is out of range or the entry is empty.
 - `multiply_32_bit_values`: Computes the upper 32 bits of the product of two 32-bit inputs from their 16-bit halves, using cross partial products.
@@ -465,6 +467,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `start_frame_sequence_playback`: Counts the words of a sequence ending with a 65535 terminator when it has not been counted yet, then sets its playback state and a fixed frame value.
 - `decrement_byte_at_offset`: Decrements a byte at offset 4 of a structure pointed to by a2 if it is non-zero, then returns.
 - `build_string_table_and_extract`: Builds a table of pointers to null-terminated strings, then extracts a comma-separated value from one of them and copies the following carriage-return-terminated text into a buffer.
+- `process_text_input`: Copies characters from a source string to a destination buffer, calculates memory addresses using offsets, performs text input line reading, compares character values with case insensitivity, and manages state restoration after processing.
 - `advance_text_sequence_record`: Advances a record through a stored sequence of entries, loading the current entry's fields and calling helpers for each step.
 - `start_frame_sequence_playback_2`: Counts the words of a sequence ending with a 65535 terminator when it has not been counted yet, then sets its playback state and a fixed frame value.
 - `step_sequence_record_pointer`: Steps a record through its sequence of entries, loading the current entry, calling helpers for it and storing the advanced pointer.
@@ -812,6 +815,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `to_uppercase_ascii_letter`: Returns the uppercase form of a lowercase ASCII letter and leaves other characters unchanged.
 - `to_lowercase_ascii_letter`: Returns the lowercase form of an uppercase ASCII letter and leaves other characters unchanged.
 - `clear_state_and_start_library`: Clears a block of about 34,000 bytes of program state, records the stack frame and the library base, and calls a library routine.
+- `initialize_library_context`: Sets up a library context by loading a pointer from memory at offset a fixed address into a1, calling a library function with -408(a6), storing the result at offset 11724 of a4, and branching based on the zero flag of the result.
 - `return_immediately_2`: This routine performs no operations and returns to its caller immediately.
 - `allocate_and_init_table_entry`: Allocates a table of six-byte entries sized from a stored count and, on success, initialises several fields and writes the four-character tag MANX into a stored structure.
 - `allocate_indexed_table_string`: Looks up an entry in an indexed table, allocates a buffer sized by the entry's length plus two, copies the entry's text into it, and returns the buffer.

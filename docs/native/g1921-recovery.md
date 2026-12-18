@@ -6,31 +6,34 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (905568 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 13 of 13 named (0 author symbols), 13 of 13 described (0 by rule, 3 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 220 of 220 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 428 of 428 instructions identical in start and length, 0 mismatches |
+| Bytes classified (2707824 top-level bytes in 76 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 4 raw-word lines |
+| Functions named and described | pass, 15 of 15 named (0 author symbols), 15 of 15 described (3 by rule, 6 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 237 of 237 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 51641 bytes, 0 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 441 of 441 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 35828 |
-| code | 1860 |
-| data | 511016 |
-| unused | 356864 |
+| asset | 1609970 |
+| code | 1894 |
+| data | 692853 |
+| padding | 17571 |
+| unused | 385536 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][h Team-X][t +1 FLT].adf:bootblock | 1 | 63 | 2 |
-| logged disk load from Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][h Team-X][t +1 FLT].adf boot-block load | 1 | 0 | 0 |
+| logged disk load from Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][h Team-X][t +1 FLT].adf boot-block load | 1 | 13 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 83 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 121 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 161 | 4 |
+| 23.LFL (raw code file, load address unknown) | 1 | 0 | 0 |
+| 24.LFL (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
@@ -40,8 +43,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][h team-x][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][h Team-X][t +1 FLT].adf: the boot block reads 35328 bytes from disk offset 865792 to an address (found statically); recovered as a unit
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 78 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 75 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 92 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 10 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- indiana jones and the last crusade (1989)(lucasfilm games)(disk 2 of 3)/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 2 of 3).adf:Rooms/23.LFL: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- indiana jones and the last crusade (1989)(lucasfilm games)(disk 2 of 3)/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 2 of 3).adf:Rooms/24.LFL: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 jump target
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][h team-x][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][h Team-X][t +1 FLT].adf: 1 logged loads cover 35328 bytes of the image
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][h team-x][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][h Team-X][t +1 FLT].adf: 1 track-loaded blocks found in recovered runtime segments and classified through them
@@ -119,6 +124,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][h team-x][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][h Team-X][t +1 FLT].adf: blocks 1661-1663 (bytes 850432-851968) outside the filesystem hold data, not code (opcode density 0.005, entropy 6.14)
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][h team-x][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][h Team-X][t +1 FLT].adf: blocks 1672-1672 (bytes 856064-856576) outside the filesystem hold data, not code (opcode density 0.020, entropy 6.55)
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][h team-x][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][h Team-X][t +1 FLT].adf: blocks 1683-1684 (bytes 861696-862720) outside the filesystem hold data, not code (opcode density 0.000, entropy 4.58)
+- indiana jones and the last crusade (1989)(lucasfilm games)(disk 2 of 3)/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 2 of 3).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- indiana jones and the last crusade (1989)(lucasfilm games)(disk 3 of 3)/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 3 of 3).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- 2 never-loaded region(s), 51641 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 - 53 packed track region(s), 314880 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -137,6 +145,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_display_window_registers`: Boot block that writes the display window, data fetch and bitplane modulo registers and the bitplane control registers, and touches the DMA control register and the vertical position register.
 - `configure_two_structures_with_call`: Writes configuration words and long values into two structures at fixed offsets, with one library call at offset minus 456 between the two sets of writes.
 
+### logged disk load from Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][h Team-X][t +1 FLT].adf boot-block load
+
+- `frag_move_roxr_ori_rts`: Short code fragment that copies 133 to the condition codes, then rotates d0 right through the extend flag by 1, then merges 65 into the memory at a0, then returns.
+- `frag_lsr_clr_move_bne_roxr_ori_roxl_rts`: Short code fragment that shifts d0 right by 1, then clears d2, then copies the memory just below a0 (moving a0 down) to d0, then branches if the last result was not zero, then copies 133 to the condition codes, then rotates d0 right through the extend flag by 1, then merges 201 into the memory at a0, then rotates d2 left through the extend flag by 1, then returns.
+
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `intro_bytekiller_depack`: Cracktro start: ByteKiller depacker that decodes the packed stream after it backwards into 50000 hex onwards, showing progress on COLOR00, checks the checksum and jumps to the unpacked cracktro at 50000 hex.
@@ -145,10 +158,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `open_graphics_and_fill_table`: Uses the exec library to open the graphics library, with the forbid and permit calls, and fills a global table in four-word records with a rising word pattern.
-- `stub_bad_instruction_data`: Makes two calls and then reaches bad instruction data, so no body beyond those calls can be recovered.
-- `advance_counter_and_threshold`: Increments a global counter and compares it against a series of fixed thresholds, returning early in most ranges and making one call.
-- `scatter_text_bytes_with_stride`: Copies 87 source bytes into a global buffer at a stride of eight bytes, substituting a fixed value for each carriage-return byte, and advances a source pointer as it goes.
+- `initialize_chip_and_open_library`: Fills a table of 87 entries with incrementing word values and fixed marker words, opens the graphics library via exec.OldOpenLibrary, then disables DMA and interrupts by writing to DMACON and INTENA. It saves and replaces a vector at offset 50 of the library structure, polls CIAA_PRA bit 6 in a loop until clear, restores all saved state, closes the library with exec.CloseLibrary, calls exec.Permit, and resets DMACON.
+- `frag_movem_bsr_jmp`: Short code fragment that saves registers on the stack, then calls another routine (2 times in a row), then restores saved registers from the stack, then jumps to another point in the code.
+- `advance_timer_and_trigger_at_thresholds`: Increments a global 16-bit counter by one, then compares it against a series of thresholds (71, 144, 354, 466, 703, 1040, 1296, 1552) using binary search; if the counter falls within certain ranges it subtracts 40 from four global word variables.
+- `copy_text_expanding_carriage_returns`: Copies 86 bytes from a source buffer pointed to by a global pointer into a destination table at offset 7 of an output structure.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

@@ -6,37 +6,45 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (983776 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 11 raw-word lines |
-| Functions named and described | pass, 47 of 47 named (0 author symbols), 47 of 47 described (2 by rule, 16 by the local model) |
+| Bytes classified (3687136 top-level bytes in 32 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 11 raw-word lines |
+| Functions named and described | pass, 56 of 56 named (0 author symbols), 56 of 56 described (5 by rule, 22 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 23194 of 23194 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 24435 of 24435 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 381292 bytes, 0 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 24552 of 24552 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 56033 |
-| code | 81572 |
-| data | 810951 |
+| code | 82082 |
+| data | 3164617 |
 | padding | 916 |
-| unused | 34304 |
+| unused | 383488 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 1 of 4)[cr CSL][t +1 Backlash].adf:bootblock | 1 | 23 | 1 |
+| Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf:bootblock | 1 | 39 | 3 |
+| Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf:bootblock | 1 | 39 | 3 |
+| Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf:bootblock | 1 | 39 | 3 |
 | logged disk load from Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 1 of 4)[cr CSL][t +1 Backlash].adf boot-block load | 1 | 94 | 2 |
 | logged disk load from Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 1 of 4)[cr CSL][t +1 Backlash].adf boot-block load | 1 | 161 | 4 |
 | logged disk load from Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 1 of 4)[cr CSL][t +1 Backlash].adf boot-block load | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1089 | 15 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23068 | 25 |
+| Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf:blocks 1100-1335 (bytes 563200-684032)#unpacked (raw code file, load address unknown) | 1 | 0 | 0 |
+| Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf:blocks 500-710 (bytes 256000-364032)#unpacked (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
 - Street Fighter II - The World Warrior (1992)(U.S. Gold)[cr CSL][t +1 Backlash]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 1 of 4)[cr CSL][t +1 Backlash].adf: custom-format (non-DOS) disk, 1691 non-empty blocks: matched against track-loaded segments
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf: custom-format (non-DOS) disk, 1529 non-empty blocks: matched against track-loaded segments
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 3 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf: custom-format (non-DOS) disk, 1542 non-empty blocks: matched against track-loaded segments
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 4 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf: custom-format (non-DOS) disk, 1521 non-empty blocks: matched against track-loaded segments
 - Street Fighter II - The World Warrior (1992)(U.S. Gold)[cr CSL][t +1 Backlash]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 1 of 4)[cr CSL][t +1 Backlash].adf: the boot block reads 7168 bytes from disk offset 889856 to an address (found statically); recovered as a unit
 - Street Fighter II - The World Warrior (1992)(U.S. Gold)[cr CSL][t +1 Backlash]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 1 of 4)[cr CSL][t +1 Backlash].adf: the boot block reads 47104 bytes from disk offset 822272 to an address (found statically); recovered as a unit
 - Street Fighter II - The World Warrior (1992)(U.S. Gold)[cr CSL][t +1 Backlash]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 1 of 4)[cr CSL][t +1 Backlash].adf: the boot block reads 1024 bytes from disk offset 1024 to an address (found statically); recovered as a unit
@@ -49,6 +57,50 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Street Fighter II - The World Warrior (1992)(U.S. Gold)[cr CSL][t +1 Backlash]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 1 of 4)[cr CSL][t +1 Backlash].adf: blocks 353-746 (bytes 180736-382464) outside the filesystem hold data, not code (opcode density 0.002, entropy 4.89)
 - Street Fighter II - The World Warrior (1992)(U.S. Gold)[cr CSL][t +1 Backlash]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 1 of 4)[cr CSL][t +1 Backlash].adf: blocks 750-1599 (bytes 384000-819200) outside the filesystem hold data, not code (opcode density 0.006, entropy 7.05)
 - Street Fighter II - The World Warrior (1992)(U.S. Gold)[cr CSL][t +1 Backlash]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 1 of 4)[cr CSL][t +1 Backlash].adf: blocks 1712-1712 (bytes 876544-877056) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.48)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf: blocks 2-2 (bytes 1024-1536) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.08)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf: blocks 10-275 (bytes 5120-141312) hold 1 packed streams (RNC2: Rob Northen RNC2 Compressor) found by scanning, 96% of the bytes
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf: blocks 280-348 (bytes 143360-178688) hold a RNC2: Rob Northen RNC2 Compressor stream (35328 -> 69210 bytes)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf: blocks 350-380 (bytes 179200-195072) outside the filesystem hold data, not code (opcode density 0.002, entropy 4.41)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf: blocks 390-645 (bytes 199680-330752) hold 1 packed streams (RNC2: Rob Northen RNC2 Compressor) found by scanning, 96% of the bytes
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf: blocks 650-715 (bytes 332800-366592) hold a RNC2: Rob Northen RNC2 Compressor stream (33792 -> 69152 bytes)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf: blocks 720-738 (bytes 368640-378368) outside the filesystem hold data, not code (opcode density 0.001, entropy 5.23)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf: blocks 1040-1094 (bytes 532480-560640) hold a RNC2: Rob Northen RNC2 Compressor stream (28160 -> 69120 bytes)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf: blocks 1100-1335 (bytes 563200-684032) hold a RNC2: Rob Northen RNC2 Compressor stream (120832 -> 205762 bytes)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf:blocks 1100-1335 (bytes 563200-684032)#unpacked: code-like unpacked track stream no run loaded verbatim: recovered position-independently (load address unknown)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf: blocks 1340-1404 (bytes 686080-719360) hold a RNC2: Rob Northen RNC2 Compressor stream (33280 -> 70656 bytes)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf: blocks 1410-1489 (bytes 721920-762880) outside the filesystem hold data, not code (opcode density 0.002, entropy 5.33)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf: blocks 1491-1493 (bytes 763392-764928) outside the filesystem hold data, not code (opcode density 0.000, entropy 2.09)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf: blocks 1498-1553 (bytes 766976-795648) outside the filesystem hold data, not code (opcode density 0.002, entropy 4.32)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 2 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf: blocks 1560-1599 (bytes 798720-819200) outside the filesystem hold data, not code (opcode density 0.004, entropy 6.36)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 3 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf: blocks 2-2 (bytes 1024-1536) outside the filesystem hold data, not code (opcode density 0.004, entropy 0.08)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 3 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf: blocks 10-353 (bytes 5120-181248) hold a RNC2: Rob Northen RNC2 Compressor stream (176128 -> 231274 bytes)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 3 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf: blocks 360-447 (bytes 184320-229376) hold a RNC2: Rob Northen RNC2 Compressor stream (45056 -> 74240 bytes)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 3 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf: blocks 450-490 (bytes 230400-251392) outside the filesystem hold data, not code (opcode density 0.002, entropy 5.06)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 3 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf: blocks 500-710 (bytes 256000-364032) hold a RNC2: Rob Northen RNC2 Compressor stream (108032 -> 175530 bytes)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 3 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf:blocks 500-710 (bytes 256000-364032)#unpacked: code-like unpacked track stream no run loaded verbatim: recovered position-independently (load address unknown)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 3 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf: blocks 720-783 (bytes 368640-401408) hold a RNC2: Rob Northen RNC2 Compressor stream (32768 -> 73216 bytes)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 3 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf: blocks 790-1045 (bytes 404480-535552) hold 1 packed streams (RNC2: Rob Northen RNC2 Compressor) found by scanning, 88% of the bytes
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 3 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf: blocks 1050-1105 (bytes 537600-566272) hold a RNC2: Rob Northen RNC2 Compressor stream (28672 -> 72704 bytes)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 3 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf: blocks 1110-1143 (bytes 568320-585728) outside the filesystem hold data, not code (opcode density 0.003, entropy 5.12)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 3 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf: blocks 1150-1377 (bytes 588800-705536) hold 1 packed streams (RNC2: Rob Northen RNC2 Compressor) found by scanning, 95% of the bytes
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 3 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf: blocks 1380-1558 (bytes 706560-798208) outside the filesystem hold data, not code (opcode density 0.005, entropy 6.57)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 3 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf: blocks 1560-1599 (bytes 798720-819200) outside the filesystem hold data, not code (opcode density 0.004, entropy 6.37)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 4 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf: blocks 2-2 (bytes 1024-1536) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.08)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 4 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf: blocks 10-291 (bytes 5120-149504) hold 1 packed streams (RNC2: Rob Northen RNC2 Compressor) found by scanning, 96% of the bytes
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 4 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf: blocks 300-361 (bytes 153600-185344) hold a RNC2: Rob Northen RNC2 Compressor stream (31744 -> 75264 bytes)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 4 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf: blocks 370-399 (bytes 189440-204800) outside the filesystem hold data, not code (opcode density 0.002, entropy 5.11)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 4 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf: blocks 410-678 (bytes 209920-347648) hold 1 packed streams (RNC2: Rob Northen RNC2 Compressor) found by scanning, 96% of the bytes
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 4 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf: blocks 680-747 (bytes 348160-382976) hold a RNC2: Rob Northen RNC2 Compressor stream (34816 -> 75264 bytes)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 4 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf: blocks 750-770 (bytes 384000-394752) outside the filesystem hold data, not code (opcode density 0.003, entropy 4.17)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 4 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf: blocks 780-1056 (bytes 399360-541184) hold 1 packed streams (RNC2: Rob Northen RNC2 Compressor) found by scanning, 89% of the bytes
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 4 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf: blocks 1060-1116 (bytes 542720-571904) hold a RNC2: Rob Northen RNC2 Compressor stream (29184 -> 73216 bytes)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 4 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf: blocks 1120-1393 (bytes 573440-713728) hold 5 packed streams (C: Compact, RNC2: Rob Northen RNC2 Compressor) found by scanning, 89% of the bytes
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 4 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf: blocks 1400-1473 (bytes 716800-754688) hold a RNC2: Rob Northen RNC2 Compressor stream (37888 -> 69120 bytes)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 4 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf: blocks 1480-1500 (bytes 757760-768512) outside the filesystem hold data, not code (opcode density 0.008, entropy 5.92)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 4 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf: blocks 1510-1584 (bytes 773120-811520) outside the filesystem hold data, not code (opcode density 0.004, entropy 4.46)
+- street fighter ii - the world warrior (1992)(u.s. gold)(disk 4 of 4)[cr csl]/Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf: blocks 1590-1599 (bytes 814080-819200) outside the filesystem hold data, not code (opcode density 0.003, entropy 6.43)
+- 2 never-loaded region(s), 381292 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 1 packed track region(s), 146432 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
 
@@ -64,6 +116,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 1 of 4)[cr CSL][t +1 Backlash].adf:bootblock
 
 - `load_segments_and_jump_entry`: Calls the Exec library function at offset -456 from a6 three times to load segments into chip memory (first segment loaded at address an address with length an address, second at an address with length an address, third of length 1024), executing the code at each loaded segment after saving all registers.
+
+### Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 2 of 4)[cr CSL].adf:bootblock
+
+- `frag_lea_move_trap`: Short code fragment that loads the address of a location in the code into a0, then copies a0 to a fixed memory address, then raises software trap 0.
+- `init_registers_copy_code_jump`: Raises the interrupt priority to supervisor level, sets the stack pointer to chip RAM at 32752, loads the custom registers base into a6, writes 32767 to DMACON, INTENA, and INTREQ to enable all DMA and interrupts.
+- `clear_chipram_copy_data_jump`: Clears 10000 longwords at chip RAM address 16384, then copies 41 blocks of three consecutive longwords from a ROM table into chip RAM with a stride of 40 bytes per destination block.
+
+### Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 3 of 4)[cr CSL].adf:bootblock
+
+- `frag_lea_move_trap_2`: Short code fragment that loads the address of a location in the code into a0, then copies a0 to a fixed memory address, then raises software trap 0.
+- `init_registers_copy_code_jump_2`: Raises the interrupt priority to supervisor level, sets the stack pointer to chip RAM at 32752, loads the custom registers base into a6, writes 32767 to DMACON, INTENA, and INTREQ to enable all DMA and interrupts.
+- `clear_chipram_copy_data_jump_2`: Clears 10000 longwords at chip RAM address 16384, then copies 41 blocks of three consecutive longwords from a ROM table into chip RAM with a stride of 40 bytes per destination block.
+
+### Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 4 of 4)[cr CSL].adf:bootblock
+
+- `frag_lea_move_trap_3`: Short code fragment that loads the address of a location in the code into a0, then copies a0 to a fixed memory address, then raises software trap 0.
+- `disable_dma_copy_trap_table`: Raises the processor interrupt priority to level 7, sets the stack pointer to the top of chip RAM, and writes 32767 to three consecutive Custom chip registers at offsets 150, 154, and 156 in the hardware register base.
+- `clear_chipmem_copy_table_set_coppper`: Clears 10000 longwords starting at chip memory address 16384, then copies 41 entries of three longwords each (with a 28-byte gap between destination records) from a ROM table to a chip memory buffer.
 
 ### logged disk load from Street Fighter II - The World Warrior (1992)(U.S. Gold)(Disk 1 of 4)[cr CSL][t +1 Backlash].adf boot-block load
 

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (4384029 top-level bytes in 47 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 31 of 31 units identical (bytes and relocations), 156 raw-word lines |
-| Functions named and described | pass, 350 of 350 named (0 author symbols), 350 of 350 described (127 by rule, 143 by the local model) |
+| Functions named and described | pass, 360 of 360 named (0 author symbols), 360 of 360 described (131 by rule, 149 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5901 of 5901 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 18303 bytes, 17 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9230 of 9231 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9626 of 9627 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 218231 |
-| code | 29270 |
-| data | 4133022 |
+| asset | 217843 |
+| code | 30242 |
+| data | 4132438 |
 | padding | 2 |
 | unused | 3504 |
 
@@ -37,7 +37,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 | 1 | 6 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 838 | 18 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 595 | 12 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 793 | 17 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 447 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 26 | 2 |
@@ -52,7 +52,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 125 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2751 | 124 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2949 | 129 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 524 | 14 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 838 | 18 |
@@ -238,6 +238,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_four_blit_subroutine_calls`: Saves d0, d1, d2, and d3 into d6, d7, a3, and a4.
 - `blit_with_modulo_and_wait`: Swaps d1 and d2, ensures d1 is the smaller coordinate, computes a chip-RAM source address from a table indexed by d1 added to a base.
 - `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `consume_bits_and_set_bit_flag`: Loops back to itself while a masked word from the buffer in a0 does not match the next word.
+- `frag_and_sub_bge_bsr_lsr_rts`: Short code fragment that masks d0 with d6, then subtracts d1 from d7, then branches if the comparison was greater or equal, then calls another routine, then shifts d6 right by d1, then returns.
+- `shift_and_advance_bit_buffer`: Adds d1 to the bit counter in d7, shifts d6 right by that amount, then reads two bytes from a stack-based buffer via a3 (advancing it by 4) into d6 with rol and swap operations.
+- `frag_moveq_lsl_move_dbra_rts`: Short code fragment that loads 3 into d1, then shifts d0 left by 8, then copies the memory at a0 (advancing a0) to d0, then loops back while counting down d1, then returns.
+- `encode_bit_stream_from_stack_data`: Calls a helper routine to obtain a value, then loops over rows reading bytes from a stack buffer into local storage and writes encoded word values through a0.
 - `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
@@ -447,6 +452,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `pack_flags_and_shift_values`: Adds d1 to d2, shifts left by 8 setting bit 1 of d2 on carry, shifts d1 left by 8 setting bit 2 on carry, tests bit 0 of d0 to set bit 0 of d2, then combines the shifted values and returns the flag byte in the low word of d0.
 - `cycle_diwstart_position`: If a counter at offset 74 is nonzero, reads an index from offset 75, writes the corresponding long from a table to the DIWSTRT register, increments the index by 4, and resets the counter when it reaches 40, cycling through ten display window start positions.
 - `jump_vector_entry_5`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `extract_bitfield_with_shifts`: Loops reading 16-bit words from a0, masking with d6 and subtracting subsequent words until zero, then reads shift amounts from offsets 60 and 61 of the structure in a0.
+- `frag_and_sub_bge_bsr_lsr_rts_2`: Short code fragment that masks d0 with d6, then subtracts d1 from d7, then branches if the comparison was greater or equal, then calls another routine, then shifts d6 right by d1, then returns.
+- `shift_and_advance_bit_buffer_copy`: Adds d1 to the bit counter in d7, shifts d6 right by that amount, then reads two bytes from a stack-based buffer via a3 (advancing it by 4) into d6 with rol and swap operations.
+- `frag_moveq_lsl_move_dbra_rts_2`: Short code fragment that loads 3 into d1, then shifts d0 left by 8, then copies the memory at a0 (advancing a0) to d0, then loops back while counting down d1, then returns.
+- `encode_bitmask_table_entries`: Calls a helper routine twice to obtain a count and an index, then allocates 16 bytes on the stack and fills them by calling the helper repeatedly with parameters 15 and 4, storing each result byte.
 - `jump_vector_entry_7`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `read_disk_sector_data`: Initializes the floppy disk controller by configuring ADKCON, DMACON, DSKSYNC, and CIA registers, then reads four bytes from a buffer pointed to by a2 to compute a sector start address and track count using multiplication by 12.
 - `iterate_columns_and_call_handler`: Increments a word counter in d6 and compares it against 12; if not equal it branches back, otherwise it decrements d7 and loops back if still non-negative.

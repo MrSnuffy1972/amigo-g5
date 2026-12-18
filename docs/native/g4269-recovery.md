@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1312656 top-level bytes in 40 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (1312810 top-level bytes in 40 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 78 raw-word lines |
-| Functions named and described | pass, 147 of 147 named (0 author symbols), 147 of 147 described (60 by rule, 86 by the local model) |
+| Functions named and described | pass, 150 of 150 named (0 author symbols), 150 of 150 described (62 by rule, 87 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1194 of 1194 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 47580 bytes, 70 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4752 of 4769 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4805 of 4805 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 567078 |
-| code | 6614 |
-| data | 738953 |
-| padding | 11 |
+| code | 6632 |
+| data | 739037 |
+| padding | 63 |
 
 ## Code units
 
@@ -29,10 +29,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | game.slave | 1 | 48 | 8 |
 | PUFF | 1 | 101 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1425 | 35 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 50 | 26 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 58 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 91 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 50 | 26 |
 | PUFF#unpacked | 1 | 3080 | 70 |
 
 ## Cases handled
@@ -40,9 +40,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - LittlePuffInDragonland_v1.0/LittlePuffInDragonland_v1.0.hdf: hard-disk image (AmigaDOS OFS, 1440 blocks): its filesystem parses and all 32 files in it are byte-identical to the extracted tree LittlePuffInDragonland_v1.0_hdf, which is recovered file by file; no block outside the filesystem holds data
 - 3 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 1053 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500-unpk00): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500-unpk01): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500-unpk03): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- 9 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 3 first-run image unit(s) in 1 version group(s); 242 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
-- LittlePuffInDragonland_v1.0/LittlePuffInDragonland_v1.0_hdf/LittlePuffInDragonland/data/PUFF: crunched executable unpacked with ancient scan (Vice: Huffman compressor with RLE, 28672 -> 47580 bytes), 13 of 17 windows confirmed in reference RAM, loaded at $-396: recovered as u7
+- LittlePuffInDragonland_v1.0/LittlePuffInDragonland_v1.0_hdf/LittlePuffInDragonland/data/PUFF: crunched executable unpacked with ancient scan (Vice: Huffman compressor with RLE, 28672 -> 47580 bytes), 17 of 17 windows confirmed in reference RAM, loaded at $-396: recovered as u7
 - LittlePuffInDragonland_v1.0/LittlePuffInDragonland_v1.0_hdf/LittlePuffInDragonland/data/PUFF: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 
 ## Cracktros (kept, not protection)
@@ -114,6 +116,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `frag_bra_lea_move_moveq_dbra_trap`: Short code fragment that jumps to another point in the code, then loads the address of a location in the code into a0, then loads the address of a fixed memory address into a1, then copies a1 to a fixed memory address, then loads 255 into d0, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d0, then raises software trap 0.
+- `frag_lea_jmp`: Short code fragment that loads the address of a location in the code into a6, then loads the address of a fixed memory address into a3, then jumps to another point in the code.
+- `copy_table_and_decode_bitflags`: Copies 256 longwords (1024 bytes) from the source table pointed to by a6 into a local buffer, then sets up pointers and counters for a bit-flag decoding loop that branches out to further processing.
+- `traverse_bitflag_node_tree`: Walks a binary tree of 16-bit signed nodes indexed through tables at a5 and a6, using a bit-flag word read from a stream via a4 to decide which table to follow at each level; returns when it encounters a negative node value or exhausts the flag bits.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_lea_jmp_2`: Short code fragment that loads the address of a location in the code into a6, then loads the address of a fixed memory address into a3, then jumps to another point in the code.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_lea_move_jmp`: Short code fragment that loads the address of a location in the code into a0, then loads the address of a fixed memory address into a1, then copies 6499 to d0, then jumps to another point in the code.
+- `frag_move_lea_jmp`: Short code fragment that copies d0 to d0, then loads the address of a fixed memory address into a7, then jumps to another point in the code.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_2`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
@@ -140,19 +158,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `nop_padding_22`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_23`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_24`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `skip_bytes`: Contains an unconditional branch that skips over a series of ori.b instructions, effectively doing nothing but jumping forward in the instruction stream.
-- `frag_bra`: Short code fragment that jumps to another point in the code.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `frag_lea_jmp`: Short code fragment that loads the address of a location in the code into a6, then loads the address of a fixed memory address into a3, then jumps to another point in the code.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `frag_lea_move_jmp`: Short code fragment that loads the address of a location in the code into a0, then loads the address of a fixed memory address into a1, then copies 6499 to d0, then jumps to another point in the code.
 
 ### PUFF#unpacked
 

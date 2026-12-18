@@ -8,17 +8,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (905376 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 46 of 46 named (0 author symbols), 46 of 46 described (18 by rule, 25 by the local model) |
+| Functions named and described | pass, 47 of 47 named (0 author symbols), 47 of 47 described (18 by rule, 25 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 663 of 663 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 270336 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1046 of 1046 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1053 of 1053 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 24161 |
-| code | 6400 |
+| asset | 24143 |
+| code | 6418 |
 | data | 828735 |
 | unused | 46080 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Carnage (1992)(Zeppelin)[cr Ministry].adf:bootblock | 1 | 126 | 8 |
-| logged disk load from Carnage (1992)(Zeppelin)[cr Ministry].adf boot-block load | 1 | 116 | 2 |
+| logged disk load from Carnage (1992)(Zeppelin)[cr Ministry].adf boot-block load | 1 | 123 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 144 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 660 | 24 |
 | Carnage (1992)(Zeppelin)[cr Ministry].adf blocks 610-1137 (bytes 312320-582656) (code never loaded by a reference run, load address unknown) | 1 | 0 | 0 |
@@ -87,6 +87,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `select_half_or_input_word`: Returns half of a second word when a flag equals one, otherwise returns the input word unchanged.
 - `fetch_and_mask`: Reads a 16-bit value from a table using an index derived from a register, applies a bitwise AND with another register's value, and returns the result.
+- `subtract_clamp_and_update_a4`: Subtracts d3 from d2, clamps a negative result to zero and stores it as a word at offset 54 of a4, then adds d1 shifted left by 2 to the byte at offset 19 of a4.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

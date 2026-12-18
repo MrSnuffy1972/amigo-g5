@@ -7,10 +7,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (938640 top-level bytes in 28 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 21 of 21 units identical (bytes and relocations), 67 raw-word lines |
-| Functions named and described | pass, 296 of 296 named (0 author symbols), 296 of 296 described (65 by rule, 214 by the local model) |
+| Byte-identical reassembly with vasm | pass, 21 of 21 units identical (bytes and relocations), 97 raw-word lines |
+| Functions named and described | pass, 555 of 555 named (0 author symbols), 555 of 555 described (215 by rule, 323 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3729 of 3729 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 818668 bytes, 69 functions |
+| Recovered without load address (counted in proof 1, flagged) | 818668 bytes, 328 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 8853 of 8875 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -18,9 +18,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 16121 |
-| code | 18264 |
-| data | 780367 |
-| padding | 3568 |
+| code | 30360 |
+| data | 768247 |
+| padding | 3592 |
 | unused | 120320 |
 
 ## Code units
@@ -40,13 +40,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 425 | 27 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 85 | 3 |
 | Fast Food! (1990)(Codemasters)[cr SKR].adf:1#unpacked | 1 | 802 | 32 |
-| Fast Food! (1990)(Codemasters)[cr SKR].adf:Lev3.data (raw code file, load address unknown) | 1 | 2 | 1 |
-| Fast Food! (1990)(Codemasters)[cr SKR].adf:Lev1.data (raw code file, load address unknown) | 1 | 2 | 1 |
-| Fast Food! (1990)(Codemasters)[cr SKR].adf:Lev4.data (raw code file, load address unknown) | 1 | 2 | 1 |
-| Fast Food! (1990)(Codemasters)[cr SKR].adf:Lev2.data (raw code file, load address unknown) | 1 | 2 | 1 |
-| Fast Food! (1990)(Codemasters)[cr SKR].adf:FASTFOOD#unpacked (raw code file, load address unknown) | 1 | 3040 | 62 |
-| Fast Food! (1990)(Codemasters)[cr SKR].adf:fx#unpacked (raw code file, load address unknown) | 1 | 2 | 1 |
-| Fast Food! (1990)(Codemasters)[cr SKR].adf:music#unpacked (raw code file, load address unknown) | 1 | 2 | 1 |
+| Fast Food! (1990)(Codemasters)[cr SKR].adf:Lev3.data (raw code file, load address unknown) | 1 | 927 | 41 |
+| Fast Food! (1990)(Codemasters)[cr SKR].adf:Lev1.data (raw code file, load address unknown) | 1 | 927 | 41 |
+| Fast Food! (1990)(Codemasters)[cr SKR].adf:Lev4.data (raw code file, load address unknown) | 1 | 927 | 41 |
+| Fast Food! (1990)(Codemasters)[cr SKR].adf:Lev2.data (raw code file, load address unknown) | 1 | 927 | 41 |
+| Fast Food! (1990)(Codemasters)[cr SKR].adf:FASTFOOD#unpacked (raw code file, load address unknown) | 1 | 3814 | 81 |
+| Fast Food! (1990)(Codemasters)[cr SKR].adf:fx#unpacked (raw code file, load address unknown) | 1 | 927 | 41 |
+| Fast Food! (1990)(Codemasters)[cr SKR].adf:music#unpacked (raw code file, load address unknown) | 1 | 927 | 41 |
 | Fast Food! (1990)(Codemasters)[cr SKR].adf:PROTEC_CODE#unpacked (raw code file, load address unknown) | 1 | 322 | 1 |
 
 ## Cases handled
@@ -357,18 +357,178 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Fast Food! (1990)(Codemasters)[cr SKR].adf:Lev3.data (raw code file, load address unknown)
 
 - `frag_move_jmp_2`: Short code fragment that copies the memory at a1 to the memory just below a0 (moving a0 down), then jumps to another point in the code.
+- `tiny_move_clr_rts`: Small routine of 3 instructions that copies d0 to (a3)+, then clears (a3), then returns.
+- `remove_node_from_doubly_linked_list_2`: Begins with a short null-terminated string copy loop, then removes a node from doubly-linked lists by splicing it out of the list at offset 80 of the source structure in a1 and also from a sub-list selected by bit 7 of a flag word.
+- `frag_move_ori_bra`: Short code fragment that copies the memory at an offset from a1 to the memory at an offset from a1, then copies the memory at an offset from a1 to d0, then merges 32768 into d0, then copies the memory at an offset from a1 to the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then jumps to another point in the code.
+- `unlink_node_and_signal_event`: Copies words from offsets 102 and 104 of the source structure in a1 to offsets 150 and 154 of the destination in a0.
+- `unlink_and_free_audio_node`: Reads a pointer from offset 22 of the structure in a1, checks it for null, then copies fields from offsets 34, 38, and 46 of that node into a secondary structure at offset 8; unlinks the node from its doubly-linked list by patching neighbor pointers, stores the node at offset 16, writes a sentinel value to offset 0 of the original structure, and branches to another routine.
+- `frag_movem_lea_movea_bsr_rts`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies the memory at an offset from a7 to a1, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_lea_movea_bsr_rts_2`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies the memory at an offset from a7 to a1, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_lea_bsr_rts`: Short code fragment that saves registers on the stack, then copies several registers to or from memory, then loads the address of the memory at an offset from a6 into a0, then calls another routine, then restores saved registers from the stack, then returns.
+- `call_traverse_linked_list_helper`: Saves registers a5 and a6, retrieves a structure pointer from offset 12 of the stack into a1, loads the Exec library base into a6, calls a subroutine at an offset within the same code block, then restores a5 and a6 and returns.
+- `remove_node_from_list`: Removes the node pointed to by a5 from a doubly-linked list by relinking its neighbors through offsets 4 and 8, then clears offset 4 of the node and makes it point to itself as an empty standalone node.
+- `traverse_linked_list_check_empty`: Enables interrupts by writing 16384 to the interrupt enable register, then walks a linked list starting from the pointer in a1: for each node it loads the first longword and skips nodes whose value is zero, copying that value into the current position.
+- `prepare_and_submit_disk_io_request`: Increments a 16-bit counter at offset 32 of the structure in a0, sets word fields at offsets 28 and 30 of the I/O request in a2 to 32 and 65 respectively, then calls two subroutines to initialize and submit it.
+- `frag_movea_andi_rts`: Short code fragment that copies the memory at an offset from a7 to a0, then masks the memory at an offset from a0 with 65534, then copies the top of the stack to a2, then returns.
+- `reinitialize_io_request_fields`: Saves three bytes from offsets 29-31 of the structure in a2, resets offset 24 to 15 and offset 28 to 9, calls another routine with the structure pointer, then restores the saved byte values and sets offset 20 to minus one; it also decrements a word counter at offset 32 of the second argument and conditionally calls another routine if bit 0 of offset 35 is set.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `frag_movem_movea_tst_bne_ori_moveq_bra`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then tests the memory at an offset from a2, then branches if the last result was not zero, then merges 1 into the memory at an offset from a2, then loads 0 into d0, then jumps to another point in the code.
+- `frag_lea_bra`: Short code fragment that loads the address of the memory at an offset from a2 into a3, then jumps to another point in the code.
+- `initialize_audio_channels_loop`: Enables DMA by writing 15 to DMACON, stores an allocated memory pointer at offset 36 of the structure in a2, calls three library stubs to set interrupt vectors for sub-structures, then loops up to 10 times initializing each 108-byte audio channel entry with pointers from a table, sentinel values, and DMA addresses before calling another routine to start each channel.
+- `frag_movea_move_pea_bsr_addq_rts`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies 254 to the memory at an offset from a0, then copies a0 to the stack, then pushes the address of the memory at an offset from a1 onto the stack, then calls another routine, then adds 8 to a7, then returns.
+- `restore_copper_interrupt_settings`: Checks bit 0 of offset 21 in a structure passed on the stack; if set, it calls another routine with the structure pointer and returns.
+- `conditionally_call_secondary_routine`: Reads a long from offset 16 of the structure in a2 and returns if it is zero; otherwise calls another routine with the structure pointer, compares the result against the value at offset 12, and if they differ pushes two arguments on the stack and calls yet another routine before restoring registers.
+- `frag_movem_movea_bsr_bra`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to a4, then calls another routine, then copies the memory at a3 to a0, then jumps to another point in the code.
+- `frag_movea_move_bne_bsr_moveq_bra`: Short code fragment that copies the memory at a0 to a0, then copies a0 to d0, then branches if the last result was not zero, then calls another routine, then loads 0 into d0, then jumps to another point in the code.
+- `deactivate_and_remove_node`: Compares a0 with a2 and branches away if they differ; otherwise checks byte at offset 31 of a2 for value 1, and if not equal calls three routines in sequence passing the node pointer and an address at offset 138 of a4, then sets offset 31 to 254, returns 1 in d0, and restores registers.
+- `traverse_list_and_dispatch_node`: Calls another routine with the structure from a2, loads the head pointer, stores 254 into offset 31 of each node while walking the list via offset 0, calls another routine when a null next pointer is found, then if the head is non-null pushes two arguments and calls yet another routine before restoring registers.
+- `reinitialize_io_request_and_clear_flags`: Saves registers d2 and a2, retrieves the structure pointer from the stack into a2 and a value into d2, then calls three subroutines in sequence.
+- `configure_audio_dma_and_adkcon`: Saves d2 and a2, retrieves arguments from the stack, pushes a pointer to offset 50 of the structure and calls a subroutine with byte 107 as an argument.
+- `call_library_vector_30`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `call_disable`: Library stub: loads its arguments and the exec library base, calls Disable and returns its result to the caller.
+- `call_enable`: Library stub: loads its arguments and the exec library base, calls Enable and returns its result to the caller.
+- `call_forbid`: Library stub: loads its arguments and the exec library base, calls Forbid and returns its result to the caller.
+- `call_permit`: Library stub: loads its arguments and the exec library base, calls Permit and returns its result to the caller.
+- `call_set_int_vector`: Library stub: loads its arguments and the exec library base, calls SetIntVector and returns its result to the caller.
+- `call_free_mem`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
+- `call_add_tail`: Library stub: loads its arguments and the exec library base, calls AddTail and returns its result to the caller.
+- `call_remove`: Library stub: loads its arguments and the exec library base, calls Remove and returns its result to the caller.
+- `call_enqueue`: Library stub: loads its arguments and the exec library base, calls Enqueue and returns its result to the caller.
+- `call_reply_msg`: Library stub: loads its arguments and the exec library base, calls ReplyMsg and returns its result to the caller.
+- `call_do_i_o`: Library stub: loads its arguments and the exec library base, calls DoIO and returns its result to the caller.
+- `wait_for_io_completion`: A large routine of 243 instructions that calls the exec WaitIO function and reads the DMACONR hardware register; its full instruction listing is not provided so only its library call and hardware access are known.
 
 ### Fast Food! (1990)(Codemasters)[cr SKR].adf:Lev1.data (raw code file, load address unknown)
 
 - `frag_move_jmp_3`: Short code fragment that copies the memory at a1 to the memory just below a0 (moving a0 down), then jumps to another point in the code.
+- `tiny_move_clr_rts_2`: Small routine of 3 instructions that copies d0 to (a3)+, then clears (a3), then returns.
+- `unlink_node_and_relink`: Unlinks a node from its doubly-linked list by splicing out the pointers at offsets 4 and 8 of the linked-list entry at offset 80 of the source structure in a1, then re-links it into another list using the pointer stored at offset 12 of the source.
+- `frag_move_ori_bra_2`: Short code fragment that copies the memory at an offset from a1 to the memory at an offset from a1, then copies the memory at an offset from a1 to d0, then merges 32768 into d0, then copies the memory at an offset from a1 to the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then jumps to another point in the code.
+- `copy_fields_and_unlink_node`: Copies 16-bit values from offsets 102 and 104 of the structure in a1 into offsets 150 and 154 of the structure in a0, then if the pointer at offset 12 is non-null, unlinks that node from a doubly-linked list using the pointer at offset 80 as a list head (splicing via offsets 0 and 4 of each node) and clears offset 12 to null.
+- `unlink_node_and_store_pointer`: Loads a node pointer from offset 22 of the structure in a1, branches if null, copies two words from offsets 34 and 38 of the node to offsets 0 and 4 of the buffer at offset 8 of a1, stores word at offset 46 into offset 92 of a1, saves the node pointer at offset 16, splices the node out of its doubly-linked list via pointers at offsets 0 and 4, writes a constant to offset 0 of a1, then branches to another routine.
+- `frag_movem_lea_movea_bsr_rts_3`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies the memory at an offset from a7 to a1, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_lea_movea_bsr_rts_4`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies the memory at an offset from a7 to a1, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_lea_bsr_rts_2`: Short code fragment that saves registers on the stack, then copies several registers to or from memory, then loads the address of the memory at an offset from a6 into a0, then calls another routine, then restores saved registers from the stack, then returns.
+- `call_traverse_linked_list_helper_2`: Saves registers a5 and a6, retrieves a structure pointer from offset 12 of the stack into a1, loads the Exec library base into a6, calls a subroutine at an offset within the same code block, then restores a5 and a6 and returns.
+- `remove_node_from_list_2`: Removes the node pointed to by a5 from a doubly-linked list by relinking its neighbors through offsets 4 and 8, then clears offset 4 of the node and makes it point to itself as an empty standalone node.
+- `process_linked_list_items`: Enables interrupts, then iterates through a linked list starting from the pointer in a1, processing each node by reading its first longword and storing it back; when the last node is reached (next pointer equals current), it decrements a byte counter at offset 294 of the structure in a6, disables interrupts, calls another routine via the library base, and loops back to continue processing.
+- `increment_counter_and_configure_io`: Increments a 16-bit counter at offset 32 of the caller's structure in a0, writes 32 to offset 28 and 65 to offset 30 of the I/O request in a2, then calls two subroutines.
+- `frag_movea_andi_rts_2`: Short code fragment that copies the memory at an offset from a7 to a0, then masks the memory at an offset from a0 with 65534, then copies the top of the stack to a2, then returns.
+- `reset_io_request_fields`: Saves three bytes from offsets 29, 30, and 31 of the structure in a2, sets offset 24 to 15 and offset 28 to word value 9, calls another routine with the structure pointer, then restores the saved bytes and sets offset 20 to -1.
+- `function_epilogue_2`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `frag_movem_movea_tst_bne_ori_moveq_bra_2`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then tests the memory at an offset from a2, then branches if the last result was not zero, then merges 1 into the memory at an offset from a2, then loads 0 into d0, then jumps to another point in the code.
+- `frag_lea_bra_2`: Short code fragment that loads the address of the memory at an offset from a2 into a3, then jumps to another point in the code.
+- `init_audio_channels`: Loops 16 times, initializing audio channel structures at offset 202 of the main data structure with frequency values from a table and calling a setup subroutine for each.
+- `frag_movea_move_pea_bsr_addq_rts_2`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies 254 to the memory at an offset from a0, then copies a0 to the stack, then pushes the address of the memory at an offset from a1 onto the stack, then calls another routine, then adds 8 to a7, then returns.
+- `reconfigure_audio_dma_channels`: Checks bit 0 at offset 21 of a structure passed on the stack; if set, it calls another routine with the structure pointer and returns.
+- `conditionally_invoke_handler_pair`: Loads a pointer from offset 16 of the structure in a2 and a value from the stack argument.
+- `frag_movem_movea_bsr_bra_2`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to a4, then calls another routine, then copies the memory at a3 to a0, then jumps to another point in the code.
+- `frag_movea_move_bne_bsr_moveq_bra_2`: Short code fragment that copies the memory at a0 to a0, then copies a0 to d0, then branches if the last result was not zero, then calls another routine, then loads 0 into d0, then jumps to another point in the code.
+- `disable_node_and_requeue`: Compares a0 against a2 and branches away if unequal.
+- `iterate_list_with_disable_enable`: Calls another routine, loads a pointer from the structure in a2 into a0, then enters a loop that sets byte 31 of the node to FE hex.
+- `reinitialize_request_and_clear_bit_one`: Preserves d2 and a2, loads the structure pointer from the stack into a2 and a value into d2, then calls three subroutines.
+- `configure_audio_dma_and_adkcon_2`: Saves d2 and a2, retrieves arguments from the stack, pushes a pointer to offset 50 of the structure and calls a subroutine with byte 107 as an argument.
+- `call_library_vector_30_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `call_disable_2`: Library stub: loads its arguments and the exec library base, calls Disable and returns its result to the caller.
+- `call_enable_2`: Library stub: loads its arguments and the exec library base, calls Enable and returns its result to the caller.
+- `call_forbid_2`: Library stub: loads its arguments and the exec library base, calls Forbid and returns its result to the caller.
+- `call_permit_2`: Library stub: loads its arguments and the exec library base, calls Permit and returns its result to the caller.
+- `call_set_int_vector_2`: Library stub: loads its arguments and the exec library base, calls SetIntVector and returns its result to the caller.
+- `call_free_mem_2`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
+- `call_add_tail_2`: Library stub: loads its arguments and the exec library base, calls AddTail and returns its result to the caller.
+- `call_remove_2`: Library stub: loads its arguments and the exec library base, calls Remove and returns its result to the caller.
+- `call_enqueue_2`: Library stub: loads its arguments and the exec library base, calls Enqueue and returns its result to the caller.
+- `call_reply_msg_2`: Library stub: loads its arguments and the exec library base, calls ReplyMsg and returns its result to the caller.
+- `call_do_i_o_2`: Library stub: loads its arguments and the exec library base, calls DoIO and returns its result to the caller.
+- `wait_for_io_completion_2`: A large routine of 243 instructions that calls the Exec WaitIO library function and reads the DMACONR hardware register, performing I/O synchronization on the Amiga.
 
 ### Fast Food! (1990)(Codemasters)[cr SKR].adf:Lev4.data (raw code file, load address unknown)
 
 - `frag_move_jmp_4`: Short code fragment that copies the memory at a1 to the memory just below a0 (moving a0 down), then jumps to another point in the code.
+- `tiny_move_clr_rts_3`: Small routine of 3 instructions that copies d0 to (a3)+, then clears (a3), then returns.
+- `unlink_node_and_relink_2`: Unlinks a node from its doubly-linked list by patching neighbor pointers, then conditionally relinks it into another list at offset 80 of the source structure in a1.
+- `frag_move_ori_bra_3`: Short code fragment that copies the memory at an offset from a1 to the memory at an offset from a1, then copies the memory at an offset from a1 to d0, then merges 32768 into d0, then copies the memory at an offset from a1 to the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then jumps to another point in the code.
+- `unlink_node_and_update_counters`: Copies 16-bit values from offsets 102 and 104 of the structure in a1 into offsets 150 and 154 of the structure in a0, then if offset 12 holds a non-null pointer it splices that node out of a doubly-linked list using the next-pointer at offset 80 and clears offset 12; otherwise it follows the parent pointer at offset 76 into a1 and jumps through the system library vector at offset -180 from the executive base.
+- `unlink_node_and_signal_event_2`: Loads a pointer from offset 22 of the structure in a1, copies two words from offsets 34 and 38 of that node into the buffer at offset 8 of a1, stores the word at offset 46 into offset 92 of a1, saves the node pointer at offset 16, splices the node out of its doubly-linked list via pointers at offsets 0 and 4, writes a constant long value at offset 0 of a1, then branches to another location.
+- `frag_movem_lea_movea_bsr_rts_5`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies the memory at an offset from a7 to a1, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_lea_movea_bsr_rts_6`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies the memory at an offset from a7 to a1, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_lea_bsr_rts_3`: Short code fragment that saves registers on the stack, then copies several registers to or from memory, then loads the address of the memory at an offset from a6 into a0, then calls another routine, then restores saved registers from the stack, then returns.
+- `clear_flag_and_relink_node`: Clears bit 1 at offset 21 of the structure in a1, loads a node pointer from offset 36 into a5 and a destination pointer from offset 80 into a0, then calls a routine to remove the node from its doubly-linked list.
+- `unlink_linked_list_node`: Removes a node from a doubly linked list by copying the next pointer from offset 0 of a0 into the previous node's forward link at offset 4, copying the previous pointer from offset 4 of a5 into the next node's backward link, setting the node's own links to point to itself, incrementing the counter at offset 4 of a5 by 4, clearing that counter, and storing a5 as the new tail pointer at offset 8.
+- `drain_task_queue_with_wait`: Enables interrupts via INTENA with bit 15 set, increments a byte counter at offset 294 of the structure in a6, then loops: pops a node from the list pointed to by a5, stores its next pointer, and if the list becomes empty decrements the counter.
+- `setup_io_request_and_dispatch`: Increments a word counter at offset 32 of the structure pointed to by a0, configures the I/O request in a2 by writing 32 to offset 28 and 65 to offset 30, then calls two subroutines.
+- `frag_movea_andi_rts_3`: Short code fragment that copies the memory at an offset from a7 to a0, then masks the memory at an offset from a0 with 65534, then copies the top of the stack to a2, then returns.
+- `reset_item_and_decrement_counter`: Saves three bytes from offsets 29, 30, 31 of a structure in a2, resets offset 24 to 15 and offset 28 to 9, calls another routine with the structure pointer, then restores the saved bytes.
+- `function_epilogue_3`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `frag_movem_movea_tst_bne_ori_moveq_bra_3`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then tests the memory at an offset from a2, then branches if the last result was not zero, then merges 1 into the memory at an offset from a2, then loads 0 into d0, then jumps to another point in the code.
+- `frag_lea_bra_3`: Short code fragment that loads the address of the memory at an offset from a2 into a3, then jumps to another point in the code.
+- `init_dma_channels_and_cleanup`: Initializes 16 DMA channel structures of 108 bytes each by writing audio pointers, sentinel values, and DMACON addresses from a size table, then frees the allocated memory and removes resources.
+- `frag_movea_move_pea_bsr_addq_rts_3`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies 254 to the memory at an offset from a0, then copies a0 to the stack, then pushes the address of the memory at an offset from a1 onto the stack, then calls another routine, then adds 8 to a7, then returns.
+- `configure_blitter_interrupts`: If bit 0 of offset 21 in the structure is set, calls another routine with the pointer; otherwise copies offset 4 to offset 0, stores a sentinel at offset 4, reads offsets 102 and 104, checks VBI status via custom register at offset 28, and if clear writes DMACON request, DMACON start, and BLTCON0 from the structure fields.
+- `compare_and_call_secondary_handler`: Loads a node pointer from the stack and reads the long at offset 16 of that node; if zero it returns.
+- `frag_movem_movea_bsr_bra_3`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to a4, then calls another routine, then copies the memory at a3 to a0, then jumps to another point in the code.
+- `frag_movea_move_bne_bsr_moveq_bra_3`: Short code fragment that copies the memory at a0 to a0, then copies a0 to d0, then branches if the last result was not zero, then calls another routine, then loads 0 into d0, then jumps to another point in the code.
+- `process_node_and_set_inactive_flag`: Compares a0 with a2 and branches away if they differ.
+- `traverse_linked_list_with_reenable`: Saves registers, loads a node pointer from the stack and an argument, calls another routine to disable interrupts, then walks a linked list by following pointers at offset 0.
+- `reset_request_fields_and_invoke_helpers`: Saves d2 and a2, retrieves the structure pointer into a2 and a value into d2 from the stack, then calls three subroutines.
+- `reinitialize_io_request_and_clear_flags_2`: Saves registers d2 and a2, retrieves the structure pointer from the stack into a2 and a value into d2, then calls three subroutines in sequence.
+- `call_library_vector_30_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `call_disable_3`: Library stub: loads its arguments and the exec library base, calls Disable and returns its result to the caller.
+- `call_enable_3`: Library stub: loads its arguments and the exec library base, calls Enable and returns its result to the caller.
+- `call_forbid_3`: Library stub: loads its arguments and the exec library base, calls Forbid and returns its result to the caller.
+- `call_permit_3`: Library stub: loads its arguments and the exec library base, calls Permit and returns its result to the caller.
+- `call_set_int_vector_3`: Library stub: loads its arguments and the exec library base, calls SetIntVector and returns its result to the caller.
+- `call_free_mem_3`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
+- `call_add_tail_3`: Library stub: loads its arguments and the exec library base, calls AddTail and returns its result to the caller.
+- `call_remove_3`: Library stub: loads its arguments and the exec library base, calls Remove and returns its result to the caller.
+- `call_enqueue_3`: Library stub: loads its arguments and the exec library base, calls Enqueue and returns its result to the caller.
+- `call_reply_msg_3`: Library stub: loads its arguments and the exec library base, calls ReplyMsg and returns its result to the caller.
+- `call_do_i_o_3`: Library stub: loads its arguments and the exec library base, calls DoIO and returns its result to the caller.
+- `wait_for_io_completion_3`: A large routine of 243 instructions that reads the DMACONR hardware register to check DMA status and calls the Exec WaitIO function, presumably to wait for an I/O request to complete before returning.
 
 ### Fast Food! (1990)(Codemasters)[cr SKR].adf:Lev2.data (raw code file, load address unknown)
 
 - `frag_move_jmp_5`: Short code fragment that copies the memory at a1 to the memory just below a0 (moving a0 down), then jumps to another point in the code.
+- `tiny_move_clr_rts_4`: Small routine of 3 instructions that copies d0 to (a3)+, then clears (a3), then returns.
+- `unlink_node_and_relink_3`: Unlinks a doubly-linked node at offset 80 of the structure in a1 by splicing it out via its prev/next pointers, then conditionally relinks another node at offset 48 of the sub-structure pointed to by offset 16.
+- `frag_move_ori_bra_4`: Short code fragment that copies the memory at an offset from a1 to the memory at an offset from a1, then copies the memory at an offset from a1 to d0, then merges 32768 into d0, then copies the memory at an offset from a1 to the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then jumps to another point in the code.
+- `copy_fields_and_unlink_node_2`: Copies 16-bit values from offsets 102 and 104 of the structure in a1 into offsets 150 and 154 of the structure in a0, then if the pointer at offset 12 is non-null, unlinks that node from a doubly-linked list by splicing it out using the next-pointer at offset 80 and clears the original pointer.
+- `unlink_node_and_store_pointer_2`: Loads a pointer from offset 22 of the structure in a1; if it is null, branches away.
+- `frag_movem_lea_movea_bsr_rts_7`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies the memory at an offset from a7 to a1, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_lea_movea_bsr_rts_8`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies the memory at an offset from a7 to a1, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_lea_bsr_rts_4`: Short code fragment that saves registers on the stack, then copies several registers to or from memory, then loads the address of the memory at an offset from a6 into a0, then calls another routine, then restores saved registers from the stack, then returns.
+- `clear_bit_and_relink_node`: Saves registers a5-a6, loads the structure pointer from offset 12 on the stack and the Exec base from absolute address 4 in RAM, calls a subroutine, then restores registers and returns.
+- `remove_node_from_doubly_linked_list`: Removes a node from a doubly linked list by relinking neighbors: it reads the previous pointer stored at offset 0 of the node in a0 and writes the global head pointer into that predecessor's next field, then reads the next pointer at offset 4 of the node and writes the global head into its previous field.
+- `drain_list_with_interrupt_control`: Enables interrupts by writing to INTENA, then enters a loop that increments a byte counter at offset 294 of the structure in a6.
+- `configure_disk_request_and_call`: Increments a 16-bit field at offset 32 of the structure in a0, sets word offset 28 to 32 and byte offset 30 to 65 in the I/O request in a2, then calls two subroutines.
+- `frag_movea_andi_rts_4`: Short code fragment that copies the memory at an offset from a7 to a0, then masks the memory at an offset from a0 with 65534, then copies the top of the stack to a2, then returns.
+- `reset_io_request_and_decrement_counter`: Saves registers, reads bytes at offsets 29, 30, and 31 of a node in a2 into d4, d2, and d3.
+- `function_epilogue_4`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `frag_movem_movea_tst_bne_ori_moveq_bra_4`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then tests the memory at an offset from a2, then branches if the last result was not zero, then merges 1 into the memory at an offset from a2, then loads 0 into d0, then jumps to another point in the code.
+- `frag_lea_bra_4`: Short code fragment that loads the address of the memory at an offset from a2 into a3, then jumps to another point in the code.
+- `init_audio_dma_channels`: Disables DMA via DMACON, then loops up to 16 times allocating memory and initializing audio channel structures of 108 bytes each, setting type byte at offset 107, pointers, and sentinel values before calling a setup subroutine per channel.
+- `frag_movea_move_pea_bsr_addq_rts_4`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies 254 to the memory at an offset from a0, then copies a0 to the stack, then pushes the address of the memory at an offset from a1 onto the stack, then calls another routine, then adds 8 to a7, then returns.
+- `reprogram_dma_and_enable_interrupts`: Loads a node pointer from the stack and checks the long at offset 16; if nonzero it tests bit 0 of byte 21 and may call another routine.
+- `compare_and_call_secondary_handler_2`: Loads a node pointer from the stack and reads the long at offset 16 of that node; if zero it returns.
+- `frag_movem_movea_bsr_bra_4`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to a4, then calls another routine, then copies the memory at a3 to a0, then jumps to another point in the code.
+- `frag_movea_move_bne_bsr_moveq_bra_4`: Short code fragment that copies the memory at a0 to a0, then copies a0 to d0, then branches if the last result was not zero, then calls another routine, then loads 0 into d0, then jumps to another point in the code.
+- `process_node_and_set_inactive_flag_2`: Compares a0 with a2 and branches away if they differ.
+- `disable_enable_with_callback`: Saves registers d2 and a2, then disables interrupts via a library call.
+- `reinitialize_structure_and_call_helpers`: Preserves d2 and a2 on the stack, loads the structure pointer into a2 and a value into d2 from the caller's frame, then calls three subroutines.
+- `reconfigure_audio_and_clear_flag`: Saves registers d2 and a2, retrieves a structure pointer from offset 12 of the stack into a2 and a value from offset 16 into d2, then calls two subroutines passing fields from the structure.
+- `call_library_vector_30_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `call_disable_4`: Library stub: loads its arguments and the exec library base, calls Disable and returns its result to the caller.
+- `call_enable_4`: Library stub: loads its arguments and the exec library base, calls Enable and returns its result to the caller.
+- `call_forbid_4`: Library stub: loads its arguments and the exec library base, calls Forbid and returns its result to the caller.
+- `call_permit_4`: Library stub: loads its arguments and the exec library base, calls Permit and returns its result to the caller.
+- `call_set_int_vector_4`: Library stub: loads its arguments and the exec library base, calls SetIntVector and returns its result to the caller.
+- `call_free_mem_4`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
+- `call_add_tail_4`: Library stub: loads its arguments and the exec library base, calls AddTail and returns its result to the caller.
+- `call_remove_4`: Library stub: loads its arguments and the exec library base, calls Remove and returns its result to the caller.
+- `call_enqueue_4`: Library stub: loads its arguments and the exec library base, calls Enqueue and returns its result to the caller.
+- `call_reply_msg_4`: Library stub: loads its arguments and the exec library base, calls ReplyMsg and returns its result to the caller.
+- `call_do_i_o_4`: Library stub: loads its arguments and the exec library base, calls DoIO and returns its result to the caller.
+- `wait_for_i_o_completion`: Calls the exec WaitIO function after reading the DMACONR hardware register, performing an I/O wait operation.
 
 ### Fast Food! (1990)(Codemasters)[cr SKR].adf:FASTFOOD#unpacked (raw code file, load address unknown)
 
@@ -377,10 +537,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_shifted_coordinates_to_output`: Loops 16 times reading packed words from a global coordinate table, shifts each word left by 1 bit, and writes the result to consecutive 4-byte-spaced slots in an output buffer at a fixed address.
 - `decrement_packed_nibble_coordinates`: Loops over 16 packed words at a global address, extracting three nibbles from each word.
 - `update_entity_positions_and_render`: First loops over 16 packed coordinate words, incrementing each nibble by 1 when its value is 8 or less.
+- `draw_sprite_entries_from_table`: Toggles a parity word at a global address, then loops over a count loaded from a global variable, processing 26-byte entries starting at a fixed data address.
+- `frag_cmpi_beq_subq_bra`: Short code fragment that compares the memory at a6 with 0, then branches if the last result was zero, then subtracts 1 from the memory at a6, then jumps to another point in the code.
+- `frag_move_bra`: Short code fragment that copies 16386 to the memory at a6, then jumps to another point in the code.
+- `redraw_sprites_with_swapped_coordinates`: Loops over a count loaded from a global variable, processing 26-byte entries at a fixed data address.
 - `draw_four_sprites_from_template`: Calls another routine four times in sequence, each time passing a different byte read from offsets 0, 1, 20, and 21 of the structure in a3 as d0.
 - `compute_sprite_map_coordinates`: Divides d1 and d2 by 4 via arithmetic right shift, masks d2 to clear its low nibble, then computes a pointer into a global base address loaded from offset 2 of a work structure by shifting d1 right by 4 and left by 1.
 - `frag_asr_move_andi_asl_rts_2`: Short code fragment that shifts d1 right by 2, then shifts d2 right by 2, then copies d1 to d4, then masks d4 with 15, then shifts d1 right by 4, then shifts d1 left by 1, then copies d1 to d5, then returns.
 - `blit_sprite_with_bitmask_overlay`: Loops 16 times, each iteration computing a destination pointer from a base address plus an offset from a lookup table.
+- `blit_four_color_indices_per_sprite`: Clamps a vertical offset from word 10 of the structure in a6 to the range 0 through 167, calls a function pointer at a global address, then computes a bitmap pointer using word 2 of the structure.
+- `process_sprite_entries_in_loop`: Iterates up to 3 entries from a table at a fixed address, advancing 12 bytes per iteration via dbra.
+- `frag_move_addq_andi_cmp_bgt_rts_adda_2`: Short code fragment that copies a fixed memory address to d3, then adds 1 to d3, then masks d3 with 15, then copies d3 to a fixed memory address, then compares d3 with 7, then branches if the comparison was greater, then returns, then adds 768 to a0, then returns.
+- `merge_bitplanes_with_mask_buffer`: Loops 32 times over rows of a planar bitmap, reading four 16-bit words from a0, combining them into a 64-bit mask via OR and NOT operations, then ANDing the result with existing plane data at offsets 0, 40, 80, and 120 of the row pointer in a1 before writing back.
+- `clamp_rectangle_and_spawn_entities`: Calls clamp_rectangle_within_bounds to constrain a rectangle, then calls spawn_entities_from_template_table to create entities from a template.
 - `clamp_rectangle_within_bounds`: Compares the words at offsets 2 and 4 of the structure in a1 against boundary values: if offset 2 is less than 64 or offset 4 is not greater than 64, or if offset 2 is at least 1152 or offset 4 is at least 640, it writes -1 to offset 0 of the structure and zeroes d1.
 - `spawn_entities_from_template_table`: Reads a count from a global table and clamps a speed value between 96 and 1120.
 - `frag_lea_adda_muls_rts_2`: Short code fragment that loads the address of a fixed memory address into a3, then adds d1 to a3, then multiplies d2 by 20 (signed), then adds d2 to a3, then returns.
@@ -414,6 +583,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `scatter_words_into_strided_structure_2`: Copies 152 consecutive words from a source buffer in a0 into a destination array in a1, distributing each group of four words at offsets 0, 4, 8, and 12 within successive 16-byte entries, then returns.
 - `scatter_words_into_strided_structure`: Copies 152 consecutive words from a source buffer in a0 into a destination array in a1, distributing each group of four words at offsets 0, 38, 78, and 118 within each 158-byte structure element.
 - `convert_binary_nibble_to_ascii_digits`: Reads two bytes from a source buffer pointed to by a0 and writes four ASCII digit characters to a destination buffer pointed to by a1.
+- `copy_interleaved_nibble_rows`: Loops 8 times, each iteration copying four bytes from source a1 into destination a0 at offsets 0, 40, 80, and 120 respectively, then advances the destination by 160 bytes.
+- `frag_movea_move_cmpi_beq_bne_bsr_bra`: Short code fragment that copies a0 to a3, then copies the memory at a2 (advancing a2) to d0, then compares d0 with 0, then branches if the last result was zero, then compares a fixed memory address with 1, then branches if the last result was not zero, then calls another routine, then jumps to another point in the code.
+- `frag_bsr_adda_movea_bra`: Short code fragment that calls another routine, then adds 2 to a3, then copies a3 to a0, then jumps to another point in the code.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `merge_character_mask_with_bitmap`: Selects a 128-byte entry from a table at a fixed address using the low byte of d0 minus 32 as an index, then ORs all four words of that entry together and inverts the result to form a 64-bit mask.
+- `dispatch_sprite_animation_update`: Calls copy_sprite_data_and_dispatch, cycle_animation_frame_index, run_frame_update_loop, and run_frame_update_loop_2 in sequence to process a sprite's animation state.
 - `run_frame_update_loop`: Calls a routine to get a value, masks it with 15, saves the old global and stores the new one, then calls several subroutines for initialization.
 - `cycle_animation_frame_index`: Increments a global frame counter, wraps it to zero when it reaches 4, adds 11 to produce an offset, then calls another routine before returning.
 - `run_frame_update_loop_2`: Stores a pointer into a global variable then enters a main loop that checks a byte counter, decrements it, calls several subroutines including one that processes game state, and branches based on a flag at a fixed address.
@@ -432,16 +607,100 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_grid_from_lookup_table`: Iterates an outer loop of 11 rows and an inner loop of 19 columns, reading a byte from a table at address a fixed address through a helper call whose result in d1 is stored into a buffer starting at a fixed address.
 - `frag_lea_bsr_2`: Short code fragment that loads the address of a fixed memory address into a1, then calls another routine, then loads the address of a fixed memory address into a1.
 - `clear_word_table_entries`: Loops 639 times writing a zero word through the pointer in a1, incrementing the pointer by one word each iteration, to clear a contiguous block of words starting at the address in a1.
+- `read_cia_pra_fire_buttons`: Reads CIA-A peripheral data register at a fixed address and checks bits 7 and 6 (fire buttons).
+- `handle_vblank_joy1_input`: This is the Amiga vertical blank interrupt handler, entered via RTE. It first checks a global flag; if set it calls one of two routines depending on another condition, otherwise it returns.
+- `update_button_state_flags`: Loads a global byte from offset 679FC, then tests four flag bytes at offsets 39, 55, 49, and 64 of a structure at 67978; for each zero flag it sets the corresponding bit (0, 1, 2, or 3) in the loaded byte, and if offset 64 is also zero it sets bit 7, then stores the result back to that global byte.
+- `handle_keyboard_interrupt_vector`: An Amiga OS interrupt handler entry point referenced by a pcrel-lea from clear_word_table_entries; it touches CIAA_CRA, CIAA_ICR, CIAA_SDR, INTREQ, and custom chip register 01F for keyboard serial data handling, then tail-branches to poll_input_with_repeat_delay.
 - `poll_input_with_repeat_delay`: Saves d0, reads a global word twice to check if it has changed, and returns early if unchanged.
 - `set_mode_flag_from_conditions`: Clears a global word at a fixed address to zero, then tests a byte at a fixed address; if nonzero it checks bit 7 of a byte at a fixed address, setting the global word to 1 and another global word at a fixed address to 0 when that bit is set, or setting the global word to 0 and the other global word to 1 otherwise.
 
 ### Fast Food! (1990)(Codemasters)[cr SKR].adf:fx#unpacked (raw code file, load address unknown)
 
 - `frag_move_jmp_6`: Short code fragment that copies the memory at a1 to the memory just below a0 (moving a0 down), then jumps to another point in the code.
+- `tiny_move_clr_rts_5`: Small routine of 3 instructions that copies d0 to (a3)+, then clears (a3), then returns.
+- `unlink_node_and_relink_list`: Unlinks a doubly-linked list node at offset 80 of the source structure in a1 by splicing it out via its forward and backward pointers, then relinks another node from offset 12 into the same list.
+- `frag_move_ori_bra_5`: Short code fragment that copies the memory at an offset from a1 to the memory at an offset from a1, then copies the memory at an offset from a1 to d0, then merges 32768 into d0, then copies the memory at an offset from a1 to the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then jumps to another point in the code.
+- `unlink_node_from_doubly_linked_list`: Copies two 16-bit values from offsets 102 and 104 of the structure in a1 to offsets 150 and 154 of the structure in a0, then if offset 12 holds a non-null pointer it splices that node out of a doubly-linked list by updating the forward and backward pointers of its neighbors and clears offset 12.
+- `unlink_node_and_update_event`: Loads a node pointer from offset 22 of the structure in a1, returns if null, copies fields from offsets 34 and 38 to the buffer at offset 8, stores offset 46 into offset 92, saves the node at offset 16, then unlinks it from its doubly-linked list by splicing out its prev/next pointers.
+- `frag_movem_lea_movea_bsr_rts_9`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies the memory at an offset from a7 to a1, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_lea_movea_bsr_rts_10`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies the memory at an offset from a7 to a1, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_lea_bsr_rts_5`: Short code fragment that saves registers on the stack, then copies several registers to or from memory, then loads the address of the memory at an offset from a6 into a0, then calls another routine, then restores saved registers from the stack, then returns.
+- `clear_bit_and_relink_node_2`: Clears bit 1 of a byte at offset 21 of the structure in a1, loads a node pointer from offset 36 into a5 and a destination pointer from offset 80 into a0, then calls a routine to remove the node from its linked list.
+- `unlink_node_from_linked_list`: Removes a node from a doubly linked list by splicing the previous node's forward pointer (at offset 4) to the next node and the next node's backward pointer (at offset 8) to the previous node, then advances the head pointer at offset 8 of the structure in a5 by 4 bytes and clears its word field.
+- `pop_items_from_exec_list`: Disables interrupts by writing 16384 to INTENA, then loops popping nodes from a linked list: it follows the next pointer at offset 0 of each node, and when the current node matches the tail pointer at offset 8 it decrements a counter at offset 294 of the structure in a6; if the counter goes negative it re-enables interrupts (writing 49152 to INTENA) and calls an exec library function via offset -378.
+- `initiate_audio_dma_transfer`: Increments a word counter at offset 32 of the structure in a0, sets word 28 to 32 and byte 30 to 65 in the I/O structure from a2, then calls two subroutines to prepare and start the transfer.
+- `frag_movea_andi_rts_5`: Short code fragment that copies the memory at an offset from a7 to a0, then masks the memory at an offset from a0 with 65534, then copies the top of the stack to a2, then returns.
+- `process_queue_entry`: Reads three bytes from offsets 29-31 of the structure in a2, sets offset 24 to 15 and offset 28 to 9, calls another routine with the structure pointer, then restores those bytes.
+- `function_epilogue_5`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `frag_movem_movea_tst_bne_ori_moveq_bra_5`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then tests the memory at an offset from a2, then branches if the last result was not zero, then merges 1 into the memory at an offset from a2, then loads 0 into d0, then jumps to another point in the code.
+- `frag_lea_bra_5`: Short code fragment that loads the address of the memory at an offset from a2 into a3, then jumps to another point in the code.
+- `init_audio_channels_cleanup`: Iterates over 16 audio channel sub-structures of 108 bytes each, calling an allocation routine for each with a computed size from a lookup table and initializing DMA pointers at offset 8 from the custom chip address, word sentinels at offsets 94 and 98, and type/size fields at offsets 102 through 107.
+- `frag_movea_move_pea_bsr_addq_rts_5`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies 254 to the memory at an offset from a0, then copies a0 to the stack, then pushes the address of the memory at an offset from a1 onto the stack, then calls another routine, then adds 8 to a7, then returns.
+- `restore_audio_dma_state`: Reads a pointer from offset 8 of the stack, checks fields at offsets 16 and 21 of the pointed structure, and if bit 0 of offset 21 is set calls another routine with that pointer.
+- `conditionally_process_audio_node`: Reads a pointer from offset 16 of a structure passed on the stack; if that pointer is nonzero it calls another routine with the structure, then compares the pointer to the value at offset 12 and if they differ pushes two arguments (the original pointer and the fetched pointer) onto the stack and calls yet another routine before restoring registers.
+- `frag_movem_movea_bsr_bra_5`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to a4, then calls another routine, then copies the memory at a3 to a0, then jumps to another point in the code.
+- `frag_movea_move_bne_bsr_moveq_bra_5`: Short code fragment that copies the memory at a0 to a0, then copies a0 to d0, then branches if the last result was not zero, then calls another routine, then loads 0 into d0, then jumps to another point in the code.
+- `deactivate_audio_channel_node`: Compares a0 against a2 and branches away if unequal; if equal it checks whether byte 31 of the structure in a2 equals 1, and if not calls three routines in sequence (passing a2, then a2 with a pointer to offset 138 of a4, then adjusting the stack), sets byte 31 to 254, returns 1 in d0, and restores registers a2-a4.
+- `requeue_audio_channel_node`: Calls another routine with a structure pointer from the stack, then enters a loop that sets byte 31 of each node to 254 and follows next pointers; when a null pointer is found it calls two routines in sequence, re-fetches the head pointer, and if nonzero pushes two arguments onto the stack and calls another routine before restoring d2/a2 and returning.
+- `teardown_audio_channel_resources`: Saves d2 and a2, retrieves the structure pointer and a value from the stack, then calls three subroutines in sequence to release resources.
+- `configure_disk_drive_audio`: Reinitializes I/O request flags, then writes a value from a table at offset 6 into the audio control register at offset an address in custom hardware (a fixed address), and clears bit 0 of the word at offset 20 of the structure pointed to by a2.
+- `call_library_vector_30_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `call_disable_5`: Library stub: loads its arguments and the exec library base, calls Disable and returns its result to the caller.
+- `call_enable_5`: Library stub: loads its arguments and the exec library base, calls Enable and returns its result to the caller.
+- `call_forbid_5`: Library stub: loads its arguments and the exec library base, calls Forbid and returns its result to the caller.
+- `call_permit_5`: Library stub: loads its arguments and the exec library base, calls Permit and returns its result to the caller.
+- `call_set_int_vector_5`: Library stub: loads its arguments and the exec library base, calls SetIntVector and returns its result to the caller.
+- `call_free_mem_5`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
+- `call_add_tail_5`: Library stub: loads its arguments and the exec library base, calls AddTail and returns its result to the caller.
+- `call_remove_5`: Library stub: loads its arguments and the exec library base, calls Remove and returns its result to the caller.
+- `call_enqueue_5`: Library stub: loads its arguments and the exec library base, calls Enqueue and returns its result to the caller.
+- `call_reply_msg_5`: Library stub: loads its arguments and the exec library base, calls ReplyMsg and returns its result to the caller.
+- `call_do_i_o_5`: Library stub: loads its arguments and the exec library base, calls DoIO and returns its result to the caller.
+- `wait_for_io_completion_4`: A large routine of 243 instructions that reads the DMACONR hardware register to poll DMA state and calls exec.WaitIO to block until an I/O request finishes.
 
 ### Fast Food! (1990)(Codemasters)[cr SKR].adf:music#unpacked (raw code file, load address unknown)
 
 - `frag_move_jmp_7`: Short code fragment that copies the memory at a1 to the memory just below a0 (moving a0 down), then jumps to another point in the code.
+- `tiny_move_clr_rts_6`: Small routine of 3 instructions that copies d0 to (a3)+, then clears (a3), then returns.
+- `unlink_node_and_update_list`: Unlinks a doubly-linked list node at offset 80 of the structure in a1 by splicing it out, then conditionally unlinks a second linked node via offset 48 of the sub-structure at offset 16.
+- `frag_move_ori_bra_6`: Short code fragment that copies the memory at an offset from a1 to the memory at an offset from a1, then copies the memory at an offset from a1 to d0, then merges 32768 into d0, then copies the memory at an offset from a1 to the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then jumps to another point in the code.
+- `unlink_node_and_update_counters_2`: Copies 16-bit values from offsets 102 and 104 of the structure in a1 to offsets 150 and 154 of the structure in a0, then if the pointer at offset 12 is non-null, splices that node out of a doubly-linked list using the forward pointer at offset 80 and clears the pointer at offset 12.
+- `unlink_node_and_store_pointer_3`: Loads a pointer from offset 22 of the structure in a1, returns if it is null, otherwise copies two words from offsets 34 and 38 (shifted right by one) of that node into the buffer pointed to by offset 8 of the structure.
+- `frag_movem_lea_movea_bsr_rts_11`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies the memory at an offset from a7 to a1, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_lea_movea_bsr_rts_12`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies the memory at an offset from a7 to a1, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_movem_lea_bsr_rts_6`: Short code fragment that saves registers on the stack, then copies several registers to or from memory, then loads the address of the memory at an offset from a6 into a0, then calls another routine, then restores saved registers from the stack, then returns.
+- `clear_flag_and_remove_node`: Saves registers a5-a6, loads a pointer from offset 12 of the stack into a1 and the system base from absolute address 4 into a6, then calls another routine.
+- `unlink_node_from_linked_list_2`: Removes a node from a doubly-linked list by splicing the previous and next pointers around it, then advances the head pointer stored at offset 4 of the structure in a5 by 4 bytes and clears its low word.
+- `process_audio_channel_queue`: Enables interrupts via INTENA with bit 15 set, then loops through a linked list of nodes pointed to by a5, copying each node's first long into itself; when the end of the list is reached it decrements a byte counter at offset 294 of a6, disables interrupts by writing without bit 15, and calls an exec library routine before looping back or returning.
+- `initiate_audio_dma_transfer_2`: Increments a word counter at offset 32 of the structure in a0, sets word 28 to 32 and byte 30 to 65 in the I/O structure from a2, then calls two subroutines to prepare and start the transfer.
+- `frag_movea_andi_rts_6`: Short code fragment that copies the memory at an offset from a7 to a0, then masks the memory at an offset from a0 with 65534, then copies the top of the stack to a2, then returns.
+- `reset_audio_channel_parameters`: Saves registers d2-d4 and a2-a3, reads three bytes from offsets 29-31 of the structure in a2, writes a period value of 15 and a word of 9 into that structure, calls another routine with it, then restores the saved byte values to offsets 28, 30, and 31; decrements a counter at offset 32 of a third structure and conditionally branches back or tests bit 0 at offset 35 before calling yet another routine.
+- `function_epilogue_6`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `frag_movem_movea_tst_bne_ori_moveq_bra_6`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then tests the memory at an offset from a2, then branches if the last result was not zero, then merges 1 into the memory at an offset from a2, then loads 0 into d0, then jumps to another point in the code.
+- `frag_lea_bra_6`: Short code fragment that loads the address of the memory at an offset from a2 into a3, then jumps to another point in the code.
+- `init_audio_channels_and_dma`: Enables DMA by writing bit 15 set to the DMACON register, then initializes up to 16 audio channel sub-structures of 108 bytes each within a parent structure pointed to by a2.
+- `frag_movea_move_pea_bsr_addq_rts_6`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies 254 to the memory at an offset from a0, then copies a0 to the stack, then pushes the address of the memory at an offset from a1 onto the stack, then calls another routine, then adds 8 to a7, then returns.
+- `reprogram_audio_dma_registers`: Checks a flag at offset 16 of the structure in a0 and optionally calls another routine; otherwise writes a sentinel value to offset 0, reads a word from offset 104, tests it against INTENAR, and if clear writes that word to DMACON, sets bit 15 in INTENA, and copies the word at offset 102 into AUD0LEN.
+- `conditionally_update_audio_period`: Reads a long from offset 16 of the structure in a2 and calls another routine with it; if the result differs from the value at offset 12, pushes both values onto the stack and calls a third routine to apply the new setting.
+- `frag_movem_movea_bsr_bra_6`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to a4, then calls another routine, then copies the memory at a3 to a0, then jumps to another point in the code.
+- `frag_movea_move_bne_bsr_moveq_bra_6`: Short code fragment that copies the memory at a0 to a0, then copies a0 to d0, then branches if the last result was not zero, then calls another routine, then loads 0 into d0, then jumps to another point in the code.
+- `deactivate_audio_channel_node_2`: Compares a0 against a2 and checks byte 31 of the structure in a2 for the value 1; if not equal it calls three routines in sequence, sets byte 31 to -2 (254), returns 1 in d0, and restores registers a2-a4 from the stack.
+- `reinitialize_audio_channel_entry`: Saves d2 and a2, retrieves arguments from the stack, calls a routine that walks a linked list setting byte 31 to -2 on each node until one has a nonzero first long; if found it pushes two values and calls another routine, then calls a third cleanup routine before restoring registers and returning.
+- `teardown_audio_channel_resources_2`: Saves d2 and a2, retrieves the structure pointer and a value from the stack, then calls three subroutines in sequence to release resources.
+- `initialize_audio_channel_entry`: Calls two subroutines to configure an audio channel from the structure in a2 and value d2, writes 65536 to offset 6 of a sub-structure at offset 8, reads a byte from a table indexed by offset 106 of the structure and stores it to the AUDxLCH register, then clears bit 1 at offset 20 of the structure.
+- `call_library_vector_30_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
+- `call_disable_6`: Library stub: loads its arguments and the exec library base, calls Disable and returns its result to the caller.
+- `call_enable_6`: Library stub: loads its arguments and the exec library base, calls Enable and returns its result to the caller.
+- `call_forbid_6`: Library stub: loads its arguments and the exec library base, calls Forbid and returns its result to the caller.
+- `call_permit_6`: Library stub: loads its arguments and the exec library base, calls Permit and returns its result to the caller.
+- `call_set_int_vector_6`: Library stub: loads its arguments and the exec library base, calls SetIntVector and returns its result to the caller.
+- `call_free_mem_6`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
+- `call_add_tail_6`: Library stub: loads its arguments and the exec library base, calls AddTail and returns its result to the caller.
+- `call_remove_6`: Library stub: loads its arguments and the exec library base, calls Remove and returns its result to the caller.
+- `call_enqueue_6`: Library stub: loads its arguments and the exec library base, calls Enqueue and returns its result to the caller.
+- `call_reply_msg_6`: Library stub: loads its arguments and the exec library base, calls ReplyMsg and returns its result to the caller.
+- `call_do_i_o_6`: Library stub: loads its arguments and the exec library base, calls DoIO and returns its result to the caller.
+- `wait_for_dma_io_completion`: A large routine of 243 instructions that reads the DMACONR hardware register to check DMA status and calls exec.WaitIO to block until a pending I/O operation completes.
 
 ### Fast Food! (1990)(Codemasters)[cr SKR].adf:PROTEC_CODE#unpacked (raw code file, load address unknown)
 

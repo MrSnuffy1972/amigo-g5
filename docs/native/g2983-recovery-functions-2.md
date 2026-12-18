@@ -1,0 +1,433 @@
+# Game 2983 (brigade commander (1991)(ttr development)): code recovery summary
+
+## Functions (part 2 of 2)
+
+### info.library
+(continued)
+
+- `call_library_function_fixed`: Pushes a zero longword and the library base in a3, then pushes a pointer loaded from a global structure at offset 62 and calls the library vector at offset minus 168.
+- `execute_library_calls`: Library code that calls a library function or another routine multiple times using a pointer retrieved from a structure member.
+- `icon_library_format_string_via_rawdofmt_3`: Saves a2-a4/a6, loads format string and argument pointer from the stack, loads a format template from pc-relative memory, calls exec RawDoFmt through a6, then restores registers and returns.
+- `tiny_move_rts_9`: Small routine of 2 instructions that copies d0 to (a3)+, then returns.
+- `call_library_vector_36_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 36 of that base, returning its result to the caller.
+- `call_library_vector_72_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 72 of that base, returning its result to the caller.
+
+### diskfont.library
+
+- `frag_bra_18`: Short code fragment that jumps to another point in the code.
+- `check_and_set_font_handle`: This library routine calls a routine via a table entry using a library base.
+- `open_library_and_init_node`: Saves the incoming library base from d0 and the caller's system base from a6 into global variables, then calls OpenLibrary twice through offset minus 552 of the system library base to open two libraries by name.
+- `close_library_and_free_resources`: Closes the library via a call through the system library base, then computes a memory region from two word fields at offsets 16 and 18 of the structure in a6 and frees it by calling another routine with that pointer and size.
+- `unload_font_segments_and_cleanup`: Walks a linked list starting from the pointer at offset 42 of the structure in a6, and for each node whose word at offset 84 is not positive, unlinks it from its doubly-linked list, calls dos.UnLoadSeg with the BPTR at offset 18, removes a second linked-list entry at offset 54 if valid, and decrements the word counter at offset 40.
+- `close_font_and_free_memory`: Checks two word fields at offsets 38 and 40 of the structure in a6, branching away if either is nonzero; otherwise it closes two resources via library calls at offsets minus 414 and minus 210 from the exec base, then unlinks the node pointed to by a6 from its doubly linked list by patching the forward and backward pointers.
+- `fall_through_entry_4`: Entry point part-way through straight-line code: runs two instructions (bset.b, moveq) and then falls through into the code that follows, with no return of its own.
+- `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_bclr_addq_move_rts`: Short code fragment that clears bit 7 of the memory at an offset from a6, then adds 1 to the memory at an offset from a6, then copies a6 to d0, then returns.
+- `frag_subq_bne_btst_beq_jmp`: Short code fragment that subtracts 1 from the memory at an offset from a6, then branches if the last result was not zero, then tests bit 7 of the memory at an offset from a6, then branches if the last result was zero, then jumps to another point in the code.
+- `return_constant_9`: Returns the constant an address in d0 to the caller without any other effect.
+- `build_diskfont_directory_entries`: Builds an array of 10-byte font directory entries into a caller-supplied output buffer, writing a count at offset 0.
+- `frag_movea_moveq_bra_3`: Short code fragment that copies the memory at an offset from a4 to a1, then loads 1 into d4, then jumps to another point in the code.
+- `parse_diskfont_directory_entries_2`: Walks a linked list of font entries, copying each font name into an output buffer and building 10-byte directory entries with a type flag, offset, and font attributes.
+- `parse_diskfont_directory_entries`: Copies bytes from a source buffer into an output buffer at an offset, then builds 10-byte directory entries (type flag, offset, font attributes) for each entry in a linked list.
+- `open_font_and_scan_directory`: Attempts to open a file by pushing a string identifier and a pointer from offset 8 of the library base, then checks for forbidden characters (slash or colon) in the resulting path.
+- `scan_diskfont_directory_entries`: Scans through null-terminated directory entries by incrementing a counter in d4 until a zero terminator is found, then adjusts remaining-size counters in d5 and d2 by that length.
+- `copy_bytes_and_read_disk`: Copies bytes one at a time from a source pointer into a buffer indexed by a register, looping until the count in d4 is reached, then calls a disk read routine for 4 bytes into a local IO request on the stack; if the read returns 4 bytes and the result word equals 3840 decimal, it resets the copy offset to zero and jumps back to restart the copy loop.
+- `read_font_directory_entries`: Opens a font file by name from the data area and reads its contents in chunks of 260 bytes, decrementing a remaining-size counter each iteration.
+- `frag_moveq_movem_unlk_rts_2`: Short code fragment that loads 0 into d0, then copies several registers to or from memory, then removes the stack frame held in a6, then returns.
+- `compute_font_glyph_distance`: Computes a distance metric between two font structures by checking if a height value at offset 256 of the second structure is zero, then iterating through seven rows to compare mask bytes at offsets 6 and 7 of both structures against each other, subtracting values from a global table for mismatched bits while accumulating a scaled difference based on the height comparison.
+- `compute_masked_table_subtraction`: Subtracts the high byte (offset 5) of d5 scaled by 256 from d2, then XORs bytes at offsets 6 and 7 of the structure in a0 with bytes at offsets 258 and 259 of the structure in a1 to form two mask values.
+- `sum_table_entries_with_mask`: Uses d4 as an index into a table at offset 8 of a global array, subtracting each entry from d2; it applies a bitmask from d6 against d3 to decide whether to use one of two different base tables (offsets 8 or 104) for subsequent lookups, also checking a byte at offset 259 of the structure in a1.
+- `frag_move_asl_movea_sub_add_addq_cmpi_b`: Short code fragment that copies d4 to d0, then shifts d0 left by 2, then copies 72 to a0, then subtracts an indexed entry from a0 from d2, then adds d3 to d3, then adds 1 to d4, then compares d4 with 7, then branches if the comparison was less, then jumps to another point in the code.
+- `frag_move_movem_rts`: Short code fragment that copies an address to d2, then copies d2 to d0, then restores saved registers from the stack, then returns.
+- `open_font_and_find_glyph`: Copies eight bytes from the caller's argument structure into a local buffer, calls a library stub to obtain a font entry pointer, extracts a word at offset 20 and two bytes at offsets 22 and 23 from that entry, then calls an internal routine with the local buffer and a 256-byte stack area; if the result equals 32767 it returns the font entry pointer, otherwise it branches to a fallback path.
+- `frag_moveq_move_pea_jsr_addq_bne_bra`: Short code fragment that loads 254 into d2, then copies d2 to the stack, then pushes the address of a fixed memory address onto the stack, then calls another routine, then copies d0 to the memory at an offset from a6, then adds 8 to a7, then branches if the last result was not zero, then jumps to another point in the code.
+- `load_font_data_from_disk`: Opens a file by locking it with mode -2, reads a 4-byte header to validate a type field of 3840, then allocates memory sized as the font count multiplied by 260 and reads the full font data into that buffer.
+- `frag_clr_moveq_bra`: Short code fragment that clears d4, then loads 255 into d2, then clears d3, then jumps to another point in the code.
+- `scan_font_entries_build_list`: Loops over font entries indexed by a counter multiplied by 260, calling a comparison routine on each entry against a threshold stored at offset -28 of the frame pointer and tracking the best match index.
+- `unload_segment_and_clear_cache_word`: Calls another routine to unload a segment, then multiplies the font index in d2 by 260 to compute an offset into a table based on the base pointer in d5.
+- `clear_font_cache_and_free_resources`: Clears a 16-bit word at offset 256 within a font entry indexed by multiplying a 16-bit value by 260 and adding a base pointer.
+- `build_disk_font_table`: Opens a font file by name, reads its header to verify it is a valid disk font (magic value 376), then counts the glyph entries.
+- `load_disk_font_table`: As library code, this routine builds a table for a disk font.
+- `frag_movea_move_jsr_addq_rts`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory just below a0 (moving a0 down) to the stack, then copies a0 to the stack, then calls another routine, then adds 8 to a7, then returns.
+- `call_forbid_2`: Library stub: loads its arguments and the exec library base, calls Forbid and returns its result to the caller.
+- `call_permit_2`: Library stub: loads its arguments and the exec library base, calls Permit and returns its result to the caller.
+- `call_alloc_mem_3`: Library stub: loads its arguments and the exec library base, calls AllocMem and returns its result to the caller.
+- `call_free_mem`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
+- `call_add_tail`: Library stub: loads its arguments and the exec library base, calls AddTail and returns its result to the caller.
+- `call_open`: Library stub: loads its arguments and the dos library base, calls Open and returns its result to the caller.
+- `call_close`: Library stub: loads its arguments and the dos library base, calls Close and returns its result to the caller.
+- `call_read`: Library stub: loads its arguments and the dos library base, calls Read and returns its result to the caller.
+- `call_lock`: Library stub: loads its arguments and the dos library base, calls Lock and returns its result to the caller.
+- `call_un_lock`: Library stub: loads its arguments and the dos library base, calls UnLock and returns its result to the caller.
+- `call_examine`: Library stub: loads its arguments and the dos library base, calls Examine and returns its result to the caller.
+- `call_ex_next`: Library stub: loads its arguments and the dos library base, calls ExNext and returns its result to the caller.
+- `call_current_dir`: Library stub: loads its arguments and the dos library base, calls CurrentDir and returns its result to the caller.
+- `call_io_err`: Library stub: loads its arguments and the dos library base, calls IoErr and returns its result to the caller.
+- `call_load_seg`: Library stub: loads its arguments and the dos library base, calls LoadSeg and returns its result to the caller.
+- `call_un_load_seg`: Library stub: loads its arguments and the dos library base, calls UnLoadSeg and returns its result to the caller.
+- `call_parent_dir`: Library stub: loads its arguments and the dos library base, calls ParentDir and returns its result to the caller.
+- `frag_movea_move_tst_bne_rts`: Short code fragment that copies the memory at an offset from a7 to a1, then copies the memory at an offset from a7 to a0, then copies the memory at a0 to the memory at a1 (advancing a1), then tests the memory at a0 (advancing a0), then branches if the last result was not zero, then returns.
+- `frag_movea_move_bra_4`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to d0, then jumps to another point in the code.
+- `frag_addq_tst_bne_move_jsr_rts`: Short code fragment that adds 1 to a0, then tests the memory at a0, then branches if the last result was not zero, then copies d0 to the stack, then copies a0 to the stack, then calls another routine, then adds 8 to a7, then returns.
+- `frag_movea_moveq_bra_4`: Short code fragment that copies the memory at an offset from a7 to a0, then loads 0 into d0, then jumps to another point in the code.
+- `frag_addq_tst_bne_rts`: Short code fragment that adds 1 to d0, then tests the memory at a0 (advancing a0), then branches if the last result was not zero, then returns.
+- `compare_strings_bytewise`: Loads two pointers from the stack into a1 and a0, then branches to a shared string comparison routine that compares them byte by byte.
+- `frag_tst_bne_moveq_bra`: Short code fragment that tests the memory at a0 (advancing a0), then branches if the last result was not zero, then loads 0 into d0, then jumps to another point in the code.
+- `frag_move_cmp_beq_bge_moveq_bra`: Short code fragment that copies the memory at a0 to d0, then compares d0 with the memory at a1 (advancing a1), then branches if the last result was zero, then copies the memory just below a1 (moving a1 down) to d0, then compares d0 with the memory at a0, then branches if the comparison was greater or equal, then loads 255 into d0, then jumps to another point in the code.
+- `return_constant_10`: Returns the constant an address in d0 to the caller without any other effect.
+- `frag_movea_move_bra_5`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to d0, then jumps to another point in the code.
+- `frag_cmp_bne_move_bra`: Short code fragment that compares d1 with d0, then branches if the last result was not zero, then copies a0 to d0, then jumps to another point in the code.
+- `frag_addq_move_bne_moveq_rts`: Short code fragment that adds 1 to a0, then copies the memory at a0 to d1, then branches if the last result was not zero, then loads 0 into d0, then returns.
+- `find_last_matching_character`: Saves d2 and d3 on the stack, loads a count from offset 12 of the stack frame into d3 and a byte from offset 19 into d2; it calls another routine to get a base pointer, then decrements from that address plus the count, scanning backward for a matching character.
+- `frag_cmp_bne_move_bra_2`: Short code fragment that compares d2 with the memory at a0, then branches if the last result was not zero, then copies a0 to d0, then jumps to another point in the code.
+- `frag_subq_cmpa_bge_moveq_movem_rts`: Short code fragment that subtracts 1 from a0, then compares a0 with d3, then branches if the comparison was greater or equal, then loads 0 into d0, then restores saved registers from the stack, then returns.
+- `check_forbidden_characters`: Checks whether a character code passed on the stack matches either 47 (slash) or 58 (colon) by calling a lookup routine for each value; if either check succeeds, increments the original character code by one and returns it, otherwise returns the result of the second check unchanged.
+- `frag_addq_move_rts`: Short code fragment that adds 1 to d0, then copies d0 to d2, then copies d2 to d0, then copies the top of the stack to d2, then returns.
+- `call_open_font`: Library stub: loads its arguments and the graphics library base, calls OpenFont and returns its result to the caller.
+- `call_close_font`: Library stub: loads its arguments and the graphics library base, calls CloseFont and returns its result to the caller.
+- `call_add_font`: Library stub: loads its arguments and the graphics library base, calls AddFont and returns its result to the caller.
+- `frag_movem_move_jsr_adda_rts`: Short code fragment that saves registers on the stack, then copies a0 to the stack, then calls another routine, then adds 12 to a7, then returns.
+- `frag_move_jsr_addq_rts_11`: Short code fragment that copies a0 to the stack, then calls another routine, then adds 4 to a7, then returns.
+- `save_regs_call_restore_rts`: Saves registers a0 and a1 on the stack, calls another routine through a zero-address jump vector, adds 8 to the stack pointer to restore the saved registers, and returns.
+- `frag_move_jsr_addq_rts_12`: Short code fragment that copies a1 to the stack, then calls another routine, then adds 4 to a7, then returns.
+
+### Brigade Commander (1991)(TTR Development)(Disk 1 of 2).adf:Editor
+
+- `initialize_editor_program`: Clears a table of 5986 longwords at a global data area, sets signal mask 12288, opens dos.library, then checks whether the task has a CLI process.
+- `clean_up_editor_resources`: Restores the stack pointer from a global variable, optionally calls a function pointer, then performs two sub-calls; if a file-related field is nonzero it closes a DOS file handle, unlocks a lock, forbids tasks and replies to a message via exec calls, otherwise it frees allocated memory; finally it closes a library.
+- `frag_jmp_120`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_121`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_122`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_123`: Short code fragment that jumps to another point in the code.
+- `parse_command_line_and_open_files`: Parses a null-terminated command-line string by skipping spaces, tabs, and newlines, then extracting whitespace-delimited or double-quote-delimited tokens into a global pointer table (up to 32 entries), handling escape sequences where an asterisk followed by 'E' produces byte 23 and 'N' produces newline.
+- `return_constant_11`: Returns the constant an address in d0 to the caller without any other effect.
+- `frag_jmp_124`: Short code fragment that jumps to another point in the code.
+- `close_editor_font_resources`: Closes two font handles via diskfont library calls if their global pointers are non-null, closes one additional handle with a different diskfont call, frees a resource through another routine and clears its pointer, then removes three entries from lists using the graphics library and calls a cleanup routine with zero.
+- `allocate_editor_bitmap_resources`: Calls another routine, then allocates a 40-byte structure via the graphics library and initializes it as a bitmap with dimensions from diskfont using four font pointer tables stored at offsets 8, 12, 16, and 20.
+- `free_editor_bitmap_resources`: Frees multiple allocated bitmaps by computing their sizes from width and height fields stored in global variables and calling the graphics library free function, loops through six entries in a table at offset 3666 freeing each non-null bitmap, then conditionally frees additional bitmaps and calls a resource-check routine to clear several global pointers.
+- `free_editor_grid_cell_resources`: Calls three cleanup routines for global pointers before iterating over a 2-by-2 grid of cells indexed by row and column counters in d7 and d6.
+- `allocate_editor_bitmap_grid_entries`: Clears two global bytes and iterates over a grid bounded by values at offsets -30801 and -30800 from a4, allocating a 56-by-1 bitmap structure via a library call for each cell.
+- `clear_editor_data_grid_cells`: Iterates over a two-dimensional grid using row and column counters bounded by values at offsets -30801 and -30800, computing cell addresses from offset -11452 with row stride 128 and column stride 4; for each non-null cell it calls two subroutines on fields at offsets 28 and 32, then frees the cell via the graphics library.
+- `clear_editor_data_grid`: Iterates over 52 rows (d7) and 32 columns (d6), computing an address from offset minus 11452 of the structure in a4 using row times 128 plus column times 4, then stores a zero longword at each computed address to clear the entire grid.
+- `frag_jmp_125`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_126`: Short code fragment that jumps to another point in the code.
+- `draw_rectangle_border_lines`: Takes four coordinate values (d0, d1, and two from the stack), saves them in d7, d6, d5, d4, then calls diskfont library functions at offsets minus 240 and minus 246 to draw horizontal and vertical line segments forming a rectangle border, adjusting coordinates by plus or minus 1 for corner overlap.
+- `fill_buffer_with_zeros`: Saves d7, a2, and a3 on the stack, copies a0 into a3 as the start pointer and adds d0 to it to form the end pointer in a2; then loops storing a zero byte at each address from a3 until a3 reaches a2.
+- `traverse_tree_setting_flags`: Walks up to 32 linked nodes starting from a1, testing bit 0 of a mask loaded from offset 30 of the structure in a0 and bit 7 at offset 13 of each node; it toggles bit 7 at offset 12 of matching nodes (setting it on the root, XOR-ing it on others), tracks the last matched node, and calls a diskfont library function at offset minus 432 with that node if any were found.
+- `build_bitmask_xor_chain`: Builds a bitmask by setting bit positions from an index range, then walks a linked list of nodes writing the XOR of that mask with each node's individual bit value into offset 30 of each node.
+- `initialize_editor_ui_elements`: Initializes the editor user interface by allocating diskfont structures for 35 text-entry fields of 42 bytes each, setting up pointer arrays for 8 groups of 4 sub-elements referencing a static table at offset 15E8, and configuring default visibility flags and dimensions for multiple UI panels including 27 additional entries and 22 map-related elements.
+- `frag_moveq_lea_jsr_rts_3`: Short code fragment that loads 34 into d0, then loads the address of the memory at an offset from a4 into a0, then calls another routine, then returns.
+- `remove_node_from_linked_list`: Walks a linked list starting from a global head pointer, searching for the node whose field at offset 12 matches the argument in a0.
+- `frag_link_moveq_lea_jsr_unlk_rts_2`: Short code fragment that creates a stack frame in a5, then loads 54 into d0, then loads the address of the memory at an offset from a4 into a0, then calls another routine, then removes the stack frame held in a5, then returns.
+- `unlink_node_from_linked_lists`: Given a structure pointer in a0, removes associated nodes from linked lists by computing table indices from bit-masked values at offsets 24 and 42 of nested structures, calling list-search routines to find and unlink matching entries, then calls two more routines to process the result.
+- `populate_node_word_entries`: Iterates a linked list of nodes, copying a word from either a supplied source pointer or from a secondary data structure at offset 4 of each node into offset 36 of the corresponding entry in an array, then toggles bit 0 of a word at offset 42 based on a flag argument.
+- `allocate_graphics_node_entry`: Saves registers d7 and a2-a3, copies the three input arguments (a0, a1, d0) into working registers, then calls another routine with d0 set to 10 and a0 pointing to the first argument.
+- `frag_movem_movea_moveq_jsr_rts_2`: Short code fragment that saves registers on the stack, then copies a0 to a3, then copies a1 to a2, then loads 10 into d0, then copies a3 to a0, then copies a2 to a1, then calls another routine, then restores saved registers from the stack, then returns.
+- `find_and_process_node`: Searches a linked list for a node whose pointer at offset 4 matches the value in a1, and if found calls another routine with that node as an argument; otherwise returns without calling.
+- `frag_movem_movea_move_ext_jsr_rts_2`: Short code fragment that saves registers on the stack, then copies a0 to a3, then copies d0 to d7, then copies d7 to d0, then sign-extends d0, then copies a3 to a0, then calls another routine, then restores saved registers from the stack, then returns.
+- `frag_move_movea_suba_jsr_rts_2`: Short code fragment that copies a3 to the stack, then copies a0 to a3, then copies a3 to a0, then subtracts a1 from a1, then calls another routine, then copies the top of the stack to a3, then returns.
+- `sort_linked_list_by_key_2`: Performs repeated passes over a doubly-linked list, swapping adjacent nodes' pointers at offset 4 and their word keys at offset 8 when the key ordering condition is violated, using a bubble-sort approach controlled by a direction flag in d7.
+- `iterate_list_call_handler`: Walks a linked list by following the pointer at offset 0 of each node, calling another routine for each non-null node until the end of the list is reached.
+- `frag_link_movem_move_suba_bra_2`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then copies d0 to d7, then copies d1 to d6, then copies several registers to or from memory, then subtracts a2 from a2, then jumps to another point in the code.
+- `allocate_and_insert_sorted_list_node`: Calls a cleanup routine then allocates a 10-by-1 bitmap via a library call and stores the result on the stack.
+- `frag_movea_move_beq_cmp_blt_bra_2`: Short code fragment that copies a3 to a2, then copies the memory at a2 to a3, then copies a3 to d0, then branches if the last result was zero, then copies the memory at an offset from a3 to d0, then compares d0 with d7, then branches if the comparison was less, then jumps to another point in the code.
+- `frag_movea_bra_9`: Short code fragment that copies the memory at a3 to a3, then jumps to another point in the code.
+- `insert_sorted_node_into_list`: Walks a linked list following next-pointers until it finds a node whose word at offset 8 is greater than the value in d7 or reaches the end, then inserts the new node from stack offset 20 before that position by updating the previous node's pointer and setting the new node's forward link, priority word, and back-pointer.
+- `append_node_to_list_tail`: Takes a node from the stack, stores it at the address held in a global pointer, writes a3 into offset 0 and a saved long into offset 4 of that node, sets the word at offset 8 to a value from d7, then updates the global tail pointer.
+- `allocate_bitmap_array_with_entries`: Allocates a structure of size 40 bytes via the graphics library, then calls a diskfont routine to initialize it with dimensions from d7 and d6; loops up to a count passed on the stack, computing packed pixel addresses and allocating bitmaps of mode a fixed address for each entry, storing results in the structure's table at offset 8.
+- `free_resource_table_entries`: Loops through an array of four-byte entries starting at offset 8, calling a library function at negative offset 210 in the graphics library to free each non-null entry's resource, then calls the same library function with code 40 to deallocate the table itself.
+- `run_editor_main_loop`: Initializes the editor by drawing bordered labels and separator lines, loads a directory listing into a path buffer, and sets up font attributes.
+- `load_directory_listing_into_editor`: Locks a directory using the path string pointed to by its argument, then iterates over entries with Examine and ExNext, storing each entry's type (1 for files, 4 for directories) into a per-slot byte array at stride 20 and copying the filename into a parallel text buffer at stride 33.
+- `copy_tile_data_to_screen`: Copies word-sized tile values from chip-resident source tables into a screen bitmap buffer in three phases: the first three rows, middle rows, and final rows, using a coordinate calculation routine to compute source offsets for each of four columns per row.
+- `reset_scroll_position_variables`: Clears two word-sized global variables to zero, sets another word variable to -1 (all bits set), toggles bit 2 of a third word variable using an OR-then-EOR sequence, then calls a tile-copying routine with the constant 46 in d0.
+- `update_scroll_position_and_redraw`: Reads a byte from a global variable, divides it by 8 using a shift-based helper, compares the result to a stored word value; if different, updates the stored value, sets bit 2 of a flag word, then reads the same byte again, divides by 322 via another helper, and if the quotient is at most 8 calls a tile-copy routine with that value.
+- `selection_sort_by_priority`: Performs a selection sort over an array of indices by repeatedly finding the element with the lowest priority byte from a table indexed at offset 0 of 20-byte records, breaking ties with a comparison routine, and swapping the winning index into position while incrementing a global counter.
+- `initialize_text_rendering_entries`: Sets up font attributes via diskfont library calls, then loops seven times computing row positions from a base offset in d7; for each iteration it selects a data pointer from a lookup table or uses a default, checks a flag byte, conditionally sets font mode and draws text at computed coordinates using diskfont output routines.
+- `check_string_suffix_pattern`: Scans a null-terminated string to find its end, then checks whether the last five characters spell '.onfi' by comparing bytes at offsets minus 1 through minus 5 against the ASCII values for period, f, n, o, and i; returns 1 if matched, otherwise 0.
+- `pad_string_with_spaces`: Copies a null-terminated source string from a0 into the destination at a1, padding with space characters (decimal 32) up to 21 total bytes and then writing a null terminator.
+- `append_path_with_separator`: Finds the end of the null-terminated string at a0, appends a slash (decimal 47) if the last character is not already a colon (decimal 58), then copies the full source string from a1 into that position and terminates the result with a null byte.
+- `truncate_path_at_separator`: Scans forward to the end of the null-terminated string at a0, then walks backward looking for a slash (decimal 47) or colon (decimal 58).
+- `frag_jmp_127`: Short code fragment that jumps to another point in the code.
+- `draw_grid_of_tile_entries`: Initializes a graphics context with six diskfont setup calls specifying positions and modes, then loops over 26 rows and 16 columns computing pixel coordinates from helper functions that scale row and column indices; for each cell it calculates an x-y position and calls a drawing subroutine with those coordinates.
+- `compute_editor_panel_clip_bounds`: Computes horizontal and vertical clipping offsets from two signed deltas in d0 and d1 against fixed extents of 24 pixels tall and 15 pixels wide, storing the results into a local frame structure.
+- `draw_six_glyphs_from_table`: Calls the diskfont library to open a font using dimensions from d0 and d1 with text pointer in a0, then loops six times reading x and y offset pairs (word-sized) from a table at a fixed global address, adjusting coordinates by the input values, and calling the diskfont library to draw each glyph.
+- `render_editor_panel_graphics`: Computes pixel dimensions from a structure in a0 using helper routines for scaling, then conditionally draws multiple graphical elements via the diskfont library.
+- `draw_linked_list_item_graphics`: Computes pixel dimensions from a structure in a0 using helper routines, then checks whether coordinates at offsets 51 and 52 fall within a global viewport range.
+- `draw_nested_rectangle_borders`: Loops four times, each iteration calling a graphics library function at offset -342 to set a draw mode, then calls another routine to draw a rectangle border with coordinates inset by the loop counter.
+- `initialize_editor_layout`: Computes string lengths for two font name pointers (defaulting to built-in names if null), stores them along with editor dimensions, draws a bitmap area using graphics library functions, and conditionally renders a nested rectangle border pattern before setting an initialization flag in a global status word.
+- `validate_editor_window_bounds`: Reads two bytes from global variables at offsets -27592 and -27591 relative to a4 (screen dimensions) and compares them against bytes at offsets 51 and 52 of the structure in a0, adding margins of 25 and 15 respectively; if either coordinate is out of range it sets a flag to negative one.
+- `swap_diskfont_and_refresh_list`: Saves a word from offset 82 of a global structure and a byte from a global variable at offset -30802 onto the stack, then calls another routine with arguments including negative one and the value 255.
+- `parse_map_file_data`: Reads a file header and checks for a BRMP magic identifier; if absent, displays an error message via diskfont.
+- `serialize_map_to_stream`: Writes a four-character magic tag to a stream via a header-writing helper, then writes two dimension bytes (height and width) from global variables.
+- `parse_and_create_node_entry`: Reads three byte values from a stream structure in a0, using one of the first two as an index into a global table (stride 128 per row, 4 per column) to look up a pointer stored in a2.
+- `serialize_node_editor_fields`: Decrements a counter at offset 12 of the structure in a0, then writes bytes from the node in a1 (offsets 51 and 52) or default values into the output buffer via a pointer at offset 4.
+- `serialize_all_linked_nodes`: Loads a global list head into a2, writes an initial word value via diskfont TextFit, then iterates through the linked list following offset-0 pointers.
+- `parse_grid_cells_from_stream`: Reads pairs of coordinate bytes from a stream via a reader structure, validates them against global grid dimension limits stored at two adjacent global bytes, and for each valid pair looks up a pointer in a 128-byte-stride row table indexed by the first coordinate and a 4-byte-per-column stride indexed by the second, then copies two more bytes from the stream into offsets 22 and 23 of the resulting cell structure.
+- `serialize_node_table_entries`: Iterates over a two-by-two grid of pointers in a global table (indexed by outer counter d7 and inner counter d6, each ranging from 0 to 1), computing each entry address with an 8-byte stride for the outer index and a 4-byte stride for the inner index.
+- `populate_grid_cells_from_stream`: Iterates over a two-by-two grid of slots, allocating graphics structures via a helper and reading coordinate bytes from the input buffer in a0.
+- `parse_chunked_binary_data`: Reads a four-byte magic tag from a stream and, if it does not match a known identifier, repeatedly reads a count byte followed by that many data bytes to populate fields of a newly allocated structure (including 11 bytes at offset 8, several two-byte words, and multiple groups of single bytes at offsets 26 through 33), then allocates a sub-structure and fills its word and byte fields in the same manner.
+- `serialize_sprite_data_to_stream`: Writes a four-byte magic tag followed by sprite data fields (offsets 12 through 33 of each node) as individual bytes into a buffered output stream, iterating over a linked list of nodes and their child sub-lists.
+- `frag_jmp_128`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_129`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_130`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_131`: Short code fragment that jumps to another point in the code.
+- `frag_move_movea_lea_moveq_jsr_rts_2`: Short code fragment that copies a3 to the stack, then copies a0 to a3, then loads the address of the memory at an offset from a3 into a0, then loads 18 into d0, then calls another routine, then copies the top of the stack to a3, then returns.
+- `frag_movem_movea_lea_moveq_jsr_rts_2`: Short code fragment that saves registers on the stack, then copies a0 to a3, then copies a1 to a2, then loads the address of the memory at an offset from a3 into a0, then loads 18 into d0, then copies a2 to a1, then calls another routine, then restores saved registers from the stack, then returns.
+- `allocate_and_append_linked_node`: Repeatedly calls a helper to allocate a graphics structure, retrying on failure.
+- `unlink_node_from_list`: Walks a linked list starting from the head pointer in a0 to find the node whose next-pointer matches a1.
+- `traverse_list_n_nodes`: Walks forward through a linked list starting at a0 for a number of steps given in d0, following each node's first longword pointer.
+- `count_nodes_until_target`: Walks forward through a linked list starting at a0, counting nodes in d7 until it either reaches the target node in a1 or encounters a null pointer.
+- `lookup_grid_cell_value`: Takes two coordinate values in d0 and d1, converts them through helper scaling routines, validates that the resulting grid position falls within global boundary limits (width 25 and height 15 from chip memory), and if valid computes an address into a chip-memory table using row stride of 128 and column stride of 4, returning the longword stored there or zero if out of bounds.
+- `frag_jmp_132`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_133`: Short code fragment that jumps to another point in the code.
+- `allocate_node_into_grid_slot`: Calls a helper to allocate a graphics structure, retrying on failure.
+- `unlink_node_from_linked_list`: Computes an index into a table of linked-list heads using two byte parameters (one scaled by 8, the other by 4), then walks the list to find a node whose field at offset 0 matches the pointer in a0.
+- `search_list_for_matching_node`: Computes a table index from two bit-masked values extracted from fields at offsets 42 and 24 of a structure in a0 (via offset 12), then walks the linked list starting at that head looking for a node whose field at offset 8 equals the original structure pointer.
+- `allocate_node_with_parent_link`: Calls an allocation helper to create a new linked-list node from a table in global memory, then stores the original a0 pointer into offset 4 of the newly allocated node before returning it in d0.
+- `frag_move_movea_moveq_lea_jsr_rts_5`: Short code fragment that copies a3 to the stack, then copies a0 to a3, then loads 24 into d0, then loads the address of the memory at an offset from a4 into a0, then copies a3 to a1, then calls another routine, then copies the top of the stack to a3, then returns.
+- `redraw_editor_main_window`: Toggles bit 7 in each of ten 44-byte entries at a table offset, then clears and redraws the editor window using diskfont calls.
+- `draw_terrain_feature_labels`: Opens a diskfont library and begins reading a font, then writes terrain feature name strings (such as Ford, Forested, Hilltop, Slope, Stream, Town) at calculated positions based on flags in the structure passed in a1.
+- `create_dos_font_object`: Allocates two memory blocks (36 and 68 bytes), initializes a 68-byte structure with type byte 5, self-referencing pointers, a size of 25, and a data pointer, then calls a library function to attach it to a window.
+- `refresh_editor_text_entries`: Clears six text-entry slots, then iterates a linked list of map entries checking each for an empty slot with a non-null key; if the key string is four characters or fewer it compares against existing entries and marks a match or adds a new entry.
+- `copy_length_prefixed_string_buffer`: Reads a length byte from the first byte of the input structure in a0, allocates that many bytes via a helper routine, copies the remaining bytes into the allocated buffer one at a time in a loop, null-terminates the last byte, and returns the buffer pointer.
+- `frag_jmp_134`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_135`: Short code fragment that jumps to another point in the code.
+- `draw_bordered_text_label`: Sets diskfont attribute 13 (text) and draws a rectangle border using coordinates from d0, d1, and stack arguments via a helper routine.
+- `draw_horizontal_separator_lines`: Sets diskfont attribute 12, then calls a helper routine to draw a line at x-coordinate d0 plus 2 with style 14.
+- `measure_and_draw_string`: Walks past the null terminator of a string pointed to by a0 to compute its byte length, then calls diskfont TextFit (offset -54) to measure the text height against a maximum width in d7.
+- `draw_multiple_text_lines`: Loops a number of times given by d0, each iteration calling diskfont to set up text attributes, computing a horizontal offset via a fixed-point multiplication helper, measuring the string length at the current pointer, drawing it, then advancing the pointer by a byte stride from d1 and incrementing the line counter until all lines are drawn.
+- `initialize_linked_node_fields`: Loops over a linked list of nodes starting from a0, storing a word value at offset 4, computing a derived value via a fixed-point multiply helper and adding it to a parameter to store at offset 6, then conditionally setting bit 7 of the word at offset 12 based on whether the corresponding bit in a mask is set or clear.
+- `update_editor_scroll_position`: Computes two scroll offset bytes from global coordinates minus fixed constants of 26 and 16, clamps the first to zero if its bit 0 is set by decrementing it.
+- `initialize_editor_scroll_state`: Clears two global words to zero, computes scaled scroll values from bytes at two global addresses using division by 26 and 16 respectively, and stores results into globals.
+- `clear_rectangle_with_color`: Calls a graphics library function (offset -270, likely a Fill or Clear routine) passing a rectangle defined by width 26 and height 16 at position (255, 255) on the structure pointed to by a0, using a global graphics resource.
+- `remove_all_list_entries`: Loops calling a library function (offset -378) to remove the current node from a list, then calls another library function (offset -372) to get the next node.
+- `merge_image_planes_into_buffer`: Allocates a memory buffer sized by multiplying two word values from the input structure (width times height), then loops over a number of planes given by the byte at offset 5, OR-ing each plane's pixel data (accessed via pointers in the table starting at offset 8) into the allocated buffer sequentially.
+- `load_diskfont_and_draw_text`: Opens diskfont.library via the system library base, opens a font from a global font definition structure, then uses the font to draw a string centered in a field by calling a helper routine, and finally closes the font and the library before returning.
+- `draw_centered_string_in_field_2`: Saves registers a2 and a3, copies the structure pointer from a0 into a3 and the string pointer from a1 into a2, reads a width word at offset 58 of the structure, adds 5 to it, then calls another routine with these parameters before restoring registers and returning.
+- `draw_string_with_outline`: Scans a string in a1 for its length, then draws it twice with one-pixel offsets using diskfont text and outline calls to produce an outlined effect: once at plus-one coordinates and once at minus-one coordinates.
+- `draw_centered_string_in_field`: Reads a width value from offset 4 of the structure in a3, measures the string length in a1 by scanning for null, then calls diskfont TextFit to get the text pixel width.
+- `allocate_editor_bitmap_buffer`: Calls a helper to release a prior allocation, then allocates a new graphics structure via diskfont.
+- `initialize_editor_screen_layout`: Sets up the editor display by configuring graphics attributes on a global bitmap structure, then loops three times to create labeled UI elements: each iteration computes text width via a fixed-point helper, stores a node with value 211 at offset 4 in a table entry spaced 44 bytes apart, measures and draws a label string, and renders associated graphical content.
+- `check_panel_flag_and_traverse`: Saves registers a2, a3, and a6 to the stack, copies a0 into a3, then compares word 38 of that structure against 1.
+- `close_editor_panel_state`: Compares a computed address from a4 against the pointer in a3; on a match it calls a helper, clears a byte at offset -30802 of the structure pointed to by a4, and invokes a diskfont library function.
+- `frag_move_beq_bra`: Short code fragment that copies a2 to d0, then branches if the last result was zero, then copies a2 to the memory at an offset from a4, then jumps to another point in the code.
+- `close_panel_via_diskfont`: Computes an address from a4 into a0, loads a pointer from offset -52dc of the structure in a4 into a1, then calls a diskfont library function at offset -120 with those arguments.
+- `validate_and_close_editor_panel`: Calls a helper three times, each time comparing a computed address from a4 against the pointer in a3 and conditionally updating a global pointer by dereferencing successive offsets.
+- `frag_move_moveq_bra`: Short code fragment that copies d7 to the stack, then loads 0 into d7, then jumps to another point in the code.
+- `toggle_selection_and_parse_fields`: Loops over three entries indexed by d7 multiplied by 44 decimal, testing bit 7 of byte 13 in each entry from a global table.
+- `toggle_flags_and_refresh_editor`: Toggles bit 8 in two global words based on whether fields at offsets 0 and 4 of a global structure are nonzero.
+- `clamp_parsed_value_to_range`: Calls a string-to-integer parser on the pointer in a0, then clamps the resulting value between the 16-bit lower bound in d1 and the 16-bit upper bound stored at offset 10 of the frame, returning the constrained result.
+- `serialize_editor_map_data`: Writes a four-character magic tag and dimension bytes into a buffered stream, then iterates over linked nodes and sprite data to serialize them.
+- `deserialize_editor_map_data`: Reads a four-byte magic tag from a stream and compares it against the expected identifier; if absent, displays an error via diskfont and exits.
+- `serialize_all_linked_list_nodes`: Retrieves the head of a global linked list via a pointer from a4, calls another routine with a null target to count or initialize the list, then stores the result as a word on the stack.
+- `read_and_populate_node_entries`: Reads two bytes from a buffered stream structure in a0 into a local word on the stack as a count.
+- `write_bytes_to_output_buffer`: Loops up to 258 iterations, reading bytes from a global table indexed by the loop counter and writing each byte into a buffered output stream via a pointer at offset 4 of the structure in a3.
+- `read_null_terminated_line_from_stream`: Reads bytes one at a time from a buffered input stream in a3, storing each into a global buffer starting at an offset from a4.
+- `draw_editor_button_panel_layout`: Opens a font, sets up graphics attributes on a window structure, then draws two nested loops of small rectangles: an outer loop stepping y from 20 to 35 by 15 and an inner loop stepping x from 11 to 468 by 38, calling a drawing helper for each cell.
+- `open_editor_detail_window`: Clears a window, sets its pending bit pattern to 320, then opens it via diskfont.
+- `initialize_editor_node_entries`: Checks a mode field at offset 30 of the structure in a3 and dispatches to different setup paths based on comparing a3 against known global addresses, setting a mode byte to 5, 6, or 7 accordingly.
+- `scroll_and_draw_node_list`: Toggles bit 7 in two global words based on a mode byte.
+- `render_editor_button_grid`: Branches on a global mode value to draw either a grid of up to three rows by thirteen columns of small button rectangles using diskfont drawing calls, or a larger layout with additional text labels and buttons at fixed screen coordinates.
+- `draw_editor_panel_with_mode_selection`: Computes pixel coordinates from fixed-point values using multiplication and addition helpers, then calls a drawing routine to render a bordered rectangle on the screen via diskfont library calls.
+- `setup_editor_display_and_attributes`: Reads two word values from global coordinates, calls an allocation helper with them, stores the result into a global at offset 2048.
+- `initialize_editor_display_buffers`: XORs the low word of d7 with a constant and stores the result into a global variable at offset -23540.
+- `wait_and_render_single_frame`: Calls a helper routine, then enters a polling loop that repeatedly checks a graphics structure in a global variable until it returns nonzero.
+- `validate_and_store_field_value`: Tests bit 2 of byte 15 in the structure pointed to by a0; if clear, it returns immediately.
+- `frag_move_movea_bra_2`: Short code fragment that copies d7 to d0, then copies the memory at an offset from a4 to a0, then copies d0 to the memory at an offset from a0, then jumps to another point in the code.
+- `reset_editor_view_state`: Calls another routine with a global pointer, stores addresses of two global buffers into other globals, sets a byte to 6, then conditionally clears a word field and calls diskfont routines to redraw the view.
+- `frag_movea_clr_movem_rts`: Short code fragment that copies the memory at an offset from a4 to a0, then clears the memory at an offset from a0, then restores saved registers from the stack, then returns.
+- `frag_movem_movea_bra`: Short code fragment that saves registers on the stack, then copies a0 to a3, then copies the memory at an offset from a4 to a2, then jumps to another point in the code.
+- `frag_movea_cmpa_bne_move_bra`: Short code fragment that copies the memory at an offset from a2 to a0, then compares a0 with a3, then branches if the last result was not zero, then copies a2 to d0, then jumps to another point in the code.
+- `frag_movea_move_bne_jsr_movem_rts`: Short code fragment that copies the memory at a2 to a2, then copies a2 to d0, then branches if the last result was not zero, then copies a3 to a0, then calls another routine, then restores saved registers from the stack, then returns.
+- `create_editor_list_panel_view`: When d0 is zero, calls an allocation helper with width 640 and height 200.
+- `build_editor_label_list_panel`: Clears a window and draws three bordered header boxes using a helper routine.
+- `initialize_editor_interface`: Allocates font resources, draws bordered labels and separator lines, formats text strings for display fields, initializes linked-list pointers in a table at offset a fixed address, and configures UI element positions and dimensions.
+- `render_unit_editor_panel`: Allocates diskfont attributes, clears boolean flags on the stack, populates two lists of 7 and 16 pointer entries into global arrays at stride 44, formats eight unit stat fields from the input structure in a0 via integer-to-string conversion, then uses a jump table on the unit type byte at offset 12 to select a handler.
+- `frag_lea_bra_2`: Short code fragment that loads the address of the memory at an offset from a4 into a2, then jumps to another point in the code.
+- `frag_lea_bra_3`: Short code fragment that loads the address of the memory at an offset from a4 into a2, then jumps to another point in the code.
+- `compute_unit_stat_display_layout`: Reads a unit type byte from offset 12 of a structure, sets boolean flags at offsets -11 through -14 in a local state area based on which unit types are active, then iterates while a computed value exceeds 10, subtracting 10 each pass and doubling corresponding multiplier bytes at offsets -15 through -18.
+- `initialize_unit_entry_fields`: Stores the constant 190 as a word into a table entry indexed by d0 multiplied by 44, then calls another routine and stores its result plus 52 into the adjacent word at offset 6.
+- `setup_selection_range_and_clear`: Calls two helper routines to draw rectangles using coordinates derived from parameters on the stack.
+- `redraw_editor_list_panel`: Swaps two linked-list head pointers in global memory depending on a direction byte in d0, then calls diskfont library functions to create a text object and draw a separator line.
+- `frag_movem_move_tst_bne_lea_bra`: Short code fragment that saves registers on the stack, then copies d0 to d7, then tests d7, then branches if the last result was not zero, then loads the address of the memory at an offset from a4 into a3, then jumps to another point in the code.
+- `initialize_editor_font_attributes`: Loads a diskfont attribute structure from a global table at offset 2044 with attribute index 10, then sets up a second attribute block with pen number 255 (from not.b of 0), mode 11, size 408, and font style 19.
+- `frag_movem_movea_jsr_tst_bne_moveq_bra`: Short code fragment that saves registers on the stack, then copies a0 to a3, then calls another routine, then copies d0 to a2, then tests d0, then branches if the last result was not zero, then loads 0 into d0, then jumps to another point in the code.
+- `copy_node_data_to_destination`: Reads a byte from offset 46 and a word from offset 42 of the structure in a3, masks the word with 1, then calls a helper routine passing pointers derived from offsets 12, 16, and 36 of a3.
+- `frag_movem_movea_move_beq_bne_moveq_bra`: Short code fragment that saves registers on the stack, then copies a0 to a3, then copies a1 to a2, then copies a3 to d0, then branches if the last result was zero, then copies a2 to d0, then branches if the last result was not zero, then loads 0 into d0, then jumps to another point in the code.
+- `rebuild_node_linked_list_entry`: If a pointer at offset 4 of the structure in a2 is non-null, it unlinks that node from its lists.
+- `frag_clr_moveq_movem_rts`: Short code fragment that clears the memory at an offset from a2, then loads 1 into d0, then restores saved registers from the stack, then returns.
+- `initialize_editor_grid_layout`: Allocates a graphics structure via diskfont, then loops eleven times to allocate and store pointers into a grid of forty-four-byte cells.
+- `initialize_editor_gui_layout`: Opens a diskfont of size 132 and style 53, then draws multiple bordered text labels, horizontal separator lines, and a bitmask-based control using coordinates from the structure at a4.
+- `build_editor_font_layout_table`: Loops over a linked list of structures, computing string length and pixel width for each entry, then calls two diskfont library functions to load and measure a font.
+- `load_editor_font_and_init_table`: Opens a font of size 132 pixels with style 53 from diskfont, then loads a text string of length 10 into a buffer at offset -22282 from a4.
+- `initialize_editor_entry_table`: Loops three times using a counter in d7, computing an index multiplied by 44 into a table at offset -22664 from a4, writing -1 as a word at offset 4 and the result of a called routine plus 33 as a word at offset 6 of each entry.
+- `load_editor_font_bitmap`: Calls a setup routine, then attempts to open a font or bitmap via diskfont offset -240; if it fails, returns early.
+- `conditionally_traverse_tree_flags`: Saves registers d7, a3, and a6, copies a0 to a3, then compares the word at offset 38 of a3 with 1.
+- `select_unit_from_attribute_table`: Checks whether bit 7 is set in a global word at offset -2592.
+- `frag_moveq_bra_11`: Short code fragment that loads 1 into d7, then jumps to another point in the code.
+- `iterate_unit_attribute_entries`: Loops over indices from zero to 11, multiplying each by 44 to index into a table at offset -2604.
+- `frag_move_subq_bne_movea_jsr_clr_movem`: Short code fragment that copies the memory at an offset from a4 to d0, then subtracts 2 from d0, then branches if the last result was not zero, then copies the memory at an offset from a4 to a0, then copies the memory at an offset from a4 to a1, then calls another routine, then clears the memory at an offset from a4, then restores saved registers from the stack, then returns.
+- `handle_editor_window_event`: Saves registers and stores a parameter on the stack, then calls two library routines through offsets -150 and -318 of loaded library bases.
+- `frag_movea_jsr_moveq_bra`: Short code fragment that copies a2 to a0, then copies the memory at an offset from a0 to a2, then copies a0 to a1, then copies the memory at an offset from a4 to a6, then calls another routine, then loads 0 into d7, then jumps to another point in the code.
+- `process_linked_node_selection`: Increments a counter in d7, checks bit 7 at offset 13 of a table entry indexed by that counter multiplied by 44, and conditionally stores the incremented value.
+- `parse_and_store_linked_node_values`: Loops through a linked list of nodes, computing an offset from a byte counter multiplied by 6 to index into a text buffer.
+- `handle_editor_window_events`: Checks whether a word at offset 38 of the structure in a2 equals 2, then compares a capacity value from a child node against a limit stored on the stack.
+- `function_epilogue_14`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `render_text_label_with_sizing`: Configures diskfont attributes (pen 77, height 200, width 87) on a graphics structure, copies a null-terminated string from a global buffer into a local stack buffer, then measures the string length by scanning for the null terminator.
+- `measure_text_and_update_flags`: Copies a string from a local buffer, measures its length by scanning for a null terminator, then calls diskfont library functions to set a font size based on the string length and draw the text.
+- `toggle_flag_and_check_node_count`: Toggles bit 8 of a global word at offset -22494 from a4 by XOR-ing with 256.
+- `toggle_bit_in_global_word`: Reads a global word, toggles bit 8 by OR-ing then XOR-ing with 256, writes the result back, and then calls a diskfont routine with command 2 to refresh a display area.
+- `link_node_and_initialize_fields`: Saves registers a2 and a3, then checks that both the pointer in a0 and the pointer in a1 are nonzero.
+- `reallocate_node_with_capacity_check`: Reads a pointer from offset 4 of the structure in a3, follows it to offset 12, reads a word at offset 24, masks bit 0 and shifts left by 2 to index into an array at offset 16.
+- `dispatch_editor_events`: Reads an event mask (obtained via a library call if the input parameter is zero) and processes three categories of events by looping over queued messages.
+- `dispatch_editor_event_command`: Dispatches editor commands based on an event code from a structure, opening diskfont windows, processing file dialogs via subroutines, and refreshing display panels when the scroll position differs from 26 by 16.
+- `dispatch_editor_window_command`: Reads a command index from a global byte, validates it as between 1 and 7, and jumps through a jump table to handle the selected editor window command.
+- `frag_clr_bra_9`: Short code fragment that clears the memory at an offset from a4, then jumps to another point in the code.
+- `frag_movea_jsr_bra_5`: Short code fragment that copies a3 to a0, then calls another routine, then jumps to another point in the code.
+- `frag_movea_jsr_bra_6`: Short code fragment that copies a3 to a0, then calls another routine, then jumps to another point in the code.
+- `frag_movea_jsr_bra_7`: Short code fragment that copies a3 to a0, then calls another routine, then jumps to another point in the code.
+- `check_editor_mode_and_refresh`: Calls a helper routine and stores the result locally, then checks whether the editor mode at offset 38 of the structure in a3 equals 3 and a global flag byte equals 1; if both conditions hold it tests the stored pointer for null or zero content and conditionally calls another routine via a pointer loaded from a negative offset of a4.
+- `frag_movea_tst_bne_jsr_bra`: Short code fragment that copies d0 to a0, then tests the memory at a0, then branches if the last result was not zero, then copies the memory at an offset from a4 to a0, then copies d0 to a1, then copies the memory at an offset from a1 to a1, then calls another routine, then jumps to another point in the code.
+- `close_editor_font_and_refresh`: Calls a helper with two pointers from the editor state structure, then conditionally closes a font via the diskfont library if a mode byte at offset -1360 of the state base is nonzero.
+- `frag_suba_bra`: Short code fragment that subtracts a2 from a2, then jumps to another point in the code.
+- `frag_tst_beq_movea_bra`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was zero, then copies the memory at an offset from a4 to a0, then copies the memory at an offset from a0 to a2, then jumps to another point in the code.
+- `process_editor_input_and_refresh`: Calls a helper with a null second argument using a pointer from the stack frame, then sign-extends a byte at offset -1360 of a4 into d0 and calls another routine with that value.
+- `frag_movea_tst_beq_moveq_lea_jsr_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then tests the memory at a0, then branches if the last result was zero, then loads 0 into d0, then loads the address of the memory at an offset from a4 into a0, then loads the address of the memory at an offset from a4 into a1, then calls another routine, then jumps to another point in the code.
+- `initialize_editor_panel_state_3`: Calls the diskfont library to open a font using parameters loaded from global variables, stores a pointer from a stack-referenced structure into a global variable, sets a flag byte to 1, then calls two helper routines.
+- `update_editor_panel_state`: Calls two helper routines on a node from the stack frame, then reads a global byte and uses it to index into a table of four-byte entries.
+- `process_editor_menu_commands`: Stores the value 6 into a global byte near a4, clears another global byte, then calls a routine with a pointer to a global address.
+- `close_editor_window_and_save`: Clears a status byte in the work area, calls two subroutines to process text data using a pointer and length from the work area, then conditionally closes a window via the diskfont library if a flag equals 1 and the source pointer does not match a specific global buffer.
+- `frag_move_moveq_bra_2`: Short code fragment that copies d7 to the stack, then loads 0 into d7, then jumps to another point in the code.
+- `toggle_bit_across_entry_table`: Loops from index d7 up to 9, toggling bit 7 of a word at offset 12 in each 44-byte table entry starting from a global base address, then restores d7 and returns.
+- `frag_link_movem_clr_moveq_bra`: Short code fragment that creates a stack frame in a5, then saves registers on the stack, then clears the memory at an offset from a5, then loads 0 into d7, then jumps to another point in the code.
+- `iterate_table_entries_calling_helper`: Loops with d7 from 0 to 9, multiplying d7 by 44 to index into a global table.
+- `initialize_editor_panel_state`: Computes an address from a global word multiplied by 42 added to a base table, then compares it against a cached pointer pair.
+- `handle_editor_tool_action`: Dispatches editor tool actions based on an action code in d0, looking up the grid cell via coordinates in d1 and a return address value, then branching through a jump table indexed by a global mode variable (values 3 through 11).
+- `initialize_editor_panel_state_2`: Calls an initialization routine with the structure in a3, then loads a pointer from a global variable and ORs bit 4 into the word at offset 82 of that structure.
+- `check_selection_and_invoke_action`: Computes a pointer by adding a global word to a base address, reads a byte from it, and exits if zero.
+- `store_index_and_conditionally_render`: Stores a word from a global variable into the byte at offset 50 of the structure in a3, then tests bit 7 of a byte in a table indexed by that value.
+- `check_flag_and_compare_counter`: Loads a pointer from offset 24 of the structure in a3, tests bit 0 at offset 41 of that pointed-to object, and branches away if set.
+- `increment_counter_check_ten_render`: Adds 10 to the byte at offset 47 of the structure in a3, clears the byte at offset 50, then compares the result against 10.
+- `frag_moveq_lea_jsr_bra`: Short code fragment that loads 0 into d0, then loads the address of the memory at an offset from a4 into a0, then loads the address of the memory at an offset from a4 into a1, then calls another routine, then jumps to another point in the code.
+- `check_flag_and_compare_alt_counter`: Loads a pointer from offset 24 of the structure in a3, tests bit 0 at offset 41 of that pointed-to object, and branches away if set.
+- `merge_flags_increment_counter_render`: ORs a byte from a global variable into offset 55 of the structure in a3, then adds 10 to the byte at offset 45.
+- `frag_moveq_lea_jsr_bra_2`: Short code fragment that loads 0 into d0, then loads the address of the memory at an offset from a4 into a0, then loads the address of the memory at an offset from a4 into a1, then calls another routine, then jumps to another point in the code.
+- `frag_moveq_cmp_bne_lea_jsr_bra`: Short code fragment that loads 100 into d0, then compares d0 with the memory at an offset from a3, then branches if the last result was not zero, then loads 0 into d0, then loads the address of the memory at an offset from a4 into a0, then loads the address of the memory at an offset from a4 into a1, then calls another routine, then jumps to another point in the code.
+- `increment_counter_check_ten_render_2`: Adds 10 to the byte at offset 46 of the structure in a3, then compares that byte against 10.
+- `frag_moveq_cmp_bne_lea_jsr_bra_2`: Short code fragment that loads 100 into d0, then compares d0 with the memory at an offset from a3, then branches if the last result was not zero, then loads 0 into d0, then loads the address of the memory at an offset from a4 into a0, then loads the address of the memory at an offset from a4 into a1, then calls another routine, then jumps to another point in the code.
+- `increment_counter_and_refresh_panel`: Adds 10 to the byte at offset 49 of the structure in a3.
+- `dispatch_editor_ui_events`: Dispatches editor interface events by branching on a message code in d0 (8, 24, 32, or 64) and a sub-type from a global variable, then further comparing the widget pointer in a3 against known UI element addresses.
+- `dispatch_editor_event_by_type`: Dispatches on an event type in d0 (values 104 or 105) after saving registers.
+- `compute_text_position_draw_string`: Reads an index from a global variable, looks up a byte in a table indexed by that value, and stores it on the stack.
+- `set_editor_cell_value`: Validates that the column in d0 is between 13 and 628 and the row in d1 is between 23 and 169, or that the column is -1 for a special case.
+- `map_cursor_to_grid_index`: Maps a cursor position from d0 (column) and d1 (row) into a grid index stored in d5.
+- `load_unit_attributes_from_table`: Reads a byte at offset 28 of a global structure, scales it by 8 to index into a table at offset -24220, then loops twice over the resulting entry.
+- `draw_editor_window_layout_2`: Builds an editor interface by iterating over a linked list of up to 10 nodes, storing each node pointer into a table of 44-byte entries and calling a drawing routine with coordinates from offsets 4 and 6.
+- `frag_jmp_136`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_137`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_138`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_139`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_140`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_141`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_142`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_143`: Short code fragment that jumps to another point in the code.
+- `return_without_action`: Saves address registers a0 and a1 into a stack frame area and restores them before returning, leaving memory and registers unchanged.
+- `draw_tile_grid_with_highlight`: Calls an initialization routine, then if d7 equals 1 it initializes a graphics context and loops over 26 rows and 16 columns.
+- `draw_tile_grid_conditional_highlight`: Calls an initialization routine, then if d7 is zero it loops over 26 rows and 16 columns calling one rendering routine per cell.
+- `refresh_display_and_run_subroutine`: Checks a global pointer; if nonzero it calls two diskfont routines to refresh the display, then branches to another routine and calls a local subroutine before restoring registers and returning.
+- `allocate_and_initialize_object`: Calls another routine that returns a status byte; if zero it returns 0.
+- `frag_jsr_movea_tst_beq_clr_rts`: Short code fragment that calls another routine (2 times in a row), then copies the memory at an offset from a4 to a0, then calls another routine, then tests d0, then branches if the last result was zero, then clears the memory at an offset from a4, then returns.
+- `rebuild_editor_bitmap_grid`: Rebuilds the editor's bitmap grid for a new scroll position passed in d0 (column) and d1 (row).
+- `frag_jmp_144`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_145`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_146`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_147`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_148`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_149`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_150`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_151`: Short code fragment that jumps to another point in the code.
+- `setup_editor_with_font`: Conditionally closes a font via diskfont based on a mode byte, calls a helper routine passing two pointers and a width value, then opens a 64-pixel font from a window using diskfont OpenFontLockFonts.
+- `initialize_editor_panel_structures`: Stores a pointer into a global variable, calls three setup routines with different parameters, then runs four sequential loops.
+- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
+- `initialize_editor_and_load_map`: Opens diskfont and dos libraries, allocates bitmap buffers via diskfont calls, sets up graphics windows, then reads a file header to check for a four-byte magic identifier and dispatches to different initialization paths based on whether the tag matches a map, scenario, or sprite type.
+- `frag_jmp_152`: Short code fragment that jumps to another point in the code.
+- `draw_editor_window_layout`: Draws a multi-panel editor interface using diskfont library calls: creates text and border objects for header areas at fixed offsets, draws a string label from a data structure, renders a text field with a pointer to its content, and conditionally loads an image or font resource from two global tables indexed by a type byte.
+- `frag_jmp_153`: Short code fragment that jumps to another point in the code.
+- `dispatch_byte_indexed_jump_table`: Reads a byte from offset 12 of the structure in a0 (copied to a3), subtracts 1, and checks that the result is between 0 and 10.
+- `scale_value_divide_store_result`: Multiplies d0 by a word at offset 6 of the structure in a3, adds 500 to the product, then loads 1000 into d1 and calls a signed division routine.
+- `compute_scaled_position_value`: Reads a word from offset 10 of the structure in a3, sign-extends it, and calls a fixed-point shift routine with a shift amount of 30.
+- `compute_alternate_position_value`: Reads a word from offset 10 of the structure in a3, sign-extends it, and calls a fixed-point shift routine with a shift amount of 20.
+- `frag_move_bra_21`: Short code fragment that copies the memory at an offset from a3 to the memory at an offset from a3, then jumps to another point in the code.
+- `frag_move_muls_moveq_not_add_jsr_bra`: Short code fragment that copies the memory at an offset from a3 to d0, then multiplies d0 by the memory at an offset from a3 (signed), then loads 80 into d1, then inverts d1, then adds d1 to d0, then copies 350 to d1, then calls another routine, then copies d0 to the memory at an offset from a3, then jumps to another point in the code.
+- `frag_move_tst_bpl_addq_asr_sub_movea_rt`: Short code fragment that copies the memory at an offset from a3 to d0, then copies d0 to d1, then tests d1, then branches if the last result was not negative, then adds 3 to d1, then shifts d1 right by 2, then subtracts d1 from d0, then copies d0 to the memory at an offset from a3, then copies the top of the stack to a3, then returns.
+- `compute_unit_movement_cost_2`: Reads multiple attribute bytes from offsets 29 through 31 and a word at offset 20 of the structure in a0, builds a base cost by combining terrain-type lookups from a table indexed by a global byte, applies bonuses or penalties based on individual bits tested in the word at offset 24, divides the accumulated result by 100 using signed division, and stores the final cost as a byte at offset 27.
+- `compute_movement_cost_values`: Reads a flags byte at offset 17 of the structure in a0 and tests bits 2, 3, and 4 to build a base cost value in d5, adjusting it by subtracting or adding constants depending on a type byte at offset 12.
+- `refresh_editor_menu_state`: Updates menu items by calling library functions to set attributes on a menu object and its associated gadgets, then reads two global flag words testing bit 7 of each to build a return value where bit 0 indicates the first flag is set and bit 1 indicates the second flag is set.
+- `initialize_editor_graphics_window`: Reads two word-sized values from global variables at offsets -28520 and -28518, passes them along with a pointer from offset -28460 to an allocation routine, then stores the result into offset 2048.
+- `initialize_editor_interface_layout`: Sets up diskfont text attributes for multiple UI elements, draws bordered labels and horizontal separator lines, populates linked-list node fields with computed values from fixed-point multiplication, builds filtered character lists from a global string buffer using a bitmask table, formats integer strings into buffers, and initializes coordinate/size pairs for editor panel regions before returning.
+- `select_active_entries_and_parse_values`: Checks whether the word at offset 38 of the structure in a0 equals 1.
+- `display_filtered_character_list`: Iterates through a null-terminated string starting from a global buffer, filtering each character against a bitmask table at a global address to keep only allowed characters.
+- `frag_jmp_154`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_155`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_156`: Short code fragment that jumps to another point in the code.
+- `frag_bra_19`: Short code fragment that jumps to another point in the code.
+- `frag_movea_bra_jmp_2`: Short code fragment that copies the memory at an offset from a7 to a0, then jumps to another point in the code (2 times in a row).
+- `empty_stub_9`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_10`: Empty routine: returns to the caller immediately without doing anything.
+- `write_data_to_file_entry`: Validates a table index in d0 by calling a validation routine; if the returned pointer is null it returns minus one.
+- `parse_format_string_4`: Parses a printf-style format string from a0 using arguments from a pointer list in a1, recognizing flags (space, zero-pad, plus, minus), field width and precision (both literal or star-indirect), length modifiers (h and l), and conversion specifiers including d, u, x, X, c, s, p, o, and others.
+- `parse_format_string_2`: Iterates through a string to identify and process format specifiers by calling associated routines.
+- `initialize_file_stream_structure`: Checks a file stream structure in a0 for an already-open state or a read-only flag and returns zero if so.
+- `write_byte_to_buffered_stream`: Writes a single byte from d0 into the buffered stream structure pointed to by a0, checking the mode flags at offset 24 for an error or closed state and returning minus one if so.
+- `fall_through_entry_5`: Entry point part-way through straight-line code: runs one instruction (movep.w) and then falls through into the code that follows, with no return of its own.
+- `read_byte_from_stream_2`: Returns the next byte from a buffered input stream, refilling the buffer through a routine when it empties.
+- `close_unlocked_open_file_entries`: Iterates backward from one less than a global count through a table of eight-byte entries, and for each entry whose first byte is nonzero and bit 4 is clear, calls another routine with the longword at offset 4 of that entry.
+- `frag_jmp_157`: Short code fragment that jumps to another point in the code.
+- `convert_characters_via_lookup_table`: Walks a null-terminated string in place, replacing each byte by looking it up as an index into a global table at offset -20043 from a4; if bit 1 of that table entry is set the character has 32 subtracted from it, otherwise the original value is kept, and the result is stored back into the string.
+- `compare_strings_case_insensitive_2`: Compares two null-terminated strings pointed to by a0 and a1, folding lowercase letters to uppercase before comparison.
+- `frag_move_tst_bne_subq_rts_2`: Short code fragment that copies a0 to d0, then tests the memory at a0 (advancing a0), then branches if the last result was not zero, then subtracts 1 from a0, then copies the memory at a1 (advancing a1) to the memory at a0 (advancing a0), then branches if the last result was not zero, then returns.
+- `skip_whitespace_characters_in_string`: Advances a pointer through a null-terminated string as long as each character's corresponding entry in a global table at offset -19787 from a4 has bit 3 set, then returns the final pointer position.
+- `convert_integer_to_string_2`: The routine repeatedly calls a fixed-point division routine to extract digits, converting them to ASCII characters.
+- `convert_binary_to_string_2`: Converts a binary value into characters appended to a buffer, storing the result through an output pointer and returning its length in a data register.
+- `convert_hex_to_string_2`: Converts an integer into a hexadecimal string representation.
+- `format_integer_string_2`: If a pointer in a0 is negative, it sets the byte at that pointer to 45; it enters a loop that calls another routine and writes characters to a buffer, then enters a second loop that copies bytes backward to shift the string, and finally null-terminates the string and returns the difference between the end pointer and the start pointer.
+- `parse_signed_integer_2`: Parses a signed integer from a string, handling a leading sign, and stores the resulting integer in a location pointed to by another pointer.
+- `allocate_memory_block_from_heap_2`: Allocates a memory block of a requested size (minimum 8 bytes, rounded up to a multiple of 4) by walking a sorted linked list of existing blocks stored in global variables; it inserts the new block into the list or merges it with an adjacent free block, updating the total free-space counter, and returns 0 on success or -1 if the space is insufficient.
+- `read_bytes_from_validated_file_entry`: Validates a table index by calling another routine; if the returned pointer is null it returns minus one, otherwise it reads the longword at offset 4 of the entry and calls a read routine with that value as the file handle, the buffer pointer in a3, and the byte count from d1.
+- `read_character_from_input_buffer`: Saves d7, stores a value from d0 into d7, increments a global byte counter at offset 4136 from a4 and decrements another global counter at offset -20110 from a4; if that counter is non-negative it reads the next byte from a global buffer pointer at offset -20118 from a4, stores it into d7, and returns with d0 set to 0.
+- `frag_move_moveq_lea_jsr_rts`: Short code fragment that copies d7 to d0, then loads 0 into d1, then copies d0 to d1, then copies d1 to d0, then loads the address of the memory at an offset from a4 into a0, then calls another routine, then copies d0 to d1, then copies the top of the stack to d7, then returns.
+- `format_string_and_count_bytes`: Clears a global counter at offset 4136, then calls a formatting routine with a stack argument and a callback pointer to process a format string.
+- `open_file_into_table_slot`: Finds the first free slot starting at index 3 in a table of eight-byte entries by scanning for a zero first longword, returning minus one with error code 24 if the table is full.
+- `copy_memory_blocks_forward_or_backward`: Copies d0 bytes from the source in a0 to the destination in a1; if the source address is greater than or equal to the destination it copies forward byte by byte, otherwise it copies backward from the end.
+- `allocate_linked_list_node_with_size`: If a global head pointer at offset 4152 is nonzero, it calls another routine to unlink that node and clears the global pointer.
+- `seek_within_validated_file_entry`: Validates a table index by calling another routine; if the returned pointer is null it returns minus one.
+- `allocate_linked_list_node_with_header`: Allocates a block of the requested size plus 12 bytes via exec.AllocMem, stores the total size at offset 8, links it into a doubly-linked list using global head and tail pointers at offsets 4140 and 4144 from a4, and returns a pointer to offset 12 within the block (the usable data area).
+- `allocate_memory_block_from_free_list`: Takes a requested size in d0, clamps it to a minimum of 8 bytes and rounds it up to a multiple of 4.
+- `copy_bytes_through_buffered_stream`: Reads bytes one at a time from a source buffer in a0 and writes each into a buffered stream structure pointed to by a1.
+- `seek_within_buffered_stream`: Checks bit 1 at offset 27 of the stream structure in a0; if set it calls a write routine and returns.
+- `replace_linked_list_head_node`: If the pointer in a0 is nonzero, it calls another routine to unlink that node, then stores a0 minus 4 into a global variable at offset 4152 through a4.
+- `read_bytes_from_buffered_stream_2`: Reads up to d1 bytes from a buffered input stream described by a structure in a1 into the buffer pointed by a0, for at most d0 bytes; it decrements a remaining-count field at offset 8 of the structure, reads bytes from a pointer at offset 4, and when the buffer is exhausted calls another routine to refill it, stopping early if that routine returns -1.
+- `append_zeroed_entry_to_linked_list`: Walks a linked list starting from a global head at offset -20156 of a4, following next-pointers until it finds the last node whose own next-pointer is null.
+- `open_file_with_access_mode`: Reads command characters from a string in a1 to determine the file type (first character 'a', 'r', or 'w') and access flags (second character checked for '+').
+- `validate_and_process_data_2`: Checks a bit in the third byte of data pointed to by a0 to call another routine, then checks a bitmask in a 32-bit value at an offset from a0 to call another routine, clears a 32-bit value at an offset from a0, and calls another routine before returning a value based on the results.
+- `flush_dirty_file_entries_to_disk`: Iterates through a linked list of file entries starting at a global head, checking each entry's flag byte at offset 27 for bit 2 clear and bit 1 set.
+- `write_data_to_file_handle`: Writes d1 bytes from the buffer in a0 to a file using dos.Write on a file handle stored at global offset 4160 from a4; if a flush flag at offset -19732 is nonzero it first calls another routine and clears an error variable, and if the write fails it calls dos.IoErr to store the error code and sets a global status byte at offset 4156 to 5.
+- `seek_file_position_with_error_handling`: Calls dos.Seek to reposition a file handle, using an offset derived from the third argument minus one.
+- `read_from_file_with_error_handling`: Calls dos.Read to transfer data from a file handle in d0 into a buffer pointed to by a0, reading the number of bytes specified in d1.
+- `open_file_with_error_handling`: Calls dos.Open to open a file specified by the string pointer in a0 with access mode in d0.
+- `cleanup_message_port_2`: Frees memory associated with a message port, clears signal bits, removes the port from the system, and resets related global state variables.
+- `open_file_if_not_locked`: Calls dos.Lock with mode -2 on the file path in a0 to test whether the file is locked.
+- `delete_and_reopen_file`: Calls dos.Lock with mode -2 on the file path in a0.
+- `frag_jmp_158`: Short code fragment that jumps to another point in the code.
+- `close_file_handle`: Calls dos.Close on the file handle passed in d0 to close an open file.
+- `compute_fixed_point_product_3`: The routine takes two 32-bit fixed-point values from registers and returns their product as a 32-bit fixed-point value.
+- `divide_signed_32_bit_values`: Tests the signs of the dividend in d0 and divisor in d1, negating either or both to make them positive before calling an unsigned division routine.
+- `divide_32bit_with_normalized_method`: Divides a 32-bit unsigned dividend in d0 by a 32-bit unsigned divisor in d1 using a normalized fixed-point method.
+- `initialize_message_port_2`: Allocates a signal and a message port structure, sets its type, priority and name fields, and either registers the port with the system or initialises an empty message list; it returns zero when setup fails.
+- `close_file_entry_and_clear_slot`: Validates a table index by calling another routine; if the pointer is null it returns minus one.
+- `validate_and_return_table_entry_pointer`: Validates an index in d0 by checking it is non-negative, less than a global count at offset -20184 from a4, and that the corresponding entry in a table at offset 3816 from a4 (with 8-byte entries) is non-zero.
+- `parse_string_to_integer`: Checks a pointer for null and, if not null, calls two routines that locate a string and parse a signed integer.
+
+### Brigade Commander (1991)(TTR Development)(Disk 1 of 2).adf:bootblock
+
+- `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.

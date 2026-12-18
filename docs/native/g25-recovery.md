@@ -9,9 +9,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (1554629 top-level bytes in 19 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 19 of 19 units identical (bytes and relocations), 58 raw-word lines |
 | Functions named and described | pass, 422 of 422 named (0 author symbols), 422 of 422 described (165 by rule, 216 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 6847 of 6847 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 6872 of 6872 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 1280 bytes, 6 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10059 of 10062 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10105 of 10108 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -58,7 +58,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - reference run failed (Karl 4 Nov 2026): run play-rs-menu slid through memory (an address: 3 64 KB pages each with >= 29491 distinct PCs executed, 40581 of its 41239 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - reference run failed (Karl 4 Nov 2026): run play-rs-mixed slid through memory (an address: 3 64 KB pages each with >= 29491 distinct PCs executed, 40581 of its 41239 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - 4 logged WHDLoad disk loads recovered as units built from the disk image bytes
-- runtime segment an address: 6137 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 6162 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (f150): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 14 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (f150): 36 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered

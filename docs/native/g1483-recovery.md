@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (901120 top-level bytes in 20 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 535 of 535 named (51 author symbols), 535 of 535 described (110 by rule, 424 by the local model) |
+| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 7 raw-word lines |
+| Functions named and described | pass, 539 of 539 named (51 author symbols), 539 of 539 described (112 by rule, 425 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1508 of 1508 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 14329 of 14329 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 14370 of 14370 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 271552 |
-| code | 51830 |
-| data | 96974 |
+| code | 51964 |
+| data | 96840 |
 | padding | 5116 |
 | unused | 475648 |
 
@@ -29,13 +29,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Defender (1994)(Ratsoft)[a].adf:Defender | 6 | 5016 | 52 |
 | More | 19 | 2321 | 78 |
-| Assign | 2 | 435 | 7 |
+| Assign | 2 | 456 | 9 |
 | EndCLI | 2 | 208 | 2 |
 | Echo | 2 | 241 | 10 |
 | LoadWB | 12 | 537 | 30 |
 | Ram-Handler | 2 | 1805 | 26 |
-| ramdrive.device | 3 | 436 | 37 |
-| mathtrans.library | 18 | 848 | 106 |
+| ramdrive.device | 3 | 445 | 38 |
+| mathtrans.library | 18 | 859 | 107 |
 | icon.library | 10 | 1424 | 110 |
 | diskfont.library | 15 | 1040 | 76 |
 | Defender (1994)(Ratsoft)[a].adf:bootblock | 1 | 18 | 1 |
@@ -200,6 +200,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_assignment_data`: Updates assignment data by copying memory entries from indexed locations, then calls library routines to perform calculations and store results.
 - `update_assignment_entry`: Copies data between indexed locations in a table, updates fields in a structure based on conditions, and performs conditional operations including clearing flags and calling routines with specific parameters.
 - `update_linked_structure`: Updates fields in a structure at a1 by copying values from an array, clearing certain flags, and calling multiple routines with different parameters based on conditional checks.
+- `allocate_two_sized_blocks`: Calls through a5 with operation code 20, size 23, and pointers/length read from offsets 4, 20, and 32 of the structure in a1, storing the returned pointer at offset 8.
+- `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
 
 ### EndCLI
 
@@ -286,6 +288,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_moveq_rts`: Small routine of 2 instructions that loads 255 into d0, then returns.
 - `return_constant_3`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_4`: Returns the constant an address in d0 to the caller without any other effect.
+- `frag_beq_movea_lea_move_jsr_movem_rts`: Short code fragment that branches if the last result was zero, then copies the top of the stack to a0, then loads the address of a location in the code into a1, then copies d2 to the memory at an offset from a1, then calls another routine, then restores saved registers from the stack, then calls another routine, then restores saved registers from the stack, then returns.
 - `initialize_ramdrive_buffer_pool_2`: Opens a library, calculates required buffer sizes, and copies a stub routine into a new memory block.
 - `initialize_ramdrive_buffer_pool`: Calculates buffer sizes, copies a stub routine into a new buffer, and populates a linked list of available memory blocks.
 - `initialize_ramdrive_device_buffers`: Initializes a device structure by calculating buffer sizes, copying an empty stub routine into a new buffer, and populating a linked list of device buffers.
@@ -429,6 +432,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `invoke_callback_and_return_concat`: The library code invokes another routine via a pointer stored in a global variable and then returns the concatenation of the two input values.
 - `call_indirect_with_offset`: The library code calls a routine at an address calculated by adding an offset in A0 to a pointer stored in a global variable, then returns the value in D0.
 - `normalize_fixed_point_value`: The library code normalizes a signed 32-bit fixed-point value in D6 by swapping its high and low words, adjusting a shift count based on sign and magnitude, then left-shifting the value while decrementing the count until the count reaches zero or the value overflows, returning early on overflow.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 
 ### icon.library
 

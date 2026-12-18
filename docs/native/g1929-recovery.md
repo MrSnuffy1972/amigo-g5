@@ -8,29 +8,29 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2703360 top-level bytes in 113 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 1032 of 1032 named (0 author symbols), 1032 of 1032 described (139 by rule, 841 by the local model) |
+| Functions named and described | pass, 1054 of 1054 named (0 author symbols), 1054 of 1054 described (145 by rule, 841 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 10 of 10 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 28636 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 28013 of 28013 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 28084 of 28084 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2182616 |
-| code | 101200 |
-| data | 350010 |
-| padding | 26526 |
+| code | 102064 |
+| data | 349145 |
+| padding | 26527 |
 | unused | 43008 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Indiana Jones and the Last Crusade (1989)(Lucasfilm Games)[cr VF][h TFS](Disk 1 of 3).adf:indy | 3 | 25826 | 912 |
+| Indiana Jones and the Last Crusade (1989)(Lucasfilm Games)[cr VF][h TFS](Disk 1 of 3).adf:indy | 3 | 26052 | 932 |
 | Indiana Jones and the Last Crusade (1989)(Lucasfilm Games)[cr VF][h TFS](Disk 1 of 3).adf:type | 2 | 188 | 2 |
 | Indiana Jones and the Last Crusade (1989)(Lucasfilm Games)[cr VF][h TFS](Disk 1 of 3).adf:ind.load | 2 | 32 | 3 |
-| Indiana Jones and the Last Crusade (1989)(Lucasfilm Games)[cr VF][h TFS](Disk 1 of 3).adf:border | 3 | 1800 | 114 |
+| Indiana Jones and the Last Crusade (1989)(Lucasfilm Games)[cr VF][h TFS](Disk 1 of 3).adf:border | 3 | 1802 | 116 |
 | Indiana Jones and the Last Crusade (1989)(Lucasfilm Games)[cr VF][h TFS](Disk 1 of 3).adf:bootblock | 1 | 10 | 1 |
 | 98.LFL (raw code file, load address unknown) | 1 | 0 | 0 |
 | 23.LFL (raw code file, load address unknown) | 1 | 0 | 0 |
@@ -220,6 +220,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_clr_bra`: Short code fragment that clears a fixed memory address, then jumps to another point in the code.
 - `frag_addq_bra`: Short code fragment that adds 1 to a fixed memory address, then jumps to another point in the code.
 - `frag_subq_bra`: Short code fragment that subtracts 1 from a fixed memory address, then jumps to another point in the code.
+- `jump_to_tiny_unlk_rts`: Jump stub: passes control straight on to tiny_unlk_rts.
+- `store_coordinate_values`: Loads two 16-bit values from a function call and stores them at specific offsets in the stack frame, then calls another routine with those values as parameters.
+- `store_three_coordinates`: Loads three 16-bit values from a function call and stores them at different offsets in the stack frame, then calls another routine with those values as parameters.
+- `frag_move_jsr_addq_bra`: Short code fragment that copies 128 to the stack, then calls get_conditional_value, then adds 2 to a7, then copies d0 to the stack, then calls load_record_header_and_words, then adds 2 to a7, then jumps to another point in the code.
+- `frag_move_jsr_addq_bra_2`: Short code fragment that copies 128 to the stack, then calls get_conditional_value, then adds 2 to a7, then copies d0 to a fixed memory address, then jumps to another point in the code.
+- `store_conditional_values`: Loads two 16-bit values from a conditional function and stores them at offsets -10 and -12 of a global structure, then passes these values to another routine as parameters.
 - `branch_on_d0_value`: Compares a long value in d0 to 15, and if it is not less than 15, shifts d0 left by 1 and jumps to an offset determined by a word at a memory location.
 - `tiny_unlk_rts`: Small routine of 2 instructions that removes the stack frame held in a5, then returns.
 - `update_indexed_table_with_increment`: Retrieves a table value via a bitmask, increments a global variable, and stores a word into an indexed table.
@@ -261,6 +267,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_moveq_move_lea_adda_andi_bra_2`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a5 to d0, then loads the address of a fixed memory address into a0, then adds d0 to a0, then masks the memory at a0 with 127, then jumps to another point in the code.
 - `clear_bit_in_table_entry`: Calculates an index into a table using a 16-bit value from a global structure, then clears bit 7 of the byte at that table entry's address.
 - `clear_bit_in_second_table_entry`: Calculates an index into a second table using a 16-bit value from a global structure, then clears bit 7 of the byte at that table entry's address.
+- `frag_jsr_cmp_bne_bra`: Short code fragment that calls dispatch_entry_by_type, then compares d0 with 1, then branches if the last result was not zero, then jumps to another point in the code.
+- `frag_clr_jsr_addq_bra_2`: Short code fragment that clears the stack, then calls check_global_pointer, then adds 2 to a7, then calls traverse_and_update_linked_list, then jumps to another point in the code.
 - `branch_to_next_routine`: Performs a short branch to another routine.
 - `branch_via_table_offset`: Compares a long value in d0 to eighteen, shifts it left if it is not lower, and uses the result to fetch a word from a table to perform a jump.
 - `unlock_address_register_5_and_return`: Unlocks address register 5 and returns immediately.
@@ -345,7 +353,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_global_byte_3`: Reads a byte from a global variable using an index from another global variable, writes a value from another routine to a table at that index, then branches back to the start of the routine.
 - `write_byte_to_two_tables`: Calculates an index from a byte value at offset -1 of a5, then writes the value in d0 to two different table entries at addresses 12834 and 12847 using that index.
 - `frag_move_jsr_addq_bra_9`: Short code fragment that copies 128 to the stack, then calls branch_to_middle_of_routine_3, then adds 2 to a7, then copies 64 to the stack, then calls get_conditional_value, then adds 2 to a7, then copies 32 to the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
-- `jump_to_offset`: Performs a short branch to a specific offset within another routine.
+- `frag_clr_moveq_move_jsr_addq_bra_2`: Short code fragment that clears the stack, then loads 0 into d0, then copies the memory at an offset from a5 to d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
+- `update_slot_counter`: Updates a slot counter in a table based on a byte value from a specific offset, then increments the counter by two.
+- `frag_moveq_move_addq_jsr_bra`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a5 to d0, then adds 2 to d0, then copies d0 to the stack, then calls parse_and_copy_buffer, then adds 2 to a7, then jumps to another point in the code.
+- `update_slot_table_entries`: Updates entries in a table using values from a global variable indexed by a byte offset from a5, then branches to another routine.
+- `update_tile_data`: Reads two bytes from specific offsets in a local structure, combines them into an index, and stores a processed value into a table at that index.
+- `frag_clr_bra_2`: Short code fragment that clears the memory at an offset from a5, then jumps to another point in the code.
+- `initialize_pattern_table`: Initializes entries in a pattern table by setting specific words to 255, increments a counter, and continues until the counter reaches 16.
+- `update_pattern_table`: Updates a pattern table entry based on values from a global structure, increments a counter, and branches to another routine when the counter reaches sixteen.
 - `branch_based_on_value`: Compares a longword in d0 to 19, and if it is not greater than or equal to 19, performs a left shift on d0 and uses the result to fetch a word from a table before jumping to an offset.
 - `branch_to_middle_of_routine_3`: Performs a short branch to an offset within another routine.
 - `unlock_a5`: Unlocks register a5 and returns immediately.
@@ -752,12 +767,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_word_from_bytes`: Builds a 16-bit value from two consecutive bytes pointed to by its parameter and returns it.
 - `initialize_graphics_resources`: Attempts to initialize several graphics resources by sequentially requesting memory allocations and library functions; if successful, it configures two bitplane buffers, populates a sixteen-entry word table via a loop, and sets several global variables before returning one.
 - `dispatch_via_switch`: Performs a switch on a 16-bit value to call one of several different routines or a library function, eventually returning a 32-bit value.
+- `run_teardown_sequence`: Runs the full teardown in order: two no-argument calls, restoring a saved longword in an object, four library calls on stored handles, and two more no-argument calls.
 - `initialize_multiple_resources`: Attempts to initialize three separate resources sequentially; if successful, it performs a final library call with a stack buffer and returns 1, otherwise it cleans up previously allocated resources and returns 0.
+- `release_three_stored_handles`: Calls one routine on each of three stored handles in the reverse of the order in which the setup routine opened them, which is consistent with closing them.
 - `poll_stored_handles_loop`: Loops at most 32 times, asking a routine to check two stored handles and stopping early when both report nothing.
 - `resolve_font_glyph_data`: Retrieves glyph information from a structure and populates a destination buffer with character dimensions and properties.
 - `allocate_double_bitplane_buffers`: Attempts to allocate two 32000-byte buffers by calling a library function; if the first allocation succeeds, it attempts a second, and returns one if both succeed, zero otherwise.
 - `free_double_bitplane_buffers`: Releases the two 32000-byte bitplane buffers that the allocation routine created by calling a library function with the stored buffer addresses.
 - `install_callback_and_configure`: Sets two global variables to fixed values, stores the address of a global variable and the address of another routine into two global variables, and then calls a library function with a constant argument and a pointer to a global variable.
+- `call_library_with_global_pointer`: Passes a fixed argument of 5 and the address of a global block to a library function and returns.
 - `clamp_value_to_limit`: Calls routines to read a value from a structure and to compute a size from two of its fields, passes the results on, and returns the reported value capped at 64000.
 - `tiny_move`: Small routine of 1 instruction that copies d0 to d5.
 - `build_room_file_name_list`: Walks a linked list of records, copying each name with a trailing colon into a table of up to nine string slots, then looks up a room file by name and sets a failure flag when neither lookup succeeds.
@@ -877,6 +895,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `read_file_with_error_handling`: Calls a routine to read data and, if the result indicates an error, calls a routine to handle the I/O error.
 - `safe_memory_copy`: The routine copies a specified number of bytes from a source to a destination, handling overlapping memory regions by copying backwards if the destination address is higher than the source.
 - `process_manx_object`: Allocates a memory block sized by a count times six bytes, writes the four-character marker MANX into its header, and conditionally calls functions via offsets within the structure.
+- `initialize_dos_library`: Initializes a DOS library object using a string reference and stores its result in a global variable at offset 104.
 - `load_constant_address`: Loads the constant value 32766 into register a4 and returns.
 - `initialize_manx_object`: Allocates a block sized by a count times six bytes and, on success, writes the four-character marker MANX into its header and sets its initial state fields.
 - `move_d0_to_d5`: Moves the contents of register d0 into register d5.
@@ -919,6 +938,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `invoke_pointer_and_forward`: Invokes a stored global function pointer when it is set, then forwards a shared four-byte block and its size to another routine, passes the returned value onward, and finally calls a third routine before returning.
 - `call_function_pointer`: Invokes a stored global function pointer when it is set, then calls another routine before returning.
 - `process_global_state_updates`: Runs one update pass by calling a helper for each entry of a table, invoking a stored callback when set, clearing or writing several shared pointers, and when a status bit is set calling a supervisor-level library routine before finishing.
+- `process_global_state_updates_2`: Processes global state updates by checking several conditions and calling library functions with parameters loaded from specific memory locations.
 - `restore_registers_and_return`: Restores a register from the stack, unlocks a register, and returns.
 - `close_file_entry`: Validates an index against a global range and checks a table, then either calls another routine if a specific bit is not set or simply clears the longword at the table entry before returning.
 - `call_close`: Wrapper that calls the dos library function Close and returns its result to the caller.
@@ -1016,6 +1036,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_border_routines_with_coordinates`: Computes four offsets from stored structure fields and calls routines with those coordinates.
 - `delay_after_coordinate_calls`: Calls routines with coordinates computed from stored structure fields, then makes a delay call through the DOS library and calls a library vector function.
 - `store_parameter_and_call_routine`: Stores its first parameter in a stored field, then calls a routine with the second parameter and a stack address.
+- `handle_interrupt_and_initialize`: Returns from an interrupt and performs a series of operations including loading a string address, calling library functions, storing a value in memory, and branching based on a condition.
 - `load_address_to_a4`: Loads the constant value at address 7ffe into register a4 and returns.
 - `initialize_border_state`: Initializes a state structure by calling a routine to retrieve a pointer, setting specific flag bits, and populating the structure with calculated values and a constant string.
 - `move_d0_to_d5_2`: Copies the contents of register d0 to register d5.
@@ -1080,6 +1101,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `write_fixed_text_then_callback`: Obtains an output handle, writes a four-byte text fragment from a fixed address via DOS calls, and then executes a conditional function.
 - `run_optional_hook_then_finish`: Checks if a pointer at a negative offset from a4 is non-zero, calls the routine at that pointer if it is, then calls another routine and returns.
 - `release_all_resource_tables`: Releases the program's resource tables by iterating through a table to free entries, running a global hook, and freeing various buffers.
+- `perform_file_operations`: Checks global variables for file operation conditions, calls multiple library functions for file handling, manages memory addresses through conditional jumps, and returns after completing all checks.
 - `restore_stack_and_return`: Moves a longword from the stack into register d4, unlinks the stack frame, and returns.
 - `close_file_handle`: Checks if a provided index is valid within a table, then either calls a routine to close a file or sets a status byte to two and returns a negative value.
 - `call_close_2`: Wrapper that calls the dos library function Close and returns its result to the caller.

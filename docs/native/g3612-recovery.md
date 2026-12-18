@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (906064 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 55 of 55 named (0 author symbols), 55 of 55 described (38 by rule, 13 by the local model) |
+| Functions named and described | pass, 57 of 57 named (0 author symbols), 57 of 57 described (39 by rule, 14 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 414 of 414 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1089 of 1089 instructions identical in start and length, 0 mismatches |
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Fears (1995)(Manyk)(AGA)[cr HLM][pre-release].adf:bootblock | 1 | 9 | 1 |
 | logged disk load from Fears (1995)(Manyk)(AGA)[cr HLM][pre-release].adf boot-block load | 1 | 194 | 37 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 886 | 17 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 886 | 19 |
 
 ## Cases handled
 
@@ -113,6 +113,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_tst_bne_move_subi_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then copies 1 to a fixed memory address (2 times in a row), then copies 700 to a fixed memory address, then subtracts 1 from a fixed memory address, then returns.
 - `read_port_bit_check_counter`: Reads a 16-bit value from hardware register at offset 20085 from the base in a0, sets bit 0 of the result in d1, then tests a global word variable and returns if it is zero.
 - `frag_move_rts`: Short code fragment that copies 3 to a fixed memory address, then copies 0 to a fixed memory address, then returns.
+- `convert_font_indices_to_bitmap`: Reads character index bytes from a source string pointed to by a4, maps each index (subtracting 32, with special handling for indices above 79 that wrap into a second glyph region) to an offset in a font bitmap table, and copies nine bytes at stride 80 from the glyph into a planar destination buffer.
+- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_movem_bsr_move_rte`: Short code fragment that saves registers on the stack, then calls another routine, then copies 32 to a fixed memory address, then restores saved registers from the stack, then returns from the exception.
 - `initialize_audio_and_input_state`: Sets up audio volume registers and initializes a table of pointers and values.
 - `mt_end`: Stops the ProTracker music replay by silencing all four audio channels and switching audio DMA off.

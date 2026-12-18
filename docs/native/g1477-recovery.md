@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (908000 top-level bytes in 58 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 53 of 53 units identical (bytes and relocations), 64 raw-word lines |
-| Functions named and described | pass, 132 of 132 named (0 author symbols), 132 of 132 described (28 by rule, 71 by the local model) |
+| Bytes classified (908074 top-level bytes in 59 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 54 of 54 units identical (bytes and relocations), 65 raw-word lines |
+| Functions named and described | pass, 133 of 133 named (0 author symbols), 133 of 133 described (26 by rule, 72 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 954 of 954 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 526110 bytes, 40 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4035 of 4041 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 526110 bytes, 41 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 4340 of 4346 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 155020 |
-| code | 11006 |
-| data | 526885 |
-| padding | 2097 |
+| code | 12134 |
+| data | 525828 |
+| padding | 2100 |
 | unused | 212992 |
 
 ## Code units
@@ -33,263 +33,264 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 129 | 9 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 104 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 103 | 6 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 164 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 104 | 6 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 163 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 146 | 6 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 147 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 145 | 7 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 47 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 48 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 137 | 4 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 134 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 135 | 4 |
 | Castle Master (1990)(Domark)(M3)[cr][m ACU].adf:dawn4#unpacked | 1 | 1041 | 18 |
-| Castle Master (1990)(Domark)(M3)[cr][m ACU].adf:x (raw code file, load address unknown) | 1 | 2 | 1 |
+| Castle Master (1990)(Domark)(M3)[cr][m ACU].adf:x (raw code file, load address unknown) | 1 | 290 | 2 |
 | Castle Master (1990)(Domark)(M3)[cr][m ACU].adf:intro (raw code file, load address unknown) | 1 | 1253 | 21 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 
 ## Cases handled
 
 - runtime segment an address: 19 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 63 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 63 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 63 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 143 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 143 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 10 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 10 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 8 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 8 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 146 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 53 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 53 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 47 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk02): 70 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 70 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-x25k): 70 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - castle master (1990)(domark)(m3)[cr][m acu]/Castle Master (1990)(Domark)(M3)[cr][m ACU].adf:dawn4: crunched executable unpacked with ancient scan (TetraPack 2.2 (xfd), 10568 -> 53248 bytes), 9 of 9 windows confirmed in reference RAM, loaded at an address: recovered as u50
 - castle master (1990)(domark)(m3)[cr][m acu]/Castle Master (1990)(Domark)(M3)[cr][m ACU].adf:x: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - castle master (1990)(domark)(m3)[cr][m acu]/Castle Master (1990)(Domark)(M3)[cr][m ACU].adf:intro: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- self-modifying code at an address (57 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (57 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (57 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (57 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (29 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (29 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (60 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (44 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (44 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (15 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (30 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (15 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (30 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (15 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (30 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (15 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (30 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (15 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (44 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (15 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (44 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (15 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (57 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (28 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (13 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (13 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (57 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (28 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (13 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (13 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (44 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (29 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (29 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (60 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (62 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (62 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (46 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (46 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (30 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (62 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (62 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (46 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (30 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (62 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (46 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (46 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (30 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (62 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (46 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (30 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (60 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (46 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 jump target
+- self-modifying code at an address (57 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (57 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (57 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (57 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (29 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (29 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (60 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (44 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (44 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (44 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (44 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (57 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (28 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (13 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (13 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (57 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (28 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (13 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (13 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (44 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (29 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (29 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (60 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-x25k) and runtime segment an address (play-lgpc02)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (60 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-lgpc02) and runtime segment an address (play-rs-x25k)): both forms recovered; writer: not identified statically (indirect store)
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 74 bytes, added as run-time units
 - 2 never-loaded region(s), 472862 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -333,15 +334,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `clear_memory_block`: Clears a block of memory by writing zero to a series of words.
-- `handle_keyboard_input`: Reads keyboard input from a hardware register and stores the result at specific locations in a table.
-- `frag_st_movem_jmp`: Short code fragment that sets an indexed entry from a0 to all ones, then restores saved registers from the stack, then jumps to another point in the code.
-- `tiny_rte`: Small routine of 1 instruction that returns from the exception.
-- `process_input_sequence_2`: Processes sequential keyboard input by reading from an input buffer and storing characters into another buffer.
+- `clear_memory_block_3`: Clears a block of memory by writing zero to a series of words.
+- `scan_tilemap_collect_matching`: Loops 104 times over a tile data buffer starting at 80C28, checking each byte for bit 7 set and a companion flag at offset 111; when conditions are met it reads a byte from a pointer table, compares it to the character 'e', stores the result into an output buffer at 826B6, and stops after collecting 5 matches.
 - `frag_clr_addq_dbra_rts`: Short code fragment that clears the memory at an offset from a0, then adds 1 to a1, then loops back while counting down d0, then returns.
 - `clear_memory_range`: Fills a range of 111 words starting at a specific memory address with zeros.
 - `frag_movea_move_rts`: Short code fragment that copies a fixed memory address to a0, then copies a0 to a fixed memory address, then returns.
-- `update_audio_parameters`: Checks for a specific memory signature and performs complex data manipulation involving multiple tables and hardware audio volume registers when the signature matches.
+- `initialize_audio_from_signature`: Checks for the four-byte signature 'cast' at a global pointer; if matched, it scans 128 bytes to find the maximum value, builds a table of 30 pointers into sub-structures spaced by word values from the data block, zeroes all 31 entries in that table, clears four Amiga audio volume registers (AUD0VOL through AUD3VOL), and stores several initialization values into global variables.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -353,7 +351,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_lea_clr_dbra_movea_move_rts`: Short code fragment that loads the address of a fixed memory address into a0, then clears the memory at a0 (advancing a0), then loops back while counting down d0, then copies a fixed memory address to a0, then copies a0 to a fixed memory address, then copies an address to a fixed memory address, then returns.
+- `clear_memory_block`: Clears a block of memory by writing zero to a series of words and then updates a global variable with the value of another global variable.
 - `process_memory_blocks`: Processes memory blocks by clearing flags, handling bit operations, and managing data transfer between different memory locations based on conditional checks.
 - `frag_clr_addq_dbra_rts_2`: Short code fragment that clears the memory at an offset from a0, then adds 1 to a1, then loops back while counting down d0, then returns.
 - `clear_memory_range_2`: Fills a range of 111 words starting at a specific memory address with zeros.
@@ -362,10 +360,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_coprocessor`: Initializes coprocessor registers by setting up multiple data structures and performing bit manipulations on memory locations, then calls several routines for further processing.
-- `fill_multiple_buffers`: Clears various offsets within a memory block by writing zero to them in a loop, performing multiple memory writes per iteration.
-- `shift_and_write_values`: Reads 16-bit values from a table, shifts them based on a global variable's lower nibble, and writes the results to multiple destination buffers at different offsets.
-- `copy_tile_data`: Copies tile data from a table to multiple memory locations using bit shifting, then updates global variables with computed values before returning.
+- `init_copper_and_bitplane_masks`: Opens a library, computes four bitplane pointer values spaced 8000 bytes apart into a copper instruction table terminated by a sentinel of -2, saves and replaces the COP1LCH register to point at that table, then enters a main loop that repeatedly calls sub-routines and applies per-row bitmask data from a lookup table to clear and set bits across four bitplane memory regions.
+- `clear_interleaved_planes_and_call`: Loops 189 times from a base pointer loaded from a global variable, writing zeros to eight offsets across four interleaved planes spaced 2000 bytes apart (at offsets 0, 7D1, FA1, and 1771 words), then calls two subroutines followed by two more routines at addresses 8189E and 818D8.
+- `write_shifted_values_to_buffers_2`: Reads 32-bit values from a table at a computed offset determined by a global variable, shifts each value left by a bit count derived from that same global variable, and writes the resulting high word into four separate destination buffers spaced 8000 bytes apart (at offsets 0, 8000, 16000, and 24000 from the base pointer in a1), clearing each buffer before writing.
+- `shift_and_install_cop_list`: Reads four 32-bit words from a source table at offsets 0, 40, 80 and 120 bytes, shifts each left by a variable bit count stored in a global byte, and writes the results into four destination planes spaced 2000 bytes apart.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -373,7 +371,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `shift_and_store`: Shifts data from multiple source locations and stores them into destination arrays with specific offsets.
+- `fill_sprite_data_rows`: Iterates over rows using two counters, shifting source data left by a variable amount and writing four longword values per row into a destination buffer at offsets 0, 4000, 8000, and 12000 bytes apart.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -381,19 +379,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_and_update`: Copies data from one memory location to another while updating counters and status flags, then continues processing until a condition is met.
+- `blit_sprite_rows_with_palette_cycling`: Loops over sprite data pointed to by a0, writing word-width color entries into two output buffers at offsets 8000, 16000, and 24000 from a1, decrementing a row counter in d6 each iteration.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_graphics`: Sets up graphics parameters by loading specific values into registers and calling a library function, then stores the result to a global memory location and branches based on the result.
+- `initialize_render_data_3`: Sets up rendering parameters for a sequence of graphical elements by copying data from a source table to a target buffer, updating counters and pointers as it progresses through the data.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `process_data_loop`: Processes data in a nested loop structure, updating pointers and counters while copying values between memory locations and calling a handler when a condition is met.
+- `copy_words_to_interleaved_buffers`: Loops over a source table in a0, reading four 16-bit words at offsets 4, 42, 80 and 120, then writes them into four destination buffers pointed to by a1 at strides of 8000 bytes each.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `setup_rendering`: Initializes rendering parameters by loading values from global memory, calling library functions, and setting up registers before checking a condition and branching accordingly.
+- `allocate_chip_memory_blocks`: Loads two size values from global variables into d1 and d2, sets a third value in d3, then calls two library routines via offsets -42 and -36 from the system base in a6 to allocate chip memory.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -401,13 +399,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `handle_rendering`: Executes a rendering operation by calling library functions, updating flags in memory, and entering an infinite loop that continuously sets a bit in a memory location.
+- `allocate_and_set_bitfield_flags`: Calls two library routines via offsets -42 and -36 from the system base in a6 to allocate chip memory.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_move_suba_bra_2`: Short code fragment that copies the memory at an offset from a0 to d5, then subtracts 40 from a0, then jumps to another point in the code.
 - `frag_movea_dbra_addq_rts`: Short code fragment that copies the top of the stack to a0, then loops back while counting down d0, then adds 2 to a7, then returns.
-- `copy_table_to_buffers`: Copies data from a source table into multiple destination buffers using nested loops, with the outer loop controlling the number of iterations and the inner loop processing individual elements.
+- `copy_table_rows_to_four_buffers`: Reads four 16-bit words from each row of a source table starting at an absolute address, spaced 40 bytes apart, and writes them into four destination buffers pointed to by a1 at strides of 8000 bytes.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -415,23 +413,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `transfer_data_blocks`: Transfers data blocks between source and destination buffers using nested loops, copying values from a table to multiple memory locations while incrementing pointers and decrementing counters.
+- `copy_table_to_interleaved_buffers`: Reads four 16-bit words from each row of a source table in a0 at offsets 0, 40, 80 and 120, writing them into four destination buffers pointed to by a1 at strides of 8000 bytes.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `update_timer_values`: Updates timer-related values in a data structure by storing word-sized values at specific offsets, performing arithmetic operations with a constant, and swapping byte order during the process.
+- `write_offsets_and_copy_buffer_data`: Takes a base address in d0, writes its high word to the table at a0, then adds 8000 and stores low and high words at successive 8-byte intervals for four groups.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `update_rendering_data`: Updates rendering data by copying values from a table to memory locations with specific offsets, incrementing pointers, and using decrementing counters in nested loops for iteration.
+- `copy_words_to_strided_destinations`: Reads four 16-bit words from a source table in a0 at offsets 0, 2, 4 and 120, writing them into four destination buffers pointed to by a1 at strides of 8000 bytes.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `update_graphics_parameters`: Updates graphics parameters by performing arithmetic operations on register values, storing results at specific memory offsets, and entering a loop that continues until a counter reaches zero.
+- `write_offsets_and_copy_buffer_data`: Takes a base address in d0, writes its high word to the table at a0, then adds 8000 and stores low and high words at successive 8-byte intervals for four groups.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_move_addq_dbra_lea_rts`: Short code fragment that copies d3 to the memory at an offset from a1, then copies d4 to the memory at an offset from a1, then copies d5 to the memory at an offset from a1, then copies d2 to the memory at a1 (advancing a1), then adds 2 to a0, then loops back while counting down d6, then loads the address of the memory at an offset from a0 into a0, then loops back while counting down d0, then returns.
+- `copy_words_to_strided_destinations`: Reads four 16-bit words from a source table in a0 at offsets 0, 2, 4 and 120, writing them into four destination buffers pointed to by a1 at strides of 8000 bytes.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -439,15 +437,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_move_addq_dbra_lea_rts_2`: Short code fragment that copies d5 to the memory at an offset from a1, then copies d2 to the memory at a1 (advancing a1), then adds 2 to a0, then loops back while counting down d6, then loads the address of the memory at an offset from a0 into a0, then loops back while counting down d0, then returns.
+- `frag_move_addq_dbra_lea_rts`: Short code fragment that copies d5 to the memory at an offset from a1, then copies d2 to the memory at a1 (advancing a1), then adds 2 to a0, then loops back while counting down d6, then loads the address of the memory at an offset from a0 into a0, then loops back while counting down d0, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `store_swapped_words`: Writes the high and low words of a 32-bit value into memory locations with specific offsets, then performs a series of operations on global variables before returning.
+- `store_word_pairs`: Stores a 16-bit value and its swapped version into memory locations spaced by 8 bytes, repeating this pattern four times while incrementing the source pointer each iteration.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_move_addq_dbra_lea_rts_3`: Short code fragment that copies d2 to the memory at a1 (advancing a1), then adds 2 to a0, then loops back while counting down d6, then loads the address of the memory at an offset from a0 into a0, then loops back while counting down d0, then returns.
+- `frag_move_addq_dbra_lea_rts`: Short code fragment that copies d5 to the memory at an offset from a1, then copies d2 to the memory at a1 (advancing a1), then adds 2 to a0, then loops back while counting down d6, then loads the address of the memory at an offset from a0 into a0, then loops back while counting down d0, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -456,32 +454,32 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_dbra_rts`: Short code fragment that loops back while counting down d0, then returns.
-- `fill_buffers_from_table`: Reads values from a table and writes them into multiple destination buffers in a repeating pattern, using loop counters to control the number of iterations.
+- `fill_buffers_from_table_rows`: Reads a count and three data words from successive entries of a source table at an absolute address, then writes those words plus a zero into four destination buffers pointed to by a1 at strides of 8000 bytes.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `store_swapped_values`: Processes a 32-bit value by swapping its bytes, adds specific constants, and stores the results at multiple memory locations while updating global variables.
+- `fill_buffer_with_data`: Copies data from a source location to multiple destinations in a buffer pattern, updating global variables and performing bitwise operations based on the copied values.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_ori_rts`: Short code fragment that merges 20936 into a fixed memory address, then returns.
-- `copy_table_values`: Reads word values from a source table and writes them into multiple destination buffers with specific offsets in a repeating pattern.
+- `fill_buffers_from_table`: Reads four 16-bit values per entry from a source table in a0 and writes them into three destination buffers at offsets 0, 8000, 16000, and 24000 bytes from a1, repeating each entry 19 times across 12 outer iterations.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `process_data_and_fill`: Processes data from a table by copying values until reaching a specific marker, then fills buffers with repeated patterns while updating global variables and hardware registers.
+- `copy_words_until_sentinel`: Stores two 32-bit values into a structure at a0 with an offset of 8000 added to the second value, then copies 16-bit words from a global table to a destination buffer until a sentinel value of -2 is encountered, writes the current COP1LCH register to a global variable, and begins a nested fill loop.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `fill_buffers_with_pattern`: Copies data from a source table to multiple destination buffers in a repeating pattern, using loop counters to control the number of iterations and storing specific values at calculated offsets.
+- `fill_buffers_from_table_3`: Reads four 16-bit values per entry from a source table in a0 and writes them into three destination buffers at offsets 0, 8000, and 16000 bytes from a1, repeating each entry 19 times across nested loops.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `update_collision_data`: Updates collision detection parameters by swapping and adding a fixed value to a register, then storing the result in a table.
+- `copy_words_until_sentinel`: Stores two 32-bit values into a structure at a0 with an offset of 8000 added to the second value, then copies 16-bit words from a global table to a destination buffer until a sentinel value of -2 is encountered, writes the current COP1LCH register to a global variable, and begins a nested fill loop.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `fill_buffers_with_pattern_2`: Copies data from a source table to multiple destination buffers in a repeating pattern, using loop counters to control the number of iterations and storing specific values at calculated offsets.
+- `fill_buffers_from_table_4`: Reads four 16-bit values per entry from a source table in a0 and writes them into three destination buffers at offsets 0, 8000, and 16000 bytes from a1, repeating each entry 19 times across nested loops.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -493,7 +491,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_words_loop`: Repeatedly copies words from a source table to a destination buffer in a loop until reaching the value -2.
+- `copy_word_pairs`: Copies word pairs from a source table to a destination buffer until encountering the value -2, then updates hardware registers.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -501,7 +499,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_words_until_end`: Copies words from one buffer to another in a loop until encountering the value -2, then performs several memory operations and calls another routine.
+- `copy_words_swap_coppper_and_call`: Copies 16-bit words from a global table to the buffer in a1 until a sentinel value of -2 is found, saves and restores the COP1LCH register through a global variable, replaces a linked-list pointer at address 108 with a new address, calls another routine, then jumps to a third routine.
 - `clear_multiple_offsets`: Clears specific longword offsets in a memory block through a loop, writing zero values to each offset.
 - `write_shifted_values_to_buffers`: Reads values from a table, shifts them based on a global value, and writes them to multiple destination buffers.
 - `copy_shifted_longs_to_planes_2`: Reads four source longwords per step from a table, shifts them left by the low four bits of a position value, and writes each one to a different plane buffer.
@@ -510,16 +508,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `clear_destination_area`: Iterates through a source table to perform bitwise masking and OR operations on a destination buffer to clear specific pixel patterns.
-- `clear_destination_buffer`: Clears a destination buffer by applying bitwise operations from a source table to the memory pointed to by a global variable.
-- `execute_repeated_routine`: Calls another routine four times in a loop using a decrementing counter, with the called routine's return value preserved on the stack.
-- `update_pattern_data`: Processes and updates pattern data using bit manipulation and table lookups based on input parameters, writing modified values back to memory locations.
-- `load_and_branch`: Loads long values from memory locations relative to a0 pointer and branches to another routine based on a conditional check.
-- `update_pattern_data_2`: Performs bitwise operations on multiple 16-bit values and writes modified results to specific memory locations relative to a pointer, using shift and mask operations based on input parameters.
-- `update_bitwise_buffers`: Updates multiple buffers using bitwise operations on data from tables, applying masks and combining values before continuing the processing loop.
+- `blend_pixels_with_mask_table`: Reads four 16-bit mask words from a source table and applies bitwise AND-then-OR operations to four destination planes at offsets 0, 8000, 16000, and 24000 bytes from a base in a global variable plus an offset of 2080, iterating over 147 rows of 19 words each.
+- `blend_pixels_with_mask_table_2`: Reads four 16-bit mask words from a source table and applies bitwise AND-then-OR operations to four destination planes at offsets 0, 8000, 16000, and 24000 bytes from a base address stored in a global variable, iterating over 38 rows of 19 words each.
+- `select_and_call_blit_repeatedly`: Selects one of three data table addresses by comparing a global variable against 69 and 70, defaulting to the third table.
+- `blit_masked_words_to_bitplanes`: Computes a base address into a chipset bitmap table using two coordinate values (one multiplied by 40, the other shifted right by 3 and masked), then loops over rows and columns to read four 16-bit words from a source buffer in a0, shifts each word left by a bit offset derived from the low nibble of one coordinate, and ORs or ANDs the result into four separate bitplane word locations spaced 8192 bytes apart.
+- `load_four_values_from_args`: Reads four 32-bit values from negative offsets relative to a0 into registers d4 through d7, then tests d2; if d2 is zero it branches away, otherwise it overwrites d4 through d7 with four successive 16-bit words read forward from a0 and branches onward.
+- `write_bitplane_masks_to_chipset`: Clears four 32-bit registers, shifts them left by a count in d1, and computes a combined mask.
+- `composite_bitmask_onto_planes`: After several subroutine calls, checks a global flag; if nonzero it loops over a source table of four-word mask entries and applies bitwise operations to four destination bitplane buffers at offsets 0, 8000, 12000, and beyond from a base pointer plus 820 hex, ANDing the complement of each mask group then ORing in individual words.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
 - `clear_destination_area_v2`: Iterates through a source table to perform bitwise masking and OR operations on a destination buffer to clear specific pixel patterns, using a different base address.
 - `apply_bitwise_operations`: Processes a source table of 16-bit words through a destination buffer using bitwise AND, OR, and NOT operations.
 
@@ -535,12 +534,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_addq_move_rts`: Short code fragment that adds 2 to d0, then copies d0 to a fixed memory address, then returns.
-- `interpolate_nibble_values`: Adjusts nibble values in two tables of 16-bit words toward target values through incremental steps.
-- `execute_infinite_loop`: Contains an empty loop that repeatedly checks a condition and branches back to itself.
-- `clear_memory_blocks`: Writes zero values to multiple memory locations in a data structure through four separate memory copy operations.
+- `interpolate_nibble_values`: Reads target 16-bit words from a source table and current values from a buffer, extracts three nibbles per word, and increments or decrements each current nibble by one toward the target when the difference is within a threshold of 15, then repacks and stores the result; repeats for 16 entries across multiple outer passes.
+- `swap_buffers_and_fill_pointers`: Toggles a byte flag and conditionally swaps two global pointers, then writes six pairs of 32-bit addresses into a table at a fixed location with each address offset by 8000 from the previous one, sets a status byte, clears a word, and returns.
+- `zero_fill_large_block`: Loops 200 times from a base pointer loaded from a global variable, writing 40 bytes of zeros at each iteration using four movem stores spaced 8000 bytes apart, then advancing the pointer by 40 bytes per pass to clear a large memory region.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 - `interpolate_nibbles`: Adjusts three nibbles within each word of a table toward target values from another table, incrementing or decrementing each nibble by one step per iteration if the difference is less than sixteen.
 - `update_timer_values_2`: Updates multiple timer-related values in a global structure starting at offset a fixed address, using data from global variables and a loop that increments a counter until it reaches 10000.
 - `clear_memory_blocks_2`: Writes zero values to multiple memory locations in a global table, advancing the write pointer by ten elements each iteration for a total of 199 iterations.
@@ -569,6 +569,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Castle Master (1990)(Domark)(M3)[cr][m ACU].adf:x (raw code file, load address unknown)
 
 - `stub_two_instruction_entry`: A two-instruction stub at the start of a raw code region, with no calls, callers, registers or text in the listed facts.
+- `copy_table_entries`: Copies 31 word-sized entries from one table to another, then copies 68 longword-sized entries from a second table to a third location.
 
 ### Castle Master (1990)(Domark)(M3)[cr][m ACU].adf:intro (raw code file, load address unknown)
 
@@ -593,3 +594,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `nudge_palette_components_toward_source`: Compares the 4-bit red, green and blue components of sixteen words with those of a second table, nudging a component one step toward it only when the two differ by fifteen.
 - `spin_in_infinite_loop`: The decompiled body is an empty infinite loop with no calls and no hardware access, and its 40 instructions are not all visible.
 - `clear_ten_longs_across_planes`: Zeroes ten consecutive longwords and matching slots in four plane-sized regions on each pass, advancing ten longwords per pass over a fixed run of passes.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `close_librarys_set_up_chip`: Closes two libraries by calling their negative library offsets, then writes decimal 3072 to a global word and decimal 4032 to a global longword.

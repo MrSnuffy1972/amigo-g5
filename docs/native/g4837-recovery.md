@@ -42,12 +42,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Space Ace (1990)(ReadySoft)(3)[cr QTX]/Space Ace (1990)(ReadySoft)(Disk 4 of 5)(3)[cr QTX].adf: custom-format (non-DOS) disk, 1724 non-empty blocks: matched against track-loaded segments
 - Space Ace (1990)(ReadySoft)(4)[cr QTX]/Space Ace (1990)(ReadySoft)(Disk 5 of 5)(4)[cr QTX].adf: custom-format (non-DOS) disk, 1719 non-empty blocks: matched against track-loaded segments
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address (play-rs-m1500): 18 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 29 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 18 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 29 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500-unpk01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 12 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 12 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- self-modifying code at an address (3 bytes change between runtime segment an address (play-rs-m1500-unpk01) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (3 bytes change between runtime segment an address (play-rs-m1500-unpk01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
 - Space Ace (1990)(ReadySoft)(1)[cr QTX]/Space Ace (1990)(ReadySoft)(Disk 2 of 5)(1)[cr QTX].adf: blocks 2-1085 (bytes 1024-556032) outside the filesystem hold data, not code (opcode density 0.003, entropy 6.94)
 - Space Ace (1990)(ReadySoft)(1)[cr QTX]/Space Ace (1990)(ReadySoft)(Disk 2 of 5)(1)[cr QTX].adf: blocks 1087-1469 (bytes 556544-752640) outside the filesystem hold data, not code (opcode density 0.002, entropy 7.09)
 - Space Ace (1990)(ReadySoft)(1)[cr QTX]/Space Ace (1990)(ReadySoft)(Disk 2 of 5)(1)[cr QTX].adf: blocks 1472-1725 (bytes 753664-883712) outside the filesystem hold data, not code (opcode density 0.002, entropy 6.80)
@@ -101,11 +101,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `hardware_init_and_cop_setup`: Enables interrupts, saves all registers from a table, configures CIA timers and custom chip display registers including DMACON and COP1 jump, then jumps to another routine.
+- `initialize_hardware_and_jump_forward`: Disables interrupts, restores all CPU registers from a saved block, stops the floppy DMA, configures CIAA and CIAB timer/control registers, enables all DMA channels, sets the COP to start at an address in the current segment, writes display control values for BPLCON0 and DIWSTR/DIWSTP, clears color condition registers, then jumps to another routine in the same segment.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `reset_hardware_and_jump`: Resets Amiga hardware by disabling DMA and interrupts, configuring CIA parallel and interrupt control registers, clearing audio and disk registers, and zeroing eight sprite control words.
+- `reset_hardware_and_jump_encrypted`: Resets Amiga custom chip registers (INTENA, DMACON, ADKCON, DSKSYNC), toggles CIAB port A lines, clears CIA interrupt request flags, clears eight sprite control words, copies a block of 3968 bytes from chip ROM to low chip RAM at address 256, then computes an indirect jump target by XOR-ing the first long word at that address with a constant and jumps to it.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -113,7 +113,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `zero_memory_regions_and_jump_2`: Clears three memory regions word-by-word using increment-and-compare loops starting from a0: first up to chip RAM at an address, then from address 4 up to an address, then from a local data table at offset 52 in the segment up to address an address.
+- `clear_memory_regions_and_jump`: Clears three memory ranges word-by-word using pointer-compare loops: from the current address in a0 up to a fixed address, then from absolute address 4 up to a fixed address, then from a global variable up to a fixed address, and finally jumps unconditionally to the start of the runtime segment at a fixed address.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

@@ -7,20 +7,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (3610944 top-level bytes in 76 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 14 raw-word lines |
-| Functions named and described | pass, 133 of 133 named (0 author symbols), 133 of 133 described (52 by rule, 44 by the local model) |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 16 raw-word lines |
+| Functions named and described | pass, 135 of 135 named (0 author symbols), 135 of 135 described (53 by rule, 45 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 108 of 108 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2525 of 2525 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2537 of 2537 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 23739 |
-| code | 8322 |
-| data | 3230435 |
-| padding | 1824 |
+| asset | 23713 |
+| code | 8368 |
+| data | 3230412 |
+| padding | 1827 |
 | unused | 346624 |
 
 ## Code units
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Primal Rage (1995)(Time Warner)(Disk 1 of 4)[cr TRSI].adf boot-block load | 1 | 222 | 7 |
 | logged disk load from Primal Rage (1995)(Time Warner)(Disk 1 of 4)[cr TRSI].adf boot-block load | 1 | 347 | 28 |
 | logged disk load from Primal Rage (1995)(Time Warner)(Disk 1 of 4)[cr TRSI].adf boot-block load | 1 | 891 | 59 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1023 | 37 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1035 | 39 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 
 ## Cases handled
@@ -187,7 +187,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bsr_move_rts`: Short code fragment that calls another routine (4 times in a row), then copies 3 to a fixed memory address, then returns.
 - `frag_bsr_beq_move_lsl_ori_rts`: Short code fragment that calls another routine, then branches if the last result was zero, then copies a fixed memory address to d0, then shifts d0 left by 8, then merges 3 into d0, then copies d0 to a fixed memory address, then returns.
 - `frag_bsr_beq_move_lsl_ori_rts_2`: Short code fragment that calls another routine, then branches if the last result was zero, then copies a fixed memory address to d0, then shifts d0 left by 8, then merges 2 into d0, then copies d0 to a fixed memory address, then returns.
-- `frag_clr_rts`: Short code fragment that clears a fixed memory address, then returns.
+- `frag_bsr_tst_bne_clr_rts`: Short code fragment that calls frag_bsr_beq_move_lsl_ori_rts_2, then tests a fixed memory address, then branches if the last result was not zero, then clears a fixed memory address, then returns.
 - `frag_bsr_bset_rts`: Short code fragment that calls another routine, then sets bit 2 of a fixed memory address, then returns.
 - `load_entity_data_and_toggle_flag`: Calls a helper routine, saves registers, looks up an entry in a table at offset 4618 using the input value doubled as an index, then selects one of two data pointers based on bit 0 of a global flag at offset 6540.
 - `frag_bra`: Short code fragment that jumps to another point in the code.
@@ -198,6 +198,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_6`: Short code fragment that jumps to another point in the code.
 - `frag_bra_7`: Short code fragment that jumps to another point in the code.
 - `frag_bra_8`: Short code fragment that jumps to another point in the code.
+- `frag_movem_cmpi_bne_lea_move_rts`: Short code fragment that saves registers on the stack, then compares d1 with 3, then branches if the last result was not zero, then loads the address of a location in the code into a0, then copies d0 to an indexed entry from a0, then restores saved registers from the stack, then returns.
 - `update_sprite_and_audio_parameters`: Updates a structure with new coordinate and velocity data, modifies hardware registers for audio and DMA, and calculates new positions for a set of objects using a table-based lookup.
 - `update_sprite_audio_channels`: Iterates over four sprite entries indexed by a counter, computing interpolated positions from keyframe tables using multiplication and division, writing X/Y coordinates into a descending chip-memory structure at offsets 0 through 14, and enabling DMA via DMACON with bit 15 set.
 - `frag_movem_lea_move_rts`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a0, then copies 0 to the memory at a0, then copies 1 to a fixed memory address, then loads the address of a location in the code into a0, then copies 255 to the memory at a0, then restores saved registers from the stack, then returns.
@@ -208,6 +209,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `write_audio_period_register`: Computes an address from the base of the audio registers plus d1 shifted left by 4, then stores a 16-bit value from d0 into that address and returns.
 - `reset_dma_and_copy_sprite_table`: Enables DMA via the DMACON register, then if a global word is nonzero clears it and copies 64 longwords from a source table to a destination pointer loaded from a global address.
 - `process_four_sprite_channel_entries`: Returns immediately if reached as a stub, otherwise saves registers, calls another routine, then loads a table address via PC-relative lea.
+- `update_four_audio_channel_params`: Updates audio channel parameters for four consecutive channels by calling an update routine for each channel whose status byte (at offsets 0 through 3 from a base pointer) is not equal to -1, starting with a call to the sprite and audio channel updater.
 - `frag_lea_tst_beq_bsr_movem_rts`: Short code fragment that loads the address of a location in the code into a5, then tests the memory at a5, then branches if the last result was zero, then calls another routine, then saves registers on the stack, then calls another routine, then restores saved registers from the stack, then loads the address of a location in the code into a5, then copies several registers to or from memory, then returns.
 - `update_sound_channel_mixer`: Increments a global frame counter and, on overflow, iterates through four sound channel structures starting at 25958 to update their playback state.
 - `process_animation_frame_data`: Decrements a countdown at offset 18 of a structure in a3 and returns if nonzero.

@@ -6,7 +6,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901744 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (4506224 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 3 raw-word lines |
 | Functions named and described | pass, 17 of 17 named (0 author symbols), 17 of 17 described (5 by rule, 8 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 100 of 100 (100.00%) |
@@ -18,9 +18,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | code | 1224 |
-| data | 563043 |
+| data | 4090723 |
 | padding | 1093 |
-| unused | 336384 |
+| unused | 413184 |
 
 ## Code units
 
@@ -37,18 +37,34 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
+- space ace (1990)(readysoft)(disk 2 of 5)(1)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 2 of 5)(1)[cr QTX].adf: custom-format (non-DOS) disk, 1721 non-empty blocks: matched against track-loaded segments
+- space ace (1990)(readysoft)(disk 3 of 5)(2)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 3 of 5)(2)[cr QTX].adf: custom-format (non-DOS) disk, 1718 non-empty blocks: matched against track-loaded segments
+- space ace (1990)(readysoft)(disk 4 of 5)(3)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 4 of 5)(3)[cr QTX].adf: custom-format (non-DOS) disk, 1724 non-empty blocks: matched against track-loaded segments
+- space ace (1990)(readysoft)(disk 5 of 5)(4)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 5 of 5)(4)[cr QTX].adf: custom-format (non-DOS) disk, 1719 non-empty blocks: matched against track-loaded segments
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address (play-rs-m1500): 18 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 29 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 18 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 29 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500-unpk01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 12 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 12 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- self-modifying code at an address (3 bytes change between runtime segment an address (play-rs-m1500-unpk01) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (3 bytes change between runtime segment an address (play-rs-m1500-unpk01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
 - Space Ace (1990)(ReadySoft)(Boot & 5)[cr QTX][m doscopy]/Space Ace (1990)(ReadySoft)(Disk 1 of 5)(Boot & 5)[cr QTX][m doscopy].adf: blocks 22-247 (bytes 11264-126976) outside the filesystem hold data, not code (opcode density 0.003, entropy 7.00)
 - Space Ace (1990)(ReadySoft)(Boot & 5)[cr QTX][m doscopy]/Space Ace (1990)(ReadySoft)(Disk 1 of 5)(Boot & 5)[cr QTX][m doscopy].adf: blocks 264-539 (bytes 135168-276480) outside the filesystem hold data, not code (opcode density 0.003, entropy 7.09)
 - Space Ace (1990)(ReadySoft)(Boot & 5)[cr QTX][m doscopy]/Space Ace (1990)(ReadySoft)(Disk 1 of 5)(Boot & 5)[cr QTX][m doscopy].adf: blocks 550-640 (bytes 281600-328192) outside the filesystem hold data, not code (opcode density 0.001, entropy 6.87)
 - Space Ace (1990)(ReadySoft)(Boot & 5)[cr QTX][m doscopy]/Space Ace (1990)(ReadySoft)(Disk 1 of 5)(Boot & 5)[cr QTX][m doscopy].adf: blocks 643-825 (bytes 329216-422912) outside the filesystem hold data, not code (opcode density 0.003, entropy 6.35)
 - Space Ace (1990)(ReadySoft)(Boot & 5)[cr QTX][m doscopy]/Space Ace (1990)(ReadySoft)(Disk 1 of 5)(Boot & 5)[cr QTX][m doscopy].adf: blocks 1320-1595 (bytes 675840-817152) outside the filesystem hold data, not code (opcode density 0.002, entropy 6.56)
+- space ace (1990)(readysoft)(disk 2 of 5)(1)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 2 of 5)(1)[cr QTX].adf: blocks 2-1085 (bytes 1024-556032) outside the filesystem hold data, not code (opcode density 0.003, entropy 6.94)
+- space ace (1990)(readysoft)(disk 2 of 5)(1)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 2 of 5)(1)[cr QTX].adf: blocks 1087-1469 (bytes 556544-752640) outside the filesystem hold data, not code (opcode density 0.002, entropy 7.09)
+- space ace (1990)(readysoft)(disk 2 of 5)(1)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 2 of 5)(1)[cr QTX].adf: blocks 1472-1725 (bytes 753664-883712) outside the filesystem hold data, not code (opcode density 0.002, entropy 6.80)
+- space ace (1990)(readysoft)(disk 3 of 5)(2)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 3 of 5)(2)[cr QTX].adf: blocks 2-115 (bytes 1024-59392) outside the filesystem hold data, not code (opcode density 0.003, entropy 6.78)
+- space ace (1990)(readysoft)(disk 3 of 5)(2)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 3 of 5)(2)[cr QTX].adf: blocks 117-1015 (bytes 59904-520192) outside the filesystem hold data, not code (opcode density 0.003, entropy 6.86)
+- space ace (1990)(readysoft)(disk 3 of 5)(2)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 3 of 5)(2)[cr QTX].adf: blocks 1019-1497 (bytes 521728-766976) outside the filesystem hold data, not code (opcode density 0.002, entropy 6.95)
+- space ace (1990)(readysoft)(disk 3 of 5)(2)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 3 of 5)(2)[cr QTX].adf: blocks 1500-1725 (bytes 768000-883712) outside the filesystem hold data, not code (opcode density 0.002, entropy 6.65)
+- space ace (1990)(readysoft)(disk 4 of 5)(3)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 4 of 5)(3)[cr QTX].adf: blocks 2-1725 (bytes 1024-883712) outside the filesystem hold data, not code (opcode density 0.002, entropy 6.72)
+- space ace (1990)(readysoft)(disk 5 of 5)(4)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 5 of 5)(4)[cr QTX].adf: blocks 2-553 (bytes 1024-283648) outside the filesystem hold data, not code (opcode density 0.002, entropy 6.67)
+- space ace (1990)(readysoft)(disk 5 of 5)(4)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 5 of 5)(4)[cr QTX].adf: blocks 556-1542 (bytes 284672-790016) outside the filesystem hold data, not code (opcode density 0.002, entropy 6.94)
+- space ace (1990)(readysoft)(disk 5 of 5)(4)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 5 of 5)(4)[cr QTX].adf: blocks 1544-1559 (bytes 790528-798720) outside the filesystem hold data, not code (opcode density 0.000, entropy 6.09)
+- space ace (1990)(readysoft)(disk 5 of 5)(4)[cr qtx]/Space Ace (1990)(ReadySoft)(Disk 5 of 5)(4)[cr QTX].adf: blocks 1562-1725 (bytes 799744-883712) outside the filesystem hold data, not code (opcode density 0.001, entropy 6.64)
 - 1 packed track region(s), 512 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -85,11 +101,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_hardware_and_jump_onward`: Disables interrupts, restores all CPU registers from a saved block in chip RAM, stops the disk motor, masks CIA interrupt requests, configures CIA timer modes, enables DMA, sets the coprocessor start address to a table in chip RAM and triggers a coprocessor jump.
+- `initialize_display_and_jump_forward`: Disables interrupts, restores all registers from a saved block in chip RAM, stops the disk motor, masks CIA interrupt requests, sets up CIA timer modes, enables DMA, loads a COPPER list address into the coprocessor, sets display control to 32 colors with no overscan, clears color and position registers, then jumps to another routine at a higher address.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `reset_peripherals_and_copy_vectors`: Disables interrupts, enables DMA, toggles CIA port B direction bits through a sequence of ORA/ANDA operations, masks both CIA interrupt requests, resets the audio divider control, sets disk sync to a specific pattern, clears eight sprite control words in a loop, then copies 3967 longwords from a chip RAM source table to low chip RAM at address 256.
+- `reset_hardware_and_jump`: Disables DMA and interrupts, configures the disk subsystem registers (ADKCON, DSKSYNC), clears CIA interrupt control registers, resets sprite control registers, copies a block of data from chip memory to low work RAM, then decodes and jumps to an address computed by XOR-ing and inverting a value read back from that copied region.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -97,7 +113,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `zero_memory_ranges_and_jump`: Clears three memory ranges word-by-word using post-increment pointers: from the current address in a0 up to a fixed chip RAM boundary, then from low chip RAM upward to a high address, then from a local data area upward to another fixed boundary.
+- `clear_memory_ranges_and_jump`: Clears three memory regions word-by-word using post-increment pointers: from the current address in a0 up to a fixed address, then from the system base page at 4.W up to a fixed address, then from a global variable up to a fixed address, and finally jumps unconditionally to the routine at a fixed address.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

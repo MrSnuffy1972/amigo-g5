@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1802240 top-level bytes in 15 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 127 of 127 named (0 author symbols), 127 of 127 described (72 by rule, 44 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 51 of 51 (100.00%) |
+| Bytes classified (1802672 top-level bytes in 16 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 1 raw-word lines |
+| Functions named and described | pass, 135 of 135 named (0 author symbols), 135 of 135 described (76 by rule, 48 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 177 of 177 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1923 of 1923 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2007 of 2007 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2057 |
-| code | 6310 |
-| data | 1788704 |
-| padding | 4145 |
+| code | 6660 |
+| data | 1788736 |
+| padding | 4195 |
 | unused | 1024 |
 
 ## Code units
@@ -34,12 +34,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | 9 | 1 | 2 | 1 |
 | diskfont.library | 13 | 830 | 67 |
 | Dragons Breath (1990)(Palace)[cr Galahad](Disk 1 of 2).adf:bootblock | 1 | 124 | 9 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 84 | 8 |
 
 ## Cases handled
 
 - Dragons Breath (1990)(Palace)[cr Galahad]/Dragons Breath (1990)(Palace)[cr Galahad](Disk 2 of 2).adf: custom-format (non-DOS) disk, 1758 non-empty blocks: matched against track-loaded segments
 - Dragons Breath (1990)(Palace)[cr Galahad]/Dragons Breath (1990)(Palace)[cr Galahad](Disk 1 of 2).adf:ddata: high-entropy data file (7.99 bits/byte), classified as packed data
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 jump target
+- 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 14 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 jump target
 - Dragons Breath (1990)(Palace)[cr Galahad]/Dragons Breath (1990)(Palace)[cr Galahad](Disk 1 of 2).adf: blocks 2-362 (bytes 1024-185856) outside the filesystem hold data, not code (opcode density 0.001, entropy 5.63)
 - Dragons Breath (1990)(Palace)[cr Galahad]/Dragons Breath (1990)(Palace)[cr Galahad](Disk 1 of 2).adf: blocks 364-368 (bytes 186368-188928) outside the filesystem hold data, not code (opcode density 0.002, entropy 6.48)
 - Dragons Breath (1990)(Palace)[cr Galahad]/Dragons Breath (1990)(Palace)[cr Galahad](Disk 1 of 2).adf: blocks 371-373 (bytes 189952-191488) outside the filesystem hold data, not code (opcode density 0.000, entropy 3.94)
@@ -206,3 +209,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_constant_6`: Returns the constant 46081 in d0 to the caller without any other effect.
 - `return_constant_7`: Returns the constant 16223 in d0 to the caller without any other effect.
 - `frag_move_ext_rts`: Short code fragment that copies 65535 to the memory at an offset from a4, then copies an address to the memory at an offset from a4, then copies the memory at an offset from a4 to d0, then sign-extends d0, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `install_custom_exception_handler`: Saves all registers, reads the current vector at offset negative 406 from the Amiga executive base pointer stored at system variable 4, stores that old vector into a local table entry, replaces the vector with the address of this routine, sets bit 1 of the CIAA Port A register at address a fixed address, restores all registers, and returns.
+- `patch_continue_screen_handlers`: Checks a magic value at offset 124 of a structure in a1 and if it matches writes a word constant there; then checks a second magic value at a negative offset from a1, and if that matches, writes several instruction-word constants into the structure, copies a null-terminated string from a local table to an offset within the structure, and writes a final word constant.
+- `patch_secondary_handler_entry`: Checks a magic value at a negative offset from a1 and if it matches, writes a long constant at offset 5b16 of the same structure, then patches a location by writing a JSR opcode (20153), the address of another routine, and an RTS-and-JSR pair (a fixed address).
+- `patch_handler_table_entries`: Checks a magic value at offset 2376 of a structure reached through a global pointer chain, and if it matches, writes two long constants at offsets 3650 and 1422, then patches three locations within the same structure by writing a JSR opcode (20153), a handler address, and an RTS opcode (20081) at offsets 28, negative 942, and 202 relative to offset 2376.
+- `return_constant_8`: Returns the constant 46081 in d0 to the caller without any other effect.
+- `return_constant_9`: Returns the constant 16223 in d0 to the caller without any other effect.
+- `frag_move_ext_rts_2`: Short code fragment that copies 65535 to the memory at an offset from a4, then copies an address to the memory at an offset from a4, then copies the memory at an offset from a4 to d0, then sign-extends d0, then returns.
+- `frag_move_moveq_movea_jsr_bra`: Short code fragment that copies 18800 to d1, then loads 0 into d2, then loads 0 into d3, then copies 5120 to a6, then calls another routine, then jumps to another point in the code.

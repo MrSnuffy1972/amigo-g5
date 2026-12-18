@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (3499651 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 17 of 17 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 165 of 165 named (0 author symbols), 165 of 165 described (25 by rule, 63 by the local model) |
+| Byte-identical reassembly with vasm | pass, 17 of 17 units identical (bytes and relocations), 9 raw-word lines |
+| Functions named and described | pass, 237 of 237 named (0 author symbols), 237 of 237 described (64 by rule, 91 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1059 of 1059 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 661504 bytes, 57 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5612 of 5612 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 661504 bytes, 129 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 5670 of 5671 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 894100 |
-| code | 23082 |
-| data | 2582463 |
+| code | 25398 |
+| data | 2580147 |
 | padding | 6 |
 
 ## Code units
@@ -38,10 +38,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
-| DIEM (raw code file, load address unknown) | 1 | 731 | 0 |
-| GAM1 (raw code file, load address unknown) | 1 | 0 | 0 |
-| GAM2 (raw code file, load address unknown) | 1 | 1283 | 28 |
-| INT2 (raw code file, load address unknown) | 1 | 739 | 0 |
+| DIEM (raw code file, load address unknown) | 1 | 1126 | 42 |
+| GAM1 (raw code file, load address unknown) | 1 | 25 | 4 |
+| GAM2 (raw code file, load address unknown) | 1 | 1330 | 37 |
+| INT2 (raw code file, load address unknown) | 1 | 844 | 17 |
 | Main (raw code file, load address unknown) | 1 | 804 | 29 |
 
 ## Cases handled
@@ -233,17 +233,78 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `frag_move_jmp`: Short code fragment that copies 512 to a fixed memory address, then jumps to another point in the code.
 
+### DIEM (raw code file, load address unknown)
+
+- `frag_movea_cmpi_bne_addi_move_jmp`: Short code fragment that copies the memory at an offset from a5 to a1, then compares the memory at a1 with 252, then branches if the last result was not zero, then adds 1 to the memory at an offset from a5, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `process_command_byte_a1`: Compares the byte at a1 with 254; if not equal it branches to another routine.
+- `frag_cmpi_beq_rts`: Short code fragment that compares the memory at an offset from a5 with 0, then branches if the last result was zero, then compares the memory at an offset from a5 with 1, then branches if the last result was zero, then returns.
+- `check_offset_42_direction`: Clears d1, then compares the byte at offset 42 from a5 with 15; if equal it branches away.
+- `frag_eori_jsr_jmp`: Short code fragment that exclusive-ors 1 into the memory at an offset from a5, then calls another routine, then jumps to another point in the code.
+- `frag_move_sub_cmp_bhi_rts`: Short code fragment that copies the memory at an offset from a5 to d1, then copies 128 to d2, then subtracts d1 from d2, then compares d2 with the memory at an offset from a5, then branches if the comparison was higher (unsigned), then copies the memory at an offset from a5 to d0, then subtracts d0 from the memory at an offset from a5, then returns.
+- `compute_distance_from_table`: Clears d0, d1, and d2, loads the byte at offset 55 from a5 into d0, shifts it left by one, and compares against 112.
+- `frag_move_subi_clr_btst_beq_cmpi_jmp`: Short code fragment that copies the memory at an offset from a5 to d2, then subtracts 112 from d2, then clears d3, then tests bit 0 of the memory at an offset from a3, then branches if the last result was zero, then compares the memory at an offset from a5 with 0, then branches if the last result was zero, then copies the memory at an offset from a5 to d3, then jumps to another point in the code.
+- `update_timer_and_direction`: Loads a byte from an absolute address into d3; if nonzero, shifts right by four, adds to d2, multiplies with d1, divides by 48, and stores the result at offset 120 in a5.
+- `update_scroll_and_view_state`: Extracts a value from byte 6 of the structure in a3 by masking with 240 and shifting right 2, storing it at offset 47 of the structure in a5.
+- `frag_cmpi_beq_subi_rts`: Short code fragment that compares the memory at an offset from a5 with 0, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a5, then returns.
+- `handle_input_and_dialog_state`: Calls a subroutine via absolute address and returns.
+- `accumulate_offset_31_value`: Clears d0, d1, and d2.
+- `frag_move_addi_add_cmpi_beq_jmp`: Short code fragment that copies the memory at an offset from a5 to d0, then adds 4096 to d0, then adds the memory at an offset from a5 to d0, then compares d1 with 0, then branches if the last result was zero, then adds the memory at an offset from a5 to d0, then jumps to another point in the code.
+- `clamp_scroll_value_to_range`: Subtracts the byte at offset 54 in a5 from d0; if that byte is zero it increments d0 by one.
+- `parse_command_fd_byte`: Sets offset 55 in a5 to two and returns.
+- `update_scroll_position_from_direction`: Checks whether the byte at offset 56 is nonzero; if zero it branches away.
+- `frag_subi_move_sub_rts`: Short code fragment that subtracts 1 from the memory at an offset from a5, then copies 112 to d0, then subtracts the memory at an offset from a5 from d0, then copies 128 to d1, then subtracts d0 from d1, then copies d1 to the memory at an offset from a5, then returns.
+- `frag_subi_rts`: Short code fragment that subtracts 1 from the memory at an offset from a5, then returns.
+- `frag_move_rts`: Short code fragment that copies 1 to the memory at an offset from a5, then returns.
+- `frag_move_cmp_beq_add_cmpi_bhi_rts`: Short code fragment that copies the memory at an offset from a5 to d0, then compares d0 with the memory at an offset from a5, then branches if the last result was zero, then copies the memory at an offset from a5 to d0, then adds d0 to the memory at an offset from a5, then compares the memory at an offset from a5 with 144, then branches if the comparison was higher (unsigned), then returns.
+- `frag_clr_move_subi_addi_rts`: Short code fragment that clears d0, then copies the memory at an offset from a5 to d0, then subtracts 144 from d0, then adds 128 to d0, then copies d0 to the memory at an offset from a5, then adds 1 to the memory at an offset from a5, then returns.
+- `load_pointer_from_table_index`: Clears offset 56 in a5, advances the pointer at offset 12 by four, and returns.
+- `update_vertical_position_with_bounds`: Checks that the longword at offset 8 is nonzero and tests bit 2 of the byte at offset 78.
+- `frag_sub_clr_move_eori_jmp`: Short code fragment that subtracts the memory at an offset from a1 from d0, then clears d2, then copies the memory at an offset from a1 to d2, then subtracts d0 from d2, then copies d2 to the memory at an offset from a5, then exclusive-ors 1 into the memory at an offset from a5, then jumps to another point in the code.
+- `frag_movea_clr_move_cmpi_bne_jmp`: Short code fragment that copies the memory at an offset from a5 to a1, then clears d0, then copies the memory at an offset from a5 to d0, then compares an indexed entry from a1 with 255, then branches if the last result was not zero, then copies an indexed entry from a1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_addi_move_jmp`: Short code fragment that adds 2 to the memory at an offset from a5, then copies an indexed entry from a1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_rts_2`: Short code fragment that copies an indexed entry from a1 to the memory at an offset from a5, then returns.
+- `update_level_progression`: Updates level progression counters by decrementing a value, reading from a lookup table, and performing arithmetic operations to adjust position data.
+- `initialize_audio_and_dma_channels`: Toggles bit 0 of byte 62 in the a5 structure and computes a value from the byte at a1 into offset 33.
+- `read_two_buffer_streams`: Checks if offset 64 in a5 is zero; if so branches away.
+- `frag_move_addi_jmp`: Short code fragment that copies the memory at a2 to the memory at an offset from a5, then adds 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_subi_jmp`: Short code fragment that subtracts 1 from the memory at an offset from a5, then jumps to another point in the code.
+- `frag_subi_jmp_2`: Short code fragment that subtracts 1 from the memory at an offset from a5, then jumps to another point in the code.
+- `frag_move_addi_jmp_2`: Short code fragment that copies the memory at a2 to d0, then adds 1 to d0, then copies d0 to the memory at an offset from a5, then jumps to another point in the code.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
+- `check_state_byte_and_threshold`: Compares the byte at offset 94 in a5 against zero and one, branching to different code paths for each match.
+- `frag_move_addi_sub_cmpi_bhi_clr_rts`: Short code fragment that copies the memory at an offset from a5 to d0, then adds 1000 to d0, then subtracts the memory at an offset from a5 from d0, then compares d0 with 1000, then branches if the comparison was higher (unsigned), then clears the memory at an offset from a6, then returns.
+- `scale_value_by_1000_ratio`: Subtracts 1000 from d0 and stores the result at offset 90 in a5.
+- `frag_move_jmp_2`: Short code fragment that copies 1000 to d0, then jumps to another point in the code.
+- `process_joystick_input_events`: Reads the low nibble of a byte at offset 4 in a3 to select an action: zero clears a pointer at offset 124, one through four index into a table at a fixed address and load fields at offsets 119, 35, and 28 from the selected entry.
+
+### GAM1 (raw code file, load address unknown)
+
+- `frag_or_sub_add_rts`: Short code fragment that merges d5 into d0, then subtracts the memory at a5 (advancing a5) from d5, then adds 45160 to d0, then returns.
+- `manipulate_bytes_and_toggle_bits`: Reads a byte from the address in a0 with post-increment, masks d0 with d2, copies a0 into d0, then ANDs d0 onto the stack.
+- `frag_move_sf_negx_addq_rts`: Short code fragment that copies a4 to the memory at a2 (advancing a2), then clears the memory just below a4 (moving a4 down), then negates the memory just below a4 (moving a4 down) with the extend flag, then adds 7 to the memory at a3, then returns.
+- `frag_asr_move_addx_cmp_sub_roxr_rts`: Short code fragment that shifts d0 right by d4, then copies d0 to d6, then adds d7 and the extend flag to d7, then compares d6 with d0, then subtracts a1 from d0, then rotates d5 right through the extend flag by 3, then returns.
+
 ### GAM2 (raw code file, load address unknown)
 
 - `wait_for_interrupt_flag_2`: Polls a global variable until a specific bit is set, then clears that bit.
 - `frag_clr_move_rts`: Short code fragment that clears a fixed memory address, then copies 65280 to a fixed memory address, then returns.
 - `test_multiple_status_flags`: Tests four specific bytes at global memory locations and returns with the carry flag set if a specific byte is non-negative and all other tested bytes are zero; otherwise it returns with the carry flag cleared.
+- `frag_bsr_bcs_rts`: Short code fragment that calls test_multiple_status_flags, then branches if the carry flag is set, then returns.
 - `process_keyboard_input`: Reads a byte from a CIA register, clears it, writes a constant to another CIA register, inverts the read value, and stores the result in a global variable with conditional updates.
+- `frag_clr_rts_2`: Short code fragment that clears a fixed memory address, then returns.
 - `read_joystick_and_mouse_data`: Processes joystick and mouse input data from hardware registers, performs bit manipulation on movement values, and stores computed results in global variables while setting bits based on various conditions.
 - `configure_cia_timers_and_interrupts`: Initializes CIA timer registers with specific values and enables interrupts by writing to a control register, then performs additional writes to various hardware registers.
+- `frag_move_lsr_st_rts`: Short code fragment that copies 17 to a fixed memory address, then copies d0 to a fixed memory address, then shifts d0 right by 8, then copies d0 to a fixed memory address, then copies 73 to a fixed memory address, then sets a fixed memory address to all ones, then returns.
 - `process_cia_interrupt`: Tests a memory location and returns immediately if it's non-zero.
 - `configure_blitter_and_display`: Writes various values to hardware registers including display control, DMA, and interrupt registers, and sets a copper pointer to a specific address.
+- `frag_st_tst_bne_clr_move_rts`: Short code fragment that sets a fixed memory address to all ones, then tests a fixed memory address, then branches if the last result was not zero, then clears a fixed memory address, then copies 416 to a fixed memory address, then returns.
 - `trap_and_wait_for_interrupt_clear`: Executes a trap instruction and then enters a loop that calls a stop routine if a global variable is non-zero, eventually clearing that global variable and returning via an interrupt return instruction with specific values written to the interrupt mask register.
+- `frag_move_rts_3`: Short code fragment that copies 256 to the status register, then returns.
+- `frag_tst_beq_bsr_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then calls trap_and_wait_for_interrupt_clear, then returns.
+- `frag_movem_bsr_clr_move_rte`: Short code fragment that saves registers on the stack, then calls another routine, then restores saved registers from the stack, then clears a fixed memory address, then copies 32 to a fixed memory address, then returns from the exception.
+- `frag_clr_move_rte`: Short code fragment that clears a fixed memory address, then copies 64 to a fixed memory address, then returns from the exception.
+- `frag_move_rte`: Short code fragment that copies 16 to a fixed memory address, then returns from the exception.
 - `copy_block_data_3`: The routine copies several words and bytes from a source pointer into global variables, including a calculated value derived from a byte in the source block.
 - `execute_indirect_jump_2`: Evaluates a return value and performs an indirect jump to a location stored in a jump table.
 - `validate_data_blocks`: Compares memory data blocks using a loop that decrements a counter, returns immediately if any byte comparison fails, otherwise returns zero.
@@ -263,6 +324,26 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compare_memory_addresses`: Compares two memory addresses and returns immediately if the first is less than or equal to the second, otherwise it does nothing.
 - `select_table_entry_by_nibble`: Reads the low nibble of the byte at offset 4 of the structure in a3; if nonzero, subtracts one, multiplies by four to index into a global table at absolute address, stores the resulting long pointer at offset 124 of the structure in a5, sets the byte at offset 34 to 4, then copies bytes from offsets 1, 2 and 3 of the pointed-to entry into offsets 119, 35 and 28 of the a5 structure respectively.
 - `frag_clr_rts`: Short code fragment that clears the memory at an offset from a5, then returns.
+
+### INT2 (raw code file, load address unknown)
+
+- `frag_movea_cmpi_bne_addi_move_jmp_2`: Short code fragment that copies the memory at an offset from a5 to a1, then compares the memory at a1 with 252, then branches if the last result was not zero, then adds 1 to the memory at an offset from a5, then copies 1 to the memory at an offset from a5, then jumps to another point in the code.
+- `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `handle_port_one_joystick_input`: Checks whether a byte at the pointer in a1 equals 254; if not it branches away.
+- `frag_cmpi_beq_rts_2`: Short code fragment that compares the memory at an offset from a5 with 0, then branches if the last result was zero, then compares the memory at an offset from a5 with 1, then branches if the last result was zero, then returns.
+- `compare_scroll_position_bounds`: Clears d1, then checks whether the byte at offset 42 equals 15 or the byte at offset 46 is nonzero, branching out if either condition holds.
+- `frag_eori_jsr_jmp_2`: Short code fragment that exclusive-ors 1 into the memory at an offset from a5, then calls another routine, then jumps to another point in the code.
+- `decrement_scroll_position_counter`: Loads a byte from offset 42 in a5 into d1, computes 128 minus that value into d2, and compares it against the unsigned byte at offset 44.
+- `lookup_table_entry_by_index`: Clears d0, d1, and d2, then loads the byte at offset 55 into d0 and shifts it left by one.
+- `compute_speed_from_position`: Loads the byte at offset 44 in a5 into d2 and subtracts 112.
+- `compute_speed_and_adjust_throttle`: Reads a byte from a global address into d3; if nonzero it shifts right by four, adds to d2, multiplies by d1, divides by 48, and stores the result as a word at offset 120 in a5.
+- `frag_clr_move_andi_lsr_rts`: Short code fragment that clears d1, then copies the memory at an offset from a3 to d1, then masks d1 with 240, then shifts d1 right by 2, then copies d1 to the memory at an offset from a5, then returns.
+- `frag_cmpi_beq_subi_rts_2`: Short code fragment that compares the memory at an offset from a5 with 0, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a5, then returns.
+- `initialize_speed_from_joystick`: Calls a subroutine through an absolute address then returns.
+- `compute_vertical_scroll_position`: Clears d0, d1, and d2, reads bit 2 from the byte at offset 7 of a3 into d1, then loads the byte at offset 31 in a5 into d0.
+- `frag_move_addi_add_cmpi_beq_jmp_2`: Short code fragment that copies the memory at an offset from a5 to d0, then adds 4096 to d0, then adds the memory at an offset from a5 to d0, then compares d1 with 0, then branches if the last result was zero, then adds the memory at an offset from a5 to d0, then jumps to another point in the code.
+- `clamp_scroll_value_to_range_2`: Subtracts the signed byte at offset 54 from d0, then checks if that byte is zero.
+- `process_event_queue_and_scroll`: Handles multiple event types dispatched from a pointer at offset 12 in a5: event byte 253 decodes joystick data into fields at offsets 56, 59, 57, 58, and 31; event byte 252 clears the direction field.
 
 ### Main (raw code file, load address unknown)
 

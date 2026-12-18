@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (918080 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 19 raw-word lines |
-| Functions named and described | pass, 327 of 327 named (0 author symbols), 327 of 327 described (179 by rule, 135 by the local model) |
+| Functions named and described | pass, 329 of 329 named (0 author symbols), 329 of 329 described (180 by rule, 136 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3701 of 3701 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 63196 bytes, 10 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6813 of 6813 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6833 of 6833 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 104063 |
-| code | 15972 |
-| data | 130735 |
+| code | 16028 |
+| data | 130679 |
 | padding | 3758 |
 | unused | 663552 |
 
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 126 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 465 | 10 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3131 | 115 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3151 | 117 |
 | Logistic (19xx)(Amigo)[h Legend].adf:Legend#unpacked | 1 | 586 | 10 |
 
 ## Cases handled
@@ -365,6 +365,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_clr_bsr_tst_beq_rts`: Short code fragment that clears the memory at an offset from a3, then calls another routine, then tests d2, then branches if the last result was zero, then returns.
 - `frag_clr_moveq_bsr_move_subq_rts`: Short code fragment that clears the memory at an offset from a3, then loads 2 into d3, then calls another routine, then copies the memory at a1 to d2, then subtracts 3 from d2, then loads 0 into d3, then copies 200 to d4, then loads 2 into d5, then calls another routine, then returns.
 - `frag_clr_moveq_bsr_move_rts`: Short code fragment that clears the memory at an offset from a3, then loads 2 into d3, then calls another routine, then loads 3 into d2, then copies 200 to d3, then loads 0 into d4, then loads 2 into d5, then calls another routine, then returns.
+- `clear_flag_and_update_tile`: Clears a byte at offset 3 of the structure pointed to by a3, then calls a helper routine with d3 set to -1.
+- `frag_clr_moveq_bsr_move_rts_2`: Short code fragment that clears the memory at an offset from a3, then loads 255 into d3, then calls frag_moveq_move_add_mulu_rts, then loads 3 into d2, then copies 201 to d3, then loads 0 into d4, then loads 254 into d5, then calls update_tile_state, then returns.
 - `update_tile_state`: Updates tile state information by checking and modifying byte values at specific memory offsets based on comparison results, then calls another routine to process the data.
 - `calculate_and_store_coordinates`: Calculates coordinate values from input data using division and bit manipulation, then stores these values in a memory buffer with additional flags and metadata.
 - `frag_lea_adda_move_rts`: Short code fragment that loads the address of a location in the code into a1, then adds d0 to a1, then copies the memory at a1 (advancing a1) to a fixed memory address, then loads the address of a location in the code into a2, then adds the memory at a1 (advancing a1) to a2, then copies a2 to the memory at an offset from a3, then copies the memory at a1 (advancing a1) to d6, then returns.

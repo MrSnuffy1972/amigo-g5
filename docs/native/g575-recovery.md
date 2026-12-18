@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1841120 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 7 raw-word lines |
-| Functions named and described | pass, 413 of 413 named (0 author symbols), 413 of 413 described (54 by rule, 354 by the local model) |
+| Functions named and described | pass, 415 of 415 named (0 author symbols), 415 of 415 described (54 by rule, 355 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4984 of 4984 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 3072 bytes, 5 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7003 of 7003 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 3072 bytes, 6 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 7054 of 7054 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 38270 |
-| code | 40260 |
-| data | 1739994 |
-| padding | 68 |
+| asset | 38087 |
+| code | 40460 |
+| data | 1739777 |
+| padding | 268 |
 | unused | 22528 |
 
 ## Code units
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Immortal, The (1990)(Electronic Arts)[cr PDX](Disk 1 of 2).adf:bootblock | 1 | 94 | 3 |
-| logged disk load from Immortal, The (1990)(Electronic Arts)[cr PDX](Disk 1 of 2).adf boot-block load | 1 | 187 | 12 |
+| logged disk load from Immortal, The (1990)(Electronic Arts)[cr PDX](Disk 1 of 2).adf boot-block load | 1 | 234 | 13 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 680 | 40 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1931 | 218 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 86 | 5 |
@@ -39,7 +39,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 514 | 6 |
 | Immortal, The (1990)(Electronic Arts)[cr PDX](Disk 1 of 2).adf bytes 757760-758784 (code never loaded by a reference run) | 1 | 172 | 5 |
 | Immortal, The (1990)(Electronic Arts)[cr PDX](Disk 1 of 2).adf bytes 784384-785920 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Immortal, The (1990)(Electronic Arts)[cr PDX](Disk 1 of 2).adf bytes 788480-788992 (code never loaded by a reference run) | 1 | 3 | 0 |
+| Immortal, The (1990)(Electronic Arts)[cr PDX](Disk 1 of 2).adf bytes 788480-788992 (code never loaded by a reference run) | 1 | 7 | 1 |
 
 ## Cases handled
 
@@ -114,6 +114,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `expand_bitstream_data`: Reads a bitstream from a source pointer, using a table to determine bit counts and lengths, and writes the resulting expanded data into a destination buffer.
 - `decompress_bitstream_data_2_2`: Performs bitstream decompression by reading a count and length from a table, expanding bits into a destination buffer, and copying data from a source buffer using bit-driven logic and table lookups.
 - `decompress_bitstream_data_2`: Reads a length and a bit-count from a table to perform bitstream decompression, expanding bits into a destination buffer using a series of shifts and additions.
+- `decompress_bitstream_to_color_buffer`: Reads a 16-bit control word from the pointer in a0 and loops 16 times, testing each bit from high to low.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -539,3 +540,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_ror_swap_add_movea_rts`: Short code fragment that copies d7 to the stack, then copies the memory at an offset from a4 to d7, then rotates d7 right by 8, then swaps the halves of d7, then rotates d7 right by 8, then adds a4 to d7, then copies d7 to a0, then copies the top of the stack to d7, then returns.
 - `frag_move_ror_swap_add_movea_rts_2`: Short code fragment that copies d7 to the stack, then copies the memory at an offset from a4 to d7, then rotates d7 right by 8, then swaps the halves of d7, then rotates d7 right by 8, then adds a4 to d7, then copies d7 to a0, then copies the top of the stack to d7, then returns.
 - `frag_move_ror_swap_add_movea_rts_3`: Short code fragment that copies d7 to the stack, then copies the memory at an offset from a4 to d7, then rotates d7 right by 8, then swaps the halves of d7, then rotates d7 right by 8, then adds a4 to d7, then copies d7 to a0, then copies the top of the stack to d7, then returns.
+
+### Immortal, The (1990)(Electronic Arts)[cr PDX](Disk 1 of 2).adf bytes 788480-788992 (code never loaded by a reference run)
+
+- `frag_move_movem_rts`: Short code fragment that copies an address to a fixed memory address, then restores saved registers from the stack, then copies a fixed memory address to d0, then returns.

@@ -8,10 +8,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (903984 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 68 raw-word lines |
-| Functions named and described | pass, 109 of 109 named (0 author symbols), 109 of 109 described (29 by rule, 68 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 426 of 426 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 355556 bytes, 80 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3180 of 3251 instructions identical in start and length, 0 mismatches |
+| Functions named and described | pass, 101 of 101 named (0 author symbols), 101 of 101 described (20 by rule, 69 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 427 of 427 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 355556 bytes, 72 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 3611 of 3682 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -34,12 +34,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 431 | 15 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
-| Pipeline (Softworx).adf:ORACLE#unpacked | 1 | 416 | 24 |
+| Pipeline (Softworx).adf:ORACLE#unpacked | 1 | 431 | 16 |
 | Pipeline (Softworx).adf:bem (raw code file, load address unknown) | 1 | 2532 | 56 |
 
 ## Cases handled
 
-- runtime segment an address: 304 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 305 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpwide): 11 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpwide): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Pipeline (Softworx)/Pipeline (Softworx).adf:ORACLE: crunched executable unpacked with ancient scan (ByteKiller 1.3 (xfd), 24856 -> 76928 bytes), 16 of 16 windows confirmed in reference RAM, loaded at an address: recovered as u7
@@ -115,25 +115,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_input_state`: Checks if a global variable equals -1, and if so, calls another routine; otherwise it updates values in a structure by incrementing and decrementing word-sized data at specific offsets before looping through 120 iterations.
 - `update_timer_values`: Updates timer-related values in a structure by decrementing and incrementing specific word offsets, then performs a loop that iterates 120 times while modifying data at various memory locations.
 - `initialize_dma_channels`: Sets up DMA channel configurations by copying data from memory locations, performing arithmetic operations on long values, and calling several library routines to manage system resources including interrupts and hardware registers.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `rotate_sprite_entry_fields`: Loops 120 times over a table of 24-byte entries starting at a global address, copying the word at offset 6 of each entry into offsets 6 and 22 of the next entry in a rolling fashion so that the last saved value wraps back to the first entry after the loop completes.
+- `initialize_display_and_audio`: Calls an audio initialization routine, then fills eight consecutive 24-byte entries in a global table with incrementing chip-memory address pairs starting from a fixed base.
 - `copy_pixel_data`: Copies byte-sized pixel data from one memory location to multiple offsets in another memory area using an index table, then increments the destination pointer and repeats this process 8 times.
+- `check_disk_and_update_audio`: Tests bits 4 and 5 of CIAA interrupt request register; if bit 4 clear and bit 5 set, decrements a global counter by 34 and on underflow increments another global word by 2 and resets the counter to 255.
 - `configure_audio_registers`: Initializes audio register values by loading a base address, reading byte values from memory, comparing them with a counter, and updating audio volume registers in a loop of 128 iterations.
 - `frag_clr_move_rts`: Short code fragment that clears a fixed memory address (4 times in a row), then copies 15 to a fixed memory address, then returns.
 - `frag_bsr_jmp_2`: Short code fragment that calls another routine, then jumps to another point in the code.
 - `update_audio_pointers`: Increments a global counter and branches to another routine when the counter reaches a specific value.
 - `dispatch_rendering_action`: Reads a byte value from memory, masks it with 15, tests if the result is zero, and branches to different routines based on comparison against constants 1, 2, 12, 14, and 15.
-- `select_rendering_mode`: Compares a global variable's value against constants 1 through 5 and branches to different code sections based on the comparison results, otherwise it returns immediately.
-- `frag_clr_move_lsr_bra`: Short code fragment that clears d0, then copies the memory at an offset from a6 to d0, then shifts d0 right by 4, then jumps to another point in the code.
-- `frag_clr_move_andi_bra`: Short code fragment that clears d0, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then jumps to another point in the code.
-- `frag_move_bra_2`: Short code fragment that copies the memory at an offset from a6 to d2, then jumps to another point in the code.
-- `frag_lsl_clr_move_lea_cmp_beq_addq_bra`: Short code fragment that shifts d0 left by 1, then clears d1, then copies the memory at an offset from a6 to d1, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to d2, then compares d1 with the memory at a0, then branches if the last result was zero, then adds 2 to a0, then jumps to another point in the code.
-- `frag_move_rts`: Short code fragment that copies d2 to the memory at an offset from a5, then returns.
-- `frag_bsr_clr_move_andi_add_cmpi_bmi_rts`: Short code fragment that calls another routine, then clears d0, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then adds d0 to the memory at a4, then compares the memory at a4 with 856, then branches if the last result was negative, then copies 856 to the memory at a4, then copies the memory at a4 to the memory at an offset from a5, then returns.
-- `frag_bsr_clr_move_andi_sub_cmpi_bpl_rts`: Short code fragment that calls another routine, then clears d0, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then subtracts d0 from the memory at a4, then compares the memory at a4 with 113, then branches if the last result was not negative, then copies 113 to the memory at a4, then copies the memory at a4 to the memory at an offset from a5, then returns.
-- `frag_move_rts_2`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a5, then returns.
-- `frag_move_andi_lsl_or_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then masks d0 with 1, then shifts d0 left by 1, then masks a fixed memory address with 253, then merges d0 into a fixed memory address, then returns.
-- `frag_clr_move_andi_rts`: Short code fragment that clears d0, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then copies d0 to a fixed memory address, then returns.
 - `load_rendering_pointers`: Checks the value of a register against specific constants and loads different memory addresses into another register depending on the comparison result, with a fallback to load a default address if none match.
-- `initialize_audio_channels_2`: Clears a global variable, loads data from multiple memory locations into registers, and performs bit operations on a DMA control register to enable audio channels.
 - `load_rendering_pointers_2`: Loads rendering data into a structure based on a lookup table indexed by the lower 4 bits of a byte, then updates several fields in the structure and performs conditional operations on DMA registers.
 
 ### Pipeline (Softworx).adf:bem (raw code file, load address unknown)

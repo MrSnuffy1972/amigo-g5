@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (943390 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 80 raw-word lines |
-| Functions named and described | pass, 250 of 250 named (0 author symbols), 250 of 250 described (103 by rule, 127 by the local model) |
+| Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 660 raw-word lines |
+| Functions named and described | pass, 251 of 251 named (0 author symbols), 251 of 251 described (103 by rule, 128 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2935 of 2935 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 2048 bytes, 22 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6107 of 6107 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6313 of 6313 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 79727 |
-| code | 21388 |
-| data | 500243 |
+| asset | 79171 |
+| code | 21800 |
+| data | 500387 |
 | padding | 16 |
 | unused | 342016 |
 
@@ -29,15 +29,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Celica GT Rally (1990)(Gremlin)[cr Five Dimension].adf:bootblock | 1 | 16 | 1 |
 | logged disk load from Celica GT Rally (1990)(Gremlin)[cr Five Dimension].adf boot-block load | 1 | 92 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2483 | 99 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2563 | 100 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1111 | 66 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1613 | 35 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1631 | 36 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 228 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 492 | 15 |
 | Celica GT Rally (1990)(Gremlin)[cr Five Dimension].adf bytes 1024-2048 (code never loaded by a reference run) | 1 | 191 | 21 |
 | Celica GT Rally (1990)(Gremlin)[cr Five Dimension].adf bytes 495616-496640 (code never loaded by a reference run) | 1 | 4 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 47 | 2 |
 
@@ -105,6 +105,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_two_routines_in_order`: Calls two other routines one after another and returns.
 - `frag_move_lsl_lsr_bra`: Short code fragment that copies d7 to d3, then shifts d3 left by 1, then copies d0 to d1, then copies d0 to d2, then shifts d1 left by 1, then shifts d2 right by 1, then jumps to another point in the code.
 - `frag_or_eor_rts`: Short code fragment that merges d1 into d2, then exclusive-ors d2 into d3, then merges d0 into d3, then returns.
+- `uppercase_26_byte_buffer`: Reads bytes from the source string pointed to by a1, converting ASCII uppercase letters (A-Z) to lowercase by adding 32, and writes them into a buffer at offset 26 from a2.
 - `frag_bra`: Short code fragment that jumps to another point in the code.
 - `frag_move_bsr_rts`: Short code fragment that copies 5 to a fixed memory address, then calls another routine, then returns.
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
@@ -282,6 +283,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_lsr_addi_andi_rts`: Short code fragment that copies d0 to the stack, then shifts d0 right by 4, then adds 48 to d0, then copies d0 to the memory at a1 (advancing a1), then copies the top of the stack to d0, then masks d0 with 15, then adds 48 to d0, then copies d0 to the memory at a1 (advancing a1), then returns.
 - `format_number_string_2`: Converts a signed 16-bit integer into a four-character string representation with a decimal point, storing the result through a pointer.
 - `sort_rally_records`: Sorts rally data records by inserting new entries into a sorted list and updating associated fields.
+- `frag_suba_addq_movea_jmp_rts`: Short code fragment that subtracts a0 from a0, then adds 1 to a0 (4 times in a row), then copies the memory at a0 to a0, then jumps to the address in a0, then returns.
 - `process_input_byte_2`: Processes input bytes to modify a global counter and update bit flags in a data structure, with conditional logic based on byte values and counter states.
 - `frag_lea_move_clr_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then copies 499 to d0, then clears the memory at an offset from a0, then loads the address of the memory at an offset from a0 into a0, then loops back while counting down d0, then returns.
 - `update_rally_data_2`: Processes rally-related data by performing arithmetic operations on global variables, updating values in memory locations, and handling conditional logic based on byte comparisons.
@@ -349,10 +351,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Celica GT Rally (1990)(Gremlin)[cr Five Dimension].adf bytes 495616-496640 (code never loaded by a reference run)
 
 - `frag_lea_jsr_bra`: Short code fragment that loads the address of a fixed memory address into a0, then calls another routine (2 times in a row), then jumps to another point in the code.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `frag_moveq_add_ror_dbra_move_rts`: Short code fragment that loads 0 into d1, then adds the memory at a0 (advancing a0) to d1, then rotates d1 right by 1, then loops back while counting down d0, then copies d1 to a fixed memory address, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

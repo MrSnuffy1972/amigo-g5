@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (3004356 top-level bytes in 103 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 25 of 25 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 2236 of 2236 named (0 author symbols), 2236 of 2236 described (434 by rule, 1747 by the local model) |
+| Byte-identical reassembly with vasm | pass, 25 of 25 units identical (bytes and relocations), 5 raw-word lines |
+| Functions named and described | pass, 2238 of 2238 named (0 author symbols), 2238 of 2238 described (435 by rule, 1748 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 15715 of 15715 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 394066 bytes, 3 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 38645 of 38750 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 38673 of 38779 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 558450 |
-| code | 121404 |
-| data | 2323880 |
+| code | 121712 |
+| data | 2323572 |
 | padding | 622 |
 
 ## Code units
@@ -27,14 +27,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | game.slave | 1 | 2065 | 138 |
-| dgen | 46 | 32367 | 1678 |
+| dgen | 46 | 32396 | 1680 |
 | else | 2 | 117 | 2 |
-| endcli | 2 | 182 | 3 |
+| endcli | 2 | 208 | 3 |
 | endif | 1 | 2 | 1 |
 | if | 2 | 480 | 17 |
 | setpatch | 3 | 309 | 9 |
 | setpatch1.3 | 20 | 750 | 43 |
-| stack | 2 | 117 | 2 |
+| stack | 2 | 154 | 2 |
 | version | 11 | 574 | 18 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 194 | 9 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 402 | 6 |
@@ -1066,6 +1066,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `modify_structure_value`: Loads a pointer from a structure, checks a byte at an offset, and if a certain condition is met, subtracts a word from a value at an offset in that structure and clears a byte in the structure.
 - `evaluate_and_update_state_2`: Checks a byte in a structure, and if non-zero, updates a value in a structure, calls a routine, and then updates a value in a structure using a result from that routine.
 - `handle_input_dispatch`: Dispatches input handling based on a switch value, calling different routines for each case.
+- `set_flag_byte_152`: Sets bit 7 of the 16-bit word at offset 152 in the structure pointed to by a0 by OR-ing it with 128, then returns.
 - `check_pointer_flags`: Sets up a stack frame, saves registers, and checks a byte at an offset from a pointer-referenced address, calling another routine if certain conditions are met or otherwise branching.
 - `return_one_value`: Returns the integer value 1 immediately without performing any other operations.
 - `execute_sequence_of_routines`: Calls a routine, and if the return value is non-zero, calls another routine, stores a value in a global variable, calls several more routines, and copies a byte from a source to a destination offset or a pointer in a structure.
@@ -1410,6 +1411,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `modify_buffer_bytes`: Applies a bitwise OR with a constant to several bytes in a buffer and calls another routine.
 - `return_constant_one_3`: Sets register d0 to one and restores any registers or any previously pushed registers from the stack before returning.
 - `find_string_end_2_2`: Iterates through a buffer until a byte matches a target value or a null terminator is found, and calls another routine to check a value in a structure.
+- `frag_ori_bsr_bra`: Short code fragment that merges 18 into the memory just below a2 (moving a2 down), then merges 24 into the memory just below a2 (moving a2 down), then merges 34 into the memory at a6 (advancing a6), then calls set_flag_and_dispatch, then jumps to another point in the code.
 - `tiny_moveq_unlk_rts`: Small routine of 3 instructions that loads 0 into d0, then removes the stack frame held in a5, then returns.
 - `increment_and_dispatch`: Reads a byte from a structure and increments a counter stored in a global variable when the byte is not empty and not greater than the current value, then calls three other routines and stores a byte from a global variable into the structure.
 - `set_flag_and_dispatch`: Checks if a byte at offset 2 of a structure pointed to by a pointer in a4 is zero; if so, it sets a byte at offset -4 of a global variable to 1, calls two subroutines, and stores a byte from a global variable into offset 3 of the structure.
@@ -1818,8 +1820,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_status_byte`: Loads a byte from an offset of 18 of a structure in a0, and if it is not zero, it sets a byte at offset 128 of a structure in a4 to one and jumps to another routine.
 - `calculate_entity_state`: Checks flags in a global structure to update status bytes and calculates a scaled value based on a sub-routine result.
 - `dispatch_event_type_byte`: Reads a byte from a structure pointed to by a value in a4, compares it against several constants, and calls initialize_string_buffer_fields_3 with specific parameters if the byte matches 6 or 14, otherwise it calls dispatch_instruction_opcode.
-- `frag_lea_jsr_rts`: Short code fragment that loads the address of a location in the code into a0, then calls find_active_object_pointer, then returns.
-- `update_byte_if_match`: Compares a byte at offset 2 of a structure pointed to by a0 with 9; if they match, it sets a byte at offset 162 of that structure to 1 and returns 0.
-- `check_flags_and_set_state`: Checks two global bytes for specific values and sets a state byte to one if they match.
 
 The function list continues in: g952-recovery-functions-2.md.

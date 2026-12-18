@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1285176 top-level bytes in 102 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 25 of 25 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 2235 of 2235 named (0 author symbols), 2235 of 2235 described (373 by rule, 1817 by the local model) |
+| Byte-identical reassembly with vasm | pass, 25 of 25 units identical (bytes and relocations), 4 raw-word lines |
+| Functions named and described | pass, 2237 of 2237 named (0 author symbols), 2237 of 2237 described (374 by rule, 1817 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 14288 of 14288 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 394066 bytes, 3 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 38630 of 38735 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 38658 of 38764 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 559350 |
-| code | 121360 |
-| data | 603784 |
+| code | 121482 |
+| data | 603662 |
 | padding | 682 |
 
 ## Code units
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | DGeneration.slave | 1 | 2065 | 133 |
-| dgen | 46 | 32332 | 1684 |
+| dgen | 46 | 32361 | 1686 |
 | else | 2 | 117 | 2 |
 | endcli | 2 | 208 | 2 |
 | endif | 1 | 2 | 1 |
@@ -1087,6 +1087,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decrement_entity_timer`: Checks a flag in an entity structure.
 - `evaluate_state_flags_and_update`: Checks a short value against a threshold and character flags to determine initialization paths.
 - `handle_input_dispatch`: Dispatches input handling based on a switch value, calling different routines for each case.
+- `set_flag_byte_152`: Sets bit 7 of the 16-bit word at offset 152 in the structure pointed to by a0 by OR-ing it with 128, then returns.
 - `update_entity_health_timer_2`: Decrements a short value in a structure and restores it if it drops below one, while incrementing a counter and adjusting another field.
 - `return_one_value`: Returns the integer value 1 immediately without performing any other operations.
 - `select_active_level_index_2_2`: Checks a flag to determine if a level index is already cached; if not, it scans a global table of four entries to find the first non-zero value.
@@ -1316,6 +1317,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_flag_bytes_or_dispatch`: Sets specific bits in a sequence of bytes using a bitwise OR operation and dispatches a method based on an input value.
 - `copy_pointer_call_dispatch`: Copies the pointer in a3 into a0, calls dispatch_state_handler, then restores the stack by removing two words and returns.
 - `dispatch_state_handler`: Checks a status byte in a global structure and calls one of four specific routines based on its value.
+- `frag_ori_bsr_bra_moveq_unlk_rts`: Short code fragment that merges 18 into the memory just below a2 (moving a2 down), then merges 24 into the memory just below a2 (moving a2 down), then merges 34 into the memory at a6 (advancing a6), then calls set_flag_and_dispatch, then jumps to another point in the code, then loads 0 into d0, then removes the stack frame held in a5, then returns.
 - `increment_and_dispatch`: Reads a byte from a structure and increments a counter stored in a global variable when the byte is not empty and not greater than the current value, then calls three other routines and stores a byte from a global variable into the structure.
 - `set_flag_and_dispatch`: Checks if a byte at offset 2 of a structure pointed to by a pointer in a4 is zero; if so, it sets a byte at offset -4 of a global variable to 1, calls two subroutines, and stores a byte from a global variable into offset 3 of the structure.
 - `dispatch_on_specific_values`: Checks if a byte at offset 2 of a structure pointed to by a pointer in a4 is 19 or 20; if so, it stores a byte from a global variable into offset 3 of a structure and calls a subroutine.
@@ -2071,9 +2073,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_3`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_4`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_5`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
-- `jump_vector_entry_9`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
-- `jump_vector_entry_10`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
-- `jump_vector_entry_11`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
-- `undecodable_bytes_6`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 
 The function list continues in: g259-recovery-functions-2.md.

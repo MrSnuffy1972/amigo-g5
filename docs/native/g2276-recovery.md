@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (902880 top-level bytes in 51 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 25 of 25 units identical (bytes and relocations), 21 raw-word lines |
-| Functions named and described | pass, 584 of 584 named (0 author symbols), 584 of 584 described (147 by rule, 46 by the local model) |
+| Byte-identical reassembly with vasm | pass, 25 of 25 units identical (bytes and relocations), 23 raw-word lines |
+| Functions named and described | pass, 637 of 637 named (0 author symbols), 637 of 637 described (166 by rule, 80 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 10646 of 10646 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 20033 of 20035 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 20046 of 20048 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 191316 |
-| code | 65098 |
-| data | 92917 |
+| code | 68544 |
+| data | 89471 |
 | padding | 7757 |
 | unused | 545792 |
 
@@ -27,14 +27,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Run | 2 | 575 | 16 |
-| Stack | 2 | 117 | 2 |
+| Run | 2 | 673 | 16 |
+| Stack | 2 | 242 | 2 |
 | List | 2 | 286 | 18 |
 | WB2 | 3 | 22 | 1 |
 | Port-Handler | 1 | 306 | 1 |
 | Disk-Validator | 1 | 386 | 1 |
-| Ram-Handler | 2 | 681 | 53 |
-| Star Wars (1987)(Domark).adf:MFC | 2 | 57 | 1 |
+| Ram-Handler | 2 | 1523 | 104 |
+| Star Wars (1987)(Domark).adf:MFC | 2 | 70 | 3 |
 | Star Wars (1987)(Domark).adf:starfix | 1 | 37 | 2 |
 | Star Wars (1987)(Domark).adf:starwars | 3 | 17151 | 392 |
 | Star Wars (1987)(Domark).adf:bootblock | 1 | 10 | 1 |
@@ -205,11 +205,62 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_bra`: Short code fragment that copies the memory at an offset from a1 to the memory at an offset from a1, then jumps to another point in the code.
 - `copy_fields_and_call_handler`: Copies the long at offset 16 of the structure in a1 to offset 12, reads the long at offset 8 into d2, and reads the long at offset 0 into d1.
 - `frag_move_bra_2`: Short code fragment that copies the memory at an offset from a2 to the memory at a1, then jumps to another point in the code.
-- `read_byte_and_validate_range`: Shifts d1 left by 2, reads a byte from the table at a0 indexed by that offset into d3, and stores d3 as a long at offset 4 of a1.
+- `dispatch_on_table_byte_value`: Reads a byte from the table in a0 at an index computed as d1 shifted left by 2, stores it at offset 4 of the structure in a1 and writes that index to offset 620 of the global variable in a2.
 - `read_characters_until_delimiter`: Copies the value at offset 4 to offset 8 of the structure in a1, then loops reading bytes from a table indexed by a counter.
 - `frag_moveq_add_bra_2`: Short code fragment that loads 1 into d1, then adds the memory at an offset from a1 to d1, then jumps to another point in the code.
 - `frag_moveq_jmp`: Short code fragment that loads 255 into d1, then jumps to the address in a6.
-- `frag_tst_bne_move_bra`: Short code fragment that tests d1, then branches if the last result was not zero, then copies the memory at an offset from a2 to d1, then jumps to another point in the code.
+- `allocate_block_and_compute_entry_index`: Calls a routine via a5 with size 20 and base at offset 2428 from a4, storing the result at offset 8 of a1.
+- `process_table_entries_with_calls`: Calls a subroutine via a5 three times with different parameters derived from offsets in a1 and a4.
+- `frag_move_moveq_lea_jsr_jmp`: Short code fragment that copies the memory at an offset from a2 to the memory at an offset from a1, then loads 254 into d2, then copies the memory at an offset from a1 to d1, then loads 68 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then jumps to the address in a6.
+- `allocate_block_from_table_index`: Moves d3 into d2, then loads offset 4 of a1 into d1 and calls via a5 with size 32 and base at offset -1068 from a4.
+- `initialize_table_entry_fields`: Copies a long from offset 4 of the table in a0 (indexed by offset 12 of a1 shifted left by 2) to offset 16 of a1, then writes -3 at offset 8 of that indexed entry.
+- `allocate_block_and_store_pointer`: Calls a subroutine via a5 with d0 equal to 24 using an a4 offset of -164, then stores the returned value at offset 12 of a1; if the result is zero it sets d1 to 0 and jumps through a6, otherwise it branches forward.
+- `link_table_entries_and_allocate_block`: Loads offset 12 of a1 into d1, shifts left by 2, and copies the long at offset 4 of the indexed table entry in a0 into offset 16 of a1.
+- `link_table_entries_and_set_fields`: Copies the long at offset 12 of the table in a0 (indexed by offset 16 of a1 shifted left by 2) into offset 20 of the entry indexed by offset 12 of a1 shifted left by 2.
+- `copy_four_fields_from_table`: Copies four longs from offsets 4, 20, 24 and 28 of the table entry in a0 (indexed by d1 shifted left by 2) into offsets 16, 20, 24 and 28 of the structure in a1.
+- `frag_tst_beq_move_lsl_bra`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was zero, then copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then jumps to another point in the code.
+- `frag_move_clr_bra`: Short code fragment that copies 495 to d1, then copies d1 to the memory at an offset from a1, then clears the memory at an offset from a1, then clears the memory at an offset from a2, then jumps to another point in the code.
+- `compute_bounds_and_check_positive`: Computes a size as offset 32 minus offset 24 plus 1 and stores it at offset 40 of a1, then computes another size as offset 8 minus offset 36 and stores it at offset 44.
+- `allocate_entry_or_return_error`: Reads the index at offset 20 of a1, shifts left by 2, and stores the corresponding table entry from a0 into offset 52 of a1.
+- `frag_cmpi_bge_move_bra`: Short code fragment that compares the memory at an offset from a1 with 488, then branches if the comparison was greater or equal, then copies the memory at an offset from a1 to d1, then jumps to another point in the code.
+- `initialize_new_table_entry`: Stores 488 at offset 56 of a1, clears the long word in the table at a0 indexed by offset 52 of a1 shifted left by 2, and then stores 7 at offset 4 of that same table entry.
+- `store_value_into_table_entry`: Reads the index at offset 20 of a1, shifts it left by 2, and stores the long from offset 52 of a1 into the table in a0 at that scaled index.
+- `clamp_computed_value_to_minimum`: Stores 494 at offset 32 of the structure in a1 and 8 at offset 24, then computes 495 minus 8 (i.e.
+- `copy_data_block_with_computed_bounds`: Copies the long at offset 44 of a1 into offset 48, then if offset 12 is nonzero computes an address from offsets 4 and 36 of a1 stored at offset 68, shifts offset 20 left by 2 and adds offset 24 as a source index, and calls a subroutine via a5 with d0 equal to 64 using the global pointer at offset 624 of a2 before branching forward.
+- `copy_data_and_update_table_bounds`: Computes an address from offsets 4 and 36 of a1 into d1, another from offset 20 shifted left by 2 plus offset 24 into d2, loads offset 48 of a1 into d3, and calls via a5 with size 64 and base from offset 624 of a2.
+- `copy_table_entry_fields_to_structure`: Copies longs from offset 4 of the indexed table entry in a0 into offsets 28, 16, and 20 of the structure in a1, then uses the value at offset 12 of a1 as an index to copy another long from the table into offset 24 of a1, clears offsets 28 and 32 of a1, and branches forward.
+- `update_position_with_wrap_loop`: Loops by adding the long at offset 4 of the table entry in a0 (indexed by offset 24 of a1 shifted left by 2) plus 1 minus 8 to offset 28 of a1, then stores offset 0 of that table entry back into offset 24 of a1.
+- `frag_move_lsl_cmp_bge_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d2, then compares d2 with the memory at an offset from a1, then branches if the comparison was greater or equal, then copies 219 to the memory at an offset from a2, then loads 255 into d1, then jumps to the address in a6.
+- `frag_tst_bne_move_lsl_moveq_jmp`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was not zero, then copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then tests an indexed entry from a0, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `frag_move_lsl_tst_bne_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then copies 219 to the memory at an offset from a2, then loads 255 into d1, then jumps to the address in a6.
+- `update_position_with_wrap_check`: Reads offset 24 of a1 as an index into the table in a0, adds the long at offset 4 of that entry to the value at offset 20 of a1 plus 1 minus 8, and stores the result back at offset 24; if the result is greater than or equal to the value at offset 4 of a1 it skips ahead, otherwise it stores the result at offset 20 and copies the table entry base into offset 24 of a1.
+- `store_computed_difference_in_entry`: Stores offset 24 of a1 into offset 20 of the table entry in a0 indexed by offset 0 of a1 shifted left by 2.
+- `allocate_block_via_subroutine`: Computes two values from offsets in a1 by adding constants 20 and 56 then shifting right by 2, storing them at offsets 16 and 52 of a1.
+- `frag_move_moveq_lea_jsr_tst_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then loads 120 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `allocate_two_blocks_via_subroutine`: Calls a subroutine through a5 with d0 equal to 120 twice, adjusting a4 by different negative offsets each time, storing the first result at offset 88 of a1; if the second call returns zero it sets d1 to 0 and jumps through a6, otherwise it branches forward.
+- `allocate_block_from_global_pointer`: Copies the long at offset 640 of the global in a2 to offset 100 of a1, then calls a subroutine via a5 with d0 equal to 120 and a4 adjusted by -1756.
+- `frag_moveq_move_lea_jsr_tst_bne_jmp`: Short code fragment that loads 255 into d2, then copies the memory at an offset from a1 to d1, then loads 120 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `allocate_two_blocks_sequentially`: Calls a subroutine via a5 with d0 equal to 120 and an a4 offset of -1440, then if the result is nonzero branches forward; otherwise it makes a second call with d0 equal to 120 and an a4 offset of 1384 using the value at offset 104 of a1, sets d1 to 0, and jumps through a6.
+- `allocate_blocks_after_index_comparison`: Compares the long at offset 88 of a1 with the long at offset 92; if they differ it branches forward, otherwise it calls a subroutine via a5 with d0 equal to 120 using values from offsets 16 and 52 of a1, then if that call succeeds it makes another such call with the value at offset 104 and an a4 offset of 1384, and finally sets d1 to -1 and jumps through a6.
+- `copy_entries_and_loop_over_bytes`: Calls a subroutine via a5 with d0 equal to 120, then copies longs between table entries in a0 using indices from offsets 100, 92 and the global at offset 612 of a2.
+- `frag_move_moveq_lea_jsr_jmp_2`: Short code fragment that copies the memory at an offset from a1 to d1, then loads 120 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then loads 255 into d1, then jumps to the address in a6.
+- `allocate_two_blocks_by_address_index`: Computes a quarter-word index from the sum of 20 and a1 shifted right by 2, stores it at offset 16 of a1, calls a subroutine via a5 with d0 equal to 64 using an a4 offset of -2180, stores the result at offset 0 of a1, then makes a second such call with d0 equal to 64 and a4 offset of -2008; if the second call returns zero it sets d1 to 0 and jumps through a6.
+- `load_pointer_and_validate_table_entry`: Loads a long from offset 38 of the structure in a2 into offset 8 of a1, then loads that value into d1 and shifts it left by 2.
+- `frag_move_lsl_moveq_and_tst_beq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then loads 1 into d2, then masks d2 with an indexed entry from a0, then tests d2, then branches if the last result was zero, then copies 222 to the memory at an offset from a2, then loads 0 into d1, then jumps to the address in a6.
+- `frag_moveq_move_lea_jsr_tst_bne_jmp_2`: Short code fragment that loads 255 into d2, then copies the memory at an offset from a1 to d1, then loads 64 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `allocate_memory_and_copy_table_entries`: Reads offset 8 of a1 shifted left by 2 as an index into the table in a0, loads offset 16 of that entry, decrements it, and stores it at offsets 52 and 56 of a1.
+- `initialize_entity_from_template`: Copies fields from a template entry indexed by d1 into an entity structure at a1, including pointer and flag setup.
+- `check_byte_threshold_and_set_flag`: Tests whether the long at offset 8 of a1 is zero and branches forward if so, otherwise reads a byte from the table in a0 indexed by offset 12 of a1 shifted left by 2 into d2, compares it against 50, and if greater stores 220 at offset 620 of a global variable pointed to by a2 before setting d1 to 0 and jumping through a6.
+- `copy_data_blocks_via_subroutine_calls`: Loads offset 0 of a1 into d1, shifts left by 2 as an index into the table in a0, and loads offset 28 of that entry into d2.
+- `frag_move_cmp_bne_moveq_jmp`: Short code fragment that copies the memory at an offset from a2 to the memory at an offset from a1, then copies the memory at an offset from a1 to d1, then compares d1 with the memory at an offset from a2, then branches if the last result was not zero, then copies 212 to the memory at an offset from a2, then loads 0 into d1, then jumps to the address in a6.
+- `copy_data_between_two_table_regions`: Tests the long at offset 8 of a1, branching away if zero.
+- `frag_move_lsl_moveq_cmp_bne_bra`: Short code fragment that copies the memory at a1 to d1, then shifts d1 left by 2, then loads 21 into d2, then compares d2 with an indexed entry from a0, then branches if the last result was not zero, then copies the memory at an offset from a1 to d3, then shifts d3 left by 2, then copies the memory at an offset from a1 to an indexed entry from a0, then jumps to another point in the code.
+- `validate_type_and_allocate_indexed_slot`: Loads offset 0 of a1 into d1, shifts left by 2, and compares the indexed long at offset 8 of the table in a0 against 34; if not equal it branches away.
+- `frag_moveq_jmp_2`: Short code fragment that loads 255 into d1, then jumps to the address in a6.
+- `allocate_block_and_store_result_pointer`: Shifts d1 left by 2 as an index into the table in a0, copies the long at offset 20 of that indexed entry into offset 4 of a1.
+- `frag_move_lsl_clr_tst_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then clears the memory at an offset from a2, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `frag_moveq_move_lea_jsr_jmp`: Short code fragment that loads 254 into d2, then copies the memory at an offset from a1 to d1, then loads 28 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then jumps to the address in a6.
+- `frag_nop_tst_bne_move_bra`: Short code fragment that pauses for one no-operation step, then tests d1, then branches if the last result was not zero, then copies the memory at an offset from a2 to d1, then jumps to another point in the code.
 - `frag_move_bra_3`: Short code fragment that copies the memory at an offset from a2 to the memory at an offset from a1, then jumps to another point in the code.
 - `follow_linked_list_to_end`: Reads a long from offset 4 of the structure in a1, uses it as an index shifted left by 2 into a table at a0, and stores the result back at offset 4.
 - `frag_move_lsl_jmp`: Short code fragment that copies the memory at a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then jumps to the address in a6.
@@ -221,6 +272,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Star Wars (1987)(Domark).adf:MFC
 
 - `unpack_backward_rle_stream`: Clears a counter by counting down a 16-bit loop, then decodes a packed byte stream backwards into a destination buffer, expanding two marker bytes into runs of repeated bytes.
+- `frag_addi_clr_move_lea_rts`: Short code fragment that adds 1 to the memory at a2, then clears d0, then copies the memory at a0 to d0, then copies d0 to the memory at a1, then adds 128 to d0, then loads the address of a location in the code into a0, then copies d0 to the memory at a0, then returns.
+- `frag_roxr_sub_addx_rts`: Short code fragment that rotates d2 right through the extend flag by 1, then subtracts an indexed entry from a6 from d0, then subtracts d3 from d1, then adds d2 and the extend flag to d5, then returns.
 
 ### Star Wars (1987)(Domark).adf:starfix
 

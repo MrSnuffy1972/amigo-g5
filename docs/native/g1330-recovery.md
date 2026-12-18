@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (916938 top-level bytes in 76 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 51 of 51 units identical (bytes and relocations), 55 raw-word lines |
-| Functions named and described | pass, 2373 of 2373 named (278 author symbols), 2373 of 2373 described (485 by rule, 1771 by the local model) |
+| Functions named and described | pass, 2430 of 2430 named (278 author symbols), 2430 of 2430 described (504 by rule, 1810 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3708 of 3708 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 193177 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 41218 of 41227 instructions identical in start and length, 5 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 41497 of 41506 instructions identical in start and length, 5 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 45669 |
-| code | 137616 |
-| data | 674503 |
+| asset | 45182 |
+| code | 143132 |
+| data | 669474 |
 | padding | 17678 |
 | unused | 41472 |
 
@@ -27,14 +27,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Balance of Power - The 1990 Edition (1990)(Mindscape)[cr Pete].adf:stack | 2 | 117 | 2 |
+| Balance of Power - The 1990 Edition (1990)(Mindscape)[cr Pete].adf:stack | 2 | 242 | 2 |
 | Format | 30 | 1997 | 82 |
 | DiskCopy | 30 | 2756 | 110 |
 | Port-Handler | 1 | 306 | 1 |
 | Disk-Validator | 1 | 386 | 1 |
-| Ram-Handler | 2 | 493 | 33 |
-| serial.device | 4 | 1098 | 87 |
-| parallel.device | 3 | 406 | 31 |
+| Ram-Handler | 2 | 1674 | 94 |
+| serial.device | 4 | 1151 | 83 |
+| parallel.device | 3 | 432 | 29 |
 | clipboard.device | 10 | 1433 | 128 |
 | printer.device | 19 | 3381 | 221 |
 | narrator.device | 3 | 3782 | 268 |
@@ -70,7 +70,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Balance of Power - The 1990 Edition (1990)(Mindscape)[cr Pete].adf:bop | 3 | 5067 | 306 |
 | Balance of Power - The 1990 Edition (1990)(Mindscape)[cr Pete].adf:bootblock | 1 | 7 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 6 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3033 | 49 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3312 | 51 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 150 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 2 |
@@ -352,14 +352,72 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_unit_types`: Reads a unit type value from a structure and uses it as an index to determine specific operations, updating status flags accordingly before branching to different handlers based on the type value.
 - `process_unit_action_2`: Reads a value from a structure, compares it against specific constants, and invokes different routines based on the comparison results.
 - `frag_bra`: Short code fragment that jumps to another point in the code.
+- `allocate_child_and_store_result`: Computes two scaled addresses by adding offsets 24 and 60 to the structure pointer in a1, shifting each right by 2, and stores them at offsets 20 and 56 respectively; sets offset 144 to negative one.
+- `load_and_dispatch_node`: Loads fields at offsets 20, 4, and 8 from the structure in a1 into d3, d2, and d1 respectively, sets d0 to 160, adjusts a4 by 460, and calls the routine at a5.
+- `frag_move_lea_jsr_tst_bne_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then copies 160 to d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `dispatch_two_child_operations`: Loads fields from offsets 20 and 8 of the structure in a1 as arguments and calls the dispatch routine with command 160.
+- `clear_and_dispatch_node`: Clears the longword at offset 144 of the structure in a1, loads fields from offsets 20 and 8 into d2 and d1, sets d0 to 160, adjusts a4 by 2640, and calls the routine at a5.
+- `frag_moveq_move_lea_jsr_tst_bne_jmp`: Short code fragment that loads 45 into d1, then copies 160 to d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `initialize_node_and_dispatch_state`: Stores 2 at offset 176 and clears longwords at offsets 180, 184, and 188 of the structure in a1.
+- `process_tree_node_state`: A large state machine that uses the value at offset 12 of the structure in a1 as a state index to dispatch through multiple branches.
+- `allocate_child_with_command_20`: Calls the dispatch routine through a5 with command 20 (decimal) after adjusting a4 by 2428, stores the returned value into offset 8 of the structure in a1, then computes an address by adding 24 to a1 and shifting right by 2, storing it at offset 20.
+- `validate_and_update_child`: Calls the routine at a5 with parameters from offsets 4 and 20 of a1 using command 68.
+- `frag_move_moveq_lea_jsr_jmp`: Short code fragment that copies the memory at an offset from a2 to the memory at an offset from a1, then loads 254 into d2, then copies the memory at an offset from a1 to d1, then loads 68 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then jumps to the address in a6.
+- `allocate_child_with_command_32`: Copies d3 into d2, loads the longword at offset 4 of the structure in a1 into d1, then calls the dispatch routine with command 32 (decimal) after adjusting a4 by negative 1068.
+- `initialize_child_node_fields`: Reads the longword at offset 4 of the table entry indexed by offset 12 of a1 and stores it into offset 16.
+- `allocate_node_and_store_result`: Copies d3 into d2, loads the longword at offset 4 of the record in a1 into d1, calls the dispatch routine with command 24 using a negative offset from a4 as pointer, and stores the result into offset 12 of the record.
+- `link_node_and_check_sibling`: Indexes a table in a0 by offset 12 of a1 shifted left by 2, copies the longword at offset 4 of that entry into offset 16 of a1.
+- `link_sibling_node_fields`: Copies the longword at offset 48 of the table entry indexed by offset 16 of a1 into offset 80 of the entry indexed by offset 12.
+- `copy_fields_from_table_entry`: Copies d1 into d5, scales it by 4, then copies four longwords from offsets 4, 20, 24, and 28 of the table entry in a0 into offsets 16, 20, 24, and 28 of the structure in a1.
+- `frag_tst_beq_move_lsl_bra`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was zero, then copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then jumps to another point in the code.
+- `frag_move_clr_bra`: Short code fragment that copies 495 to d1, then copies d1 to the memory at an offset from a1, then clears the memory at an offset from a1, then clears the memory at an offset from a2, then jumps to another point in the code.
+- `compute_record_span_sizes`: Computes the difference between offsets 32 and 24 of the record in a1, adds 1, and stores the result at offset 40; then computes the difference between offset 8 and offset 36 and stores it at offset 44.
+- `lookup_index_and_allocate_if_missing`: Shifts offset 20 of the record in a1 left by 2, reads the longword at that index in the table at a0 into offset 52.
+- `frag_cmpi_bge_move_bra`: Short code fragment that compares the memory at an offset from a1 with 488, then branches if the comparison was greater or equal, then copies the memory at an offset from a1 to d1, then jumps to another point in the code.
+- `initialize_table_entry_fields`: Stores 495 into offset 56 of the record in a1, clears the longword at the table index derived from offset 52 of a1 (shifted left by 2) in the table at a0, and writes 7 into the longword at offset 4 of that same entry.
+- `store_index_and_increment_counter`: Shifts the longword at offset 20 of the record in a1 left by 2, stores the value at offset 52 of the structure in a2 into the table at a0 at that index.
+- `initialize_record_size_fields`: Stores 495 into offset 32 of the record in a1 and 8 into offset 24.
+- `expand_node_and_call_dispatch`: Copies the longword at offset 44 into offset 48 of the record in a1.
+- `expand_node_and_update_boundaries`: Calls the dispatch routine with command 64 using fields from offsets 4, 20, and 48 of the structure in a1.
+- `copy_table_entry_fields_to_node`: Indexes a table in a0 by offset 24 of a1 shifted left by 2, then copies longwords from offsets 4, 20, and 24 of that entry into offsets 12, 16, and 20 of a1 respectively.
+- `traverse_and_adjust_offset`: Loops by reading a table entry indexed by offset 24 of a1, adding offset 28 to the value at offset 4 of that entry plus one minus eight, and storing the result back into offset 28.
+- `frag_move_lsl_cmp_bge_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d2, then compares d2 with the memory at an offset from a1, then branches if the comparison was greater or equal, then copies 219 to the memory at an offset from a2, then loads 255 into d1, then jumps to the address in a6.
+- `frag_tst_bne_move_lsl_moveq_jmp`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was not zero, then copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then tests an indexed entry from a0, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `frag_move_lsl_tst_bne_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then copies 219 to the memory at an offset from a2, then loads 255 into d1, then jumps to the address in a6.
+- `traverse_table_and_adjust_pointer`: Indexes a table in a0 by offset 24 of a1 shifted left by 2, adds the value at offset 4 of that entry plus one minus eight to offset 20 of a1, and stores the result into offset 24.
+- `store_node_backlink_fields`: Stores offset 24 of a1 into offset 80 of the table entry indexed by the pointer at a1.
+- `compute_offsets_and_allocate`: Adds 20 to a1, shifts right by 2, and stores the result at offset 16; adds 56 to a1, shifts right by 2, and stores at offset 52.
+- `frag_move_moveq_lea_jsr_tst_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then loads 120 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `dispatch_two_sequential_commands_120`: Calls the dispatch routine with command 120 (decimal) using fields from offsets 52, 4, and 88 of the structure in a1 as arguments d3, d2, and d1, then stores the result into offset 88.
+- `unlink_node_and_dispatch`: Loads a pointer from offset 376 of the structure in a2 into offset 100 of the record in a1, then reads offsets 16, 12, and 92 from that record.
+- `frag_moveq_move_lea_jsr_tst_bne_jmp_2`: Short code fragment that loads 255 into d2, then copies the memory at an offset from a1 to d1, then loads 120 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `allocate_two_records_via_dispatch`: Calls the dispatch routine via a5 with command 120 using the longword at offset 16 of the record in a1 and a negative offset from a4 as pointer.
+- `validate_and_allocate_two_records`: Compares the longword at offset 88 of the record in a1 with offset 92 and branches away if they differ.
+- `copy_record_fields_and_iterate`: Calls through a5 with command 120, then copies four longwords between indexed positions in the table at a0 using offsets 100 and 92 from the record in a1 as indices shifted left by two.
+- `frag_move_moveq_lea_jsr_jmp_2`: Short code fragment that copies the memory at an offset from a1 to d1, then loads 120 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then loads 255 into d1, then jumps to the address in a6.
+- `compute_index_and_allocate_records`: Computes a value by adding 20 to the record address in a1, shifting right by 2, and stores it at offset 16.
+- `check_type_and_set_flag`: Loads a pointer from offset 608 of the structure in a2 into offset 8 of the record in a1, shifts it left by two, then compares the longword at that indexed position in the table at a0 against 2.
+- `frag_move_lsl_moveq_and_tst_beq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then loads 1 into d2, then masks d2 with an indexed entry from a0, then tests d2, then branches if the last result was zero, then copies 222 to the memory at an offset from a2, then loads 0 into d1, then jumps to the address in a6.
+- `frag_moveq_move_lea_jsr_tst_bne_jmp_3`: Short code fragment that loads 255 into d2, then copies the memory at an offset from a1 to d1, then loads 64 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `allocate_block_and_copy_data`: Reads an indexed field from the table at a0 using offset 8 of the record in a1 shifted left by two, decrements it, and stores it along with a value from offset 616 of the structure in a2 into offsets 52 and 56 of the record.
+- `initialize_record_from_table_entry`: Indexes the table in a0 by shifting d1 left by 2, copies the longword at offset 8 of that entry into offset 4 of the record in a1.
+- `check_record_type_and_set_limit`: Tests the longword at offset 8 of the record in a1 and branches away if zero.
+- `compare_indices_and_call_twice`: Reads offset 20 from the record in a1 and compares it against the longword at offset 28 of an indexed entry in the table at a0.
+- `frag_move_cmp_bne_moveq_jmp`: Short code fragment that copies the memory at an offset from a2 to the memory at an offset from a1, then copies the memory at an offset from a1 to d1, then compares d1 with the memory at an offset from a2, then branches if the last result was not zero, then copies 212 to the memory at an offset from a2, then loads 0 into d1, then jumps to the address in a6.
+- `copy_bytes_to_two_buffers`: Tests offset 8 of the record in a1 and exits if zero.
+- `frag_move_lsl_moveq_cmp_bne_bra`: Short code fragment that copies the memory at a1 to d1, then shifts d1 left by 2, then loads 21 into d2, then compares d2 with an indexed entry from a0, then branches if the last result was not zero, then copies the memory at an offset from a1 to d3, then shifts d3 left by 2, then copies the memory at an offset from a1 to an indexed entry from a0, then jumps to another point in the code.
+- `validate_type_and_store_index`: Reads the value at offset 0 of the record in a1, shifts it left by two, and compares the longword at that indexed position in the table at a0 against 34.
+- `frag_moveq_jmp`: Short code fragment that loads 255 into d1, then jumps to the address in a6.
+- `load_pointer_and_call_handler`: Shifts d1 left by two, copies the longword at offset 20 of an indexed entry in the table at a0 into offset 4 of the record in a1.
+- `frag_move_lsl_clr_tst_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then clears the memory at an offset from a2, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `manage_free_list_entries`: A large multi-path routine that calls through a5 with commands 28, 24, 60, and 64 to allocate or query blocks.
+- `copy_entries_in_loop`: Stores d2 into offset 68 of the record in a1 and zeroes offset 72 as a loop counter.
+- `frag_move_jmp`: Short code fragment that copies the memory at a1 to d1, then jumps to the address in a6.
 
 ### serial.device
 
 - `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
-- `configure_serial_hardware`: Sets up serial hardware registers including interrupt settings and port directions, updates global counters and status bytes, and manages serial communication state.
-- `initialize_serial_hardware_2`: Configures serial hardware registers including interrupt settings and port directions, updates global counters and status bytes, and manages hardware state transitions based on conditional checks.
 - `reinit_serial_buffer_fields`: If a byte at offset 30 of a structure in a1 is non-zero, it calls a routine via a library vector; it then checks if d2 is non-zero to call another routine, updates several fields in the structure at a6 with the value of d2 or a returned value, and stores half and quarter of d2 at offsets 298 and 296.
-- `initialize_serial_hardware`: Clears three longwords in a structure, sets the interrupt enable register, modifies CIA port bits, calls two library vectors, calls another routine, clears a bit in a structure, calls another routine, and calls a library function if a bit is set in a structure.
 - `initialize_serial_state`: Sets a byte value to 5 at offset 8 of a structure, updates a word counter at offset 28, and clears a byte at offset 31.
 - `check_flag_and_call_handler`: The routine tests a byte at an offset from a pointer in A1 against a mask and, if the test passes, calls a handler routine obtained from a table via A6.
 - `set_status_byte`: Stores the byte value fd at offset 31 of a structure in a1 and branches to another routine.
@@ -433,7 +491,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decrement_indexed_table_lookup`: The routine checks a flag byte in a structure pointed to by a register and conditionally decrements a short index.
 - `set_byte_and_branch`: Sets bit 2 of a byte at offset 31 of a structure in a1 and branches to another routine.
 - `calculate_serial_period`: Loads a longword from offset 450 of a structure in a6 into d0, copies it to d1, shifts d0 left by 3, subtracts d1 from d0, compares d0 to 65535, and if d0 is less than or equal to that value, branches to another routine; otherwise, it shifts d0 right by 5, performs a 16-bit unsigned division of d0 by d1, masks the result to 16 bits, shifts it right by 5, and branches to another routine.
-- `store_serial_period_quotient`: Divides a 32-bit value by a 16-bit value and stores the quotient at offset 1ce of a structure in a6, clears bit 5 of a byte at offset 1d8 of a6, and if a byte at offset 42 of a6 is eight and bit 0 of a byte at offset 45 of a6 is set, it performs a bitwise OR on the quotient with 15 and sets bit 5 of the byte at offset 1d8 of a6.
 - `configure_serial_device_2`: Calls a routine using a pointer from a structure, stores a value in a structure at offset 330, and performs multiple calls to another routine while updating several fields in a structure and a global variable.
 - `configure_serial_parameters`: Loads two different addresses into a0 and a3, calls another routine twice, and then branches to another routine.
 - `copy_pointer_to_offset`: Stores the value in a0 into a 32-bit location at offset 10 of a structure in a1.
@@ -448,8 +505,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `synchronize_parallel_buffer_state`: Checks status bits in two structures, increments a 16-bit counter if certain conditions are met, updates a status byte, and conditionally copies 8 bytes of data from one structure to another.
 - `update_parallel_buffer`: Increments a 16-bit value at offset 32 of a structure in a6, copies a byte from offset 117 of a structure in a6 to offset 53 of a structure in a1, sets bit 4 of offset 118 of the structure in a6, and if bit 1 of the byte at offset 53 is set, copies two 32-bit values from offsets 90 and 94 of the structure in a6 to offsets 54 and 58 of the structure in a1.
 - `update_status_and_copy_data`: Clears a byte at offset 76 of a structure in a6, conditionally sets bit 5 of offset 75, increments a 16-bit counter at offset 20 if two bytes are zero, copies a byte from offset 35 of a1 to offset 75, sets bit 4 of offset 76, and conditionally copies two 32-bit words from a6 to a1.
-- `process_parallel_interrupt_status`: Checks a status value in a structure and updates a global variable and a status byte at offset 118 in a6.
-- `handle_parallel_interrupt`: If a 16-bit value at offset 1c of a1 is three, it clears bit 0 of a global variable, and if bit 0 of that global variable is zero and bit 2 of a byte at offset 76 of a6 is not set, it calls a function via a pointer in a6; it then sets bit 2 of the byte at offset 76 of a6 and calls another function via a pointer in a6 using a1 and a6 as arguments.
 - `tiny_move`: Small routine of 1 instruction that copies 144 to d0.
 - `call_library_vector_18`: Library stub: loads a library base from a global variable and calls the library function at offset minus 18 of that base, returning its result to the caller.
 - `handle_parallel_interrupt_2`: Writes the byte 253 to offset 31 of a structure in a1 and branches to another routine.
@@ -1713,82 +1768,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_address_and_branch_11`: Library code that loads a value from a memory location into register a0 and then branches to another routine.
 - `nullify_address_register`: Sets the address register a0 to zero and then branches to the next instruction.
 - `load_address_and_branch_10`: As library code, it loads the address at a constant location into a0 and then branches to another location.
-- `call_indirect_return_d0_2`: The library code receives a function pointer in A0 and a value in D0, calls the routine pointed to, and then returns the value that was in D0.
-- `load_address_and_branch_9`: Loads a longword address into a0 and immediately branches to the next instruction.
-- `load_pointer_to_address_register`: Loads a pointer from an offset of 20 in the stack into an address register and then branches to the next instruction.
-- `load_offset_a0_and_branch`: Loads a constant into a0 and branches to another routine.
-- `dispatch_indirect_routine`: Loads a pointer from a global variable into a register, adds a negative offset to it, and calls the resulting address.
-- `load_address_and_branch`: Loads the address of a global variable into a0 and performs a short branch to another routine.
-- `load_address_and_branch_2`: Loads a longword from a specific memory location into a register and performs a short branch to another routine.
-- `dispatch_indirect_routine_2`: Loads the address of a global variable into a register and branches to another routine that executes a call at an offset from that address.
-- `access_indirect_function_pointer`: Loads the address of a global variable into a register and branches to another routine that calls a function at an offset from that address.
-- `load_address_and_branch_3`: Loads a longword value from a specific memory location into a register and performs a short branch to another routine.
-- `load_address_and_branch_4`: As library code, it loads a long value into register a0 and branches to another routine.
-- `load_address_and_branch_5`: As library code, it loads a different long value into register a0 and branches to another routine.
-- `invoke_callback_and_return_concat`: The library code invokes another routine via a pointer stored in a global variable and then returns the concatenation of the two input values.
-- `call_indirect_with_offset`: The library code calls a routine at an address calculated by adding an offset in A0 to a pointer stored in a global variable, then returns the value in D0.
-- `normalize_fixed_point_value`: The library code normalizes a signed 32-bit fixed-point value in d6 by swapping its high and low words, adjusting a shift count based on sign and magnitude, then left-shifting the value while decrementing the count until the count reaches zero or the value overflows, returning early on overflow.
-
-### icon.library
-
-- `return_constant_61`: Returns the constant an address in d0 to the caller without any other effect.
-- `increment_counter_clear_bit`: Library code that increments a 16-bit value at a specific offset from a base pointer and clears a single bit in a byte at another offset from the same pointer.
-- `decrement_library_refcount`: The library code decrements a reference counter in a global structure.
-- `update_icon_status`: If a value at offset 8 of a structure in a6 is zero, it calls a routine using a pointer from offset 22, updates a linked list by setting a pointer at offset 22 of a target structure to the value in a6, and sets the next pointer of that target structure to the value in a6; otherwise, it sets bit 3 of a byte at offset 14 of the structure in a6 and returns 0.
-- `set_icon_bit`: Sets bit 3 of a byte at offset 14 of a structure pointed to by a6 and returns 0.
-- `return_constant_62`: Returns the constant an address in d0 to the caller without any other effect.
-- `execute_callback_chain_4`: Copies a value from a0 to offset 2a of a structure in d0 and a6 to offset 22 of the same structure, calls a routine using a pointer from offset -228 of a6, and stores the result in offset 26 of the structure; if the result is zero, it calls another routine, otherwise it stores a6 and the result in two global variables.
-- `copy_two_pointers_from_table`: Library code that copies two 32-bit values from an address derived from a register into two global variables.
-- `tiny_ori`: Small routine of 1 instruction that merges 0 into d0.
-- `perform_bitwise_or`: Performs a bitwise OR of d0 with zero.
-- `manage_icon_chain`: This library routine calls another routine to manage an icon chain.
-- `call_icon_data_copy`: This library routine unconditionally calls a helper routine to copy icon data to the stack and then returns.
-- `invoke_icon_structure_update`: This library routine calls a function to update various fields within an icon structure or its associated linked lists.
-- `call_icon_data_copy_2`: This library routine unconditionally calls a helper routine to copy icon data to the stack and then returns.
-- `manage_icon_chain_2`: This library routine calls another routine to manage an icon chain.
-- `traverse_icon_chain_2`: Saves two registers to the stack and calls another routine to manage an icon chain, then returns.
-- `call_library_helper`: Library code that calls another routine to allocate memory and initialize a structure, then returns.
-- `invoke_icon_structure_update_2`: This library routine calls a function to update various fields within an icon structure or its associated linked lists.
-- `invoke_icon_chain_handler`: Saves two registers onto the stack and calls a routine to process an icon chain, then restores the stack and returns.
-- `traverse_icon_chain_3`: Saves two registers onto the stack and calls another routine to manage an icon chain, then returns.
-- `call_other_routine`: This library code calls another routine and then returns.
-- `call_other_routine_2`: As library code, this routine calls another routine and then returns.
-- `call_accumulate_and_copy_data`: Saves two registers to the stack, calls accumulate_and_copy_data, and then returns.
-- `update_data_field`: Library code that calls another routine via a function pointer table using a passed parameter, then stores a second parameter into a memory location at an offset from the returned pointer.
-- `clear_data_register_d0`: Performs a logical OR operation on register d0 with zero.
-- `update_icon_structure`: As library code, it calls another routine and, if the result is non-zero, calls a second routine and then copies 43 bytes from a source to a destination before updating several fields in a structure and potentially setting a pointer in another structure.
-- `copy_and_update_structure`: Copies 43 bytes from a source starting at offset -74 of a6 to a destination starting at offset 96 of a2 using a loop, then copies eight specific values from offsets -30 to -4 of a6 into various offsets of a2, and if a value at offset 76 of a2 is non-zero, it writes a2 into a location at offset 424 of the structure pointed to by that value.
-- `return_zero_and_unlock`: This library routine returns zero.
-- `copy_icon_data_to_stack`: As library code, it copies 43 bytes from a structure at an offset of 96 from the third argument into a local stack buffer, copies several fields from that structure into local stack slots, and calls another routine with the first two arguments and a pointer to the stack header.
-- `update_icon_attribute_structure`: Validates a structure by checking magic values and flags, then recursively populates various attribute fields, including linked list nodes and potential sub-structures, by calling other routines.
-- `populate_icon_attribute_structure`: Checks a structure for specific magic values and flags, then recursively calls another routine to populate various attribute fields at offsets 18, 22, 25, 27, and 35.
-- `traverse_and_update_structure`: Library code traverses a linked data structure, updating values at specific offsets within the structure and executing a series of callback routines based on the contents of the structure and the results of those calls.
-- `process_callback_list`: The library code executes a loop that calls two different routines, updates a value at an offset of minus 4 from a pointer in a6, and continues as long as the value at that offset is greater than 4.
-- `clear_d6_and_branch`: Sets d6 to 0 and then branches to another location.
-- `unlock_and_return`: This library routine restores registers from the stack, unlocks the register in a6, and returns.
-- `traverse_icon_hierarchy_recursively`: Iterates through a hierarchical icon structure by recursively processing child elements, including a list of pointers, and updates a value at offset 26 of the structure.
-- `traverse_icon_hierarchy`: Iterates through a hierarchical structure of icon pointers, performing recursive calls to process child elements and updating a value at offset 26 of a structure.
-- `traverse_icon_lists`: Iterates through multiple lists of pointers, calling other routines for each element and updating a value at offset 26 of a structure.
-- `process_icon_list_recursively_2`: Increments a pointer in a4 until it reaches a zero value, calls a routine using a pointer from a3, and if that returns non-zero, it iterates through a list of pointers starting at offset 54 of a2, calling itself recursively for each, and then calls itself once more if a pointer at offset 70 of a2 is non-zero; finally, it calls two more routines and stores a value from a6 into offset 26 of a2.
-- `process_icon_list_recursively`: Library code that iterates through a list of pointers, calling functions and updating a local stack variable, then executes a callback via a pointer or table.
-- `traverse_icon_chain`: Iterates through a linked list by retrieving a pointer from the stack, then calls two library functions and a register restoration routine.
-- `restore_registers_and_return_6`: This library routine restores registers d2 and d3 from the stack and returns.
-- `incremental_offset_recurse`: Calls another routine with the same first argument and the second argument increased by a fixed offset, then returns.
-- `execute_conditional_logic`: Library code that calls a function pointer, then performs a series of conditional calls using values from a structure, and finally updates a field in a structure with a value from another routine.
-- `call_subroutine_with_stack_args`: As library code, it pushes several registers and a pointer from a2 onto the stack, calls another routine, and then either moves a2 into d0 or returns based on the result in d0.
-- `return_zero_minimal_stub`: This library routine returns zero.
-- `update_table_entry`: Decrements a 16-bit counter through a pointer and, if the counter is not zero, stores two 32-bit values into a table at an offset determined by the counter.
-- `decrement_counter_and_store_pair`: The routine decrements a short counter through a pointer, computes an address from a table base and the counter, and stores two 32-bit values from registers and the stack into consecutive slots of that table.
-- `process_icon_chain`: As library code, it calls a routine with specific constants, and if the result is non-zero, it performs a series of conditional calls to other routines, including a function pointer and a library function, before returning a value.
-- `move_and_branch_2`: Moves the contents of register d6 into d0 and then performs a short branch.
-- `call_lib_func_and_return_zero`: Invokes a function pointer retrieved from a global variable associated with library index -210.
-- `incremental_offset_recurse_2`: Calls another routine with the same first argument and the second argument increased by a constant, then returns.
-- `traverse_pointer_list`: This library code iterates through a list of pointers, calling another routine for each element, and returns a pointer to a specific character in a buffer if a termination condition is met.
-- `restore_registers_and_return_7`: The library code clears register d0 and restores registers d2, d3, a2, and a3 from the stack before returning.
-- `process_indexed_values_2`: Library code that executes a loop to fetch values via another routine, updates a register based on a conditional check, and returns.
-- `process_indexed_values`: This library code executes a loop that calls another routine to fetch values, updates a register based on a conditional check, and returns either zero or one.
-- `branch_on_d4_value`: Tests the value of a 32-bit register and either branches to another routine or sets a 32-bit register to the value of that register incremented by one and branches elsewhere.
-- `clear_and_branch`: Sets register d2 to zero and then performs a short branch.
-- `restore_registers_and_return_8`: The library code clears register d0 and restores registers d2, d3, d4, d5, d6 from the stack before returning.
 
 The function list continues in: g1330-recovery-functions-2.md.

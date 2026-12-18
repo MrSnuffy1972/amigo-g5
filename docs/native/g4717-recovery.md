@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (903984 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 68 raw-word lines |
-| Functions named and described | pass, 101 of 101 named (0 author symbols), 101 of 101 described (20 by rule, 69 by the local model) |
+| Functions named and described | pass, 101 of 101 named (0 author symbols), 101 of 101 described (21 by rule, 70 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 427 of 427 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 355556 bytes, 72 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 3611 of 3682 instructions identical in start and length, 0 mismatches |
@@ -40,8 +40,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - runtime segment an address: 305 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpwide): 11 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpwide): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 11 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc02): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Pipeline (Softworx)/Pipeline (Softworx).adf:ORACLE: crunched executable unpacked with ancient scan (ByteKiller 1.3 (xfd), 24856 -> 76928 bytes), 16 of 16 windows confirmed in reference RAM, loaded at an address: recovered as u7
 - Pipeline (Softworx)/Pipeline (Softworx).adf:bem: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 4 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 branch displacement, 1 immediate+address, 1 jump target, 1 address
@@ -103,11 +103,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_payload_to_low_memory_and_trap`: Raises the interrupt mask, copies longwords from a source to low memory while d7 remains nonnegative, stores a vector, and invokes trap zero.
+- `copy_block_to_buffer`: Raises the interrupt priority level to 7, loads a pointer from a global variable at offset 42, adds 28 to it as the source, and sets a destination address stored at absolute address 2048.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `call_library_then_jump_low`: Clears d2 and d3, loads a6 with a library base, calls its negative vector, then jumps to a low-memory address.
+- `frag_moveq_movea_jsr_jmp`: Short code fragment that loads 0 into d2, then loads 0 into d3, then copies 5120 to a6, then calls another routine, then jumps to another point in the code.
 
 ### Pipeline (Softworx).adf:ORACLE#unpacked
 

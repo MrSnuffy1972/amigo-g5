@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901120 top-level bytes in 28 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 13 raw-word lines |
-| Functions named and described | pass, 529 of 529 named (48 author symbols), 529 of 529 described (196 by rule, 262 by the local model) |
+| Bytes classified (901138 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 13 raw-word lines |
+| Functions named and described | pass, 538 of 538 named (48 author symbols), 538 of 538 described (199 by rule, 267 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 9964 of 9964 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 3584 bytes, 1 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 18376 of 18376 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 3584 bytes, 3 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 18385 of 18385 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 415794 |
-| code | 66338 |
-| data | 144366 |
+| asset | 415597 |
+| code | 66364 |
+| data | 144555 |
 | padding | 6846 |
 | unused | 267776 |
 
@@ -27,10 +27,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| GFL Championship Football (1986)(Activision).adf:football | 223 | 18253 | 527 |
+| GFL Championship Football (1986)(Activision).adf:football | 223 | 18258 | 533 |
 | GFL Championship Football (1986)(Activision).adf:bootblock | 1 | 10 | 1 |
-| GFL Championship Football (1986)(Activision).adf bytes 827904-830464 (code never loaded by a reference run) | 1 | 70 | 1 |
-| GFL Championship Football (1986)(Activision).adf bytes 888832-889856 (code never loaded by a reference run) | 1 | 43 | 0 |
+| GFL Championship Football (1986)(Activision).adf bytes 827904-830464 (code never loaded by a reference run) | 1 | 70 | 2 |
+| GFL Championship Football (1986)(Activision).adf bytes 888832-889856 (code never loaded by a reference run) | 1 | 43 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 
 ## Cases handled
 
@@ -41,6 +42,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - gfl championship football (1986)(activision)/GFL Championship Football (1986)(Activision).adf: 2 logged loads cover 3584 bytes of the image
 - gfl championship football (1986)(activision)/GFL Championship Football (1986)(Activision).adf: blocks 964-964 (bytes 493568-494080) outside the filesystem hold data, not code (opcode density 0.000, entropy 1.58)
 - gfl championship football (1986)(activision)/GFL Championship Football (1986)(Activision).adf: blocks 1628-1726 (bytes 833536-884224) outside the filesystem hold data, not code (opcode density 0.049, entropy 5.28)
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 18 bytes, added as run-time units
 
 ## Cracktros (kept, not protection)
 
@@ -526,6 +528,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_beq_rts`: Short code fragment that copies the memory at an offset from a0 to d6, then branches if the last result was zero, then copies 0 to the memory at an offset from a0, then returns.
 - `invoke_handler_and_update_state`: Saves registers d0-d5 and a0-a2 on the stack, loads a function pointer from offset 16 of the structure in a0, and calls it via jsr.
 - `frag_move_andi_beq_moveq_rts`: Short code fragment that copies the memory at an offset from a1 to the stack, then masks the top of the stack with 2048, then branches if the last result was zero, then loads 255 into d6, then returns.
+- `frag_link_move_unlk_rts`: Short code fragment that creates a stack frame in a6, then copies the memory at an offset from a6 to a fixed memory address, then removes the stack frame held in a6, then returns.
+- `frag_move_and_bne_moveq_bra`: Short code fragment that copies d0 to d2, then masks d0 with an address, then branches if the last result was not zero, then loads 0 into d0, then loads 0 into d1, then loads 0 into d2, then jumps to another point in the code.
+- `shift_sign_bits_to_result`: Shifts the value in D1 left ten times, moving the bit shifted out of D1 into D0 at each step, then returns D0 with its top bit set.
+- `normalize_extended_floating_point`: Normalizes a 96-bit floating-point mantissa held across d0, d1, and d3 with an exponent in the low word of d2.
+- `normalize_floating_point_mantissa`: Decrements an exponent in d2 by 1, shifts a 64-bit mantissa left by one bit across d0 and d1, and tests bit 14 of d0 to determine if the mantissa is already normalized.
+- `frag_move_jsr_moveq_bra`: Short code fragment that copies 1 to the stack, then calls another routine, then loads 0 into d0, then jumps to another point in the code.
+- `frag_move_jsr_swap_or_clr_lea_moveq_bra`: Short code fragment that copies 2 to the stack, then calls another routine, then copies 32752 to d0, then swaps the halves of d2, then merges d2 into d0, then swaps the halves of d0, then clears d0, then loads the address of the memory at an offset from a7 into a7, then loads 0 into d1, then jumps to another point in the code.
+- `init_intuition_request`: Opens the intuition library, stores the handle in a global variable, and performs an auto request with fixed dimensions.
 - `frag_link_cmpa_bcc_jmp`: Short code fragment that creates a stack frame in a6, then compares a7 with a fixed memory address, then branches if the carry flag is clear, then jumps to another point in the code.
 - `copy_block_and_program_cia_chip`: Copies 20 bytes from a global buffer into a caller-provided destination, writes a bit mask to the CIAA Data Direction Register A and sets CIAB data direction and peripheral registers to 255, stores a computed bit-shifted value and a longword into the output buffer, then writes several fixed values to custom chip blitter and display registers.
 - `frag_link_movem_cmpa_bcc_jmp`: Short code fragment that creates a stack frame in a6, then saves registers on the stack, then compares a7 with a fixed memory address, then branches if the carry flag is clear, then jumps to another point in the code.
@@ -563,6 +573,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_link_movem_cmpa_bcc_jmp_4`: Short code fragment that creates a stack frame in a6, then saves registers on the stack, then compares a7 with a fixed memory address, then branches if the carry flag is clear, then jumps to another point in the code.
 - `extract_and_compare_shifted_values`: Masks the low 4 bits of the long at offset 16 from a6 into d0 and stores it as a byte at offset -5 from a6, then arithmetic-shifts the same long right by 4 and stores the result at offset -10 from a6.
 - `frag_move_subq_tst_beq_addq_bra`: Short code fragment that copies the memory at an offset from a6 to d0, then subtracts 1 from the memory at an offset from a6, then tests d0, then branches if the last result was zero, then adds 2 to the memory at an offset from a6, then jumps to another point in the code.
+- `read_bits_from_compressed_stream`: Reads a word from a pointer at frame offset 12, shifts a parameter right by 4 to get a count, and stores it locally.
+- `shift_and_advance_bit_reader`: Shifts d7 left by 16 bits, advances a pointer in the stack frame by 2, and increments a local counter.
+- `traverse_binary_search_tree_2`: Adds a word from a pointer at stack offset 12 to register d7, then shifts d7 left by a count stored in a byte at offset negative 5 from a6.
+- `traverse_binary_search_tree`: Doubles a register value each iteration, increments a byte counter at offset -5 from a6, and when that byte reaches 10 resets it to zero and advances a pointer at offset 12 by 2.
+- `frag_moveq_movea_move_add_bra`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a6 to a0, then copies the memory at a0 to d0, then adds d0 to d7, then jumps to another point in the code.
 - `frag_link_movem_cmpa_bcc_jmp_5`: Short code fragment that creates a stack frame in a6, then saves registers on the stack, then compares a7 with a fixed memory address, then branches if the carry flag is clear, then jumps to another point in the code.
 - `iterate_nibble_pairs_with_loop`: Reads a longword from offset 12 of the frame, masks the low nibble into a byte at offset -9, shifts the longword right by 4 bits and stores it at offset -14.
 - `combine_shifted_words_with_bit_offset`: Reads two consecutive 16-bit words through the pointer at offset 8 from a6, advancing that pointer by 2 after the first read.
@@ -573,15 +588,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compute_checksum_and_free_memory`: Computes a difference between two stack locals, calls two library routines with constant 5000 in d1, and stores the second result.
 - `xor_checksum_over_data_block`: Loops over a data block by calling another routine with incrementing addresses (starting at an offset stored at -16 from a6, stepping by 1 each iteration).
 - `frag_move_eor_movea_jsr_addq_unlk_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then exclusive-ors d0 into the memory at an offset from a6, then copies a fixed memory address to a0, then copies 28400 to the stack, then copies a0 to the stack, then calls another routine, then adds 8 to a7, then copies the memory at an offset from a6 to d0, then removes the stack frame held in a6, then returns.
-- `frag_link_move_unlk_rts`: Short code fragment that creates a stack frame in a6, then copies the memory at an offset from a6 to a fixed memory address, then removes the stack frame held in a6, then returns.
-- `frag_move_and_bne_moveq_bra`: Short code fragment that copies d0 to d2, then masks d0 with an address, then branches if the last result was not zero, then loads 0 into d0, then loads 0 into d1, then loads 0 into d2, then jumps to another point in the code.
-- `shift_sign_bits_to_result`: Shifts the value in D1 left ten times, moving the bit shifted out of D1 into D0 at each step, then returns D0 with its top bit set.
-- `normalize_extended_floating_point`: Normalizes a 96-bit floating-point mantissa held across d0, d1, and d3 with an exponent in the low word of d2.
-- `normalize_floating_point_mantissa`: Decrements an exponent in d2 by 1, shifts a 64-bit mantissa left by one bit across d0 and d1, and tests bit 14 of d0 to determine if the mantissa is already normalized.
-- `frag_move_jsr_moveq_bra`: Short code fragment that copies 1 to the stack, then calls another routine, then loads 0 into d0, then jumps to another point in the code.
-- `frag_move_jsr_swap_or_clr_lea_moveq_bra`: Short code fragment that copies 2 to the stack, then calls another routine, then copies 32752 to d0, then swaps the halves of d2, then merges d2 into d0, then swaps the halves of d0, then clears d0, then loads the address of the memory at an offset from a7 into a7, then loads 0 into d1, then jumps to another point in the code.
-- `init_intuition_request`: Opens the intuition library, stores the handle in a global variable, and performs an auto request with fixed dimensions.
 - `frag_movea_jsr_move`: Short code fragment that copies a fixed memory address to a7, then calls another routine, then copies 20 to the stack, then calls another routine.
+- `frag_asl_addq_rtr`: Short code fragment that shifts d6 left by d2, then adds 8 to the memory at a0 (2 times in a row), then adds 8 to a6, then restores the condition codes and returns.
 
 ### GFL Championship Football (1986)(Activision).adf:bootblock
 
@@ -590,3 +598,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### GFL Championship Football (1986)(Activision).adf bytes 827904-830464 (code never loaded by a reference run)
 
 - `negate_value_and_call_library`: Negates the sum of a 16-bit value pointed to by a1 and the zero-extended byte in the condition code flags register, storing the result back through a1.
+- `call_library_vector_156`: Library stub: loads a library base from a global variable and calls the library function at offset minus 156 of that base, returning its result to the caller.
+
+### GFL Championship Football (1986)(Activision).adf bytes 888832-889856 (code never loaded by a reference run)
+
+- `cleanup_and_reply_message`: Calls another routine at an absolute address, then if a global message pointer is non-null, conditionally closes two library handles via function pointers at offsets -36 from a6, calls Forbid on the Exec library, replies to the message using ReplyMsg with that pointer, and restores registers d1-d6/a0-a6 and the stack frame before returning.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_link_move_unlk_rts_2`: Short code fragment that creates a stack frame in a6, then copies the memory at an offset from a6 to a fixed memory address, then removes the stack frame held in a6, then returns.

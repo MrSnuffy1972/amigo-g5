@@ -5,6 +5,9 @@
 ### dgen
 (continued)
 
+- `frag_lea_jsr_rts`: Short code fragment that loads the address of a location in the code into a0, then calls find_active_object_pointer, then returns.
+- `update_byte_if_match`: Compares a byte at offset 2 of a structure pointed to by a0 with 9; if they match, it sets a byte at offset 162 of that structure to 1 and returns 0.
+- `check_flags_and_set_state`: Checks two global bytes for specific values and sets a state byte to one if they match.
 - `modify_structure_on_condition`: Checks if a byte at offset 3 of a structure pointed to by a pointer in a4 is zero; if so, it calls a subroutine, checks if a byte at offset 162 of that structure is non-zero, and if so, writes 500 to offset 166 and 52 to offset 77 of that structure.
 - `update_entity_properties`: Copies a byte from a structure, calculates a bit-shifted value, and updates several offsets in a global structure, or increments a byte and resets other values if a certain condition is met.
 - `increment_global_byte`: Increments a byte at offset 177 of a structure pointed to by a global pointer and returns.

@@ -5,6 +5,24 @@
 ### King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:kq1
 (continued)
 
+- `manage_file_handle_and_directory_state`: Retrieves a file handle from a routine, checks a value at offset 274 of the structure, and if non-zero, performs a series of operations including updating a global pointer, calling a routine to handle directory-related tasks, and manipulating a 16-bit value derived from a byte at an offset in a structure.
+- `rebuild_lookup_table`: Compares a byte from a table at offset 10 of a structure with a byte from a global array, then enters a loop that calculates offsets and calls several routines to populate a multi-level table structure using values from the global array.
+- `move_long_register`: Copies a 32-bit value from register d0 to register d5.
+- `compute_string_length`: Walks forward through a zero-terminated byte string and returns the number of bytes before the terminator.
+- `pass_argument_to_table_search`: It pushes its argument onto the stack, calls the table-searching routine, cleans up the stack, and returns.
+- `initialize_address_register`: Saves registers to the stack, loads a value from an offset in a5 into a2, calls another routine, loads a long value from a negative offset of a4 into a3, clears d4, and branches to another routine.
+- `calculate_scaled_value_2`: Multiplies d0 by 6, checks a long value at an offset in a3, and enters a loop that increments d4 and compares it against a value from a4 until it is no longer less than that value.
+- `handle_file_operations`: Checks bit 1 of a word at offset 12 of a structure in a5; if set, it performs a series of calls to other routines using values from a2 and the stack, including a conditional call that checks if a returned value is 205, and finally sets a value in a global variable or returns a status.
+- `execute_conditional_calls_2`: Pushes a value onto the stack, calls a routine, and if the zero flag is set, pushes another value and calls a second routine.
+- `execute_library_calls`: Pushes two values onto the stack, calls a routine, and if a zero flag is set, pushes a value and calls another routine.
+- `perform_file_operations`: Calls two different routines to perform seek and write operations using values from the stack.
+- `close_file_if_flag_set`: Checks if bit 8 and 10 are set in a word at an offset of a structure, and if so, calls another routine and stores a constant in a global variable.
+- `update_structure_data`: Writes a 32-bit value and a 16-bit value into a structure at an offset calculated from d4, then conditionally calls another routine if a bit is set in a byte at offset 12 of a structure.
+- `copy_memory_range`: Compares two pointers and a count; if the pointers are not equal, it copies a block of memory byte-by-byte, handling forward or backward movement based on the pointer order, and uses a loop controlled by a signed counter.
+- `initialize_game_state_4_2`: Loads a string address from memory location 3174 into register a1, calls a library function using vector -408(a6), stores the returned value to memory location -32496(a4), and branches based on whether the result is zero.
+- `load_address_constant`: Loads the constant value seven million nine hundred ninety-nine thousand nine hundred ninety-nine into register a4 and returns.
+- `parse_string_into_tokens_2`: Parses a string by identifying whitespace-separated tokens or quoted substrings, then stores these tokens into a newly allocated array of pointers.
+- `set_short_and_branch`: Moves the value in register d0 to register d0, sets register d0 to thirty-two thousand seven hundred sixty-seven, and branches to another routine.
 - `copy_string_with_limit`: Copies bytes from a source pointer to a destination pointer, stopping at a null terminator or when a counter reaches negative one, and ensures a null terminator is written at the next destination byte if the counter expires first.
 - `copy_string_pad_zeros`: Copies bytes from a source to a destination up to a specified count or until a null terminator is found, then fills any remaining bytes in the count with zeros.
 - `process_window_icon`: Calls several routines to manipulate a window structure, including updating an icon, setting values at specific offsets in a structure pointed to by a2, and performing a final call using a value from a global variable.
@@ -115,7 +133,7 @@
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `set_custom_stack_pointer`: Adjusts the stack pointer by four bytes, writes a specific memory address to a global variable, and saves several registers to the stack before returning.
+- `frag_addq_move_movem_rts`: Short code fragment that adds 4 to a7, then copies an address to a fixed memory address, then copies several registers to or from memory, then returns.
 - `frag_move_ori_eori`: Short code fragment that copies d0 to d2, then merges 0 into d0, then exclusive-ors 0 into d0, then merges 0 into d0.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
@@ -124,14 +142,14 @@
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `call_library_vector_144_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 144 of that base, returning its result to the caller.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `call_library_entry`: Invokes another routine and checks the zero flag.
 - `open_dos_library`: Calls the exec library function OldOpenLibrary to load dos.library and stores the resulting library handle in a global variable.
 - `call_close_library`: Wrapper that calls the exec library function CloseLibrary and returns its result to the caller.
 - `call_library_vector_60_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 60 of that base, returning its result to the caller.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `call_library_vector_144_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 144 of that base, returning its result to the caller.
 
 ### SkidRow#unpacked
 

@@ -5,6 +5,22 @@
 ### King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:prog
 (continued)
 
+- `call_format_string_with_two_pointers`: Checks if a byte at the pointer stored at offset minus 8 of a structure in a5 is equal to 58; if it is, it pushes a 32-bit pointer from offset 12 of the structure and a 32-bit pointer from offset minus 4 of the structure onto the stack, then calls another routine.
+- `format_debug_string_output`: Pushes a 32-bit pointer from offset 12 of the structure in a5, a 32-bit pointer from offset -4 of the structure in a5, and a 32-bit pointer from offset 8 of the structure in a5 onto the stack, then calls another routine using a pointer derived from a4.
+- `initialize_structure_and_branch`: Saves registers d4, a2, and a3 to the stack, stores the word one at offset negative four of a5, and then branches.
+- `process_nested_structures`: Calculates an offset from a 16-bit value in a local variable, accesses a structure from a global table, and enters a loop that calls another routine to update two 32-bit fields in a structure and then calls another routine to update a third field in a nested structure.
+- `process_nested_structures_2`: The routine enters a loop that calls another routine to update three fields in a structure, then updates a field in a structure from a global table, and finally updates a field in a structure from a different global table based on a loop counter.
+- `setup_stack_and_branch_to_update_fields`: Saves registers to the stack, writes the value one to a stack-relative offset, and branches into another routine.
+- `update_nested_structure_fields`: Calculates an offset from a 16-bit value in a local variable, accesses a structure from a global table, and enters a loop that calls another routine to update three 32-bit fields in a structure and then calls another routine to update a third field in a nested structure.
+- `update_nested_structure_fields_2`: The routine enters a loop that calls another routine to update three fields in a structure, then updates a field in a structure from a global table based on a loop counter.
+- `branch_to_middle_one`: The routine pushes several registers and a value from a global variable onto the stack, calls another routine, and then branches to another routine.
+- `update_animation_frames`: Repeatedly reads three short values from offsets in a structure pointed to by a2, passes each to another routine, writes the returned short back to the same offsets, then calls another routine to obtain a new a2 pointer.
+- `fetch_and_store_handle_list`: Saves the current stack pointer and registers, pushes a word from an offset of 30200 from a pointer in a4 onto the stack, calls fill_structure_with_handles, adjusts the stack pointer, and branches to another routine with the result in a2.
+- `fill_structure_with_handles`: Loops until a null pointer is returned, repeatedly fetching data handles and storing them into consecutive fields of a structure.
+- `initialize_and_branch_4`: Sets up a stack frame and clears a 16-bit value at offset -8 of the structure in a5, then branches to another routine.
+- `process_table_entries_and_update_state`: Iterates through a table of 8-byte entries using an index, calling two different subroutines based on the result of the first call, and then updates several fields in a structure using values from another table.
+- `iterate_table_entries`: Iterates through a table of 8-byte entries using an index stored at offset -8 of a structure in a5.
+- `iterate_and_test_collision_table`: Iterates through a table of entries using an index stored at offset negative 8 of a structure, calling a routine to check for intersections with a specified area.
 - `branch_to_offset_6_one`: The routine pushes a word and a long value from the stack, calls another routine, and then branches to another routine.
 - `search_array_and_call_handler`: Checks a 16-bit value at offset 20 of a structure; if non-zero, it calculates an index into an array using a 16-bit value from offset -8, pushes a word from offset 6 of the resulting array element and a longword from offset 0 of that element onto the stack, and calls another routine.
 - `branch_to_offset_6_two`: The routine pushes a word and a long value from the stack, calls another routine, and then branches to another routine.
@@ -1432,21 +1448,3 @@
 - `initiate_input_event`: Prepares a message structure by retrieving values from various routines and global variables, then polls a flag until it is set before calling another routine to process the prepared message.
 - `initialize_game_state_4`: Initializes a game state structure by zeroing and setting specific fields, writing a magic constant into a pointer table, and then either initializing a default object or a custom object based on a flag.
 - `move_d0_to_d5_2`: Moves the contents of register d0 into register d5.
-- `manage_file_handle_and_directory_state`: Retrieves a file handle from a routine, checks a value at offset 274 of the structure, and if non-zero, performs a series of operations including updating a global pointer, calling a routine to handle directory-related tasks, and manipulating a 16-bit value derived from a byte at an offset in a structure.
-- `rebuild_lookup_table`: Compares a byte from a table at offset 10 of a structure with a byte from a global array, then enters a loop that calculates offsets and calls several routines to populate a multi-level table structure using values from the global array.
-- `move_long_register`: Copies a 32-bit value from register d0 to register d5.
-- `compute_string_length`: Walks forward through a zero-terminated byte string and returns the number of bytes before the terminator.
-- `pass_argument_to_table_search`: It pushes its argument onto the stack, calls the table-searching routine, cleans up the stack, and returns.
-- `initialize_address_register`: Saves registers to the stack, loads a value from an offset in a5 into a2, calls another routine, loads a long value from a negative offset of a4 into a3, clears d4, and branches to another routine.
-- `calculate_scaled_value_2`: Multiplies d0 by 6, checks a long value at an offset in a3, and enters a loop that increments d4 and compares it against a value from a4 until it is no longer less than that value.
-- `handle_file_operations`: Checks bit 1 of a word at offset 12 of a structure in a5; if set, it performs a series of calls to other routines using values from a2 and the stack, including a conditional call that checks if a returned value is 205, and finally sets a value in a global variable or returns a status.
-- `execute_conditional_calls_2`: Pushes a value onto the stack, calls a routine, and if the zero flag is set, pushes another value and calls a second routine.
-- `execute_library_calls`: Pushes two values onto the stack, calls a routine, and if a zero flag is set, pushes a value and calls another routine.
-- `perform_file_operations`: Calls two different routines to perform seek and write operations using values from the stack.
-- `close_file_if_flag_set`: Checks if bit 8 and 10 are set in a word at an offset of a structure, and if so, calls another routine and stores a constant in a global variable.
-- `update_structure_data`: Writes a 32-bit value and a 16-bit value into a structure at an offset calculated from d4, then conditionally calls another routine if a bit is set in a byte at offset 12 of a structure.
-- `copy_memory_range`: Compares two pointers and a count; if the pointers are not equal, it copies a block of memory byte-by-byte, handling forward or backward movement based on the pointer order, and uses a loop controlled by a signed counter.
-- `initialize_game_state_4_2`: Loads a string address from memory location 3174 into register a1, calls a library function using vector -408(a6), stores the returned value to memory location -32496(a4), and branches based on whether the result is zero.
-- `load_address_constant`: Loads the constant value seven million nine hundred ninety-nine thousand nine hundred ninety-nine into register a4 and returns.
-- `parse_string_into_tokens_2`: Parses a string by identifying whitespace-separated tokens or quoted substrings, then stores these tokens into a newly allocated array of pointers.
-- `set_short_and_branch`: Moves the value in register d0 to register d0, sets register d0 to thirty-two thousand seven hundred sixty-seven, and branches to another routine.

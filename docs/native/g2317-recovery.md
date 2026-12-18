@@ -6,22 +6,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901584 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (3604960 top-level bytes in 40 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 17 of 17 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 2983 of 2983 named (139 author symbols), 2983 of 2983 described (269 by rule, 2608 by the local model) |
+| Functions named and described | pass, 2997 of 2997 named (139 author symbols), 2997 of 2997 described (271 by rule, 2616 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 393 of 393 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 48306 of 48307 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 48501 of 48502 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 253168 |
-| code | 163704 |
-| data | 374585 |
-| padding | 6191 |
-| unused | 103936 |
+| asset | 253200 |
+| code | 164292 |
+| data | 2913996 |
+| padding | 9280 |
+| unused | 264192 |
 
 ## Code units
 
@@ -34,29 +34,35 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | click | 1 | 3 | 1 |
 | King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:amiga3v.drv | 3 | 889 | 66 |
 | King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:mt32.drv | 3 | 564 | 45 |
-| King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:prog | 3 | 35937 | 2392 |
+| King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:prog | 3 | 36132 | 2406 |
 | King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:amigasnd.drv | 3 | 3107 | 166 |
 | King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:kq1 | 3 | 1811 | 122 |
 | King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:bootblock | 1 | 113 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 4 |
 | SkidRow#unpacked | 2 | 24 | 4 |
 
 ## Cases handled
 
 - king's quest i - quest for the crown (1990)(sierra)(disk 1 of 4)[cr skr][h prx]/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf: file RESOURCE.001 (header 266621 bytes, blocks hold 217648): its blocks are judged as raw blocks outside the filesystem
+- king's quest i - quest for the crown (1990)(sierra)(disk 2 of 4)/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 2 of 4).adf:RESOURCE.002: high-entropy data file (7.69 bits/byte), classified as packed data
+- king's quest i - quest for the crown (1990)(sierra)(disk 3 of 4)/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 3 of 4).adf:RESOURCE.003: high-entropy data file (7.69 bits/byte), classified as packed data
+- king's quest i - quest for the crown (1990)(sierra)(disk 4 of 4)/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 4 of 4).adf:RESOURCE.004: high-entropy data file (7.69 bits/byte), classified as packed data
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk00): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 20 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- RAM snapshot an address: 3 executed PCs whose RAM was overwritten before any snapshot match its bytes 524944-525008: recovered as a unit run at an address
 - king's quest i - quest for the crown (1990)(sierra)(disk 1 of 4)[cr skr][h prx]/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf:s/SkidRow: crunched executable decrunched by XFDMaster (PowerPacker 3.0 (xfd), 2916 -> 11652 bytes), 5 of 5 windows confirmed in reference RAM: recovered as a hunk executable
-- self-modifying code at an address (17 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (17 bytes change between runtime segment an address and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 4 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 4 displacement
 - king's quest i - quest for the crown (1990)(sierra)(disk 1 of 4)[cr skr][h prx]/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 1 of 4)[cr SKR][h PRX].adf: blocks 1720-1726 (bytes 880640-884224) outside the filesystem hold data, not code (opcode density 0.009, entropy 7.18)
+- king's quest i - quest for the crown (1990)(sierra)(disk 2 of 4)/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 2 of 4).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- king's quest i - quest for the crown (1990)(sierra)(disk 3 of 4)/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 3 of 4).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- king's quest i - quest for the crown (1990)(sierra)(disk 4 of 4)/King's Quest I - Quest for the Crown (1990)(Sierra)(Disk 4 of 4).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
 - 3 packed track region(s), 276480 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -418,6 +424,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `shift_and_dispatch_table`: Calls a subroutine, performs a logical shift right on a value from a global variable using a word from a2, updates the global variable, and then performs an indirect jump using a byte from a0 and a table in a6.
 - `shift_and_dispatch`: Loads a 16-bit value from a2, shifts it left by the amount specified in a global variable, updates that global variable, and jumps to a location determined by a byte from a0 and a table in a6.
 - `xor_and_dispatch`: Loads a 16-bit value from a2, performs an exclusive OR between it and a global variable, and jumps to a location determined by a byte from a0 and a table in a6.
+- `allocate_and_dispatch_byte_2`: Doubles d1 twice to compute a four-byte-aligned index into a global pointer table accessed via a4, reads a 16-bit entry, and if zero calls parse_resource_and_dispatch_byte to load the resource.
+- `parse_resource_and_dispatch_byte`: Saves registers, computes an offset of a pointer into a global base address stored via a4, then calls allocate_and_parse_resource with that offset and a 16-bit size read from offset 2 of the structure in a3.
+- `allocate_and_dispatch_byte`: Pops saved registers from the stack, tests the 16-bit word at a3, and if nonzero dispatches through a global table indexed by a byte.
+- `dispatch_via_byte_indexed_table`: Doubles d0 twice, indexes into a global pointer via a4, reads a 16-bit word from it; if zero branches away, otherwise stores the word to another global offset, then reads a byte from a0, doubles it, and jumps through a table in a6 using that doubled value as an index.
+- `allocate_and_resolve_resource_pointer`: Reads a 16-bit size from offset 2 of the structure pointed to by a3, saves registers, computes an offset by subtracting the base address stored at global pointer -30280(a4) from a0, and calls allocate_and_parse_resource with that offset and size.
+- `frag_movea_movem_move_bne_bra`: Short code fragment that copies d0 to a0, then restores saved registers from the stack, then copies the memory at a3 to d0, then branches if the last result was not zero, then jumps to another point in the code.
+- `increment_indexed_counter_and_dispatch`: Reads a byte from the bytecode stream in a0, doubles it to index into a table at a negative offset of a4, increments the 16-bit word at that address by one, stores the new value back both to the table entry and to a global variable at offset -30252 of a4, then reads a second byte from the stream, looks up its handler in a jump table indexed through a6, and jumps to it.
+- `decrement_indexed_counter_and_dispatch`: Reads a byte from the bytecode stream in a0, doubles it to index into a table at a negative offset of a4, decrements the 16-bit word at that address by one, stores the new value back both to the table entry and to a global variable at offset -30252 of a4, then reads a second byte from the stream, looks up its handler in a jump table indexed through a6, and jumps to it.
 - `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a4, so the target is only known at run time.
 - `return_constant`: Returns the constant 906 in d0 to the caller without any other effect.
 - `return_constant_9`: Returns the constant 9462 in d0 to the caller without any other effect.
@@ -1068,6 +1082,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `invoke_call_table_2`: Calls another routine, pushes a pointer to a global variable onto the stack, calls another routine, adjusts the stack, and branches to another routine.
 - `call_error_handler`: Pushes the address of a global variable onto the stack, calls another routine, adjusts the stack pointer by 4, and then branches to another routine.
 - `load_long_from_structure`: Loads a 32-bit value from an offset of 8 in a structure in a5 into register d0 and returns.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: removes the stack frame with unlk, then returns to the caller.
 - `format_string_entry`: Attempts to find a free slot in a table by calling two routines and checking for a specific error value; if successful, it calculates an index from a value at offset 8 of a structure, fetches a pointer from a table, and calls several routines to format and store the resulting string into a buffer.
 - `resolve_indirect_pointer`: Sequentially calls four different routines using values from the stack, and if the final result is non-zero, checks if a byte at offset 7 of a pointed-to structure is one and if a byte at offset 16 matches a value at offset 9 of a5, otherwise it returns the result.
 - `resolve_indirect_word`: Calls three different routines sequentially using values from the stack, stores the final result in a field at offset 4 of a structure, and branches to another location.
@@ -1364,11 +1379,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_with_offset_2`: Loads a pointer from offset 8 of a structure in a5 and a pointer from a global offset, then calls another routine with the pointer from the global offset and the pointer from offset 8 of a5.
 - `empty_c_function_26`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
 - `store_result_and_retry`: Calls another routine with a global variable and a constant, stores the returned value into a field of a structure in a4, and if that stored value is not zero, calls another routine with a pointer to a global variable and returns; otherwise it returns.
+- `open_aux_device`: Attempts to open an auxiliary device by dispatching a call with specific parameters, storing the result in a global variable, and calling another function if the result is zero.
+- `format_and_write_string`: Formats a string using a template and writes its length to a global output stream, then performs a string length calculation and writes the result.
+- `format_and_write_message`: Formats a string message using stack arguments and then writes the formatted string to an output device with a length calculation.
+- `format_and_write_message_2`: Formats a string message using stack arguments and then writes the formatted string to an output device with a length calculation.
 - `set_message_text`: Calls another routine four times, each time passing a pointer from a global offset and a different second argument consisting of two constants, a stack address, and another constant.
 - `call_routine_via_table`: The routine reads a pointer from a table indexed by an offset from a register and calls another routine with that pointer as an argument.
 - `initialize_game_state_3_2`: The routine sets a local byte to ten, calls another routine with no arguments, calls another routine with the second parameter and stores the returned short, then calls another routine with the first and second parameters and the returned short, then calls another routine with the first parameter, the address of the local byte and the constant one, and finally calls another routine with no arguments.
 - `recursive_call_with_offset`: The routine loads a pointer from a global variable located at a fixed negative offset from a register and calls another routine with that pointer and the incoming argument.
 - `dispatch_error_call`: Pushes a constant and a pointer onto the stack, calls a routine to open a resource, moves the result to a global variable, and if the result is zero, calls a routine to parse formatted string specifiers.
+- `display_prompt_and_read_keypress`: Calls a text-output routine three times with different string addresses from the program's data area (corresponding to the "Press any key to continue..." message), then calls a keyboard-read wrapper to wait for one character of input into a local stack variable, and finally calls the text-output routine once more with a trailing string address before returning.
 - `load_and_format_error_string`: Calls a routine to load a data segment and checks the result; if the load fails, it calls another routine to format and output an error message containing a string.
 - `process_patch_data_segment`: Calculates a memory offset based on a value in a global variable, prepares a stack frame, and calls another routine to process a data segment.
 - `process_data_chunks`: Retrieves a long value from a global variable and stores it at offset -98 of a structure in a5, then enters a loop that calls another routine with a pointer and a length, decrementing the length and incrementing the pointer by 1024 each iteration until the length is less than or equal to 1024.
@@ -1510,21 +1530,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_format_string_with_three_pointers`: Checks if a byte at the pointer stored at offset minus 8 of a structure in a5 is equal to 58; if it is, it pushes a 16-bit value from offset 16 of the structure, a 32-bit pointer from offset 12, and a 32-bit pointer from offset 12 of the structure onto the stack, then calls another routine.
 - `call_other_routine_with_pointers`: Pushes a 16-bit value from offset 16 of the structure in a5, a 32-bit pointer from offset 12 of the structure in a5, and a 32-bit pointer from offset -4 of the structure in a5 onto the stack, then calls another routine using a pointer derived from a4 and a 32-bit value from offset 8 of the structure in a5.
 - `increment_and_test_string_byte`: Calls another routine using a pointer from a global variable, stores the result in a local structure, and then increments the pointer and tests the byte at the new location, otherwise it returns.
-- `call_format_string_with_two_pointers`: Checks if a byte at the pointer stored at offset minus 8 of a structure in a5 is equal to 58; if it is, it pushes a 32-bit pointer from offset 12 of the structure and a 32-bit pointer from offset minus 4 of the structure onto the stack, then calls another routine.
-- `format_debug_string_output`: Pushes a 32-bit pointer from offset 12 of the structure in a5, a 32-bit pointer from offset -4 of the structure in a5, and a 32-bit pointer from offset 8 of the structure in a5 onto the stack, then calls another routine using a pointer derived from a4.
-- `initialize_structure_and_branch`: Saves registers d4, a2, and a3 to the stack, stores the word one at offset negative four of a5, and then branches.
-- `process_nested_structures`: Calculates an offset from a 16-bit value in a local variable, accesses a structure from a global table, and enters a loop that calls another routine to update two 32-bit fields in a structure and then calls another routine to update a third field in a nested structure.
-- `process_nested_structures_2`: The routine enters a loop that calls another routine to update three fields in a structure, then updates a field in a structure from a global table, and finally updates a field in a structure from a different global table based on a loop counter.
-- `setup_stack_and_branch_to_update_fields`: Saves registers to the stack, writes the value one to a stack-relative offset, and branches into another routine.
-- `update_nested_structure_fields`: Calculates an offset from a 16-bit value in a local variable, accesses a structure from a global table, and enters a loop that calls another routine to update three 32-bit fields in a structure and then calls another routine to update a third field in a nested structure.
-- `update_nested_structure_fields_2`: The routine enters a loop that calls another routine to update three fields in a structure, then updates a field in a structure from a global table based on a loop counter.
-- `branch_to_middle_one`: The routine pushes several registers and a value from a global variable onto the stack, calls another routine, and then branches to another routine.
-- `update_animation_frames`: Repeatedly reads three short values from offsets in a structure pointed to by a2, passes each to another routine, writes the returned short back to the same offsets, then calls another routine to obtain a new a2 pointer.
-- `fetch_and_store_handle_list`: Saves the current stack pointer and registers, pushes a word from an offset of 30200 from a pointer in a4 onto the stack, calls fill_structure_with_handles, adjusts the stack pointer, and branches to another routine with the result in a2.
-- `fill_structure_with_handles`: Loops until a null pointer is returned, repeatedly fetching data handles and storing them into consecutive fields of a structure.
-- `initialize_and_branch_4`: Sets up a stack frame and clears a 16-bit value at offset -8 of the structure in a5, then branches to another routine.
-- `process_table_entries_and_update_state`: Iterates through a table of 8-byte entries using an index, calling two different subroutines based on the result of the first call, and then updates several fields in a structure using values from another table.
-- `iterate_table_entries`: Iterates through a table of 8-byte entries using an index stored at offset -8 of a structure in a5.
-- `iterate_and_test_collision_table`: Iterates through a table of entries using an index stored at offset negative 8 of a structure, calling a routine to check for intersections with a specified area.
 
 The function list continues in: g2317-recovery-functions-2.md, g2317-recovery-functions-3.md.

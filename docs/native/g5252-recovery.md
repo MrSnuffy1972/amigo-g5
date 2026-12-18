@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (3604498 top-level bytes in 372 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (3604560 top-level bytes in 372 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 10 raw-word lines |
 | Functions named and described | pass, 108 of 108 named (0 author symbols), 108 of 108 described (35 by rule, 68 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3 of 3 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 1312478 bytes, 92 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5907 of 5918 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5912 of 5923 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 182660 |
-| code | 768 |
-| data | 2370058 |
+| code | 782 |
+| data | 2370106 |
 | padding | 53124 |
 | unused | 997888 |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Puggsy (1994)(Psygnosis)[1113](Disk 1 of 4).adf:bootblock | 1 | 192 | 15 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
 | Puggsy (1994)(Psygnosis)[1113](Disk 1 of 4).adf bytes 1024-5632 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Puggsy (1994)(Psygnosis)(Disk 2 of 4)(1).adf:1MAPBITS2.LBM#unpacked (raw code file, load address unknown) | 1 | 0 | 0 |
 | Puggsy (1994)(Psygnosis)(Disk 3 of 4)(2).adf:2MAPBITS2.LBM#unpacked (raw code file, load address unknown) | 1 | 0 | 0 |
@@ -218,7 +218,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - reference run failed (Karl 4 Nov 2026): run ext slid through memory (an address: 8 64 KB pages each with >= 29491 distinct PCs executed, 121294 of its 121294 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - prefix run f150 ignored: it logged 121294 PCs the canonical run never executed (not a prefix of it)
 - prefix run f300 ignored: it logged 121294 PCs the canonical run never executed (not a prefix of it)
-- 3 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 0 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
+- runtime segment an address (play-lgpwide): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - puggsy (1994)(psygnosis)[1113](disk 1 of 4)/Puggsy (1994)(Psygnosis)[1113](Disk 1 of 4).adf: bytes 1024-5632 look like code no run loaded: recovered position-independently (load address unknown)
 - Puggsy (1994)(Psygnosis)(1)/Puggsy (1994)(Psygnosis)(Disk 2 of 4)(1).adf:1MAPBITS2.LBM#unpacked: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - Puggsy (1994)(Psygnosis)(2)/Puggsy (1994)(Psygnosis)(Disk 3 of 4)(2).adf:2MAPBITS2.LBM#unpacked: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
@@ -263,7 +263,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_move_bra`: Short code fragment that copies 3840 to a fixed memory address, then copies 15 to a fixed memory address, then jumps to another point in the code.
+- `frag_divu_move_mulu_sub_rts_bra`: Short code fragment that divides d0 by 11 (unsigned), then copies d0 to d2, then multiplies d2 by 11 (unsigned), then subtracts d2 from d1, then returns, then copies 3840 to a fixed memory address, then copies 15 to a fixed memory address, then jumps to another point in the code.
 
 ### Puggsy (1994)(Psygnosis)[1113](Disk 1 of 4).adf:INTRO2.BIN#unpacked (raw code file, load address unknown)
 

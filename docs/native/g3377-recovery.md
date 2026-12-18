@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 38 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 20 of 20 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 694 of 694 named (0 author symbols), 694 of 694 described (330 by rule, 222 by the local model) |
+| Functions named and described | pass, 696 of 696 named (0 author symbols), 696 of 696 described (330 by rule, 224 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 962 of 962 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 13597 of 13597 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 13664 of 13664 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 124749 |
-| code | 44874 |
-| data | 180624 |
+| code | 45060 |
+| data | 180438 |
 | padding | 10201 |
 | unused | 540672 |
 
@@ -33,7 +33,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | echo | 2 | 241 | 10 |
 | Execute | 1 | 1343 | 33 |
 | EndIf | 1 | 2 | 1 |
-| If | 2 | 413 | 15 |
+| If | 2 | 480 | 17 |
 | IconX | 2 | 404 | 8 |
 | LoadWB | 12 | 535 | 30 |
 | Disk-Validator | 1 | 386 | 1 |
@@ -161,6 +161,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `query_node_and_dispatch_command_380`: Clears the flag at offset 328 of the structure in a1, then tests the word indexed by the value at offset 0 of that structure in a table pointed to by a0; if nonzero it sets the flag to all-ones and branches away.
 - `query_resources_and_set_flags`: Repeatedly calls a routine via a5 with command code 380 to retrieve resource handles, storing results at offsets 600, 360, 368, and 364 of structures pointed to by a2 and a1.
 - `query_resources_and_dispatch`: Calls through a5 with command code 380 using a handle from offset 216 of a2, storing the result at offset 600 of a2.
+- `poll_input_and_process_game_state`: Loops calling a function pointer in a5 with command 20 to read an input value, storing it into a global variable at offset 600 of the structure in a2, repeating while the value equals 32.
+- `poll_input_and_dispatch_actions`: Loops calling a function pointer in a5 with command 20 to read an input value, storing the result into a global variable at offset 600 of the structure in a2.
 
 ### IconX
 

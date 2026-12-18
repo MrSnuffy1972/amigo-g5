@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 22 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 6 raw-word lines |
-| Functions named and described | pass, 821 of 821 named (0 author symbols), 821 of 821 described (89 by rule, 194 by the local model) |
+| Functions named and described | pass, 822 of 822 named (0 author symbols), 822 of 822 described (89 by rule, 195 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2191 of 2191 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 24408 of 24408 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 24446 of 24446 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 554231 |
-| code | 93092 |
-| data | 89663 |
+| code | 93256 |
+| data | 89499 |
 | padding | 4390 |
 | unused | 159744 |
 
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Football Manager - World Cup Edition (1990)(Addictive)[cr Defjam - CCS].adf:DEFJAM | 2 | 1283 | 37 |
-| Football Manager - World Cup Edition (1990)(Addictive)[cr Defjam - CCS].adf:wcfm | 3 | 23116 | 783 |
+| Football Manager - World Cup Edition (1990)(Addictive)[cr Defjam - CCS].adf:wcfm | 3 | 23153 | 784 |
 | Football Manager - World Cup Edition (1990)(Addictive)[cr Defjam - CCS].adf:bootblock | 1 | 10 | 1 |
 
 ## Cases handled
@@ -653,6 +653,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_state_transitions`: Processes state transitions by comparing values in lookup tables, calling dispatch routines when conditions are met, and updating coordinate limits.
 - `function_epilogue_3`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 - `reset_buffer_with_zero_digit`: Clears a text buffer through another routine and, when the argument is zero, writes the digit zero followed by a terminator.
+- `format_value_with_remainder_subtraction`: Takes a 32-bit input parameter, divides it by an address using a helper call and multiplies back to compute the remainder, then divides the remainder by 1000 in the same manner to extract two sub-values.
 - `decode_unrecovered_routine`: The decompiler gave no pseudo-code for this 371-instruction routine.
 - `test_char_letter_or_space`: Returns 1 when the character is a letter or a space, and 0 otherwise.
 - `test_lowercase_or_space`: Tests the character at an offset in the caller's data and returns 1 for a lowercase letter or a space, otherwise 0.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901696 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 219 of 219 named (0 author symbols), 219 of 219 described (97 by rule, 119 by the local model) |
+| Functions named and described | pass, 220 of 220 named (0 author symbols), 220 of 220 described (97 by rule, 120 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2397 of 2397 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4951 of 4951 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5046 of 5046 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 215932 |
-| code | 23514 |
-| data | 145395 |
+| code | 23536 |
+| data | 145373 |
 | padding | 759 |
 | unused | 516096 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Og! (1993)(D. Parsons).adf:og! | 2 | 4910 | 215 |
+| Og! (1993)(D. Parsons).adf:og! | 2 | 4914 | 216 |
 | Og! (1993)(D. Parsons).adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 114 | 3 |
 
@@ -265,6 +265,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_object_data`: Reads object properties from a structure, processes movement parameters based on a lookup table, and updates position and velocity values.
 - `mask_and_compare_word`: The routine reads a word from a pointer, masks it to twelve bits, stores the masked value into an offset of the same structure and clears a byte at another offset.
 - `process_input_command`: Reads a command byte from a structure, masks its lower four bits, and processes different operations based on the command value.
+- `dispatch_input_command_codes`: Compares a global byte at offset 58 against 2 and branches to a secondary handler, otherwise decrements that same byte.
 
 ### Og! (1993)(D. Parsons).adf:bootblock
 

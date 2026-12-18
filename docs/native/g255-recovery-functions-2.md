@@ -5,10 +5,6 @@
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 (continued)
 
-- `jump_vector_entry_31`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
-- `jump_vector_entry_32`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
-- `jump_vector_entry_33`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
-- `jump_vector_entry_34`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_35`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_36`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_37`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -95,6 +91,7 @@
 - `jump_vector_entry_118`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_119`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_120`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_195`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_121`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_122`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_123`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -134,6 +131,7 @@
 - `jump_vector_entry_156`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_157`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_158`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_196`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_159`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_160`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_161`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -200,6 +198,10 @@
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `jump_vector_entry_194`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `function_epilogue_6`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `open_resource_and_conditionally_free`: Calls an OS library function at offset -444 with arguments from the stack and a pointer through a2, saving the result; if the returned word is non-zero it pushes the pointer from a2 onto the stack, calls another routine to free or release it, then tail-jumps to yet another routine passing the saved result in d0.
+- `conditionally_free_node_fields`: Checks the pointer argument for null and exits if zero, then tests offset 14 of the structure; if that field is non-null it pushes it as an argument and calls a library deallocation routine, then pushes the structure itself and calls another library routine to free or release it.
+- `execute_multiple_callbacks_2`: Checks a parameter for non-zero values at specific offsets to execute a primary callback, a secondary callback from a unable to determine if it is a global table, and a final function call.
 - `frag_movem_movea_move_jsr_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then copies the memory at an offset from a7 to the memory at an offset from a2, then copies a6 to the stack, then copies the memory at an offset from a4 to a6, then copies a2 to a1, then calls another routine, then copies the top of the stack to a6, then restores saved registers from the stack, then returns.
 - `frag_movem_movea_move_bsr_addq_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then copies the memory at an offset from a7 to the stack, then copies a2 to the stack, then calls another routine, then copies the memory at an offset from a2 to d0, then adds 6 to a7, then restores saved registers from the stack, then returns.
 - `frag_movem_movea_tst_beq_move_bra`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then tests the memory at an offset from a7, then branches if the last result was zero, then copies 1 to the memory at an offset from a2, then jumps to another point in the code.
@@ -208,6 +210,8 @@
 - `update_structure_fields_6`: Stores several values into a structure at specific offsets, including a shifted parameter and a value returned from another routine.
 - `frag_movem_movea_moveq_move_bra`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a2, then copies the memory at an offset from a7 to a3, then loads 255 into d4, then loads 0 into d3, then copies d3 to d2, then jumps to another point in the code.
 - `retry_allocation_with_loop`: Loops up to four times, checking a word flag at offset -20262 from a4 for each slot; if zero it calls a routine with the index and a pointer in a2.
+- `allocate_and_register_resource_entry`: Calls a library function through a jump vector with parameters derived from d2 (sign-extended and doubled) and a pointer from a table at offset -20246 from the base, storing the returned word into a parallel table at offset -20262; if that stored value is zero it clears a word in another table at offset -30112 indexed by d2.
+- `frag_move_ext_add_lea_addq_cmpi_blt_mov`: Short code fragment that copies d2 to d0, then sign-extends d0, then adds d0 to d0, then loads the address of the memory at an offset from a4 into a0, then copies 1 to an indexed entry from a0, then adds 1 to d2, then compares d2 with 4, then branches if the comparison was less, then restores saved registers from the stack, then returns.
 - `invoke_callbacks_with_index`: Reads an index from the stack, then for that index looks up a pointer in a table at offset -20246 from a4 and calls four routines in sequence: two different callbacks with the same index-derived pointer, one routine whose 16-bit result is saved, and the first callback again.
 - `allocate_and_validate_slots`: Loops four times, checking a word flag at offset -20262 from a4 for each slot; if zero it calls an allocation routine with a size of 13 and stores the result in a local array.
 - `frag_movea_move_ext_asl_lea_addq_cmpi_b`: Short code fragment that copies d3 to a0, then copies d2 to d0, then sign-extends d0, then shifts d0 left by 2, then loads the address of the memory at an offset from a5 into a1, then copies a0 to an indexed entry from a1, then adds 1 to d2, then compares d2 with 4, then branches if the comparison was less, then jumps to another point in the code.

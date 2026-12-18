@@ -8,25 +8,25 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (4152654 top-level bytes in 32 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 37 raw-word lines |
-| Functions named and described | pass, 2117 of 2117 named (0 author symbols), 2117 of 2117 described (460 by rule, 1613 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1946 of 1946 (100.00%) |
+| Functions named and described | pass, 2123 of 2123 named (0 author symbols), 2123 of 2123 described (463 by rule, 1616 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1972 of 1972 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 36401 of 36403 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 36526 of 36528 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 3277295 |
-| code | 115348 |
-| data | 759966 |
+| code | 115720 |
+| data | 759594 |
 | padding | 45 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| CruiseForACorpse.Slave | 1 | 1268 | 96 |
+| CruiseForACorpse.Slave | 1 | 1268 | 94 |
 | InstallHD | 3 | 2970 | 67 |
 | add21k | 3 | 653 | 17 |
 | cd | 2 | 494 | 15 |
@@ -34,8 +34,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | endcli | 2 | 208 | 6 |
 | makedir | 1 | 111 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 30 | 30 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 413 | 341 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 386 | 23 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 415 | 343 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 511 | 29 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 51 | 29 |
 
 ## Cases handled
@@ -43,7 +43,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - CruiseForACorpse_v2.1_0108/CruiseForACorpse/data/d1: high-entropy data file (7.69 bits/byte), classified as packed data
 - 5 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 212 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 215 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 10 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 7 jump target, 1 immediate, 1 displacement+displacement, 1 branch displacement
@@ -80,8 +80,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_node_offsets_to_a3_fields`: Reads two pointers from offsets four and eight of the structure at a1; if non-null, copies the longword at offset four of each pointed node into offsets 50 and 54 of a3, then pops the return address.
 - `process_input_byte`: Reads a byte from a global memory location, performs bit manipulation and comparisons, and writes a result to another global variable.
 - `frag_moveq_not_ror_cmp_beq_lea_move_rts`: Short code fragment that loads 0 into d4, then inverts d0, then rotates d0 right by 1, then compares d0 with a location in the code, then branches if the last result was zero, then compares d0 with a location in the code, then branches if the last result was zero, then loads the address of a location in the code into a1, then copies a fixed memory address to the memory at a1, then returns.
-- `frag_pea_bra`: Short code fragment that pushes the address of a fixed memory address onto the stack, then jumps to another point in the code.
-- `restore_registers_and_disable_interrupts`: Tests d0 for zero and branches if so; otherwise it pops multiple register sets from the stack (d2-d4/a6, then d2/a2), restores a saved interrupt-enable value to hardware register a fixed address, pops d0-d1/a0-a1/a5-a6, adjusts remaining stack frames, pushes the constant 5 and a global pointer onto the stack, and returns.
 - `wait_for_vposr_change`: Compares a byte from a global variable with a byte from the custom chip vertical position register in a loop, then clears bit 5 of the CIAA control register A and returns.
 - `compute_scaled_time_into_a2_offset`: Loads a pointer from pc-relative memory, multiplies its first longword by 1440, adds the second, scales by 60, adds the third divided by 50, stores the result at offset 198 of a2 and restores registers.
 - `set_flag_and_branch`: Clears a byte in memory, tests a bit in another location, sets a flag based on the result, calls another routine, then returns with a value loaded from memory.
@@ -1959,5 +1957,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_141`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_142`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_143`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_31`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_32`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_33`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_34`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 
 The function list continues in: g255-recovery-functions-2.md.

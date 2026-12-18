@@ -7,8 +7,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (915168 top-level bytes in 21 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 19 raw-word lines |
-| Functions named and described | pass, 264 of 264 named (0 author symbols), 264 of 264 described (22 by rule, 175 by the local model) |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 20 raw-word lines |
+| Functions named and described | pass, 255 of 255 named (0 author symbols), 255 of 255 described (21 by rule, 168 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1655 of 1655 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 700564 bytes, 81 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 6128 of 6128 instructions identical in start and length, 0 mismatches |
@@ -17,9 +17,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | class | bytes |
 |---|---|
-| asset | 39483 |
-| code | 9692 |
-| data | 820417 |
+| asset | 39377 |
+| code | 9782 |
+| data | 820433 |
 | padding | 8 |
 | unused | 45568 |
 
@@ -29,9 +29,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Dyna Blaster (1991)(Hudson Soft)[cr VF][t +11 ZNT].adf:bootblock | 1 | 20 | 2 |
 | logged disk load from Dyna Blaster (1991)(Hudson Soft)[cr VF][t +11 ZNT].adf boot-block load | 1 | 196 | 35 |
-| logged disk load from Dyna Blaster (1991)(Hudson Soft)[cr VF][t +11 ZNT].adf boot-block load | 1 | 357 | 48 |
+| logged disk load from Dyna Blaster (1991)(Hudson Soft)[cr VF][t +11 ZNT].adf boot-block load | 1 | 372 | 38 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 691 | 24 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1392 | 70 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1405 | 71 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 54 | 4 |
 | Dyna Blaster (1991)(Hudson Soft)[cr VF][t +11 ZNT].adf:blocks 242-289 (bytes 123904-148480)#unpacked (raw code file, load address unknown) | 1 | 638 | 16 |
 | Dyna Blaster (1991)(Hudson Soft)[cr VF][t +11 ZNT].adf:blocks 297-341 (bytes 152064-175104)#unpacked (raw code file, load address unknown) | 1 | 691 | 22 |
@@ -167,18 +167,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `save_byte_and_dispatch_task`: Stores a byte from a register onto the stack via a pointer in a second register, writes two 16-bit values to offsets 150 and 154 of a structure pointed to by a fourth register, and performs an indirect jump to a location retrieved from a table.
 - `copy_bytes_decrementing`: Copies bytes from a source pointed to by a0 into a destination pointed to by a2, stores the first byte in d2 into a word at offset 384 of a structure in a4, and loops while d2 is not zero before branching to another location.
 - `fetch_byte_and_branch_2`: Clears register d1, loads a byte from the address in a0 into d2, and performs a relative branch to another routine.
-- `process_pixel_data`: Processes pixel data by shifting and masking values from input buffers, storing results to output locations, and managing memory block copies.
-- `conditional_call_logic`: Sets d4 to 14 and d1 to 5, calls another routine, and if the carry flag is not set, sets d1 to 14, calls another routine, adds d0 to d4, and branches to another location.
-- `call_and_set_registers_on_carry_clear`: Calls another routine and, if the carry flag is clear, sets registers d1 and d4 to 1 before branching to another location; otherwise, it branches to another location.
-- `call_and_set_d1_d4`: Calls another routine, and if the carry flag is not set, sets d1 to 2, sets d4 to 3, and branches to another location.
-- `call_and_set_registers`: Calls another routine, and if the carry flag is not set, sets d1 to 4, sets d4 to 7, and branches; otherwise it returns.
-- `calculate_array_index_and_set_parameters`: Calculates a value by adding a constant to a result from another routine, then compares this value against a threshold to set two registers and call another routine or branch based on the carry flag.
-- `branch_on_carry`: Calls another routine, then branches if the carry flag is set; otherwise it sets d1 to 5, sets d2 to 0, and performs a relative branch.
-- `indexed_copy_loop`: Sets d1 to 14 and d2 to 544, calls another routine, adds d2 to d0, loads a pointer into a3 using a1 and d0, copies a byte from the location pointed to by a3 into the location pointed to by a1, and loops using d4 before branching to another location.
 - `process_d6_and_d0`: Decrements d7 and loops back if it is not zero, otherwise it sets d7 to 16, moves d6 to d0, shifts d6 left by 16 bits, swaps the high and low words of d6, loads a word from the location pointed to by a2 decremented by 1 into d6, swaps the high and low words of d6, shifts d0 right by 1 bit, and returns.
-- `tiny_lsr_rts`: Small routine of 2 instructions that shifts d6 right by 1, then returns.
 - `lookup_table_masked_value`: The routine reads a 16-bit value from a table using an index derived from the input word, and returns that value masked with an input mask.
-- `disable_interrupts_and_dma`: Disables all DMA channels and all interrupts by writing specific values to the DMA control and interrupt enable registers, restores the processor registers from the stack, and performs a long jump to a fixed address.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -247,6 +237,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `unpack_iff_body_chunk`: Finds the body chunk of an image and copies its data to the destination.
 - `unpack_imploder_compressed_data`: Copies a fixed block of setup data into a low scratch area, then checks for the IMP! marker.
 - `decompress_imp_chunk`: Decompresses a chunk of data tagged with the magic identifier 'IMP!'. It reads a 24-byte header from the source, copies six 32-bit words onto the stack as a lookup table, then processes a variable-length bitstream to emit either literal bytes or back-references into previously decompressed output, writing the result to a destination buffer.
+- `enable_dma_interrupts`: Checks bit 4 of DMACONR; if set, configures BPLCON0 and DMACON to enable DMA channels and sets up an interrupt mask in INTENA before returning via RTE.
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
 - `run_four_channel_playback_tick`: Runs once per tick when a sequencing flag is clear.
 - `update_four_channel_audio`: Processes audio playback for four channels, updating sample pointers, applying volume slides, triggering notes, and managing playback step counters.

@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (915532 top-level bytes in 44 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 75 raw-word lines |
-| Functions named and described | pass, 364 of 364 named (0 author symbols), 364 of 364 described (135 by rule, 215 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2163 of 2163 (100.00%) |
+| Bytes classified (915676 top-level bytes in 45 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 75 raw-word lines |
+| Functions named and described | pass, 365 of 365 named (0 author symbols), 365 of 365 described (135 by rule, 216 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2178 of 2178 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 491520 bytes, 193 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8805 of 9128 instructions identical in start and length, 2 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 8823 of 9146 instructions identical in start and length, 2 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 3985 |
-| code | 11924 |
-| data | 472797 |
+| code | 12018 |
+| data | 472847 |
 | padding | 5962 |
 | unused | 420864 |
 
@@ -34,6 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2102 | 132 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 57 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 309 | 13 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
 | Frankenstein (1992)(Zeppelin).adf:QUARTEX.an address#unpacked (raw code file, load address unknown) | 1 | 0 | 0 |
 | Frankenstein (1992)(Zeppelin).adf:QUARTEX.an address#unpacked (raw code file, load address unknown) | 1 | 5775 | 193 |
 | Frankenstein (1992)(Zeppelin).adf:QUARTEX.an address#unpacked (raw code file, load address unknown) | 1 | 0 | 0 |
@@ -60,6 +61,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address (play-k3r1s0): 1726 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 55 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 303 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc10): 15 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - frankenstein (1992)(zeppelin)/Frankenstein (1992)(Zeppelin).adf:Frankenstein: ByteKiller 2.0 (xfd) stream found by ancient scan (2696 -> 63420 bytes) but only 2 of 2 sampled windows are in reference RAM: not used
 - frankenstein (1992)(zeppelin)/Frankenstein (1992)(Zeppelin).adf:QUARTEX.an address#unpacked: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - frankenstein (1992)(zeppelin)/Frankenstein (1992)(Zeppelin).adf:QUARTEX.an address#unpacked: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
@@ -270,6 +272,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decompress_bitstream_data`: Copies a block of literal bytes from the input buffer pointed to by a0 to the output buffer, then performs bitstream decompression by reading bits from a control word (refilled via shift_pointer_value when exhausted) to decide whether each token is a back-reference copy or a multi-byte literal run.
 - `shift_pointer_value`: The routine reads a 32-bit value from four bytes before the address in A0, shifts it right by one bit and sets the most significant bit, then returns the result.
 - `frag_subq_clr_lsr_bne_move_roxr_roxl_db`: Short code fragment that subtracts 1 from d1, then clears d2, then shifts d0 right by 1, then branches if the last result was not zero, then copies the memory just below a0 (moving a0 down) to d0, then copies 16 to the condition codes, then rotates d0 right through the extend flag by 1, then rotates d2 left through the extend flag by 1, then loops back while counting down d1, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_and_jump_chip_rom`: Opens two libraries from a base at offset 3104 in memory, then loads a library from a path starting with "Quartex_speaks" using a handle stored at the same base offset.
 
 ### Frankenstein (1992)(Zeppelin).adf:QUARTEX.an address#unpacked (raw code file, load address unknown)
 

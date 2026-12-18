@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (4093428 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 22 of 22 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 542 of 542 named (0 author symbols), 542 of 542 described (374 by rule, 150 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 4289 of 4292 (99.93%) |
+| Functions named and described | pass, 534 of 534 named (0 author symbols), 534 of 534 described (371 by rule, 145 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 4506 of 4509 (99.93%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 6874 of 6874 instructions identical in start and length, 0 mismatches |
 
@@ -47,7 +47,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6100 | 452 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6100 | 444 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 52 | 28 |
 
 ## Cases handled
@@ -55,7 +55,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - HighwayHawks_v1.0_2538/HighwayHawks_v1.0_2538.hdf: hard-disk image (AmigaDOS OFS, 4352 blocks): its filesystem parses and all 6 files in it are byte-identical to the extracted tree HighwayHawks_v1.0_2538_hdf, which is recovered file by file; no block outside the filesystem holds data
 - HighwayHawks_v1.0_2538/HighwayHawks_v1.0_2538_hdf/HighwayHawks/Disk.1: the boot block reads 5632 bytes from disk offset 16896 to an address (found statically); recovered as a unit
 - 18 logged WHDLoad disk loads recovered as units built from the disk image bytes
-- runtime segment an address: 4028 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 4245 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 displacement
 - HighwayHawks_v1.0_2538/HighwayHawks_v1.0_2538_hdf/HighwayHawks/Disk.1: 18 logged loads cover 0 bytes of the image
@@ -460,14 +460,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bclr_jsr_suba_rts`: Short code fragment that clears bit 2 of a fixed memory address, then calls another routine, then subtracts 4 from a2, then returns.
 - `update_projectile_position_and_check`: Updates a projectile's vertical position by adding a scaled velocity offset, computes a screen coordinate from a depth value using two multiplicative scaling steps (one with factor at offset 38 and one with a distance-based term), stores the result at offset 20 of the structure in a0.
 - `update_entity_track_and_direction`: Clears bit 3 of the flags at offset 2 of the entity in a0, then if bit 1 is set decrements a countdown word at offset 30 by a global variable and, when non-negative, indexes a terrain table scaled by that value to compute a clamped direction or slope stored at offset 26 before branching onward.
-- `update_object_spawning_and_steering`: Decrements a countdown at offset 14 of the object in a0, and when it reaches zero searches a table for a free slot, allocates a new object via another routine, initializes its position from two global variables and its type from a lookup table, then sets a spawn direction.
-- `frag_move_addq_lsr_bcs_tst_bne_addi_bra`: Short code fragment that copies a fixed memory address to d1, then copies the memory at an offset from a0 to d0, then adds 1 to d0, then shifts d1 right by d0, then branches if the carry flag is set, then tests the memory at an offset from a0, then branches if the last result was not zero, then adds 1 to the memory at an offset from a0, then jumps to another point in the code.
-- `frag_cmpi_bne_subi_bra`: Short code fragment that compares the memory at an offset from a0 with 2, then branches if the last result was not zero, then subtracts 1 from the memory at an offset from a0, then jumps to another point in the code.
-- `frag_btst_bne_bra`: Short code fragment that tests bit 0 of a fixed memory address, then branches if the last result was not zero, then jumps to another point in the code.
-- `update_object_sub_position`: Reads a target sub-position word from a table indexed by an object field at offset 42, computes a clamped movement step from the object's speed field at offset 32 (capped at an address), and advances or retreats the sub-position long at offset 50 toward the target by that step.
-- `clamp_distance_and_adjust_sub_position`: Computes the difference between two long values in d1 and d2, clamps it to a minimum given in d3, and stores the result as a long at offset 50 of the entity structure in a0.
-- `update_entity_position_and_track`: Advances an entity's accumulated position by adding 65536 to a sub-position field at offset 32 and sign-extending a delta into the long at offset 46, then computes the distance from a global camera position.
-- `update_entity_screen_position`: Computes screen coordinates from entity velocity and camera offset, applies terrain-based adjustments from a lookup table, selects a sprite index via threshold comparisons, adjusts position by half the sprite dimensions, and sets bit 3 in the status byte at offset 2.
 - `find_index_in_word_table`: Loops up to 14 times, comparing a 16-bit value in d0 against successive words pointed to by a1.
 - `spawn_roadside_object_from_table`: Checks that a global counter is below 6 and a status bit is clear, then uses two random-number calls to select an entry from a roadside-object table (requiring its size field to be under 3000 and its position not beyond the current track position) and a bitmask test on a probability word.
 - `clear_globals_and_process_tables`: Clears three consecutive longwords in global variables, then loads a pointer to the first table and iterates while each entry is nonzero, calling another routine for each.

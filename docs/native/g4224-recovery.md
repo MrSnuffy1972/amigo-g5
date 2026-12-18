@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901200 top-level bytes in 27 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 1144 of 1144 named (39 author symbols), 1144 of 1144 described (562 by rule, 294 by the local model) |
+| Functions named and described | pass, 1140 of 1140 named (39 author symbols), 1140 of 1140 described (560 by rule, 292 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 220 of 220 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 15572 of 15572 instructions identical in start and length, 0 mismatches |
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| EndCLI | 2 | 208 | 6 |
+| EndCLI | 2 | 208 | 2 |
 | LoadWb | 11 | 362 | 22 |
 | narrator.device | 3 | 3782 | 268 |
 | 16 | 1 | 2 | 1 |
@@ -61,10 +61,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `frag_move_bra`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
-- `reset_command_state_and_dispatch`: Stores a pointer-derived word index at the address in a1, then makes multiple dispatcher calls through a5 with various operation codes (76, 60, 10, 68) to reset or reinitialize fields in global structures.
-- `frag_moveq_movea_jsr_lsl_move_bra`: Short code fragment that loads 16 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then shifts d1 left by 2, then copies an indexed entry from a0 to d2, then shifts d2 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then jumps to another point in the code.
-- `dispatch_command_and_return`: Adds the long at offset 4 of a1 to the constant 3, stores the sum in d2, loads the long at offset 0 of a1 into d1, then calls through a5 with operation code 20.
-- `frag_move_lsl_tst_bne_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
 
 ### LoadWb
 

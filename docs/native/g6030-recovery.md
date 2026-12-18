@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (906208 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 16 of 16 named (0 author symbols), 16 of 16 described (8 by rule, 8 by the local model) |
+| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 5 raw-word lines |
+| Functions named and described | pass, 17 of 17 named (0 author symbols), 17 of 17 described (8 by rule, 9 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 623 of 623 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 47104 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 796 of 797 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 817 of 818 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 13111 |
-| code | 3028 |
-| data | 882901 |
+| asset | 12955 |
+| code | 3112 |
+| data | 882973 |
 | unused | 7168 |
 
 ## Code units
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Apprentice (1990)(Rainbow Arts)[cr SKR][t +7 Supplex].adf:bootblock | 1 | 6 | 1 |
-| logged disk load from Apprentice (1990)(Rainbow Arts)[cr SKR][t +7 Supplex].adf boot-block load | 1 | 28 | 5 |
+| logged disk load from Apprentice (1990)(Rainbow Arts)[cr SKR][t +7 Supplex].adf boot-block load | 1 | 49 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 763 | 10 |
 | Apprentice (1990)(Rainbow Arts)[cr SKR][t +7 Supplex].adf bytes 804352-851456 (code never loaded by a reference run) | 1 | 0 | 0 |
 
@@ -62,6 +62,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### logged disk load from Apprentice (1990)(Rainbow Arts)[cr SKR][t +7 Supplex].adf boot-block load
 
+- `init_interrupts_copy_and_jump`: Enables level-3 interrupts and blitter DMA, sets CIA-B port B to specific patterns, enables CIA-A bit 1 on port A, then copies 533 bytes from a global source table to a destination buffer before jumping to another routine via a pointer stored at offset 614 of the work structure.
 - `scan_bytes_compare_sentinels`: Loops reading bytes from a source buffer via pre-decrement of a0, comparing each byte against two sentinel values in d5 and d6.
 - `frag_move_movea_jmp`: Short code fragment that copies d0 to the memory just below a2 (moving a2 down), then copies a location in the code to a2, then copies 33280 to the memory at an offset from a4, then copies 49152 to the memory at an offset from a4, then jumps to the address in a2.
 - `frag_move_subq_bne_bra`: Short code fragment that copies the memory just below a0 (moving a0 down) to d2, then copies the memory just below a0 (moving a0 down) to d1, then copies d1 to the memory just below a2 (moving a2 down), then subtracts 1 from d2, then branches if the last result was not zero, then copies d1 to the memory at an offset from a4, then jumps to another point in the code.

@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1806112 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 6 raw-word lines |
-| Functions named and described | pass, 6 of 6 named (0 author symbols), 6 of 6 described (1 by rule, 5 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 116 of 116 (100.00%) |
+| Bytes classified (1808368 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 8 raw-word lines |
+| Functions named and described | pass, 14 of 14 named (0 author symbols), 14 of 14 described (2 by rule, 12 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 627 of 627 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 179 of 179 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 789 of 789 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 123626 |
-| code | 706 |
-| data | 1681780 |
+| code | 2748 |
+| data | 1681994 |
 
 ## Code units
 
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Ork (1991)(Psygnosis)[cr SKR](Disk 1 of 2).adf boot-block load | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 63 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 69 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 679 | 9 |
 
 ## Cases handled
 
@@ -38,9 +38,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - ork (1991)(psygnosis)[cr skr](disk 2 of 2)/Ork (1991)(Psygnosis)[cr SKR](Disk 2 of 2).adf: custom-format (non-DOS) disk, 1758 non-empty blocks: matched against track-loaded segments
 - ork (1991)(psygnosis)[cr skr](disk 1 of 2)/Ork (1991)(Psygnosis)[cr SKR](Disk 1 of 2).adf: the boot block reads 35328 bytes from disk offset 524288 to an address (found statically); recovered as a unit
 - ork (1991)(psygnosis)[cr skr](disk 1 of 2)/Ork (1991)(Psygnosis)[cr SKR](Disk 1 of 2).adf: the boot block reads 92672 bytes from disk offset 393216 to an address (found statically); recovered as a unit
-- runtime segment an address: 13 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 16 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 51 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 52 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 560 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - ork (1991)(psygnosis)[cr skr](disk 1 of 2)/Ork (1991)(Psygnosis)[cr SKR](Disk 1 of 2).adf: 2 logged loads cover 128000 bytes of the image
 - ork (1991)(psygnosis)[cr skr](disk 1 of 2)/Ork (1991)(Psygnosis)[cr SKR](Disk 1 of 2).adf: blocks 949-1023 (bytes 485888-524288) hold ASCII text
 - ork (1991)(psygnosis)[cr skr](disk 1 of 2)/Ork (1991)(Psygnosis)[cr SKR](Disk 1 of 2).adf: blocks 1093-1759 (bytes 559616-901120) hold ASCII text
@@ -73,4 +73,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `wait_for_vblank`: Waits for vertical blank by polling the vertical position register until a specific condition is met, then updates global variables with computed values.
+- `frag_move_rts`: Short code fragment that copies d2 to the memory at an offset from a0, then copies d2 to the memory at an offset from a1, then returns.
+- `initialize_level_data`: Reads four values from a data table via pointer, divides two by three, computes cumulative offsets for boundary pointers, and checks remaining memory against an address bytes (traps if exceeded).
+- `initialize_blt_copper_display`: Copies a block of 5760 longs from a source table into a destination buffer, then programs the Amiga custom chipset's blitter registers through eight sequential blit operations (waiting for each to complete by polling bit 6 of DMACONR) to set up display parameters including function codes, pointer paths, modulo values, and sizes.
+- `update_scroll_buffer`: If the scroll counter at offset 344 is zero, copies rows of 24-byte entries within a global buffer using a row count from offset 350, then copies three blocks of 100 entries each from a rotating source selected by a cycling index at offset 342 (masked to 0-3), sets the scroll counter and byte offset fields, and stores a frame delay of 150.
+- `initialize_scroll_viewport`: Computes a pixel offset from two 4-bit coordinate fields at offsets 38 and 34 of the structure in a5, adjusts a base pointer from a table accordingly, then writes viewport parameters into the structure pointed to by a6 including scroll position, dimensions, and source pointers.
+- `advance_scroll_counters`: Increments three counters at offsets 84, 34, and 38 of the structure in a5 by 1, 1, and 2 respectively; resets them to zero when the counter at offset 84 reaches 320, reloads a global pointer from a table, and advances that global pointer by 2 when bit 4 of the counter at offset 44 is set.
+- `update_scroll_buffer_with_call`: Calls another routine to update a scroll buffer based on a counter at offset 344, then performs additional processing involving rows of 24-byte entries using a row count from offset 350 within a global buffer.
+- `update_scroll_buffer_2`: Checks a scroll counter at offset 344 in a global structure; if zero, copies rows of 24-byte entries within a global buffer using a row count from offset 350, then continues with further processing.
+- `wait_vblank_update_timer_display`: Waits for vertical blank by polling VPOSR until the beam position drops below 60, then waits again until it rises above 60.

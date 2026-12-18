@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1412416 top-level bytes in 58 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 7 raw-word lines |
-| Functions named and described | pass, 61 of 61 named (0 author symbols), 61 of 61 described (36 by rule, 22 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 651 of 651 (100.00%) |
+| Bytes classified (1412470 top-level bytes in 59 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 7 raw-word lines |
+| Functions named and described | pass, 63 of 63 named (0 author symbols), 63 of 63 described (38 by rule, 22 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 653 of 653 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 67338 bytes, 9 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1433 of 1433 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1443 of 1443 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 479955 |
-| code | 4552 |
-| data | 927904 |
+| code | 4582 |
+| data | 927928 |
 | padding | 5 |
 
 ## Code units
@@ -32,6 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 50 | 26 |
 | Scape (raw code file, load address unknown) | 1 | 602 | 9 |
 | tile3.dat (raw code file, load address unknown) | 1 | 0 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 2 |
 
 ## Cases handled
 
@@ -41,6 +42,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - DragonScape_v1.1/DragonScape_v1.1_hdf/DragonScape/data/Scape: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - DragonScape_v1.1/DragonScape_v1.1_hdf/DragonScape/data/tile3.dat: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 54 bytes, added as run-time units
 - 2 never-loaded region(s), 67338 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -129,3 +131,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_audio_parameters`: Loads audio parameters from a table based on an index, calculates a multiplier, and writes values to hardware registers for audio playback control.
 - `copy_word_values`: Copies word-sized values from a table using an index offset and stores them at two different memory locations.
 - `setup_audio_dma`: Configures audio period registers for all four channels, modifies DMA control settings, and sets volume registers for audio output.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_nop_move_movem_rte`: Short code fragment that pauses for one no-operation step (5 times in a row), then copies 8 to a fixed memory address, then restores saved registers from the stack, then returns from the exception.
+- `frag_bset_rts`: Short code fragment that sets bit d2 of an indexed entry from a0, then returns.

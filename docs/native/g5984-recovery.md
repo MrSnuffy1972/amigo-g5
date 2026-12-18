@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (905504 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 70 of 70 named (0 author symbols), 70 of 70 described (18 by rule, 45 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 241 of 241 (100.00%) |
+| Bytes classified (905632 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 0 raw-word lines |
+| Functions named and described | pass, 71 of 71 named (0 author symbols), 71 of 71 described (18 by rule, 46 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 252 of 252 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 454656 bytes, 26 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1659 of 1659 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1672 of 1672 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 16 |
-| code | 4248 |
-| data | 116718 |
+| code | 4322 |
+| data | 116772 |
 | padding | 1674 |
 | unused | 782848 |
 
@@ -34,6 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 140 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 80 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 | Virus (1988)(Firebird)[cr QTX].adf:virus#unpacked | 1 | 486 | 26 |
 
 ## Cases handled
@@ -42,7 +43,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 113 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 72 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- Virus (1988)(Firebird)[cr QTX]/Virus (1988)(Firebird)[cr QTX].adf:virus: crunched executable unpacked with ancient scan (BK: ByteKiller, 102176 -> 454656 bytes), 72 of 72 windows confirmed in reference RAM, loaded at an address: recovered as u7
+- runtime segment an address (play-rs-m1500): 11 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- Virus (1988)(Firebird)[cr QTX]/Virus (1988)(Firebird)[cr QTX].adf:virus: crunched executable unpacked with ancient scan (BK: ByteKiller, 102176 -> 454656 bytes), 72 of 72 windows confirmed in reference RAM, loaded at an address: recovered as u8
 - Virus (1988)(Firebird)[cr QTX]/Virus (1988)(Firebird)[cr QTX].adf:virus: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 - 1 never-loaded region(s), 454656 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
@@ -121,6 +123,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `clear_chip_memory_block`: Loads the source address from chip memory at offset 140 in a0 and the destination at address 256 in a1, then loops 25632 times copying longwords from source to destination using post-increment on both pointers.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_virus_game_module`: Opens the graphics library and loads a game module file into chip memory at address an address, then sets up the supervisor stack pointer to an address, restores all CPU registers from a saved context block at the start of the loaded module, and jumps to the module's entry point via a vector at offset 8 in the chip-resident jump table.
 
 ### Virus (1988)(Firebird)[cr QTX].adf:virus#unpacked
 

@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (905984 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 17 of 17 named (0 author symbols), 17 of 17 described (5 by rule, 10 by the local model) |
+| Bytes classified (906146 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 8 raw-word lines |
+| Functions named and described | pass, 35 of 35 named (0 author symbols), 35 of 35 described (17 by rule, 16 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 428 of 428 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 45056 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 970 of 970 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 45056 bytes, 16 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 993 of 993 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 33629 |
-| code | 3726 |
-| data | 837392 |
+| code | 4728 |
+| data | 836552 |
 | padding | 5 |
 | unused | 31232 |
 
@@ -32,9 +32,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 279 | 9 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 540 | 6 |
 | Angel Nieto Pole 500 (1990)(Opera Sport)[cr Cool-X].adf bytes 1024-4096 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Angel Nieto Pole 500 (1990)(Opera Sport)[cr Cool-X].adf bytes 4608-8704 (code never loaded by a reference run) | 1 | 16 | 0 |
-| Angel Nieto Pole 500 (1990)(Opera Sport)[cr Cool-X].adf bytes 107008-125952 (code never loaded by a reference run) | 1 | 36 | 0 |
-| Angel Nieto Pole 500 (1990)(Opera Sport)[cr Cool-X].adf bytes 369152-388096 (code never loaded by a reference run) | 1 | 36 | 0 |
+| Angel Nieto Pole 500 (1990)(Opera Sport)[cr Cool-X].adf bytes 4608-8704 (code never loaded by a reference run) | 1 | 240 | 16 |
+| Angel Nieto Pole 500 (1990)(Opera Sport)[cr Cool-X].adf bytes 107008-125952 (code never loaded by a reference run) | 1 | 49 | 0 |
+| Angel Nieto Pole 500 (1990)(Opera Sport)[cr Cool-X].adf bytes 369152-388096 (code never loaded by a reference run) | 1 | 49 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 
 ## Cases handled
 
@@ -74,7 +76,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - angel nieto pole 500 (1990)(opera sport)[cr cool-x]/Angel Nieto Pole 500 (1990)(Opera Sport)[cr Cool-X].adf: blocks 1009-1689 (bytes 516608-865280) outside the filesystem hold data, not code (opcode density 0.001, entropy 5.16)
 - angel nieto pole 500 (1990)(opera sport)[cr cool-x]/Angel Nieto Pole 500 (1990)(Opera Sport)[cr Cool-X].adf: blocks 1753-1754 (bytes 897536-898560) outside the filesystem hold data, not code (opcode density 0.018, entropy 3.67)
 - angel nieto pole 500 (1990)(opera sport)[cr cool-x]/Angel Nieto Pole 500 (1990)(Opera Sport)[cr Cool-X].adf: blocks 1756-1759 (bytes 899072-901120) outside the filesystem hold data, not code (opcode density 0.000, entropy 3.97)
-- 4 never-loaded region(s), 45056 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- RAMSCAN: 2 confirmed routine segment(s) from the run-end RAM image, 162 bytes, added as run-time units
+- 3 never-loaded region(s), 40960 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -112,3 +115,30 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_dma_control_structure`: Updates a control structure by reading data from a table using an index and bit-shift, then writes values to various offsets within the structure, including updating the DMA control register via a global variable.
 - `process_command_stream`: Iterates through a command stream, executing operations based on opcode bytes to update DMA control registers, load pointers from a table, modify bitfields, and adjust counters within a structure.
 - `validate_and_set_bit`: Validates a short value against a global variable and triggers an exception if the condition fails, then sets a specific bit in two memory locations using bitwise operations with input values.
+
+### Angel Nieto Pole 500 (1990)(Opera Sport)[cr Cool-X].adf bytes 4608-8704 (code never loaded by a reference run)
+
+- `encode_nibbles_divided_by_scale`: Reads a 16-bit divisor from a global variable into d2, then for each of three successive nibble extractions from d0 (shift left 4 and mask to f000, shift left 8 and mask to f000, shift left 12 and mask to f000) stores the masked value followed by the unsigned division result into the output buffer pointed to by a1, advancing the pointer each time.
+- `frag_tst_bne_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then returns.
+- `frag_subq_bne_movea_jsr_move_rts`: Short code fragment that subtracts 1 from a fixed memory address, then branches if the last result was not zero, then copies a fixed memory address to a0, then calls another routine, then copies 0 to a fixed memory address, then returns.
+- `call_handler_per_row_count`: Loads a source table address, reads a row count from a global variable and a row offset from another global variable, computes a destination address in chip memory at offset 384 plus twice the row offset, calls another routine with these parameters, decrements the row count, and branches back to repeat until the count reaches zero.
+- `frag_tst_bne_rts_2`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then returns.
+- `frag_subq_bne_movea_bsr_move_rts`: Short code fragment that subtracts 1 from a fixed memory address, then branches if the last result was not zero, then copies a fixed memory address to a0, then calls another routine, then copies 0 to a fixed memory address, then returns.
+- `accumulate_and_emit_word_values`: Calls another routine in a loop driven by a global row count and row offset to reach a chip memory destination.
+- `frag_lea_adda_move_clr_subq_bne_rts`: Short code fragment that loads the address of a fixed memory address into a1, then adds 384 to a1, then copies 32 to d0, then clears the memory at a1 (advancing a1), then subtracts 1 from d0, then branches if the last result was not zero, then returns.
+- `call_do_i_o`: Library stub: loads its arguments and the exec library base, calls DoIO and returns its result to the caller.
+- `frag_lea_clr_bsr_move_jsr_or_rts`: Short code fragment that loads the address of a fixed memory address into a3, then clears d2, then calls another routine, then copies d0 to a fixed memory address, then calls another routine, then merges d0 into a fixed memory address, then copies a fixed memory address to d0, then returns.
+- `frag_movem_lea_move_asr_andi_btst_rts`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a1, then copies d0 to d1, then shifts d1 right by 3, then copies an indexed entry from a1 to d2, then masks d0 with 7, then tests bit d0 of d2, then restores saved registers from the stack, then returns.
+- `test_bytes_and_set_bit_flag`: Clears registers d3, d0 and d1, reads two bytes from the buffer in a3, calls another routine with those bytes, and if the call returns nonzero and a global word d2 is nonzero, clears d3 and sets bit number d1 in d3; otherwise branches to exit paths that leave d3 at zero.
+- `frag_bset_bra`: Short code fragment that sets bit d1 of d3, then jumps to another point in the code.
+- `tiny_move_rts`: Small routine of 2 instructions that copies d3 to d0, then returns.
+- `frag_andi_rts`: Short code fragment that masks a fixed memory address with 64, then returns.
+- `open_device_and_decode_joystick`: This region contains multiple sub-routines.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `fill_chip_mem_and_reset`: Fills chip memory from address an address through an address with the byte value in data register d0, then writes three pairs of word values (each pair consisting of a low word and the constant 3) to consecutive global variables starting at offset 4610.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `call_permit`: Wrapper that calls the exec library function Permit and returns its result to the caller.

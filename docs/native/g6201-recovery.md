@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (906224 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 13 raw-word lines |
-| Functions named and described | pass, 101 of 101 named (0 author symbols), 101 of 101 described (33 by rule, 50 by the local model) |
+| Functions named and described | pass, 115 of 115 named (0 author symbols), 115 of 115 described (37 by rule, 56 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 202 of 202 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1681 of 1681 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1881 of 1881 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 175777 |
-| code | 6846 |
-| data | 723594 |
+| asset | 175449 |
+| code | 7626 |
+| data | 723142 |
 | padding | 7 |
 
 ## Code units
@@ -27,9 +27,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | European Superleague (1991)(CDS)(M5).adf:bootblock | 1 | 85 | 4 |
-| logged disk load from European Superleague (1991)(CDS)(M5).adf boot-block load | 1 | 623 | 50 |
+| logged disk load from European Superleague (1991)(CDS)(M5).adf boot-block load | 1 | 818 | 63 |
 | logged disk load from European Superleague (1991)(CDS)(M5).adf boot-block load | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 853 | 45 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 858 | 46 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 120 | 2 |
 
 ## Cases handled
@@ -77,10 +77,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_bra_2`: Short code fragment that copies 3840 to d0, then jumps to another point in the code.
 - `frag_move_clr_bra`: Short code fragment that copies d0 to a fixed memory address, then clears a fixed memory address, then jumps to another point in the code.
 - `sum_table_entry_pairs`: Adds together both longwords of each of 128 pairs in a fixed table and returns the total.
+- `scan_bit_flags_and_call_dispatch`: Stores 4 then 5 into a global variable, scans bits from that value downward testing each against a second global bitfield, and when a set bit is found calls two helper routines.
+- `frag_move_bsr_bra_2`: Short code fragment that copies a fixed memory address to d0, then calls frag_bset_bsr_ori_rts, then jumps to another point in the code.
+- `tiny_adda_clr_rts`: Small routine of 3 instructions that adds 4 to a7, then clears d0, then returns.
 - `calculate_scaled_offset`: Divides the sign-extended value in d0 by 11 to get a quotient and remainder, then compares the quotient against a global word at 4614.
+- `poll_cia_and_set_direction`: Tests bit 3 of a global variable and if set calls a helper routine, then checks bits 2 and 4 of CIAA_PRA. Depending on those tests it either branches to another routine or sets bit 1 of CIAB_PRB twice, then branches forward to continue processing.
+- `clear_cia_bits_and_loop`: Clears bit 1 of a byte at address a fixed address twice, then calls another routine.
+- `update_joystick_state`: Calls two helper routines to modify port bits, then loops 32 times reading bit 5 of CIAA_PRA and accumulating the result into a rotated value in d3.
 - `fall_through_entry`: Entry point part-way through straight-line code: runs two instructions (bclr.b, bclr.b) and then falls through into the code that follows, with no return of its own.
 - `frag_move_ori_addq_bclr_rts`: Short code fragment that copies d1 to the stack, then merges 120 into a fixed memory address, then copies d0 to d1, then adds 3 to d1, then clears bit d1 of a fixed memory address, then copies the top of the stack to d1, then returns.
 - `frag_bset_bsr_ori_rts`: Short code fragment that sets bit 7 of a fixed memory address (2 times in a row), then calls another routine, then merges 120 into a fixed memory address, then returns.
+- `frag_ori_rts`: Short code fragment that merges 120 into a fixed memory address, then returns.
 - `frag_move_clr_bsr_btst_rts`: Short code fragment that copies 4 to a fixed memory address, then copies d0 to the stack, then copies 166 to a fixed memory address, then clears d0, then calls another routine, then copies the top of the stack to d0, then tests bit 4 of a fixed memory address, then returns.
 - `adjust_global_counter`: Sets bit 2 of CIAB peripheral data register and clears bit 0 of a global variable, then conditionally sets or clears bits based on d0; compares d0 to the global value and enters a loop calling another routine while decrementing or incrementing the global by 2 until they match, then writes values to CIA timer and control registers.
 - `reset_cia_registers`: Writes zero to CIAB_CRA, loads 100 into CIAB_TALO and 8 into CIAB_TAHI, clears bit 0 of CIAB_PRB three times then sets it once, writes 25 to CIAB_CRA, and tests bit 2 of a global variable before conditionally branching or returning.
@@ -90,6 +97,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decode_mfm_long_pairs`: Decodes MFM data by combining pairs of longwords, masking alternate bits and shifting one half of each pair left by one, then writes the results to an output buffer.
 - `program_blitter_then_wait`: Calls another routine to get dimensions in d0, clears BLTCON0 and BLTCON1, sets mask registers to all-ones and 5555, computes source A, B, and destination D pointers by adding the width from d0 to a0 and a1 with offsets, writes BLT1DD80002 to BLTCDAT, calculates the blitter size as d0 shifted left 5 plus 1 and writes it to BLTSIZE, then calls another routine that waits for the blitter to finish.
 - `xor_checksum_longwords`: XORs together a run of longwords whose count is the input value divided by four, and returns the result.
+- `initialize_dma_sequence`: Saves registers, copies a1 into a2 as a base pointer, then repeatedly calls a helper routine with different offsets from that base.
+- `frag_movem_move_lsr_bsr_rts`: Short code fragment that saves registers on the stack, then copies d0 to d3, then shifts d0 right by 1, then calls another routine, then copies d3 to d0, then calls another routine (2 times in a row), then restores saved registers from the stack, then returns.
+- `encode_clock_bits_longword`: Merges the data bits of one longword with clock bits computed from its neighbouring bits using an alternating-bit mask, clearing the top bit when a flag in the preceding byte is set.
+- `modify_bit_flags`: Modifies bit flags in a memory location by clearing and setting specific bits based on conditional tests of adjacent memory values.
+- `perform_blitter_transfers`: Configures the Amiga blitter hardware registers with various source, destination, and control parameters derived from pointers in a0 and a1, then performs four sequential blitter operations each preceded by a wait-for-blitter call.
+- `modify_bit_flags_2`: Modifies bit flags in a memory location by clearing and setting specific bits based on conditional tests of adjacent memory values.
 - `tiny_move_rts`: Small routine of 2 instructions that copies d2 to d1, then returns.
 - `frag_move_btst_bne_rte`: Short code fragment that copies d0 to the stack, then copies a fixed memory address to d0, then tests bit 2 of d0, then branches if the last result was not zero, then tests bit 1 of d0, then branches if the last result was not zero, then copies 1 to a fixed memory address, then copies the top of the stack to d0, then returns from the exception.
 - `frag_bset_move_rte`: Short code fragment that sets bit 0 of a fixed memory address, then copies 2 to a fixed memory address, then copies the top of the stack to d0, then returns from the exception.
@@ -142,6 +155,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_bra_5`: Short code fragment that copies an address to d1, then copies an address to d2, then jumps to another point in the code.
 - `initialize_image_heights`: Calls another routine five times via bsr, each time with a distinct destination address in d1 and source address in d2, to initialize a set of image-height data entries.
 - `frag_lea_move_bra`: Short code fragment that loads the address of a fixed memory address into a0, then copies a0 to a fixed memory address, then copies an address to d1, then copies an address to d2, then jumps to another point in the code.
+- `frag_move_lea_lsl_movea`: Short code fragment that copies a fixed memory address to d2, then loads the address of a fixed memory address into a0, then shifts d2 left by 2, then copies an indexed entry from a0 to a0, then copies the memory at a0 to d2.
 - `clear_state_call_handler`: Clears a word at one global address, saves d1 and d2 into two other globals, clears another global word, then calls another routine via jsr.
 - `frag_st_move_subq_bne_jmp`: Short code fragment that sets a fixed memory address to all ones, then copies an address to d0, then copies d0 to a fixed memory address, then subtracts 1 from d0, then branches if the last result was not zero, then jumps to another point in the code.
 - `split_longwords_to_word_pairs`: Reads an index from a global variable, uses it to look up a pointer in a table, then sequentially reads six longwords from that pointer.

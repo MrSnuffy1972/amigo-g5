@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1224173 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 80 raw-word lines |
-| Functions named and described | pass, 432 of 432 named (0 author symbols), 432 of 432 described (172 by rule, 247 by the local model) |
+| Functions named and described | pass, 429 of 429 named (0 author symbols), 429 of 429 described (170 by rule, 246 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 6086 of 6086 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 398294 bytes, 235 functions |
+| Recovered without load address (counted in proof 1, flagged) | 398294 bytes, 232 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 11201 of 11201 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 138364 |
-| code | 39766 |
-| data | 1046023 |
+| code | 39962 |
+| data | 1045827 |
 | padding | 20 |
 
 ## Code units
@@ -32,8 +32,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 202 | 10 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 633 | 21 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 49 | 26 |
-| main (raw code file, load address unknown) | 1 | 3663 | 219 |
-| music (raw code file, load address unknown) | 1 | 357 | 16 |
+| main (raw code file, load address unknown) | 1 | 3684 | 219 |
+| music (raw code file, load address unknown) | 1 | 401 | 13 |
 
 ## Cases handled
 
@@ -503,7 +503,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `frag_bra`: Short code fragment that jumps to another point in the code.
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
-- `initialize_audio_parameters`: Sets up audio channel parameters by writing specific values to hardware registers, initializes volume and period settings for four audio channels, and performs arithmetic operations to calculate and store updated parameter values in a data structure.
 - `initialize_audio_channels`: Sets up audio channel parameters by writing specific values to hardware registers, initializes volume and period settings for four audio channels.
 - `process_audio_channel`: Checks channel state, decrements a counter, processes audio data through a function call, and updates various audio parameters based on comparison results.
 - `update_audio_parameters`: Checks channel state conditions, updates audio period register with a flag bit set, decrements counter, and performs memory operations based on the counter value.
@@ -515,5 +514,3 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_audio_channel`: Sets up audio channel parameters including volume, frequency, and waveform data based on input values and table lookups, then configures interrupt handling and hardware registers for audio playback.
 - `test_sprite_flag_and_set_byte`: Loads a byte from offset sixty-four of the structure in a4, shifts it left by three and masks to eight bits to index into a local table.
 - `clear_sprite_flags_and_advance_pointer_2`: The routine clears a bit in a byte at an offset from a pointer, writes two bytes derived from a byte register and a byte pointed to by a pointer, advances that pointer by one and stores it back, then returns twice the value of a signed byte at another offset from the pointer.
-- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
-- `frag_tst_beq_subq_move_add_rts`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a4, then copies the memory at an offset from a4 to d0, then adds d0 to the memory at an offset from a1, then returns.

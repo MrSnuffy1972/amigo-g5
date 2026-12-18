@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (909932 top-level bytes in 20 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 323 of 323 named (0 author symbols), 323 of 323 described (45 by rule, 59 by the local model) |
+| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 1 raw-word lines |
+| Functions named and described | pass, 325 of 325 named (0 author symbols), 325 of 325 described (45 by rule, 59 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2811 of 2811 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8441 of 8441 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 8456 of 8456 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 419742 |
-| code | 31074 |
-| data | 138050 |
+| code | 31152 |
+| data | 137972 |
 | padding | 4138 |
 | unused | 316928 |
 
@@ -32,9 +32,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | iff.library | 3 | 673 | 49 |
 | diskfont.library | 13 | 830 | 53 |
 | MegaBall (1991)(E. Mackey)(SW)[m ALE].adf:SHOW | 2 | 206 | 7 |
-| MegaBall (1991)(E. Mackey)(SW)[m ALE].adf:MEGABALL | 3 | 3622 | 83 |
+| MegaBall (1991)(E. Mackey)(SW)[m ALE].adf:MEGABALL | 3 | 3630 | 84 |
 | MegaBall (1991)(E. Mackey)(SW)[m ALE].adf:bootblock | 1 | 107 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 673 | 52 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 688 | 53 |
 | unit:u4#packproof-None#unpacked | 2 | 1655 | 36 |
 
 ## Cases handled
@@ -227,6 +227,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_wait_t_o_f`: Wrapper that calls the graphics library function WaitTOF and returns its result to the caller.
 - `wait_for_frames`: Waits for the given number of display frames, calling the graphics library's vertical-blank wait once per frame.
 - `run_main_program_setup`: Main program routine that opens the diskfont, graphics and device resources, sets up the display and an interrupt server, shows a prompt telling the user to press 2 for two or SHIFT-Q to exit, and then runs its main loop.
+- `reply_messages_and_run_shutdown`: Replies to port messages as they arrive and runs the same polling loop, going on to a shutdown sequence of library calls when its countdown reaches minus one.
 - `advance_sprite_history_and_blit`: Clears three counters, shifts a set of stored values one slot back in a history buffer, copies memory, blits the bitmap, moves sprites and clears the raster.
 - `run_speed_adjusted_frame_loop`: Clears a state value, lowers a speed counter by four with a floor of five, then runs the shared frame loop that calls the library for each frame.
 - `advance_timers_and_redraw_frame`: Computes a timer value from a stored count, updates two sequence counters and swaps stored state values when a condition holds, then redraws the frame through library calls.
@@ -320,6 +321,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `setup_task_node_and_loop`: The decompiled body is only an endless loop, but the library calls it makes show that the entry finds the current task, allocates memory and adds a node to a list before looping.
+- `close_and_open_library`: Closes a library and then opens it again using specific library calls, returning the value 5.
 - `initialize_node_structure`: Sets up a node structure with initial values and calls a library function to allocate memory, storing the result at offset 40 of the structure.
 - `free_node_when_countdown_ends_3`: Calls two routines to tear down a node and decrements a countdown field.
 - `release_node_or_mark_pending`: Releases the node through the exec library and returns its stored result when the countdown field is zero.

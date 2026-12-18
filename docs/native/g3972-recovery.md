@@ -8,33 +8,33 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (961452 top-level bytes in 47 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 443 of 443 named (0 author symbols), 443 of 443 described (160 by rule, 259 by the local model) |
+| Functions named and described | pass, 444 of 444 named (0 author symbols), 444 of 444 described (161 by rule, 259 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 6014 of 6014 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 24988 of 24988 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 24998 of 24998 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 773665 |
-| code | 58734 |
-| data | 76806 |
-| padding | 7191 |
+| code | 58928 |
+| data | 76610 |
+| padding | 7193 |
 | unused | 45056 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Type | 2 | 363 | 12 |
+| Type | 2 | 434 | 12 |
 | muchmore | 2 | 267 | 8 |
 | Hungry Harry (1992)(Artware).adf:HungryHarry | 2 | 233 | 8 |
 | Hungry Harry (1992)(Artware).adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 365 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2162 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6649 | 89 |
-| Hungry Harry (1992)(Artware).adf:HungryHarry#unpacked | 2 | 10930 | 114 |
+| Hungry Harry (1992)(Artware).adf:HungryHarry#unpacked | 2 | 10940 | 115 |
 | muchmore#unpacked | 4 | 4001 | 192 |
 
 ## Cases handled
@@ -330,6 +330,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `free_allocated_memory_block`: Reads a pointer from offset 8 of the structure in a0; if nonzero it clears that field and calls exec.FreeMem with the pointer and the size stored at offset 4 of the same structure.
 - `load_file_into_memory_buffer`: Locks the file named by the string pointer at offset 0 of a0, allocates a FileInfoBlock, examines the lock to retrieve the file size, frees the FileInfoBlock, allocates a memory buffer of that size storing it at offset 8, opens the file in mode 1005 decimal, reads the entire file into the buffer, and closes the file; returns zero on success or minus one on failure.
 - `wait_for_raster_line`: Busy-waits by reading the beam position registers (VPOSR/VHPOSR) until the display beam reaches a given raster line, then returns.
+- `frag_move_movea_jsr_jmp_5`: Short code fragment that copies d2 to d6, then copies 1006 to d2, then copies a fixed memory address to a6, then calls another routine, then copies d0 to d7, then copies d6 to d2, then copies d0 to d1, then calls another routine, then copies d7 to d1, then jumps to another point in the code.
 - `increment_palette_with_button_check`: Copies 8 longwords from a0 to a1 then clears the next 8 longwords, loops 16 times loading 32 palette entries via graphics.LoadRGB4 and waiting for vertical blank; after each load it increments differing nibble fields of 32 words starting at offset 32 in both source and destination, but checks bit 7 of CIAA_PRA after each word and returns one immediately if the button is not pressed.
 - `copy_palette_and_fade_animation`: Copies 16 longwords from a source buffer to a destination, loads the RGB palette via LoadRGB4 for 32 entries, waits for vertical blank (with extra waits when a global flag is set), then decrements each of 16 packed 12-bit color values by one per nibble in the destination buffer.
 - `initialize_palette_and_crossfade`: Fills 32 words in the destination buffer with the value 4095, then loads the RGB palette via LoadRGB4 for 32 entries and waits for vertical blank (with extra waits when a global flag is set).

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901184 top-level bytes in 18 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 443 of 443 named (0 author symbols), 443 of 443 described (123 by rule, 258 by the local model) |
+| Functions named and described | pass, 444 of 444 named (0 author symbols), 444 of 444 described (124 by rule, 258 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 6633 of 6633 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 17897 of 17897 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 17906 of 17906 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 688922 |
-| code | 72122 |
-| data | 118462 |
+| code | 72182 |
+| data | 118402 |
 | padding | 4270 |
 | unused | 17408 |
 
@@ -37,7 +37,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | cls | 3 | 19 | 1 |
 | CENTREECHO | 2 | 177 | 11 |
 | FASTEXEC | 1 | 136 | 3 |
-| Pengo (1994)(MartinSoft).adf:MartinSoft_Pengo | 1 | 13526 | 213 |
+| Pengo (1994)(MartinSoft).adf:MartinSoft_Pengo | 1 | 13535 | 214 |
 | Pengo (1994)(MartinSoft).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 2 |
 
@@ -473,6 +473,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `blit_furniture_sprite`: Reads sprite parameters (a type index, x-coordinate, and y-coordinate) from global variables, validates them, computes chip-memory source addresses for a furniture bitmap table and a destination address in a screen buffer, then calls a helper routine before configuring the blitter with specific control registers and pointer values to perform a 16-by-1 pixel copy operation.
 - `update_blitter_display_config`: Increments a global frame counter that wraps at 46, uses it to index a lookup table for selecting a source data pointer, and adjusts two other counters (one wrapping at 3) to select from a set of four destination buffers spaced 3600 bytes apart.
 - `blit_screen_rows_from_tiles`: Reads 36 bytes from the data pointer, converts each byte into a screen-row offset by subtracting 32, dividing by 20, and combining quotient and remainder scaled by 960, then uses the blitter to copy 38 rows of 16 pixels from chip memory to two different destination bitmaps in fast RAM.
+- `frag_move_bsr_rts`: Short code fragment that copies an address to d4, then calls wait_for_blitter, then copies 0 to a fixed memory address, then copies 256 to a fixed memory address, then copies 0 to a fixed memory address, then copies d4 to a fixed memory address, then copies an address to a fixed memory address, then copies 3092 to a fixed memory address, then returns.
 - `blit_16x16_tile_grid`: Reads a type byte from a table pointed to by a0; if zero it returns immediately, otherwise selects one of three source chip-memory addresses based on whether the type is 7 or not.
 - `blit_16x16_tile_grid_2`: Reads a type byte from a table; if zero it returns immediately, otherwise selects one of two source chip-memory addresses based on whether the type equals 7.
 - `blit_screen_tile_copy`: Calls another routine, then configures the blitter with control register 0 set to 2544 (fill mode) and control register 1 cleared, source modulo 0, destination modulo 12, and a source pointer selected from one of two tables based on a global flag.

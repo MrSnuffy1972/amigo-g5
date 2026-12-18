@@ -6,36 +6,37 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (913760 top-level bytes in 17 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (2716000 top-level bytes in 32 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 10 raw-word lines |
 | Functions named and described | pass, 318 of 318 named (0 author symbols), 318 of 318 described (65 by rule, 73 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2173 of 2173 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 16892 bytes, 89 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7512 of 7518 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7503 of 7509 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 34968 |
-| code | 26520 |
-| data | 452862 |
-| padding | 3122 |
-| unused | 396288 |
+| asset | 36930 |
+| code | 26660 |
+| data | 1802111 |
+| padding | 7035 |
+| unused | 843264 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:WALKTRO | 4 | 2483 | 51 |
-| startup | 1 | 901 | 63 |
+| startup | 1 | 882 | 62 |
 | Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1290 | 33 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1330 | 34 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 885 | 81 |
 | code (raw code file, load address unknown) | 1 | 1949 | 89 |
 
 ## Cases handled
 
+- walker (1993)(psygnosis)[cr flt](disk 3 of 3)/Walker (1993)(Psygnosis)[cr FLT](Disk 3 of 3).adf: file game/ends.ppc (header 156222 bytes, blocks hold 20962): its blocks are judged as raw blocks outside the filesystem
 - walker (1993)(psygnosis)(disk 1 of 3)[cr scx]/Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:game/logodd.ppc: high-entropy data file (7.98 bits/byte), classified as packed data
 - walker (1993)(psygnosis)(disk 1 of 3)[cr scx]/Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:game/nwalkedd.ppc: high-entropy data file (7.99 bits/byte), classified as packed data
 - walker (1993)(psygnosis)(disk 1 of 3)[cr scx]/Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:game/nwalkedd.ppd: high-entropy data file (7.99 bits/byte), classified as packed data
@@ -43,11 +44,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - walker (1993)(psygnosis)(disk 1 of 3)[cr scx]/Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:game/nwalkedd.ppp: high-entropy data file (7.96 bits/byte), classified as packed data
 - walker (1993)(psygnosis)(disk 1 of 3)[cr scx]/Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:game/nwlevdd.ppc: high-entropy data file (7.98 bits/byte), classified as packed data
 - walker (1993)(psygnosis)(disk 1 of 3)[cr scx]/Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:game/nwlevdd.ppp: high-entropy data file (7.96 bits/byte), classified as packed data
+- walker (1993)(psygnosis)[cr flt](disk 2 of 3)/Walker (1993)(Psygnosis)[cr FLT](Disk 2 of 3).adf:nwlev2/nwlev2.ppc: high-entropy data file (7.96 bits/byte), classified as packed data
+- walker (1993)(psygnosis)[cr flt](disk 2 of 3)/Walker (1993)(Psygnosis)[cr FLT](Disk 2 of 3).adf:nwlev2/nwlev2.ppp: high-entropy data file (7.97 bits/byte), classified as packed data
+- walker (1993)(psygnosis)[cr flt](disk 2 of 3)/Walker (1993)(Psygnosis)[cr FLT](Disk 2 of 3).adf:nwlev3/nwlev3.ppc: high-entropy data file (7.99 bits/byte), classified as packed data
+- walker (1993)(psygnosis)[cr flt](disk 2 of 3)/Walker (1993)(Psygnosis)[cr FLT](Disk 2 of 3).adf:nwlev3/nwlev3.ppp: high-entropy data file (7.99 bits/byte), classified as packed data
+- walker (1993)(psygnosis)[cr flt](disk 2 of 3)/Walker (1993)(Psygnosis)[cr FLT](Disk 2 of 3).adf:nwlev4/nwlev4.ppp: high-entropy data file (7.98 bits/byte), classified as packed data
+- walker (1993)(psygnosis)[cr flt](disk 2 of 3)/Walker (1993)(Psygnosis)[cr FLT](Disk 2 of 3).adf:nwlev4/nwlev4.ppc: high-entropy data file (7.97 bits/byte), classified as packed data
+- walker (1993)(psygnosis)[cr flt](disk 3 of 3)/Walker (1993)(Psygnosis)[cr FLT](Disk 3 of 3).adf:nwlev1/nwlev1.ppc: high-entropy data file (7.95 bits/byte), classified as packed data
+- walker (1993)(psygnosis)[cr flt](disk 3 of 3)/Walker (1993)(Psygnosis)[cr FLT](Disk 3 of 3).adf:nwlev1/nwlev1.ppp: high-entropy data file (7.97 bits/byte), classified as packed data
+- walker (1993)(psygnosis)[cr flt](disk 3 of 3)/Walker (1993)(Psygnosis)[cr FLT](Disk 3 of 3).adf:game/ends.ppd: high-entropy data file (7.98 bits/byte), classified as packed data
+- walker (1993)(psygnosis)[cr flt](disk 3 of 3)/Walker (1993)(Psygnosis)[cr FLT](Disk 3 of 3).adf:game/speech.ppp: high-entropy data file (7.96 bits/byte), classified as packed data
 - 7 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpc02): 10 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - walker (1993)(psygnosis)(disk 1 of 3)[cr scx]/Walker (1993)(Psygnosis)(Disk 1 of 3)[cr SCX].adf:s/code: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 11 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 10 immediate, 1 displacement
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 12 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 11 immediate, 1 displacement
+- walker (1993)(psygnosis)[cr flt](disk 2 of 3)/Walker (1993)(Psygnosis)[cr FLT](Disk 2 of 3).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- walker (1993)(psygnosis)[cr flt](disk 3 of 3)/Walker (1993)(Psygnosis)[cr FLT](Disk 3 of 3).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- 5 packed track region(s), 164352 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
 
@@ -151,7 +165,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_intuition_auto_request`: Saves the registers, copies the two incoming arguments into d2 and d3, zeroes d0 and d1, loads the intuition library base from a5, calls the AutoRequest routine at offset -348, copies the result into d1, restores the registers, and returns that result.
 - `conditionally_call_via_structure`: Checks a register value and, when nonzero, calls a routine looked up through a structure held in a register.
 - `validate_size_arguments`: Returns error code 21 when the second argument is zero or negative, zero when the first argument is below 42, and error code 22 otherwise.
-- `close_screen_resources`: Closes two screen resources by calling intuition library functions at specific offsets, clears their pointers in a structure, and returns.
 - `check_result_and_store`: Calls a routine through a global structure and inspects a field of its result.
 - `invoke_table_routine_conditionally`: Reads a pointer from a global table and calls the routine it references.
 - `poll_task_message_slot`: Calls exec's FindTask, and if a field of the returned task is zero it calls FindTask again and then GetMsg.
@@ -219,6 +232,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_rts`: Short code fragment that copies 27580 to a fixed memory address, then copies 1 to a fixed memory address, then returns.
 - `frag_move_not_add_lea_movea_jsr_bra`: Short code fragment that copies a0 to a fixed memory address, then inverts d0, then adds d0 to d0 (2 times in a row), then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to a0, then calls the routine whose address is in a0, then jumps to another point in the code.
 - `frag_move_rts_2`: Short code fragment that copies 0 to a fixed memory address, then returns.
+- `find_max_byte_in_table`: Scans 128 bytes starting at offset 952 of a global structure pointed to by an absolute address, finding the maximum byte value.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

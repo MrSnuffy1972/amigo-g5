@@ -6,12 +6,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (912464 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (1813584 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 4 raw-word lines |
 | Functions named and described | pass, 34 of 34 named (0 author symbols), 34 of 34 described (14 by rule, 20 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2 of 2 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 286 of 286 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 703 of 703 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -19,7 +19,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | asset | 5879 |
 | code | 2262 |
-| data | 900739 |
+| data | 1801859 |
 | unused | 3584 |
 
 ## Code units
@@ -34,11 +34,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - ruff 'n' tumble (1994)(renegade)(disk 1 of 2)[cr psg][o]/Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf: custom-format (non-DOS) disk, 1773 non-empty blocks: matched against track-loaded segments
+- ruff 'n' tumble (1994)(renegade)[cr pdx](disk 2 of 2)/Ruff 'N' Tumble (1994)(Renegade)[cr PDX](Disk 2 of 2).adf: custom-format (non-DOS) disk, 1758 non-empty blocks: matched against track-loaded segments
 - ruff 'n' tumble (1994)(renegade)(disk 1 of 2)[cr psg][o]/Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf: the boot block reads 2560 bytes from disk offset 5632 to an address (found statically); recovered as a unit
 - ruff 'n' tumble (1994)(renegade)(disk 1 of 2)[cr psg][o]/Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf: the boot block reads 5632 bytes from disk offset 12288 to an address (found statically); recovered as a unit
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - ruff 'n' tumble (1994)(renegade)(disk 1 of 2)[cr psg][o]/Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf: 2 logged loads cover 8192 bytes of the image
 - ruff 'n' tumble (1994)(renegade)(disk 1 of 2)[cr psg][o]/Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf: blocks 22-23 (bytes 11264-12288) outside the filesystem hold data, not code (opcode density 0.039, entropy 5.91)
+- ruff 'n' tumble (1994)(renegade)[cr pdx](disk 2 of 2)/Ruff 'N' Tumble (1994)(Renegade)[cr PDX](Disk 2 of 2).adf: blocks 2-1759 (bytes 1024-901120) outside the filesystem hold data, not code (opcode density 0.007, entropy 7.19)
 - 3 packed track region(s), 898560 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)

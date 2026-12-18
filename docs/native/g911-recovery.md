@@ -8,17 +8,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901280 top-level bytes in 18 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 143 of 143 named (0 author symbols), 143 of 143 described (4 by rule, 131 by the local model) |
+| Functions named and described | pass, 145 of 145 named (0 author symbols), 145 of 145 described (5 by rule, 132 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2673 of 2673 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4214 of 4214 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4225 of 4225 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 785720 |
-| code | 18968 |
+| asset | 785696 |
+| code | 18992 |
 | data | 92515 |
 | padding | 3565 |
 | unused | 512 |
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Tornado Ground Attack (1991)(Energize)[cr FLT].adf:game.prg | 4 | 3918 | 135 |
+| Tornado Ground Attack (1991)(Energize)[cr FLT].adf:game.prg | 4 | 3929 | 137 |
 | Tornado Ground Attack (1991)(Energize)[cr FLT].adf:echo | 2 | 117 | 2 |
 | Tornado Ground Attack (1991)(Energize)[cr FLT].adf:FLT | 1 | 155 | 3 |
 | Tornado Ground Attack (1991)(Energize)[cr FLT].adf:bootblock | 1 | 10 | 1 |
@@ -190,6 +190,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_recursive_audio_updates`: Compares a global word to zero and, if non-zero, calls itself twice and then calls routines to update audio channel parameters and hardware configuration.
 - `update_audio_channel_parameters`: Selects an audio channel based on a table index and, if not already active, updates the hardware audio registers with a new frequency, period, and volume derived from a data structure.
 - `update_hardware_configuration`: Checks four word-sized values in a table; if any equal one, it writes specific values to the interrupt enable and DMA control registers, then clears all four values in the table before returning.
+- `frag_move_or_mulu_btst_rtr`: Short code fragment that copies the memory just below a6 (moving a6 down) to the memory at a2 (advancing a2), then merges the memory at a0 (advancing a0) into d0, then multiplies d7 by the memory at a3 (unsigned), then tests bit d0 of the memory just below a3 (moving a3 down), then restores the condition codes and returns.
+- `restore_regs_from_stack`: Restores register d5 from a hardware register via a pointer in a4, reads a byte from the table pointed to by a4 (post-incrementing it), then pops two 32-bit values from the stacks at a0 and a5 into d0 and d1 before returning through a subroutine return (rtr).
 
 ### Tornado Ground Attack (1991)(Energize)[cr FLT].adf:echo
 

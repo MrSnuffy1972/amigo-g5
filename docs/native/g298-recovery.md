@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (973356 top-level bytes in 28 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 319 of 319 named (0 author symbols), 319 of 319 described (99 by rule, 67 by the local model) |
+| Functions named and described | pass, 321 of 321 named (0 author symbols), 321 of 321 described (99 by rule, 69 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3698 of 3698 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 32000 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 11384 of 11384 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 11451 of 11451 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 432080 |
-| code | 42272 |
-| data | 99861 |
+| code | 42598 |
+| data | 99535 |
 | padding | 6439 |
 | unused | 392704 |
 
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bubble Ghost (1988)(Accolade).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3275 | 48 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2275 | 102 |
-| unit:u0#packproof-None#unpacked | 15 | 5594 | 163 |
+| unit:u0#packproof-None#unpacked | 15 | 5661 | 165 |
 | Bubble Ghost (1988)(Accolade).adf:ghost.pre (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
@@ -324,6 +324,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_score_file`: Opens a score file, reads data into memory, and closes the file handle.
 - `update_ghost_behavior`: Updates ghost position coordinates based on movement calculations, clamps values within specific ranges, and manages ghost state transitions including behavior flags and timing counters.
 - `update_ghost_position_3`: Updates ghost position coordinates based on movement calculations and stores resulting values in global variables.
+- `check_ghost_screen_bounds`: Checks whether two global tile coordinates are both greater than 5, then computes a pixel offset by doubling the first coordinate and subtracting the product of the second coordinate and 3.
+- `update_ghost_position_and_state`: Checks whether a ghost's computed tile position (derived by multiplying global indices and shifting left by 5, then subtracting camera offsets) falls within screen bounds, resetting several state variables including direction flags and timers if it is near the edge.
 - `update_ghost_animation_2`: Updates ghost animation state by incrementing a frame counter and resetting it when reaching a specific value, then processes object data and performs coordinate calculations based on global variables.
 - `initialize_ghost_behavior`: Sets up ghost data structures and initializes behavior flags based on status conditions, then performs conditional operations depending on frame counters and collision states before returning.
 - `initialize_ghost_data_3`: Initializes ghost-related data by setting up pointers and counters, then performs conditional operations based on status flags before returning.

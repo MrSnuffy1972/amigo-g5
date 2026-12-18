@@ -6,22 +6,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (948524 top-level bytes in 25 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 6 raw-word lines |
-| Functions named and described | pass, 339 of 339 named (0 author symbols), 339 of 339 described (102 by rule, 204 by the local model) |
+| Bytes classified (2750764 top-level bytes in 74 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 6 raw-word lines |
+| Functions named and described | pass, 373 of 373 named (0 author symbols), 373 of 373 described (111 by rule, 220 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1933 of 1933 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 19583 of 19583 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 20301 of 20301 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 409561 |
-| code | 102316 |
-| data | 388174 |
-| padding | 4441 |
-| unused | 44032 |
+| asset | 995499 |
+| code | 105154 |
+| data | 1193156 |
+| padding | 12027 |
+| unused | 444928 |
 
 ## Code units
 
@@ -31,16 +31,38 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Mr. Tomato (1995)(LK Avalon)(Pl)(Disk 1 of 3)[cr RYL].adf:rOYAL | 4 | 235 | 8 |
 | Mr. Tomato (1995)(LK Avalon)(Pl)(Disk 1 of 3)[cr RYL].adf:Mr.Tomato.exe | 4 | 16452 | 212 |
 | Mr. Tomato (1995)(LK Avalon)(Pl)(Disk 1 of 3)[cr RYL].adf:IconX | 12 | 806 | 37 |
+| Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 3 of 3).adf:Installer | 2 | 698 | 32 |
 | Mr. Tomato (1995)(LK Avalon)(Pl)(Disk 1 of 3)[cr RYL].adf:bootblock | 1 | 10 | 1 |
+| Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 2 of 3).adf:bootblock | 1 | 10 | 1 |
+| Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 3 of 3).adf:bootblock | 1 | 10 | 1 |
 | unit:u1#packproof-None#unpacked | 3 | 1924 | 78 |
 
 ## Cases handled
 
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 2 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 2 of 3).adf: file pd (header 90000 bytes, blocks hold 30904): its blocks are judged as raw blocks outside the filesystem
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 3 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 3 of 3).adf: file po (header 60316 bytes, blocks hold 43104): its blocks are judged as raw blocks outside the filesystem
 - mr. tomato (1995)(lk avalon)(pl)(disk 1 of 3)[cr ryl]/Mr. Tomato (1995)(LK Avalon)(Pl)(Disk 1 of 3)[cr RYL].adf:p0: PowerPacker Data (xfd)-packed, unpacked with ancient (38364 -> 70800 bytes)
 - mr. tomato (1995)(lk avalon)(pl)(disk 1 of 3)[cr ryl]/Mr. Tomato (1995)(LK Avalon)(Pl)(Disk 1 of 3)[cr RYL].adf:p1: PowerPacker Data (xfd)-packed, unpacked with ancient (34320 -> 92160 bytes)
 - mr. tomato (1995)(lk avalon)(pl)(disk 1 of 3)[cr ryl]/Mr. Tomato (1995)(LK Avalon)(Pl)(Disk 1 of 3)[cr RYL].adf:p3: PowerPacker Data (xfd)-packed, unpacked with ancient (35680 -> 205056 bytes)
 - mr. tomato (1995)(lk avalon)(pl)(disk 1 of 3)[cr ryl]/Mr. Tomato (1995)(LK Avalon)(Pl)(Disk 1 of 3)[cr RYL].adf:p4: PowerPacker Data (xfd)-packed, unpacked with ancient (29208 -> 74480 bytes)
 - mr. tomato (1995)(lk avalon)(pl)(disk 1 of 3)[cr ryl]/Mr. Tomato (1995)(LK Avalon)(Pl)(Disk 1 of 3)[cr RYL].adf:p6: PowerPacker Data (xfd)-packed, unpacked with ancient (7172 -> 61568 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 2 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 2 of 3).adf:pb: PowerPacker Data (xfd)-packed, unpacked with ancient (68944 -> 211656 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 2 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 2 of 3).adf:pc: PowerPacker Data (xfd)-packed, unpacked with ancient (77896 -> 177300 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 2 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 2 of 3).adf:pe: PowerPacker Data (xfd)-packed, unpacked with ancient (10156 -> 51264 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 2 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 2 of 3).adf:pf: PowerPacker Data (xfd)-packed, unpacked with ancient (71184 -> 211656 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 2 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 2 of 3).adf:pg: PowerPacker Data (xfd)-packed, unpacked with ancient (53756 -> 143192 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 2 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 2 of 3).adf:pi: PowerPacker Data (xfd)-packed, unpacked with ancient (10952 -> 51264 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 2 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 2 of 3).adf:p7: PowerPacker Data (xfd)-packed, unpacked with ancient (19324 -> 51264 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 2 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 2 of 3).adf:p8: PowerPacker Data (xfd)-packed, unpacked with ancient (11592 -> 58064 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 2 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 2 of 3).adf:p9: PowerPacker Data (xfd)-packed, unpacked with ancient (18076 -> 51264 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 3 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 3 of 3).adf:pj: PowerPacker Data (xfd)-packed, unpacked with ancient (62584 -> 211656 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 3 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 3 of 3).adf:pk: PowerPacker Data (xfd)-packed, unpacked with ancient (30248 -> 78640 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 3 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 3 of 3).adf:pm: PowerPacker Data (xfd)-packed, unpacked with ancient (11244 -> 51264 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 3 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 3 of 3).adf:pn: PowerPacker Data (xfd)-packed, unpacked with ancient (39696 -> 211656 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 3 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 3 of 3).adf:pq: PowerPacker Data (xfd)-packed, unpacked with ancient (9520 -> 61568 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 3 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 3 of 3).adf:pr: PowerPacker Data (xfd)-packed, unpacked with ancient (45984 -> 121080 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 3 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 3 of 3).adf:ps: PowerPacker Data (xfd)-packed, unpacked with ancient (16584 -> 61440 bytes)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 3 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 3 of 3).adf:pt: PowerPacker Data (xfd)-packed, unpacked with ancient (7172 -> 61568 bytes)
 - extended reference run ignored: it does not re-execute 464 of the 738 PCs the canonical run logged (122568 PCs logged; the harness no longer reproduces the game), so its PCs and RAM are not used
 - reference run failed (Karl 4 Nov 2026): run ext slid through memory (an address: 8 64 KB pages each with >= 29491 distinct PCs executed, 122568 of its 122568 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
@@ -48,7 +70,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - prefix run f75 ignored: it logged 122294 PCs the canonical run never executed (not a prefix of it)
 - mr. tomato (1995)(lk avalon)(pl)(disk 1 of 3)[cr ryl]/Mr. Tomato (1995)(LK Avalon)(Pl)(Disk 1 of 3)[cr RYL].adf:rOYAL: ProPack (RNC) (xfd) stream found by ancient scan (23720 -> 47404 bytes) but only 0 of 21 sampled windows are in reference RAM: not used
 - u1#packproof-None: code lead from fmtread (47404 bytes, hunk exe), 0 of 21 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 2 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 2 of 3).adf: blocks 2-10 (bytes 1024-5632) outside the filesystem hold data, not code (opcode density 0.000, entropy 4.13)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 2 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 2 of 3).adf: blocks 22-126 (bytes 11264-65024) outside the filesystem hold data, not code (opcode density 0.002, entropy 5.61)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 2 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 2 of 3).adf: blocks 1698-1759 (bytes 869376-901120) outside the filesystem hold data, not code (opcode density 0.001, entropy 3.92)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 3 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 3 of 3).adf: blocks 2-10 (bytes 1024-5632) outside the filesystem hold data, not code (opcode density 0.000, entropy 4.13)
+- mr. tomato (1995)(lk avalon)(pl)[cr ryl][t +5 pdy](disk 3 of 3)/Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 3 of 3).adf: blocks 22-38 (bytes 11264-19968) outside the filesystem hold data, not code (opcode density 0.005, entropy 7.06)
 - mr. tomato (1995)(lk avalon)(pl)(disk 1 of 3)[cr ryl]/Mr. Tomato (1995)(LK Avalon)(Pl)(Disk 1 of 3)[cr RYL].adf:rOYAL: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
+- 2 packed track region(s), 44544 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
 
@@ -333,9 +361,52 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_movem_movea_lea_jsr_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a7 to a3, then copies the memory at an offset from a7 to a0, then loads the address of the memory at an offset from a7 into a1, then loads the address of a location in the code into a2, then copies a fixed memory address to a6, then calls another routine, then restores saved registers from the stack, then returns.
 - `tiny_move_rts_2`: Small routine of 2 instructions that copies d0 to (a3)+, then returns.
 
+### Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 3 of 3).adf:Installer
+
+- `open_libraries_run_installer`: Opens four libraries, sets the current task to maximum startup priority, calls a subroutine to read an input string, then opens an intuition window and draws two text labels using a font.
+- `retrieve_messages_from_port`: Loops calling GetMsg on a message port stored at offset 86 of a global structure; when no message is available it calls Wait with a signal mask derived from bit 15 of the window object.
+- `copy_strings_and_read_file`: Copies characters from the buffer in a0 into a global buffer at a PC-relative address until a space is found, then copies a second string terminated by newline into another global buffer.
+- `frag_movem_movea_jsr_rts`: Short code fragment that saves registers on the stack, then copies a location in the code to a6, then copies a4 to a1, then calls another routine, then restores saved registers from the stack, then copies a4 to a1, then calls another routine, then returns.
+- `delete_file_from_path_buffer`: Copies a directory path string from one global buffer into another at offset 190 in the data section, inserting a forward-slash separator between the two parts, then appends a filename from a stack pointer up to a newline character and null-terminates the result.
+- `validate_install_path_entry`: Parses the next line from a newline-delimited source string, stores the resulting path pointer into a global variable (clearing it if the line was empty), then locks and examines the referenced volume to check whether it is accessible.
+- `parse_install_path_lines`: Parses newline-delimited lines from a source string in a0, copying each line into separate destination buffers and storing their pointers in global variables at offsets 1570 and 1574 of the data section.
+- `validate_path_and_lock`: Advances past a newline character in the source string, copies characters into a destination buffer terminated by null, stores the destination pointer into a global variable, then attempts to lock the resulting path with shared access; if the lock fails it branches to an error handler, otherwise it restores the saved register and continues.
+- `examine_lock_and_validate_path`: Examines a file given by a global pointer using dos.Examine, checks whether the path already contains a colon or inserts forward slashes into two global path buffers, then iterates directory entries with dos.ExNext comparing each entry name against a target string and locking matching files.
+- `copy_strings_and_lock_file`: Copies two null-terminated strings bytewise into separate global buffers, then locks a file specified by a global path using shared access mode (-2) via dos.Lock; if locking fails it unlocks the previously locked file and checks a flag byte to decide whether to call another subroutine before retrying.
+- `frag_move_movea_jsr_bra`: Short code fragment that copies a fixed memory address to d1, then copies a fixed memory address to a6, then calls another routine, then jumps to another point in the code.
+- `frag_move_movea_jsr_bsr_movem_cmpi_beq`: Short code fragment that copies a fixed memory address to d1, then copies a fixed memory address to a6, then calls another routine (2 times in a row), then restores saved registers from the stack, then compares the memory just below a0 (moving a0 down) with 10, then branches if the last result was zero, then adds 1 to a0, then calls another routine, then jumps to another point in the code.
+- `frag_clr_move_movea_jsr_tst_bne_adda_mo`: Short code fragment that clears a fixed memory address, then copies 400 to d1, then copies 1005 to d2, then copies a fixed memory address to a6, then calls another routine, then tests d0, then branches if the last result was not zero, then adds 4 to a7, then restores saved registers from the stack, then jumps to another point in the code.
+- `open_file_and_read_contents`: Stores a file handle passed in d0, opens a file using dos.Open with mode flags 1006 (read/write), and if successful reads up to 32768 bytes at a time into a buffer via a loop calling another routine.
+- `read_file_block_loop`: Reads up to 32768 bytes at a time from a file handle stored in a global variable into a buffer, looping until a full block or zero bytes are read.
+- `frag_move_jsr_cmpi_bne_bsr_adda_movem_b`: Short code fragment that copies 32768 to d3, then calls another routine, then compares d0 with an address, then branches if the last result was not zero, then calls another routine, then adds 4 to a7, then restores saved registers from the stack, then jumps to another point in the code.
+- `frag_tst_beq`: Short code fragment that tests a fixed memory address, then branches if the last result was zero.
+- `frag_move_movea_jsr_rts`: Short code fragment that copies a fixed memory address to d1, then copies a fixed memory address to a6, then calls another routine, then copies a fixed memory address to d1, then copies a fixed memory address to a6, then calls another routine, then returns.
+- `rename_file_from_config_line`: Copies a directory prefix string from a global table into two destination buffers, appends a slash character to each, then copies characters from a source string in a0 up to a space delimiter into the first buffer and up to a newline delimiter into the second.
+- `frag_movem_bsr_bra`: Short code fragment that restores saved registers from the stack, then calls another routine, then jumps to another point in the code.
+- `close_window_and_cleanup`: Calls a subroutine, loads a string pointer into a0 and opens an intuition window via a library base in a global variable; if the window handle is nonzero it sets pen 1 on the window's graphics structure, draws text at position (16, 26) with length 23 from a local string, then calls a routine to display a beep.
+- `open_disk_request_window`: Calls a subroutine to open libraries and set task priority, then opens an intuition window if successful.
+- `create_directory_path_recursively`: Copies a path string from a global source into a local buffer, splitting on slash characters and calling dos.CreateDir for each path segment in a loop.
+- `skip_newlines_and_dispatch`: Calls another routine, then scans forward past any bytes equal to 10 (newline) in a global buffer at offset 600.
+- `open_window_and_draw_error`: Calls another subroutine, then opens a window using a template loaded from a global address, storing the result in a global variable.
+- `match_prefix_and_open_window`: First searches a table of null-terminated strings for a match against the input string in a0, returning zero on match or negative one if no entry matches.
+- `frag_cmpi_bne_rts`: Short code fragment that compares the memory at a0 (advancing a0) with 10, then branches if the last result was not zero, then returns.
+- `frag_lea_tst_bne_rts`: Short code fragment that loads the address of a fixed memory address into a0, then tests the memory at a0 (advancing a0), then branches if the last result was not zero, then returns.
+- `find_terminator_in_string`: Copies characters one by one from the source buffer in a0 to the destination buffer in a1, checking each character against two terminator values held in d0 and d1.
+- `load_icon_and_draw`: Saves d0, loads an icon using an icon library function with a filename string as argument, stores the returned handle in a global variable if nonzero, then calls two additional icon library functions to process and draw the loaded icon before restoring d0 and returning.
+- `draw_text_with_pen`: Sets up graphics context for drawing text, calls a routine to draw a string with specific parameters, then returns after completing the drawing operation.
+- `draw_text_with_pen_2`: Sets up graphics context for drawing text, calls a routine to draw a string with specific parameters, then returns after completing the drawing operation.
+
 ### Mr. Tomato (1995)(LK Avalon)(Pl)(Disk 1 of 3)[cr RYL].adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 2 of 3).adf:bootblock
+
+- `boot_entry_2`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### Mr. Tomato (1995)(LK Avalon)(Pl)[cr RYL][t +5 PDY](Disk 3 of 3).adf:bootblock
+
+- `boot_entry_3`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
 
 ### unit:u1#packproof-None#unpacked
 

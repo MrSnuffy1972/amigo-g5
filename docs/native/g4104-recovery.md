@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (902816 top-level bytes in 81 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 16 of 16 units identical (bytes and relocations), 20 raw-word lines |
-| Functions named and described | pass, 307 of 307 named (0 author symbols), 307 of 307 described (61 by rule, 24 by the local model) |
+| Functions named and described | pass, 336 of 336 named (0 author symbols), 336 of 336 described (74 by rule, 40 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 336 of 336 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 15322 bytes, 79 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 7831 of 7886 instructions identical in start and length, 0 mismatches |
@@ -32,12 +32,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | dir | 2 | 413 | 24 |
 | seka | 3 | 417 | 9 |
 | del | 2 | 413 | 24 |
-| copy | 2 | 622 | 18 |
+| copy | 2 | 622 | 35 |
 | list | 2 | 337 | 24 |
 | wait | 2 | 117 | 2 |
 | Port-Handler | 1 | 308 | 1 |
 | Disk-Validator | 1 | 332 | 1 |
-| Ram-Handler | 1 | 1020 | 43 |
+| Ram-Handler | 1 | 1020 | 55 |
 | Jump Machine (1987)(Kingsoft).adf:intro | 2 | 89 | 4 |
 | diskfont.library | 13 | 830 | 67 |
 | Jump Machine (1987)(Kingsoft).adf:bootblock | 1 | 10 | 1 |
@@ -164,6 +164,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_saved_copy_values`: Loads d2 from a4 offset minus 340 and d1 from a1 offset 8, calls through a5 with d0 equal to 24 after advancing a4 by 136, then branches backward.
 - `undecodable_bytes_6`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `follow_copy_byte_chain`: Repeatedly reads an unsigned byte through a0 using a scaled value from a4 offset minus 484 and the current a1 index, replaces that byte from a1 offset 7, and follows the saved byte until zero.
+- `copy_bytes_between_grid_regions`: Reads two byte values from the table at a0 indexed by d1 and d2 (each shifted left by 2), stores them into offsets 8, 12, and 16 of the structure in a1.
+- `frag_move_add_lsl_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then adds the memory at an offset from a1 to d1, then copies the memory at a1 to d2, then shifts d2 left by 2, then copies d1 to an indexed entry from a0, then jumps to the address in a6.
+- `copy_and_transform_grid_cells`: Copies a byte from the table at a0 indexed by d2 to the position indexed by d1 (both shifted left by 2).
+- `indirect_jump_stub_8`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
+- `allocate_memory_and_check_result`: Calls through a5 with function code 16 using the base at offset 116 of a2, storing the result into offset 4 of a1.
+- `frag_move_lsl_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at an offset from a2 to an indexed entry from a0, then copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at a1 to an indexed entry from a0, then copies the memory at an offset from a1 to the memory at an offset from a2, then jumps to the address in a6.
+- `store_value_and_check_occupancy`: Calls through a5 with function code 20 using the base at offset 236 of a2, then stores the returned long into the table at a0 at the position indexed by offset 4 of a1 (shifted left by 2).
+- `allocate_grid_region_pointers`: Allocates three grid regions by calling through a5 with function codes 24, 28, and 32, storing the resulting pointers at offsets 12, 16, and 20 of the structure in a1.
+- `free_grid_regions_compute_flags`: Frees up to four grid regions by calling through a5 with function code 72, passing pointers from offsets 8 and 4 of the structure in a1 along with computed sizes derived from global values at offsets 624 and 244 of a2.
+- `free_grid_regions_and_compute_flags_3`: Frees up to six grid regions by calling through a5 with function code 72 for nonzero pointers at offsets 8, 16, 20, 24, 28 and 44 of the structure in a1, then computes a combined flag from the values at offsets 28 and 32 of the structure and stores the result at offset 56.
+- `free_grid_regions_and_compute_flags_2`: Frees up to six grid regions by calling through a5 with function code 72 for nonzero pointers at offsets 8, 16, 20, 24, 28 and 44 of the structure in a1, then computes a combined flag value from the results stored at offsets 28 and 36 of that structure.
+- `frag_moveq_movea_jsr_tst_beq_move_bra`: Short code fragment that loads 1 into d1, then loads 72 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then tests d1, then branches if the last result was zero, then loads 255 into d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `allocate_grid_region_and_set_error`: Calls through a5 with function code 72 to allocate a grid region using the pointer at offset 52 of the structure in a1, saving the result at offset 28; if the result is not positive, sets offset 48 to -1 and calls again with argument 0 to allocate another region stored at offset 36, then branches out.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `free_grid_regions_and_compute_flags`: Frees up to six grid regions by calling through a5 with function code 72 for nonzero pointers at offsets 8, 16, 20, 24, 28 and 44 of the structure in a1, using base addresses from offsets 244, 248, 252 and 256 of a2.
+- `frag_lea_move_lsr_moveq_movea_jsr_bra`: Short code fragment that loads the address of the memory at an offset from a4 into a3, then copies a3 to d1, then shifts d1 right by 2, then copies d1 to d2, then copies the memory at an offset from a1 to d1, then loads 72 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to another point in the code.
+- `validate_and_allocate_grid_region`: Checks that offset 32 of a1 is nonzero; if so, calls through a5 with function code 72 using the base at offset 292 of a2.
 
 ### list
 
@@ -248,6 +265,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_moveq_lea_jsr_jmp`: Short code fragment that copies the memory at an offset from a2 to the memory at an offset from a1, then loads 254 into d2, then copies the memory at an offset from a1 to d1, then loads 68 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then jumps to the address in a6.
 - `frag_move_moveq_lea_jsr_tst_bne_bra_3`: Short code fragment that copies d3 to d2, then copies the memory at an offset from a1 to d1, then loads 24 into d0, then loads the address of the memory at an offset from a4 into a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
 - `update_memory_structure`: Processes multiple memory locations using shift operations and stores values at calculated offsets.
+- `frag_tst_bne_move_bra`: Short code fragment that tests d1, then branches if the last result was not zero, then copies the memory at an offset from a2 to d1, then jumps to another point in the code.
+- `frag_move_bra_2`: Short code fragment that copies the memory at an offset from a2 to the memory at an offset from a1, then jumps to another point in the code.
+- `follow_pointer_chain_in_table`: Loops by reading a long from the table at a0 indexed by the value at offset 4 of the structure in a1 (shifted left by 2), storing it back, and repeating while the new value differs from the original key at offset 0.
+- `frag_move_lsl_jmp_2`: Short code fragment that copies the memory at a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then jumps to the address in a6.
+- `frag_move_bra_3`: Short code fragment that copies the memory at an offset from a2 to the memory at an offset from a1, then jumps to another point in the code.
+- `follow_chain_and_validate_links`: Loops by reading a long from the table at a0 indexed by the value at offset 8 of a1 (shifted left by 2), storing it back, and repeating while the new value's field at offset 4 differs from the original key at offset 0.
+- `frag_moveq_movea_jsr_move_tst_bne_bra_2`: Short code fragment that loads 6 into d1, then loads 24 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then copies d1 to the memory at an offset from a1, then tests d1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `allocate_three_resources_via_system`: Calls through a5 with function code 60 using the base at offset 56 of a2, stores the result into offset 48 of a1.
+- `frag_tst_bne_moveq_bra`: Short code fragment that tests d1, then branches if the last result was not zero, then loads 255 into d1, then jumps to another point in the code.
+- `frag_move_add_lsr_bra`: Short code fragment that copies 600 to d1, then adds a2 to d1, then shifts d1 right by 2, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `follow_chain_and_copy_entry`: Loops by reading a long from the table at a0 indexed by the value at offset 4 of a1 (shifted left by 2), storing it back, and repeating while the new value is nonzero and differs from the original key at offset 0.
+- `copy_table_entry_by_index`: Reads the long at offset 0 of a1 as an index, shifts it left by 2, reads the long at offset 4 of a1 as a second index shifted left by 2, then copies the long from the first indexed position in the table at a0 to the second indexed position.
 - `frag_nop_clr_move_bra`: Short code fragment that pauses for one no-operation step, then clears the memory at an offset from a1, then copies d2 to the memory at an offset from a1, then jumps to another point in the code.
 - `copy_and_increment`: Copies data between memory locations using calculated addresses, then increments a counter and compares it with a limit to control execution flow.
 

@@ -18,8 +18,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | class | bytes |
 |---|---|
 | asset | 640 |
-| code | 32410 |
-| data | 787722 |
+| code | 32454 |
+| data | 787678 |
 | unused | 99328 |
 
 ## Code units
@@ -47,7 +47,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | Defenders of the Earth.adf bytes 78848-79360 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Defenders of the Earth.adf bytes 101376-106496 (code never loaded by a reference run) | 1 | 197 | 6 |
+| Defenders of the Earth.adf bytes 101376-106496 (code never loaded by a reference run) | 1 | 213 | 6 |
 | Defenders of the Earth.adf bytes 123904-129024 (code never loaded by a reference run) | 1 | 21 | 1 |
 | Defenders of the Earth.adf bytes 135168-136704 (code never loaded by a reference run) | 1 | 62 | 1 |
 

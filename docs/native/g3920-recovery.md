@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (910784 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 17 raw-word lines |
-| Functions named and described | pass, 329 of 329 named (0 author symbols), 329 of 329 described (198 by rule, 129 by the local model) |
+| Functions named and described | pass, 330 of 330 named (0 author symbols), 330 of 330 described (199 by rule, 129 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3576 of 3576 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5884 of 5890 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5889 of 5895 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 285066 |
-| code | 21534 |
-| data | 66422 |
+| code | 21552 |
+| data | 66404 |
 | padding | 1698 |
 | unused | 536064 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | High Noon (1997)(Seasons Classic).adf:1 | 3 | 4991 | 232 |
 | High Noon (1997)(Seasons Classic).adf:bootblock | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 791 | 87 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 796 | 88 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 96 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
@@ -314,6 +314,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_tst_bne_movem_lea_jsr_rts_2`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then saves registers on the stack, then loads the address of a fixed memory address into a0, then calls another routine, then restores saved registers from the stack, then returns.
 - `copy_bytes_from_indexed_table`: Reads a byte counter from a global variable, decrements it by 1, uses it as an index shifted left by 2 into a PC-relative table, then copies four bytes from the computed table entry to a fixed destination address.
 - `frag_moveq_move_subq_lsl_lea_rts_2`: Short code fragment that loads 0 into d0, then copies a location in the code to d0, then subtracts 1 from d0, then shifts d0 left by 3, then loads the address of a location in the code into a0, then copies the memory at a0 (advancing a0) to a fixed memory address (4 times in a row), then returns.
+- `frag_tst_bne_rts_5`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then tests a fixed memory address, then branches if the last result was not zero, then returns.
 - `check_flags_and_call_handler`: Clears a global byte, then tests several condition flags at different addresses; if all conditions pass (two are zero and two are nonzero in a specific pattern), it calls a function pointer from the exec library at offset 4 with arguments 3 and 0, then sets three global bytes to 255.
 - `frag_move_rts_2`: Short code fragment that copies 192 to a fixed memory address, then returns.
 - `frag_roxl_rts`: Short code fragment that rotates d2 left through the extend flag by 2, then returns.

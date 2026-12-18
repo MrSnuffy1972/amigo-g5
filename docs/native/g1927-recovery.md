@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2703360 top-level bytes in 117 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 896 of 896 named (0 author symbols), 896 of 896 described (126 by rule, 679 by the local model) |
+| Functions named and described | pass, 897 of 897 named (0 author symbols), 897 of 897 described (127 by rule, 679 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 15298 of 15298 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 53683 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 27716 of 27716 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 27722 of 27722 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2253699 |
-| code | 100834 |
-| data | 288639 |
+| code | 100858 |
+| data | 288615 |
 | padding | 27420 |
 | unused | 32768 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr QTX].adf:INDY | 3 | 26094 | 777 |
+| Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr QTX].adf:INDY | 3 | 26100 | 778 |
 | Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr QTX].adf:type | 2 | 188 | 5 |
 | icon.library | 10 | 1424 | 113 |
 | Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr QTX].adf:bootblock | 1 | 10 | 1 |
@@ -641,6 +641,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `add_constant_to_strided_longs`: Adds a fixed 32-bit constant to a series of longwords spaced 40 bytes apart, starting at an address built from a parameter and base values, for a count taken from a shared value.
 - `clear_memory_range`: Clears memory locations pointed to by two global pointers, incrementing each pointer after clearing, and continues until a counter reaches 32000.
 - `empty_c_function_11`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `frag_move_asl_lea_movea_rts`: Short code fragment that copies the memory at an offset from a7 to d0, then shifts d0 left by 2, then loads the address of a location in the code into a0, then copies an indexed entry from a0 to a0, then copies the memory at an offset from a0 to a fixed memory address, then returns.
 - `load_dma_channel_word`: Looks up a record by index and copies its 16-bit field at offset 18 into the DMA control register.
 - `load_interrupt_control_word`: Looks up a record by index and copies two 16-bit fields from it into the interrupt enable and interrupt request registers.
 - `load_interrupt_request_word`: Looks up a record by index and copies its 16-bit field at offset 22 into both the interrupt request and interrupt enable registers.

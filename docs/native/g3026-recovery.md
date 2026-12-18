@@ -8,17 +8,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (921776 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 22 raw-word lines |
-| Functions named and described | pass, 183 of 183 named (0 author symbols), 183 of 183 described (89 by rule, 89 by the local model) |
+| Functions named and described | pass, 184 of 184 named (0 author symbols), 184 of 184 described (90 by rule, 89 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1982 of 1982 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5948 of 5949 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5952 of 5953 instructions identical in start and length, 1 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 5851 |
-| code | 20936 |
+| asset | 5839 |
+| code | 20948 |
 | data | 799557 |
 | padding | 200 |
 | unused | 95232 |
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Carcharodon - White Sharks.adf:bootblock | 1 | 62 | 6 |
 | logged disk load from Carcharodon - White Sharks.adf boot-block load | 1 | 249 | 8 |
 | logged disk load from Carcharodon - White Sharks.adf boot-block load | 1 | 163 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5475 | 167 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5479 | 168 |
 
 ## Cases handled
 
@@ -205,6 +205,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_pattern_data_loop`: Processes data in a loop by calling a copy routine multiple times with different parameters, handles conditional logic based on global variables, and performs byte copying operations from lookup tables to memory locations.
 - `copy_pattern_data`: Uses an index to access a lookup table, calculates memory addresses, and performs a loop to copy byte data from one location to another.
 - `update_shark_state_2`: Updates shark state variables based on input conditions and memory values, managing counters and flags related to shark behavior and rendering context.
+- `frag_add_dbra_lea_rts`: Short code fragment that adds d1 to the memory at a2 (advancing a2), then loops back while counting down d2, then loads the address of the memory at an offset from a2 into a2, then returns.
 - `setup_render_parameters`: Calculates various values based on input parameters, updates a structure with computed coordinates, dimensions, and memory pointers for rendering.
 - `configure_render_settings`: Processes input values to calculate coordinates and dimensions, then updates a structure with calculated values for rendering configuration.
 - `initialize_render_context`: Calculates render parameters from input data, updates memory locations with computed values, and sets up rendering context variables in a structure.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901200 top-level bytes in 49 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 20 raw-word lines |
-| Functions named and described | pass, 564 of 564 named (15 author symbols), 564 of 564 described (281 by rule, 175 by the local model) |
+| Functions named and described | pass, 565 of 565 named (15 author symbols), 565 of 565 described (282 by rule, 175 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1882 of 1882 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10147 of 10155 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10152 of 10160 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 710649 |
-| code | 35680 |
-| data | 94487 |
+| code | 35700 |
+| data | 94467 |
 | padding | 8160 |
 | unused | 52224 |
 
@@ -33,7 +33,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Ram-Handler | 2 | 1498 | 84 |
 | Ingrid's Back! (1988)(Level 9 Computing).adf:picproc | 11 | 918 | 31 |
 | Ingrid's Back! (1988)(Level 9 Computing).adf:Menu | 8 | 903 | 38 |
-| Ingrid's Back! (1988)(Level 9 Computing).adf:game1 | 32 | 4028 | 297 |
+| Ingrid's Back! (1988)(Level 9 Computing).adf:game1 | 32 | 4033 | 298 |
 | Ingrid's Back! (1988)(Level 9 Computing).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 
@@ -446,6 +446,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_movea_rts`: Small routine of 2 instructions that copies a0 to a5, then returns.
 - `frag_move_beq_bsr_bra`: Short code fragment that copies the memory at a5 (advancing a5) to d0, then branches if the last result was zero, then calls another routine, then jumps to another point in the code.
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_lea_move_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then copies 255 to d0, then copies 0 to the memory at a0 (advancing a0), then loops back while counting down d0, then returns.
 - `frag_movea_move_rts`: Short code fragment that copies a location in the code to a0, then copies the memory at a6 to the memory at a0, then copies the top of the stack to a6, then returns.
 - `frag_move_bra`: Short code fragment that copies 1 to the memory at a6, then copies the top of the stack to d0, then jumps to another point in the code.
 - `frag_move_addi_lea_bsr_bra`: Short code fragment that copies the memory at a6 to d0, then adds 48 to d0, then copies a6 to the stack, then loads the address of a fixed memory address into a6, then copies d0 to the memory at an offset from a6, then calls another routine, then jumps to another point in the code.

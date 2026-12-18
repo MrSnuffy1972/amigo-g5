@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1858176 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 17 raw-word lines |
-| Functions named and described | pass, 291 of 291 named (0 author symbols), 291 of 291 described (86 by rule, 194 by the local model) |
+| Bytes classified (1858190 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 17 raw-word lines |
+| Functions named and described | pass, 292 of 292 named (0 author symbols), 292 of 292 described (87 by rule, 194 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 7419 of 7419 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 1536 bytes, 7 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8911 of 8911 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 8916 of 8916 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 18969 |
-| code | 35960 |
+| code | 35974 |
 | data | 793005 |
 | padding | 66 |
 | unused | 1010176 |
@@ -32,6 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8412 | 271 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 132 | 4 |
 | Oilmania (1990)(Amiga Fun)[cr TT][t +6 Defjam](Disk 1 of 2).adf bytes 31744-33280 (code never loaded by a reference run) | 1 | 192 | 7 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
 
 ## Cases handled
 
@@ -53,6 +54,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - oilmania (1990)(amiga fun)[cr tt][t +6 defjam](disk 1 of 2)/Oilmania (1990)(Amiga Fun)[cr TT][t +6 Defjam](Disk 1 of 2).adf: blocks 462-645 (bytes 236544-330752) hold 1 packed streams (SC: StoneCracker v2.69 - v2.81) found by scanning, 99% of the bytes
 - oilmania (1990)(amiga fun)[cr tt][t +6 defjam](disk 1 of 2)/Oilmania (1990)(Amiga Fun)[cr TT][t +6 Defjam](Disk 1 of 2).adf: blocks 682-781 (bytes 349184-400384) outside the filesystem hold data, not code (opcode density 0.004, entropy 7.11)
 - oilmania (1990)(amiga fun)[cr tt][t +6 defjam](disk 1 of 2)/Oilmania (1990)(Amiga Fun)[cr TT][t +6 Defjam](Disk 1 of 2).adf: blocks 1433-1441 (bytes 733696-738304) outside the filesystem hold data, not code (opcode density 0.006, entropy 6.66)
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 14 bytes, added as run-time units
 - 19 packed track region(s), 499712 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -371,3 +373,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `format_and_queue_string`: Processes input bytes from a buffer, formats numeric values into decimal strings, and queues the formatted strings using a system call.
 - `copy_string_to_queue`: Reads bytes from a buffer through a pointer, copies each byte to a queue, and calls a handler when encountering an end marker.
 - `frag_lea_move_dbra_rts_2`: Short code fragment that loads the address of a location in the code into a0, then loads the address of a fixed memory address into a1, then copies 223 to d0, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_addx_rts_2`: Short code fragment that copies the memory just below a0 (moving a0 down) to d0, then copies the memory at a6 to the memory at an offset from a6, then copies 16 to the condition codes, then adds d0 and the extend flag to d0, then returns.

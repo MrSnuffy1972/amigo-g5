@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2705088 top-level bytes in 38 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 17 of 17 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 845 of 845 named (0 author symbols), 845 of 845 described (358 by rule, 469 by the local model) |
+| Functions named and described | pass, 846 of 846 named (0 author symbols), 846 of 846 described (359 by rule, 469 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 9255 of 9255 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 1556330 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 18247 of 18247 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 1556330 bytes, 1 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 18254 of 18254 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 7171 |
-| code | 63180 |
-| data | 1761167 |
+| code | 63196 |
+| data | 1761151 |
 | padding | 8802 |
 | unused | 864768 |
 
@@ -37,7 +37,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | vol.10 (raw code file, load address unknown) | 1 | 0 | 0 |
 | vol.11 (raw code file, load address unknown) | 1 | 0 | 0 |
 | vol.0 (raw code file, load address unknown) | 1 | 0 | 0 |
-| vol.2 (raw code file, load address unknown) | 1 | 0 | 0 |
+| vol.2 (raw code file, load address unknown) | 1 | 7 | 1 |
 | vol.9 (raw code file, load address unknown) | 1 | 0 | 0 |
 | vol.11 (raw code file, load address unknown) | 1 | 0 | 0 |
 | vol.0 (raw code file, load address unknown) | 1 | 0 | 0 |
@@ -941,3 +941,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_conditional_data`: Processes conditional data by checking global flag values and performing operations based on the result.
 - `check_and_update_flag`: Checks a global flag value, performs conditional operations based on the result, and updates a memory location with computed values.
 - `load_and_negate`: Loads a long integer from a global variable at offset 48 of the structure in a0, negates the byte value at the top of the stack, and returns immediately.
+
+### vol.2 (raw code file, load address unknown)
+
+- `frag_sub_bchg_bclr_bset_rtr`: Short code fragment that subtracts the memory at an offset from a1 from d5, then flips bit d4 of the memory at a5 (advancing a5), then clears bit d0 of the memory at a0, then subtracts a0 from d2, then sets bit d1 of d5, then sets bit d2 of the memory at a5, then restores the condition codes and returns.

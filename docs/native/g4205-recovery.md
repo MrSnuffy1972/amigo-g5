@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901200 top-level bytes in 48 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 20 raw-word lines |
-| Functions named and described | pass, 572 of 572 named (15 author symbols), 572 of 572 described (285 by rule, 166 by the local model) |
+| Functions named and described | pass, 573 of 573 named (15 author symbols), 573 of 573 described (286 by rule, 166 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1882 of 1882 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10237 of 10245 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10242 of 10250 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 670411 |
-| code | 36100 |
-| data | 109465 |
+| code | 36120 |
+| data | 109445 |
 | padding | 8936 |
 | unused | 76288 |
 
@@ -33,7 +33,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Ram-Handler | 2 | 1498 | 84 |
 | Lancelot (1988)(Datasoft).adf:picproc | 11 | 918 | 31 |
 | Lancelot (1988)(Datasoft).adf:Menu | 8 | 903 | 38 |
-| Lancelot (1988)(Datasoft).adf:game1 | 31 | 4028 | 300 |
+| Lancelot (1988)(Datasoft).adf:game1 | 31 | 4033 | 301 |
 | Lancelot (1988)(Datasoft).adf:bootblock | 1 | 100 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 
@@ -450,6 +450,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_movea_rts`: Small routine of 2 instructions that copies a0 to a5, then returns.
 - `frag_move_beq_bsr_bra`: Short code fragment that copies the memory at a5 (advancing a5) to d0, then branches if the last result was zero, then calls another routine, then jumps to another point in the code.
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_lea_move_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then copies 255 to d0, then copies 0 to the memory at a0 (advancing a0), then loops back while counting down d0, then returns.
 - `frag_movea_move_rts`: Short code fragment that copies a location in the code to a0, then copies the memory at a6 to the memory at a0, then copies the top of the stack to a6, then returns.
 - `frag_move_bra`: Short code fragment that copies 1 to the memory at a6, then copies the top of the stack to d0, then jumps to another point in the code.
 - `frag_move_addi_lea_bsr_bra`: Short code fragment that copies the memory at a6 to d0, then adds 48 to d0, then copies a6 to the stack, then loads the address of a fixed memory address into a6, then copies d0 to the memory at an offset from a6, then calls another routine, then jumps to another point in the code.

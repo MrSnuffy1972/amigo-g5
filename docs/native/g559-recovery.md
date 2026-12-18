@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (7209370 top-level bytes in 60 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 2693 of 2693 named (139 author symbols), 2693 of 2693 described (269 by rule, 2252 by the local model) |
+| Functions named and described | pass, 2718 of 2718 named (139 author symbols), 2718 of 2718 described (276 by rule, 2270 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2746 of 2746 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 466630 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 49805 of 49805 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 49819 of 49819 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 211878 |
-| code | 167820 |
-| data | 6298239 |
+| code | 169242 |
+| data | 6296817 |
 | padding | 14825 |
 | unused | 516608 |
 
@@ -28,12 +28,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 1 of 8).adf:Install | 3 | 5285 | 161 |
-| stack | 2 | 117 | 2 |
-| endcli | 2 | 182 | 3 |
+| stack | 2 | 154 | 2 |
+| endcli | 2 | 208 | 3 |
 | Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 1 of 8).adf:Trial | 3 | 1809 | 122 |
 | Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 1 of 8).adf:amiga3v.drv | 3 | 889 | 66 |
 | Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 1 of 8).adf:mt32.drv | 3 | 564 | 45 |
-| Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 1 of 8).adf:prog | 3 | 37827 | 2118 |
+| Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 1 of 8).adf:prog | 3 | 38289 | 2143 |
 | Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 1 of 8).adf:amigasnd.drv | 3 | 3107 | 166 |
 | Quest for Glory 2 - Trial by Fire (1992)(Sierra)[cr SKR](Disk 1 of 8).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 2 |
@@ -663,6 +663,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_table_entry_5`: Reads a word from a table using an index derived from a byte value, then jumps to the address in another table at that index.
 - `process_table_entry_6`: Reads a byte from a buffer, uses it as an index into a table, and jumps to the address found in the table.
 - `process_table_entry_7`: Reads a word from a table using an index derived from a byte value, then jumps to the address in another table at that index.
+- `increment_counter_dispatch_handler`: Reads a two-byte index from the script stream at a0, uses it to locate a word entry via a table pointer at offset -30320 of a4's structure, increments that word by one, stores the result back and also saves it to a global variable at offset -30252 of a4.
+- `increment_counter_dispatch_short_form`: Reads a one-byte index from the script stream at a0, uses it to locate a word entry via a table pointer at offset -30316 of a4's structure, increments that word by one, stores the result back and also saves it to a global variable at offset -30252 of a4.
+- `increment_counter_dispatch_wide_form`: Reads a two-byte index from the script stream at a0, uses it to locate a word entry via a table pointer at offset -30316 of a4's structure, increments that word by one, stores the result back and also saves it to a global variable at offset -30252 of a4.
 - `increment_and_store`: Loads a byte from memory address in a0, doubles the result, uses it as an offset to set a3 register, adds another value from global table to a3, loads a word from the address in a3, increments it by 1, stores it back to a3, and also stores it to a global variable.
 - `increment_and_store_with_movep`: Loads a word from memory using movep instruction, loads a byte from memory address in a0, increments a0 by 2, doubles the result, uses it as an offset to set a3 register, adds another value from global table to a3, loads a word from the address in a3, increments it by 1, stores it back to a3, and also stores it to a global variable.
 - `update_table_entry_5`: Reads a byte from a buffer, uses it as an index to access a table, increments a value at that table entry, and stores the updated value in a global variable.
@@ -676,6 +679,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_table_entry_10`: Reads a byte from a buffer, uses it as an index to access a table, increments a value in the table, then updates another location with the incremented value.
 - `update_table_entry_11`: Loads a word value from a table, increments it by one, stores it back to the same table location, then uses the incremented value as an index into another table to jump to a routine.
 - `load_and_increment_with_global_offset`: Loads a byte from memory through a0, adds a global value at offset -30252(a4) to it, doubles the result, uses it as an offset to calculate a pointer in a3, reads a word value from that location, increments the word value by one, stores it back to the same location, and also stores the incremented value to the global variable at offset -30252(a4).
+- `decrement_counter_dispatch_wide_form`: Reads a two-byte index from the script stream at a0, uses it to locate a word entry via a table pointer at offset -30320 of a4's structure, decrements that word by one, stores the result back and also saves it to a global variable at offset -30252 of a4.
+- `decrement_counter_dispatch_short_form`: Reads a one-byte index from the script stream at a0, uses it to locate a word entry via a table pointer at offset -30316 of a4's structure, decrements that word by one, stores the result back and also saves it to a global variable at offset -30252 of a4.
+- `decrement_counter_two_table_dispatch`: Contains two sequential blocks: the first reads a two-byte index from a0, locates an entry via the table at offset -30316 of a4, decrements it by one, stores back and saves to the global at offset -30252, then dispatches through a6.
+- `decrement_counter_adjacent_tables`: Contains two sequential blocks: the first reads a two-byte index from a0, locates an entry via the table at offset -30312 of a4, decrements it by one, stores back and saves to the global at offset -30252, then dispatches through a6.
+- `decrement_counter_dispatch_narrow_form`: Reads a two-byte index from the script stream at a0, uses it to locate a word entry via a table pointer at offset -30308 of a4's structure, decrements that word by one, stores the result back and also saves it to a global variable at offset -30252 of a4.
+- `decrement_counter_store_via_pointer`: Reads a one-byte index from the script stream at a0, uses it to locate a word entry via a table pointer at offset -30320 of a4's structure, decrements that word by one and stores it back.
+- `decrement_counter_wide_store_via_pointer`: Reads a two-byte index from the script stream at a0, uses it to locate a word entry via a table pointer at offset -30320 of a4's structure, decrements that word by one and stores it back.
+- `decrement_counter_dispatch_byte_index`: Reads a byte from the buffer in a0, uses it doubled as an index into a table at negative offset -30316 from a4, decrements the 16-bit word found there by one, stores the result both back to that word and to the address in a2, then reads another byte from a0 and jumps through a dispatch table indexed by it via a6.
+- `decrement_word_counter_dispatch_byte`: Reads a 16-bit word from offset 1 of the buffer in a0 and a byte from offset 0, advances a0 by 2, uses the byte doubled as an index into a table at negative offset -30316 from a4, decrements the 16-bit word there by one, stores it back and also to the address in a2, then reads another byte and jumps through a dispatch table indexed by it via a6.
+- `decrement_second_table_counter_dispatch`: Reads a byte from the buffer in a0, uses it doubled as an index into a table at negative offset -30312 from a4, decrements the 16-bit word found there by one, stores the result back to that word and to the address in a2, then reads another byte from a0 and jumps through a dispatch table indexed by it via a6.
+- `decrement_word_second_table_dispatch_byte`: Reads a 16-bit word from offset 1 of the buffer in a0 and a byte from offset 0, advances a0 by 2, uses the byte doubled as an index into a table at negative offset -30312 from a4, decrements the 16-bit word there by one, stores it back and also to the address in a2, then reads another byte and jumps through a dispatch table indexed by it via a6.
+- `decrement_third_table_counter_dispatch`: Reads a byte from the buffer in a0, uses it doubled as an index into a table at negative offset -30308 from a4, decrements the 16-bit word found there by one, stores the result back to that word and to the address in a2, then reads another byte from a0 and jumps through a dispatch table indexed by it via a6.
+- `decrement_word_third_table_dispatch_byte`: Reads a 16-bit word from offset 1 of the buffer in a0 and a byte from offset 0, advances a0 by 2, uses the byte doubled as an index into a table at negative offset -30308 from a4, decrements the 16-bit word there by one, stores it back and also to the address in a2, then reads another byte and jumps through a dispatch table indexed by it via a6.
+- `decrement_offset_counter_update_global`: Reads a byte from the buffer in a0, adds a global counter at negative offset -30252 from a4 to form an index doubled into a table at negative offset -30320 from a4, decrements the 16-bit word there by one, stores it back and also updates the global counter at -30252 from a4, then reads another byte and jumps through a dispatch table indexed by it via a6.
+- `decrement_word_offset_counter_update`: Reads a 16-bit word from offset 1 of the buffer in a0 and a byte from offset 0, advances a0 by 2, adds the global counter at negative offset -30252 from a4 to form an index doubled into a table at negative offset -30320 from a4, decrements the word there by one, stores it back and updates the global counter, then reads another byte and jumps through a dispatch table via a6.
+- `decrement_offset_counter_second_table`: Reads a byte from the buffer in a0, adds the global counter at negative offset -30252 from a4 to form an index doubled into a table at negative offset -30316 from a4, decrements the 16-bit word there by one, stores it back and updates the global counter at -30252, then reads another byte and jumps through a dispatch table indexed by it via a6.
 - `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a4, so the target is only known at run time.
 - `return_constant`: Returns the constant 906 in d0 to the caller without any other effect.
 - `return_constant_8`: Returns the constant 9462 in d0 to the caller without any other effect.
@@ -1315,7 +1334,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `iterate_and_update_structure`: Performs a loop that calls another routine three times, storing results into a structure at an offset from a5, updating a pointer from that structure, and updating a word at offset -22 of a5 from a value at offset 2 of a pointer until the word becomes zero.
 - `store_loop_parameter`: Stores a word from a global variable onto the stack, pushes a pointer from a structure onto the stack, calls another routine, pushes a pointer from a structure onto the stack, calls another routine, and returns.
 - `search_and_return_value`: Searches a table for a matching 16-bit word and returns a 32-bit value composed of a pointer and the matching word if found, otherwise it returns zero.
-- `return_zero_value`: Returns a zero value immediately without performing any other operations.
 - `search_and_update_value`: Searches a table for a matching 16-bit word and, if found, updates a 16-bit value at a calculated offset in a structure and returns a 32-bit value composed of a pointer and the new word.
 - `update_global_pointer_from_stack_offset`: Checks if a global pointer is zero, and if not, loads a word from an offset of 14 in a5 into that global pointer before returning.
 - `search_and_return_pointer`: Searches a table for a matching 16-bit word and returns the 32-bit address of the location in a structure where the matching word was found.
@@ -1507,52 +1525,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_word_six`: Loads a pointer from offset 8 of a5, pushes a word from offset 4 of that pointer and the constant six onto the stack, calls another routine, and stores the returned word at offset negative 29724 of a4.
 - `dispatch_word_four_2`: Loads a pointer from offset 8 of a5, checks if the word at that pointer is 1, and if so, calls a routine with the value at offset 4 of that pointer and the constant four, then stores d0 into a global variable.
 - `dispatch_word_four`: Loads a pointer from offset 8 of a5, pushes a word from offset 4 of that pointer and the constant four onto the stack, calls another routine, and stores the returned word at offset negative 29724 of a4.
+- `jump_to_dispatch_via_jump_table`: Jump stub: passes control straight on to dispatch_via_jump_table.
+- `frag_move_bra`: Short code fragment that copies the memory at an offset from a4 to the memory at an offset from a4, then jumps to another point in the code.
 - `frag_move_jsr_addq_bra`: Short code fragment that copies the memory at an offset from a5 to the stack, then calls clear_flag_and_compare_bytes, then adds 4 to a7, then jumps to another point in the code.
 - `frag_move_jsr_addq_bra_2`: Short code fragment that copies the memory at an offset from a5 to the stack, then calls process_word_list_and_allocate, then adds 4 to a7, then jumps to another point in the code.
 - `frag_move_jsr_addq_bra_3`: Short code fragment that copies the memory at an offset from a5 to the stack, then calls unlock_semaphore_a5, then adds 4 to a7, then jumps to another point in the code.
+- `frag_movea_move_jsr_addq_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at an offset from a0 to the stack, then copies the memory at an offset from a5 to the stack, then calls dispatch_via_jump_table, then adds 6 to a7, then jumps to another point in the code.
 - `frag_move_jsr_addq_bra_4`: Short code fragment that copies the memory at an offset from a5 to the stack, then calls process_structured_data, then adds 4 to a7, then jumps to another point in the code.
+- `dispatch_script_conditional`: Reads a 16-bit value at offset 6 of the structure pointed to by a5+8 and calls execute_callback_check with it plus the return address from a5-4, or alternatively reads four 16-bit values at offsets 6, 8, 10, and 12 and calls execute_conditional_routine with all four plus the return address.
 - `frag_move_jsr_addq_bra_5`: Short code fragment that copies the memory at an offset from a5 to the stack, then calls process_pointer_data, then adds 4 to a7, then jumps to another point in the code.
+- `frag_movea_move_jsr_lea_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at an offset from a0 to the stack, then does the same 2 steps again (2 more times), then copies the memory at an offset from a5 to the stack, then calls clamp_word_value, then loads the address of the memory at an offset from a7 into a7, then jumps to another point in the code.
+- `frag_movea_cmpi_bne_move_jsr_addq_bra`: Short code fragment that copies the memory at an offset from a5 to a0, then compares the memory at a0 with 1, then branches if the last result was not zero, then copies 255 to the stack, then copies 7 to the stack, then calls dispatch_game_logic_handlers, then adds 4 to a7, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_movea_move_jsr_addq_bra_2`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at an offset from a0 to the stack, then copies 7 to the stack, then calls dispatch_game_logic_handlers, then adds 4 to a7, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_movea_move_jsr_addq_bra_3`: Short code fragment that copies the memory at an offset from a5 to a0, then copies the memory at an offset from a0 to the stack, then copies the memory at an offset from a5 to the stack, then calls dispatch_offset_logic, then adds 6 to a7, then jumps to another point in the code.
 - `dispatch_via_jump_table`: The routine compares d0 to 15, and if d0 is greater than or equal to 15, it shifts d0 left by 1 and jumps to an address from a table using the modified d0 as an index; otherwise it jumps to a different address from a table.
-- `unlock_semaphore_a5`: Unlocks the semaphore stored in address register a5 and returns immediately.
 - `clear_flag_and_compare_bytes`: The routine clears a flag byte in a structure returned by another routine, then reads two flag bytes from that structure and compares each with a value returned by another routine.
 - `process_word_list_and_allocate`: Calls a routine to find a word in a list, and if found, calls another routine to resolve an action pointer dispatch; otherwise, it calls a routine to allocate memory and stores the result at offset -4 of the structure in a5.
 - `update_structure_parameters`: Calls several routines to subtract values from a global variable and a parameter, updates a pointer, and stores a matching word from a list.
-- `update_structure_from_list`: Calls a routine to find a word in a list, calls another routine to add an offset to the result, stores the result in offset -4 of a5, and then performs several more searches in the list to update various byte and word fields in the structure at offset -4 of a5.
-- `update_table_entry_4`: Locates a word in a list, calculates an offset, and calls another routine with a structure; if the offset is non-zero, it subtracts that value from a parameter, copies a word from a memory location relative to a4, and decrements a pointer before storing the matching word back into a table.
-- `initialize_entry_and_dispatch`: Fetches a pointer from a lookup, and if it is non-null stores a word at offset 6 and a dispatch value at offset 8 of that structure, then clears a series of values and calls a handler, setting a flag byte at offset 326 when that byte is nonzero.
-- `update_flag_and_store_word_list`: Sets a flag based on a zero-word check, finds a word in a list to set another flag from its pointer, and subtracts a global value from a parameter before storing the result and several zero words into a list.
-- `process_structured_data`: Calls a routine with a pointer from a structure, then conditionally performs multiple calls involving comparisons of structure offsets and table lookups before returning.
-- `process_parameter_and_call`: The routine calls another routine with a pointer from a structure, then calls another routine with a 16-bit value from d0, then calls another routine with a 16-bit value from a pointer in a0, and finally stores the resulting pointer back into a structure.
-- `handle_message_sequence`: The routine conditionally calls another routine with a value from a structure, and if the result is non-zero, it calls another routine with a pointer and a constant, then performs a search, calls another routine, and if a result is non-zero, calls two more routines.
-- `process_message_flags`: Pushes a pointer from a5 to the stack, calls a routine, then calls another routine twice using a pointer from a5 and different word values, and finally unlinks a5 and returns.
-- `execute_callback_check`: The routine tests a longword at an offset of a5, and if non-zero, it pushes a word and a constant onto the stack to call another routine before branching.
-- `execute_callback_and_store_result`: Calls a routine with a pointer from a structure, calls another routine and stores its return value into a location in that structure, then calls a third routine if that return value is non-zero.
-- `execute_conditional_routine`: Checks if a word at an offset from a5 is non-zero, then calls a routine using a pointer from a5, calls another routine, and if that routine returns a non-zero value, calls a third routine with a pointer to a stack-allocated or structure-based value, otherwise it returns.
-- `process_pointer_data`: Calls another routine with a value from a stack-allocated word, then calls a second routine with the result of the first.
-- `call_structured_pointer`: Pushes a longword from offset 8 of a structure onto the stack, calls another routine, and then branches to another routine.
-- `update_table_values`: The routine calls another routine with a value from a structure, and if the result does not match a word at an offset in a structure, it calls another routine twice using a value from a structure and a modified version of that value.
-- `clear_and_call_handler`: The routine reads a byte from a structure, pushes it and a constant onto the stack, and calls another routine.
-- `check_d0_value_2`: Tests the longword in d0 and branches if it is zero, otherwise subtracts 255 from d0 and branches if the result is zero, otherwise it branches to another routine.
-- `clear_flag_and_process_three_entries`: The routine clears a byte in memory pointed to by a global variable and then calls another routine four times, passing arguments derived from fields in a structure pointed to by A5.
-- `clamp_word_value`: Clamps a 16-bit value at offset 16 of a structure in a5 between the range of 48640 and 7936, otherwise it returns.
-- `clamp_and_dispatch`: The routine clamps a word at an offset of a5 between zero and one hundred twenty-seven, then conditionally calls another routine, and if a result is non-zero, performs further calls based on a byte at an offset of a5.
-- `recursive_self_call`: The routine immediately calls another routine and then returns.
-- `dispatch_offset_logic`: Finds a word index, adds an offset to it, and if the result is not zero, calls a logic handler using a value from offset 12 of the stack frame.
-- `update_object_counter_and_flags`: The routine loads a base pointer from another routine, reads several offsets from a global variable table, calls another routine with those values and a result, then increments a short counter stored at one offset and writes the incremented value and its difference with another short to two other offsets.
-- `process_item_flag_state`: Reads a short value from an offset within a passed pointer, processes it through an intermediate routine, and then calls a flag-setting routine with the result.
-- `compare_structure_values_4`: Checks a bit in a structure, calls another routine to fetch a value, and then determines a result based on comparisons of a word at offset 12 and a word at offset -4 against several constants.
-- `write_short_and_branch`: The routine writes the constant negative 255 as a 16-bit value to a location two bytes before a pointer in a5, then branches to another routine.
-- `compare_structure_values`: Compares a 16-bit value at offset 12 of a structure in a5 to 135 and 225, then compares a 16-bit value at offset -4 of the structure to 4, and if the latter is not less than 4, sets d0 to 2 and branches to another routine.
-- `write_short_and_branch_2`: The routine writes the constant negative 255 as a 16-bit value to a location two bytes before a pointer in a5, then branches to another routine.
-- `clear_short_conditionally`: The routine compares a 16-bit value at offset 12 of a structure in a5 to 180; if the value is less than 180, it clears a 16-bit value two bytes before the pointer in a5, then branches to another routine; otherwise it branches to another routine.
-- `set_flag_and_mirror_short`: The routine writes the constant 1 into a short located two bytes before a pointer in A5, then if that short is not -1 it copies the value to another short whose address is computed from a pointer stored eight bytes after A5 and an index taken from a global variable via A4.
-- `calculate_interpolated_vector_parameters`: Fetches two values from a table using indices scaled by two, performs a comparison between two products derived from a second table, and stores the resulting components and calculated coefficients into a structure.
-- `interpolate_vector_components`: Fetches two values from a table using indices scaled by two, performs a comparison between two products derived from a second table, and stores the result of the comparison or a modified value into a local structure.
-- `calculate_interpolated_vector_components`: Calculates two differences by subtracting values from a table using indices scaled by two, then performs a cross-product-like interpolation to compute new vector components and stores them in a structure.
-- `clear_structure_word`: Sets d0 to zero, moves it to a word at offset minus 18 of a structure in a5, and branches to another routine.
-- `calculate_scaled_difference_4`: Clears a word at offset minus 28 of a structure in a5, and if a word at offset minus 12 is non-negative, negates a word at offset minus 20, then multiplies a word at offset minus 20 by a word at offset minus 12 and divides the result by the word at offset minus 12.
-- `calculate_scaled_difference_3`: Clears a word at offset minus 18 of a structure in a5, and if a word at offset minus 28 is non-zero, calculates the difference between two products of words from offsets minus 12, minus 10, minus 6, and minus 4, shifts the result left by one, and branches to another routine.
-- `calculate_scaled_difference_2`: Calculates a value by multiplying two words at offsets -20 and -10, subtracting the product of two words at offsets -18 and -12, and storing the doubled result at offset -24 of the structure in a5.
-- `update_difference_value`: Calculates a value by subtracting a doubled word at offset -12 of a structure in a5 from a word at offset -18 of a5, stores the result at offset -1a of the structure, and if a word at offset -28 of a5 is not zero, loads a word from offset -10 of a5 into d0.
 
 The function list continues in: g559-recovery-functions-2.md.

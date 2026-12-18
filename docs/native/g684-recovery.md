@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2029172 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 147 raw-word lines |
-| Functions named and described | pass, 404 of 404 named (0 author symbols), 404 of 404 described (66 by rule, 324 by the local model) |
+| Functions named and described | pass, 405 of 405 named (0 author symbols), 405 of 405 described (66 by rule, 325 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4502 of 4502 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10913 of 12228 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10929 of 12244 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 402501 |
-| code | 49334 |
-| data | 1577264 |
+| code | 49416 |
+| data | 1577182 |
 | padding | 73 |
 
 ## Code units
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | game.slave | 1 | 78 | 6 |
 | Disk.1:bootblock | 1 | 124 | 3 |
 | logged disk load from Disk.1 boot-block load | 1 | 0 | 0 |
-| logged disk load from Disk.1 | 1 | 11930 | 375 |
+| logged disk load from Disk.1 | 1 | 11946 | 376 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
@@ -295,6 +295,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_subq_cmpi_bne_move_bra`: Short code fragment that subtracts 1 from the memory at an offset from a0, then compares the memory at an offset from a0 with 65533, then branches if the last result was not zero, then copies 65534 to the memory at an offset from a0, then copies 1 to the memory at an offset from a0, then jumps to another point in the code.
 - `update_entry_parameters`: Increments a word counter at offset 82 of the structure, updates multiple structure fields from memory using an index calculation, and manages state based on conditional checks.
 - `frag_move_lea_clr_jsr_movea_rts_4`: Short code fragment that copies a0 to the stack, then loads the address of a fixed memory address into a0, then copies an address to the memory at an offset from a0, then clears the memory at an offset from a0, then copies 3 to d0, then calls clear_small_buffer, then copies an address to a fixed memory address, then calls select_channel_and_update_state, then copies the top of the stack to a0, then returns.
+- `check_flag_initialize_dialogue_state`: Calls a script-advancing routine with a data pointer, then tests a global flag byte; if zero it calls a link-clearing helper and checks again.
 - `call_insert_string_entry_2`: Call stub: calls insert_string_entry, then returns to its own caller.
 - `frag_jsr_rts`: Short code fragment that calls another routine, then returns.
 - `clear_and_update_state`: Clears a bit in a structure and updates a memory location with a specific value, then sets another memory location to zero before branching to a label.

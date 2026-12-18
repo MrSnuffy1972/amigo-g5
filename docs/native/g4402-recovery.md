@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (827100 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 261 of 261 named (0 author symbols), 261 of 261 described (136 by rule, 122 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3196 of 3196 (100.00%) |
+| Functions named and described | pass, 259 of 259 named (0 author symbols), 259 of 259 described (134 by rule, 122 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3783 of 3783 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 5894 of 5894 instructions identical in start and length, 0 mismatches |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | game.slave | 1 | 184 | 16 |
 | logged disk load from Disk.1 | 1 | 117 | 4 |
-| logged disk load from Disk.1 | 1 | 5501 | 209 |
+| logged disk load from Disk.1 | 1 | 5501 | 207 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 43 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 49 | 26 |
 
@@ -111,8 +111,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_and_execute_sequence_2`: Initializes a sequence of operations by setting up register values and calling multiple routines to perform character processing and buffer management, then updates game state variables based on input validation and random number generation.
 - `update_game_state`: Updates game state variables based on input validation and random number generation, then calls a rendering routine and sets a bit in a global flag variable.
 - `validate_coordinate_difference`: Validates differences between coordinate values by comparing them with specific thresholds and setting flags based on the comparison results.
-- `frag_bset_bra_3`: Short code fragment that sets bit 1 of d0, then jumps to another point in the code.
-- `frag_bset_rts_2`: Short code fragment that sets bit 7 of d0, then returns.
 - `update_quiz_state`: Updates quiz-related game state variables based on input validation and random number generation, then calls a rendering routine and sets a bit in a global variable.
 - `update_quiz_state_2`: Updates quiz-related game state variables based on input validation and random number generation, then calls a rendering routine and sets a bit in a global variable.
 - `process_input_sequence`: Processes input characters by reading bytes from memory, validating them against ASCII ranges, and updating game state variables based on comparisons.

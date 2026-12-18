@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (923376 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 43 raw-word lines |
-| Functions named and described | pass, 424 of 424 named (0 author symbols), 424 of 424 described (181 by rule, 243 by the local model) |
+| Functions named and described | pass, 431 of 431 named (0 author symbols), 431 of 431 described (187 by rule, 244 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3448 of 3448 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 24576 bytes, 160 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10816 of 10838 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10839 of 10861 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| code | 42934 |
-| data | 784163 |
-| padding | 23 |
+| code | 43012 |
+| data | 784083 |
+| padding | 25 |
 | unused | 96256 |
 
 ## Code units
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Flying Shark (1988)(Firebird).adf:bootblock | 1 | 65 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 312 | 10 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5062 | 251 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5085 | 258 |
 | Flying Shark (1988)(Firebird).adf bytes 793600-818176 (code never loaded by a reference run) | 1 | 5399 | 160 |
 
 ## Cases handled
@@ -192,6 +192,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_object_coordinates`: Sets a byte flag, clears a word value, processes object coordinates through multiple subroutine calls, and returns.
 - `initialize_object_state_3`: Initializes object state by setting a flag, clearing a word value, then calling three subroutines to handle the initialization process.
 - `validate_and_process_entry`: Validates entry conditions and processes data when conditions are met, otherwise clears flags and returns immediately.
+- `call_frag_movem_lea_bsr_rts`: Call stub: calls frag_movem_lea_bsr_rts, then returns to its own caller.
+- `check_timer_expire_flag`: Stores -1 at offset 16 of the structure pointed to by a3, then calls two subroutines and returns.
+- `frag_st_bsr_rts_8`: Short code fragment that sets the memory at an offset from a3 to all ones, then calls frag_move_rts_6, then calls frag_movem_lea_bsr_rts_2, then returns.
+- `call_frag_movem_lea_bsr_rts_2`: Call stub: calls frag_movem_lea_bsr_rts, then returns to its own caller.
+- `frag_st_bsr_rts_9`: Short code fragment that sets the memory at an offset from a3 to all ones, then calls frag_move_rts_6, then calls frag_movem_lea_bsr_rts_5, then returns.
+- `frag_clr_st_bsr_rts`: Short code fragment that clears the memory at an offset from a1, then sets the memory at an offset from a3 to all ones, then calls frag_move_rts_6, then calls frag_movem_lea_bsr_rts_2, then returns.
+- `call_frag_movem_lea_bsr_rts_3`: Call stub: calls frag_movem_lea_bsr_rts, then returns to its own caller.
 - `frag_st_bsr_rts_7`: Short code fragment that sets the memory at an offset from a3 to all ones, then calls another routine (2 times in a row), then returns.
 - `frag_move_rts_6`: Short code fragment that copies 1 to a fixed memory address (2 times in a row), then returns.
 - `frag_movem_move_bsr_rts`: Short code fragment that saves registers on the stack, then copies 65535 to d0, then calls another routine, then restores saved registers from the stack, then returns.

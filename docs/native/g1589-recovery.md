@@ -6,22 +6,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (902608 top-level bytes in 43 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 20 of 20 units identical (bytes and relocations), 35 raw-word lines |
-| Functions named and described | pass, 1513 of 1513 named (609 author symbols), 1513 of 1513 described (207 by rule, 1168 by the local model) |
+| Bytes classified (1803880 top-level bytes in 66 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 24 of 24 units identical (bytes and relocations), 35 raw-word lines |
+| Functions named and described | pass, 1520 of 1520 named (609 author symbols), 1520 of 1520 described (214 by rule, 1168 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5852 of 5852 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 327001 bytes, 14 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 33505 of 33505 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 418364 bytes, 14 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 33545 of 33545 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 174850 |
-| code | 123480 |
-| data | 461020 |
-| padding | 11162 |
-| unused | 132096 |
+| asset | 489456 |
+| code | 123616 |
+| data | 600177 |
+| padding | 16167 |
+| unused | 574464 |
 
 ## Code units
 
@@ -47,9 +47,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | PGA Tour Golf (1991)(Electronic Arts)(Disk 1 of 2)(Program)[a].adf:GMUSIC (raw code file, load address unknown) | 1 | 247 | 4 |
 | PGA Tour Golf (1991)(Electronic Arts)(Disk 1 of 2)(Program)[a].adf:GR2.EGA (raw code file, load address unknown) | 1 | 0 | 0 |
 | PGA Tour Golf (1991)(Electronic Arts)(Disk 1 of 2)(Program)[a].adf:FXSMALL (raw code file, load address unknown) | 1 | 239 | 3 |
+| PGA Tour Golf (1991)(Electronic Arts)(Disk 2 of 2)(Courses 2)[a].adf:TR1.EGA (raw code file, load address unknown) | 1 | 0 | 0 |
+| PGA Tour Golf (1991)(Electronic Arts)(Disk 2 of 2)(Courses 2)[a].adf:GR2.EGA (raw code file, load address unknown) | 1 | 0 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 4 |
 
 ## Cases handled
 
+- pga tour golf (1991)(electronic arts)(disk 2 of 2)(courses 2)[a]/PGA Tour Golf (1991)(Electronic Arts)(Disk 2 of 2)(Courses 2)[a].adf:EAGLE.PAK: high-entropy data file (7.62 bits/byte), classified as packed data
 - 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 183 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -62,9 +67,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - pga tour golf (1991)(electronic arts)(disk 1 of 2)(program)[a]/PGA Tour Golf (1991)(Electronic Arts)(Disk 1 of 2)(Program)[a].adf:GMUSIC: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - pga tour golf (1991)(electronic arts)(disk 1 of 2)(program)[a]/PGA Tour Golf (1991)(Electronic Arts)(Disk 1 of 2)(Program)[a].adf:GR2.EGA: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - pga tour golf (1991)(electronic arts)(disk 1 of 2)(program)[a]/PGA Tour Golf (1991)(Electronic Arts)(Disk 1 of 2)(Program)[a].adf:FXSMALL: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- pga tour golf (1991)(electronic arts)(disk 2 of 2)(courses 2)[a]/PGA Tour Golf (1991)(Electronic Arts)(Disk 2 of 2)(Courses 2)[a].adf:TR1.EGA: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- pga tour golf (1991)(electronic arts)(disk 2 of 2)(courses 2)[a]/PGA Tour Golf (1991)(Electronic Arts)(Disk 2 of 2)(Courses 2)[a].adf:GR2.EGA: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 branch displacement
 - pga tour golf (1991)(electronic arts)(disk 1 of 2)(program)[a]/PGA Tour Golf (1991)(Electronic Arts)(Disk 1 of 2)(Program)[a].adf: 1 logged loads cover 0 bytes of the image
-- 6 never-loaded region(s), 327001 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- RAMSCAN: 2 confirmed routine segment(s) from the run-end RAM image, 152 bytes, added as run-time units
+- 8 never-loaded region(s), 418364 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -1644,3 +1652,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `write_pointer_to_memory`: loads a pointer into a register and writes it to a memory location, then returns.
 - `configure_dma_transfer_table`: Iterates through a table-driven structure to calculate and write source or destination addresses and transfer counts into DMA controller registers.
 - `configure_dma_transfer_parameters`: Calculates a memory offset using a value from a register and writes a routine pointer, a value, and a certain byte to a specific memory location or table entry, and modifies the DMA controller register.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `call_library_vector_132_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
+- `call_library_vector_138_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 138 of that base, returning its result to the caller.
+- `call_library_vector_198_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `call_library_vector_246_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 246 of that base, returning its result to the caller.
+- `call_library_vector_72`: Library stub: loads a library base from a global variable and calls the library function at offset minus 72 of that base, returning its result to the caller.
+- `call_library_vector_78`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
+- `call_library_vector_480`: Library stub: loads a library base from a global variable and calls the library function at offset minus 480 of that base, returning its result to the caller.

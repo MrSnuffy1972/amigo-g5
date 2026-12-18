@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (3244602 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 211 of 211 named (0 author symbols), 211 of 211 described (47 by rule, 161 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2026 of 2026 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 1024 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10746 of 10746 instructions identical in start and length, 0 mismatches |
+| Bytes classified (3244666 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 6 raw-word lines |
+| Functions named and described | pass, 218 of 218 named (0 author symbols), 218 of 218 described (51 by rule, 164 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 4239 of 4239 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 1024 bytes, 6 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 10818 of 10818 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 439756 |
-| code | 44564 |
-| data | 2695946 |
+| code | 44816 |
+| data | 2695758 |
 | padding | 80 |
 | unused | 64256 |
 
@@ -33,10 +33,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 | 1 | 9590 | 151 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 816 | 14 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 43 | 22 |
 | Disk.1 bytes 0-256 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Disk.1 bytes 768-1024 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Disk.1 chunks 1-2 (bytes 256-768) (code never loaded by a reference run, load address unknown) | 1 | 0 | 0 |
+| Disk.1 chunks 1-2 (bytes 256-768) (code never loaded by a reference run, load address unknown) | 1 | 62 | 6 |
 
 ## Cases handled
 
@@ -45,12 +46,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - BubbleGun_v1.0/BubbleGun_v1.0.hdf: hard-disk image (AmigaDOS OFS, 3488 blocks): its filesystem parses and all 6 files in it are byte-identical to the extracted tree BubbleGun_v1.0_hdf, which is recovered file by file; no block outside the filesystem holds data
 - 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - 5 logged WHDLoad disk loads recovered as units built from the disk image bytes
+- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - BubbleGun_v1.0/BubbleGun_v1.0_hdf/BubbleGun/Disk.1: bytes 0-256 look like code no run loaded: recovered position-independently (load address unknown)
 - BubbleGun_v1.0/BubbleGun_v1.0_hdf/BubbleGun/Disk.1: bytes 768-1024 look like code no run loaded: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate+address
 - BubbleGun_v1.0/BubbleGun_v1.0_hdf/BubbleGun/Disk.1: 7 logged loads cover 472064 bytes of the image
-- Disk.1 chunks 1-2 (bytes 256-768) (code never loaded by a reference run, load address unknown): never-loaded code-like bytes recovered position-independently (load address unknown, 0 of 512 bytes decode)
+- Disk.1 chunks 1-2 (bytes 256-768) (code never loaded by a reference run, load address unknown): never-loaded code-like bytes recovered position-independently (load address unknown, 200 of 512 bytes decode)
 - BubbleGun_v1.0/BubbleGun_v1.0_hdf/BubbleGun/Disk.1: chunks 1846-1980 (bytes 472576-507136) outside the filesystem hold data, not code (opcode density 0.002, entropy 4.65)
 - BubbleGun_v1.0/BubbleGun_v1.0_hdf/BubbleGun/Disk.1: chunks 2002-2043 (bytes 512512-523264) outside the filesystem hold data, not code (opcode density 0.003, entropy 4.30)
 - BubbleGun_v1.0/BubbleGun_v1.0_hdf/BubbleGun/Disk.1: chunks 2062-2073 (bytes 527872-530944) outside the filesystem hold data, not code (opcode density 0.003, entropy 4.18)
@@ -152,7 +154,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - BubbleGun_v1.0/BubbleGun_v1.0_hdf/BubbleGun/Disk.2: chunks 2350-2367 (bytes 601600-606208) outside the filesystem hold data, not code (opcode density 0.007, entropy 2.31)
 - BubbleGun_v1.0/BubbleGun_v1.0_hdf/BubbleGun/Disk.2: chunks 2369-2370 (bytes 606464-606976) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.60)
 - BubbleGun_v1.0/BubbleGun_v1.0_hdf/BubbleGun/Disk.2: chunks 2372-2379 (bytes 607232-609280) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.86)
-- 3 never-loaded region(s), 1024 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 2 never-loaded region(s), 512 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -369,6 +371,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `frag_nop_move_tst_bsr_bra`: Short code fragment that pauses for one no-operation step, then copies 1 to a fixed memory address, then tests a fixed memory address, then calls another routine, then copies 1 to a fixed memory address, then copies 0 to a fixed memory address, then copies 20 to a fixed memory address, then copies 26 to a fixed memory address, then jumps to another point in the code, then copies 0 to a fixed memory address.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_2`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
@@ -391,3 +397,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `nop_padding_18`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_19`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `frag_nop_rts_bra`: Short code fragment that pauses for one no-operation step, then returns, then jumps to another point in the code.
+
+### Disk.1 chunks 1-2 (bytes 256-768) (code never loaded by a reference run, load address unknown)
+
+- `scan_buffer_for_marker_and_copy`: Scans a source buffer in a1 for the two-word marker 17545, calling another routine with a count of 4 when found.
+- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
+- `interleave_bitmasked_word_pairs`: Loops a count given in d0, masking each source word at the pointer in a4 with 21845 and shifting the masked word at the start of that buffer left by one bit, then OR-ing the two results into a single word stored to the output pointer in a3.
+- `poll_bit_until_set_in_register`: Writes the value 32 to offset 156 of the structure pointed to by a0, then spins in a tight nop loop until bit 5 of the word at offset 30 of that same structure is set.
+- `frag_btst_beq_bset_bclr_bsr_bra`: Short code fragment that tests bit 4 of a fixed memory address, then branches if the last result was zero, then sets bit 0 of the memory at a6, then clears bit 0 of the memory at a6, then sets bit 0 of the memory at a6, then calls another routine, then jumps to another point in the code.
+- `frag_bclr_lea_move_rts_2`: Short code fragment that clears bit 1 of the memory at a6, then loads the address of a location in the code into a6, then copies 0 to the memory at a6, then returns.

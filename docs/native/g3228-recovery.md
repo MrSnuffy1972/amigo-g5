@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (2133205 top-level bytes in 16 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 58 of 58 named (0 author symbols), 58 of 58 described (34 by rule, 17 by the local model) |
+| Bytes classified (2133239 top-level bytes in 17 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 0 raw-word lines |
+| Functions named and described | pass, 59 of 59 named (0 author symbols), 59 of 59 described (34 by rule, 17 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 297 of 297 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 768 bytes, 10 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 686 of 686 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 700 of 700 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 187679 |
-| code | 2122 |
+| code | 2156 |
 | data | 1943388 |
 | padding | 16 |
 
@@ -36,6 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 87 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 30 | 16 |
 | Crackdown.bin (raw code file, load address unknown) | 1 | 200 | 10 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
 
 ## Cases handled
 
@@ -49,6 +50,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - CrackDown_v1.1_1711/CrackDown_v1.1_1711_hdf/CrackDown/Crackdown.bin: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - CrackDown_v1.1_1711/CrackDown_v1.1_1711_hdf/CrackDown/Disk.1: 4 logged loads cover 178176 bytes of the image
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 34 bytes, added as run-time units
 - 1 packed track region(s), 749568 bytes, recorded as PACKED DATA (UNVERIFIED): packer unknown, code recovered from the unpacked RAM image (Karl 5 Nov 2026)
 
 ## Cracktros (kept, not protection)
@@ -138,3 +140,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decode_bitstream_3`: Processes a bitstream similar to routines R3 and R6, reading bits from memory, handling decoding cases based on bit patterns, and writing decoded data to a buffer while managing bit buffer refill operations.
 - `bk_refill_bit_buffer_3`: Depacker bit reader refill: fetches the previous longword of the packed stream, folds it into the checksum and shifts out its lowest bit with a marker bit entering at the top.
 - `shift_bit_buffer_by_count_3`: Shifts a 32-bit bit buffer right by a count of bits, pulling in the previous longword from memory whenever the buffer empties and setting its top bit.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `pack_flags_and_shift_values`: Adds d1 to d2, shifts left by 8 setting bit 1 of d2 on carry, shifts d1 left by 8 setting bit 2 on carry, tests bit 0 of d0 to set bit 0 of d2, then combines the shifted values and returns the flag byte in the low word of d0.

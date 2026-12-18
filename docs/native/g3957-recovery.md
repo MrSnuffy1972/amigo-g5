@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1324752 top-level bytes in 20 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 18 raw-word lines |
-| Functions named and described | pass, 562 of 562 named (0 author symbols), 562 of 562 described (278 by rule, 283 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3308 of 3308 (100.00%) |
+| Bytes classified (1325400 top-level bytes in 19 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 11 raw-word lines |
+| Functions named and described | pass, 579 of 579 named (0 author symbols), 579 of 579 described (287 by rule, 288 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3312 of 3312 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 429824 bytes, 212 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9149 of 9149 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9305 of 9305 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 139073 |
-| code | 40056 |
-| data | 1145557 |
+| code | 40664 |
+| data | 1145597 |
 | padding | 66 |
 
 ## Code units
@@ -30,19 +30,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | hots | 2 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5889 | 292 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 38 | 7 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 244 | 23 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 68 | 36 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 4 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 71 | 2 |
 | main (raw code file, load address unknown) | 1 | 2928 | 212 |
 
 ## Cases handled
 
 - Hotshot_v1.0_2083/Hotshot_v1.0_2083.hdf: hard-disk image (AmigaDOS OFS, 1408 blocks): its filesystem parses and all 13 files in it are byte-identical to the extracted tree Hotshot_v1.0_2083_hdf, which is recovered file by file; no block outside the filesystem holds data
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 3073 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 3077 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 35 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500-unpk00): 88 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- 88 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 2 first-run image unit(s) in 1 version group(s); 292 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - Hotshot_v1.0_2083/Hotshot_v1.0_2083_hdf/Hotshot/data/main: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 16 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 6 call target, 6 immediate, 3 address, 1 jump target
 - 1 never-loaded region(s), 429824 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
@@ -380,6 +379,32 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `run_game_initialization_sequence`: Sets the stack pointer to decimal an address, loads a6 with a local data area, writes 1023 and 32767 to DMA control registers, then masks all interrupts on both CIA chips by writing 31 to their interrupt control registers.
+- `frag_lea_bsr_move_subq_bne_jmp`: Short code fragment that loads the address of a fixed memory address into a0, then calls another routine, then copies d0 to the memory at a0 (advancing a0), then subtracts 1 from d7, then branches if the last result was not zero, then jumps to another point in the code.
+- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_lea_bset_bclr_rts`: Short code fragment that loads the address of a fixed memory address into a0, then sets bit 3 of the memory at a0, then sets bit 7 of the memory at a0, then clears bit 3 of the memory at a0, then returns.
+- `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_4`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `consume_bytes_from_buffer`: If the flag at offset 16 of the structure in a6 is zero, reads bytes from the buffer pointed to by offset 8 into d0, advancing the pointer and decrementing the count at offset 12.
+- `frag_bsr_move_movem_rts_2`: Short code fragment that calls another routine, then copies the top of the stack to d0, then restores saved registers from the stack, then returns.
+- `frag_bsr_cmp_bne_move_bra_2`: Short code fragment that calls another routine, then compares d1 with the memory at an offset from a6, then branches if the last result was not zero, then compares d2 with the memory at an offset from a6, then branches if the last result was not zero, then copies d0 to the memory at an offset from a6, then jumps to another point in the code.
+- `step_motor_and_seek_track`: Stores three parameters from d0, d1, and d2 into offsets 4, 0, and 2 of the structure in a6, then toggles bits in CIAB_PRB to control a disk drive motor.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `read_disk_track_data_and_verify`: Configures disk hardware by writing DSKSYNC to 17545, setting ADKCON twice, loading a data buffer address into DSKPTH, clearing INTREQ, enabling DMA via DMACON, and setting DSKLEN.
+- `sum_table_entries_and_check`: Stores d0 at offset 20 of the structure in a6, calls another routine, then loops 128 times summing longwords from a table pointed to by offset 28 of a0 into d0.
+- `frag_move_lea_rts_2`: Short code fragment that copies the memory at an offset from a0 to the memory at an offset from a6 (2 times in a row), then loads the address of the memory at an offset from a0 into a0, then copies a0 to the memory at an offset from a6, then returns.
+- `scan_disk_records_for_marker`: Loads the address of a data area at decimal 74568 into a0, copies it to a1, and loops up to 10 times calling another routine that advances a0.
+- `frag_addq_bsr_rts_3`: Short code fragment that adds 2 to a0, then calls another routine (5 times in a row), then returns.
+- `frag_move_bra_16`: Short code fragment that copies 4 to d0, then jumps to another point in the code.
+- `frag_move_bra_17`: Short code fragment that copies 16 to d0, then jumps to another point in the code.
+- `interleave_bits_across_blocks`: Runs the bit-interleave step for 128 output longs, pairing each source long with the long 128 positions later in the buffer.
+- `frag_ext_divu_move_clr_swap_cmp_bcs_sub_3`: Short code fragment that sign-extends d0, then divides d0 by 22 (unsigned), then copies d0 to d1, then clears d2, then swaps the halves of d0, then compares d0 with 11, then branches if the carry flag is set, then copies 1 to d2, then subtracts 11 from d0, then returns.
+- `frag_subq_bne_rts_3`: Short code fragment that subtracts 1 from d0, then branches if the last result was not zero, then returns.
+- `initialize_display_and_coppper`: Clears 32 color registers starting at COLOR00 using a loop, then writes display configuration values to BPLCON0, BPLCON1, BPLCON2, DIWSTRT, DIWSTOP, DDFSTRT, DDFSTOP, BPL1MOD, and BPL2MOD. It loads the address of a coppper list into COP1LCH, triggers COPJMP1 to activate it, reads VPOSR from DMACON area, and writes 33664 to DMACON to enable DMA.
+- `decompress_and_load_bitplane_data`: Calls another routine with a constant, then loops over a small table calling another routine to compare values.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_2`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
@@ -416,18 +441,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `nop_padding_29`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_30`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `frag_move_rte_bra`: Short code fragment that copies 32767 to a fixed memory address, then returns from the exception, then jumps to another point in the code.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `initialize_interrupts_and_dma`: Calls a padding routine and a jump-table entry, then writes to CIAA and CIAB interrupt control registers, DMACON, and INTENA to configure the Amiga's interrupt and DMA subsystems during startup.
-- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
-- `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
-- `jump_vector_entry_4`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `setup_display_registers`: Clears 32 color registers starting at COLOR00, then programs BPLCON0, BPLCON1, BPLCON2, DIWSTRT, DIWSTOP, DDFSTRT, DDFSTOP, BPL1MOD, and BPL2MOD to configure the display geometry and bitplane layout.
-- `decompress_and_load_bitplanes`: Calls helper routines to read compressed data, then decompresses it into chip memory in a nested loop structure covering 86 rows across multiple column bands.
 
 ### main (raw code file, load address unknown)
 

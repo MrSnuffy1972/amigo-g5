@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901664 top-level bytes in 130 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 15 of 15 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 913 of 913 named (0 author symbols), 913 of 913 described (266 by rule, 469 by the local model) |
+| Functions named and described | pass, 932 of 932 named (0 author symbols), 932 of 932 described (285 by rule, 471 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 10037 of 10037 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 4683 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 25020 of 25021 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 25785 of 25786 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 290004 |
-| code | 84398 |
-| data | 467130 |
+| code | 85230 |
+| data | 466298 |
 | padding | 29924 |
 | unused | 30208 |
 
@@ -28,16 +28,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | type | 2 | 434 | 15 |
-| Dir | 2 | 855 | 18 |
+| Dir | 2 | 903 | 24 |
 | Echo | 2 | 241 | 10 |
 | Execute | 2 | 117 | 2 |
-| Copy | 2 | 1451 | 67 |
+| Copy | 2 | 1636 | 75 |
 | Makedir | 2 | 211 | 4 |
 | wait | 2 | 395 | 13 |
 | disk-validator | 1 | 386 | 1 |
 | ram-handler | 2 | 1823 | 130 |
-| serial.device | 4 | 1160 | 92 |
-| Castlevania (1990)(Konami)[cr QTX][a].adf:cast | 3 | 18354 | 478 |
+| serial.device | 4 | 1166 | 84 |
+| Castlevania (1990)(Konami)[cr QTX][a].adf:cast | 3 | 18388 | 491 |
 | Castlevania (1990)(Konami)[cr QTX][a].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 82 | 82 |
 | BAMMER (raw code file, load address unknown) | 1 | 0 | 0 |
@@ -141,6 +141,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_byte_at_offset`: Loads a value from memory at an offset from a1, shifts it left by two bits, adds another value from memory at an offset from a1, then stores a byte from a specific offset into the memory at that calculated address.
 - `copy_and_process_bytes`: Copies a byte from a table in a0 to another location in a0, then reads a byte from a table in a0 using an index from a1, calls a routine in a5 with d0 set to 28, and writes a byte to a table in a0 using an offset from a1.
 - `indirect_jump_stub_3`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
+- `frag_bne_moveq_jmp`: Short code fragment that branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `frag_move_lsl_moveq_cmp_ble_bra`: Short code fragment that copies the memory at a1 to d1, then shifts d1 left by 2, then loads 0 into d2, then copies an indexed entry from a0 to d2, then copies d2 to the memory at an offset from a1, then loads 1 into d1, then copies d1 to the memory at an offset from a1, then compares d1 with the memory at an offset from a1, then branches if the comparison was less or equal, then jumps to another point in the code.
+- `frag_moveq_jmp_3`: Short code fragment that loads 255 into d1, then jumps to the address in a6.
+- `scan_fragment_for_terminator_byte`: Computes a byte offset from the structure in a1 by multiplying the value at offset 0 by 4 and adding the value at offset 8, then reads a byte from the table in a0 at that offset.
+- `frag_moveq_add_bra_4`: Short code fragment that loads 1 into d1, then adds the memory at an offset from a1 to d1, then jumps to another point in the code.
+- `frag_moveq_jmp_4`: Short code fragment that loads 0 into d1, then jumps to the address in a6.
 - `update_enemy_timers`: Updates enemy state variables and timers based on condition checks, then branches to another routine.
 - `check_and_update_enemy`: Tests a global variable at offset 332 of the structure in a1, branches to another routine if zero, otherwise updates enemy state variables and returns.
 - `frag_tst_beq_clr_bra`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was zero, then clears the memory at an offset from a1, then jumps to another point in the code.
@@ -213,6 +219,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
 - `conditional_copy_and_call`: Calls routines with specific parameters, conditionally stores values in memory based on a test result, and performs additional calls before branching to another location.
 - `frag_move_lsl_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at an offset from a2 to an indexed entry from a0, then copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at a1 to an indexed entry from a0, then copies the memory at an offset from a1 to the memory at an offset from a2, then jumps to the address in a6.
+- `frag_bra_8`: Short code fragment that jumps to another point in the code.
+- `frag_tst_bne_moveq_jmp_2`: Short code fragment that tests the memory at a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `load_fragment_bytes_and_call_handler`: Reads two bytes from a table indexed by the value at offset 0 of the structure in a1, storing them at offsets 4 and 16 respectively, sets offset 20 to 1, then compares offset 16 against 1 and branches away if greater.
+- `check_fragment_type_and_advance`: Compares the value at offset 24 of the structure in a1 against 39; if not equal it branches away.
+- `frag_tst_beq_moveq_move_bra`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was zero, then loads 1 into d1, then copies d1 to the memory at an offset from a1, then jumps to another point in the code.
+- `advance_fragment_scan_and_shift`: Loops over fragment entries indexed by a base pointer and an index stored at offset 8 of the structure in a1, checking each entry's byte value against 39; when a match is found and the counter at offset 4 exceeds the current index, it reads the next entry's byte into offset 16 and calls a routine via a5 with argument 32.
+- `update_fragment_state_and_spawn`: Decrements the counter at offset 4 and increments the counter at offset 8 of the structure in a1; if offset 4 is no longer less than offset 8, it writes byte 7 into the table in a0 at the indexed position and returns.
 - `verify_and_store_word`: Calls a routine in a5 with d0 set to 20, stores a word from a0 into a table in a1, checks if the value at the new location is zero to set a value in a1, and then calls another routine in a5 with d0 set to 24 before jumping to a6.
 - `copy_and_update_structure`: Copies data from one memory location to another using a calculated offset, updates several fields in a structure, and then jumps to an address in a6 register.
 - `frag_moveq_jmp`: Short code fragment that loads 0 into d1, then jumps to the address in a6.
@@ -238,6 +251,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_and_process_data_3`: Loads data from memory locations, performs shift operations on indices, clears specific memory locations, then calls a processing function with calculated parameters.
 - `load_and_process_data_2`: Loads data from memory at offset 4 of a1 into d2, calculates a value using a constant and stores it in a global variable, then calls another routine with specific parameters.
 - `process_memory_segment`: Loads data from memory, performs a calculation with a constant, calls a function with specific parameters, and then stores the result back to memory before jumping to an address in a6 register.
+- `initialize_fragment_copy_structure`: Copies the value at offset 12 from the source entry in a0 (indexed by d4 times 4) into the destination structure in a1, sets offset 16 to -1, reads a byte from the table in a0 into offset 20, clears offset 24, and computes a pointer value into offset 28.
 
 ### Makedir
 
@@ -402,14 +416,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### serial.device
 
 - `return_constant`: The routine returns the constant a fixed address without performing any other operation.
-- `configure_serial_port_parameters`: Sets configuration values in a structure pointed to by a6, including baud rate and parity, based on data read from a table pointed to by a3.
-- `frag_bclr_andi_beq_bset_cmpi_bne_bra`: Short code fragment that clears bit 0 of the memory at an offset from a6, then clears bit 1 of the memory at an offset from a6, then masks d1 with 15, then branches if the last result was zero, then sets bit 7 of the memory at an offset from a6, then compares d1 with 1, then branches if the last result was not zero, then sets bit 2 of the memory at an offset from a6, then jumps to another point in the code.
-- `frag_bclr_bra`: Short code fragment that clears bit 7 of the memory at an offset from a6, then clears bit 2 of the memory at an offset from a6, then jumps to another point in the code.
-- `initialize_serial_port`: Sets up the serial port by configuring control registers and initializing device state, then updates global variables based on the initialization result.
-- `verify_timer_status`: Calls a library function to check a timer status and, if the return value is not zero, sets a byte at offset 31 of a structure to 11; otherwise, it branches to initialize_serial_hardware_2.
-- `initialize_serial_hardware_2`: Sets up serial hardware registers including interrupt control and CIA port configurations, initializes counters and status bytes, then returns.
 - `initialize_serial_device_state`: The routine clears several fields in a device structure pointed to by a register, copies a value from a register into a field and into multiple other fields, and writes shifted versions of that value into two further fields.
-- `initialize_serial_hardware`: Clears three longwords in a structure, sets the interrupt enable register, modifies CIA port bits, calls two library vectors, calls another routine, clears a bit in a structure, calls another routine, and calls a library function if a bit is set in a structure.
 - `frag_move_cmpi_bhi_clr_lsl_lea_movea_jm`: Short code fragment that copies 5 to the memory at an offset from a1, then copies the memory at an offset from a1 to d0, then compares d0 with 11, then branches if the comparison was higher (unsigned), then clears the memory at an offset from a1, then shifts d0 left by 2, then loads the address of a location in the code into a0, then copies an indexed entry from a0 to a0, then jumps to the address in a0.
 - `check_flag_and_call_handler`: The routine tests a byte at an offset from a pointer in A1 against a mask and, if the test passes, calls a handler routine obtained from a table via A6.
 - `set_byte_and_test_flag`: The routine stores 253 at an offset from a pointer in A1 and, if a byte at another offset from the same pointer is clear for mask 81, calls a handler obtained from a structure pointed to by A6.
@@ -458,7 +465,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decrement_indexed_table_lookup`: The routine checks a flag byte in a structure pointed to by a register and conditionally decrements a short index.
 - `write_byte_to_structure`: The routine stores a constant byte at an offset from a pointer in A1.
 - `compute_serial_divisor`: The routine computes a divisor from a value in the A6 structure using a constant that may be changed by a character test, stores the result in a field of the A6 structure and a global variable, clears a flag, and conditionally sets bits in the global variable and a flag based on a character and a flag test.
-- `compute_serial_divisor_and_flags`: The routine divides an input value by the low word of another input and stores the result in a structure field, copies that field to a global variable, clears a flag bit in a byte field, and conditionally sets a high bit in the global variable and a flag bit in the byte field based on two structure bytes.
 - `initialize_serial_device_6`: The routine obtains a device structure via a library call, writes fields in the structure with a pointer, a library base, a size constant and a pointer to another routine, then installs empty handler pointers into the structure and sets a global variable before returning success.
 - `initialize_serial_device_5`: The routine calls several empty or setup routines, writes constant bytes and pointers into a structure pointed to by a register, installs handler pointers by calling another routine and storing the returned values, and sets a global variable to a constant before returning a constant.
 - `initialize_io_request`: The routine stores the A0 pointer into a field of the A1 structure, writes constants and pointers into fields of the A0 structure, including a pointer to a global variable and values from A3 and A6, and returns.
@@ -677,6 +683,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_cmp_bne_moveq_bra_16`: Short code fragment that compares d4 with 40, then branches if the last result was not zero, then loads 32 into d0, then jumps to another point in the code.
 - `frag_cmp_bne_moveq_bra_17`: Short code fragment that compares d4 with 137, then branches if the last result was not zero, then loads 35 into d0, then jumps to another point in the code.
 - `frag_bra_moveq_cmp_bcc_asl_move_jmp_2`: Short code fragment that jumps to another point in the code, then loads 0 into d0, then jumps to another point in the code, then compares d0 with 30, then branches if the carry flag is clear, then shifts d0 left by 1, then copies a location in the code to d0, then jumps to another point in the code, then loads 0 into d0, then jumps to another point in the code.
+- `frag_cmp_bne_moveq_bra_18`: Short code fragment that compares d4 with 18, then branches if the last result was not zero, then loads 33 into d0, then jumps to another point in the code.
+- `frag_bra_9`: Short code fragment that jumps to another point in the code.
+- `frag_cmp_bne_moveq_bra_19`: Short code fragment that compares d4 with 65, then branches if the last result was not zero, then loads 35 into d0, then jumps to another point in the code.
+- `frag_bra_10`: Short code fragment that jumps to another point in the code.
+- `frag_cmp_bne_moveq_bra_20`: Short code fragment that compares d4 with 5, then branches if the last result was not zero, then loads 34 into d0, then jumps to another point in the code.
+- `frag_bra_11`: Short code fragment that jumps to another point in the code.
+- `frag_cmp_bne_moveq_bra_21`: Short code fragment that compares d4 with 14, then branches if the last result was not zero, then loads 36 into d0, then jumps to another point in the code.
+- `frag_bra_12`: Short code fragment that jumps to another point in the code.
+- `frag_cmp_bne_moveq_bra_22`: Short code fragment that compares d4 with 150, then branches if the last result was not zero, then loads 32 into d0, then jumps to another point in the code.
+- `frag_cmp_bne_moveq_bra_23`: Short code fragment that compares d4 with 281, then branches if the last result was not zero, then loads 34 into d0, then jumps to another point in the code.
+- `frag_bra_13`: Short code fragment that jumps to another point in the code.
+- `frag_cmp_bne_moveq_bra_24`: Short code fragment that compares d4 with 102, then branches if the last result was not zero, then loads 33 into d0, then jumps to another point in the code.
+- `frag_bra_moveq_cmp_bcc_asl_move_jmp_3`: Short code fragment that jumps to another point in the code, then loads 0 into d0, then jumps to another point in the code, then compares d0 with 30, then branches if the carry flag is clear, then shifts d0 left by 1, then copies a location in the code to d0, then jumps to another point in the code, then loads 0 into d0, then jumps to another point in the code.
 - `process_enemy_spawners`: The routine checks several global state flags and, when conditions are met, calls other routines to create or update enemy objects with parameters derived from global variables and then copies flag words.
 - `clear_enemy_slot`: The routine clears a per-entity slot in a table when the entity is not in a specific state.
 - `check_table_for_value`: The routine iterates over a table of short values and calls another routine for each entry that is not equal to a specific constant.

@@ -7,20 +7,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1802384 top-level bytes in 38 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 6 raw-word lines |
-| Functions named and described | pass, 211 of 211 named (0 author symbols), 211 of 211 described (41 by rule, 90 by the local model) |
+| Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 7 raw-word lines |
+| Functions named and described | pass, 230 of 230 named (0 author symbols), 230 of 230 described (46 by rule, 104 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 26 of 26 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 26537 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6064 of 6064 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7030 of 7030 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 357278 |
-| code | 19558 |
-| data | 1073436 |
-| padding | 9584 |
+| code | 22640 |
+| data | 1070353 |
+| padding | 9585 |
 | unused | 342528 |
 
 ## Code units
@@ -29,12 +29,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | More | 19 | 2321 | 79 |
 | Assign | 2 | 435 | 7 |
-| Dir | 2 | 638 | 11 |
+| Dir | 2 | 716 | 14 |
 | Lab | 1 | 2 | 1 |
 | Execute | 2 | 117 | 2 |
-| Copy | 2 | 775 | 42 |
+| Copy | 2 | 1451 | 51 |
 | Makedir | 2 | 211 | 4 |
-| CD | 2 | 282 | 5 |
+| CD | 2 | 494 | 12 |
 | EndIf | 1 | 2 | 1 |
 | If | 2 | 413 | 15 |
 | IconX | 12 | 806 | 37 |
@@ -205,6 +205,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `initialize_library_access`: This routine calls a routine that opens libraries, finds a task, and allocates memory, and is also called by a forward call stub.
 - `execute_relative_jump`: This routine consists of two instructions and is called by a routine that opens libraries and manages tasks.
+- `select_direction_entry_slot`: Clears offset 12 of the structure in a1, computes a value from d2 shifted left by two minus one and stores it at offset 16.
+- `frag_addq_move_cmp_bge_moveq_jmp`: Short code fragment that adds 1 to the memory at an offset from a1, then copies the memory at an offset from a1 to d1, then compares d1 with the memory at an offset from a1, then branches if the comparison was greater or equal, then loads 255 into d1, then jumps to the address in a6.
+- `process_direction_entry`: Stores bytes from offsets 11 and 15 of the structure in a1 into a buffer indexed by offset 0 times four, calls a routine via pointer at offset 216 of a global base with command 32, then branches on whether the result equals 10 or -1.
 - `initialize_entity_state_and_loop_entities`: Initializes several fields in a structure pointed to by a1, including setting a value at offset 224 to 0 and offset 244 to a fixed address, then enters a loop that checks flags in a structure pointed to by piVar4 and performs conditional updates and calls to other routines.
 - `update_entity_data`: Tests a longword at offset 332 of a structure in a1; if it is zero, it branches to another location, otherwise it loads three longwords from offsets 86, 48, and 8 of the structure into d1, d2, and d3, loads the constant 368 into d0, calculates a new address in a4, calls a routine through a pointer in a5, stores the value from d1 into offset 320 of the structure in a1, and branches to another routine.
 - `clear_entity_flag_if_set`: Tests a longword at offset 320 of a structure in a1; if non-zero, it clears that longword and branches to another routine, otherwise it branches to another routine.
@@ -268,6 +271,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
 - `update_structure_pointers_2`: Calls a routine using a pointer from offset 284 of a2, and if the result is not zero, writes a longword from offset 604 of a2 into a table in a0 and updates offset 604 of a2.
 - `update_structure_pointers`: Writes a long value from offset 27c of a2 into a table at an offset in a0 calculated from offset 4 of a1, then writes the value from offset 4 of a1 into the table at the calculated offset, and finally stores the value from offset 4 of a1 into offset 27c of a2.
+- `allocate_copy_structure_slot`: Calls a routine via pointer at offset 432 of a global base with command 20, stores the result at offset 8 of the structure in a1, and branches to an alternate path if zero.
+- `frag_moveq_jmp`: Short code fragment that loads 0 into d1, then jumps to the address in a6.
+- `frag_moveq_move_tst_beq_lsl_bra`: Short code fragment that loads 255 into d4, then copies d4 to the memory at an offset from a1, then tests d3, then branches if the last result was zero, then copies d3 to d5, then shifts d5 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then copies d3 to the memory at an offset from a1, then jumps to another point in the code.
+- `initialize_copy_object_fully`: Calls multiple routines via pointers from a global base table using commands 36, 24, 28, 32, and 130 to allocate and initialize numerous fields of the structure in a1 at offsets 12 through 60.
+- `allocate_copy_from_global_index_3`: Calls another routine via the pointer at offset 296 of a2 with an address derived from offset 316 of a4 and the value at offset 4 of a1, then calls one unnamed routine.
+- `check_type_byte_and_branch`: Tests the long at offset 632 of a2 and branches away if zero.
+- `allocate_copy_from_global_index_2`: Computes a long-word count by right-shifting the value at offset 296 of a4 by two, stores it at offset 20 of a1, and clears the long at offset 52 of a1.
+- `allocate_copy_from_global_index`: Calls a routine via pointer at offset 296 of a2 with an address derived from offset 316 of a4 and the value at offset 4 of a1.
+- `allocate_single_copy_entry`: Calls a routine via pointer at offset 28 of a4 with the value from offset 4 of a1 as input and stores the result at offset 12.
 
 ### Makedir
 
@@ -283,6 +295,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_and_update_object_metadata`: Updates a bit in a byte via a pointer, calculates and stores several word-aligned offsets into a structure pointed to by a1, and performs a series of calls to another routine to update various fields in a structure pointed to by a2 based on conditional checks of table values.
 - `process_indexed_data`: Calls a routine using an offset from a4, then checks a value in a table using an index from a1; if that value is non-zero, it calls another routine to update offset 608 of a2 and potentially performs further calls to update offset 608 and offset 20 of a1.
 - `handle_complex_data_updates`: Calls another routine with various parameters, updates offset 440 of a1, performs several calls to another routine using values from a1 and a2, and conditionally updates a value in a table and offset 600 of a2.
+- `initialize_cd_from_parent_chain_2`: If the long in d4 is nonzero it branches away; otherwise it stores a zero byte into the buffer in a0 at an index computed from d2 shifted left by two, decrements the word at offset 8 of a1, and compares the long at offset 0 of a1 to zero.
+- `initialize_cd_from_parent_chain`: Copies the value at offset 0 of a1 into offset 12, then if nonzero branches to another routine.
+- `initialize_cd_structure_fields`: Calls routines via pointers at offsets 140 and 40 of a global base with commands 28 and 32, storing results at offsets 16 and 20.
+- `frag_move_moveq_movea_jsr_tst_bne_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then loads 48 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
+- `validate_cd_entry_availability`: Calls a routine via pointer at offset -84 of a4 with command 48 using the value at offset 0 of a1.
+- `copy_bytes_between_buffers`: Reads a byte from a buffer at an index formed by offset 4 of a1 shifted left by two plus the value at offset 32, compares it to 58, and if not equal increments offset 32 and writes byte 47 there.
+- `frag_move_lsl_moveq_add_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then loads 0 into d2, then copies an indexed entry from a0 to d2, then adds the memory at an offset from a1 to d2, then copies the memory at an offset from a1 to d3, then shifts d3 left by 2, then copies d2 to an indexed entry from a0, then loads 255 into d1, then jumps to the address in a6.
 
 ### EndIf
 

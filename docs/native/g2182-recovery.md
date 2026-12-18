@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (903820 top-level bytes in 16 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 274 of 274 named (0 author symbols), 274 of 274 described (41 by rule, 60 by the local model) |
+| Functions named and described | pass, 275 of 275 named (0 author symbols), 275 of 275 described (41 by rule, 61 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2803 of 2803 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 6513 of 6513 instructions identical in start and length, 0 mismatches |
@@ -33,7 +33,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | diskfont.library | 13 | 830 | 53 |
 | MegaBall (1991)(E. Mackey)(SW)[a3].adf:MEGABALL | 3 | 3636 | 85 |
 | MegaBall (1991)(E. Mackey)(SW)[a3].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 689 | 45 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 689 | 46 |
 
 ## Cases handled
 
@@ -305,6 +305,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `spin_after_task_setup`: Its decoded body only spins in an infinite loop with no exit.
+- `close_and_open_library`: Opens a library by name using exec.OldOpenLibrary, then closes it with exec.CloseLibrary, and returns 5.
 - `free_node_when_countdown_ends_3`: Calls two routines to tear down a node and decrements a countdown field.
 - `finish_node_or_defer_release`: When the countdown in a node has reached zero it removes the node, releases its memory and returns a stored result.
 - `close_library_and_free_node`: Calls routines that close a library and free a node's memory, then returns a stored result word from the node.

@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901160 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 432 of 432 named (72 author symbols), 432 of 432 described (225 by rule, 140 by the local model) |
+| Bytes classified (901176 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 1 raw-word lines |
+| Functions named and described | pass, 433 of 433 named (72 author symbols), 433 of 433 described (225 by rule, 140 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1274 of 1274 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9124 of 9124 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9128 of 9128 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 691 |
-| code | 33058 |
+| code | 33074 |
 | data | 36050 |
 | padding | 1409 |
 | unused | 829952 |
@@ -30,10 +30,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Diablo v1.0 (1986)(Extended Software).adf:Diablo | 122 | 9109 | 430 |
 | Diablo v1.0 (1986)(Extended Software).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 
 ## Cases handled
 
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 16 bytes, added as run-time units
 
 ## Cracktros (kept, not protection)
 
@@ -486,3 +488,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_movea_jsr_move_ori`: Short code fragment that copies a fixed memory address to a7, then calls another routine, then copies 20 to the stack, then calls another routine, then merges 116 into d0.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_link_move_unlk_rts_2`: Short code fragment that creates a stack frame in a6, then copies the memory at an offset from a6 to a fixed memory address, then removes the stack frame held in a6, then returns.

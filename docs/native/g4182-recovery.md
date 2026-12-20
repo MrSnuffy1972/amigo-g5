@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (903894 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 21 raw-word lines |
-| Functions named and described | pass, 34 of 34 named (0 author symbols), 34 of 34 described (11 by rule, 20 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 803 of 803 (100.00%) |
+| Bytes classified (911712 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 1 raw-word lines |
+| Functions named and described | pass, 50 of 50 named (0 author symbols), 50 of 50 described (23 by rule, 21 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 808 of 808 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 930 of 959 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1115 of 1115 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 1668 |
-| code | 2696 |
-| data | 49860 |
-| padding | 774 |
+| asset | 5884 |
+| code | 3848 |
+| data | 52318 |
+| padding | 766 |
 | unused | 848896 |
 
 ## Code units
@@ -29,16 +29,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Knobelix (1990)(Gameworld)(De)[cr Defjam].adf:knobelix.exe | 1 | 27 | 1 |
 | Knobelix (1990)(Gameworld)(De)[cr Defjam].adf:bootblock | 1 | 10 | 1 |
-| logged disk load from Knobelix (1990)(Gameworld)(De)[cr Defjam].adf | 1 | 87 | 4 |
-| logged disk load from Knobelix (1990)(Gameworld)(De)[cr Defjam].adf | 1 | 106 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 209 | 10 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 33 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 74 | 4 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 358 | 4 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 49 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 156 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 334 | 29 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 588 | 15 |
 
 ## Cases handled
 
@@ -47,10 +40,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - prefix run f100 ignored: it logged 87211 PCs the canonical run never executed (not a prefix of it)
 - prefix run f50 ignored: it logged 87211 PCs the canonical run never executed (not a prefix of it)
-- knobelix (1990)(gameworld)(de)[cr defjam]/Knobelix (1990)(Gameworld)(De)[cr Defjam].adf: 87 executed PCs whose RAM was overwritten before any snapshot match its bytes 444944-445232: recovered as a unit run at an address
-- knobelix (1990)(gameworld)(de)[cr defjam]/Knobelix (1990)(Gameworld)(De)[cr Defjam].adf: 52 executed PCs whose RAM was overwritten before any snapshot match its bytes 456000-456352: recovered as a unit run at an address
-- 650 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 8 first-run image unit(s) in 1 version group(s); 528 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
-- knobelix (1990)(gameworld)(de)[cr defjam]/Knobelix (1990)(Gameworld)(De)[cr Defjam].adf: 2 logged loads cover 0 bytes of the image
+- runtime segment an address (play-lgpwide): 144 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 293 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 357 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 
 ## Cracktros (kept, not protection)
 
@@ -71,64 +63,59 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
 
-### logged disk load from Knobelix (1990)(Gameworld)(De)[cr Defjam].adf
-
-- `frag_moveq_bra`: Short code fragment that loads 72 into d5, then loads 6 into d1, then jumps to another point in the code.
-- `decode_rle_run_segment`: Reads bytes from a run-length encoded data stream pointed to by a1, shifting bits out of a 32-bit bit-buffer in d0 (refilling via pop_bit_and_shift_sprite when empty) to determine the segment type: a byte 101 signals an RLE repeat where the next two bytes give a count and fill value that are written repeatedly to the output buffer at a5, while other values indicate literal copy segments.
-- `pop_bit_and_shift_sprite`: Pops a long from the stack into d0, stores its low byte as a word at the address in a5, sets the extend flag via a CCR move, then rotates d0 right by one bit.
-- `shift_bits_with_refill_loop`: Loops a number of times given by d1 (counting down from d1 to zero), each iteration shifting d0 right by one bit; when d0 becomes zero it calls another routine to reload a new value into d0 and continues the loop.
-
-### logged disk load from Knobelix (1990)(Gameworld)(De)[cr Defjam].adf
-
-- `copy_block_and_decode_bits`: Copies a block of bytes from a source table at address a fixed address into a destination buffer starting at a global pointer, advancing both pointers until the destination reaches an offset computed as that pointer plus 11432.
-- `frag_ori`: Short code fragment that merges 0 into d0 (3 times in a row), then does the same 3 steps again, then merges 0 into d0.
-- `is_data_table_region`: Contains sixteen no-op words that decode as ori.b #0 to d0, which change nothing; this range is a data table referenced by address rather than executable code.
-
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_lsr_bne_bsr_bcs`: Short code fragment that shifts d0 right by 1, then branches if the last result was not zero, then calls another routine, then branches if the carry flag is set.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
+- `decompress_rle_bitstream_to_buffer`: Copies bytes from a source table into a working buffer, then decodes an RLE bitstream by reading variable-length codes through a bit-shifting routine and writing decoded bytes (looked up from the buffer at computed offsets) into a destination area pointed to by a global pointer offset by an address.
+- `read_byte_and_set_carry`: Pops a longword from the stack pointed to by a0 into d0, copies the low byte into d7 and stores it as a word at a5, sets the entire condition code register to 16 (which clears all flags except the extend flag), then rotates d0 right through carry by one bit position and returns.
+- `shift_bits_with_carry_loop`: Decrements a counter in d1, then loops shifting d0 right by one bit; when d0 becomes zero it calls another routine to refill d0 and adds the carry flag into d2 via addx before continuing the loop.
 - `frag_bra`: Short code fragment that jumps to another point in the code.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `init_chipset_clear_chip_ram`: Swaps 3268 longwords between chip RAM at address a fixed address and a code area, saves custom register states, disables all interrupts and DMA, then zeroes two large chip-RAM regions (at a fixed address and a fixed address).
-- `is_data_table_region_2`: Consists of eighteen no-op words that decode as ori.b #0 to d0 and are not functional code; the region is a data table accessed by pointer, not executed as instructions.
-- `advance_two_animation_frames`: Advances two independent animation state machines by decrementing each frame counter; when a counter reaches zero it advances an index (wrapping at 32 entries) and reloads the next delay from a table.
-- `tick_and_dispatch_event`: Decrements a 16-bit counter at a global variable pointed to by a5; when it reaches zero, resets the counter to 1, reads an index from a global word, multiplies it by 2, and uses a nibble extracted from a table entry to jump through a dispatch table via jsr.
+- `init_display_and_wait_input`: Swaps chip memory mapping, disables all DMA and interrupts, clears chipset memory regions, builds a display data table from a source pattern, installs a copper list pointer, enables vertical blank and blitter interrupts, calls a subroutine via the interrupt vector, then waits for a joystick fire button before restoring the original configuration.
+- `swap_chip_config_and_copy_block`: ORs a value from d1 with three constants and stores the results as words at offsets 150, 154, and 158 of the structure in a6, then calls another routine.
+- `run_vblank_scroll_handler`: Saves all data and address registers, loads the custom chipset base into a6, then processes two independent scroll channels by indexing into word tables at offsets 0 and 32 of a structure in a0 using a byte offset from a global variable, adding the result to accumulated values at offsets 64 and 68.
+- `advance_timer_and_dispatch_handler`: Checks bit 6 of CIAA_PRA; if set, decrements a countdown word at offset 4 of the structure in a5 and returns early when it is still nonzero.
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
 - `frag_bra_3`: Short code fragment that jumps to another point in the code.
 - `frag_bra_4`: Short code fragment that jumps to another point in the code.
 - `frag_bra_5`: Short code fragment that jumps to another point in the code.
-- `store_pointer_by_type`: If d1 equals 1, stores the address held in an unaffiliated register into the memory location pointed to by a5; otherwise it returns without modifying anything.
-- `shift_and_pack_word_arrays`: Shifts 48 forward-moving 4-byte entries downward through a table starting at offset 3042, then reads a signed index from a global variable, clamps it to zero if negative, and stores the result; it then shifts 48 entries backward through a second table starting at offset 3582, stores the same value, and advances the global index by 2.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `unpack_bitmapped_sprite_rows`: Reads 303 rows of 48 bytes each from chip memory at address a fixed address, shifting each byte right by one with the carry-in from the previous row's least-significant bit, and writes the result to a destination buffer starting at a fixed address; both source and destination advance by 49 bytes per row.
-- `decompress_font_to_bitplanes`: Loops 11 times over rows of 40 characters each, reading a character code from the source in a1, subtracting 32, multiplying by 8 to index an 8-byte font glyph table, and writing each of the 8 glyph bytes into consecutive planar bitplane positions at offsets 96, 192, 288, 384, 480, 576, 672, and 0 within a chip memory buffer starting at a fixed address; then calls another routine to unpack the result.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `fill_table_with_pattern`: Performs nested loops to write the value 511 into a table, using a value loaded from a source pointer and performing bitwise operations on it.
-- `initialize_chipset_with_divider_value`: Saves all data and address registers on the stack, stores d0 as a word at offset 576 of the structure in a0, copies it into d7, then calls an initialization routine with a pointer to offset 384 of that structure and the source buffer in a1; subsequently calls a division-series calculation routine with the same value in d0 before restoring all registers.
-- `calculate_division_series`: Calculates the result of dividing values from one table by a value in a register and stores the results in a third table through a loop of 96 iterations.
-- `accumulate_and_pack_word_data`: If a counter at offset 576 of the structure in a0 is zero, selects the buffer at offset 384 as input; otherwise decrements that counter and adds 96 words from the caller's buffer into the one at offset 192.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
 - `frag_bra_6`: Short code fragment that jumps to another point in the code.
-- `initialize_four_data_structures`: Saves registers a0 through a3 on the stack, then makes four consecutive calls to an initialization routine, each time loading the address of a different source table into a0 before the call.
-- `initialize_object_from_template`: Clears multiple byte fields at offsets 48 through 61, word fields at offsets 40, 42, and 44, and long fields at offsets 20, 24, and 28 of the structure in a0, then sets byte offset 58 to 1.
-- `process_level_event_stream`: Iterates through a byte stream pointed to by offset 16 of the structure in a0, dispatching on tag bytes from decimal 128 to 135 to load sprite pointers, background data, and scroll parameters into fields of the main state structure.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `frag_movem_bsr_move_rte`: Short code fragment that saves registers on the stack, then calls another routine, then copies a fixed memory address to d0, then copies 8192 to a fixed memory address, then restores saved registers from the stack, then returns from the exception.
-- `dispatch_or_return_byte`: ORs the low byte of d0 with a constant value of 16 and returns the result; if the ORed value is zero it calls another routine three times and then calls it once more, returning its result.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
+- `frag_bra_7`: Short code fragment that jumps to another point in the code.
+- `frag_bra_8`: Short code fragment that jumps to another point in the code.
+- `frag_bra_9`: Short code fragment that jumps to another point in the code.
+- `frag_bra_10`: Short code fragment that jumps to another point in the code.
+- `frag_bra_11`: Short code fragment that jumps to another point in the code.
+- `frag_bra_12`: Short code fragment that jumps to another point in the code.
+- `frag_bra_13`: Short code fragment that jumps to another point in the code.
+- `frag_bra_14`: Short code fragment that jumps to another point in the code.
+- `frag_bra_15`: Short code fragment that jumps to another point in the code.
+- `frag_bra_16`: Short code fragment that jumps to another point in the code.
+- `dispatch_sprite_command_handler`: A jump table dispatcher that branches on a command value in d1: one path extracts bits 8-15 of d1, shifts left by 6 to index into a table at offset 704, masks the low byte of d1 and calls another routine with it as input; other paths store d1 directly into offsets 0, 2, or 4 of the structure pointed to by a5.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `shift_and_pack_word_arrays`: Shifts 48 forward-moving 4-byte entries downward through a table starting at one address by copying each entry from two words ahead.
+- `unpack_bitmapped_sprite_rows`: Reads 303 rows of 48 bytes each from chip memory at address a fixed address, shifting each byte right by one with the carry-in from the previous row's least-significant bit, and writes the result to a destination buffer starting at a fixed address.
+- `decompress_font_to_bitplanes`: Loops 11 times over rows of 40 bytes each, reading a character code from the source in a1, subtracting 32, multiplying by 8 to index an 8-byte font glyph table, and writing each of the 8 glyph bytes into consecutive planar bitplane positions at offsets 96, 192, 288, 384, 480, 576, 672, and 0 within a chip memory buffer starting at address a fixed address.
+- `frag_lea_bsr_rts`: Short code fragment that loads the address of a location in the code into a1, then calls another routine, then returns.
+- `fill_table_with_pattern`: Performs nested loops to write the value 511 into a table, using a value loaded from a source pointer and performing bitwise operations on it.
+- `initialize_chipset_with_divider_value`: Saves all data and address registers on the stack, copies d0 into a6 and a5, stores d0 as a word at offset 576 of the structure in a0, then calls a fill-table routine with a pointer to offset 384.
+- `calculate_division_series`: Calculates the result of dividing values from one table by a value in a register and stores the results in a third table through a loop of 96 iterations.
+- `accumulate_and_pack_word_data`: If a counter at offset 576 of the structure in a0 is zero, selects the buffer at offset 192 as input; otherwise decrements that counter and adds 96 words from the caller's buffer into the one at offset 192.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_bra_17`: Short code fragment that jumps to another point in the code.
+- `frag_bra_18`: Short code fragment that jumps to another point in the code.
+- `frag_bra_19`: Short code fragment that jumps to another point in the code.
+- `initialize_four_data_structures`: Saves registers a0 through a3 on the stack, then makes four consecutive calls to a routine that initializes a data structure, each time loading the address of a different source table into register a0 before the call, and finally restores the saved registers and returns.
+- `initialize_object_from_template`: Clears multiple byte fields at offsets 48 through 61, word fields at offsets 40, 42, and 44, and long fields at offsets 20, 24, and 28 of the structure in a0, then sets byte offset 58 to 1.
+- `process_sprite_channel_commands`: Processes a command stream for a sprite channel structure pointed to by a0, handling opcode bytes 128 through 132 to load graphics data into chip memory via DMACON writes, set animation frame pointers, configure collision masks, and reset state.
+- `frag_move_rts`: Short code fragment that copies 16384 to a fixed memory address, then copies 1 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then copies 49152 to a fixed memory address, then copies 15 to a fixed memory address, then returns.
+- `frag_move_lea_tst_bne_movea_rts`: Short code fragment that copies a0 to the stack, then loads the address of a location in the code into a0, then tests the memory at an offset from a0, then branches if the last result was not zero, then copies the memory at an offset from a0 to the memory at an offset from a0, then copies 1 to the memory at an offset from a0, then copies the top of the stack to a0, then returns.
+- `frag_move_rts_2`: Short code fragment that copies 1 to a fixed memory address, then returns.
+- `frag_move_lea_eori_movea_rts`: Short code fragment that copies a0 to the stack, then loads the address of a location in the code into a0, then exclusive-ors 1 into the memory at an offset from a0, then copies the top of the stack to a0, then returns.
+- `toggle_channel_active_flag`: Selects one of four channel entries from a pointer table using the low two bits of d0, then toggles the active flag at offset 61.
+- `initialize_channel_from_template`: Checks a global gate byte at offset 5 of a control structure; if zero, selects one of four channel entries from a pointer table using bits 4-5 of d0 and verifies its active flag at offset 61 is clear.
+- `process_pending_command_byte`: Clears byte offset 2 of a global control structure, then if byte offset 3 is nonzero copies it to offset 1 and clears offset 3.
+- `frag_movem_bsr_move_rte`: Short code fragment that saves registers on the stack, then calls another routine, then copies a fixed memory address to d0, then copies 8192 to a fixed memory address, then restores saved registers from the stack, then returns from the exception.
+- `manage_audio_channel_state`: Checks a global flag word and clears all four audio channel volume registers at offsets 160, 176, 192, and 208 of the custom chip when set, then manages a multi-phase state machine using byte fields in a local structure to control playback transitions.

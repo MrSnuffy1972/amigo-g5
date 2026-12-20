@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (913696 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 401 of 401 named (0 author symbols), 401 of 401 described (129 by rule, 252 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 246 of 246 (100.00%) |
+| Bytes classified (905744 top-level bytes in 75 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 73 of 73 units identical (bytes and relocations), 51 raw-word lines |
+| Functions named and described | pass, 320 of 320 named (0 author symbols), 320 of 320 described (120 by rule, 180 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 292 of 292 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7593 of 7593 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5161 of 5161 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 232 |
-| code | 13216 |
-| data | 301177 |
-| padding | 1055 |
+| code | 3764 |
+| data | 302653 |
+| padding | 1079 |
 | unused | 598016 |
 
 ## Code units
@@ -29,14 +29,485 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Nostalgium (19xx)(Triad).adf:nostalgium.exe | 1 | 216 | 5 |
 | Nostalgium (19xx)(Triad).adf:bootblock | 1 | 24 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3065 | 154 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
 | Nostalgium (19xx)(Triad).adf:nostalgium.exe#unpacked | 3 | 4288 | 241 |
 
 ## Cases handled
 
-- runtime segment an address (play-lgpwide): 59 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc01): 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - nostalgium (19xx)(triad)/Nostalgium (19xx)(Triad).adf:nostalgium.exe: crunched executable decrunched by XFDMaster (Titanics Cruncher 1.1 (xfd), 280276 -> 476640 bytes), 164 of 172 windows confirmed in reference RAM: recovered as a hunk executable
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 immediate
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (29 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (43 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (29 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (43 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (29 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (56 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (42 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (56 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (42 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (42 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (56 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (29 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (42 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (42 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (56 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (56 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (41 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (27 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (14 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (29 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (42 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (56 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (49 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (14 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (27 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (27 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (41 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (49 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (22 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (14 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (27 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (41 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (13 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (13 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (27 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (51 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (38 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (13 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (27 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (51 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (13 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (13 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (27 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (52 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (14 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (34 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (34 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (10 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (44 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (34 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (10 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (44 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (22 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (12 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (52 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (42 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (51 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (51 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (51 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (51 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (51 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (51 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (51 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (51 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (51 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (35 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (20 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (25 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (25 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (25 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (25 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (58 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (58 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (58 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (58 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (58 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (58 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (58 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (58 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (58 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (43 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (43 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (58 bytes change between runtime segment an address (play-lgpc01) and runtime segment an address (play-lgpwide)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (58 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address (play-lgpc01)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate
 
 ## Cracktros (kept, not protection)
 
@@ -63,160 +534,286 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_copper_lists_and_tables`: Sets COP1LCH and COP2LCH to two chip memory addresses, triggers a copper jump via COPJMP1, reads joystick port data from JOY0DAT and clears JOY1DAT, then populates multiple pointer tables in chip memory by writing 32-bit address pairs with fixed stride increments across several loops.
-- `frag_jsr_rts`: Short code fragment that calls another routine, then returns.
-- `fill_four_tables_with_entries`: Loops 8 times, writing four 16-bit values (a counter starting at 288 incremented by 4 each iteration, a constant 11, the counter plus 2, and the low word of a chip memory address) into four separate tables in parallel using post-increment pointers.
-- `save_and_restore_chip_registers`: Reads DMACON, INTENA, and INTREQ from their read-back registers, ORs each with 32768 to set bit 15, stores the results into global save variables, then writes new values to those three custom chip registers.
-- `frag_movea_ori`: Short code fragment that copies an indexed entry from a0 to a7 (2 times in a row), then copies d0 to a7, then merges 112 into d0 (3 times in a row).
+- `frag_bsr_move_movea_adda`: Short code fragment that calls another routine, then copies an address to a fixed memory address, then copies a fixed memory address to d0, then copies an address to a fixed memory address, then copies a fixed memory address to a0, then copies the memory at a0 to a0 (2 times in a row), then adds 38 to a0, then copies the memory at a0 to a fixed memory address.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_bsr_move_movea_adda_2`: Short code fragment that calls another routine, then copies an address to a fixed memory address, then copies a fixed memory address to d0, then copies an address to a fixed memory address, then copies a fixed memory address to a0, then copies the memory at a0 to a0 (2 times in a row), then adds 38 to a0, then copies the memory at a0 to a fixed memory address, then copies a fixed memory address to a fixed memory address.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_movea_adda`: Short code fragment that copies a fixed memory address to d0, then copies an address to a fixed memory address, then copies a fixed memory address to a0, then copies the memory at a0 to a0 (2 times in a row), then adds 38 to a0, then copies the memory at a0 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then copies an address to a fixed memory address.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_movea_adda_2`: Short code fragment that copies a fixed memory address to d0, then copies an address to a fixed memory address, then copies a fixed memory address to a0, then copies the memory at a0 to a0 (2 times in a row), then adds 38 to a0, then copies the memory at a0 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then copies an address to a fixed memory address.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_movea_adda_move_jsr`: Short code fragment that copies a fixed memory address to a0, then copies the memory at a0 to a0 (2 times in a row), then adds 38 to a0, then copies the memory at a0 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then copies an address to a fixed memory address, then copies a fixed memory address to a fixed memory address, then calls another routine.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_movea_adda_move`: Short code fragment that copies a fixed memory address to a0, then copies the memory at a0 to a0 (2 times in a row), then adds 38 to a0, then copies the memory at a0 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then copies an address to a fixed memory address.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_adda_move_jsr_bsr`: Short code fragment that adds 38 to a0, then copies the memory at a0 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then copies an address to a fixed memory address, then copies a fixed memory address to a fixed memory address, then calls another routine (4 times in a row).
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_movea_adda_move_jsr_2`: Short code fragment that copies the memory at a0 to a0 (2 times in a row), then adds 38 to a0, then copies the memory at a0 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then copies an address to a fixed memory address, then copies a fixed memory address to a fixed memory address, then calls another routine (2 times in a row).
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_adda_move_jsr_bsr`: Short code fragment that adds 38 to a0, then copies the memory at a0 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then copies an address to a fixed memory address, then copies a fixed memory address to a fixed memory address, then calls another routine (4 times in a row).
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_jsr_bsr_2`: Short code fragment that copies the memory at a0 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then copies an address to a fixed memory address, then copies a fixed memory address to a fixed memory address, then calls another routine (3 times in a row), then does the same 3 steps again.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_jsr_bsr_3`: Short code fragment that copies an address to a fixed memory address, then copies a fixed memory address to a fixed memory address, then calls another routine (4 times in a row), then does the same 4 steps again.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_jsr_bsr_4`: Short code fragment that copies an address to a fixed memory address, then copies a fixed memory address to a fixed memory address, then calls another routine (3 times in a row), then does the same 3 steps again.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `store_pointer_and_call_subroutines`: Stores the value of a global variable into another global variable, then makes two far calls followed by eight subroutine calls via bsr to various local routines.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `store_pointer_and_call_subroutines_2`: Stores the value of a global variable into a different global variable, then makes two far calls followed by seven subroutine calls via bsr to local routines.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `read_joystick_and_branch_on_result`: Calls several subroutines, reads the mouse port movement register into a global variable, clears the joystick port movement register, and conditionally executes a second sequence of subroutine calls if the first call returned a non-negative value.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `call_subroutines_and_clear_interrupt`: Makes two far calls followed by seven bsr subroutine calls to local routines, then stores zero into the joystick port movement hardware register at offset 12 of the custom chip registers.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_ori`: Short code fragment that copies a fixed memory address to a fixed memory address, then merges 32768 into a fixed memory address, then copies 16384 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then merges 32768 into a fixed memory address, then copies 32767 to a fixed memory address.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_ori_2`: Short code fragment that copies a fixed memory address to a fixed memory address, then merges 32768 into a fixed memory address, then copies 16384 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then merges 32768 into a fixed memory address, then copies 32767 to a fixed memory address, then copies 34752 to a fixed memory address.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_ori_move`: Short code fragment that merges 32768 into a fixed memory address, then copies 16384 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then merges 32768 into a fixed memory address, then copies 32767 to a fixed memory address, then copies 34752 to a fixed memory address, then copies a fixed memory address to a fixed memory address.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_ori_move_2`: Short code fragment that merges 32768 into a fixed memory address, then copies 16384 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then merges 32768 into a fixed memory address, then copies 32767 to a fixed memory address, then copies 34752 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then merges 32768 into a fixed memory address.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_ori_move_3`: Short code fragment that merges 32768 into a fixed memory address, then copies 32767 to a fixed memory address, then copies 34752 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then merges 32768 into a fixed memory address, then copies 32767 to a fixed memory address.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `enable_dma_and_copy_table_entries`: Sets bit 15 in a global variable, writes to the DMA control register to enable DMA channels, clears all interrupt requests via the interrupt request register, reads the current interrupt request state into another global variable and sets its bit 15, then copies 10 longwords from a source table at address 8 to a destination table using a dbra loop.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `set_flag_clear_interrupts_copy_data`: Sets bit 15 in a global variable, clears all pending interrupt requests via the interrupt request register, copies 10 longwords from a source at address 8 to a destination table using a dbra loop, then loads two pointer registers for further use.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `set_flag_clear_interrupts_copy_tables`: Sets bit 15 in a global variable, clears all interrupt requests via the interrupt request register, copies 10 longwords from address 8 to a destination table via dbra loop, then loads pointers for a second block and begins copying 10 entries of a fixed address value into another destination.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_three_blocks_of_data`: Copies 10 longwords from the pointer in a0 to a table at a fixed address, then fills 10 longwords at address 8 with a fixed source address value, and finally copies 5 longwords from address 100 to another fixed table.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_two_blocks_and_load_pointers`: Copies 10 longwords from address 8 to a destination table using a dbra loop, then fills 10 longwords at address 8 with a fixed source address value via another dbra loop, and finally loads two pointer registers for a subsequent copy.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_three_blocks_of_data`: Copies 10 longwords from the pointer in a0 to a table at a fixed address, then fills 10 longwords at address 8 with a fixed source address value, and finally copies 5 longwords from address 100 to another fixed table.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_two_blocks_and_load_pointers`: Copies 10 longwords from address 8 to a destination table using a dbra loop, then fills 10 longwords at address 8 with a fixed source address value via another dbra loop, and finally loads two pointer registers for a subsequent copy.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_blocks_fill_table_wide`: Begins by copying longwords from a0 to a1 in a loop controlled by d7, then fills 10 entries at address 8 with a constant from a global data area.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_blocks_fill_table_c01`: Copies 10 longwords from the source in a0 to the destination in a1, then fills 10 entries starting at address 8 with a constant from a global data area.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `fill_table_copy_blocks_wide`: Fills 10 entries starting at address 8 with a constant loaded from a global data area, then copies 5 longwords between two global buffers.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_blocks_fill_table_c01`: Copies 10 longwords from the source in a0 to the destination in a1, then fills 10 entries starting at address 8 with a constant from a global data area.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `fill_table_copy_blocks_wide`: Fills 10 entries starting at address 8 with a constant loaded from a global data area, then copies 5 longwords between two global buffers.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_blocks_fill_table_c01`: Copies 10 longwords from the source in a0 to the destination in a1, then fills 10 entries starting at address 8 with a constant from a global data area.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `fill_table_copy_blocks_wide3`: Fills 10 entries at the destination in a1 with the value in a0, then copies 5 longwords from a global data area to another global buffer.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `fill_table_copy_blocks_c02`: Fills 10 entries starting at address 8 with the value in a0, then copies 5 longwords from a global data area to another global buffer.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `fill_table_copy_blocks_wide3`: Fills 10 entries at the destination in a1 with the value in a0, then copies 5 longwords from a global data area to another global buffer.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `fill_table_copy_blocks_c02`: Fills 10 entries starting at address 8 with the value in a0, then copies 5 longwords from a global data area to another global buffer.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `fill_table_copy_blocks_wide3`: Fills 10 entries at the destination in a1 with the value in a0, then copies 5 longwords from a global data area to another global buffer.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `fill_table_copy_blocks_c02`: Fills 10 entries starting at address 8 with the value in a0, then copies 5 longwords from a global data area to another global buffer.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_words_fill_pointer_table`: Copies five 32-bit words from the source buffer pointed to by a0 into a global table, then fills five consecutive longwords starting at a fixed low-memory address with the value of a0 itself.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_block_and_fill_pointer`: Copies five longwords from a source table at offset 100 in chip RAM to a destination buffer, then fills five consecutive longwords starting at the same offset with the address of another data block in chip RAM.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_words_fill_pointer_table`: Copies five 32-bit words from the source buffer pointed to by a0 into a global table, then fills five consecutive longwords starting at a fixed low-memory address with the value of a0 itself.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_block_and_fill_pointer`: Copies five longwords from a source table at offset 100 in chip RAM to a destination buffer, then fills five consecutive longwords starting at the same offset with the address of another data block in chip RAM.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_words_fill_pointer_table`: Copies five 32-bit words from the source buffer pointed to by a0 into a global table, then fills five consecutive longwords starting at a fixed low-memory address with the value of a0 itself.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_block_and_fill_pointer`: Copies five longwords from a source table at offset 100 in chip RAM to a destination buffer, then fills five consecutive longwords starting at the same offset with the address of another data block in chip RAM.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_lea_move_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 5 to d7, then copies a0 to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_longwords_fill_pointer`: Copies longwords from a source table pointed to by a0 into a destination buffer pointed to by a1, repeating for the count in d7 plus one iterations.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_lea_move_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 5 to d7, then copies a0 to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_longwords_fill_pointer`: Copies longwords from a source table pointed to by a0 into a destination buffer pointed to by a1, repeating for the count in d7 plus one iterations.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_lea_move_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 5 to d7, then copies a0 to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_longwords_fill_pointer`: Copies longwords from a source table pointed to by a0 into a destination buffer pointed to by a1, repeating for the count in d7 plus one iterations.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_dbra_rts_3`: Short code fragment that copies a0 to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_dbra_rts_4`: Short code fragment that copies 5 to d7, then copies a0 to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_dbra_rts_3`: Short code fragment that copies a0 to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_dbra_rts_4`: Short code fragment that copies 5 to d7, then copies a0 to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `frag_move_rte`: Short code fragment that copies 16 to a fixed memory address, then returns from the exception.
 - `frag_move_rte_2`: Short code fragment that copies 16 to a fixed memory address, then returns from the exception.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `frag_move_rte_3`: Short code fragment that copies 16 to a fixed memory address, then returns from the exception.
-- `restore_chip_registers_from_saved`: Copies saved register values back to the hardware by writing 32767 then the stored value to INTREQ, DMACON, and INTENA, and writes a saved long to COP1LCH. It also copies data from two global tables back into low memory regions at offsets 8 and 100 using loops of 9 and 5 iterations.
-- `compute_address_and_write_sentinel`: Reads a 16-bit value from a global variable, multiplies it by 18345, adds 100 to form a computed address, then writes two sentinel long values (one with bit pattern a fixed address and one with a fixed address) to that address.
-- `run_main_game_frame_loop`: Calls initialization routines, clears multiple global variables, sets COP1LCH, then enters a loop that waits on VPOSR until the vertical position matches a target value, writes to DMACON, calls a state-management routine, and conditionally invokes numerous subroutines based on sign flags in several global words before exiting the loop and restoring COP1LCH.
-- `poll_vposr_and_restore_registers`: Loops 32767 times reading the vertical position register and writing its value to the background color register, then calls a subroutine.
-- `zero_fill_memory_block`: Loops from a starting chip memory address, writing four zero longs (16 bytes) per iteration, advancing until the pointer reaches an end address 73728 bytes further along.
-- `subtract_from_nibbles_of_words`: Loops 6 times over consecutive words pointed to by a1, extracting three nibble fields (bits 8-11, bits 4-7, and bits 0-3) from each word.
-- `frag_clr_bsr_tst_bne_rts`: Short code fragment that clears a fixed memory address, then calls another routine, then tests a fixed memory address, then branches if the last result was not zero, then calls another routine, then returns.
-- `scan_table_and_check_conditions`: Loads a table address into a0 and loops 15 times testing each entry for zero via a long-word read followed by a word read; if any is nonzero it branches to the exit.
-- `check_table_and_load_state`: Scans 15 entries of a table at chip memory, testing each long for zero; if all are zero it writes three color-like constants and returns.
-- `frag_lea_move_add_movea_jsr_rts`: Short code fragment that loads the address of a fixed memory address into a1, then copies a fixed memory address to d0, then adds d0 to d0 (2 times in a row), then copies an indexed entry from a1 to a1, then loads the address of a fixed memory address into a2, then calls another routine, then returns.
-- `blit_eight_rows_with_wait_checks`: Computes blitter source and destination pointers from a global index shifted right by 4, selects between two base tables based on the sign of another global word, then loops 8 times performing up to three blitter fills per iteration.
-- `configure_blitter_for_fill`: Computes blitter modulo and size parameters from constants 16, 64, 256, and 48 by shifting and subtracting, calls another routine to wait for the blitter, then writes BLTCON0 as a fixed address, BLTCON1/BLTSIZE as all-ones, and sets BLTA/B/C/D modulo registers to computed values for a rectangular fill operation.
-- `wait_for_blitter`: Waits until the blitter has finished its current operation by polling the blitter-busy bit of DMACONR in a loop, then returns.
-- `dispatch_frame_update_phases`: Tests a global word and conditionally calls pairs of subroutines based on whether the value is non-negative or negative, then unconditionally calls two more routines before returning.
-- `compute_blitter_address_offsets`: Reads a global word value, shifts it right by 4 then left by 1, adds another global long, then stores the result plus incremental offsets (4, 52, 100, and 148) as pairs of high and low words into successive 8-byte slots of a table at chip memory address corresponding to offset 0 in a5.
-- `clamp_scroll_position_to_bounds`: Adds a global word value to another global position variable, then clamps the result: if below 400 it is raised to 400, and if above 6681 both a flag variable and the position are reset to 6681.
-- `frag_bsr_rts`: Short code fragment that calls another routine, then returns.
-- `set_direction_flags_from_bits`: Clears five global bytes, then tests bits 3, 2, 0, 1, and 4 of d0 to set corresponding flag bytes and adjust two word counters at offsets from the base.
-- `clamp_index_and_load_word`: Clamps a global word variable between 0 and 166 (inclusive), then uses it as an offset into a table at a fixed address to load a 16-bit value into another global variable.
-- `frag_tst_beq_movem_lea_moveq_bsr_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then saves registers on the stack, then loads the address of a fixed memory address into a0, then loads 7 into d2, then calls another routine, then restores saved registers from the stack, then returns, then calls another routine, then returns.
-- `read_joystick_and_port_bits`: Reads the CIAA PRA register and a 16-bit word from the pointer in a0, combining selected bits from both sources into a result byte in d0 using shifts, masks, and XOR operations to produce a merged input state.
-- `clear_memory_and_copy_word_pairs`: Clears a block of memory from chip address a fixed address up to a fixed address by writing zero words, then sets up nested loops (4 outer by 19 inner) copying word pairs from a source table at a fixed address to the cleared destination, advancing both pointers by 2 each iteration and adding 258 to the source pointer per outer loop.
-- `queue_three_blit_transfers`: Computes blitter modulo and size values from constants, calls a wait routine, then writes three identical sets of blitter registers (BLTCON0, BLTAMOD, BLTDPTH, BLTA/DPth, BLTSIZE) with incrementing source and destination pointers to perform three consecutive chip-to-chip memory transfers.
-- `wait_for_blitter_2`: Waits until the blitter has finished its current operation by polling the blitter-busy bit of DMACONR in a loop, then returns.
-- `adjust_scroll_offset_by_flag`: Tests two separate flag bytes; if the first flag is nonzero and a global word exceeds 106, it subtracts 3 from that word.
-- `compute_blitter_control_from_globals`: Calls a subroutine, then loads two table addresses into a1 and a0 adjusted by a global word offset.
-- `decrement_timer_and_update_index`: Decrements a global word counter; when it reaches zero or below, adjusts an index variable up or down based on a direction flag and boundary checks against 0 and 9.
-- `frag_bsr_rts_2`: Short code fragment that calls another routine (2 times in a row), then returns.
-- `frag_lea_moveq_move_addi_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a1, then loads 0 into d0, then copies 255 to d7, then copies d0 to the memory at a1 (advancing a1), then adds 192 to d0, then loops back while counting down d7, then returns.
-- `configure_blitter_modulo_registers`: Computes blitter modulo values from a base constant, calls a helper routine with the result, writes a 32-bit value to offset 68 of the custom chip register block, then stores two computed 16-bit values into the four blitter modulo registers (BLTAMOD, BLTBMOD, BLTCMOD, BLTDMOD) at offsets 96 through 102.
-- `blit_list_of_pointers_loop`: Computes blitter parameters, calls a wait routine, then loops over a pointer table loaded from a global address.
-- `blit_nine_entries_from_pointer_table`: Loads a pointer table address into a5 and loops 9 times reading each long-word pointer.
-- `blit_single_entry_from_pointer_table`: Loads a pointer table address into a5, reads one long-word pointer, and if it is nonzero adds a global offset to form the source address.
-- `start_single_blit_transfer`: Adjusts two width values by shifting d0 right by 3 and subtracting, computes a blitter size word from d1, calls a wait routine, then writes BLTCON0, modulo registers derived from the adjusted widths, source and destination pointers from a0 and a1, and the computed size to trigger one blit.
-- `frag_bsr_move_rts`: Short code fragment that calls another routine, then copies d5 to the memory at an offset from a6, then copies d6 to the memory at an offset from a6, then copies a0 to the memory at an offset from a6, then copies a2 to the memory at an offset from a6, then copies a1 to the memory at an offset from a6 (2 times in a row), then copies d1 to the memory at an offset from a6, then returns.
-- `swap_buffer_addresses_by_sign`: Negates a global word and tests its sign.
-- `blit_shifted_region_with_tables`: Loads a table address into a1 and calls another routine, then loads a second table into a0 and adjusts it by doubling a global word offset.
-- `frag_lea_bsr_rts`: Short code fragment that loads the address of a fixed memory address into a1, then calls another routine, then loads the address of a fixed memory address into a1, then loads the address of a fixed memory address into a0, then calls another routine, then returns.
-- `compute_offset_and_blit_region`: Reads a global word, shifts it right by 4 and doubles it to compute a row offset.
-- `build_blitter_control_and_transfer`: Reads a global word, rotates it right by 4, masks the upper nibble into bits 12-15 to form one control value in d5, then ORs that with 2544 for a second control value in d6.
-- `blit_with_custom_control_words`: Adjusts width values from d2 and d3 by subtracting d0 shifted right 3, calls a wait routine, then writes BLTCON0 and BLTCON1 from d6 and d5, sets mask mode to zero-fill, computes and stores modulo registers, source/destination pointers from a0/a1, and the blit size word.
-- `configure_blitter_four_channel_transfer`: Adjusts two dimension values by subtracting a shifted register value, combines them into a size word, calls another routine to set blitter control, then writes BLTCON0 with mask a fixed address, BLTACON0 with all-ones, four modulo registers from the adjusted dimensions, and sets A, B, C, D path pointers from registers a2, a0, and a1.
-- `frag_move_bsr_rts`: Short code fragment that copies 32 to d0, then copies 16 to d1, then copies 6 to d3, then calls another routine, then returns.
-- `configure_blitter_two_channel_transfer`: Adjusts one dimension by subtracting a shifted register value, combines it into a size word, calls another routine to set blitter control, then writes BLTCON0 with mask a fixed address, BLTACON0 as zero, two modulo registers from the adjusted dimension, and sets the D path pointer from a1.
-- `frag_clr_bsr_rts`: Short code fragment that clears a fixed memory address, then calls another routine (2 times in a row), then returns.
-- `build_sprite_pointer_list`: Calls two subroutines, then computes a row stride from a global variable by shifting it right four bits, doubling and adding four, storing the result back.
-- `blit_multiple_fragments_from_pointer`: Sets up blitter control registers with mask a fixed address and fixed dimensions, then loops over a count from a global variable, reading pointers from a table; for each non-null pointer it sets the A path to that pointer plus a global offset and the D path to the raw pointer, triggering a blit per entry until the counter reaches zero or a null pointer is found.
-- `set_blt_modulo_registers`: Computes blitter modulo values from a constant and writes them to the four blitter modulo registers (BLTAMOD, BLTBMOD, BLTCMOD, BLTDMOD) at offsets 96, 98, 100, and 102 of the custom chip base, then stores a mask value at offset 68.
-- `frag_lea_clr_move_bsr_addq_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then clears a fixed memory address, then copies a fixed memory address to d7, then calls another routine (2 times in a row), then adds 4 to a0, then loops back while counting down d7, then returns.
-- `initialize_fragment_coordinates_from`: Checks that two words at a0 are zero and that several global flags meet conditions; if so, it reads a word from a table indexed by a wrapping counter, subtracts 17 (or 27 when another global exceeds 5), stores the result into both words at a0 and offsets 2 and 6 using values derived from two other globals, and increments the counter.
-- `clamp_and_adjust_value_at_pointer`: Reads a 16-bit value from the address in a0; if it is nonzero and at most 328, it adds 11 when the value is at least 132 or subtracts 11 otherwise, then clears the value to zero if it became negative; values outside the range are also cleared to zero.
-- `frag_clr_lea_move_beq_bsr_addq_dbra_rts`: Short code fragment that clears a fixed memory address, then loads the address of a fixed memory address into a3, then copies a fixed memory address to d7, then copies the memory at a3 to d0, then branches if the last result was zero, then calls another routine, then adds 4 to a3, then loops back while counting down d7, then loads the address of a fixed memory address into a6, then returns.
-- `update_paired_display_counters`: Stores a word from d0 into a global variable, adds another global word to it, loads a second value from offset 2 of the structure in a3, and calls a display-update subroutine; if the first computed sum is nonzero, it adds 15 to both the local counter and the global variable and calls the display update again.
-- `update_score_digit_display`: Computes a pointer into a display table at chip RAM offset an address from d4 and d5, reads a character code, and maps it to an updated digit via two separate substitution tables selected by a global threshold.
-- `configure_blitter_offset_paths`: Computes a blitter destination pointer by scaling a value from a2 through shifts and a multiply, then adjusts it using two global word variables (one shifted right by four and doubled, another masked to its low four bits added to a third global) plus an offset of four.
-- `trigger_blit_with_offset_paths`: Writes a0 to BLTDPTH, a1 to BLTBPTH, and d1 to BLTSIZE, then polls bit 6 of DMACONR until the blitter is idle; repeats this sequence two more times with a1 incremented by 24576 each time, performing three blit triggers at increasing destination offsets.
-- `tick_audio_channel_timers`: Decrements four 16-bit countdown timers in sequence; when each timer reaches a negative value, it calls a DMA-start routine with channel values 1, 2, 4, and 8 respectively, then checks the corresponding active flag byte and conditionally calls one of three sub-routines.
-- `start_audio_channel_zero_dma`: Calls another routine with channel number 1, waits for 200 iterations via a decrement loop, then sets audio channel 0 registers: load length to an address, length counter to 645, period to 418, volume to 16, enables DMA for audio 0 in DMACON with bit 15 set, and stores 8 into a global variable.
-- `start_audio_channel_one_dma`: Calls another routine with channel number 2, waits for 200 iterations via a decrement loop, then sets audio channel 1 registers: load length to an address, length counter to 11000, period to 379, volume to 20, enables DMA for audio 1 in DMACON with bit 15 set, and stores 40 into a global variable.
-- `start_audio_channel_two_dma`: Calls another routine with channel number 4, waits for 200 iterations via a decrement loop, then sets audio channel 2 registers: load length to an address, length counter to 2706, period to 406, volume to 28, enables DMA for audio 2 in DMACON with bit 15 set, and stores 12 into a global variable.
-- `configure_audio_channel_three`: Calls a short code fragment with the value 8 two hundred times, then writes AUD3LCH to a fixed address, sets AUD3LEN to 11000, AUD3PER to 758, and AUD3VOL to 32.
-- `frag_move_rts`: Short code fragment that copies d0 to a fixed memory address, then returns.
-- `frag_move_rts_2`: Short code fragment that copies 15 to a fixed memory address, then returns.
-- `advance_music_sequence_position`: Adds a word-sized offset from a global variable to a base address in a1, wrapping the offset to zero when it reaches 256.
-- `reset_gameplay_state_variables`: Calls a setup routine, then clears several global byte and word variables to zero and initializes others to constants 400, 82, and 160.
-- `frag_bsr_rts_3`: Short code fragment that calls another routine (2 times in a row), then returns.
-- `build_display_list_entry_array`: Calls another routine to configure blitter modulos, then computes a horizontal offset by inverting and masking a global word.
-- `initialize_object_table_entries`: Loops over a table starting at a global address with an outer loop of 1 iteration and inner loop of 14 entries, each 26 bytes apart.
-- `check_projectile_object_collisions`: Iterates over rows of a table pointed to by a0 (counted by a global variable) and for each active row checks all entries in a second table at a fixed address.
-- `frag_bsr_move_rts_2`: Short code fragment that calls another routine, then copies a fixed memory address to a fixed memory address (2 times in a row), then returns.
-- `read_mouse_delta_movement`: Reads the X and Y movement bytes from JOY0DAT (mouse port), computes the signed difference from previously stored values in global variables, stores the new readings back, and accumulates each delta into separate word-sized global variables.
-- `initialize_blitter_copper_setup`: Loops seventeen times, calling a blitter-copy setup routine twice per iteration with source pointers advancing by two bytes and destination pointers advancing by seventy-two bytes, the second call within each pair using a source offset of six hundred eighty bytes.
-- `start_blitter_copy_operation`: Calls a blitter-wait routine, then sets BLT1CON to 159 (enable A and D logic with minterms), BLTCON0 mask to all ones, BLTAMOD to 38, BLTDMOD to 2, loads source and destination pointers from a0 and a1 into BLTAPTH and BLTDPTH, computes a combined size/modulo value, and writes it to BLTSIZE.
-- `combine_bitplane_row_words`: Loops over 16 rows of 19 words each across two parallel tables.
-- `initialize_audio_and_display_tables`: Stores a mode value of 84 into a global word, then clears five and three consecutive words in two separate tables using dbra loops.
-- `manage_countdown_timer_state`: Tests a global word: if zero it checks another global and may call two subroutines then decrement the word; if positive it decrements the word and branches to different handlers when it reaches 99 or falls below zero, writing to COP1LCH and other globals along the way.
-- `frag_bsr_lea_move_rts`: Short code fragment that calls another routine (2 times in a row), then loads the address of a fixed memory address into a3, then calls another routine, then copies 99 to d7, then calls another routine, then returns.
-- `update_bcd_digit_display_pair`: Calls two subroutines, then reads a global word, adds 2 to it, extracts the upper nibble via an arithmetic right shift of 4 bits masked with 15, converts it to an ASCII digit by adding 48, and stores the byte.
-- `initialize_display_and_digit_buffers`: Calls a setup routine, loads two table addresses into a3 for sprite initialization with d7 set to 59, extracts upper and lower nibbles from a global word and stores them as ASCII characters at consecutive bytes, clears a longword, fills seven bytes with the character zero, then reinitializes a second table and calls additional subroutines.
-- `decrement_bcd_counter_with_display`: Calls a subroutine with d7 set to 2, then reads a global byte; if it is zero the routine skips ahead.
-- `update_bcd_score_display_digits`: Adds 250 to a BCD value at a global address, performs two rounds of five BCD-adjusted additions between separate buffers, then converts individual nibbles from four byte-sized globals into ASCII digit characters (adding 48) and stores them into consecutive bytes starting at a fixed display buffer.
-- `frag_bsr_lea_move_rts_2`: Short code fragment that calls another routine, then loads the address of a fixed memory address into a3, then calls another routine, then copies 79 to d7, then calls another routine, then returns.
-- `frag_bsr_move_dbra_lea_rts`: Short code fragment that calls another routine, then copies 2000 to d0, then loops back while counting down d0, then loops back while counting down d7, then calls another routine, then loads the address of a fixed memory address into a1, then copies 3276 to the memory at a1, then copies 2184 to the memory at an offset from a1, then copies 1638 to the memory at an offset from a1, then returns.
-- `frag_bsr_move_dbra_rts`: Short code fragment that calls another routine, then copies 2000 to d0, then loops back while counting down d0, then loops back while counting down d7, then returns.
-- `frag_lea_move_addq_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a1, then copies 15 to d7, then copies 0 to the memory at a1, then adds 4 to a1, then loops back while counting down d7, then returns.
-- `init_sprite_pointers_and_masks`: Calls a subroutine, then stores split word pointers from a source table into three consecutive eight-byte entries in a global structure at offsets two and six.
-- `decompress_char_data_to_bitmaps`: Reads bytes from a source pointer in a3 until a zero terminator is found.
-- `frag_tst_beq_bsr_addi_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then calls another routine, then adds 1 to a fixed memory address, then calls another routine, then returns.
-- `frag_tst_bge_bsr_rts`: Short code fragment that tests a fixed memory address, then branches if the comparison was greater or equal, then calls another routine, then returns.
-- `update_frame_counter_clamped`: Tests a sign flag global; if non-negative, increments or decrements a direction counter toward zero and sets another global to 82.
-- `build_sprite_pointer_table`: Reads a count from a global variable, uses it to index into two parallel tables for a base address and a stride value.
-- `frag_lea_move_swap_adda_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a1, then copies 7 to d7, then copies the memory at a0 (advancing a0) to d0, then copies d0 to the memory at an offset from a1, then swaps the halves of d0, then copies d0 to the memory at an offset from a1, then adds 8 to a1, then loops back while counting down d7, then returns.
-- `fill_bitplane_color_patterns`: Loops 35 times, each iteration computing a color value from two global variables and per-entry word offsets in two parallel tables, then writing that value and seven derived variants (toggled bit 7, offset by a fixed address) into successive rows of a bitplane pointed to by an entry in the pointer table.
-- `update_sprite_positions_with_wrap`: First wraps a global timer value modulo 6900, then loops 30 times over an array of 26-byte sprite structures.
-- `frag_lea_move_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 179 to d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
-- `accumulate_offsets_into_two_tables`: Reads 14 records of 26 bytes each from a source table indexed by a global stride value, accumulating four fields (at offsets 0, 4, 6, and 8) as running sums across iterations while storing the initial values plus accumulated deltas into five word-sized slots per record in a destination buffer.
-- `frag_bsr_rts_4`: Short code fragment that calls another routine (2 times in a row), then returns.
-- `check_scroll_distance_threshold`: Reads two 16-bit values from global variables, clears a flag variable, and tests a third global variable for non-negative sign; if negative it sets the flag to one.
-- `expand_tile_template_entries`: Loops fourteen times, reading four position words from a source record (indexed through a base table and an offset) and writing them into consecutive twenty-six-byte entries in a destination buffer at offsets zero, two, four, eight and ten.
-- `compare_globals_threshold_call`: Reads two 16-bit global variables, swaps them so the larger value is in d0 and the smaller in d1, then subtracts to compute their difference.
-- `build_sprite_entry_table`: Loops fourteen times, reading eight 16-bit fields (position deltas and a base value) from a source table indexed by a global offset, then writes them into consecutive 26-byte entries in a destination buffer at fixed word offsets.
-- `frag_addi_cmpi_blt_clr_rts`: Short code fragment that adds 22 to a fixed memory address, then compares a fixed memory address with 242, then branches if the comparison was less, then clears a fixed memory address, then returns.
-- `wait_for_raster_line`: Busy-waits by reading the beam position registers (VPOSR/VHPOSR) until the display beam reaches a given raster line, then returns.
-- `wait_for_raster_line_2`: Busy-waits by reading the beam position registers (VPOSR/VHPOSR) until the display beam reaches a given raster line, then returns.
-- `start_copper_list`: Points the copper at a new copper list by writing its address to COP1LC, then returns.
-- `frag_move_clr_rts`: Short code fragment that copies 1 to a fixed memory address, then clears a fixed memory address, then returns.
-- `frag_move_bsr_clr_rts`: Short code fragment that copies an address to a fixed memory address, then calls another routine (3 times in a row), then copies an address to a fixed memory address, then clears a fixed memory address (2 times in a row), then calls another routine, then returns.
-- `poll_fire_button_and_set_flag`: Calls a dispatch routine, then compares a global longword against the decimal value 6064; if greater it branches to set two globals to zero and return.
-- `dispatch_frame_by_global_index`: Compares a global longword index against five range pairs (from 1534 to 5867) and, when the value falls within one of those ranges, calls another routine with the lower bound as an argument; if the value equals the upper bound of any range, it clears two consecutive global words instead.
-- `copy_sprite_frame_block`: Computes an offset by subtracting a value in d1 from a global variable and multiplying the result by 240, then copies six consecutive 40-byte blocks (each holding ten 32-bit words) from a source table at that offset to a destination buffer at the same offset.
-- `decode_and_merge_char_bitmaps`: Reads a control byte from a command stream indexed by a global offset, handling special codes (zero to exit, 253 to set the offset via multiplication by 4320, space to skip).
-- `copy_block_to_chip_memory`: Copies four longwords at a time from a fixed chip-RAM source address to a destination buffer starting at a fixed address, looping until the destination pointer exceeds an end boundary computed by adding 66624 to the start.
-- `frag_movem_jsr_addi_move_rte`: Short code fragment that saves registers on the stack, then calls another routine, then adds 1 to a fixed memory address, then restores saved registers from the stack, then copies 16 to a fixed memory address, then copies 33792 to a fixed memory address, then returns from the exception.
-- `decode_multi_char_bitmaps_to_buffer`: Reads control bytes from a global command stream; for each non-negative byte it subtracts 32, doubles for a font index, then writes 16 rows of 5 bytes into two interleaved destination planes (OR for the foreground, AND-inverse-shifted for the background) advancing by 40 bytes per row.
-- `update_threshold_and_copy_block`: Compares a global longword against a stored threshold at a fixed address; if the global exceeds the threshold, it calls another routine, stores the new value into the threshold location, then copies 39 bytes from one global buffer to another using a byte loop with a counter of 39.
-- `convert_bytes_to_ascii_digits`: Reads four consecutive global bytes starting at one address, extracts each nibble (high first via a four-bit right shift, then low via a mask), adds 48 to convert to ASCII digit characters, and stores the eight resulting bytes sequentially into chip RAM starting at a fixed output address.
-- `swap_adjacent_row_pairs`: Compares two longword values at adjacent addresses; if the first is greater, it swaps them and then exchanges 39 bytes between two parallel byte-buffer regions (each 80 bytes apart) across five iterations, decrementing both pointer pairs by 4 and 80 bytes respectively after each pass.
-- `blit_data_on_vpos_wait`: Waits until the vertical retrace position register in chip hardware equals a counter value starting at 56, then copies eight longwords from a chip-RAM source buffer to a fixed destination address.
-- `render_char_column_bitmaps`: Calls another routine first, then reads control bytes from a global command stream; for each non-zero byte it subtracts 32, doubles for a font index, and OR-s the source bitmap byte into a destination buffer across 16 rows spaced 40 bytes apart with the source advancing 118 bytes per row.
-- `frag_lea_moveq_move_bpl_andi_bsr_rts`: Short code fragment that loads the address of a fixed memory address into a1, then loads 0 into d0, then copies a fixed memory address to d0, then branches if the last result was not negative, then copies 0 to d0, then masks d0 with 15, then calls another routine, then returns.
-- `render_six_nibbles_via_subroutine`: Loads a base address into a1, then reads three consecutive global bytes and for each one extracts the low nibble and high nibble separately (via mask and right-shift by 4), passing each four-bit value in d0 to another routine six times total.
-- `copy_single_font_row_strip`: Takes a character index in d0, adds 16 (or 23 if the result exceeds 25), doubles it for a font-table offset, then copies one byte from each of 16 rows (spaced 118 bytes apart in the source) into consecutive destination bytes spaced 40 bytes apart, producing a single-column vertical strip.
-- `frag_lea_movea_adda_clr_cmpa_blt_rts`: Short code fragment that loads the address of a fixed memory address into a1, then copies a1 to a2, then adds 1560 to a2, then clears the memory at a1 (advancing a1) (2 times in a row), then compares a1 with a2, then branches if the comparison was less, then returns.
-- `frag_movea_suba_adda_move_rts`: Short code fragment that copies a fixed memory address to a1, then subtracts 80 from a1, then adds 4 to a1, then copies an address to the memory at a1, then adds 26 to a1, then copies an address to the memory at a1, then returns.
-- `store_word_from_indexed_table`: Computes an address by taking a global pointer, subtracting 76, then adding 4.
-- `switch_copper_list_and_interrupts`: Calls several subroutines, conditionally runs two more when a global word is zero, writes a new address to COP1LCH to point the coprocessor at a different copper list, calls another routine, then enables interrupts by writing 49152 to INTENA followed by disabling them with 16384.
-- `frag_bsr_move_clr_rts`: Short code fragment that calls another routine, then copies 49152 to a fixed memory address, then copies 16383 to a fixed memory address, then copies an address to a fixed memory address, then calls another routine, then copies 32784 to a fixed memory address, then clears a fixed memory address (2 times in a row), then calls another routine, then returns.
-- `run_countdown_loop_with_fire_check`: Clears a global word, loads two addresses into a1 and a2, calls two subroutines, writes the value an address into the COP1LCH coprocessor register, clears another global word, calls a subroutine, then sets a counter to 170.
-- `store_split_coordinates_with_offsets`: Reads a 32-bit value from a global array indexed by an offset word, then stores its high and low 16-bit halves into two consecutive words.
-- `rebase_structure_and_patch_opcodes`: Reads a delta value from offset 242 of the structure in a1, subtracts it from the long values at offsets 76 and 248, adds the address in a2 to each result, and stores them back.
-- `select_source_pointer_by_threshold`: Compares a global word against thresholds of 64, 32, and 134 to select one of three source buffer addresses into a0: below 32 uses the address at offset 6258 from a base, between 32 and 64 uses offset 6290, and above 134 uses a fixed ROM-like address.
-- `interpolate_nibbles_toward_targets`: Decrements a global countdown variable and reloads it from another global when it reaches zero.
-- `zero_fill_memory_block_2`: Clears 65536 bytes of memory starting at a fixed global address by writing zero longs in a loop that iterates four longs per pass until the pointer reaches an address a fixed address bytes past the start.
-- `run_two_phase_coprocessor_sequence`: Writes two addresses to the coprocessor start register (COP1LCH), clears a global word counter and a global longword accumulator, then runs a loop of up to 150 iterations that calls two subroutines each pass; if the accumulator is at most 280 it calls another routine, otherwise it skips it.
-- `frag_bsr_addi_cmpi_blt_rts`: Short code fragment that calls another routine, then adds 24 to a fixed memory address, then compares a fixed memory address with 304, then branches if the comparison was less, then returns.
-- `frag_bsr_subi_rts`: Short code fragment that calls another routine, then subtracts 24 from a fixed memory address, then returns.
-- `load_sprite_pointers_and_decode_entries`: Clears a global word, copies four longword addresses from a source table into a destination structure in two passes of four entries each (choosing the second source based on a sign flag), then reads up to four pointer entries from a command table and calls a decoding subroutine for each non-negative entry after advancing an output pointer by 4.
-- `decode_xor_bytecode_stream`: Decodes a bytecode stream pointed to by a0 over 21 iterations, reading word-sized opcodes and dispatching on their type.
-- `xor_words_across_strided_buffer`: Reads eight consecutive 16-bit words from the source buffer in a0, XORs each with the corresponding word at a destination pointed to by a1, and advances the destination pointer by a stride value in d2 between each word.
-- `compute_jump_offset_and_dispatch`: Masks d1 to 14 bits, reads a word from a0 into d3, copies d1 into d5 and shifts it right by 4 for a high-nibble value, then masks d1 to its low nibble, doubles it twice (multiplying by 4), negates the result, and performs an indirect jump through a table at address a4 indexed by that negative offset.
-- `xor_decode_and_dispatch_tokens`: XOR-decodes 16 word-sized values at pointer-strided offsets through an address register using a key in d3 and stride in d2, looping d5 times.
-- `frag_dbra_bra_addq_movem_rts`: Short code fragment that loops back while counting down d5, then jumps to another point in the code, then adds 2 to a2, then loops back while counting down d4, then restores saved registers from the stack, then returns.
-- `frag_movea_move_eor_bra`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to d1, then exclusive-ors d0 into d0, then jumps to another point in the code.
-- `frag_move_addq_adda_dbra_rts`: Short code fragment that copies the memory at a0 to d0, then adds 2 to d0, then adds d0 to a0, then loops back while counting down d1, then copies a0 to d0, then returns.
+- `frag_move_rte_7`: Short code fragment that copies 16 to a fixed memory address, then returns from the exception.
+- `frag_move_rte_8`: Short code fragment that copies 16 to a fixed memory address, then returns from the exception.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_lea_move_dbra_rts_7`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 179 to d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_lea_move_dbra_rts_8`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 179 to d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_dbra_rts_6`: Short code fragment that copies 179 to d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_lea_move_dbra_rts_9`: Short code fragment that loads the address of a fixed memory address into a1, then copies 179 to d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_dbra_rts_6`: Short code fragment that copies 179 to d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_lea_move_dbra_rts_9`: Short code fragment that loads the address of a fixed memory address into a1, then copies 179 to d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_dbra_rts_6`: Short code fragment that copies 179 to d7, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_memory_block_2`: Copies a block of memory from the address in a0 to the address in a1 one word at a time, using a dbra loop counter, and returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_lea_moveq_move_addi_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a1, then loads 0 into d0, then copies 255 to d7, then copies d0 to the memory at a1 (advancing a1), then adds 160 to d0, then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `frag_lea_moveq_move_addi_dbra_rts_2`: Short code fragment that loads the address of a fixed memory address into a1, then loads 0 into d0, then copies 255 to d7, then copies d0 to the memory at a1 (advancing a1), then adds 160 to d0, then loops back while counting down d7, then returns.
-- `decrement_counter_and_subtract_byte`: Loads a global address into a0, decrements a global word counter, and branches forward if the result is greater than zero.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_addi_dbra_rts`: Short code fragment that copies d0 to the memory at a1 (advancing a1), then adds 160 to d0, then loops back while counting down d7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_moveq_move_addi_dbra_rts`: Short code fragment that loads 0 into d0, then copies 255 to d7, then copies d0 to the memory at a1 (advancing a1), then adds 160 to d0, then loops back while counting down d7, then returns.
 
 ### Nostalgium (19xx)(Triad).adf:nostalgium.exe#unpacked
 

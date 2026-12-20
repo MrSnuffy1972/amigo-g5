@@ -6,12 +6,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901120 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 23 of 23 named (0 author symbols), 23 of 23 described (11 by rule, 8 by the local model) |
+| Bytes classified (901120 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 2 raw-word lines |
+| Functions named and described | pass, 30 of 30 named (0 author symbols), 30 of 30 described (14 by rule, 12 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 15 of 15 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 504 of 504 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 83460 bytes, 7 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 717 of 717 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -30,11 +30,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Echo | 2 | 241 | 10 |
 | Frost Byte (1988)(Prism Leisure)[cr Defjam].adf:FrostByte | 2 | 245 | 12 |
 | Frost Byte (1988)(Prism Leisure)[cr Defjam].adf:bootblock | 1 | 18 | 1 |
+| Frost Byte (1988)(Prism Leisure)[cr Defjam].adf:FrostByte#unpacked | 1 | 213 | 7 |
 
 ## Cases handled
 
-- Frost Byte (1988)(Prism Leisure)[cr Defjam]/Frost Byte (1988)(Prism Leisure)[cr Defjam].adf:FrostByte: Il Scuro/Defjam Compacted (xfd) stream found by ancient scan (83652 -> 385024 bytes) but only 0 of 89 sampled windows are in reference RAM: not used
+- Frost Byte (1988)(Prism Leisure)[cr Defjam]/Frost Byte (1988)(Prism Leisure)[cr Defjam].adf:FrostByte: crunched executable unpacked with ancient scan (AddressHead (xfd), 83652 -> 83460 bytes), 41 of 41 windows confirmed in reference RAM, loaded at an address: recovered as u3
 - Frost Byte (1988)(Prism Leisure)[cr Defjam]/Frost Byte (1988)(Prism Leisure)[cr Defjam].adf:FrostByte: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
+- 1 never-loaded region(s), 83460 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -78,3 +80,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Frost Byte (1988)(Prism Leisure)[cr Defjam].adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### Frost Byte (1988)(Prism Leisure)[cr Defjam].adf:FrostByte#unpacked
+
+- `frag_bsr_bra`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `initialize_graphics_and_load_resources`: Opens graphics.library via exec.OpenLibrary, copies a resource block from a PC-relative table to chip memory at a fixed address, clears a region from a fixed address to a fixed address, then initializes a bitmap (width 768, height 192) and a rastport at a fixed address/a fixed address.
+- `decompress_run_length_encoded_data`: Reads control words from a table pointed to by a0 (offset by a fixed address) and a seed value in d0, then repeatedly calls another routine to extract bit fields that determine copy lengths and literal byte counts.
+- `frag_move_roxr_rts`: Short code fragment that copies the memory just below a0 (moving a0 down) to d0, then copies 16 to the condition codes, then rotates d0 right through the extend flag by 1, then returns.
+- `extract_bit_field_from_value`: Reads a 32-bit value from the address below a0 into d0, decrements a counter in d1, and loops extracting that many bits via rotate-left-into-d2.
+- `frag_bsr_jmp_2`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `decode_byte_stream_to_buffer`: Reads bytes from a global table at address a fixed address via pointer a2 and writes them into a chip-memory buffer at a fixed address via pointer a3.

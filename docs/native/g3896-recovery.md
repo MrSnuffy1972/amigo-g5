@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 55 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 53 raw-word lines |
-| Functions named and described | pass, 472 of 472 named (0 author symbols), 472 of 472 described (168 by rule, 303 by the local model) |
+| Functions named and described | pass, 479 of 479 named (0 author symbols), 479 of 479 described (170 by rule, 308 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 248 of 248 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 1083862 bytes, 464 functions |
+| Recovered without load address (counted in proof 1, flagged) | 1083862 bytes, 471 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 11370 of 11430 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -30,10 +30,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Harald Hardtand (1992)(Silverrock)[cr CSL].adf:Loader | 5 | 250 | 5 |
 | Harald Hardtand (1992)(Silverrock)[cr CSL].adf:bootblock | 1 | 33 | 3 |
 | Harald Hardtand (1992)(Silverrock)[cr CSL].adf:Monster4.bin#unpacked (raw code file, load address unknown) | 1 | 1570 | 74 |
-| Harald Hardtand (1992)(Silverrock)[cr CSL].adf:Game.bin#unpacked (raw code file, load address unknown) | 1 | 4100 | 166 |
+| Harald Hardtand (1992)(Silverrock)[cr CSL].adf:Game.bin#unpacked (raw code file, load address unknown) | 1 | 4100 | 165 |
 | Harald Hardtand (1992)(Silverrock)[cr CSL].adf:ExtraBonus.bin#unpacked (raw code file, load address unknown) | 1 | 667 | 33 |
-| Harald Hardtand (1992)(Silverrock)[cr CSL].adf:MonsterData.bin#unpacked (raw code file, load address unknown) | 1 | 332 | 3 |
-| Harald Hardtand (1992)(Silverrock)[cr CSL].adf:Intro#unpacked (raw code file, load address unknown) | 1 | 479 | 0 |
+| Harald Hardtand (1992)(Silverrock)[cr CSL].adf:MonsterData.bin#unpacked (raw code file, load address unknown) | 1 | 332 | 0 |
+| Harald Hardtand (1992)(Silverrock)[cr CSL].adf:Intro#unpacked (raw code file, load address unknown) | 1 | 479 | 11 |
 | Harald Hardtand (1992)(Silverrock)[cr CSL].adf:Monster3.bin#unpacked (raw code file, load address unknown) | 1 | 1753 | 83 |
 | Harald Hardtand (1992)(Silverrock)[cr CSL].adf:Monster1.bin#unpacked (raw code file, load address unknown) | 1 | 1425 | 71 |
 | Harald Hardtand (1992)(Silverrock)[cr CSL].adf:GameOver.bin#unpacked (raw code file, load address unknown) | 1 | 155 | 11 |
@@ -297,7 +297,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `configure_blitter_display_regions`: Sets up two sets of Blitter control registers at the Custom chip base for two display regions.
 - `program_blitter_for_six_sprites`: Configures Blitter A and D path, size, and control registers to process six entries from a descriptor table, writing BLTCON0 with value 8195 for each iteration in a loop that advances the pointer by eight bytes.
 - `program_blitter_sprites_and_backdrop`: First programs Blitter A and D registers for six sprite entries from one table, then configures a second set of registers with dimensions from another descriptor to draw a large region, looping three times over sub-entries while calling a helper fragment that advances pointers and loops.
-- `frag_adda_dbra_addq_rts`: Short code fragment that adds 128 to a1, then loops back while counting down d2, then adds 8 to a4, then adds 10 to a5, then loops back while counting down d0, then returns.
 - `frag_bsr_tst_bne_rts`: Short code fragment that calls another routine (3 times in a row), then tests a fixed memory address, then branches if the last result was not zero, then calls another routine (2 times in a row), then returns.
 - `frag_lea_move_movea_cmpi_beq_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then copies 5 to d0, then copies the memory at a0 (advancing a0) to a5, then compares the memory at an offset from a5 with 8, then branches if the last result was zero, then compares the memory at an offset from a5 with 12, then branches if the last result was zero, then loops back while counting down d0, then returns.
 - `frag_cmpi_bne_move_bsr_rts_2`: Short code fragment that compares the memory at an offset from a5 with 32, then branches if the last result was not zero, then copies 12 to d0, then calls another routine, then returns.
@@ -389,11 +388,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `render_seventh_stat_display_row`: Reads a 16-bit value from a global variable at offset 5542, divides by 100, stores the quotient as a digit in a display buffer word at offset 7536, and calls the blitter setup routine with column 8 and row 164.
 - `set_blitter_for_level_graphic_copy`: Computes a source chip-memory address from two global coordinates by combining a row offset scaled by 120 with a column-derived word offset, and a second pointer from another global index multiplied by 42.
 
-### Harald Hardtand (1992)(Silverrock)[cr CSL].adf:MonsterData.bin#unpacked (raw code file, load address unknown)
+### Harald Hardtand (1992)(Silverrock)[cr CSL].adf:Intro#unpacked (raw code file, load address unknown)
 
-- `resolve_sprite_pointer_table`: Computes an offset by masking d0 with 255 and multiplying by 26, then resolves four pointer entries from a source structure at that offset into a global table of four longword slots.
-- `frag_lea_move_andi_lsr_movea_adda_rts`: Short code fragment that loads the address of a location in the code into a1, then copies d0 to d7, then masks d7 with 255, then masks d0 with 768, then shifts d0 right by 6, then copies an indexed entry from a1 to a2, then adds d0 to a1, then copies the memory at a1 to a2, then copies d1 to the memory at an offset from a2, then returns.
-- `process_sprite_dma_commands`: Iterates over sprite command entries, decoding opcodes by high nibble to select DMA channel enable via DMACON writes or data processing from a command buffer.
+- `unpack_imp_chunk_header`: Checks for a four-byte magic tag at the buffer in a0, and if absent returns minus one.
+- `tiny_moveq_rts`: Small routine of 2 instructions that loads 255 into d0, then returns.
+- `copy_literal_bytes_from_source`: Copies d2 bytes one at a time from the source buffer pointed to by a3 (decrementing) into the output buffer pointed to by a4 (decrementing), then checks whether the output pointer has underflowed past the destination base in a0.
+- `decode_arithmetic_coded_match_3`: Decodes one match token from an arithmetic-coded bitstream by reading bits one at a time through a shift register in d3 refilled from bytes pointed to by a3, branching to one of several paths based on the decoded bit pattern.
+- `decode_arithmetic_coded_match_2`: Decodes one match token from an arithmetic-coded bitstream by reading bits one at a time through a shift register refilled from bytes pointed to by a3.
+- `frag_moveq_bra`: Short code fragment that loads 4 into d4, then loads 3 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_2`: Short code fragment that loads 3 into d4, then loads 2 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_3`: Short code fragment that loads 2 into d4, then loads 1 into d0, then jumps to another point in the code.
+- `decode_arithmetic_coded_match`: Decodes one match token from an arithmetic-coded bitstream by reading bits one at a time through a shift register refilled from bytes pointed to by a3, using them to select offsets into two lookup tables for the match length and distance.
+- `decode_arithmetic_coded_stream`: Reads bits one at a time from a compressed bitstream via an arithmetic coder state register, using them to select offsets into two lookup tables indexed by a binary-tree traversal.
+- `decode_run_length_block`: Decodes a run-length encoded block by reading a count byte at offset 16 of a table indexed through a pointer in a1, then repeatedly shifting out bits from a bitstream buffer pointed to by a3 into d3 and d5.
 
 ### Harald Hardtand (1992)(Silverrock)[cr CSL].adf:Monster3.bin#unpacked (raw code file, load address unknown)
 

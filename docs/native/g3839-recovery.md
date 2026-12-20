@@ -6,39 +6,39 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1148031 top-level bytes in 43 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (1148143 top-level bytes in 43 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 19 raw-word lines |
-| Functions named and described | pass, 820 of 820 named (0 author symbols), 820 of 820 described (579 by rule, 146 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2392 of 2392 (100.00%) |
+| Functions named and described | pass, 828 of 828 named (0 author symbols), 828 of 828 described (587 by rule, 146 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2534 of 2534 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10482 of 10482 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10536 of 10536 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 405547 |
-| code | 37308 |
-| data | 705107 |
-| padding | 69 |
+| code | 37458 |
+| data | 705013 |
+| padding | 125 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| game.slave | 1 | 1326 | 86 |
-| main | 4 | 8636 | 313 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 468 | 391 |
+| game.slave | 1 | 1326 | 84 |
+| main | 4 | 8674 | 314 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 470 | 393 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 51 | 29 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 65 | 36 |
 
 ## Cases handled
 
 - GoofysRailwayExpress_v1.0_2473/GoofysRailwayExpress_v1.0_2473.hdf: hard-disk image (AmigaDOS OFS, 1280 blocks): its filesystem parses and all 38 files in it are byte-identical to the extracted tree GoofysRailwayExpress_v1.0_2473_hdf, which is recovered file by file; no block outside the filesystem holds data
 - 3 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 212 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 216 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate+address
 
 ## Cracktros (kept, not protection)
@@ -82,8 +82,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compute_and_store_byte_logic`: Calls a function pointer from a global structure and combines its result with register values using bitwise logic.
 - `process_disk_operation`: Handles disk-related operations including reading from hardware registers and performing mathematical calculations on data.
 - `frag_moveq_not_ror_cmp_beq_lea_move_rts`: Short code fragment that loads 0 into d4, then inverts d0, then rotates d0 right by 1, then compares d0 with a location in the code, then branches if the last result was zero, then compares d0 with a location in the code, then branches if the last result was zero, then loads the address of a location in the code into a1, then copies a fixed memory address to the memory at a1, then returns.
-- `frag_pea_bra`: Short code fragment that pushes the address of a fixed memory address onto the stack, then jumps to another point in the code.
-- `restore_registers_from_stack`: Tests the low byte of d0 and branches if zero; otherwise restores saved registers from multiple stack frames, writes a word to the INTENA hardware register at a fixed address, adjusts stack pointers, pushes constant 5, stores a global variable address on the stack, and returns.
 - `wait_for_vposr_change`: Compares a byte from a global variable with a byte from the custom chip vertical position register in a loop, then clears bit 5 of the CIAA control register A and returns.
 - `compute_scaled_time_into_a2_offset`: Loads a pointer from pc-relative memory, multiplies its first longword by 1440, adds the second, scales by 60, adds the third divided by 50, stores the result at offset 198 of a2 and restores registers.
 - `process_disk_status_byte`: Reads a byte from offset 67 of a3 as an index and clears offset 31 of the structure in a1.
@@ -325,6 +323,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_10`: Short code fragment that jumps to another point in the code.
 - `frag_bra_11`: Short code fragment that jumps to another point in the code.
 - `frag_bra_12`: Short code fragment that jumps to another point in the code.
+- `read_rail_segment_advance_pointer`: Reads a 16-bit value from the pointer stored at index offset 10 in the frame, advances that pointer by 2 bytes, and calls accumulate_values with the read value (sign-extended), -1, and 1.
 - `update_railway_counters`: Decrements a railway counter at a calculated offset, increments another counter, and stores the result in a local variable.
 - `decrement_railway_counters`: Decrements two railway-related counters and stores the result of the second decrement in a global variable.
 - `frag_move_ext_asl_movea_adda_addq_bra`: Short code fragment that copies the memory at an offset from a5 to d0, then sign-extends d0, then shifts d0 left by 2, then copies d0 to a0, then adds 1552 to a0, then copies the memory at a0 to a1, then adds 2 to the memory at a0, then copies the memory at a1 to the memory at an offset from a5, then jumps to another point in the code.
@@ -699,6 +698,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `undecodable_bytes_231`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_232`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_233`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry_114`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecodable_bytes_234`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_235`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `undecodable_bytes_236`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
@@ -744,6 +744,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_vector_entry_35`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_36`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_37`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_115`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_38`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_39`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_40`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -862,27 +863,34 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `nop_padding_2`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_3`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_4`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
-- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding_5`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_6`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding_7`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_8`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_9`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
-- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding_10`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding_11`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_12`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_13`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
-- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
-- `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding_14`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_15`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding_16`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
-- `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
-- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding_17`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_18`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_19`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
 - `nop_padding_20`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
 - `nop_padding_21`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
-- `frag_move_rte`: Short code fragment that copies 32767 to a fixed memory address, then returns from the exception.
+- `nop_padding_22`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_9`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_23`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_24`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_25`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_26`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_27`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `frag_move_rte_bra`: Short code fragment that copies 32767 to a fixed memory address, then returns from the exception, then jumps to another point in the code.

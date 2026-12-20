@@ -5,6 +5,24 @@
 ### D-Generation (1991)(Mindscape)[cr Nemesis](Disk 1 of 2)[a].adf:dgen
 (continued)
 
+- `forward_to_overlap_computation`: Calls another routine that saves registers and computes overlap values from d0 and d1, then returns.
+- `clear_entry_active_return_offset`: Clears bit 1 of the status byte in an array entry selected by the byte in d0, then returns the word stored at offset 2 of that same entry.
+- `scan_pointer_table_for_match_2`: Walks a table of up to 30 pointers, skipping null entries and entries whose byte at offset 3 is nonzero.
+- `allocate_and_initialize_object`: Converts the byte at a0 into a table index and, if another routine reports a free slot, allocates a new object and fills its fields from the byte at a0 and the next two bytes.
+- `store_byte_at_offset_77`: Tests bit 0 of the byte at offset 25 of the structure in a0; if clear it stores d0 at offset 77, otherwise it calls another routine and stores the sign bit of its result at offset 77.
+- `invoke_saved_pointer_pair_method`: Returns zero when a global flag byte is nonzero; otherwise it saves two global pointers, replaces them with the pair stored at a0, calls a method from a type table selected by a byte of the new pointer, and restores the saved pointers before returning that result.
+- `return_zero_after_call`: Calls another routine, discarding its result, and returns zero.
+- `swap_position_words_and_check`: Exchanges the words at offsets 10 and 12 of a global structure with those of the structure in a0, calls two routines, and if the check result is zero clears the byte at offset 68 before calling another routine.
+- `clear_flag_and_copy_byte`: Calls two other routines, then if the byte at offset 156 of the structure referenced by a global variable is nonzero, clears it, calls another routine, and copies the byte at offset 22 of that structure into offset 25.
+- `copy_words_into_structure`: Copies the word at offset 14 of the structure in a0 into offset 16 of the structure referenced by a global variable, and the word at offset 16 into offset 18, then returns zero.
+- `shift_byte_with_rounding`: Takes the byte in d0 and returns it sign-extended and shifted right by three bits when its low three bits are zero; otherwise it adds eight before the shift and masks the result with 6.
+- `check_byte_offsets_within_tolerance`: Returns zero if the structure in a0 is null; otherwise it compares the bytes at offsets 10 and 12 of that structure with those of the structure referenced by a global variable and returns zero when either absolute difference exceeds the value in d0, and one otherwise.
+- `store_word_and_check_list`: Clears a long global variable, stores the word in d0 into a second global word, calls another routine, and returns the value of the long global variable.
+- `parse_underscore_digit_offsets`: Scans a null-terminated string in a0 for underscore-digit-value triples and adds each decimal value to one of four global bytes selected by the digit, returning the index after the last parsed triple.
+- `pack_sprite_bytes_into_buffer`: Writes three bytes to the buffer in a1: the first combines the nibble at offset 22 of the structure in a0 shifted left by four with bit 4 of the byte at offset 2 shifted left by three and the low nibble of that byte, the second copies the byte at offset 10, and the third copies the byte at offset 12.
+- `decrement_word_and_detect_expiry`: If the word at the address in a0 is nonzero, subtracts a word global variable from it; if the result is positive it stores that result, otherwise it stores zero and returns one, and returns zero otherwise.
+- `clear_bytes_when_close`: Compares the bytes at offsets 10 and 156 of a structure referenced by a global variable and, if their absolute difference is below two, also compares offsets 12 and 157 and, when that difference is also below two, clears both offset 156 and offset 157.
+- `allocate_object_and_check_2`: Calls another routine and, if it returns zero, calls a second routine and, when that returns nonzero, calls two further routines; otherwise it returns zero.
 - `store_word_then_jump`: Stores the low byte of the incoming word in d0 into a global variable, then jumps to another routine at a fixed address.
 - `return_value_if_nonzero`: Calls another routine and returns zero in the result register when it yields zero, otherwise it calls a second routine and returns that value.
 - `initialize_object_from_table_entry`: Copies a byte from a global variable into offset 3 and sets offset 27 to one in the structure in a0, calls another routine to obtain a new structure, then writes the adjusted byte and several other fields into that new structure and calls one more routine.
@@ -203,7 +221,7 @@
 - `initialize_object_from_source`: Derives a value from the byte at offset 14 of the structure in a0 by subtracting 8, clamping it to zero when below 8, and copies a byte from a global variable into offset 3, sets offset 27 to 1, then fills fields of the newly obtained structure from registers and offset 2 of a0.
 - `update_byte_counter_with_clamp`: Calls a helper routine and, if it returns zero, calls two additional routines passing a local buffer.
 - `validate_index_range`: Moves the incoming value into a register, extends it to a word, and compares it against the constant 10, jumping away when the value is outside that range.
-- `function_epilogue_41`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `frag_movea_move_moveq_unlk_rts`: Short code fragment that copies the memory at an offset from a4 to a0, then copies 1 to the memory at an offset from a0, then loads 1 into d0, then copies the top of the stack to d7, then removes the stack frame held in a5, then returns.
 - `call_routine_and_return`: Calls another routine with a jsr and then returns.
 - `call_transform_handler_via_offset`: Clears d0, loads the pointer stored at a fixed negative offset from a4 into a0, calls a fixed-offset transform handler, then returns.
 - `set_object_word_byte`: Writes the value 700 to a word-sized field at offset 152 and sets a byte at offset 241 to 1 within a structure pointed to by register a1, then restores the caller's registers and returns.
@@ -221,7 +239,10 @@
 - `increment_byte_and_call`: Increments the byte pointed to by a2 five times in a row, then loads a0 from a global pointer, calls a routine, and returns.
 - `function_epilogue_42`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `dispatch_switch_on_byte`: Calls a helper to read a byte, and when it is non-zero it switches on the byte at offset 154 of a structure, dispatching to a routine from a jump table for values 0 through 5 and otherwise returning zero.
-- `function_epilogue_43`: Function exit sequence shared or jumped to by a routine: puts the result in d0, removes the stack frame with unlk, then returns to the caller.
+- `frag_bsr_bra`: Short code fragment that calls set_flag_and_dispatch, then jumps to another point in the code.
+- `frag_bsr_bra_2`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `frag_bsr_bra_3`: Short code fragment that calls increment_and_dispatch, then jumps to another point in the code.
+- `frag_bsr_moveq_unlk_rts`: Short code fragment that calls dispatch_on_specific_values, then loads 0 into d0, then removes the stack frame held in a5, then returns.
 - `increment_and_dispatch`: Reads a byte from a structure and increments a counter stored in a global variable when the byte is not empty and not greater than the current value, then calls three other routines and stores a byte from a global variable into the structure.
 - `set_flag_and_dispatch`: Checks if a byte at offset 2 of a structure pointed to by a pointer in a4 is zero; if so, it sets a byte at offset -4 of a global variable to 1, calls two subroutines, and stores a byte from a global variable into offset 3 of the structure.
 - `dispatch_on_specific_values`: Checks if a byte at offset 2 of a structure pointed to by a pointer in a4 is 19 or 20; if so, it stores a byte from a global variable into offset 3 of a structure and calls a subroutine.
@@ -245,7 +266,7 @@
 - `copy_sprite_byte_field`: Copies the byte at offset 152 of the source structure to offset 3 of the destination buffer, then swaps the a0 and a1 registers and calls another routine before returning.
 - `empty_stub_10`: Empty routine: returns to the caller immediately without doing anything.
 - `dispatch_byte_via_offset_table`: Saves registers, copies the byte in d0 into d0 with sign extension, and when it is below 10 jumps through a table of offsets indexed by that value, otherwise it exits through a fallback branch.
-- `function_epilogue_45`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `frag_movea_bsr_moveq_movem_rts`: Short code fragment that copies a3 to a0, then calls check_conditions_set_byte, then loads 1 into d0, then restores saved registers from the stack, then returns.
 - `check_conditions_set_byte`: Reads the byte at offset 2 of the first global pointer and compares it to 9, then checks that the byte at offset 153 of the second global pointer is zero, and sets the byte at offset 160 of the first pointer to 1 when both conditions hold.
 - `empty_stub_11`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_stub_12`: Empty routine: returns to the caller immediately without doing anything.
@@ -263,9 +284,24 @@
 - `allocate_object_and_check`: Saves registers, copies a0 into a3 and d0 into d7, clears a stack byte, then loads the constant 22 into d0 and calls a routine.
 - `allocate_object_entry`: Constructs a small data block on the stack with specific byte values copied from a source structure, then calls a routine to allocate an object slot and initializes it when the allocation succeeds.
 - `dispatch_on_low_byte_jump`: Saves registers d7 and a3, copies d0 into d7 and a0 into a3, then sign-extends the low byte of d0 to a word and, if it is below 10, uses it as an index into a jump table to branch to one of 10 handlers; otherwise it jumps to the exit path.
+- `frag_movea_bsr_moveq_bra`: Short code fragment that copies a3 to a0, then calls check_and_clone_object, then loads 0 into d0, then jumps to another point in the code.
+- `frag_movea_jsr_bra_3`: Short code fragment that copies a3 to a0, then calls function_epilogue_47, then jumps to another point in the code.
+- `frag_bsr_moveq_bra_2`: Short code fragment that calls function_epilogue_47, then loads 0 into d0, then jumps to another point in the code.
 - `function_epilogue_47`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `check_and_clone_object`: Checks two bytes in a structure for the value zero, then searches a byte table and calls another routine when a matching entry is found, otherwise returns a value from the search.
 - `initialize_object_conditionally`: Compares a byte from a structure against several constants and calls another routine to initialize an object from a table if specific conditions are met.
+- `validate_and_init_object`: Checks a byte at offset 2 of one structure and a byte at offset 2 of a global variable against the constant 120, and checks a byte at offset 152 of another structure, returning if any check fails.
+- `handle_switch_on_byte`: Checks a byte at offset 158 and a byte at offset 2 of two structures, and when the first is not 255 and the second is zero it indexes a table, copies a byte into a structure, and switches on the first byte to increment one of several counters before returning one.
+- `frag_move_addq_bra`: Short code fragment that copies the memory at an offset from a4 to d0, then adds 1 to d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_addq_bra_2`: Short code fragment that copies the memory at an offset from a4 to d0, then adds 1 to d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_addq_bra_3`: Short code fragment that copies the memory at an offset from a4 to d0, then adds 1 to d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_addq_bra_4`: Short code fragment that copies the memory at an offset from a4 to d0, then adds 1 to d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_addq_bra_5`: Short code fragment that copies the memory at an offset from a4 to d0, then adds 1 to d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
+- `frag_move_addq_moveq_movem_unlk_rts`: Short code fragment that copies the memory at an offset from a4 to d0, then adds 1 to d0, then copies d0 to the memory at an offset from a4, then loads 1 into d0, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
+- `update_entity_state`: Calls a routine to evaluate entity state flags and then invokes a sprite input handler with a zero argument before returning.
+- `update_entity_with_offset`: Evaluates entity state flags, handles sprite input with a zero argument, performs an additional routine call, and then handles sprite input again with a large hexadecimal offset.
+- `copy_words_and_load_files`: Copies thirty-two words from a source address passed in a register into a global variable buffer.
+- `handle_exit_control`: References the text string 'EXIT CONTROL SYSTEM' and calls a sprite input handler routine with a zero argument.
 - `forward_entity_table_reset_call`: Calls another routine that resets a 16-bit field at offset 56 of a structure in a global variable to 65535 and uses a byte at offset 152 to index a table, then returns.
 - `tail_jump_to_handler_alt`: Clears d0, loads a pointer from a global variable at offset -10264 relative to a4 into a0, then jumps to a fixed routine and returns to its caller.
 - `decode_tile_properties`: It extracts bit fields from a source byte to configure flags and indices in a target structure, then conditionally invokes helper routines based on specific flag values and character checks in global memory.
@@ -341,8 +377,13 @@
 - `check_flag_and_swap_pointers`: Checks the flag byte at offset 170 of the structure in a0, and if it is clear saves two pointers from the stack, calls a method, and when it returns nonzero sets status bytes at offsets 70 and 157 and restores the pointers.
 - `lookup_table_entry_2`: Reads a byte from a pointer, increments it, indexes a table of pointers by that value, and returns the table entry if its second byte matche.
 - `clear_byte_if_condition`: Reads the byte at offset 8 of the structure pointed to by a0, and if it is greater than 32 it clears the byte at offset 155 of the same structure, then returns.
-- `check_flags_and_call_routines`: Loads the structure in a0 and tests its byte at offset 157, branching past the rest when it is non-zero; otherwise it calls a routine, then checks the byte at offset 154 and, when non-zero, calls several routines with stack buffers before restoring the stack frame and returning.
+- `update_position_and_check_flags`: Checks a byte in a global structure; if zero, it loops calling another routine until a non-zero status is returned, then updates position bounds and checks collision status.
 - `dispatch_on_byte_value_2`: Saves d7 and a3, copies d0 into d7 and a0 into a3, then reads the low byte of d0 and jumps through a table indexed by it when the value is below 10, otherwise it falls through to the exit.
+- `frag_movea_bsr_bra_3`: Short code fragment that copies a3 to a0, then calls function_epilogue_51, then jumps to another point in the code.
+- `frag_movea_jsr_bra_4`: Short code fragment that copies a3 to a0, then calls function_epilogue_51, then jumps to another point in the code.
+- `frag_movea_jsr_bra_5`: Short code fragment that copies a3 to a0, then calls copy_coordinates_to_target_2, then jumps to another point in the code.
+- `frag_movea_bsr_bra_4`: Short code fragment that copies a3 to a0, then calls function_epilogue_51, then jumps to another point in the code.
+- `frag_bsr_moveq_bra_3`: Short code fragment that calls check_room_input_condition, then loads 1 into d0, then jumps to another point in the code.
 - `function_epilogue_51`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `check_room_input_condition`: Loads a byte at offset 2 of a structure, scans a byte string at a fixed table address, and returns immediately if the scan result is zero.
 - `update_status_byte`: Stores a byte from a structure at offset 8 into a global variable at offset 22 of another structure and sets a byte at offset 76 of that structure to 255.
@@ -409,10 +450,15 @@
 - `load_word_from_table`: Doubles the signed byte in the register to form an index, loads the 16-bit word at that offset from a global table, and returns it combined with the shifted index value.
 - `load_word_from_table_2`: Doubles the signed byte in the register to form an index, loads the 16-bit word at that offset from a global table, and returns it combined with the shifted index value.
 - `trigger_trap_zero`: Executes a trap instruction with vector zero, typically used for system calls or debugging.
+- `frag_subx_nop_cmp_bne_move_rte`: Short code fragment that subtracts the memory just below a2 (moving a2 down) and the extend flag from the memory just below a3 (moving a3 down), then pauses for one no-operation step, then compares d0 with an address, then branches if the last result was not zero, then copies 1 to a fixed memory address, then returns from the exception.
 
 ### D-Generation (1991)(Mindscape)[cr Nemesis](Disk 1 of 2)[a].adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
+
+### D-Generation (1991)(Mindscape)[cr Nemesis](Disk 2 of 2).adf:bootblock
+
+- `boot_entry_2`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -436,4 +482,17 @@
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `tiny_addq_rts`: Small routine of 2 instructions that adds 4 to a7, then returns.
+- `frag_move_addq_rts`: Short code fragment that copies an address to d0, then adds 4 to a7, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_movem_rts`: Short code fragment that copies several registers to or from memory, then returns.
+
+### D-Generation (1991)(Mindscape)[cr Nemesis](Disk 2 of 2).adf:amiga.mus (raw code file, load address unknown)
+
+- `init_globals_and_clear_audio`: Clears four global variables to zero, sets a byte at offset 26 of the structure in a0 to 255, sets bit 1 of a status byte, and returns.
+- `decode_table_stream`: Reads a table index from a structure, then walks a table of bytes that contains a 253 delimiter, copying decoded values into several fields of the structure and branching on bit 6 of each byte, looping until the structure field is exhausted.
+
+### D-Generation (1991)(Mindscape)[cr Nemesis](Disk 2 of 2).adf:amiga.eff (raw code file, load address unknown)
+
+- `initialize_and_clear_registers`: Initializes a structure by writing all-ones to the words at offsets 0 and 26 and clearing the words at offsets 16 and 12.

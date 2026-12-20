@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (973356 top-level bytes in 28 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 0 raw-word lines |
 | Functions named and described | pass, 321 of 321 named (0 author symbols), 321 of 321 described (99 by rule, 69 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3698 of 3698 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 3726 of 3726 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 32000 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 11451 of 11451 instructions identical in start and length, 0 mismatches |
 
@@ -36,8 +36,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- runtime segment an address: 2378 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 1090 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2404 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1092 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - bubble ghost (1988)(accolade)/Bubble Ghost (1988)(Accolade).adf:BG: Imploder (xfd) stream found by ancient scan (18628 -> 49500 bytes) but only 3 of 15 sampled windows are in reference RAM: not used
 - u0#packproof-None: code lead from fmtread (49500 bytes, hunk exe), 3 of 15 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
 - bubble ghost (1988)(accolade)/Bubble Ghost (1988)(Accolade).adf:ghost.pre: raw code file no run loaded verbatim: recovered position-independently (load address unknown)

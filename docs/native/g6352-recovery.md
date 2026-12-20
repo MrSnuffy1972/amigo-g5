@@ -40,8 +40,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - extended reference run ignored: it does not re-execute 99 of the 738 PCs the canonical run logged (121294 PCs logged; the harness no longer reproduces the game), so its PCs and RAM are not used
 - reference run failed (Karl 4 Nov 2026): run ext slid through memory (an address: 8 64 KB pages each with >= 29491 distinct PCs executed, 121294 of its 121294 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - reference crashes at an address (OSHLE RUNAWAY: PC reached an address after an address (op C00E) A7=an address (A7)=an address, slid to exec.library -an address): 556 executed addresses of the slide through empty memory after it (an address) are not game code and are excluded from proof 4
-- prefix run f150 ignored: it logged 120655 PCs the canonical run never executed (not a prefix of it)
-- prefix run f300 ignored: it logged 120655 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address (play-lgpwide): 99 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered

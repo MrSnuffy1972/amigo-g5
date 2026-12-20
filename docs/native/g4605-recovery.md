@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (907872 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 106 of 106 named (0 author symbols), 106 of 106 described (30 by rule, 52 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 681 of 681 (100.00%) |
+| Bytes classified (908896 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 11 raw-word lines |
+| Functions named and described | pass, 123 of 123 named (0 author symbols), 123 of 123 described (33 by rule, 63 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 850 of 850 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2361 of 2361 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2833 of 2833 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2627 |
-| code | 4878 |
-| data | 351317 |
+| code | 5446 |
+| data | 351773 |
 | padding | 1210 |
 | unused | 547840 |
 
@@ -31,15 +31,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf:ORB | 1 | 242 | 5 |
 | Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 950 | 21 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 213 | 7 |
+| logged disk load from Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf | 1 | 204 | 8 |
+| logged disk load from Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf | 1 | 38 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
 | Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf:pUSSy#unpacked | 1 | 945 | 72 |
 
 ## Cases handled
 
-- 3 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 407 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 198 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- orb (19xx)(u. anfang)(de)[cr avantgarde]/Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf: 39 executed PCs whose RAM was overwritten before any snapshot match its bytes 759376-759984: recovered as a unit run at an address
+- orb (19xx)(u. anfang)(de)[cr avantgarde]/Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf: 8 executed PCs whose RAM was overwritten before any snapshot match its bytes 759824-760048: recovered as a unit run at an address
+- RAM snapshot an address: 6 executed PCs whose RAM was overwritten before any snapshot match its bytes 4464-4864: recovered as a unit run at an address
 - orb (19xx)(u. anfang)(de)[cr avantgarde]/Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf:pUSSy: crunched executable decrunched by XFDMaster (Spike Cruncher (xfd), 38036 -> 96296 bytes), 29 of 29 windows confirmed in reference RAM: recovered as a hunk executable
 - orb (19xx)(u. anfang)(de)[cr avantgarde]/Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf:ORB: Titanics Cruncher 1.2 (xfd) stream found by ancient scan (287960 -> 413228 bytes) but only 1 of 167 sampled windows are in reference RAM: not used
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 jump target
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 3 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 3 jump target
+- orb (19xx)(u. anfang)(de)[cr avantgarde]/Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf: 2 logged loads cover 0 bytes of the image
 - orb (19xx)(u. anfang)(de)[cr avantgarde]/Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf:pUSSy: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 
 ## Cracktros (kept, not protection)
@@ -98,6 +106,35 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_input_data`: Reads input parameters from a structure and updates position or state data based on control codes, with specific handling for joystick/mouse input and bit manipulation.
 - `copy_low_nibble`: Copies the lower four bits of a byte value from offset 3 of a structure to offset 18 of the same structure.
 - `clear_sprite_entry`: The routine reads a nibble from a byte in a structure, uses it as an index into a global table and adds the result to another byte in the same structure.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_hunk_relocation_table`: Copies a hunk's data backwards into a 256-byte-aligned destination buffer, then iterates over a relocation table allocating memory via AllocMem for each entry and storing the resulting pointer in a global linked list.
+- `process_parameter_table_entries`: First checks a flag in d5; if set it increments a counter in d6, sets d5 to 1, and returns.
+- `decrement_word_until_wrap_2`: Decrements a 16-bit register in a loop until it wraps past zero, then returns.
+- `compare_values_and_copy_matched_bytes`: Calls another routine with d3 set to -128; if carry is clear it returns.
+- `frag_add_bne_move_addx_rts_2`: Short code fragment that adds d3 to d3, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to d3, then copies d3 to a fixed memory address, then adds d3 and the extend flag to d3, then returns.
+- `fill_buffer_using_random_values`: Calls another routine with d1 cleared and decrements a counter in d4, returning when it goes negative.
+- `expand_run_length_bytes_2`: Copies bytes from an input to an output, expanding bytes that match a specific marker by reading a count and repeating that byte.
+
+### logged disk load from Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf
+
+- `initialize_graphics_and_process_commands`: Copies bytes in reverse from a source to a destination buffer, calls two sub-routines for setup, then reads the Exec base from absolute address 4.
+- `process_parameter_entries_with_counter`: Checks a flag in d5; if set it increments a counter in d6, sets d5 to 1, and returns.
+- `decrement_word_until_wrap_3`: Decrements a 16-bit register in a loop until it wraps past zero, then returns.
+- `copy_bytes_from_source`: Calls a random-byte routine twice; if both return carry clear, copies six bytes one at a time from a source pointer (loaded via an offset table indexed by d5) into the output buffer pointed to by a1, then compares the output pointer against a boundary in a2 and returns.
+- `frag_add_bne_move_addx_rts_3`: Short code fragment that adds d3 to d3, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to d3, then copies d3 to a fixed memory address, then adds d3 and the extend flag to d3, then returns.
+- `frag_moveq_bsr_addx_subq_bpl_rts_ori`: Short code fragment that loads 0 into d1, then calls another routine, then adds d1 and the extend flag to d1, then subtracts 1 from d4, then branches if the last result was not negative, then returns, then merges 8 into d0, then merges 202 into d0, then merges 2 into d0.
+- `copy_bytes_from_computed_source`: XORs a byte from the buffer in a4 with a bit mask derived from d1, stores a constant via a3, and conditionally calls another routine based on a table lookup.
+- `test_bits_and_read_hardware_register`: Tests individual bits in registers d5 and d6, reads a 16-bit value from the hardware register at offset 144 of the structure pointed to by a0 into d3, then sets bits 0 and 4 of d1 and writes a word value to the address in a1.
+
+### logged disk load from Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf
+
+- `decrypt_bytes_with_rotating_xor_mask`: In an infinite loop, XORs a byte from the buffer in a4 with a single-bit mask derived from d1 (masked to 0-7), stores a constant into memory via a3, combines a value from d0 with a table lookup indexed by that value, and conditionally calls another routine when the table entry is non-negative.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_repeated_bytes_to_buffer`: Reads a count byte from the source in a1, then reads a fill byte and stores it repeatedly into the destination at a0 for that count using a dbra loop.
 
 ### Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf:pUSSy#unpacked
 

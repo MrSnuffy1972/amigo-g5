@@ -6,36 +6,36 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (704766 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 108 of 108 named (0 author symbols), 108 of 108 described (47 by rule, 55 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 774 of 774 (100.00%) |
+| Bytes classified (711038 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 34 raw-word lines |
+| Functions named and described | pass, 153 of 153 named (0 author symbols), 153 of 153 described (55 by rule, 91 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1424 of 1424 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2556 of 2557 instructions identical in start and length, 1 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3875 of 3877 instructions identical in start and length, 2 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 278521 |
-| code | 10668 |
-| data | 415502 |
-| padding | 75 |
+| code | 16800 |
+| data | 415635 |
+| padding | 82 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| DragonTiles | 4 | 2401 | 70 |
-| game.slave | 1 | 99 | 7 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| DragonTiles | 4 | 2401 | 71 |
+| game.slave | 1 | 121 | 10 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1299 | 42 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 56 | 30 |
 
 ## Cases handled
 
 - DragonTiles_v1.0/DragonTiles_v1.0.hdf: hard-disk image (AmigaDOS OFS, 768 blocks): its filesystem parses and all 9 files in it are byte-identical to the extracted tree DragonTiles_v1.0_hdf, which is recovered file by file; no block outside the filesystem holds data
-- 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 13 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 8 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 
 ## Cracktros (kept, not protection)
@@ -74,6 +74,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_game_data`: Copies game data from multiple source locations to a destination buffer and clears the original source locations.
 - `calculate_coordinates`: Calculates coordinate values based on input parameters and performs boundary checks before storing results.
 - `calculate_byte_offset`: Performs arithmetic operations on input values to calculate an address offset and returns the byte value at that location.
+- `frag_ori_adda_mulu_add_moveq_move_movem`: Short code fragment that merges 8 into d0, then adds d2 to a0, then multiplies d1 by 14 (unsigned), then adds d0 to d1, then adds d1 to a0, then loads 0 into d0, then copies the memory at a0 to d0, then restores saved registers from the stack, then returns.
 - `clear_byte_at_offset`: Calculates an address based on input parameters and clears the byte at that location to zero.
 - `calculate_and_store_byte`: Calculates an address using three input parameters and stores a byte value at that calculated address.
 - `initialize_game_tables`: Clears multiple global memory regions and populates data from a lookup table, then performs iterative updates on game state variables based on comparisons with stored values.
@@ -126,6 +127,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `tiny_moveq_rts`: Small routine of 2 instructions that loads 255 into d0, then returns.
 - `initialize_system`: Sets up system memory pointers, initializes stack and user stack pointers, performs several library calls with specific parameters, and handles conditional jumps based on comparison results with predefined constants.
+- `frag_andi_bne_addq_rts`: Short code fragment that masks d2 with 65535, then branches if the last result was not zero, then adds 2 to the top of the stack, then returns.
+- `frag_addq_movem_moveq_move_cmp_beq_dbra`: Short code fragment that adds 2 to the top of the stack, then saves registers on the stack, then loads 9 into d1, then copies a fixed memory address to d0, then compares d0 with a fixed memory address, then branches if the last result was zero, then loops back while counting down d1, then restores saved registers from the stack, then returns.
+- `frag_addq_movem_moveq_move_cmp_beq_dbra_2`: Short code fragment that adds 2 to the top of the stack, then saves registers on the stack, then loads 5 into d1, then copies a fixed memory address to d0, then compares d0 with a fixed memory address, then branches if the last result was zero, then loops back while counting down d1, then restores saved registers from the stack, then returns.
 - `frag_move_tst_rte`: Short code fragment that copies 32 to a fixed memory address, then tests a fixed memory address, then returns from the exception.
 - `handle_interrupts`: Checks interrupt status registers and handles specific conditions based on comparison results with global variables.
 - `wait_vsync_cycle`: Waits for vertical blanking by polling the VHPOSR register until it changes twice, then returns a bitwise operation result on data from memory offset 3072.
@@ -134,7 +138,48 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `wait_for_button_and_cycle_state`: Calls three initialization routines in sequence, then enters an infinite loop that waits for CIAA_PRA bit 6 to become set, calls a routine, checks a global variable against zero and two; if the variable equals two it resets it to zero, otherwise it calls another routine and resets the variable.
+- `initialize_display_parameters_and_call`: Sets a global flag to one, calls another routine, then writes five groups of six word-sized values (position coordinates, dimensions, and color or attribute fields) into a global parameter block starting at a fixed address.
+- `initialize_game_and_wait_input`: Waits for CIAA_PRA bit 6 to clear, runs a delay loop, initializes two blocks of configuration values into global memory via another routine, then enters a countdown loop that repeatedly polls CIAA_PRA for a fire-button press; when the button is detected and two state words are zero it sets a flag and calls a final routine before returning.
+- `setup_level_and_await_button`: Calls a tile-grid population routine, writes a block of configuration constants into global memory starting at offset a fixed address, then loops calling two routines until one returns nonzero; after the loop it adjusts two coordinate values by subtracting 5 each, divides them to compute a combined index, and zeroes a counter before returning.
+- `populate_tile_grid_via_nested_loops`: Saves registers d0-d7 and a0-a6 on the stack, loads an address into a0 and calls another routine, then uses two nested dbra loops (outer counter 5, inner counter 4) to iterate over a table at a fixed memory address, calling a tile-spawning routine for each cell with incrementing offsets.
+- `spawn_tiles_from_map_data`: Initializes a display structure with default parameters, then iterates over an 8-by-13 byte map table.
+- `unpack_nibbles_from_source_bytes`: Reads 6 consecutive bytes from a source buffer pointed to by a0 and splits each byte into two 4-bit nibbles, storing the high nibble first then the low nibble into a destination buffer at a1, producing 12 output bytes.
+- `run_tile_matching_puzzle_loop`: Initializes two sets of tile coordinate and color parameters by writing pairs of position and attribute values into a global table, then enters a main loop that polls for directional input to increment or decrement one of thirteen nibble-packed tile type values in a local array with wraparound at 0 and 15.
+- `spawn_tiles_with_vertical_spacing`: Loops reading bytes from a global table, shifts each byte left by 4 bits to form a coordinate stored at offset a fixed address of the structure, sets fixed tile properties including a height of 8 and width of 5, increments a Y-position counter by 11 each iteration, calls another routine to process each entry, and continues until the source byte is zero.
+- `reset_pending_tile_state_2`: Checks whether a global flag is nonzero; if so it calls several routines including a tile-grid store routine and a fire-button wait routine, then enters a loop that polls bit 6 of the CIA parallel register via another routine to detect a button press, sets the global flag to one, calls additional setup routines, and returns.
+- `wait_for_fire_button_release`: Checks CIAA_PRA bit 6 and POTGOR bit 2 to detect whether a joystick fire button or mouse button is currently held.
+- `wait_for_fire_button_press`: Checks CIAA_PRA bit 6 and POTGOR bit 2 to detect whether a joystick fire button or mouse button is currently held.
+- `initialize_level_data_buffers`: Clears four longwords at offsets a fixed address through a fixed address, copies 111 bytes from one source table to a destination starting at a fixed address, copies 447 bytes from another source table to a destination starting at a fixed address, then stores the value 120 as a word at offset a fixed address and zeroes two other global words.
+- `configure_display_structure_fields`: Writes specific values into fields of the structure pointed to by a6: a longword at offset 160, words at offsets 164, 166, 168, and 24.
+- `reset_pending_tile_state`: Checks whether a global flag is nonzero; if so it calls several routines including a tile-grid store routine and a fire-button wait routine, then zeroes four consecutive words in a structure pointed to by a1, clears the flag, and increments a counter by 2 before returning.
+- `check_grid_boundaries_and_update`: Reads three coordinate words from global variables at offsets a fixed address, a fixed address, and a fixed address, then probes adjacent grid cells by decrementing and incrementing the first coordinate through a lookup routine.
+- `allocate_structure_with_type_0x3214`: Loops calling an allocation routine that returns pointers in a0 and a1, stores those pointers at offsets 84 and 80 of the structure in a6, initializes several word fields including setting offsets 68 and 70 to -1, offset 64 to 2544, and offset 88 to 12820, and repeats until the allocation routine returns zero.
+- `allocate_structure_with_type_0x4014`: Loops calling an allocation routine that returns pointers in a0 and a1, stores those pointers at offsets 84 and 80 of the structure in a6, initializes several word fields including setting offsets 68 and 70 to -1, offset 64 to 2544, and offset 88 to 16404, and repeats until the allocation routine returns zero.
+- `clear_pending_tile_coordinates`: Processes two sets of three-word coordinates from global variables through a grid lookup routine and a secondary handler, then copies four words from those globals into a buffer at a fixed address, zeroes the source globals, decrements a counter by 2, and returns.
+- `find_matching_tile_position`: Clears three result globals, then divides two coordinate globals by 24 and 30 to get tile indices, bounds-checking them against 12 and 6.
+- `index_into_row_based_table`: Calls another routine that returns a value in d0, multiplies the low word of that result by 14 to compute a byte offset, then uses that offset together with a register-derived index and a base pointer from the callee to read and return a single byte from the computed address.
+- `clear_tile_grid_byte`: Calls another routine to obtain a pointer and index, computes an offset as the low word of the result times 14, adds it to the returned base pointer plus an index derived from a register in d2 minus 1, and stores a zero byte at that address.
+- `store_byte_in_tile_grid`: Masks three registers to 16 bits, computes a row offset by subtracting 1 from the third value and multiplying by 112, adds it to a base table address, then adds a column offset formed by multiplying the second register by 14 and adding the first register, and stores the byte in d3 at that computed address.
+- `initialize_board_layout`: Clears two tile-related buffers, copies 112 bytes of level data selected by a global index into working arrays, then iterates over rows and columns calling a placement routine for each cell or zeroing the cell when no placement occurs, and finally stores 120 into a counter.
+- `select_next_matching_tile_index`: Calls a pseudo-random number generator to obtain an index, checks whether the byte at that index in a table is greater than 3, and if not compares it against the previously stored value; when 20 consecutive matches are found it increments the table entry, stores the final index into two output pointers, and returns.
+- `initialize_sprite_descriptor_block`: Writes a fixed set of values into a block of global memory starting at one address: two zero words, several constant words including 303, 201, 40, 46, 5, and 40, followed by three long-word constants and two timing values, then calls another routine to process the descriptor.
+- `spawn_sprites_from_global_data`: Loops 7 times, each iteration reading a byte from successive addresses of a global table, extracting its high and low nibbles, filling a sprite descriptor block in global memory with position and appearance parameters, calling another routine to process it, and advancing through the table.
+- `initialize_grid_from_tile_data`: Calls a setup routine, then loads a byte from a global table at address a fixed address and passes it to another routine in a triple-nested loop of 4 iterations (d3), 8 inner iterations (d1), and 13 innermost iterations (d0), incrementing word counters at offsets a fixed address, a fixed address, and a fixed address respectively.
+- `validate_and_draw_tile_marker`: Looks up a grid cell from two global coordinates via a tile-grid routine, compares the returned value against a counter at offset a fixed address, validates that both coordinates are nonzero and the column is at most 12, computes pixel offsets by subtracting scaled row and column values with constants 10 and 19, sets a flag word to 1, and calls another routine to draw.
+- `draw_digit_pair_at_position`: Computes a screen position from a counter using modulo 10 and division by 10 scaled by pixel dimensions, fills a sprite descriptor with size and color parameters (choosing one of two background colors based on a global flag), calls another routine to render each digit, then repeats for the second digit at an offset position.
+- `read_string_with_line_wrap`: Copies bytes from the buffer in a0 into a global variable one at a time, calling a processing routine after each byte; if that routine sets a nonzero flag the copy stops early, otherwise it increments through up to 32 characters per line and advances to the next line for a total of d2 lines before returning.
+- `read_joystick_direction_input`: Loops up to 5 times reading characters from a global string pointer, converts each character by subtracting 32, calls another routine to process it, and checks the CIAA fire button register; exits early if a non-space character is found with the fire button not pressed, otherwise sets a global variable to 1 or 2 depending on two other global flags.
+- `frag_movem_moveq_mulu_add_move_rts_3`: Short code fragment that saves registers on the stack, then loads 14 into d2, then multiplies d2 by d1 (unsigned), then adds d0 to d2, then loads 0 into d0, then copies an indexed entry from a0 to d0, then copies d0 to a fixed memory address, then restores saved registers from the stack, then returns.
+- `frag_movem_moveq_mulu_add_move_rts_4`: Short code fragment that saves registers on the stack, then loads 14 into d3, then multiplies d3 by d1 (unsigned), then adds d0 to d3, then copies d2 to an indexed entry from a0, then restores saved registers from the stack, then returns.
+- `frag_bsr_dbra_rts_2`: Short code fragment that calls another routine, then loops back while counting down d0, then returns.
+- `frag_cmpi_bne_rts_2`: Short code fragment that compares the memory at an offset from a6 with 241, then branches if the last result was not zero, then returns.
+- `wait_and_reset_state_fields`: Tests bit 6 of a byte at offset 2 from a6 in a loop until it is clear, then stores the value of a0 into offset 84 of the structure pointed to by a6 and writes several fixed word values (256, 0, 0, and 41000) to offsets 64, 66, 102, and 88 respectively.
+- `xor_vposr_ciabuffer`: Loops six times, each iteration reading the vertical beam position register and a CIA parallel register, XORing them together, and storing the resulting byte into two separate five-byte global buffers via post-increment pointers.
+- `compute_pseudo_random_shifted_value`: Loops 32 times shifting a multi-word global value left by one bit each iteration, feeding in a feedback bit derived from XORing shifted bytes of the state; after the loop, multiplies the resulting word by 30, shifts right by 8 twice, adds 1, and clamps the result to a maximum of 30.
+- `frag_movem_lea_divu_bsr_rts_2`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then divides d1 by 100 (unsigned), then calls another routine, then divides d1 by 10 (unsigned), then calls another routine (2 times in a row), then restores saved registers from the stack, then returns.
+- `frag_addi_move_clr_swap_rts_2`: Short code fragment that adds 48 to d1, then copies d1 to the memory at a0 (advancing a0), then clears d1, then swaps the halves of d1, then returns.
+- `check_point_in_bounds`: Reads two word values from a global coordinate pair, compares them against four boundary values passed in registers d0 through d3, and returns 1 in d0 if the point lies within all bounds or 0 otherwise.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

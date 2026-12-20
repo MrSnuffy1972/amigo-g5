@@ -45,8 +45,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - reference run failed (Karl 4 Nov 2026): run ext slid through memory (an address: 8 64 KB pages each with >= 29491 distinct PCs executed, 121294 of its 121294 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270]/Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270].adf: the boot block reads 4608 bytes from disk offset 1024 to an address (found statically); recovered as a unit
 - Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270]/Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270].ipf#adf: the boot block reads 4608 bytes from disk offset 1024 to an address (found statically); recovered as a unit
-- prefix run f150 ignored: it logged 121152 PCs the canonical run never executed (not a prefix of it)
-- prefix run f300 ignored: it logged 121152 PCs the canonical run never executed (not a prefix of it)
 - 293 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 5 first-run image unit(s) in 1 version group(s); 952 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270]/Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270].adf: 1 logged loads cover 4608 bytes of the image
 - Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270]/Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270].adf: blocks 11-1759 (bytes 5632-901120) hold ASCII text

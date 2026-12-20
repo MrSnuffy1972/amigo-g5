@@ -42,8 +42,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - reference run ref ends at a 68000 address error (odd PC an address after an address): the harness halted there, nothing after it ran (68000 HALTED: address error at odd PC an address after an address, vector 3 an address is Kickstart's handler, which the harness does not have (the real machine Alerts);)
 - Prince of Persia v1.0 (1991)(Domark)(GB)[cr Angels][h Spaikers][t +3 FSN]/Prince of Persia v1.0 (1991)(Domark)(GB)[cr Angels][h Spaikers][t +3 FSN].adf: the boot block reads 9216 bytes from disk offset 17408 to an address (found statically); recovered as a unit
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- prefix run f150 ignored: it logged 120941 PCs the canonical run never executed (not a prefix of it)
-- prefix run f300 ignored: it logged 120941 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address (play-lgpwide): 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpwide): 571 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered

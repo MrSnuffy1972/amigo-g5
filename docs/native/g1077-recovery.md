@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1813584 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 34 of 34 named (0 author symbols), 34 of 34 described (14 by rule, 20 by the local model) |
+| Functions named and described | pass, 43 of 43 named (0 author symbols), 43 of 43 described (18 by rule, 21 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2 of 2 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 703 of 703 instructions identical in start and length, 0 mismatches |
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf:bootblock | 1 | 32 | 1 |
 | logged disk load from Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf boot-block load | 1 | 124 | 2 |
-| logged disk load from Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf boot-block load | 1 | 543 | 30 |
+| logged disk load from Ruff 'N' Tumble (1994)(Renegade)(Disk 1 of 2)[cr PSG][o].adf boot-block load | 1 | 543 | 39 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 
 ## Cases handled
@@ -74,9 +74,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `initialize_hardware_and_copy_data`: Sets specific values in hardware registers for color and DMA, then copies a block of data from one memory location to another using a loop.
 - `calculate_position_offset`: Processes input parameters to compute position offsets and coordinate adjustments, performs division and comparison operations, updates memory locations with calculated values, and calls another routine to handle collision detection based on the computed results.
+- `concatenate_d0_and_a6_word`: Calls another routine, then returns a 64-bit value whose upper long word is d0 and whose lower long word is the long word read from the address 4 bytes past a6.
 - `initialize_dma_buffer`: Sets up a DMA buffer area by clearing multiple word-sized memory locations, loading specific values into the buffer, and performing several arithmetic operations on coordinates before calling other routines to process game state.
 - `process_game_loop`: Executes a loop that calls several other routines, performs comparisons between values, and updates counters in memory locations based on conditional branches.
+- `validate_and_update_word_pair`: Calls unpack_word_bytes and checks that it succeeded, that d1 matches the 16-bit value at offset -18 from a6, that d2 is less than 11, and that d3 is at most 11; if any check fails it branches to another routine.
+- `tiny_moveq_rts`: Small routine of 2 instructions that loads 24 into d0, then returns.
+- `tiny_moveq_rts_2`: Small routine of 2 instructions that loads 27 into d0, then returns.
+- `tiny_moveq_rts_3`: Small routine of 2 instructions that loads 25 into d0, then returns.
 - `handle_collision_detection`: Performs collision detection calculations using multiple memory locations and registers, with conditional branches based on comparison results and bit testing operations.
+- `tiny_moveq_rts_4`: Small routine of 2 instructions that loads 255 into d0, then returns.
 - `frag_move_sub_mulu_rts`: Short code fragment that copies d3 to d1, then subtracts the memory at an offset from a6 from d1, then copies 512 to d0, then multiplies d1 by d0 (unsigned), then returns.
 - `frag_move_bset_addq_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then sets bit d3 of d0, then copies d0 to the memory at an offset from a6, then adds 1 to the memory at an offset from a6, then returns.
 - `frag_movea_moveq_lea_move_dbra_rts`: Short code fragment that copies a5 to a0, then loads 10 into d1, then loads 0 into d0, then loads the address of the memory at an offset from a0 into a0, then copies d0 to the memory at a0, then loops back while counting down d1, then returns.
@@ -88,14 +94,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `merge_bit_pairs`: Processes pairs of 32-bit values from two memory locations, combines them using bitwise operations, and stores the result in a third location.
 - `setup_dma_registers`: Initializes several hardware registers related to DMA and disk operations with specific values, including enabling DMA channels and setting up disk transfer parameters.
 - `check_disk_status`: Tests a specific bit in a hardware register and performs conditional operations based on the result, updating status flags and returning different values accordingly.
+- `frag_moveq_move_tst_rts`: Short code fragment that loads 0 into d0, then copies 2 to a fixed memory address, then copies 16384 to a fixed memory address, then tests d0, then returns.
 - `frag_move_tst_bpl_moveq`: Short code fragment that copies 1024 to a fixed memory address, then tests the memory at an offset from a6, then branches if the last result was not negative, then loads 255 into d1.
 - `frag_move_addq_bclr_bset_rts`: Short code fragment that copies d1 to a fixed memory address, then copies the memory at an offset from a6 to d0, then adds 3 to d0, then clears bit d0 of d1, then copies d1 to a fixed memory address, then sets bit d0 of d1, then copies d1 to a fixed memory address, then returns.
 - `frag_moveq_move_bclr_bsr_bra`: Short code fragment that loads 255 into d1, then copies d1 to a fixed memory address, then clears bit 7 of d1, then calls another routine, then copies 200 to d0, then jumps to another point in the code.
 - `update_position_and_direction`: Calculates position changes based on input values, performs bit operations to determine direction, and updates memory locations with calculated results before returning.
 - `initialize_joystick_input`: Tests a specific bit in a hardware register and performs conditional operations including calling another routine, with a loop that decrements a counter until zero.
+- `frag_move_add_lea_clr_moveq_movem_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then adds d0 to d0, then loads the address of a location in the code into a0, then clears an indexed entry from a0, then loads 0 into d0, then restores saved registers from the stack, then returns.
 - `clear_input_bits`: Clears specific bits in a memory location through a series of bit clearing operations, then sets certain bits before storing the final value back to memory.
 - `frag_bsr_move_rts`: Short code fragment that calls another routine, then copies d0 to a fixed memory address, then returns.
 - `update_input_flags`: Modifies bits in a memory location based on calculated offsets and conditions, then performs additional bit testing and clearing operations before returning.
+- `frag_bsr_btst_bne_subq_rts`: Short code fragment that calls another routine, then tests bit 0 of a fixed memory address, then branches if the last result was not zero, then subtracts 1 from d0, then branches if the last result was not zero, then returns.
 - `frag_btst_bne_subq_beq`: Short code fragment that tests bit 0 of a fixed memory address, then branches if the last result was not zero, then subtracts 1 from d0, then branches if the last result was zero.
 - `frag_move_rts_bra`: Short code fragment that copies 8 to a fixed memory address, then copies 204 to a fixed memory address, then copies 2 to a fixed memory address, then returns, then copies 3855 to a fixed memory address, then jumps to another point in the code.
 - `setup_tables_and_copy_data`: Populates a table with memory addresses using a loop, calls another routine, and then performs a second loop to copy fifteen words from a source to a destination before writing three values to a structure in a6.

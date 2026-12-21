@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1802336 top-level bytes in 52 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 16 of 16 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 236 of 236 named (59 author symbols), 236 of 236 described (45 by rule, 69 by the local model) |
+| Functions named and described | pass, 209 of 209 named (59 author symbols), 209 of 209 described (28 by rule, 60 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 17 of 17 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 4096 bytes, 28 functions |
+| Recovered without load address (counted in proof 1, flagged) | 4096 bytes, 10 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 2409 of 2409 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| EndCLI | 2 | 208 | 6 |
+| EndCLI | 2 | 208 | 2 |
 | Port-Handler | 1 | 306 | 1 |
 | Disk-Validator | 1 | 11 | 2 |
 | 8 | 1 | 2 | 1 |
@@ -39,10 +39,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | mathieeedoubbas.library | 3 | 643 | 71 |
 | version.library | 2 | 41 | 7 |
 | Disk-Validator | 1 | 10 | 2 |
-| TV Sports Football (1988)(Cinemaware)[cr QTX][v Saddam-Saddam II](Disk 1 of 2).adf:bootblock | 1 | 134 | 7 |
+| TV Sports Football (1988)(Cinemaware)[cr QTX][v Saddam-Saddam II](Disk 1 of 2).adf:bootblock | 1 | 134 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
-| TV Sports Football (1988)(Cinemaware)[cr QTX][v Saddam-Saddam II](Disk 1 of 2).adf bytes 428032-430080 (code never loaded by a reference run) | 1 | 152 | 26 |
-| TV Sports Football (1988)(Cinemaware)[cr QTX][v Saddam-Saddam II](Disk 1 of 2).adf bytes 437248-439296 (code never loaded by a reference run) | 1 | 35 | 2 |
+| TV Sports Football (1988)(Cinemaware)[cr QTX][v Saddam-Saddam II](Disk 1 of 2).adf bytes 428032-430080 (code never loaded by a reference run) | 1 | 152 | 10 |
+| TV Sports Football (1988)(Cinemaware)[cr QTX][v Saddam-Saddam II](Disk 1 of 2).adf bytes 437248-439296 (code never loaded by a reference run) | 1 | 35 | 0 |
 
 ## Cases handled
 
@@ -143,10 +143,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `forward_single_routine_call`: A two-instruction routine whose address is taken in code; it calls one unnamed routine and is called by one unnamed routine.
-- `initialize_and_allocate_resources`: Computes a pointer offset by adding the value in a1 to 4 and shifting right by 2, stores it at (a1), then makes multiple calls through a function pointer in a5 with various parameters loaded from offsets of a2.
-- `frag_moveq_movea_jsr_lsl_move_bra`: Short code fragment that loads 16 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then shifts d1 left by 2, then copies an indexed entry from a0 to d2, then shifts d2 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then jumps to another point in the code.
-- `compute_offset_and_call_handler`: Adds the value at offset 4 of a1 to 3, copies the result into d2, loads the word at (a1) into d1, and calls a routine through a pointer in a5 with d0 set to 20.
-- `frag_move_lsl_tst_bne_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
 
 ### Port-Handler
 
@@ -378,12 +374,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### TV Sports Football (1988)(Cinemaware)[cr QTX][v Saddam-Saddam II](Disk 1 of 2).adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
-- `check_and_set_font_handle`: This library routine calls a routine via a table entry using a library base.
 - `load_and_cleanup_resources`: Saves the current library pointer, switches to a new one from d0, and calls offset -552 twice (offsets -414 on failure) to load two libraries by name, storing their handles in global variables.
-- `free_mem_and_return_zero`: Loads a global base pointer into a1, saves register a6 on the stack, loads the GraphicsBase global into a6 and calls the routine at offset -414 in that library with a1 as argument.
-- `unload_segments_and_cleanup_list`: Saves a2, loads a linked list head from offset 42 of a6, then loops through entries: for each node with a non-positive word at offset 84, it unlinks the node, calls UnLoadSeg with the value at offset 18, conditionally unlinks a second sub-node at offset 54, decrements a counter at offset 40 of a6, and advances to the next entry.
-- `close_libraries_and_unlink_node`: Checks words at offsets 38 and 40 of a6; if both conditions fail it calls the routine at offset -414 twice with pointers from two global variables, then calls the routine at offset -210 with an address derived from offsets 16 and 18 of a6.
-- `frag_bset_moveq_rts`: Short code fragment that sets bit 7 of the memory at an offset from a6, then loads 0 into d0, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
@@ -392,33 +383,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### TV Sports Football (1988)(Cinemaware)[cr QTX][v Saddam-Saddam II](Disk 1 of 2).adf bytes 428032-430080 (code never loaded by a reference run)
 
 - `count_string_length_or_compare`: Reads a null-terminated string from the stack arguments: if only one pointer is given it loops counting non-zero bytes to return the length in d0; if two pointers are given it compares them byte by byte, returning 0 for equal strings, -1 when the first string's character exceeds the second's, or 1 otherwise.
-- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
-- `frag_movea_move_cmp_bne_tst_moveq_bra`: Short code fragment that copies the memory at an offset from a7 to a1, then copies the memory at an offset from a7 to a0, then copies the memory at a0 to d0, then compares d0 with the memory at a1 (advancing a1), then branches if the last result was not zero, then tests the memory at a0 (advancing a0), then branches if the last result was not zero, then loads 0 into d0, then jumps to another point in the code.
-- `frag_move_subq_movea_cmp_ble_moveq_bra`: Short code fragment that copies the memory at a0 to d0, then subtracts 1 from a1, then copies a1 to a0, then compares d0 with the memory at a0, then branches if the comparison was less or equal, then loads 255 into d0, then jumps to another point in the code.
-- `return_constant_4`: Returns the constant an address in d0 to the caller without any other effect.
 - `frag_movea_move_beq_cmp_bne_bra`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to d0, then copies the memory at a0 to d1, then branches if the last result was zero, then compares d1 with d0, then branches if the last result was not zero, then copies a0 to d0, then jumps to another point in the code.
 - `frag_addq_bra`: Short code fragment that adds 1 to a0, then jumps to another point in the code.
 - `return_constant_2`: Returns the constant an address in d0 to the caller without any other effect.
 - `search_string_list_for_character`: Calls another routine to get the length of a string argument, then loops backward from the end of that string comparing each byte against a target value taken from the stack; returns a pointer to the matching position or 0 if not found.
-- `frag_subq_bra`: Short code fragment that subtracts 1 from a0, then jumps to another point in the code.
-- `function_epilogue`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
-- `search_string_for_delimiters`: Saves d2-d3, retrieves a string pointer from offset 12 of the stack into d2, then calls a search routine with character 47 (slash).
-- `function_epilogue_2`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
 - `count_string_length_or_compare_duplicate`: A duplicate of another routine at a different address that performs the same two-mode operation: counting non-null bytes in a single null-terminated string argument to return its length, or comparing two null-terminated strings byte by byte and returning 0, -1, or 1 based on their ordering.
-- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
-- `compare_strings_byte_by_byte`: Loads pointers from stack offsets 4 and 8 into a1 and a0, then enters a loop comparing bytes: it reads a byte from (a0) into d0, compares with the byte at (a1) post-incremented, and branches back if they differ.
-- `frag_move_subq_movea_cmp_ble_moveq_bra_2`: Short code fragment that copies the memory at a0 to d0, then subtracts 1 from a1, then copies a1 to a0, then compares d0 with the memory at a0, then branches if the comparison was less or equal, then loads 255 into d0, then jumps to another point in the code.
-- `return_constant_5`: Returns the constant an address in d0 to the caller without any other effect.
 - `compare_first_string_character`: Loads the second stack argument into d0 and reads the first byte through a0 into d1; if that byte is zero it branches away, otherwise it compares d0 with d1 and returns a pointer in a0 when they match or falls through to return 0 from another routine.
 - `frag_addq_bra_2`: Short code fragment that adds 1 to a0, then jumps to another point in the code.
 - `return_constant_3`: Returns the constant an address in d0 to the caller without any other effect.
 - `search_string_list_duplicate`: A duplicate of another routine at a different address that calls its corresponding length routine, then scans backward through the string comparing bytes to a target from the stack, returning a pointer or 0.
-- `frag_subq_bra_2`: Short code fragment that subtracts 1 from a0, then jumps to another point in the code.
-- `function_epilogue_3`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
-- `duplicate_string_at_delimiter`: Saves d2-d3, retrieves a string pointer from offset 12 of the stack into d2, then calls a duplication routine with character 47 (slash).
-- `function_epilogue_4`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
-
-### TV Sports Football (1988)(Cinemaware)[cr QTX][v Saddam-Saddam II](Disk 1 of 2).adf bytes 437248-439296 (code never loaded by a reference run)
-
-- `close_libraries_and_unlink_node_2`: Checks words at offsets 38 and 40 of a6; if both conditions fail it calls CloseLibrary twice with pointers from two global variables, then calls FreeMem with an address derived from offsets 16 and 18 of a6.
-- `frag_bset_moveq_rts_2`: Short code fragment that sets bit 7 of the memory at an offset from a6, then loads 0 into d0, then returns.

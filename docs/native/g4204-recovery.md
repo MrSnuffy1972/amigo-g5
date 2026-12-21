@@ -7,10 +7,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (901120 top-level bytes in 57 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 440 of 440 named (0 author symbols), 440 of 440 described (230 by rule, 206 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1121 of 1121 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 20640 bytes, 0 functions |
+| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 3 raw-word lines |
+| Functions named and described | pass, 449 of 449 named (0 author symbols), 449 of 449 described (235 by rule, 210 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1177 of 1177 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 12394 of 12394 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -27,19 +27,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Lancaster (1989)(CRL).adf:Run | 2 | 687 | 14 |
+| Lancaster (1989)(CRL).adf:Run | 2 | 687 | 23 |
 | Lancaster (1989)(CRL).adf:player | 1 | 713 | 15 |
 | Lancaster (1989)(CRL).adf:Wait | 2 | 392 | 12 |
 | Lancaster (1989)(CRL).adf:Lancaster | 8 | 10592 | 398 |
 | Lancaster (1989)(CRL).adf:bootblock | 1 | 10 | 1 |
-| Lancaster (1989)(CRL).adf:3D-ib-c (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
 - lancaster (1989)(crl)/Lancaster (1989)(CRL).adf:instr/Data2: high-entropy data file (7.75 bits/byte), classified as packed data
-- lancaster (1989)(crl)/Lancaster (1989)(CRL).adf:3D-ib-c: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- lancaster (1989)(crl)/Lancaster (1989)(CRL).adf:3D-ib-c: looks code-like by opcode density but its bytes are proven data: UNITFIX: file 3D-ib-c (20640 bytes) proven by fmtread Steel Empire .cmp stream (u32 length == size - 4): fmtread fmtread-47 whole file proven: Steel Empire .cmp stream: u32 L = 20636 == file size 20640 - 4 exactly; stream not decoded or counted as created
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 5 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 4 immediate, 1 jump target
-- 1 never-loaded region(s), 20640 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -66,8 +64,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_graphics_fields`: Updates graphics-related fields in a structure, including clearing counters and setting up various offsets.
 - `update_graphics_data`: Updates graphics-related fields in a structure pointed to by a1, including clearing counters and setting up various offsets.
 - `initialize_graphics_data`: Initializes multiple graphics-related data fields in a structure pointed to by a1, including clearing counters and setting up various offsets.
+- `initialize_fragment_entry`: Allocates two buffers into a fragment record at offsets 12 and 16, then conditionally links predecessor/successor entries using tables indexed by the fragment index.
+- `frag_move_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then jumps to the address in a6.
 - `check_and_modify_flag`: Tests a bit in a global variable, toggles a byte in another global variable, and branches conditionally based on the result of that test.
 - `process_game_data`: Reads a value from a table using an index in a register, stores it at multiple offsets in a structure, and updates counters and flags based on comparisons with zero.
+- `frag_move_lsl_tst_bne_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then copies 1000 to d1, then jumps to another point in the code.
+- `frag_move_lsl_tst_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `initialize_node_and_copy_buffers`: Calls an allocator routine (function number 36, using a pointer from offset 360 of a4) to allocate memory and stores the result at offset 24 of the structure in a1.
+- `copy_bytes_between_buffers`: Reads a byte count from offset 28 of the structure in a1, then loops copying that many bytes from a source region (indexed by offset 16 of the structure, scaled by 4) to a destination region (indexed by the long at offset 0 of the structure, scaled by 4 and dereferenced again).
+- `indirect_jump_stub_2`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
+- `frag_clr_moveq_add_lsr_move_bra`: Short code fragment that clears the memory at an offset from a1, then loads 4 into d2, then adds a1 to d2, then shifts d2 right by 2, then copies d2 to the memory at an offset from a1, then jumps to another point in the code.
+- `allocate_and_link_memory_blocks`: Calls an allocator routine twice in a loop: first to allocate a block (function number 24, using a pointer from offset 116 of a2), then to allocate another block (function number 28, using a pointer from offset 452 of a2).
 
 ### Lancaster (1989)(CRL).adf:player
 

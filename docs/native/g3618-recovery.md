@@ -35,6 +35,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - ferrari formula one - grand prix racing simulation (1988)(electronic arts)/Ferrari Formula One - Grand Prix Racing Simulation (1988)(Electronic Arts).adf: file c/sigfile (header 93 bytes, blocks hold 0): its blocks are judged as raw blocks outside the filesystem
+- extended reference run ignored: it does not re-execute 305 of the 677 PCs the canonical run logged (3249631 PCs logged; the harness no longer reproduces the game), so its PCs and RAM are not used
+- reference run failed (Karl 4 Nov 2026): run ext slid through memory (an address: 189 64 KB pages each with >= 29491 distinct PCs executed, 3249483 of its 3249631 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
+- prefix run f150 ignored: it logged 119923 PCs the canonical run never executed (not a prefix of it)
+- prefix run f75 ignored: it logged 32422 PCs the canonical run never executed (not a prefix of it)
 - ferrari formula one - grand prix racing simulation (1988)(electronic arts)/Ferrari Formula One - Grand Prix Racing Simulation (1988)(Electronic Arts).adf: blocks 11-21 (bytes 5632-11264) outside the filesystem hold data, not code (opcode density 0.000, entropy 4.21)
 
 ## Cracktros (kept, not protection)

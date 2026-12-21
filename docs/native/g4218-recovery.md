@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (3194288 top-level bytes in 155 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 131 raw-word lines |
-| Functions named and described | pass, 489 of 489 named (0 author symbols), 489 of 489 described (183 by rule, 294 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3995 of 3995 (100.00%) |
+| Functions named and described | pass, 496 of 496 named (0 author symbols), 496 of 496 described (190 by rule, 294 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 4079 of 4079 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 137122 bytes, 260 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 14079 of 14109 instructions identical in start and length, 0 mismatches |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | game.slave | 1 | 272 | 12 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5389 | 199 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5389 | 206 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 34 | 18 |
 | LAH.RNC#unpacked (raw code file, load address unknown) | 1 | 8414 | 260 |
 
@@ -107,7 +107,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/TWEEN5.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (5802 -> 51200 bytes)
 - LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/WANDD.LBM: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (4177 -> 8288 bytes)
 - LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/WINANIM.BMF: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (25089 -> 158400 bytes)
-- runtime segment an address: 3732 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 3816 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - LastActionHero_v1.1/LastActionHero_v1.1_hdf/LastActionHero/data/LAH.RNC#unpacked: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate, 1 address
@@ -168,6 +168,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `run_four_subcalls_then_reset_state`: Loops four times, each iteration pushing a zero on the stack and calling two subroutines.
 - `check_proximity_then_invoke_handler`: Compares the horizontal difference between two objects (via pointers in a2 and a3) against a threshold of plus or minus 10, and the vertical difference against plus or minus 7.
 - `clamp_object_scroll_offset`: Reads a 16-bit value at offset 32 of the structure pointed to by a0, adds 32 to it, and stores the result back.
+- `frag_addq_rts`: Short code fragment that adds 1 to a fixed memory address, then returns.
+- `frag_addi_cmpi_ble_move_rts`: Short code fragment that adds 16 to the memory at an offset from a0, then compares the memory at an offset from a0 with 64, then branches if the comparison was less or equal, then copies 64 to the memory at an offset from a0, then returns.
+- `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_move_rts_10`: Short code fragment that copies 64 to the memory at an offset from a0, then returns.
+- `frag_move_bsr_rts_3`: Short code fragment that copies 20480 to d0, then calls double_bcd_value_in_place, then returns.
+- `frag_addq_rts_2`: Short code fragment that adds 1 to a fixed memory address, then returns.
+- `frag_move_bsr_rts_4`: Short code fragment that copies 4096 to d0, then calls double_bcd_value_in_place, then returns.
 - `dispatch_object_action_handlers`: Calls a lookup routine that returns an index in d1; if the index is negative, it clears a byte at offset d0 in a global table and returns.
 - `frag_ori`: Short code fragment that merges 206 into d0, then merges 6 into d0, then merges 62 into d0, then merges 172 into d0, then merges 184 into d0, then merges 126 into d0, then merges 196 into d0.
 - `look_up_object_data_by_index`: Uses d0 as an index into a byte table; if the byte at that index is nonzero it doubles d0 twice to compute a word offset, adds 8 to the value stored there, uses the result as a pointer into a second table, and loads two longs from offsets 0 and 4 of the pointed-to structure into d1 and d2.

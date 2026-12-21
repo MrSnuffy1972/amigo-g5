@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1811064 top-level bytes in 35 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 96 raw-word lines |
-| Functions named and described | pass, 341 of 341 named (0 author symbols), 341 of 341 described (95 by rule, 222 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1415 of 1415 (100.00%) |
+| Functions named and described | pass, 344 of 344 named (0 author symbols), 344 of 344 described (96 by rule, 224 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1698 of 1698 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 11657 of 11657 instructions identical in start and length, 0 mismatches |
 
@@ -35,7 +35,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Monster (1995)(LK Avalon)(AGA)(Pl)[cr WT](Disk 1 of 2).adf:Installer | 2 | 698 | 32 |
 | Cls | 2 | 20 | 1 |
 | Border | 2 | 233 | 8 |
-| Monster (1995)(LK Avalon)(AGA)(Pl)[cr WT](Disk 2 of 2).adf:GRA.EXE | 5 | 7401 | 209 |
+| Monster (1995)(LK Avalon)(AGA)(Pl)[cr WT](Disk 2 of 2).adf:GRA.EXE | 5 | 7401 | 212 |
 | Monster (1995)(LK Avalon)(AGA)(Pl)[cr WT](Disk 2 of 2).adf:PPShow | 2 | 267 | 8 |
 | Monster (1995)(LK Avalon)(AGA)(Pl)[cr WT](Disk 1 of 2).adf:bootblock | 1 | 18 | 1 |
 | Monster (1995)(LK Avalon)(AGA)(Pl)[cr WT](Disk 2 of 2).adf:bootblock | 1 | 18 | 1 |
@@ -365,12 +365,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `setup_audio_parameters_2`: Writes multiple longwords and words from a table to memory locations, initializes a global variable with a byte value, sets a specific hardware register, and configures audio channel parameters.
 - `process_lookup_table`: Processes a lookup table entry using bitwise operations on input data, performs conditional jumps based on the result, and calls another routine before returning.
 - `update_counter_value_2`: Processes a counter value based on input data and performs conditional operations on the counter, then stores the result in a global variable.
+- `compute_directional_value`: Computes a value by dividing a global variable modulo 3, then selects from a table at offset 44 of the structure in a6 or uses shifted/masked bits from offset 3, and stores the result as a word at offset 6 of the structure in a5.
 - `process_audio_parameters_3`: Processes audio frequency parameters by comparing values against a lookup table, adjusting counters based on comparisons, and storing results in structure fields, identical to routines R2 and R5.
 - `update_counter_3`: Updates a counter value based on input data and performs conditional operations on the counter.
 - `update_counter_value`: Processes a counter value based on input data and performs conditional operations on the counter, then stores the result in a global variable at offset 6 of the structure in a5.
+- `frag_moveq_move_subq_lsl_clr_st_rts`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a6 to d0, then subtracts 1 from d0, then shifts d0 left by 2, then copies d0 to the memory at an offset from a2, then clears the memory at an offset from a2, then sets the memory at an offset from a2 to all ones, then returns.
 - `update_counter_limit`: Loads a byte from a structure, compares it with a global variable, and stores the smaller value into two locations within the same structure.
 - `handle_input_state_3`: Handles input state processing by reading joystick data, performing conditional operations, clearing and setting flags in a structure, and calling another routine before returning.
 - `process_input_state`: Processes input state data from a global variable, performs bitwise operations on registers and memory locations, and updates game object properties based on conditional checks.
+- `manage_countdown_timer_state`: Masks the byte at offset 3 of the structure in a6 with d5 to produce an event code; when nonzero it either initializes a countdown byte at offset 34 or decrements it, and on reaching zero stores a value from offset 33 into a buffer at negative offset 16 from a2 followed by a flag byte.
 - `update_counter_value_3`: Reads a global variable, checks if it's zero, and if so, increments a byte value from a structure and stores the result in another structure.
 - `update_pointer_with_overflow_3`: Increments a byte value using a lookup table entry and updates a pointer to the next element in a list when the high bit is set, otherwise clears the byte and resets the pointer.
 - `frag_moveq_move_cmp_beq_dbra_rts_3`: Short code fragment that loads 2 into d4, then copies a fixed memory address to d3, then compares d3 with a fixed memory address, then branches if the last result was zero, then loops back while counting down d4, then returns.

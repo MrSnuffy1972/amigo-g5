@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (908896 top-level bytes in 9 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 11 raw-word lines |
-| Functions named and described | pass, 123 of 123 named (0 author symbols), 123 of 123 described (33 by rule, 63 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 850 of 850 (100.00%) |
+| Bytes classified (913472 top-level bytes in 89 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 87 of 87 units identical (bytes and relocations), 132 raw-word lines |
+| Functions named and described | pass, 221 of 221 named (0 author symbols), 221 of 221 described (74 by rule, 115 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 856 of 856 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2833 of 2833 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3872 of 3872 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2627 |
-| code | 5446 |
-| data | 351773 |
+| code | 8936 |
+| data | 352859 |
 | padding | 1210 |
 | unused | 547840 |
 
@@ -31,23 +31,529 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf:ORB | 1 | 242 | 5 |
 | Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 950 | 21 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 213 | 7 |
-| logged disk load from Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf | 1 | 204 | 8 |
-| logged disk load from Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf | 1 | 38 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 27 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 26 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 26 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 26 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 26 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 26 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 35 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 28 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 28 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 27 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 28 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 32 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 30 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 26 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 27 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 27 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 33 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
 | Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf:pUSSy#unpacked | 1 | 945 | 72 |
 
 ## Cases handled
 
-- runtime segment an address: 407 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 198 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- orb (19xx)(u. anfang)(de)[cr avantgarde]/Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf: 39 executed PCs whose RAM was overwritten before any snapshot match its bytes 759376-759984: recovered as a unit run at an address
-- orb (19xx)(u. anfang)(de)[cr avantgarde]/Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf: 8 executed PCs whose RAM was overwritten before any snapshot match its bytes 759824-760048: recovered as a unit run at an address
-- RAM snapshot an address: 6 executed PCs whose RAM was overwritten before any snapshot match its bytes 4464-4864: recovered as a unit run at an address
+- runtime segment an address: 413 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 15 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 10 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 10 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 21 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 12 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 18 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 8 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 8 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - orb (19xx)(u. anfang)(de)[cr avantgarde]/Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf:pUSSy: crunched executable decrunched by XFDMaster (Spike Cruncher (xfd), 38036 -> 96296 bytes), 29 of 29 windows confirmed in reference RAM: recovered as a hunk executable
 - orb (19xx)(u. anfang)(de)[cr avantgarde]/Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf:ORB: Titanics Cruncher 1.2 (xfd) stream found by ancient scan (287960 -> 413228 bytes) but only 1 of 167 sampled windows are in reference RAM: not used
-- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 3 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 3 jump target
-- orb (19xx)(u. anfang)(de)[cr avantgarde]/Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf: 2 logged loads cover 0 bytes of the image
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (14 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (14 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (14 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (14 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (54 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (7 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (7 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (14 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (7 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (7 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (39 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (39 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (39 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (39 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (46 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (39 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (39 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (39 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (39 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (55 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (55 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (55 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (55 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (62 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (14 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (14 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (14 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (14 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (28 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (58 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (44 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (58 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (30 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (60 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (15 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (60 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (29 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (14 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (42 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (42 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (42 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (42 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (42 bytes change between runtime segment an address (play-deep-cy60a) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (42 bytes change between runtime segment an address and runtime segment an address (play-deep-cy60a)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 jump target
 - orb (19xx)(u. anfang)(de)[cr avantgarde]/Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf:pUSSy: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 
 ## Cracktros (kept, not protection)
@@ -109,32 +615,364 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `load_hunk_relocation_table`: Copies a hunk's data backwards into a 256-byte-aligned destination buffer, then iterates over a relocation table allocating memory via AllocMem for each entry and storing the resulting pointer in a global linked list.
-- `process_parameter_table_entries`: First checks a flag in d5; if set it increments a counter in d6, sets d5 to 1, and returns.
-- `decrement_word_until_wrap_2`: Decrements a 16-bit register in a loop until it wraps past zero, then returns.
-- `compare_values_and_copy_matched_bytes`: Calls another routine with d3 set to -128; if carry is clear it returns.
-- `frag_add_bne_move_addx_rts_2`: Short code fragment that adds d3 to d3, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to d3, then copies d3 to a fixed memory address, then adds d3 and the extend flag to d3, then returns.
-- `fill_buffer_using_random_values`: Calls another routine with d1 cleared and decrements a counter in d4, returning when it goes negative.
-- `expand_run_length_bytes_2`: Copies bytes from an input to an output, expanding bytes that match a specific marker by reading a count and repeating that byte.
-
-### logged disk load from Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf
-
-- `initialize_graphics_and_process_commands`: Copies bytes in reverse from a source to a destination buffer, calls two sub-routines for setup, then reads the Exec base from absolute address 4.
-- `process_parameter_entries_with_counter`: Checks a flag in d5; if set it increments a counter in d6, sets d5 to 1, and returns.
-- `decrement_word_until_wrap_3`: Decrements a 16-bit register in a loop until it wraps past zero, then returns.
-- `copy_bytes_from_source`: Calls a random-byte routine twice; if both return carry clear, copies six bytes one at a time from a source pointer (loaded via an offset table indexed by d5) into the output buffer pointed to by a1, then compares the output pointer against a boundary in a2 and returns.
-- `frag_add_bne_move_addx_rts_3`: Short code fragment that adds d3 to d3, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to d3, then copies d3 to a fixed memory address, then adds d3 and the extend flag to d3, then returns.
-- `frag_moveq_bsr_addx_subq_bpl_rts_ori`: Short code fragment that loads 0 into d1, then calls another routine, then adds d1 and the extend flag to d1, then subtracts 1 from d4, then branches if the last result was not negative, then returns, then merges 8 into d0, then merges 202 into d0, then merges 2 into d0.
-- `copy_bytes_from_computed_source`: XORs a byte from the buffer in a4 with a bit mask derived from d1, stores a constant via a3, and conditionally calls another routine based on a table lookup.
-- `test_bits_and_read_hardware_register`: Tests individual bits in registers d5 and d6, reads a 16-bit value from the hardware register at offset 144 of the structure pointed to by a0 into d3, then sets bits 0 and 4 of d1 and writes a word value to the address in a1.
-
-### logged disk load from Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf
-
-- `decrypt_bytes_with_rotating_xor_mask`: In an infinite loop, XORs a byte from the buffer in a4 with a single-bit mask derived from d1 (masked to 0-7), stores a constant into memory via a3, combines a value from d0 with a table lookup indexed by that value, and conditionally calls another routine when the table entry is non-negative.
+- `load_and_initialize_game`: Loads game data into memory using AmigaDOS file operations, initializes custom chip registers for display (DMA control, coprocessor lists), sets up interrupt handlers, and enters a main loop that polls CIAA port bits and joystick input while copying pixel and buffer data.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `copy_repeated_bytes_to_buffer`: Reads a count byte from the source in a1, then reads a fill byte and stores it repeatedly into the destination at a0 for that count using a dbra loop.
+- `copy_byte_blocks_backward`: Saves all registers, computes a base address from a global table entry multiplied by four plus four, then copies d0 bytes backward one at a time from a source pointer to a destination offset 256 bytes ahead.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_and_initialize_game`: Loads game data into memory using AmigaDOS file operations, initializes custom chip registers for display (DMA control, coprocessor lists), sets up interrupt handlers, and enters a main loop that polls CIAA port bits and joystick input while copying pixel and buffer data.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_byte_blocks_backward`: Saves all registers, computes a base address from a global table entry multiplied by four plus four, then copies d0 bytes backward one at a time from a source pointer to a destination offset 256 bytes ahead.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_and_initialize_game`: Loads game data into memory using AmigaDOS file operations, initializes custom chip registers for display (DMA control, coprocessor lists), sets up interrupt handlers, and enters a main loop that polls CIAA port bits and joystick input while copying pixel and buffer data.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_and_process_buffer_blocks_2`: Copies bytes backward from a source buffer to a destination offset by 512 in a loop driven by a global count, calls a helper with the midpoint and base of that block, then repeats the same backward copy for a second block indexed by a3 times 4 plus 4.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_and_process_data_twice`: Copies two data blocks backward using loop counters from global variables, calling helper routines after each copy, then invokes a function through a pointer loaded from a global table.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_block_and_dispatch_callback`: Copies bytes backward from a source address derived from a global table plus an offset in a3 into a destination buffer at another global table entry plus 512, for a count read from a global variable.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_backward_and_dispatch_callback`: Copies bytes backward from the buffer pointed to by a1 into a destination at an address in a2 plus 512, for a count in d0.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_from_d0_source_and_dispatch`: Copies bytes backward from a source address formed by adding a1 to the value in d0 into a destination buffer at a global address plus an offset in a2, then plus 512, for a count in d0.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_backward_and_dispatch_callback`: Copies bytes backward from the buffer pointed to by a1 into a destination at an address in a2 plus 512, for a count in d0.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_from_d0_source_and_dispatch`: Copies bytes backward from a source address formed by adding a1 to the value in d0 into a destination buffer at a global address plus an offset in a2, then plus 512, for a count in d0.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_backward_and_dispatch_callback`: Copies bytes backward from the buffer pointed to by a1 into a destination at an address in a2 plus 512, for a count in d0.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `validate_hunk_type_codes_2`: Compares values against AmigaDOS hunk type code constants as part of executable loading or relocation logic, calling into the AmigaDOS library to perform the operation.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `process_hunk_relocation_table`: Iterates over hunk relocation entries by computing offsets relative to a base address, compares values against AmigaDOS hunk type codes, and zeroes global variables conditionally based on whether certain counts are zero.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `validate_hunk_type_codes_2`: Compares values against AmigaDOS hunk type code constants as part of executable loading or relocation logic, calling into the AmigaDOS library to perform the operation.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `process_hunk_relocation_table`: Iterates over hunk relocation entries by computing offsets relative to a base address, compares values against AmigaDOS hunk type codes, and zeroes global variables conditionally based on whether certain counts are zero.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_hunks_and_init_game`: Iterates over hunk entries from an AmigaDOS file, relocating them into memory by writing target addresses and storing segment pointers into a table.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_hunk_segment_pointers`: Iterates over segments from a table in a3, calling a function through an offset of the library dispatch table pointed to by a6 for each segment, and stores computed pointer values (segment size times four plus eight) into a local stack area while writing sentinel values into global variables when a returned segment handle is null.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_hunks_and_init_game`: Iterates over hunk entries from an AmigaDOS file, relocating them into memory by writing target addresses and storing segment pointers into a table.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_hunk_segment_pointers`: Iterates over segments from a table in a3, calling a function through an offset of the library dispatch table pointed to by a6 for each segment, and stores computed pointer values (segment size times four plus eight) into a local stack area while writing sentinel values into global variables when a returned segment handle is null.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_hunk_segment_pointers_2`: Opens a file via an AmigaDOS library call, then iterates over hunk entries from a stack-provided parameter block, computing pointer tables for each hunk type (HUNK_CODE, HUNK_DATA) by multiplying the hunk count by four and storing base addresses into global variables.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_hunk_segment_entries`: Iterates over hunk table entries pointed to by a3, reading each entry's word value and testing bit 30 to determine whether it is an absolute or PC-relative reference.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `build_hunk_header_entries`: Iterates over multiple hunk entries from a table, calling a library function at offset -198 of a structure pointer for each one to retrieve segment information.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_hunk_segments_from_file`: Repeatedly reads hunk segment entries from an open AmigaDOS file via a library call, writing each segment's size and destination address into a table of relocation records.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `build_hunk_header_entries`: Iterates over multiple hunk entries from a table, calling a library function at offset -198 of a structure pointer for each one to retrieve segment information.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_hunk_segments_from_file`: Repeatedly reads hunk segment entries from an open AmigaDOS file via a library call, writing each segment's size and destination address into a table of relocation records.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `build_hunk_header_chain`: Allocates memory blocks via a function pointer at offset -198 from a base register, writes hunk header words (type code a fixed address or size fields) into each block, and chains them together by storing the next-block pointer.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `allocate_hunk_relocation_entries`: Allocates memory blocks via a library function pointer stored at offset -198 of a structure, writing hunk type codes (computed as a value times four plus eight) into each block header and storing long-word relocation addresses into the preceding block.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `relocate_hunk_segment_pointers`: Walks through hunk segments by calling an allocation function repeatedly, writing into each segment's first long word a size value computed as four times the current address plus eight, then storing the next segment's starting address divided by four as a relocation entry in the previous segment.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `allocate_hunks_and_run_main_loop`: Allocates memory hunks via a library call, writes size headers into each allocation, then processes a table of entries checking for type codes 1001, 1002 and 1003 to relocate pointers.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `allocate_hunk_relocation_tables`: Loops multiple times, each time calling through a function pointer at offset -198 or -195 from a base in a6 to allocate memory blocks, writing a hunk-type header word (computed value times 4 plus 8) into each block, storing the next-block pointer as a longword address divided by 4 into the previous block's data area, and decrementing a counter in d6; on allocation failure it writes byte 115 to signal an error.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `allocate_hunks_and_run_main_loop`: Allocates memory hunks via a library call, writes size headers into each allocation, then processes a table of entries checking for type codes 1001, 1002 and 1003 to relocate pointers.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `allocate_hunk_relocation_tables`: Loops multiple times, each time calling through a function pointer at offset -198 or -195 from a base in a6 to allocate memory blocks, writing a hunk-type header word (computed value times 4 plus 8) into each block, storing the next-block pointer as a longword address divided by 4 into the previous block's data area, and decrementing a counter in d6; on allocation failure it writes byte 115 to signal an error.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `allocate_hunks_and_run_main_loop`: Allocates memory hunks via a library call, writes size headers into each allocation, then processes a table of entries checking for type codes 1001, 1002 and 1003 to relocate pointers.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `allocate_and_relocate_hunks`: Loops through hunk entries of an Amiga executable header, allocating memory via a library call for each hunk, copying hunk data into the allocated region, and writing relocation addresses.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `process_hunk_relocation_types`: Iterates over hunk entries comparing each entry's type word against AmigaDOS hunk type codes (HUNK_CODE, HUNK_DATA, HUNK_BSS, HUNK_RELOC32) to classify hunks, then calls a routine via a pointer at offset -210 of a base register for each classified group.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `resolve_hunk_relocation_types`: Scans a table of entries pointed to by a3, comparing the 16-bit value at offset 2 of each entry against AmigaDOS hunk type codes (1001 through 1004) in repeated loops, and calls a function via an offset from a6 when no matching type is found.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `process_hunk_relocations_and_launch`: Walks through hunk header entries checking type codes (HUNK_CODE, HUNK_DATA, HUNK_BSS, HUNK_RELOC32) and applies relocations by copying words from source to destination addresses.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `scan_hunk_types_select_relocation`: Scans a table of 4-byte entries comparing the 16-bit value at offset 2 against AmigaDOS hunk type constants (1001 through 1004) to classify hunks, then stores a relocation target address into an output buffer and calls a library function via a pointer at offset -210 from a base register.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `process_hunk_relocations_and_launch`: Walks through hunk header entries checking type codes (HUNK_CODE, HUNK_DATA, HUNK_BSS, HUNK_RELOC32) and applies relocations by copying words from source to destination addresses.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `validate_hunk_relocations_init_display`: Scans a hunk table for entries whose type word matches 68000 branch or jump opcodes, calling an error-reporting function and writing a diagnostic code to a global flag if no matching entry is found.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `validate_hunks_and_init_game`: Scans a table of four-byte entries checking each word for opcode values 1004 or 1003, calling an error-reporting function and writing an error code if validation fails.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `validate_hunk_relocations_init_display`: Scans a hunk table for entries whose type word matches 68000 branch or jump opcodes, calling an error-reporting function and writing a diagnostic code to a global flag if no matching entry is found.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `main_game_loop_init`: Initializes video hardware, opens graphics library, sets up copper lists and DMA, then enters a polling loop waiting for a joystick button press before cleaning up and closing the library.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `run_main_game_loop`: Runs the main game loop: forbids tasks, opens a library, initializes color registers, game data, and interrupt handlers, sets up DMA and coprocessor pointers, copies pixel and buffer data, then enters a polling loop that checks for quit events or joystick input to trigger further screen updates while waiting for a specific bit in the CIAA port.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_bne_move_lsr_movem_jmp`: Short code fragment that branches if the last result was not zero, then copies a0 to d0, then shifts d0 right by 2, then copies d0 to the memory at a4, then restores saved registers from the stack, then jumps to another point in the code.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_tst_bne_move_lsr_movem_jmp`: Short code fragment that tests the memory at a0, then branches if the last result was not zero, then copies a0 to d0, then shifts d0 right by 2, then copies d0 to the memory at a4, then restores saved registers from the stack, then jumps to another point in the code.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_bsr_addq_move_beq_subq_bne_bra`: Short code fragment that calls another routine, then adds 4 to a3, then copies the memory at a3 (advancing a3) to d0, then branches if the last result was zero, then copies d6 to d1, then calls another routine, then copies the memory at a3 (advancing a3) to the memory at a1 (advancing a1), then subtracts 1 from d0, then branches if the last result was not zero, then jumps to another point in the code.
+- `frag_tst_beq_addq_moveq_rts`: Short code fragment that tests d5, then branches if the last result was zero, then adds 1 to d6, then loads 1 into d5, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_bsr_addq_move_beq_subq_bne_bra`: Short code fragment that calls another routine, then adds 4 to a3, then copies the memory at a3 (advancing a3) to d0, then branches if the last result was zero, then copies d6 to d1, then calls another routine, then copies the memory at a3 (advancing a3) to the memory at a1 (advancing a1), then subtracts 1 from d0, then branches if the last result was not zero, then jumps to another point in the code.
+- `frag_tst_beq_addq_moveq_rts`: Short code fragment that tests d5, then branches if the last result was zero, then adds 1 to d6, then loads 1 into d5, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_words_from_table_loop`: Calls a fragment that tests d5 and conditionally increments d6, then advances a3 by four and loads a word count from the table.
+- `frag_tst_beq_addq_moveq_rts_2`: Short code fragment that tests d5, then branches if the last result was zero, then adds 1 to d6, then loads 1 into d5, then returns.
+- `frag_movea_subq_bcs_adda`: Short code fragment that copies the memory at a5 to a1, then subtracts 4 from a1, then subtracts 1 from d1, then branches if the carry flag is set, then copies the memory at a1 to a1, then adds a1 to a1 (2 times in a row).
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_beq_addq_moveq_rts`: Short code fragment that branches if the last result was zero, then adds 1 to d6, then loads 1 into d5, then returns.
+- `accumulate_word_entries_in_loop`: Calls a routine that decrements a 16-bit register until it wraps past zero, then enters a loop that reads a count from offset four of the structure in a3 and, while nonzero, calls another routine to get an addend and accumulates that value into successive word-sized entries starting at offset eight of the structure.
+- `decrement_word_until_wrap_2`: Decrements a 16-bit register in a loop until it wraps past zero, then returns.
+- `tiny_addq_rts_3`: Small routine of 2 instructions that adds 4 to a1, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_tst_beq_addq_moveq_rts_3`: Short code fragment that tests d5, then branches if the last result was zero, then adds 1 to d6, then loads 1 into d5, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_beq_addq_moveq_rts`: Short code fragment that branches if the last result was zero, then adds 1 to d6, then loads 1 into d5, then returns.
+- `accumulate_word_entries_in_loop`: Calls a routine that decrements a 16-bit register until it wraps past zero, then enters a loop that reads a count from offset four of the structure in a3 and, while nonzero, calls another routine to get an addend and accumulates that value into successive word-sized entries starting at offset eight of the structure.
+- `decrement_word_until_wrap_2`: Decrements a 16-bit register in a loop until it wraps past zero, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `tiny_moveq_rts`: Small routine of 2 instructions that loads 1 into d5, then returns.
+- `accumulate_entries_with_fragment`: Calls a fragment that tests d5 and conditionally increments d6, then reads a count from offset four of the structure in a3 and loops while nonzero.
+- `decrement_word_until_wrap_3`: Decrements a 16-bit register in a loop until it wraps past zero, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `tiny_addq_rts`: Small routine of 2 instructions that adds 4 to a1, then returns.
+- `copy_and_shift_tile_row`: Copies a row of bytes from a source buffer pointed to by a0 into a destination buffer pointed to by a1, decrementing a counter each iteration.
+- `frag_add_bne_move_addx_rts_2`: Short code fragment that adds d3 to d3, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to d3, then copies d3 to a fixed memory address, then adds d3 and the extend flag to d3, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `tiny_addq_rts_2`: Small routine of 2 instructions that adds 4 to a1, then returns.
+- `copy_fragments_to_buffer`: Iterates over fragment entries by calling helper routines that return source pointers, lengths, and type flags, then copies each fragment's bytes from a source pointer into a destination buffer pointed to by a1 while advancing both pointers.
+- `frag_add_bne_move_addx_rts_3`: Short code fragment that adds d3 to d3, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to d3, then copies d3 to a fixed memory address, then adds d3 and the extend flag to d3, then returns.
+- `frag_moveq_bsr_addx_subq`: Short code fragment that loads 0 into d1, then calls another routine, then adds d1 and the extend flag to d1, then subtracts 1 from d4.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_bytes_with_count_loop`: Loops over d0 iterations, loading a byte from a table indexed by d0 into d2 and adding d1 to it, then copies bytes from the buffer at a0 to the destination at a1 in a loop controlled by d2.
+- `frag_add_bne_move_addx_rts_4`: Short code fragment that adds d3 to d3, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to d3, then copies d3 to a fixed memory address, then adds d3 and the extend flag to d3, then returns.
+- `frag_moveq_bsr_addx_subq_bpl_rts_3`: Short code fragment that loads 0 into d1, then calls another routine, then adds d1 and the extend flag to d1, then subtracts 1 from d4, then branches if the last result was not negative, then returns, then loads 4 into d0, then calls another routine.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `process_table_entries_and_copy`: Subtracts 2 from d2, loads a byte from a table indexed by d0 into d4, calls a subroutine to accumulate a value, compares the result with a word from another table entry indexed by d1, and loops over d0 iterations.
+- `frag_add_bne_move_addx_rts_5`: Short code fragment that adds d3 to d3, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to d3, then copies d3 to a fixed memory address, then adds d3 and the extend flag to d3, then returns.
+- `accumulate_value_and_check_sign`: Clears d1, calls a subroutine to accumulate a value into d1 with extend, then decrements d4 by 1 and branches back if still non-negative.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_dbra_cmpa_bgt_rts`: Short code fragment that copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d2, then compares a2 with a1, then branches if the comparison was greater, then returns.
+- `frag_add_bne_move_addx_rts_6`: Short code fragment that adds d3 to d3, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to d3, then copies d3 to a fixed memory address, then adds d3 and the extend flag to d3, then returns.
+- `loop_call_and_decrement_counter`: Calls a subroutine in a loop, decrementing a byte counter in d4 each iteration.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_add_dbra_cmpa_bgt_rts`: Short code fragment that copies a location in the code to d2, then adds d1 to d2, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d2, then compares a2 with a1, then branches if the comparison was greater, then returns.
+- `frag_add_bne_move_addx_rts_7`: Short code fragment that adds d3 to d3, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to d3, then copies d3 to a fixed memory address, then adds d3 and the extend flag to d3, then returns.
+- `accumulate_value_and_check_sign_2`: Clears d1, calls a subroutine to accumulate a value into d1 with extend, then decrements d4 by 1 and branches back if still non-negative.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_add_bne_move_addx_rts_8`: Short code fragment that adds d3 to d3, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to d3, then copies d3 to a fixed memory address, then adds d3 and the extend flag to d3, then returns.
+- `frag_moveq_bsr_addx_subq_bpl_rts`: Short code fragment that loads 0 into d1, then calls another routine, then adds d1 and the extend flag to d1, then subtracts 1 from d4, then branches if the last result was not negative, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_cmpa_bgt_rts`: Short code fragment that compares a2 with a1, then branches if the comparison was greater, then returns.
+- `frag_add_bne_move_addx_rts_9`: Short code fragment that adds d3 to d3, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to d3, then copies d3 to a fixed memory address, then adds d3 and the extend flag to d3, then returns.
+- `frag_moveq_bsr_addx_subq_bpl_rts_2`: Short code fragment that loads 0 into d1, then calls another routine, then adds d1 and the extend flag to d1, then subtracts 1 from d4, then branches if the last result was not negative, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_add_bne_move_addx_rts_8`: Short code fragment that adds d3 to d3, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to d3, then copies d3 to a fixed memory address, then adds d3 and the extend flag to d3, then returns.
+- `frag_moveq_bsr_addx_subq_bpl_rts`: Short code fragment that loads 0 into d1, then calls another routine, then adds d1 and the extend flag to d1, then subtracts 1 from d4, then branches if the last result was not negative, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_cmpa_bgt_rts`: Short code fragment that compares a2 with a1, then branches if the comparison was greater, then returns.
+- `frag_add_bne_move_addx_rts_9`: Short code fragment that adds d3 to d3, then branches if the last result was not zero, then copies the memory at a0 (advancing a0) to d3, then copies d3 to a fixed memory address, then adds d3 and the extend flag to d3, then returns.
+- `frag_moveq_bsr_addx_subq_bpl_rts_2`: Short code fragment that loads 0 into d1, then calls another routine, then adds d1 and the extend flag to d1, then subtracts 1 from d4, then branches if the last result was not negative, then returns.
+- `check_flag_load_byte_set_two`: Sets data register d0 to 4, calls another routine and branches away if its carry flag is clear; otherwise enters a loop that decrements d0 until it reaches zero.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_moveq_bsr_addx_subq_bpl_rts_4`: Short code fragment that loads 0 into d1, then calls another routine, then adds d1 and the extend flag to d1, then subtracts 1 from d4, then branches if the last result was not negative, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_addx_rts`: Short code fragment that adds d3 and the extend flag to d3, then returns.
+- `frag_moveq_bsr_addx_subq_bpl_rts_5`: Short code fragment that loads 0 into d1, then calls another routine, then adds d1 and the extend flag to d1, then subtracts 1 from d4, then branches if the last result was not negative, then returns.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_bytes_with_table_lookup`: Reads a byte from a table indexed by d2, doubles d2, calls a subroutine, then adds another table entry to d1.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `scan_bytes_against_table`: Adds two index values together, then scans forward through a table of signed bytes looking for a value that is not negative.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_dbra_cmpa_bgt_rts_2`: Short code fragment that copies the memory at a3 (advancing a3) to the memory at a1 (advancing a1), then loops back while counting down d0, then compares a2 with a1, then branches if the comparison was greater, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_movea_suba_move_dbra_cmpa_bgt_rts`: Short code fragment that copies a1 to a3, then subtracts d1 from a3, then copies the memory at a3 (advancing a3) to the memory at a1 (advancing a1), then loops back while counting down d0, then compares a2 with a1, then branches if the comparison was greater, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_cmpa_bgt_rts_2`: Short code fragment that compares a2 with a1, then branches if the comparison was greater, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `expand_run_length_bytes_2`: Copies bytes from an input to an output, expanding bytes that match a specific marker by reading a count and repeating that byte.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `expand_run_length_bytes_3`: Copies bytes from an input buffer pointed to by a1 to an output buffer at a0 until a0 reaches the end pointer in a2.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `expand_run_length_bytes_loop`: Reads a byte from the input at a1, compares it against a marker in d0, and if equal reads a count byte followed by a data byte, writing that data byte into the output at a0 repeatedly using dbra on the count.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `copy_until_match_expand`: Copies bytes from the input buffer at a1 to the output buffer at a0 until a0 reaches the end pointer in a2.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_cmpa_bgt_rts`: Short code fragment that copies d1 to the memory at a0 (advancing a0), then compares a2 with a0, then branches if the comparison was greater, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_dbra_cmpa_bgt_rts_3`: Short code fragment that copies d1 to the memory at a0 (advancing a0), then loops back while counting down d2, then copies d1 to the memory at a0 (advancing a0) (2 times in a row), then compares a2 with a0, then branches if the comparison was greater, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_cmpa_bgt_rts`: Short code fragment that copies d1 to the memory at a0 (advancing a0), then compares a2 with a0, then branches if the comparison was greater, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_cmpa_bgt_rts_2`: Short code fragment that copies d1 to the memory at a0 (advancing a0) (2 times in a row), then compares a2 with a0, then branches if the comparison was greater, then returns.
 
 ### Orb (19xx)(U. Anfang)(De)[cr Avantgarde].adf:pUSSy#unpacked
 

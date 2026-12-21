@@ -6,20 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (4505966 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (4510862 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 18 of 18 named (0 author symbols), 18 of 18 described (7 by rule, 7 by the local model) |
+| Functions named and described | pass, 46 of 46 named (0 author symbols), 46 of 46 described (18 by rule, 23 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 115 of 115 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 339 of 339 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 792 of 792 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| code | 1216 |
-| data | 4091039 |
-| padding | 1039 |
+| asset | 2735 |
+| code | 2706 |
+| data | 4091666 |
+| padding | 1083 |
 | unused | 412672 |
 
 ## Code units
@@ -29,10 +30,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | type | 2 | 117 | 2 |
 | Space Ace (1990)(ReadySoft)(Disk 1 of 5)(Boot & 5)[cr QTX].adf:SpaceAce | 2 | 141 | 9 |
 | Space Ace (1990)(ReadySoft)(Disk 1 of 5)(Boot & 5)[cr QTX].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 29 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 494 | 29 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 
 ## Cases handled
@@ -46,7 +47,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - prefix run f150 ignored: it logged 121136 PCs the canonical run never executed (not a prefix of it)
 - prefix run f300 ignored: it logged 121136 PCs the canonical run never executed (not a prefix of it)
-- 70 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 5 first-run image unit(s) in 1 version group(s); 6 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
+- runtime segment an address (play-lgpwide): 18 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 41 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 10 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 2 first-run image unit(s) in 1 version group(s); 6 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - Space Ace (1990)(ReadySoft)(2)[cr QTX][m baddump]/Space Ace (1990)(ReadySoft)(Disk 3 of 5)(2)[cr QTX][m baddump].adf: blocks 2-115 (bytes 1024-59392) outside the filesystem hold data, not code (opcode density 0.003, entropy 6.78)
 - Space Ace (1990)(ReadySoft)(2)[cr QTX][m baddump]/Space Ace (1990)(ReadySoft)(Disk 3 of 5)(2)[cr QTX][m baddump].adf: blocks 117-1015 (bytes 59904-520192) outside the filesystem hold data, not code (opcode density 0.003, entropy 6.86)
 - Space Ace (1990)(ReadySoft)(2)[cr QTX][m baddump]/Space Ace (1990)(ReadySoft)(Disk 3 of 5)(2)[cr QTX][m baddump].adf: blocks 1019-1497 (bytes 521728-766976) outside the filesystem hold data, not code (opcode density 0.002, entropy 6.95)
@@ -101,21 +105,49 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `initialize_hardware_and_jump`: Disables interrupts, restores all registers from a saved block, acknowledges CIA-B interrupts, configures both CIA timer control registers, enables DMA, sets the COP jumper to a handler address, programs display registers including BPLCON0 and DIWSTRT/DDFSTRT, clears color registers, then jumps to another routine.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `reset_hardware_and_jump_obfuscated`: Disables interrupts and DMA, resets CIA parallel and interrupt registers, sets audio and disk control registers, clears eight sprite control words, then copies a block of data from chip memory to low work RAM in a loop.
+- `update_disk_led_timing`: Sets bits 0-2 of CIAB_PRB to enable disk activity LED, then reads a signed 16-bit global counter; if negative it decrements another counter and checks CIAA_PRA bit 4 for joystick fire.
+- `frag_tst_beq_andi_sf_clr_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then masks a fixed memory address with 251, then tests a fixed memory address, then branches if the last result was zero, then clears a fixed memory address (2 times in a row), then returns.
+- `frag_move_beq_rts`: Short code fragment that copies a fixed memory address to a fixed memory address, then branches if the last result was zero, then returns.
+- `frag_lea_move_bra`: Short code fragment that loads the address of a location in the code into a0, then copies 56797 to d0, then jumps to another point in the code.
+- `frag_bclr_beq_jsr_nop_moveq_move_bra`: Short code fragment that clears bit 7 of a fixed memory address, then branches if the last result was zero, then calls another routine, then pauses for one no-operation step (2 times in a row), then loads 243 into d0, then copies a fixed memory address to a fixed memory address (2 times in a row), then jumps to another point in the code.
+- `frag_move_lea_jmp`: Short code fragment that copies a fixed memory address to a fixed memory address (2 times in a row), then loads the address of a fixed memory address into a1, then copies a1 to a fixed memory address, then jumps to another point in the code.
+- `frag_move_rts`: Short code fragment that copies a fixed memory address to a fixed memory address, then returns.
+- `frag_move_lea_andi_ori_lsr_rts`: Short code fragment that copies a0 to a fixed memory address, then loads the address of a fixed memory address into a0, then masks the memory at an offset from a0 with 192, then merges 8 into the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then shifts d0 right by 8, then copies 129 to the memory at an offset from a0, then copies d0 to the memory at an offset from a0, then returns.
+- `set_ciab_timer_compare_value`: Masks bits 6 and 7 of CIAB Control Register B preserving the lower six bits, then sets bit 3 to enable Timer A. Loads the low byte from d1 into the Timer A lower compare register and the high byte into the upper compare register, acknowledges pending interrupts by writing 130 to the interrupt control register, then branches back if a global flag at offset 744 is nonzero.
+- `frag_sf_rts`: Short code fragment that clears a fixed memory address, then returns.
+- `scan_slot_table_check_distances`: Scans up to four signed-byte entries starting at a pointer stored in a global variable, counting non-negative entries and recording the last index.
+- `check_wrap_around_distance_threshold`: Computes the circular distance between two position values modulo 86400, scales a word difference by 1600 to form a threshold, and stores a boolean flag in a global byte at offset 748 indicating whether the distance exceeds that threshold.
+- `compute_distance_check_threshold`: Loads a global long value and adds 19952 to it; if another global byte at offset 633 is zero it uses that sum, otherwise subtracts one global from another.
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `configure_blitter_coppper_registers`: Clears a status byte at offset 750 of a global variable, then programs the custom chip blitter: sets the A pointer from a global long value, adds 8640 to it for the B pointer, writes a fixed control value to the blitter control register, clears the modulo table, and sets the size register to 51201.
+- `blt_copy_display_list_entries`: Reads source pointer and word-sized size from tables at chip RAM offsets 128 and 156, programs the blitter to copy each entry, and waits for DMA completion.
+- `frag_moveq_bra_2`: Short code fragment that loads 252 into d0, then jumps to another point in the code.
+- `handle_input_event_codes`: Tests a 16-bit event code in d0 against several negative sentinel values, branching to different handlers for each.
+- `increment_counter_check_wraparound`: If a byte in d3 is zero, clears a word-sized global flag, adds the value in d4 to a 16-bit global counter at offset 13624, and compares it against 1600.
+- `decode_chunky_bitmap_frame`: Decodes a compressed bitmap frame from the source buffer pointed to by a6 into chip memory via a plane-pointer table, reading the VPOSR register for beam-position tracking.
+- `frag_dbra_bra`: Short code fragment that loops back while counting down d5, then jumps to another point in the code.
+- `decode_strided_bitmap_rows`: Decodes compressed bitmap data into a destination buffer using a stride, processing rows controlled by counters in d5 and d7.
+- `decompresses_strided_bitmap_rows`: Decodes compressed bitmap data from a source buffer into a destination using a stride, processing rows controlled by counters in d5 and d7.
+- `copy_bytes_with_stride`: Subtracts 129 from d0, then copies that many bytes sequentially from the source buffer in a6 to the destination in a1, advancing the destination by the stride in d4 after each byte.
+- `decode_chunk_header_and_scanlines`: If bit 5 of the byte before the data pointer in a6 is set, reads a four-byte big-endian fill value from the stream and writes it repeatedly (four longwords per iteration, 652 iterations) into each of sixteen planar bitmaps obtained from a table at global variable 628.
+- `decode_run_length_planes_3`: Decodes run-length-encoded data into four separate planar bitmaps pointed to by offsets in a table at a0, writing one byte per plane per pixel.
+- `decode_run_length_planes_2`: Decodes run-length-encoded data into four separate planar bitmaps pointed to by offsets in a table at a0, writing one byte per plane per pixel.
+- `decode_run_length_planes`: Decodes run-length-encoded data into four separate planar bitmaps pointed to by offsets in a table at a0, writing one byte per plane per pixel with stride d6.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_bra`: Short code fragment that jumps to another point in the code.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `frag_move_moveq_movea_jsr_ori`: Short code fragment that copies 18440 to d1, then loads 0 into d2, then loads 0 into d3, then copies 5120 to a6, then calls another routine, then merges 0 into d0.
 - `frag_moveq_movea_jsr`: Short code fragment that loads 0 into d2, then loads 0 into d3, then copies 5120 to a6, then calls another routine.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `hardware_init_and_cop_setup`: Disables interrupts, resets CIA timers and interrupt controls, enables DMA, sets COP1 jump to a table at offset a fixed address in chip RAM, configures display window and BPLCON0 for 32-color mode, then jumps to the main initialization routine.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `reset_hardware_and_jump_obfuscated`: Disables interrupts and DMA, resets CIA and custom chip registers including audio and disk, clears eight sprite control words, then copies a block of data to chip RAM at address 256 and jumps through an obfuscated pointer computed by XOR and NOT from the copied data.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `clear_memory_regions_and_init`: Clears three memory regions by writing zero words in sequence: from chip RAM offset an address up to offset an address, from chip RAM offset 4 up to offset an address, and from chip RAM offset an address up to offset an address.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `frag_bra`: Short code fragment that jumps to another point in the code.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.

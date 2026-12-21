@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (3701140 top-level bytes in 376 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 11 raw-word lines |
-| Functions named and described | pass, 207 of 207 named (0 author symbols), 207 of 207 described (47 by rule, 107 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3 of 3 (100.00%) |
+| Bytes classified (3701828 top-level bytes in 377 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 11 raw-word lines |
+| Functions named and described | pass, 213 of 213 named (0 author symbols), 213 of 213 described (50 by rule, 110 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 59 of 59 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 1312478 bytes, 92 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7354 of 7365 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 7464 of 7475 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 273761 |
-| code | 5480 |
-| data | 2394429 |
+| code | 5956 |
+| data | 2394641 |
 | padding | 54158 |
 | unused | 973312 |
 
@@ -31,6 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Loader.exe | 1 | 116 | 3 |
 | Puggsy (1994)(Psygnosis)(Disk 1 of 4)(Boot)[cr SR][f AGA].adf:bootblock | 1 | 205 | 16 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 110 | 6 |
 | Puggsy (1994)(Psygnosis)(Disk 1 of 4)(Boot)[cr SR][f AGA].adf bytes 1024-5632 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Intro.Exe#unpacked | 1 | 1046 | 87 |
 | Puggsy (1994)(Psygnosis)(Disk 1 of 4)(Boot)[cr SR][f AGA].adf:INTRO2.BIN#unpacked (raw code file, load address unknown) | 1 | 82 | 1 |
@@ -218,6 +219,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - puggsy (1994)(psygnosis)[1113](disk 4 of 4)/Puggsy (1994)(Psygnosis)[1113](Disk 4 of 4).adf:3KINGBACK.LBM: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (17083 -> 26880 bytes)
 - puggsy (1994)(psygnosis)[1113](disk 4 of 4)/Puggsy (1994)(Psygnosis)[1113](Disk 4 of 4).adf:3ENV17.RNC: RNC1: Rob Northen RNC1 Compressor-packed, unpacked with ancient (112 -> 1312 bytes)
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- Puggsy (1994)(Psygnosis)(Boot)[cr SR][f AGA]/Puggsy (1994)(Psygnosis)(Disk 1 of 4)(Boot)[cr SR][f AGA].adf:INTRO.BIN#unpacked: 56 executed PCs whose RAM was overwritten before any snapshot match its bytes 50432-51120: recovered as a unit run at an address
 - Puggsy (1994)(Psygnosis)(Boot)[cr SR][f AGA]/Puggsy (1994)(Psygnosis)(Disk 1 of 4)(Boot)[cr SR][f AGA].adf: bytes 1024-5632 look like code no run loaded: recovered position-independently (load address unknown)
 - Puggsy (1994)(Psygnosis)(Boot)[cr SR][f AGA]/Puggsy (1994)(Psygnosis)(Disk 1 of 4)(Boot)[cr SR][f AGA].adf:S/Intro.Exe: PowerPacker 4.0 (xfd) stream found by ancient scan (18088 -> 96580 bytes) but only 0 of 13 sampled windows are in reference RAM: not used
 - Puggsy (1994)(Psygnosis)(Boot)[cr SR][f AGA]/Puggsy (1994)(Psygnosis)(Disk 1 of 4)(Boot)[cr SR][f AGA].adf:S/Loader.exe: CrunchMania Addr (xfd) stream found by ancient scan (2228 -> 2700 bytes) but only 2 of 2 sampled windows are in reference RAM: not used
@@ -237,6 +239,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cracktros (kept, not protection)
 
 - Intro.Exe
+- runtime segment an address (from file Puggsy (1994)(Psygnosis)(Disk 1 of 4)(Boot)[cr SR][f AGA].adf:INTRO.BIN#unpacked +an address)
 - Intro.Exe#unpacked
 - Puggsy (1994)(Psygnosis)(Disk 1 of 4)(Boot)[cr SR][f AGA].adf:INTRO.BIN#unpacked (raw code file, load address unknown)
 
@@ -286,6 +289,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_divu_move_mulu_sub_rts_bra`: Short code fragment that divides d0 by 11 (unsigned), then copies d0 to d2, then multiplies d2 by 11 (unsigned), then subtracts d2 from d1, then returns, then copies 3840 to a fixed memory address, then copies 15 to a fixed memory address, then jumps to another point in the code.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `dispatch_frame_counter_events`: Increments a global frame counter at 52420 and dispatches actions based on its value: calls another routine at counts 200, 500, and 800; resets the counter to zero at count 900; or sets up source and destination pointers and calls the copy-and-clear routine at counts 1, 300, and 600.
+- `frag_lea_moveq_move_dbra_rts_4`: Short code fragment that loads the address of a fixed memory address into a0, then loads 31 into d0, then copies 0 to the memory at a0 (advancing a0), then loops back while counting down d0, then returns.
+- `clear_and_copy_display_data`: Clears 8000 longwords of zero starting at chip RAM address a fixed address, copies 15 words from the buffer in a2 to a table at 52422, then copies a block of 255 rows by 3 columns by 9 longwords from the source in a0 into chip RAM at a fixed address using three nested dbra loops.
+- `frag_moveq_lea_move_dbra_rts`: Short code fragment that loads 15 into d0, then loads 0 into d1, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies d1 to the memory at a0 (advancing a0), then copies d1 to the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
+- `frag_moveq_lea_jsr_addi_cmpi_bne_rts`: Short code fragment that loads 0 into d0, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then calls another routine, then adds 2 to d0, then compares d0 with 64, then branches if the last result was not zero, then returns.
+- `approach_target_by_nibble`: Compares the low nibble, middle nibble, and high nibble of a word at offset d0 in the buffer pointed to by a0 against the corresponding nibbles of a word at the same offset in the buffer pointed to by a1, then increments or decrements the a0 word by 1, 16, or 256 respectively to move it toward the target value.
 
 ### Intro.Exe#unpacked
 

@@ -42,8 +42,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - reference run ref ends at a 68000 address error (odd PC an address after an address): the harness halted there, nothing after it ran (68000 HALTED: address error at odd PC an address after an address, vector 3 an address is not a handler in RAM (the 68000 double-faults and halts); run ended at frame 18)
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][h team-x][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][h Team-X][t +1 FLT].adf: the boot block reads 35328 bytes from disk offset 865792 to an address (found statically); recovered as a unit
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- prefix run f1000 ignored: it logged 1172127 PCs the canonical run never executed (not a prefix of it)
-- prefix run f2000 ignored: it logged 1172127 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address: 78 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 92 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 10 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered

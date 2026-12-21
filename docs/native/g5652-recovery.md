@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (9709149 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 106 of 106 named (0 author symbols), 106 of 106 described (24 by rule, 19 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 222 of 222 (100.00%) |
+| Bytes classified (9711837 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 2 raw-word lines |
+| Functions named and described | pass, 149 of 149 named (0 author symbols), 149 of 149 described (34 by rule, 35 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 320 of 320 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1510 of 1532 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 2238 of 2260 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 4098871 |
-| code | 5634 |
-| data | 5602948 |
+| code | 8204 |
+| data | 5603066 |
 | padding | 1696 |
 
 ## Code units
@@ -32,6 +32,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Lemmings (1991)(Psygnosis)[compilation Award Winners - Platium Edition][2089](Disk 1 of 2).ipf#adf boot-block load | 1 | 412 | 21 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 361 | 21 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 273 | 41 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 367 | 22 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 361 | 21 |
 
 ## Cases handled
 
@@ -45,6 +47,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Lemmings (1991)(Psygnosis)[compilation Award Winners - Platium Edition][2089]/Lemmings (1991)(Psygnosis)[compilation Award Winners - Platium Edition][2089](Disk 1 of 2).ipf#adf: the boot block reads 4608 bytes from disk offset 1024 to an address (found statically); recovered as a unit
 - runtime segment an address (play-lgpwide): 81 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpwide): 141 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 56 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 42 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Lemmings (1991)(Psygnosis)[compilation Award Winners - Platium Edition][2089]/Lemmings (1991)(Psygnosis)[compilation Award Winners - Platium Edition][2089](Disk 1 of 2).adf: 1 logged loads cover 4608 bytes of the image
 - Lemmings (1991)(Psygnosis)[compilation Award Winners - Platium Edition][2089]/Lemmings (1991)(Psygnosis)[compilation Award Winners - Platium Edition][2089](Disk 1 of 2).adf: blocks 11-1759 (bytes 5632-901120) hold ASCII text
 - Lemmings (1991)(Psygnosis)[compilation Award Winners - Platium Edition][2089]/Lemmings (1991)(Psygnosis)[compilation Award Winners - Platium Edition][2089](Disk 1 of 2).ipf#adf: 1 logged loads cover 4608 bytes of the image
@@ -193,3 +197,52 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_rts_4`: Short code fragment that copies 32784 to the memory at an offset from a6, then returns.
 - `frag_move_rts_5`: Short code fragment that copies 32800 to the memory at an offset from a6, then returns.
 - `frag_move_rts_6`: Short code fragment that copies 32832 to the memory at an offset from a6, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `initialize_display_and_check_disk`: Calls multiple setup routines to configure display pointers and hardware registers through a5 and a6, stores the Exec base if available, then reads CIAA_PRA bit 6; if set it calls four function pointers from fixed memory locations and adjusts display timing values.
+- `handle_cia_interrupt_request`: Saves registers d0-d1 and a4-a6, reads the CIA-A interrupt control register, and if bit 0 is set calls another routine through a pointer loaded from a table.
+- `swap_bitplane_buffer_pointers`: Toggles a state byte at offset 32 of the structure in a5 between two frame buffer addresses (a fixed address and a fixed address), storing the selected address at offset 64.
+- `set_bitplane_pointers_five`: Writes five buffer pointers, stored as high and low words and spaced 8800 bytes apart, into the display list from a fixed start address.
+- `set_bitplane_pointers_four`: Writes four buffer pointers, stored as high and low words and spaced 16000 bytes apart, into the display list from a fixed start address.
+- `initialize_display_registers`: Writes a fixed value to offset 80 of the structure in a6, copies a long from offset 64 of the structure in a5 to offset 84, clears words at offsets 66, 100, and 102, writes 2544 to offset 64, and writes 64022 to offset 88.
+- `wait_beam_and_delay_with_loop`: Saves d1 into d2, calls a routine to busy-wait on the video beam position, and tests the result.
+- `frag_move_bsr_andi_lsr_cmp_bge_dbra_bra`: Short code fragment that copies 1000 to d0, then calls another routine, then copies the memory at an offset from a6 to d1, then masks d1 with an address, then shifts d1 right by 8, then compares d1 with 300, then branches if the comparison was greater or equal, then loops back while counting down d0, then jumps to another point in the code.
+- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `busy_wait_on_beam_position`: Busy-waits on the video beam's vertical position word until a fixed comparison of its high byte is met.
+- `frag_lea_move_bra`: Short code fragment that loads the address of a location in the code into a1, then copies an address to the memory at a1 (advancing a1), then copies an address to the memory at a1 (advancing a1), then copies an address to the memory at a1 (advancing a1), then copies an address to the memory at a1 (advancing a1), then copies an address to the memory at a1 (advancing a1), then jumps to another point in the code.
+- `frag_lea_move_bra_2`: Short code fragment that loads the address of a location in the code into a1, then copies an address to the memory at a1 (advancing a1), then copies an address to the memory at a1 (advancing a1), then copies an address to the memory at a1 (advancing a1), then copies an address to the memory at a1 (advancing a1), then copies an address to the memory at a1 (advancing a1), then jumps to another point in the code.
+- `unpack_iff_body_packbits_variant`: Decompresses the BODY chunk of an IFF file using run-length packing, with a different set of destination pointers and a four-entry table.
+- `decode_lz77_compressed_block`: Decodes an LZ77-compressed block by reading control bits from the packed bit stream via helper routines, emitting literal bytes or copying back-references from previously decoded output into the destination buffer pointed to by a2.
+- `bk_refill_bit_buffer`: Depacker bit reader refill: fetches the previous longword of the packed stream, folds it into the checksum and shifts out its lowest bit with a marker bit entering at the top.
+- `shift_bit_buffer_by_count`: Shifts a 32-bit bit buffer right by a count of bits, pulling in the previous longword from memory whenever the buffer empties and setting its top bit.
+- `fill_block_rows_with_word`: Runs sixteen passes and on each pass writes a word value repeatedly across a count of words into a destination buffer, calling routines to produce each value.
+- `approach_word_by_nibble_steps`: Compares two 16-bit values in d0 and d1 nibble by nibble (low, middle, high), incrementing or decrementing d1 toward d0 at each level by one, sixteen, or two hundred fifty-six respectively.
+- `frag_movem_lea_st_move_addq_rte`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a5, then sets the memory at an offset from a5 to all ones, then copies 32 to a fixed memory address, then adds 1 to the memory at an offset from a5, then restores saved registers from the stack, then returns from the exception.
+- `frag_clr_tst_beq_rts`: Short code fragment that clears the memory at an offset from a5, then tests the memory at an offset from a5, then branches if the last result was zero, then returns.
+- `frag_bsr_cmpi_blt_clr_rts`: Short code fragment that calls frag_clr_tst_beq_rts, then compares the memory at an offset from a5 with 2, then branches if the comparison was less, then clears the memory at an offset from a5, then returns.
+- `frag_move_bsr_dbra_rts`: Short code fragment that copies d0 to the stack, then copies 250 to d0, then calls another routine, then loops back while counting down d0, then copies the top of the stack to d0, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `dispatch_disk_command_2`: Dispatches on d1 via sequential subtractions, clearing fields at offsets 2, 3, 14, 18 and 20 of the structure in a5 and saving ADKCONR at offset 22.
+- `load_four_disk_blocks_with_check`: Saves registers, sets bit 2 of CIAB port B, clears offset 18 of the structure in a5, calls an initialization routine, then loads four blocks of 1024 words each from successive buffer offsets by calling a read subroutine with d1 set to 0 through 3.
+- `select_disk_drive_and_verify_2`: If d0 is non-negative it adds 3 to d0, stores the result at offset 4 of a structure in a5, calls two subroutines, and returns.
+- `search_name_table_for_string`: Compares a zero-terminated string with up to 192 fixed-length entries of sixteen bytes, comparing up to twelve characters in each.
+- `scan_buffer_for_position_match_2`: Looks up a table entry from a nibble of the argument, then scans a large buffer for the low byte of that argument.
+- `compare_value_and_mark_error_2`: Calls two helpers and, when the D7 argument equals the expected block size, compares the second helper result with an argument.
+- `sum_words_through_pointer_loop`: Saves registers d7 and a1 on the stack, then loops 512 times adding successive words from the buffer pointed to by a1 into d1 while advancing the pointer.
+- `frag_move_btst_beq_rts_7`: Short code fragment that copies d7 to the stack, then copies the memory at an offset from a6 to d7, then tests bit 1 of d7, then branches if the last result was zero, then copies 2 to the memory at an offset from a6, then copies the top of the stack to d7, then returns.
+- `frag_bsr_btst_bne_rts_4`: Short code fragment that calls another routine, then tests bit 5 of a fixed memory address, then branches if the last result was not zero, then returns.
+- `frag_move_btst_beq_rts_8`: Short code fragment that copies d7 to the stack, then copies a fixed memory address to d7 (2 times in a row), then tests bit 4 of d7, then branches if the last result was zero, then copies the top of the stack to d7, then returns.
+- `initialize_chip_memory_pattern`: Writes hardware register values through a6, fills 80 words with the pattern 43690 followed by one word of 17545 into a buffer from a5 offset 10, then loops five times calling two subroutines while checking for the longword an address at the buffer position; on failure it writes 65531 to a5 offset 20.
+- `step_counter_toward_target_via_clock`: Loops comparing a word at offset 0 of the structure in a5 against d0, toggling bits 0 and 1 of CIAB port B with delay calls between each toggle to clock out one step, then incrementing or decrementing the counter until it matches d0.
+- `frag_bsr_move_moveq_rts_4`: Short code fragment that calls another routine, then copies d0 to the stack, then loads 1 into d0, then calls another routine, then copies the top of the stack to d0, then returns.
+- `frag_move_moveq_bsr_rts_12`: Short code fragment that copies d0 to the stack, then loads 5 into d0, then calls another routine, then copies the top of the stack to d0, then returns.
+- `wait_for_disk_ready_signal_2`: Calls a subroutine, then tests bit 4 of CIAA_PRA; if that bit is clear it zeroes the word at offset 0 of the structure in a5 and returns.
+- `frag_bclr_move_bsr_rts_4`: Short code fragment that clears bit 7 of a fixed memory address, then copies the memory at an offset from a5 to d7, then calls another routine, then clears bit d7 of a fixed memory address, then calls another routine, then returns.
+- `pulse_selected_control_bit_2`: Sets bit seven and a bit selected by a frame byte's low three bits in a global control value, calls a helper, clears the selected bit, calls another helper, then sets it again.
+- `merge_odd_even_bit_words_3`: Saves registers d0 through d7 and a1, then loops over pairs of source words from a0: shifts the first word left by one, masks it with 43690, masks the second word with 21845, ORs them together, and writes the merged result to the destination pointed to by a1.
+- `frag_move_moveq_bsr_rts_10`: Short code fragment that copies d0 to the stack, then loads 16 into d0, then calls another routine, then copies the top of the stack to d0, then returns.
+- `frag_move_moveq_bsr_rts_11`: Short code fragment that copies d0 to the stack, then loads 99 into d0, then calls another routine, then copies the top of the stack to d0, then returns.
+- `wait_for_raster_lines_4`: Waits until the high byte of the video beam's vertical position word at offset 6 of the structure in a6 changes the number of times given in d0, counting each change as one scanline of raster time.

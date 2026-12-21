@@ -6,30 +6,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1863990 top-level bytes in 78 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 357 of 357 named (0 author symbols), 357 of 357 described (141 by rule, 173 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1475 of 1475 (100.00%) |
+| Bytes classified (1867334 top-level bytes in 79 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 6 raw-word lines |
+| Functions named and described | pass, 360 of 360 named (0 author symbols), 360 of 360 described (143 by rule, 174 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 4167 of 4167 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 11825 of 11825 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 11859 of 11859 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 105899 |
-| code | 50324 |
-| data | 1707758 |
+| asset | 107282 |
+| code | 50448 |
+| data | 1709595 |
 | padding | 9 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| game.slave | 1 | 1830 | 125 |
+| game.slave | 1 | 1830 | 124 |
 | castle | 3 | 9853 | 170 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 91 | 33 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 108 | 35 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 49 | 28 |
 
 ## Cases handled
@@ -66,9 +67,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - CastleWarrior_v1.0b/CastleWarrior_v1.0b_hdf/CastleWarrior/data/monstre2.mat: ByteKiller EOF Data (xfd)-packed, unpacked with ancient (17060 -> 26072 bytes)
 - CastleWarrior_v1.0b/CastleWarrior_v1.0b_hdf/CastleWarrior/data/monstre3.mat: ByteKiller EOF Data (xfd)-packed, unpacked with ancient (21988 -> 29464 bytes)
 - CastleWarrior_v1.0b/CastleWarrior_v1.0b_hdf/CastleWarrior/data/toyota5tri: ByteKiller EOF Data (xfd)-packed, unpacked with ancient (4112 -> 41561 bytes)
-- 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 8 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 4 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 11 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate
 
@@ -121,7 +123,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_addq_cmpa_bcc_suba_movem_rts`: Short code fragment that adds 1 to a0, then compares a1 with a0, then branches if the carry flag is clear, then subtracts a0 from a0, then restores saved registers from the stack, then returns.
 - `frag_exg_sub_subq_move_pea_addq_rts`: Short code fragment that exchanges d0 and a6, then subtracts d0 from the top of the stack, then exchanges d0 and a6, then subtracts 6 from the top of the stack, then copies the memory at an offset from a6 to the stack, then pushes the address of a fixed memory address onto the stack, then copies a location in the code to the stack, then adds 4 to the top of the stack, then returns.
 - `frag_cmpi_bne_movem_bsr_rts`: Short code fragment that compares the memory at a1 with an address, then branches if the last result was not zero, then saves registers on the stack, then calls another routine, then restores saved registers from the stack, then returns.
-- `frag_move_rts_2`: Short code fragment that copies a location in the code to the stack, then returns.
 - `frag_cmpi_bne_movem_bsr_rts_2`: Short code fragment that compares the memory at a1 with an address, then branches if the last result was not zero, then saves registers on the stack, then calls another routine, then restores saved registers from the stack, then returns.
 - `frag_move_cmp_bne_moveq_rts`: Short code fragment that copies a location in the code to d0, then compares d0 with a1, then branches if the last result was not zero, then loads 0 into d0, then returns.
 - `frag_move_rts_4`: Short code fragment that copies a location in the code to the stack, then returns.
@@ -392,7 +393,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
-- `unreachable_data_gap_bytes`: A sequence of twelve instructions in an unreached runtime segment gap that decodes as mixed operations including check, or-immediate on d0, bit-clear, subtract-immediate, and indexed load-effective-address.
+- `or_immediate_values_and_jump`: Checks a word register against itself, then ORs several immediate byte constants into d0 and clears a bit in memory through the pointer in a4.
 - `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_4`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -400,7 +401,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_jsr_jmp_2`: Short code fragment that calls another routine (4 times in a row), then does the same 4 steps again, then calls another routine, then jumps to another point in the code.
 - `frag_jsr_jmp_3`: Short code fragment that calls another routine, then jumps to another point in the code.
 - `frag_jsr_jmp_4`: Short code fragment that calls another routine, then jumps to another point in the code.
-- `repeated_indirect_calls_and_jump`: Contains twenty-five identical indirect subroutine calls through the same absolute long address in an unreached runtime segment gap, followed by one indirect jump through a different absolute long address.
+- `call_library_function_repeatedly`: Calls the same absolute-address library routine twenty-five times in sequence with no intervening data manipulation or branching, then tail-jumps through a second absolute address.
 - `jump_vector_entry_5`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_6`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_7`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -423,10 +424,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_vector_entry_19`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_20`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_21`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
-- `jump_vector_entry_22`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `frag_jmp_tst_bne_jsr_bra`: Short code fragment that jumps to another point in the code, then tests a fixed memory address, then branches if the last result was not zero, then calls another routine, then jumps to another point in the code.
+- `frag_ori_cmp_bls_bhi_bra`: Short code fragment that merges 196 into d1, then compares d0 with 6528, then branches if the comparison was lower or same (unsigned), then compares d0 with 6624, then branches if the comparison was higher (unsigned), then jumps to another point in the code.
+- `frag_move_bra_movea_clr`: Short code fragment that copies 65488 to d0, then jumps to another point in the code, then copies 0 to d0, then copies d0 to a fixed memory address, then copies a4 to the stack, then copies an address to a4, then clears a fixed memory address.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `add_values_across_element_pairs`: Conditionally calls another routine to obtain a value, then loops six times adding that value and a register pair to successive word-sized elements in two parallel arrays pointed to by a1 and a2, advancing each pointer by two words per iteration.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_or_rts`: Short code fragment that merges d0 into a fixed memory address, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)

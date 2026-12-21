@@ -8,10 +8,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (4907414 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 7 raw-word lines |
-| Functions named and described | pass, 504 of 504 named (0 author symbols), 504 of 504 described (248 by rule, 249 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1938 of 1938 (100.00%) |
+| Functions named and described | pass, 501 of 501 named (0 author symbols), 501 of 501 described (246 by rule, 248 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2155 of 2155 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 3072 bytes, 14 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9666 of 9666 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9668 of 9668 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Inve$t (Germany) (Compilation - World of Business).adf:bootblock | 1 | 81 | 1 |
 | Inve$t (Germany) (Compilation - World of Business).ipf#adf:bootblock | 1 | 81 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8639 | 481 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8639 | 478 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 289 | 7 |
 | Inve$t (Germany) (Compilation - World of Business).adf bytes 2048-3584 (code never loaded by a reference run) | 1 | 289 | 7 |
 | Inve$t (Germany) (Compilation - World of Business).ipf#adf bytes 2048-3584 (code never loaded by a reference run) | 1 | 289 | 7 |
@@ -39,7 +39,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Inve$t (Germany) (Compilation - World of Business)/Inve$t (Germany) (Compilation - World of Business).adf: custom-format (non-DOS) disk, 1629 non-empty blocks: matched against track-loaded segments
 - Inve$t (Germany) (Compilation - World of Business)/Inve$t (Germany) (Compilation - World of Business).ipf decoded by disk-analyse to a 901120-byte disk image (tracks: T0.0-79.1: AmigaDOS)
 - Inve$t (Germany) (Compilation - World of Business)/Inve$t (Germany) (Compilation - World of Business).ipf#adf: custom-format (non-DOS) disk, 1629 non-empty blocks: matched against track-loaded segments
-- runtime segment an address: 1675 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1892 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 263 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Inve$t (Germany) (Compilation - World of Business)/Inve$t (Germany) (Compilation - World of Business).adf: bytes 2048-3584 look like code no run loaded: recovered position-independently (load address unknown)
 - Inve$t (Germany) (Compilation - World of Business)/Inve$t (Germany) (Compilation - World of Business).ipf#adf: bytes 2048-3584 look like code no run loaded: recovered position-independently (load address unknown)
@@ -113,9 +113,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `fill_buffer_and_disk_read`: Prints a 9-character label via a helper routine, fills an 11264-byte buffer with a repeating 8-byte pattern, then issues 79 disk sector reads of that size using command 3 through DoIO. After the reads complete, it prints a 6-character string via the same helper and branches onward.
 - `frag_lea_move_jsr_bra`: Short code fragment that loads the address of a fixed memory address into a1, then copies 13 to d5, then calls another routine, then copies 0 to a fixed memory address, then jumps to another point in the code.
 - `frag_lea_move_jsr_bra_2`: Short code fragment that loads the address of a fixed memory address into a1, then copies 13 to d5, then calls another routine, then copies 1 to a fixed memory address, then jumps to another point in the code.
-- `frag_lea_move_jsr_cmpi_bne_bra`: Short code fragment that loads the address of a fixed memory address into a0, then copies 0 to the memory at a0, then calls another routine, then loads the address of a fixed memory address into a0, then compares the memory at a0 with an address, then branches if the last result was not zero, then calls another routine, then jumps to another point in the code.
-- `frag_cmpi_beq_lea_move_jsr_bra`: Short code fragment that compares a fixed memory address with 0, then branches if the last result was zero, then loads the address of a fixed memory address into a1, then copies 9 to d5, then calls another routine, then jumps to another point in the code.
-- `initialize_cursor_and_enter_main_loop`: Loads a pointer into a1, sets d5 to 8, calls a routine at a fixed address, then loads a data table address into a0 and calls another routine.
 - `dispatch_load_module_by_index`: Reads a global byte index (1 through 6) and branches to one of six small stubs, each of which stores a different chip-memory offset into a global word before falling through.
 - `frag_move_bra_3`: Short code fragment that copies 0 to d1, then jumps to another point in the code.
 - `frag_move_bra_4`: Short code fragment that copies 22528 to d1, then jumps to another point in the code.

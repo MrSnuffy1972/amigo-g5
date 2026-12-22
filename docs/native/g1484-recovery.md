@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (901120 top-level bytes in 22 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 537 of 537 named (0 author symbols), 537 of 537 described (107 by rule, 262 by the local model) |
+| Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 7 raw-word lines |
+| Functions named and described | pass, 541 of 541 named (0 author symbols), 541 of 541 described (109 by rule, 263 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 335 of 335 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 14430 of 14430 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 14471 of 14471 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 271552 |
-| code | 52076 |
-| data | 83815 |
+| code | 52210 |
+| data | 83681 |
 | padding | 5741 |
 | unused | 487936 |
 
@@ -29,14 +29,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Defender (1994)(Ratsoft)[t +10 Apocalypse].adf:Defender | 6 | 5018 | 51 |
 | More | 19 | 2321 | 78 |
-| Assign | 2 | 435 | 7 |
+| Assign | 2 | 456 | 9 |
 | EndCLI | 2 | 208 | 2 |
 | Echo | 2 | 241 | 10 |
 | LoadWB | 12 | 537 | 30 |
 | Ram-Handler | 2 | 1805 | 26 |
 | Defender (1994)(Ratsoft)[t +10 Apocalypse].adf:Apc-Trainer | 1 | 99 | 3 |
-| ramdrive.device | 3 | 436 | 37 |
-| mathtrans.library | 18 | 848 | 106 |
+| ramdrive.device | 3 | 445 | 38 |
+| mathtrans.library | 18 | 859 | 107 |
 | icon.library | 10 | 1424 | 110 |
 | diskfont.library | 15 | 1040 | 76 |
 | Defender (1994)(Ratsoft)[t +10 Apocalypse].adf:bootblock | 1 | 18 | 1 |
@@ -201,6 +201,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_entity_index_and_handle_removal`: Retrieves an index from a table, calls another routine, and if the index is zero, checks entity properties to either update a pointer in a structure or perform a removal sequence that involves setting a value to twenty at a specific offset and calling another routine.
 - `reorganize_entity_table_and_update_state`: Synchronizes two indices within a table, performs a loop to shift subsequent entries to fill a gap, and calls several routines to update entity properties and state based on specific offset values.
 - `update_assignment_state`: Manipulates several values in structures pointed to by a0 and a1 using offsets, calls a routine multiple times with different parameters, and ends with an indirect jump.
+- `try_alloc_then_release_object`: Calls a dispatch routine (function code 20) with parameters from offsets 32, 4 and 20 of the structure in a1, storing the returned value at offset 8.
+- `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
 
 ### EndCLI
 
@@ -293,6 +295,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `tiny_moveq_rts`: Small routine of 2 instructions that loads 255 into d0, then returns.
 - `return_constant_3`: Returns the constant an address in d0 to the caller without any other effect.
 - `return_constant_4`: Returns the constant an address in d0 to the caller without any other effect.
+- `frag_beq_movea_lea_move_jsr_movem_rts`: Short code fragment that branches if the last result was zero, then copies the top of the stack to a0, then loads the address of a location in the code into a1, then copies d2 to the memory at an offset from a1, then calls another routine, then restores saved registers from the stack, then calls another routine, then restores saved registers from the stack, then returns.
 - `find_device_entry_by_name`: Looks up a device entry in a linked list by comparing a name string, then copies the matched entry's name and up to sixteen longword fields into shared storage.
 - `copy_device_entry_fields`: Copies a name string from a record into a shared buffer, then copies up to sixteen longwords from the record's list into a second buffer.
 - `allocate_ramdisk_buffers`: Copies a block of longwords, computes the disk size from block bounds, allocates a memory buffer for it and stores pointers to it, clearing them when allocation fails.
@@ -436,6 +439,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `invoke_callback_and_return_concat`: Library code invokes another routine via a pointer stored in a global variable and then returns the concatenation of the two input values.
 - `call_indirect_with_offset`: The library code calls a routine at an address calculated by adding an offset in A0 to a pointer stored in a global variable, then returns the value in D0.
 - `normalize_fixed_point_value`: The library code normalizes a signed 32-bit fixed-point value in D6 by swapping its high and low words, adjusting a shift count based on sign and magnitude, then left-shifting the value while decrementing the count until the count reaches zero or the value overflows, returning early on overflow.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 
 ### icon.library
 

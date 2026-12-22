@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (4820414 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 11 raw-word lines |
-| Functions named and described | pass, 66 of 66 named (0 author symbols), 66 of 66 described (9 by rule, 19 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 293 of 293 (100.00%) |
+| Bytes classified (4822508 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 11 raw-word lines |
+| Functions named and described | pass, 88 of 88 named (0 author symbols), 88 of 88 described (22 by rule, 13 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 305 of 305 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1279 of 1354 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1701 of 1723 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 2011755 |
-| code | 5022 |
-| data | 2801935 |
-| padding | 1702 |
+| asset | 2012752 |
+| code | 6226 |
+| data | 2801834 |
+| padding | 1696 |
 
 ## Code units
 
@@ -30,11 +30,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270].ipf#adf:bootblock | 1 | 37 | 1 |
 | logged disk load from Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270].adf boot-block load | 1 | 412 | 21 |
 | logged disk load from Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270].ipf#adf boot-block load | 1 | 412 | 21 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 101 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 153 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 189 | 17 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 99 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 463 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 263 | 39 |
 
 ## Cases handled
 
@@ -45,7 +43,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - reference run failed (Karl 4 Nov 2026): run ext slid through memory (an address: 8 64 KB pages each with >= 29491 distinct PCs executed, 121294 of its 121294 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270]/Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270].adf: the boot block reads 4608 bytes from disk offset 1024 to an address (found statically); recovered as a unit
 - Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270]/Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270].ipf#adf: the boot block reads 4608 bytes from disk offset 1024 to an address (found statically); recovered as a unit
-- 293 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 5 first-run image unit(s) in 1 version group(s); 952 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
+- prefix run f150 ignored: it logged 121152 PCs the canonical run never executed (not a prefix of it)
+- prefix run f300 ignored: it logged 121152 PCs the canonical run never executed (not a prefix of it)
+- runtime segment an address (play-deep-nr1): 92 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-nr1): 72 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-nr1): 141 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270]/Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270].adf: 1 logged loads cover 4608 bytes of the image
 - Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270]/Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270].adf: blocks 11-1759 (bytes 5632-901120) hold ASCII text
 - Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270]/Lemmings (1991)(Psygnosis)[compilation Commodore Promotion Pack][0270].ipf#adf: 1 logged loads cover 4608 bytes of the image
@@ -120,37 +122,53 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `play_sound_channel_sequence`: Advances a row counter at offset 144 of the structure in a5, wrapping it and resetting a sub-counter at offset 146 to 120 when the row reaches 640.
+- `advance_audio_playback_position`: Advances a 16-bit position counter at offset 144 of the structure in a5 by 4, computes an audio sample pointer from a table and stores it along with playback parameters into the chip-audio structure in a6, waiting for the DMA bit to clear between four consecutive writes.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `compute_scaled_product_stores_pair`: Saves registers d0-d7, a0-a2, and a5 on the stack, loads a base address from a PC-relative offset into a5, then right-shifts d2 by 3 and stores the result as a 16-bit value at offset 16 of that structure.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `compute_sprite_position_velocity`: Computes a screen position by multiplying a 16-bit value by the width stored at offset 8 of the structure in a5, adds a vertical offset derived from a high word and a base address, then stores the resulting coordinates into fields at offsets 80 and 84 of the structure in a6.
-- `play_sound_channel_sequence_2`: Plays a sound effect by reading a frequency word from a table indexed by a counter at offset 114 of the music state in a5, accumulating it into a pitch accumulator at offset 98, then writes four DMA-style parameter blocks (period, address offsets incremented by 16640, and length 1064) to the audio channel pointed to by a6, waiting for each block's control byte bit 6 to clear before writing the next.
+- `store_row_geometry_fields`: Stores the first argument in two fields, clears a third, and stores the second argument in a fourth.
+- `store_two_global_words`: Stores its two 16-bit inputs into a pair of global variables.
+- `set_up_display_window`: Computes display dimensions from tile-based parameters, stores scroll offsets and clipping values into a structure pointed to by a6 at various word offsets, then loops over rows setting hardware blitter source pointers, destination pointers, and control words for each row of the display window.
+- `compute_scroll_offset_and_set_bit`: Computes a vertical scroll offset by looping in steps of 16 pixels against boundary values stored at offsets 4 and 6 of a structure in a5, storing the result at offset 18; if a flag bit 3 is set in d5, it also computes a horizontal offset using a value in d3 and stores a scaled product at offset 20.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_bra`: Short code fragment that jumps to another point in the code.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `execute_main_update_cycle`: Saves all registers, sets a6 to the custom chip base address and a5 to a data table, then calls several subroutines; if a word at offset 268 of the table is zero it makes four additional subroutine calls before restoring registers.
+- `frag_bra_2`: Short code fragment that jumps to another point in the code.
+- `clear_four_longword_block`: Computes an address at offset 270 from a base table loaded into a5 via PC-relative addressing, then writes zero as a longword four times in succession starting at that address using post-increment on a4.
 - `decrement_counter_or_reload_five`: When the stored counter is zero it reloads it to five.
 - `invoke_routine_four_times`: Loads four destination addresses and calls another routine on each one, loading the values 0, 3, 6 and 9 into a register before each call, then returns.
 - `frag_movea_tst_bne_move_rts`: Short code fragment that copies the memory at an offset from a2 to a0, then tests the memory at an offset from a0, then branches if the last result was not zero, then copies the memory at an offset from a0 to a1, then copies an indexed entry from a1 to the memory at an offset from a2 (3 times in a row), then returns.
 - `frag_lea_bsr_rts`: Short code fragment that loads the address of the memory at an offset from a5 into a2, then calls another routine, then loads the address of the memory at an offset from a5 into a2, then calls another routine, then does the same 4 steps again, then returns.
-- `frag_movea_tst_beq_ori_addi_rts`: Short code fragment that copies the memory at an offset from a2 to a2, then tests the memory at an offset from a2, then branches if the last result was zero, then merges 0 into d0 (3 times in a row), then adds 12 to the memory at an offset from a2, then returns.
+- `frag_movea_tst_beq_subq_rts_addi`: Short code fragment that copies the memory at an offset from a2 to a2, then tests the memory at an offset from a2, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a2, then tests the memory at an offset from a2, then branches if the last result was zero, then returns, then adds 12 to the memory at an offset from a2, then returns.
 - `perform_four_sequential_calls`: Calls four routines one after another and returns.
-- `test_word_and_rotate_register`: Tests the 16-bit word at offset 4 of the structure pointed to by a2 and branches forward if it is zero.
+- `copy_record_and_write_dma`: When a field in the source record is set, copies about fourteen bytes of the record to a destination, writes the argument to the DMA control register, clears the source field and sets a status byte in a linked block to minus one.
 - `execute_multiple_subroutines`: Loads a pointer into a2, then repeatedly loads new pointers into a3 and a4 from a5 and a6 before calling another routine.
-- `call_subroutine_and_test_byte`: Calls another routine via bsr, then tests the byte at offset 29 of the structure pointed to by a3 and branches forward if it is zero.
-- `frag_tst_bne_beq_ori_move_rts`: Short code fragment that tests the memory at an offset from a3, then branches if the last result was not zero, then tests the memory at an offset from a3, then branches if the last result was zero, then merges 0 into d0 (3 times in a row), then copies a2 to the memory at an offset from a4, then copies 1 to the memory at an offset from a4, then returns.
-- `initialize_four_sound_channels`: Loads a table address into a1 and another into a4, sets d0 to 1, then calls a subroutine four times with a2 pointing at offsets 140, 172, 204, and 236 from the structure in a5.
-- `test_byte_and_rotate_register`: Tests the byte at offset 24 of the structure pointed to by a2 and branches forward if it is zero.
+- `step_value_with_delay_counter`: After one call to an unnamed routine, runs a delay counter; when it expires it reloads the counter and steps a 16-bit value up toward 63 or down toward zero, depending on a mode byte, and writes the result to a second record.
+- `select_output_pair_from_record`: When a flag byte in the record is clear, writes a longword and a word to the output: the record's stored values if its count is nonzero, otherwise the source longword with a count of one.
+- `call_routine_four_times`: Sets a register to one, then loads four source addresses and calls another routine on each one in turn, then returns.
+- `load_channel_block_set_dma`: When a flag byte is set, writes the argument to the DMA control register, loads a block pointer from a table indexed by the record's channel number, copies fields from that block into the record and clears the flag.
 - `execute_multiple_updates`: Sets up a pointer in a4, then calls another routine four times with different pointer offsets in a1 and a3, then returns.
 - `frag_movea_clr_move_jmp`: Short code fragment that copies the memory at an offset from a1 to a2, then clears d1, then clears d0, then copies the memory at an offset from a1 to d0, then clears the memory at an offset from a1, then copies an indexed entry from a4 to d1, then jumps to another point in the code.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
-- `frag_bra_move_rts`: Short code fragment that jumps to another point in the code, then copies the memory at an offset from a2 to the memory at an offset from a2, then returns.
+- `frag_nop_bra`: Short code fragment that pauses for one no-operation step, then jumps to another point in the code.
+- `frag_bra_3`: Short code fragment that jumps to another point in the code.
+- `frag_bset_rts`: Short code fragment that sets bit 1 of a fixed memory address, then returns.
+- `frag_bclr_rts`: Short code fragment that clears bit 1 of a fixed memory address, then returns.
+- `frag_tst_bne_subq_move_rts`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was not zero, then subtracts 3 from d0, then copies d0 to the memory at an offset from a1, then copies d0 to the memory at an offset from a3, then returns.
+- `frag_subi_move_rts`: Short code fragment that subtracts 166 from d0, then copies 0 to the memory at an offset from a1, then copies d0 to the memory at an offset from a1 (2 times in a row), then returns.
+- `frag_subi_move_rts_2`: Short code fragment that subtracts 176 from d0, then copies 1 to the memory at an offset from a1, then copies d0 to the memory at an offset from a1 (2 times in a row), then returns.
+- `frag_subi_andi_lea_st_rts`: Short code fragment that subtracts 187 from d0, then masks d0 with 255, then loads the address of the memory at an offset from a5 into a1, then sets an indexed entry from a1 to all ones, then returns.
+- `frag_st_rts`: Short code fragment that sets the memory at an offset from a1 to all ones, then returns.
+- `frag_sf_rts`: Short code fragment that clears the memory at an offset from a1, then returns.
+- `frag_lea_move_clr_dbra_rts`: Short code fragment that loads the address of the memory at an offset from a5 into a1, then copies 4 to d0, then clears the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
+- `frag_cmpi_bne_move_subi_rts`: Short code fragment that compares the memory at an offset from a2 with 255, then branches if the last result was not zero, then copies the memory at an offset from a2 to the memory at an offset from a2, then subtracts 209 from d0, then copies d0 to the memory at an offset from a2, then returns.
+- `frag_tst_bne_move_rts`: Short code fragment that tests the memory at an offset from a2, then branches if the last result was not zero, then copies 255 to the memory at an offset from a2, then returns.
+- `frag_subq_move_rts`: Short code fragment that subtracts 1 from the memory at an offset from a2, then copies the memory at an offset from a2 to the memory at an offset from a2, then returns.
+- `frag_subi_rts_move`: Short code fragment that subtracts 12 from the memory at an offset from a2, then returns, then copies the memory at an offset from a2 to the memory at an offset from a2, then returns.
+- `frag_move_rts`: Short code fragment that copies 32769 to the memory at an offset from a6, then returns.
+- `frag_move_rts_2`: Short code fragment that copies 32770 to the memory at an offset from a6, then returns.
+- `frag_move_rts_3`: Short code fragment that copies 32772 to the memory at an offset from a6, then returns.
+- `frag_move_rts_4`: Short code fragment that copies 32784 to the memory at an offset from a6, then returns.
+- `frag_move_rts_5`: Short code fragment that copies 32800 to the memory at an offset from a6, then returns.
+- `frag_move_rts_6`: Short code fragment that copies 32832 to the memory at an offset from a6, then returns.

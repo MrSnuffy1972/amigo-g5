@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (3103926 top-level bytes in 33 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 55 raw-word lines |
-| Functions named and described | pass, 605 of 605 named (0 author symbols), 605 of 605 described (158 by rule, 440 by the local model) |
+| Functions named and described | pass, 611 of 611 named (0 author symbols), 611 of 611 described (161 by rule, 443 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4293 of 4293 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10409 of 10409 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10857 of 10857 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 459563 |
-| code | 35592 |
-| data | 2608607 |
+| code | 36060 |
+| data | 2608139 |
 | padding | 164 |
 
 ## Code units
@@ -30,7 +30,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | APlayHigh | 1 | 806 | 13 |
 | APlayTitle | 1 | 805 | 65 |
 | Logo | 1 | 425 | 39 |
-| fly | 1 | 7942 | 402 |
+| fly | 1 | 8089 | 408 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 140 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 303 | 27 |
@@ -413,6 +413,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_lea_bra`: Short code fragment that loads the address of a location in the code into a5, then jumps to another point in the code.
 - `frag_lea_bra_2`: Short code fragment that loads the address of a location in the code into a2, then loads the address of a location in the code into a1, then jumps to another point in the code.
 - `frag_move_cmp_bcc_rts`: Short code fragment that copies the memory at an offset from a0 to d3, then compares d3 with the memory at an offset from a3, then branches if the carry flag is clear, then returns.
+- `frag_lea_move_movem_bsr_dbra_rts`: Short code fragment that loads the address of a location in the code into a1, then copies 6 to d5, then copies the memory at a1 (advancing a1) to d3, then loads the address of a location in the code into a2, then saves registers on the stack, then calls dispatch_indirect_call, then restores saved registers from the stack, then loops back while counting down d5, then returns.
 - `update_flag_and_dispatch`: Updates a memory flag with a specific bit pattern, copies data from a global location to a buffer, and then calls another routine based on boundary conditions.
 - `initialize_dma_operation`: Initializes DMA parameters for tile-based graphics operations by setting up control registers, calculating memory addresses through arithmetic operations, and configuring bit block transfer settings before initiating the data movement loop.
 - `toggle_flag_and_branch`: Toggles a bit in a memory location using a register value, then branches to another routine based on conditional checks involving array elements and register values.
@@ -461,6 +462,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_lea_bra_7`: Short code fragment that loads the address of a location in the code into a5, then jumps to another point in the code.
 - `frag_lea_bra_8`: Short code fragment that loads the address of a location in the code into a2, then loads the address of a location in the code into a1, then jumps to another point in the code.
 - `frag_move_cmp_bcc_rts_4`: Short code fragment that copies the memory at an offset from a0 to d3, then compares d3 with the memory at an offset from a3, then branches if the carry flag is clear, then returns.
+- `update_scroll_position_clamp_bounds_2`: Updates a scroll position by reading target coordinates from a global variable at offset 11786, adding 160 to each, and incrementally moving toward them with clamping against boundary values stored in the structure pointed to by a3.
+- `update_scroll_position_clamp_bounds`: Updates a scroll position by reading target coordinates from a global variable at offset 11786, adding 160 to each, and incrementally moving toward them by 512 or subtracting 1024 per tick on a countdown timer.
+- `frag_cmp_ble_move_bge_bra`: Short code fragment that compares d3 with 16384, then branches if the comparison was less or equal, then copies 16384 to d3, then compares d4 with 49152, then branches if the comparison was greater or equal, then copies 49152 to d4, then jumps to another point in the code.
+- `update_scroll_and_check_visibility`: Clamps scroll offsets at 16384, computes world pixel coordinates from tile offsets stored in a structure via a3, and clamps them against boundary values of 352 and 976.
+- `frag_move_addi_lea_movem_bra`: Short code fragment that copies d1 to d3, then copies d2 to d4, then adds 352 to d3, then adds 976 to d4, then loads the address of a location in the code into a1, then copies several registers to or from memory, then loads the address of a location in the code into a5, then loads the address of a location in the code into a6, then jumps to another point in the code.
 - `fall_through_entry_4`: Entry point part-way through straight-line code: runs one instruction (btst.l) and then falls through into the code that follows, with no return of its own.
 - `frag_lea_bra_9`: Short code fragment that loads the address of a location in the code into a5, then jumps to another point in the code.
 - `frag_lea_bra_10`: Short code fragment that loads the address of a location in the code into a2, then loads the address of a location in the code into a1, then jumps to another point in the code.

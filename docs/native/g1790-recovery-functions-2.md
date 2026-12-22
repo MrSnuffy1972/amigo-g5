@@ -5,6 +5,180 @@
 ### game
 (continued)
 
+- `configure_and_draw_rect_6`: Sets a global pointer using a table entry, calls two graphics routines, writes a byte to offset 27 of the pointer, sets bit 3 of the byte at offset 33, and calls two more graphics routines.
+- `fetch_global_word_3`: Returns a 16-bit value from a global variable in d0 by jumping to another routine.
+- `draw_graphic_element_3`: Sets a global pointer using an offset from a table and calls three function pointers from a structure.
+- `jump_to_indirect_routine`: Performs a long jump to a destination address stored in a memory location.
+- `fetch_scaled_table_word_14`: Calls another routine to obtain an index and returns a word from a global table at that scaled offset.
+- `dispatch_recursive_operations_2`: Acts as a jump table entry that transfers execution to another routine via a long jump.
+- `dispatch_to_disk_verification_4`: Returns immediately by jumping to another routine via a pointer stored in a data table.
+- `check_coordinate_match_3`: Checks if a value is between 2 and 47, then performs a calculation involving bitwise operations on two parameters and a global constant to return a boolean result.
+- `read_pixel_at_offset_5`: Checks if two parameters are within bounds, sets a global pointer to an address calculated from a table, and calls a function to read data.
+- `jump_to_conditional_state`: Jumps to a long address to call another routine.
+- `select_minimum_16bit_value_7`: Compares three 16-bit values stored within a structure pointed to by a5 and returns the smallest of these values in d0.
+- `copy_null_terminated_string_12`: Copies bytes from a source pointer to a destination pointer in a loop until a zero byte is encountered, which is then also copied to the destination.
+- `fill_memory_with_byte_3`: Fills a block of memory with a specific byte value using a loop that decrements a counter.
+- `update_entity_status_attributes`: Iterates through a table of entity data to update status flags and calculate attribute values based on global tables.
+- `check_conditional_sprite`: Performs a bitwise test on a byte retrieved from a table and calls another routine if a specific bit is set or a global variable is non-zero.
+- `verify_table_entry`: Compares a global value against a parameter and performs a bitwise check on a value within a multi-dimensional table before calling another routine.
+- `evaluate_table_condition`: Calls another routine and checks if the lower 3 bits of the result are zero; if so, it calls a second routine, multiplies that result by 12, and compares a value at a calculated offset in a table against a constant, then potentially calls a third routine and returns a status code based on several comparisons and table lookups.
+- `evaluate_table_conditions`: Iterates through a table to check specific bitwise and equality conditions based on values retrieved from a global table and other routines.
+- `render_tile_status_text`: Iterates through a tile data structure to retrieve terrain and improvement attributes, then formats and displays corresponding text strings.
+- `validate_bounds_and_offset`: Checks if a value is within a specific range and then increments a field in a structure by a fixed amount if certain conditions are met.
+- `loop_until_zero`: Executes a while loop and a do-while loop based on the return values of another routine and the state of a global variable.
+- `find_nearest_settler`: Iterates through a linked list of entities to find the closest one that does not meet a specific condition.
+- `check_global_equality`: Compares two global words and calls another routine if they are equal.
+- `calculate_empire_economic_statistics`: Iterates through a table of empire data to calculate and format economic statistics including income, maintenance costs, and city trade, then calls generate_trade_report.
+- `copy_display_mode_data_3`: Copies 39 bytes from a table entry into a global structure and calls two function pointers.
+- `process_settler_sprite_list`: Traverses a linked list of sprite data structures to calculate sprite dimensions and positions, then performs bitwise operations on sprite attributes and calls render_settler_sprite_chain to draw the entities.
+- `execute_recursive_decrement`: Calls another routine with two parameters, where the second parameter is decremented by one in each subsequent recursive call.
+- `dispatch_event_logic_3`: Checks if a bit is set in a global variable and if a parameter value is less than 46; if so, it performs a series of conditional calls to dispatch_event_logic based on the parameter value, a table lookup, and the results of function pointers stored within a global structure.
+- `traverse_sprite_data_tree`: Calculates a pointer into a table based on input parameters and performs recursive calls to process_sprite_data_2 using bitwise flags from the table.
+- `calculate_absolute_difference_wrapper`: Calculates the absolute difference between two 16-bit values retrieved from a structure and calls calculate_absolute_difference with the result.
+- `jump_to_render_civilization_status_ui`: Returns immediately by jumping to render_civilization_status_ui.
+- `jump_to_process_king_text_string`: Performs a long jump to the process_king_text_string routine.
+- `update_linked_list_2_2`: Checks a byte at a calculated offset within a structured data block and either calls itself with modified parameters or calls itself with a different parameter.
+- `set_display_mode_pointer`: Sets a global variable to a pointer calculated from a table entry and calls two function pointers.
+- `jump_to_state_sequences`: Jumps to a long address to execute state sequences.
+- `process_conditional_pixels_2`: Checks specific bits in a parameter to conditionally call another routine with inverted or shifted values at specific offsets.
+- `draw_multiple_pixels_2`: Calls another routine to obtain a value and then performs two separate calls to another routine using that value and different offsets.
+- `jump_to_display_setup`: Jumps to the routine setup_display_mode_parameters.
+- `update_global_max_from_table`: Checks a byte in a table at a calculated offset; if the byte is not negative, it updates two global variables and calls update_maximum_value.
+- `clear_table_bits`: Clears bits in two 16-bit words within a table using a bitwise NOT of a provided value, and if a specific bit is set in the input, also clears bit 3 of the bytes at offset 1 of those words.
+- `jump_to_parse_replay_data_and_render`: Performs an unconditional jump to the parse_replay_data_and_render routine.
+- `dispatch_sprite_rendering_logic`: Acts as a jump table to process_clipping_and_sprite_rendering by jumping to a specific address.
+- `update_settler_table_entry`: Iterates through a table of 32 entries to find a match based on four byte criteria; if no match is found, it searches a secondary structure for a compatible entry to update or appends a new entry to the table.
+- `jump_to_address_8`: Performs a long jump to a constant address.
+- `jump_to_intelligence_report`: Performs a long jump to another routine that generates an intelligence report by iterating through civilization data.
+- `returns_immediately`: This routine performs a jump to a null address and does nothing else.
+- `conditionally_call_routine_2`: Calls a routine via a jump and, if the lowest bit of the return value is zero, calls another routine with the original parameter.
+- `allocate_and_initialize_entity_attribute`: Searches a global table for an available entry, updates it with provided parameters, and performs a series of initialization steps including clearing string data and calling update_entity_attribute_table.
+- `dispatch_city_error_handler`: Acts as a jump wrapper that transfers execution to another routine.
+- `set_recursion_flag_and_jump`: Sets a 16-bit value at offset 10 of a global variable to zero, calls another routine, sets the same 16-bit value to one, and then jumps to another routine.
+- `jump_to_address_5`: Performs an indirect jump to a longword address stored at a specific memory location.
+- `update_entity_state_via_jump`: This routine performs a jump to a location specified by a pointer, effectively acting as a trampoline to another routine.
+- `search_table_for_match_2`: Iterates through a table of 28-byte structures to find an entry where the fourth and fifth bytes match the provided parameters, returning the index or negative one if not found.
+- `process_barbarian_sprite_table`: Calls render_barbarian_sprite_table to iterate through a table of sprite data, performing bitblock transfers and updating global variables and counters based on the sprite information.
+- `validate_and_update_sprite_state`: Calculates a pointer to a structure within a table using two input parameters, then performs bounds checking on derived values.
+- `handle_equality_state_transition_2`: Compares two global bytes and, if they are equal, clears a global byte, calls several routines, modifies a 16-bit value at offset 16 of a structure, and performs further routine calls and structure updates.
+- `reset_and_traverse_list_wrapper`: Sets a global byte to zero and calls reset_and_traverse_list.
+- `dispatch_recursive_state_management_2`: Performs a jump to another routine to initiate a recursive state management process that sets a global flag, executes several sub-routines based on a global variable, and clears the flag upon completion.
+- `decrement_state_counter_2`: If a global byte is non-zero and another global byte equals 1, it calls another routine, then decrements the second global byte.
+- `verify_settler_state_and_branch`: Calculates an offset into a table using values from the stack, compares a byte at that location to 2, and calls another routine if they are equal; otherwise it returns.
+- `evaluate_text_condition`: Checks a bit in a table based on an offset, then calls another routine with various parameters and updates several global variables before returning a value.
+- `dispatch_tile_improvement_logic`: Performs a long jump to another routine.
+- `wait_for_vertical_blank_2`: Loops a specified number of times, calling a function pointer in each iteration.
+- `increment_decrement_linked_list_elements`: Increments a 16-bit value in a table based on an index derived from the input parameter, then recursively traverses a linked list of data structures.
+- `decrement_entity_counters_and_clear_flags`: Decrements two values in a global table based on offsets derived from a structure, sets a byte to 255, and performs several loops to clear specific byte values and update other global data structures through multiple calls to update_entity_state_and_tables.
+- `format_status_messages_2`: Iterates through a data structure to check for non-zero values and, if found, performs a series of formatting, string copying, and sprite cl.
+- `jump_to_address_9`: Performs an indirect jump to the address stored in a longword.
+- `initialize_news_display_system_3`: Iterates through a table of 128 entries to find a specific record by comparing bytes at offsets 6 and 11, then performs a series of calls to configure display parameters, update status flags in a structure, and manage local variables and global data based on the results of conditional checks.
+- `check_flag_in_linked_list_2`: Traverses a linked list of structures, checking if a value at an offset of 20 bytes within each structure equals 1024, and returns 1 if found or 0 if the end of the list is reached.
+- `clip_and_blit_area_3`: Adjusts dimensions based on boundary checks, updates two global pointers to point to table entries, and calls a function pointer with the adjusted dimensions.
+- `jump_to_external_routine_12`: Performs a long jump to an external address.
+- `convert_table_value_to_ascii`: Retrieves a 16-bit value from a table, applies an arithmetic adjustment based on its sign, and converts the result into an ASCII character representation before calling a routine to process the numeric string.
+- `filter_message_values_2`: Calls another routine and returns a specific constant based on the returned value, mapping several input values to others or returning the lower byte of the input if it is non-zero.
+- `update_caravan_population_metrics_2`: Calculates a modified population value based on comparative data from two structures, applying specific scaling and reduction logic.
+- `search_bitfield_table_2`: Iterates through a table up to eight times, calling another routine for each entry, and returns 1 if a match is found at a specific offset in a structure, otherwise returns 0.
+- `dispatch_event_handler_3`: Initializes several global variables and calls a subroutine selected from a list based on a value passed in a parameter.
+- `scan_for_match_2`: Iterates through a table of values, adding two to an index each loop, and calls another routine to check if a value matches a parameter or is not negative.
+- `update_entity_state`: Checks if the first bit of a byte at a calculated offset is set; if so, clears that bit, calculates new values using a table at a specific offset, and updates three bytes in the structure, then sets two other bytes to 255.
+- `dispatch_palette_load`: Jumps to a routine that loads a color palette using a function pointer from a table.
+- `jump_to_search_attribute_table`: Performs a long jump to the search_attribute_table routine.
+- `clamp_value_2`: Adds 80 to a 16-bit value if it is negative, or subtracts 80 if it is greater than 79.
+- `update_data_from_pointer_2`: If two global variables are non-zero, it calls another routine, updates three global bytes, and copies two words from a structure at an offset into two other global variables and two additional global locations.
+- `mask_pixel_value_3`: Calls another routine with an offset, then returns either all bits set or the value with bits 0, 1, and 2 cleared based on whether bit 3 of the result is set.
+- `check_bit_flag_2`: Checks if a specific bit is set within a 16-bit value located in a table, using indices derived from the provided parameters.
+- `validate_coordinate_bounds_2`: Checks if two provided values fall within specific ranges defined by global variables; if the values are out of bounds, it calls another routine and then calls itself with the result.
+- `evaluate_conditional_sprite_mask`: Calls another routine to retrieve a pointer, then performs a bitwise check against a bitmask retrieved from a table using an offset and a bit index.
+- `format_empire_status_report_2`: Calls a routine to format an empire status report.
+- `iterate_table_elements_and_update_state`: Iterates through a table of pointers using a loop, performing conditional logic and data manipulation based on the values pointed to.
+- `sort_top_cities`: Iterates through a list of city data structures to identify the five cities with the highest attribute values and stores their IDs and values in a sorted list.
+- `traverse_recursive_tree_structure`: Performs a recursive traversal of a data structure by branching based on the value of a parameter, applying bitwise shifts or logical OR operations to derived values, and calling process_recursive_drawing.
+- `find_minimum_attribute_2`: Iterates through two different tables to find a minimum value based on comparisons of calculated attributes and calls another routine to perform these checks.
+- `jump_to_disk_handler`: Performs a long jump to a fixed memory address to execute the disk message display routine.
+- `append_string_to_buffer_2`: Finds the null terminator of a string and then copies bytes from a second source to that location until a null byte is encountered or a limit is reached.
+- `returns_immediately_3`: This routine consists of a single jump instruction that performs no operations and returns immediately.
+- `increment_and_check_flag_3`: Increments a global byte and, if a different global byte is non-zero and the incremented byte is 1, calls another routine.
+- `configure_and_draw_rect_3`: Calculates an address from a table entry, sets pen colors, modifies a byte in a structure, and invokes graphics routines to perform drawing.
+- `draw_pixel_with_offset_2_2`: Calls another routine with an offset, then calls another routine using a value from the first call with bit 3 set and the lower three bits preserved.
+- `jump_to_event_chain`: Jumps to a long address to process a civilization event chain.
+- `update_conditional_state_2`: Checks if a bit is set in a global variable and if a global word is negative; if both conditions are met, it clears the global variable, executes a sequence of several routines, writes the value 2 to an offset of 16 in a structure, calls another routine, writes the value 1 to the same offset, and executes three more routines before returning.
+- `jump_to_external_address_6`: Performs a long jump to a specific memory address and does not return.
+- `query_memory_status`: Calls a routine via a pointer in a global variable twice and passes the results to another routine.
+- `update_dynamic_sprite_attributes_3`: Iterates through a data structure using a pseudo-random sequence to perform bitwise checks and conditional updates on sprite indices and global state variables.
+- `format_settler_data_2`: Calculates an offset into a table, calls another routine with a pointer derived from a byte at that offset, and enters a loop that processes data from a table until a specific character or value is encountered.
+- `process_input_messages_2_2`: Retrieves messages from a queue via a function pointer, updates global state flags based on specific message IDs, and extracts values from a structure.
+- `calculate_science_report_layout`: Calculates window dimensions and text positioning based on science data, then iterates through a table to format and draw text strings in a three-column layout.
+- `retrieve_offset_value_3`: Calls another routine and returns its result.
+- `update_unit_movement_and_status`: Acts as a jump wrapper that redirects execution to another routine to calculate movement costs and update unit status bitfields based on terrain or distance values.
+- `dispatch_improvement_text_rendering_2`: Performs a long jump to another routine to facilitate the rendering of technological improvement text strings.
+- `calculate_absolute_value_2`: Takes a signed 16-bit integer as a parameter and returns its absolute value by negating it if it is negative, then jumps to another routine.
+- `search_global_table_3`: Iterates through a table of 28-byte entries, comparing bytes at offsets 4 and 5 with provided parameters, and returns the index of the matching entry or a failure value if no match is found within 127 iterations.
+- `validate_and_process_sprite_data`: Calculates an offset into a global table based on input parameters to retrieve sprite properties, performs multiple conditional checks on these properties, and if certain criteria are met, executes a loop that calls another routine seventeen times using values derived from the sprite table and input parameters.
+- `fetch_value_from_table_2`: Calls another routine to obtain an offset and returns a 16-bit word from a global table at that scaled offset.
+- `jump_to_scoring_routine`: Performs a long jump to another routine to execute the calculation of civilization score metrics.
+- `dispatch_complex_blit_sequence`: Jumps to another routine to execute a sequence of font unpacking, state decrementing, and clipped bit block transfers.
+- `initialize_match_counter`: Stores a 16-bit value from a parameter into a global variable, resets a second global variable to zero, and calls count_matches_via_list.
+- `jump_to_target_routine`: Performs a long jump to a target address located at a specific memory offset.
+- `reset_global_state`: Clears a 16-bit global variable to zero, calls two other routines, and returns the value of that global variable.
+- `mask_incremented_value`: Calls another routine with its parameter incremented by 160 and returns the result masked with 7.
+- `search_table_for_match_7`: Calls another routine to retrieve a value, then searches through a table of structures to find an entry matching specific byte values and up.
+- `combine_scaled_results`: Calls another routine twice and returns a value calculated by adding the first result to the second result multiplied by sixteen.
+- `dispatch_to_disk_verification`: Immediately jumps to another routine via a long jump.
+- `update_global_list_state`: Sets three consecutive global memory locations using the provided parameters and then calls another routine.
+- `jump_to_graphics_asset_processor`: Performs a long jump to a routine that processes a graphics asset table.
+- `format_city_status_display_2`: Iterates through a table of structures, checking specific byte values at offsets 0 and 2 within each entry.
+- `jump_to_external_routine_3`: Performs an unconditional jump to another routine.
+- `handle_string_operations_3`: If a parameter is not negative, it reads a byte from a table at an offset derived from the parameter, then calls another routine with a calculated value.
+- `update_sprite_index_table`: Iterates through a table of 128 entries to find matching sprite attributes based on specific byte comparisons and bitwise flags.
+- `update_global_parameter`: Stores a 16-bit value from an offset within a structure pointed to by a5 into a global variable and calls another routine.
+- `calculate_and_draw_power_graph_2`: Iterates through a data table to find the maximum value in a series of datasets and then calls render_civilization_power_graph to draw a scaled bar graph using piecewise linear mapping.
+- `evaluate_diplomat_arrival_conditions`: Checks status flags within a data structure to update a global state variable and determines if specific conditions for a diplomat arrival are met.
+- `update_population_display_text_2`: This routine is a jump to another routine that updates and renders text strings related to citizen population counts by formatting numeric values into ASCII and performing clipped bit blit operations.
+- `call_with_offset`: Calls another routine with its parameter incremented by 160 and then calls another routine.
+- `read_pixel_at_offset_2`: Checks if provided coordinates are within bounds, calculates a memory address based on an offset and a global variable, and calls a function.
+- `calculate_tile_overlay_bounds_and_render`: Iterates through a table of structures to determine the minimum and maximum coordinate bounds, calculates a centered offset, and then iterates through a grid to call calculate_and_render_tile_overlay for specific tiles based on bitmask checks and coordinate comparisons.
+- `calculate_midpoint_value`: Calculates the arithmetic midpoint between two signed integers by performing absolute value conversions and bit-shifting the difference.
+- `select_minimum_16bit_value_2`: Compares three 16-bit values located within a structure pointed to by a5 and returns the smallest of them in d0 via a jump to another routine.
+- `dispatch_hunk_type_handler`: Jumps to another routine to process data based on the result of comparing values against AmigaDOS hunk type codes.
+- `execute_recursive_logic_2`: Calls another routine with a parameter, and if the result is not negative, calls that same routine again with the original parameter before calling another routine with a concatenated value.
+- `find_minimum_difference_3`: Iterates through a table of 128 structures to find the smallest absolute difference between two values from each structure and stores the minimum difference in a global variable and the index in another.
+- `copy_null_terminated_string_4`: Copies bytes from a source pointer to a destination pointer until a zero byte is encountered, including the terminator, and then jumps to another routine.
+- `update_settler_status_bitfields_2`: Iterates through a table of entries to update bitfield flags and status properties based on specific criteria and dependency checks.
+- `jump_to_process_turn_end_data`: Performs a long jump to the routine that processes turn end data.
+- `validate_coordinate_mapping`: Checks if a specific coordinate pair satisfies a set of bounds and bitwise constraints involving a global table, then calls another routine to return a boolean result based on the inverse of that routine's return value.
+- `iterate_and_call_handler_2`: Iterates through a list of bytes from a structure, calling a provided routine for each byte, and stops if a byte is negative, matches a spec, or after ten iterations.
+- `process_settler_attribute_table`: Clears three 32-byte buffers in a global variable and iterates through a table of structures to update counters and values based on specific byte criteria.
+- `find_optimal_settler_location`: Iterates through a table of potential coordinates to find the entry with the minimum value returned by another routine.
+- `empty_c_function_16`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `initialize_and_scan_table`: Fills two memory blocks of 32 bytes each with the values negative one and zero, then iterates through a table to call another routine if a byte at a calculated offset is neither negative one nor greater than two.
+- `search_and_update_settler_table`: Iterates through a table to find an entry matching four specific byte criteria; if found, it performs a series of conditional checks involving other routine calls and updates a record within a structured list.
+- `shift_table_elements`: Iterates through a table and shifts bytes forward if a non-zero byte is encountered.
+- `reset_table_bytes`: Fills a block of memory with 255 and then immediately fills the same block with 0.
+- `search_and_update_table`: Searches a table for a matching entry based on multiple criteria and updates the entry with new values if a match or specific condition is met.
+- `shift_table_elements_short`: Iterates through a smaller range of a table and shifts bytes forward if a non-zero byte is encountered.
+- `update_global_constant`: Stores the value 999 into a global variable and a local stack offset, clears a byte at another stack offset, and branches to another routine.
+- `traverse_and_compare_table`: Iterates through a table using a pointer and an offset, performing recursive comparisons and updating a global variable if a calculated value is below a stored threshold.
+- `mark_matching_elements`: Iterates through a table up to sixteen times, compares a byte at a calculated offset to a value from a structure, and if the absolute difference between that byte and another value is within a threshold, sets the byte to negative one.
+- `search_attribute_table`: Iterates through a table of structures to find entries matching a specific byte value and a non-negative status, then executes a routine on a related value or calls another routine.
+- `toggle_attribute_counter`: Decrements a 16-bit value in a table based on a byte at offset 9 of a structure, calls another routine, and then increments that same table value if the called routine returns a non-negative result.
+- `search_for_max_index`: Iterates through a list of values to find a specific pattern, performing nested searches and updating a local maximum index based on conditional matches.
+- `update_tile_unit_state_2`: Calculates a memory offset for a specific grid coordinate and modifies tile attributes based on unit presence or movement conditions.
+- `update_settler_data`: Iterates through a large data structure to find entries matching specific criteria and updates their byte values based on a comparison with a calculated threshold.
+- `calculate_absolute_difference_wrapper_4`: Computes the absolute difference between two 16-bit values retrieved from a structure and calls a routine with the result.
+- `traverse_linked_list_node`: Checks a byte at a specific offset within a structure; if the byte equals negative one, it calls another routine with a modified parameter derived from the input, otherwise it calls that same routine using a value stored within the structure.
+- `update_max_value_from_table`: Checks a byte in a table at a calculated offset; if the byte is not negative, it updates two global variables and calls update_maximum_value before returning.
+- `update_pixel_data_2`: Loops through a table to find an entry where a calculated value matches a condition, then updates a byte in a table and a byte in a memory buffer using a bitmask derived from a global variable.
+- `returns_immediately_2`: This routine performs a jump to a zero address and returns immediately.
+- `conditionally_call_routine_3`: Calls another routine and, if the result's lowest bit is zero, calls a third routine with the input parameter, otherwise returns zero.
+- `scale_fixed_point_result`: Loads a word from the stack to pass as an argument to multiply_fixed_point, extends the returned result to a long integer, and performs a bitwise right shift by 15 before returning.
+- `find_minimum_difference_offset_2`: Iterates through a table of 128 entries, calls another routine to find the absolute difference between two values in each entry, and returns the index of the entry with the smallest difference while storing that difference in a global variable.
+- `increment_decrement_linked_list_nodes_2`: Increments a value in a table based on a calculated index, recursively traverses a linked list of data structures, and decrements the same table value before clearing specific bytes in the current structure and calling another routine.
+- `calculate_terrain_fertility_2`: Acts as a jump wrapper to another routine that determines a fertility or resource value for a specific map coordinate by checking terrain types and applying modifiers based on global game state.
+- `pack_coordinate_mapping_2`: Calculates a packed 32-bit value by performing modulo and division operations on a product of a value from a table and a scaling factor, then returns the result.
+- `evaluate_sign_of_structure_member`: Compares a 32-bit value located at offset 2 of a structure to zero and returns 1 if positive, -1 if negative, or 0 if zero by calling check_sign_and_magnitude.
+- `scan_for_match_4`: Iterates through a table in increments of two, calling another routine to compare values and returns 1 if a match is found that is not equal to the first or second parameter, otherwise it returns 0.
 - `clamp_signed_16bit_value`: Adjusts a signed 16-bit integer by adding or subtracting 80 to ensure it remains within a range of 0 to 79.
 - `validate_coordinate_bounds`: Checks if two values within a structure are between 0 and 79 and 50 and 127 respectively, returning 1 if both conditions are met and 0 otherwise.
 - `mask_pixel_value_6`: Calls another routine with an offset, then returns negative one if the third bit of the result is not set, otherwise it returns the result masked with a bitmask.
@@ -478,6 +652,7 @@
 - `dispatch_on_state_selector`: Calls a sequence of helper routines that adjust counters and blit data, stores 65535 into a global variable, then selects one of six branches by comparing the value returned from a helper call against cases 0 to 5.
 - `function_epilogue_5`: Function exit sequence shared or jumped to by a routine: removes the stack frame with unlk, then returns to the caller.
 - `dispatch_on_state_with_default`: Sets a global variable to 32 when the masked upper bits of another global variable are zero, then calls the same counter, blit and flag-check helpers as the previous dispatcher, stores 65535 into a global variable, and branches on the returned selector value over cases 0 to 5.
+- `frag_ori_jsr_bra`: Short code fragment that merges 32 into an indexed entry from a2, then merges 70 into the memory at a0, then calls function_epilogue_6, then jumps to another point in the code.
 - `function_epilogue_6`: Function exit sequence shared or jumped to by a routine: removes the stack frame with unlk, then returns to the caller.
 - `iterate_encyclopaedia`: Calls two routines to process strings, calls another routine, and if the result is not negative one, calls another routine and sets a global variable to 65535, otherwise it sets it to 1.
 - `frag_move_unlk_rts`: Short code fragment that copies 1 to a fixed memory address, then removes the stack frame held in a5, then returns.
@@ -670,6 +845,10 @@
 - `calculate_scaled_indices`: Adds a 16-bit value from offset -6 of a structure to d5 and a 16-bit value from offset -8 of a structure to d4, pushes these results and d7 onto the stack, calls another routine, and then performs several comparisons on the results and stack values.
 - `increment_and_check_counters_2`: Increments two 16-bit counters located at negative offsets from a5 and compares them against scaled values derived from offsets 22 and 24 of a3.
 - `calculate_table_offset`: Saves registers d2, d5, d6, d7, and a3 to the stack, loads values from offsets 8, 10, and 12 of the structure in a5, performs multiplications on d0 and d1, calculates an address using these values and a constant, and branches if the byte at that address is 255.
+- `validate_table_index_2`: Loads a byte from a structure in a3, extends it to a word, and if it is not negative, multiplies it by 26 to calculate an offset into a table; it then checks if the value at that offset is greater than 16, and if so, sets d0 to 0 and branches; otherwise it returns.
+- `validate_table_index`: Loads a byte from a pointer in a3, extends it to a word, and if it is not negative, multiplies it by 26 to calculate an offset into a table to compare against a constant; otherwise it branches to another routine.
+- `validate_structure_bounds`: Reads a byte from an offset of a pointer in a3, and if it is not negative, calculates an offset into a table to check if two 16-bit values at specific offsets are both greater than 16; otherwise it returns.
+- `function_epilogue_7`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
 - `check_nation_bit_and_call_string_handler`: Tests a bit in a global variable using a mask of 65024; if the bit is set, it calls another routine with two pointers passed on the stack, otherwise it returns.
 - `iterate_and_process_barbarian_data`: Iterates through a table of data structures by calling another routine twice per entry, performs bitwise operations on a global variable to store a transformed result in another global variable, and if a subsequent routine call returns a value greater than negative two, it calls several other routines to process data using values derived from the stack.
 - `update_spaceship_arrival_display`: Updates a global bitmask based on an input parameter, then performs a sequence of data processing, string formatting, and palette loading to display spaceship launch and arrival information.
@@ -819,3 +998,450 @@
 - `call_add_font`: Library stub: loads its arguments and the graphics library base, calls AddFont and returns its result to the caller.
 - `call_unknown_handler`: The routine invokes another unnamed function and returns.
 - `call_external_handler`: The routine calls another unnamed routine and returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_2`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_3`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_4`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_5`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_6`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `frag_jmp`: Short code fragment that jumps to another point in the code.
+- `undecodable_bytes_7`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_8`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_9`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_10`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_11`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_12`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_13`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_14`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_15`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_16`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_17`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_18`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_19`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_20`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_21`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_22`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `frag_jmp_2`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_3`: Short code fragment that jumps to another point in the code.
+- `frag_jmp_4`: Short code fragment that jumps to another point in the code.
+- `undecodable_bytes_23`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_24`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_25`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `frag_jmp_5`: Short code fragment that jumps to another point in the code.
+- `undecodable_bytes_26`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `frag_jmp_6`: Short code fragment that jumps to another point in the code.
+- `undecodable_bytes_27`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_28`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_29`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_30`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_31`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_32`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_33`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_34`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_35`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_36`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_37`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_38`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_39`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_40`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_41`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_42`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_43`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_44`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_45`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_46`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_47`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_48`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_49`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_50`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_51`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_52`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_53`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_54`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_55`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_56`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_57`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_58`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_59`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `frag_jmp_7`: Short code fragment that jumps to another point in the code.
+- `undecodable_bytes_60`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_61`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_62`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_63`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_64`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_65`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_66`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_67`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_68`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_69`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_70`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_71`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_72`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_73`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_74`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_75`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_76`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_77`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_78`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_79`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_80`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_81`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_82`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_83`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_84`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_85`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_86`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_87`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_88`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_89`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_90`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_91`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_92`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_93`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_94`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_95`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_96`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_97`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_98`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_99`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_100`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_101`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_102`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_103`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_104`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_105`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_106`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_107`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_108`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_109`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_110`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_111`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_112`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_113`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_114`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_115`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_116`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_117`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_118`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_119`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_120`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_121`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_122`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_123`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_124`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_125`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_126`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_127`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_128`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_129`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_130`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_131`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_132`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_133`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_134`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_135`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_136`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_137`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_138`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_139`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_140`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_141`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_142`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_143`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_144`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_145`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_146`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_147`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_148`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_149`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_150`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_151`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_152`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_153`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_154`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_155`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_156`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_157`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_158`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_159`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_160`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_161`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_162`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_163`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_164`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_165`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_166`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_167`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_168`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_169`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_170`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_171`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_172`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_173`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_174`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_175`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_176`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_177`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_178`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_179`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_180`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_181`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_182`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_183`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_184`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_185`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_186`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_187`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_188`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_189`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_190`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_191`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_192`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_193`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_194`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_195`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_196`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_197`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_198`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_199`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_200`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_201`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_202`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_203`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_204`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_205`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_206`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_207`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_208`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_209`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_210`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_211`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_212`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_213`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_214`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_215`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_216`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_217`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_218`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_219`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_220`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_221`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_222`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_223`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_224`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_225`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_226`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_227`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_228`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_229`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_230`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_231`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_232`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_233`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_234`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_235`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_236`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_237`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_238`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `frag_ori_jmp`: Short code fragment that merges 196 into an indexed entry from a2, then merges 0 into d0, then jumps to another point in the code.
+- `undecodable_bytes_239`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_240`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_241`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_242`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_243`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_244`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_245`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_246`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `undecodable_bytes_247`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_2`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_3`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_4`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_5`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_6`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_7`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_8`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_9`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_10`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_11`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_12`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_13`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_14`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_15`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_16`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_17`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_18`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_19`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_20`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_21`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_22`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_23`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_24`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_25`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_26`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_27`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_28`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_29`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_30`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_31`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_32`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_33`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_34`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_35`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_36`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_37`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_38`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_39`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_40`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_41`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_42`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_43`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_44`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_45`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_46`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_47`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_48`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_49`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_50`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_51`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_52`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_53`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_54`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_55`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_56`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `frag_moveq_bra_2`: Short code fragment that loads 237 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_3`: Short code fragment that loads 2 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_4`: Short code fragment that loads 238 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_5`: Short code fragment that loads 239 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_6`: Short code fragment that loads 240 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_7`: Short code fragment that loads 241 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_8`: Short code fragment that loads 242 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_9`: Short code fragment that loads 243 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_10`: Short code fragment that loads 244 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_11`: Short code fragment that loads 113 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_12`: Short code fragment that loads 109 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_13`: Short code fragment that loads 245 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_14`: Short code fragment that loads 246 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_15`: Short code fragment that loads 247 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_16`: Short code fragment that loads 248 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_17`: Short code fragment that loads 66 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_18`: Short code fragment that loads 65 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_19`: Short code fragment that loads 250 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_20`: Short code fragment that loads 253 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_21`: Short code fragment that loads 93 into d0, then jumps to another point in the code.
+- `frag_moveq_bra_22`: Short code fragment that loads 255 into d0, then jumps to another point in the code.
+- `frag_nop_bra`: Short code fragment that pauses for one no-operation step, then jumps to another point in the code.
+- `frag_nop_bra_2`: Short code fragment that pauses for one no-operation step, then jumps to another point in the code.
+- `frag_nop_bra_3`: Short code fragment that pauses for one no-operation step, then jumps to another point in the code.
+- `increment_a6_offset_20_and_return_a6`: Executes a no-operation, branches past the following instructions, then increments the word at offset 32 of a6, moves a6 into d0 and returns.
+- `decrement_word_at_offset`: The routine decrements a 16-bit value located at a fixed positive offset from a base pointer register and then returns a zero value.
+- `jump_vector_entry_57`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_58`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_59`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_60`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `dispatch_via_jump_table`: Jumps unconditionally through an absolute address in a global pointer to reach a dispatch point, then provides five sequential cases each of which subtracts 8 from the stack pointer, pushes the address of a distinct fixed memory location onto the stack, and branches to a shared handler.
+- `frag_subq_pea_bra`: Short code fragment that subtracts 8 from a7, then pushes the address of a fixed memory address onto the stack, then jumps to another point in the code.
+- `frag_subq_pea_bra_move_lea_rts`: Short code fragment that subtracts 8 from a7, then pushes the address of a fixed memory address onto the stack, then jumps to another point in the code, then copies a5 to the memory at an offset from a7, then loads the address of a location in the code into a5, then copies a5 to the memory at an offset from a7, then loads the address of a location in the code into a5, then returns.
+- `function_epilogue_8`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `jump_vector_entry_61`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `initialize_game_state_2`: Clears a 16-bit global variable, updates a global word with a value from a routine, and if a condition is met, calculates an offset into a table to store a modified value into a global variable.
+- `empty_c_function_23`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `update_display_mode_2`: Calls a helper and, if its word result is non-zero, stores the word from the stack argument into a global variable, calls a routine with the constants 0 and 200, calls a table-copy routine, then stores the inverted low bit of another global variable back into the first one before calling a table-driven loop routine.
+- `increment_and_check_flag_19`: Increments a global counter variable.
+- `decrement_state_counter_30`: Checks two global variables for specific values and calls another routine if conditions are met.
+- `loop_on_global_condition`: Enters a loop that continues as long as a global variable is less than one.
+- `function_epilogue_9`: Function exit sequence shared or jumped to by a routine: removes the stack frame with unlk, then returns to the caller.
+- `compare_and_branch_2`: Compares a word from a global variable with another global variable and branches to another routine if the first is less than or equal to the second, otherwise it branches to a different location.
+- `function_epilogue_10`: Function exit sequence shared or jumped to by a routine: removes the stack frame with unlk, then returns to the caller.
+- `process_complex_logic`: Performs a series of conditional checks, updates a global variable, and executes a loop based on a table lookup and various subroutine calls.
+- `empty_c_function_24`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `empty_c_function_25`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `initialize_new_game_session_2`: Resets global state variables and initializes the game environment for a new session.
+- `present_dialog_and_select_unit`: Decrements a state counter, sends a dialog type-7 message, then if a global flag is nonzero opens a type-5 dialog with three zero arguments and displays a 200-by-320 panel using a global pointer.
+- `update_and_branch`: Sets a global word variable to one, prepares parameters for a routine call, calls a routine that performs complex logic, updates a global variable with the result, and then conditionally branches based on the value of another global variable.
+- `execute_instruction_gap`: Executes instruction handlers based on test results, updates a global variable, and conditionally branches to different code paths depending on comparison outcomes.
+- `manage_jump_vectors`: Sets up and manages multiple jump vector calls with various parameters, updates global flags based on comparison results, and handles conditional execution paths.
+- `execute_instruction_sequence`: Decrements a global variable and conditionally executes multiple instruction handlers based on test results.
+- `initialize_dialog_and_open_window`: Decrements a global state counter, sets a global flag to one, then calls a system routine with negative one as argument.
+- `frag_subq_moveq_move_jsr_addq_bne_bra_2`: Short code fragment that subtracts 2 from a7, then loads 255 into d0, then copies d0 to the stack, then calls initialize_new_game_session_2, then adds 4 to a7, then adds 1 to d0, then branches if the last result was not zero, then copies 65535 to a fixed memory address, then jumps to another point in the code.
+- `initialize_new_game_session_3`: Calls a window-creation routine with dimensions 200 by 320, then sets a global flag to one and checks another global variable for zero.
+- `initialize_game_session_state`: Decrements a global state counter, calls a system routine with negative one as an argument, increments and checks a flag, then sets a global variable to the maximum 16-bit value and branches forward.
+- `execute_conditional_subroutines_2`: Evaluates a global variable to determine a sequence of subroutine calls.
+- `empty_c_function_26`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
+- `jump_vector_entry_62`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_63`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_64`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_65`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_66`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_67`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_68`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_69`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_70`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_71`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_72`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_73`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_74`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_75`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_76`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_77`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_78`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_79`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_80`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_81`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_82`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_83`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_84`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_85`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_86`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_87`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_88`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_89`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_90`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_91`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_92`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_93`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_94`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_95`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_96`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_97`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_98`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_99`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `empty_stub_8`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_9`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_10`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_2`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_11`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_12`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_3`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_4`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_5`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_6`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_7`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_13`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_8`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_9`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_10`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_11`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_14`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_15`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_12`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_13`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_14`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `empty_stub_16`: Empty routine: returns to the caller immediately without doing anything.
+- `empty_stub_17`: Empty routine: returns to the caller immediately without doing anything.
+- `nop_padding_15`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_16`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_17`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_18`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_19`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `frag_move_rte`: Short code fragment that copies 32767 to a fixed memory address, then returns from the exception.

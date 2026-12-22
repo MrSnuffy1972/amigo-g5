@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (9605077 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 2 raw-word lines |
 | Functions named and described | pass, 87 of 87 named (0 author symbols), 87 of 87 described (8 by rule, 31 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 101 of 101 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 217 of 217 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1604 of 1626 instructions identical in start and length, 0 mismatches |
 
@@ -45,10 +45,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - reference run failed (Karl 4 Nov 2026): run ext slid through memory (an address: 8 64 KB pages each with >= 29491 distinct PCs executed, 121294 of its 121294 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - Lemmings (1991)(Psygnosis)(NTSC)(US)[0901]/Lemmings (1991)(Psygnosis)(NTSC)(US)[0901](Disk 1 of 2).adf: the boot block reads 4608 bytes from disk offset 1024 to an address (found statically); recovered as a unit
 - Lemmings (1991)(Psygnosis)(NTSC)(US)[0901]/Lemmings (1991)(Psygnosis)(NTSC)(US)[0901](Disk 1 of 2).ipf#adf: the boot block reads 4608 bytes from disk offset 1024 to an address (found statically); recovered as a unit
-- prefix run f150 ignored: it logged 121267 PCs the canonical run never executed (not a prefix of it)
-- prefix run f300 ignored: it logged 121267 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address (play-deep-nr1): 59 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-deep-nr1): 42 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-nr1): 158 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Lemmings (1991)(Psygnosis)(NTSC)(US)[0901]/Lemmings (1991)(Psygnosis)(NTSC)(US)[0901](Disk 1 of 2).adf: 1 logged loads cover 4608 bytes of the image
 - Lemmings (1991)(Psygnosis)(NTSC)(US)[0901]/Lemmings (1991)(Psygnosis)(NTSC)(US)[0901](Disk 1 of 2).adf: blocks 11-1759 (bytes 5632-901120) hold ASCII text
 - Lemmings (1991)(Psygnosis)(NTSC)(US)[0901]/Lemmings (1991)(Psygnosis)(NTSC)(US)[0901](Disk 1 of 2).ipf#adf: 1 logged loads cover 4608 bytes of the image

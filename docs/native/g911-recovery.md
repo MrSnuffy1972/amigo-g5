@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901280 top-level bytes in 18 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 149 of 149 named (0 author symbols), 149 of 149 described (10 by rule, 131 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2689 of 2689 (100.00%) |
+| Functions named and described | pass, 145 of 145 named (0 author symbols), 145 of 145 described (6 by rule, 131 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2777 of 2777 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 4225 of 4225 instructions identical in start and length, 0 mismatches |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Tornado Ground Attack (1991)(Energize)[cr FLT].adf:game.prg | 4 | 3929 | 141 |
+| Tornado Ground Attack (1991)(Energize)[cr FLT].adf:game.prg | 4 | 3929 | 137 |
 | Tornado Ground Attack (1991)(Energize)[cr FLT].adf:echo | 2 | 117 | 2 |
 | Tornado Ground Attack (1991)(Energize)[cr FLT].adf:FLT | 1 | 155 | 3 |
 | Tornado Ground Attack (1991)(Energize)[cr FLT].adf:bootblock | 1 | 10 | 1 |
@@ -188,10 +188,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_structure_value`: Reads a 16-bit value from a structure, masks the lower 12 bits, and uses the lower 4 bits of a byte at offset 2 to determine whether to add, subtract, or clamp a value at offset 16 or 18, while updating a result field at offset 6 of another structure.
 - `stores_address_to_vector`: Stores the address of the next instruction into a global variable at offset 112.
 - `handle_interrupts`: Reads interrupt status bits from a hardware register, checks specific bits, and sets values in multiple DMA control registers based on the results.
-- `frag_cmpi_bgt_move_bra`: Short code fragment that compares a fixed memory address with 0, then branches if the comparison was greater, then copies 128 to a fixed memory address, then copies 0 to a fixed memory address, then copies 128 to a fixed memory address, then jumps to another point in the code.
-- `frag_cmpi_bgt_move_bra_2`: Short code fragment that compares a fixed memory address with 0, then branches if the comparison was greater, then copies 2 to a fixed memory address, then copies 256 to a fixed memory address, then copies 0 to a fixed memory address, then copies 256 to a fixed memory address, then jumps to another point in the code.
-- `frag_cmpi_bgt_move_bra_3`: Short code fragment that compares a fixed memory address with 0, then branches if the comparison was greater, then copies 512 to a fixed memory address, then copies 0 to a fixed memory address, then copies 512 to a fixed memory address, then jumps to another point in the code.
-- `frag_cmpi_bgt_move_bra_4`: Short code fragment that compares a fixed memory address with 0, then branches if the comparison was greater, then copies 8 to a fixed memory address, then copies 1024 to a fixed memory address, then copies 0 to a fixed memory address, then copies 1024 to a fixed memory address, then jumps to another point in the code.
 - `execute_recursive_audio_updates`: Compares a global word to zero and, if non-zero, calls itself twice and then calls routines to update audio channel parameters and hardware configuration.
 - `update_audio_channel_parameters`: Selects an audio channel based on a table index and, if not already active, updates the hardware audio registers with a new frequency, period, and volume derived from a data structure.
 - `update_hardware_configuration`: Checks four word-sized values in a table; if any equal one, it writes specific values to the interrupt enable and DMA control registers, then clears all four values in the table before returning.

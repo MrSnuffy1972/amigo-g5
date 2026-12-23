@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (908672 top-level bytes in 73 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 19 raw-word lines |
-| Functions named and described | pass, 399 of 399 named (0 author symbols), 399 of 399 described (137 by rule, 250 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 5117 of 5117 (100.00%) |
+| Functions named and described | pass, 398 of 398 named (0 author symbols), 398 of 398 described (136 by rule, 250 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 5239 of 5239 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 6608 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 10188 of 10188 instructions identical in start and length, 0 mismatches |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | echo | 2 | 241 | 10 |
 | Arya Vaiv (1994)(Dongleware)[cr CLS].adf:MAMALUK | 3 | 137 | 5 |
-| Arya Vaiv (1994)(Dongleware)[cr CLS].adf:arya | 2 | 5895 | 278 |
+| Arya Vaiv (1994)(Dongleware)[cr CLS].adf:arya | 2 | 5895 | 277 |
 | Arya Vaiv (1994)(Dongleware)[cr CLS].adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1820 | 42 |
@@ -64,7 +64,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1193 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpc01): 205 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k3r1s0): 205 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - arya vaiv (1994)(dongleware)[cr cls]/Arya Vaiv (1994)(Dongleware)[cr CLS].adf:MAMALUK: crunched executable decrunched by XFDMaster (CrunchMania Normal (xfd), 12752 -> 58492 bytes), 10 of 11 windows confirmed in reference RAM: recovered as a hunk executable
 - arya vaiv (1994)(dongleware)[cr cls]/Arya Vaiv (1994)(Dongleware)[cr CLS].adf:data/level98.lm5: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - arya vaiv (1994)(dongleware)[cr cls]/Arya Vaiv (1994)(Dongleware)[cr CLS].adf:MAMALUK: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
@@ -166,7 +166,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_padded_text_lines`: Saves all registers, then copies 9 rows from a source table to a destination buffer; each row consists of 3 bytes taken directly, 5 space characters (32), and 5 more bytes taken directly, followed by a carriage return (13); after all rows a zero terminator is written, and registers are restored.
 - `frag_addq_cmpi_bne_lea_moveq_jsr_rts`: Short code fragment that adds 1 to the memory at an offset from a0, then compares the memory at an offset from a0 with 1, then branches if the last result was not zero, then loads the address of a location in the code into a1, then loads the address of a location in the code into a2, then loads 0 into d0, then loads 0 into d1, then calls another routine, then loads 0 into d0, then returns.
 - `display_congratulation_message_lines`: Checks the word at offset 12 of the structure in a0; if zero it loads a text pointer and font table then calls a text-drawing routine, otherwise it increments that counter and loops four times drawing characters from a string (replacing the first null with an asterisk) into screen positions using a character-rendering call.
-- `tiny_moveq_rts`: Small routine of 2 instructions that loads 255 into d0, then returns.
 - `render_options_screen_text`: Increments a frame counter at offset 12 of the structure in a0; on the first frame it draws text strings for option labels and difficulty mode, then loops four times to draw item names from a table indexed by a byte array, and finally displays two numeric values (current and best) side by side using a character-drawing routine at different screen positions.
 - `tiny_moveq_rts_2`: Small routine of 2 instructions that loads 255 into d0, then returns.
 - `advance_code_entry_sequence`: Compares the byte in d0 against an indexed entry in a global table using a global index; on mismatch it resets the index to zero, on match it increments the index and checks a flag at offset 1 of the current entry, and if that flag is zero it calls another routine 20 times while writing value 3662 then 0 to the COLOR00 hardware register, resets the index, and sets two global flags.
@@ -443,9 +442,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_sprite_dma_and_update`: Saves registers and loads two pointers from a global area; if the byte in d0 is negative it clears a counter, enables DMA via DMACON with value 15, writes fixed blitter control words to global structures, sets sentinel values, and calls a sprite-update subroutine.
-- `update_sprite_dma_channels`: Updates four Amiga blitter sprite DMA channels by iterating over packed per-sprite data indexed through two tables, computing word offsets from flag bits (bit 7 selects alternate path, bit 6 and bit 5 control sign), writing the resulting values into hardware registers starting at AUD0PER with a stride of 16 bytes per channel.
-- `update_blitter_sprite_data`: Loops over four sprite entries, reading per-entry data from a packed structure pointed to by a1 (indexed via d7) and a companion table in a2.
+- `dispatch_sprite_state_command`: Reads a command byte from d0 and branches: if negative, it resets sprite DMA state by writing 15 to DMACON, setting blitter control words to fixed values, clearing counters, and calling another routine; if zero, it calls the sprite DMA update routine.
+- `update_sprite_dma_channels`: Updates four hardware sprite DMA channels by iterating through packed per-sprite data, computing positions with sign flags from bit 7 of control bytes, and writing AUD0PER period values and blitter sprite coordinates to custom chip registers.
+- `update_blitter_sprite_data`: Iterates through four sprite entries indexed by d4 (starting at 3, stepping down), reading per-entry data from a packed structure pointed to by a1 and writing computed X positions, Y offsets, and widths into global tables.
 
 ### Arya Vaiv (1994)(Dongleware)[cr CLS].adf:MAMALUK#unpacked
 

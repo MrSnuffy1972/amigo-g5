@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2030635 top-level bytes in 154 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 11 raw-word lines |
-| Functions named and described | pass, 744 of 744 named (0 author symbols), 744 of 744 described (307 by rule, 277 by the local model) |
+| Functions named and described | pass, 750 of 750 named (0 author symbols), 750 of 750 described (310 by rule, 279 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4635 of 4635 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 53176 bytes, 380 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10737 of 10737 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 53176 bytes, 386 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 15335 of 15335 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 394886 |
-| code | 59946 |
-| data | 1575742 |
+| code | 60114 |
+| data | 1575574 |
 | padding | 61 |
 
 ## Code units
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 812 | 31 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 151 | 45 |
-| OSEmu.400 (raw code file, load address unknown) | 1 | 6232 | 380 |
+| OSEmu.400 (raw code file, load address unknown) | 1 | 6300 | 386 |
 | fine1.bmap#unpacked (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
@@ -871,4 +871,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `query_disk_track_via_io_request`: Saves registers d2/a2/a5-a6, copies the command byte from d1 into d2 and the IO request pointer from a0 into a2.
 - `frag_move_tst_beq_rts`: Short code fragment that copies a location in the code to d0, then tests d0, then branches if the last result was zero, then returns.
 - `convert_fixed_point_to_float`: Converts a 16-bit fixed-point value in d0 to a single-precision floating-point representation, handling sign extraction, integer part via repeated doubling with shift count tracking, and fractional part via 32-bit multiply.
+- `frag_move_sub_bcc_subq_addi_rts`: Short code fragment that copies the memory at a0 to d0, then copies the memory at an offset from a0 to d1, then subtracts the memory at a1 from d0, then subtracts the memory at an offset from a1 from d1, then branches if the carry flag is clear, then subtracts 1 from d0, then adds an address to d1, then copies d0 to the memory at a0, then copies d1 to the memory at an offset from a0, then returns.
+- `compute_log2_of_value`: If d0 is zero it exits; otherwise it saves d1 and d2, initializes d2 to 64.
+- `frag_btst_bne_add_bra`: Short code fragment that tests bit 31 of d0, then branches if the last result was not zero, then adds d0 to d0, then jumps to another point in the code.
+- `frag_or_movem_rts`: Short code fragment that merges d2 into d0, then restores saved registers from the stack, then returns.
+- `divide_and_normalize_fraction`: Divides the unsigned value in d0 by the unsigned value in d1, computes a correction term from the quotient's high byte times the divisor, and adjusts the remainder downward if it overflows.
+- `frag_moveq_bra_8`: Short code fragment that loads 0 into d0, then jumps to another point in the code.
 - `compare_signed_bytes_and_adjust_counter`: Tests whether both d0 and d1 are negative; if either is non-negative it falls through without action.

@@ -7,8 +7,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1803762 top-level bytes in 20 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 16 of 16 units identical (bytes and relocations), 14 raw-word lines |
-| Functions named and described | pass, 61 of 61 named (0 author symbols), 61 of 61 described (29 by rule, 21 by the local model) |
+| Byte-identical reassembly with vasm | pass, 16 of 16 units identical (bytes and relocations), 10 raw-word lines |
+| Functions named and described | pass, 62 of 62 named (0 author symbols), 62 of 62 described (31 by rule, 20 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 0 of 0 (0.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 156884 bytes, 23 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 906 of 906 instructions identical in start and length, 0 mismatches |
@@ -17,8 +17,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | class | bytes |
 |---|---|
-| code | 1290 |
-| data | 393960 |
+| code | 1144 |
+| data | 394106 |
 | unused | 1408512 |
 
 ## Code units
@@ -40,7 +40,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 62 | 8 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 72 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 3 |
 
 ## Cases handled
 
@@ -180,5 +180,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `read_vhposr_and_ciaa_pra`: Reads the vertical beam position register and the CIA port A register (joystick/mouse fire buttons and disk status), then calls another routine that performs a fragment move with EOR and ROL/ROR operations.
+- `frag_tst_bne_clr_jmp`: Short code fragment that tests d5, then branches if the last result was not zero, then clears a fixed memory address, then jumps to another point in the code.
+- `frag_move_btst_bne_rts`: Short code fragment that copies a fixed memory address to a fixed memory address, then tests bit 7 of a fixed memory address, then branches if the last result was not zero, then returns.
 - `frag_move_eor_roxr_rts`: Short code fragment that copies the memory just below a0 (moving a0 down) to d0, then exclusive-ors d0 into d5, then copies 16 to the condition codes, then rotates d0 right through the extend flag by 1, then returns.

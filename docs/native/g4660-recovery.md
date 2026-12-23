@@ -7,10 +7,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (2703424 top-level bytes in 109 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 5 raw-word lines |
+| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 5 raw-word lines |
 | Functions named and described | pass, 835 of 835 named (18 author symbols), 835 of 835 described (321 by rule, 459 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 117 of 117 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 11288 bytes, 0 functions |
+| Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 26573 of 26573 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -36,17 +36,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Patrizier, Der (1992)(Ascon)(De)[cr TRSi](Disk 1 of 3).adf:bootblock | 1 | 18 | 1 |
 | Patrizier, Der (1992)(Ascon)(De)[cr TRSi](Disk 3 of 3).adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
-| mdat.2 (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
 - reference crashes at an address (OSHLE RUNAWAY: PC reached an address after an address (op 000A) A7=an address (A7)=an address, slid to exec.library -an address): 557 executed addresses of the slide through empty memory after it (an address) are not game code and are excluded from proof 4
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - patrizier, der (1992)(ascon)(de)[cr trsi](disk 1 of 3)/Patrizier, Der (1992)(Ascon)(De)[cr TRSi](Disk 1 of 3).adf:trsi.1: Imploder (xfd) stream found by ancient scan (4272 -> 43628 bytes) but only 0 of 12 sampled windows are in reference RAM: not used
-- patrizier, der (1992)(ascon)(de)[cr trsi](disk 1 of 3)/Patrizier, Der (1992)(Ascon)(De)[cr TRSi](Disk 1 of 3).adf:Songs/mdat.2: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- patrizier, der (1992)(ascon)(de)[cr trsi](disk 1 of 3)/Patrizier, Der (1992)(Ascon)(De)[cr TRSi](Disk 1 of 3).adf:Songs/mdat.2: looks code-like by opcode density but its bytes are proven data: UNITFIX: file Songs/mdat.2 (11288 bytes) proven by fmtread TFMX song file: fmtread fmtread-47 whole file proven: TFMX song file: 62 patterns + 39 macros, pointer tables strictly ascending, every pattern ends on a command >= an address, every macro on a stop op and the last macro 
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 4 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 4 branch displacement
 - patrizier, der (1992)(ascon)(de)[cr trsi](disk 2 of 3)/Patrizier, Der (1992)(Ascon)(De)[cr TRSi](Disk 2 of 3).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
-- 1 never-loaded region(s), 11288 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 

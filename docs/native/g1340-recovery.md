@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901264 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 152 of 152 named (0 author symbols), 152 of 152 described (48 by rule, 96 by the local model) |
+| Functions named and described | pass, 155 of 155 named (0 author symbols), 155 of 155 described (48 by rule, 99 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 640 of 640 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 3199 of 3199 instructions identical in start and length, 0 mismatches |
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | SetMap | 3 | 223 | 6 |
-| type | 2 | 401 | 12 |
+| type | 2 | 401 | 15 |
 | cls | 2 | 20 | 1 |
 | border | 3 | 1800 | 114 |
 | DISK-VALIDATOR | 1 | 386 | 1 |
@@ -82,6 +82,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_display_and_load_resources`: Stores 1 at offset 616 of the structure in a2, then repeatedly calls a routine via a5 with command 228 in d0 and pointers from offsets 216, 220, and 148 of a2 as source.
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
 - `frag_move_movea_jsr_jmp`: Short code fragment that copies 228 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to the address in a6.
+- `handle_input_and_update_state`: Tests a global variable and if non-zero, calls a routine through a function pointer table.
+- `validate_and_increment_counter`: Compares a value from memory with constants 16, 13, and 10, and if none match, it jumps to an early exit.
+- `process_input_events`: Checks two global variables for non-zero values and calls a routine through a function pointer table with specific parameters when they are non-zero.
 
 ### cls
 

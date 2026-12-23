@@ -74,7 +74,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- 12556 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
+- play-lgpc01-first_bytes.txt: first-run bytes of 66213 runaway addresses that the run does not list as executed are not used (FBSLIDE)
 - runtime segment an address: 176 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 135 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered

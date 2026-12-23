@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 25 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 579 of 579 named (51 author symbols), 579 of 579 described (255 by rule, 291 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 8983 of 8983 (100.00%) |
+| Functions named and described | pass, 572 of 572 named (51 author symbols), 572 of 572 described (254 by rule, 285 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 9535 of 9535 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 50065 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 16840 of 16843 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 16903 of 16906 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 35365 |
-| code | 56566 |
-| data | 112408 |
+| code | 56764 |
+| data | 112210 |
 | padding | 5581 |
 | unused | 691200 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | stack | 2 | 117 | 2 |
 | echo | 2 | 117 | 2 |
-| Hex (1987)(Mark of the Unicorn)[cr].ADF:hex | 70 | 16267 | 573 |
+| Hex (1987)(Mark of the Unicorn)[cr].ADF:hex | 70 | 16330 | 566 |
 | Disk-Validator | 1 | 332 | 1 |
 | Hex (1987)(Mark of the Unicorn)[cr].ADF:bootblock | 1 | 10 | 1 |
 | Hex (1987)(Mark of the Unicorn)[cr].ADF:PIXB (raw code file, load address unknown) | 1 | 0 | 0 |
@@ -120,17 +120,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_tst_bne_moveq_move_bra`: Short code fragment that tests the memory at an offset from a6, then branches if the last result was not zero, then loads 2 into d0, then copies d0 to the memory at an offset from a6, then jumps to another point in the code.
 - `frag_cmpi_bne_moveq_move_bra`: Short code fragment that compares the memory at an offset from a6 with 20, then branches if the last result was not zero, then loads 1 into d0, then copies d0 to the memory at an offset from a6, then jumps to another point in the code.
 - `frag_clr_bra`: Short code fragment that clears the memory at an offset from a6, then jumps to another point in the code.
-- `validate_memory_access`: Checks if a byte value equals 127 and returns either zero or a specific value based on that comparison result.
-- `validate_and_store_value`: Loads a byte value from memory, compares it to 127, and stores a specific value in the stack frame if the comparison fails.
-- `frag_move_asr_cmpi_ble_clr_bra`: Short code fragment that copies a fixed memory address to d0, then shifts d0 right by 6, then copies d0 to the memory at an offset from a6, then compares the memory at an offset from a6 with 30, then branches if the comparison was less or equal, then clears the memory at an offset from a6, then jumps to another point in the code.
-- `decrement_spell_counter`: Decrements a spell counter by two if a condition based on a global table value is met, then performs additional conditional operations on the counter using another global table and returns the final counter value.
-- `update_spell_counter_3`: Increments a spell counter and performs conditional operations based on global table values, then decrements the counter again.
-- `update_spell_counter`: Decrements a spell counter if a condition based on a global table value is met, then increments the counter again if another condition is satisfied, otherwise it returns.
-- `validate_byte_value`: Loads a byte from a calculated address, compares it with a constant value from another global location, and returns a success flag if they match.
-- `initialize_and_validate`: Initializes two data registers with specific values, calls another routine, loads a byte from a calculated address, compares it with a constant, and branches based on the result.
-- `frag_cmpi_bhi_moveq_move_bra`: Short code fragment that compares the memory at an offset from a6 with 3, then branches if the comparison was higher (unsigned), then loads 2 into d0, then copies d0 to the memory at an offset from a6, then jumps to another point in the code.
-- `validate_hex_position`: Checks if a hex position matches specific criteria by comparing byte values from global structures and returns a flag value.
-- `update_spell_counter_2`: Reads a value from a global table, compares it to 77, increments a counter in memory if the value is less than 77, and returns either the incremented counter or the counter multiplied by two.
 - `update_spell_probability`: Reads a value from a global table, compares it to 77, increments a counter in memory if the value is less than 77, and returns either the incremented value or its double based on the comparison result.
 - `compute_and_validate_result`: Performs arithmetic operations on input values, calls division and multiplication routines, updates a global variable, and returns computed results with validation checks.
 - `update_game_state`: Iterates through nested loops with counters from stack frame offsets, performs arithmetic operations on stored values, updates global variables with computed results, and returns after processing all iterations.
@@ -151,6 +140,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_18`: Short code fragment that jumps to another point in the code.
 - `frag_bra_19`: Short code fragment that jumps to another point in the code.
 - `frag_ori_bra`: Short code fragment that merges 0 into the memory at an offset from a1, then merges 40 into d0, then jumps to another point in the code.
+- `process_format_specifier_2`: Reads two 32-bit values from the argument pointer at local offset -12, stores them as temporary locals, calls a format-string parsing routine with those values, then restores the advanced pointer back to the local slot.
+- `parse_format_string_tokens`: Reads a 32-bit count from the parameter pointer at offset -12 of the frame, decrements it each iteration, then scans through a format string pointed to by offset 8 looking for percent-sign escape sequences.
+- `frag_movea_tst_bne_subq_bra`: Short code fragment that copies the memory at an offset from a6 to a0, then tests the memory at a0, then branches if the last result was not zero, then subtracts 1 from the memory at an offset from a6, then jumps to another point in the code.
+- `parse_frame_script_tokens`: Parses a token stream pointed to by a pointer at offset 8 of the frame in a6, scanning for percent-bracket markers and skipping over them.
 - `frag_movea_move_addq_bra`: Short code fragment that copies the memory at an offset from a6 to a0, then copies the memory at a0 to the memory at an offset from a6, then adds 4 to the memory at an offset from a6, then jumps to another point in the code.
 - `process_format_specifier`: Processes a format specifier starting with '%' in a string, handling '*' for variable width and parsing numeric values, then calls a lookup table function based on the parsed value.
 - `update_pointer`: Updates a pointer in a global variable by calculating an offset based on a value, then branches to a common exit point.

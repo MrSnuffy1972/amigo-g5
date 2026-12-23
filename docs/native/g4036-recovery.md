@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (4907414 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 7 raw-word lines |
-| Functions named and described | pass, 501 of 501 named (0 author symbols), 501 of 501 described (246 by rule, 248 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2155 of 2155 (100.00%) |
+| Functions named and described | pass, 495 of 495 named (0 author symbols), 495 of 495 described (247 by rule, 241 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2312 of 2312 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 3072 bytes, 14 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9668 of 9668 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9670 of 9670 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 2004452 |
-| code | 51376 |
-| data | 2719460 |
+| code | 51388 |
+| data | 2719448 |
 | padding | 30 |
 | unused | 132096 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Inve$t (Germany) (Compilation - World of Business).adf:bootblock | 1 | 81 | 1 |
 | Inve$t (Germany) (Compilation - World of Business).ipf#adf:bootblock | 1 | 81 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8639 | 478 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8641 | 472 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 289 | 7 |
 | Inve$t (Germany) (Compilation - World of Business).adf bytes 2048-3584 (code never loaded by a reference run) | 1 | 289 | 7 |
 | Inve$t (Germany) (Compilation - World of Business).ipf#adf bytes 2048-3584 (code never loaded by a reference run) | 1 | 289 | 7 |
@@ -39,7 +39,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Inve$t (Germany) (Compilation - World of Business)/Inve$t (Germany) (Compilation - World of Business).adf: custom-format (non-DOS) disk, 1629 non-empty blocks: matched against track-loaded segments
 - Inve$t (Germany) (Compilation - World of Business)/Inve$t (Germany) (Compilation - World of Business).ipf decoded by disk-analyse to a 901120-byte disk image (tracks: T0.0-79.1: AmigaDOS)
 - Inve$t (Germany) (Compilation - World of Business)/Inve$t (Germany) (Compilation - World of Business).ipf#adf: custom-format (non-DOS) disk, 1629 non-empty blocks: matched against track-loaded segments
-- runtime segment an address: 1892 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2049 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 263 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Inve$t (Germany) (Compilation - World of Business)/Inve$t (Germany) (Compilation - World of Business).adf: bytes 2048-3584 look like code no run loaded: recovered position-independently (load address unknown)
 - Inve$t (Germany) (Compilation - World of Business)/Inve$t (Germany) (Compilation - World of Business).ipf#adf: bytes 2048-3584 look like code no run loaded: recovered position-independently (load address unknown)
@@ -281,6 +281,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_bra_23`: Short code fragment that copies 6 to a fixed memory address, then jumps to another point in the code.
 - `frag_move_bra_24`: Short code fragment that copies 7 to a fixed memory address, then jumps to another point in the code.
 - `frag_move_bra_25`: Short code fragment that copies 8 to a fixed memory address, then jumps to another point in the code.
+- `frag_move_bra_27`: Short code fragment that copies 9 to a fixed memory address, then jumps to another point in the code.
 - `draw_repeated_elements_then_wait_fire`: Loads a string address into a1, sets d5 to 1 as a loop counter, loads 17 into d0, calls two drawing routines per iteration, adds 1582 to a global offset each pass, and loops twice via dbra; after the loop it waits in two successive polls for bit 6 of CIAA_PRA to become set then clear before returning.
 - `frag_btst_bne_beq_rts`: Short code fragment that tests bit 6 of a fixed memory address, then branches if the last result was not zero, then tests bit 6 of a fixed memory address, then branches if the last result was zero, then returns.
 - `frag_lea_move_jsr_addi_dbra_subi_rts`: Short code fragment that loads the address of a fixed memory address into a1, then copies 5 to d5, then copies 17 to d0, then calls another routine (2 times in a row), then adds 3582 to a fixed memory address, then loops back while counting down d5, then subtracts 21600 from a fixed memory address, then returns.
@@ -297,8 +298,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `lookup_menu_item_by_index`: Checks a global flag; if set it branches elsewhere, otherwise it loads a table of 6-byte entries from memory and scans forward comparing a global byte index against the first byte of each entry, advancing by 6 bytes per iteration until a match is found or a sentinel value of negative one is encountered.
 - `initialize_gameplay_state`: Initializes two groups of screen elements by calling a blit routine with type 17 for 2 and then 5 items, advancing a vertical scroll offset by 1782 per item.
 - `frag_lea_move_jsr_addi_rts_2`: Short code fragment that loads the address of a fixed memory address into a1, then copies 17 to d0, then calls another routine (2 times in a row), then adds 1782 to a fixed memory address, then returns.
-- `initialize_gameplay_state_2`: Initializes joystick registers via DMA control, loads disk data with retry logic, clears a bitmap area at chip memory, builds an Amiga sprite table, configures blitter parameters for screen rendering, and enters a vertical-blank-synchronized main loop that reads mouse input and updates cursor position with boundary clamping.
-- `initialize_game_state_and_input`: Calls several initialization routines, sets up global variables including a pointer from a data table and a magic value, then enters a vertical-blank-synchronized loop reading the mouse/joystick port and updating cursor position with boundary clamping.
 - `blit_chip_memory_grid`: Configures the blitter with source at chip address a fixed address and destination starting at a fixed address, then performs a nested loop of 8 columns by 14 rows of single-line blits (BLTSIZE 2561) advancing the destination pointer by 2 per line and by 1582 per row, waiting for the blitter after each operation; finally stores a fixed address into two global variables.
 - `frag_movea_bra`: Short code fragment that copies a2 to a3, then jumps to another point in the code.
 - `frag_adda_movea_addq_bra_16`: Short code fragment that adds 50 to a2, then copies a2 to a3, then adds 1 to a fixed memory address, then jumps to another point in the code.
@@ -396,11 +395,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_mode_and_compare_table_value_3`: Checks whether a global mode byte equals 5; if not, branches away.
 - `process_transaction_round_and_reset`: When a global mode flag equals 6, checks whether a sentinel word at offset 264 in a data table is zero; if so it compares a long value from the table against a global threshold to branch between two paths.
 - `check_mode_and_dispatch_table_entry_6`: Compares the global mode byte at offset 45387 to 1, loads yet another distinct data table address into a2, advances by 18 bytes, tests a word for nonzero to branch away, compares the following longword against the same global threshold, and if not greater reloads its own table base into a2 then calls a subroutine via jsr before branching unconditionally.
-- `check_phase_and_compare_table_value_2_1`: Checks whether a global phase byte equals 2; if not, branches away.
-- `check_phase_and_compare_table_value_2_2`: Checks whether a global phase byte equals 3; if not, branches away.
-- `check_phase_and_compare_table_value_2`: Checks whether a global phase byte equals 4; if not, branches away.
-- `check_phase_and_compare_table_value`: Checks whether a global phase byte equals 5; if not, branches away.
-- `process_game_state_phase_six`: When a global state byte equals 6, reads a value from a data table and compares it to a threshold; if below, calls two subroutines then draws three rows of text via a blit routine in a loop of three iterations with a vertical offset increment.
 - `initialize_gameplay_scene_6`: Initializes the gameplay scene by loading sprite graphics into chip memory via blitting, then initializes game state variables including player data structures.
 - `compare_result_against_table`: Clears two local variables, extracts a 16-bit value from offset 28 of the structure in a3 and a 32-bit value from offset 46 into d6 and d5 respectively, then calls a helper routine that selects a pointer table based on a mode index.
 - `draw_currency_values_and_wait`: Draws three currency-related values (dollar sign, percent sign, and space) by converting each via an integer-to-string routine and rendering them with a fixed height of 17 pixels, advancing a scroll offset by 1582 between each.

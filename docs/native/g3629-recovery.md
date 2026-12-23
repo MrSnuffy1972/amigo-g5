@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (901120 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 0 raw-word lines |
 | Functions named and described | pass, 23 of 23 named (0 author symbols), 23 of 23 described (6 by rule, 17 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 813 of 813 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 866 of 866 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 944 of 944 instructions identical in start and length, 0 mismatches |
 
@@ -32,7 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- 6 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- 8 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - filou (1993)(h. mueller)[h titan]/Filou (1993)(H. Mueller)[h Titan].adf: blocks 212-212 (bytes 108544-109056) outside the filesystem hold data, not code (opcode density 0.004, entropy 0.81)
 - filou (1993)(h. mueller)[h titan]/Filou (1993)(H. Mueller)[h Titan].adf: blocks 215-215 (bytes 110080-110592) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.73)
 - filou (1993)(h. mueller)[h titan]/Filou (1993)(H. Mueller)[h Titan].adf: blocks 217-217 (bytes 111104-111616) outside the filesystem hold data, not code (opcode density 0.004, entropy 0.54)

@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (901200 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 138 of 138 named (0 author symbols), 138 of 138 described (86 by rule, 47 by the local model) |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 1 raw-word lines |
+| Functions named and described | pass, 147 of 147 named (0 author symbols), 147 of 147 described (92 by rule, 50 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2 of 2 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 13824 bytes, 132 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2356 of 2356 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 13824 bytes, 141 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 2442 of 2442 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 44525 |
-| code | 8888 |
-| data | 613287 |
+| code | 9164 |
+| data | 613011 |
 | padding | 4 |
 | unused | 234496 |
 
@@ -30,16 +30,16 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | War Zone (1991)(Core Design)[cr FLT].adf:bootblock | 1 | 35 | 2 |
 | logged disk load from War Zone (1991)(Core Design)[cr FLT].adf boot-block load | 1 | 87 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
-| War Zone (1991)(Core Design)[cr FLT].adf bytes 95744-100864 (code never loaded by a reference run) | 1 | 1162 | 18 |
-| War Zone (1991)(Core Design)[cr FLT].adf bytes 105984-108032 (code never loaded by a reference run) | 1 | 218 | 12 |
-| War Zone (1991)(Core Design)[cr FLT].adf bytes 108544-115200 (code never loaded by a reference run) | 1 | 850 | 102 |
+| War Zone (1991)(Core Design)[cr FLT].adf bytes 95744-100864 (code never loaded by a reference run) | 1 | 1168 | 19 |
+| War Zone (1991)(Core Design)[cr FLT].adf bytes 105984-108032 (code never loaded by a reference run) | 1 | 260 | 16 |
+| War Zone (1991)(Core Design)[cr FLT].adf bytes 108544-115200 (code never loaded by a reference run) | 1 | 888 | 106 |
 
 ## Cases handled
 
 - war zone (1991)(core design)[cr flt]/War Zone (1991)(Core Design)[cr FLT].adf: custom-format (non-DOS) disk, 1284 non-empty blocks: matched against track-loaded segments
 - reference run failed (Karl 4 Nov 2026): run ext slid through memory (an address: 8 64 KB pages each with >= 29491 distinct PCs executed, 121382 of its 121382 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - war zone (1991)(core design)[cr flt]/War Zone (1991)(Core Design)[cr FLT].adf: the boot block reads 45056 bytes from disk offset 675840 to an address (found statically); recovered as a unit
-- runtime segment an address (play-lgpwide): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - war zone (1991)(core design)[cr flt]/War Zone (1991)(Core Design)[cr FLT].adf: bytes 95744-100864 look like code no run loaded: recovered position-independently (load address unknown)
 - war zone (1991)(core design)[cr flt]/War Zone (1991)(Core Design)[cr FLT].adf: bytes 105984-108032 look like code no run loaded: recovered position-independently (load address unknown)
 - war zone (1991)(core design)[cr flt]/War Zone (1991)(Core Design)[cr FLT].adf: bytes 108544-115200 look like code no run loaded: recovered position-independently (load address unknown)
@@ -85,6 +85,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `wait_flag_then_batch_fill_display_entries`: Waits for bit 6 of the status byte at offset 2 in the structure pointed to by a6 to clear, presets several fields including offsets 68, 70, 102, 100, 66, and 64 with fixed values, then loads parameters into registers d3 through d7 and a4.
 - `batch_set_display_pointers`: Repeatedly reads a word from the table in a4, shifts it left by 7, adds it to d4, and stores the result at offsets 80, 84 and 88 of the structure in a6.
 - `configure_blitter_copies`: Waits for the blitter busy flag (bit 6 of the custom register at offset 2) to clear before each transfer, then programs a series of blit operations through the structure in a6.
+- `frag_lea_moveq_move_dbra_rts`: Short code fragment that loads the address of a location in the code into a0, then loads 0 into d0, then copies 271 to d7, then copies d0 to the memory at a0 (advancing a0), then loops back while counting down d7, then returns.
 - `copy_sprite_frames_between_buffers`: Loops over a linked list of 50-word entries pointed to by a0, skipping entries whose type field at offset 0 is negative, zero, or seven.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 - `clamp_coordinate_with_margin`: Tests d0 for negative and exits if so, then branches on d2 against 2 to select one of two clamping paths.
@@ -107,6 +108,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_planar_sprite_deinterleave`: Compares d3 against 65 and branches forward if below; otherwise subtracts 40 from d3, multiplies by 8 to index a table in a4, loads two pointers into a0 and a1, saves a2 in a5, calls a subroutine via bsr, restores a2 from a5, increments it by 1, and branches back unconditionally.
 - `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
 - `split_four_bytes_nibbles`: Reads four consecutive bytes from the source buffer in a1 and splits each into its high nibble (shifted right by 4, masked with 15) and low nibble (masked with 15), writing eight nibble-sized values sequentially to the destination buffer in a2.
+- `frag_lea_move_rts`: Short code fragment that loads the address of a location in the code into a1, then copies a location in the code to d0, then copies d0 to the memory at a1, then does the same 3 steps again, then returns.
+- `copy_table_blocks_when_zero`: When a global variable at offset a fixed address is zero, copies eight consecutive bytes from an offset in a source table (indexed by a word value shifted left by three) into the start of that same table.
+- `frag_movem_lea_move_rts`: Short code fragment that saves registers on the stack, then loads the address of a location in the code into a0, then loads the address of a location in the code into a1, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then copies the memory at a0 to the memory at a1, then restores saved registers from the stack, then returns.
+- `copy_pair_of_globals`: Copies two consecutive longwords from a global memory location into another global memory location by loading each longword through address registers and storing them sequentially, then returns.
 - `deinterleave_four_plane_chunks`: Reads two bytes from (a3) to compute an offset using shifts and adds, then adds it to the absolute address an address in a2; reads a third byte into d3 and branches if negative or equal to 32, otherwise substitutes 24 for d3 and falls through to a dispatch point.
 - `dispatch_four_plane_byte_deinterleave`: Compares d3 against 65 and branches forward if below; otherwise subtracts 40 from d3, multiplies by 8 to index a table in a4, loads two pointers into a0 and a1, saves a2 in a5, calls a subroutine via bsr, restores a2 from a5, increments it by 1, and branches back unconditionally.
 - `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
@@ -179,6 +184,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `maybe_init_second_structure`: Checks a global flag and, when it is clear, initializes two structures by writing width and height values, type flags, dimension pairs, three long-word pointers to data tables, and additional word constants at various offsets.
 - `compute_screen_edge_coordinates`: The first path advances a1 by the swapped word at offset 12 of the structure in a5, reads a byte from that address, and if nonnegative adds 32768 to the counter at offset 12; otherwise it resets that counter to zero.
 - `frag_move_movea_bra`: Short code fragment that copies 0 to the memory at an offset from a5, then copies a2 to a1, then jumps to another point in the code.
+- `frag_and_movem_move_rts`: Short code fragment that masks d3 with the memory just below a2 (moving a2 down), then restores saved registers from the stack, then copies d0 to the memory at an offset from a5, then copies d1 to the memory at an offset from a5, then returns.
+- `frag_ori_cmpi_blt_move_rts`: Short code fragment that merges 10 into the memory just below a0 (moving a0 down), then compares d1 with 212, then branches if the comparison was less, then copies 212 to d1, then copies d1 to the memory at an offset from a5, then returns.
 - `frag_tst_bmi_movea_move_add_subi_rts`: Short code fragment that tests d4, then branches if the last result was negative, then copies a location in the code to a1, then copies the memory at an offset from a1 to d7, then adds the memory at an offset from a1 to d7, then subtracts 5 from d7, then subtracts 22 from d7, then copies d7 to d1, then subtracts 1 from d1, then returns.
 - `frag_movea_move_add_subi_addi_rts`: Short code fragment that copies a location in the code to a1, then copies the memory at an offset from a1 to d7, then adds the memory at an offset from a1 to d7 (2 times in a row), then subtracts 5 from d7, then adds 1 to d7, then copies d7 to d1, then returns.
 - `frag_tst_bmi_movea_move_add_subi_rts_2`: Short code fragment that tests d5, then branches if the last result was negative, then copies a location in the code to a1, then copies the memory at an offset from a1 to d7, then adds the memory at an offset from a1 to d7, then subtracts 18 from d7, then subtracts 14 from d7, then subtracts 1 from d7, then copies d7 to d1, then returns.
@@ -206,6 +213,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `poll_joysticks_and_clear_flag`: Saves d7 on the stack, calls another routine to handle joystick and interrupt events, then reads two bytes from PC-relative tables masked with 128 into d0 and d1.
 - `frag_move_ori_rts`: Short code fragment that copies 1 to a fixed memory address, then copies the top of the stack to d7, then merges 1 into the status register, then returns.
 - `frag_move_andi_rts`: Short code fragment that copies the top of the stack to d7, then masks the status register with 65534, then returns.
+- `spin_wait_global_flag`: Reads the low byte of a global variable and checks whether it equals 25; if so, enters a sequence of spin-wait loops that block until the same byte reaches 153, then 25 again, then 153 once more before returning.
+- `frag_cmp_movem_lea_move_add_dbra_rts`: Short code fragment that compares d4 with d0, then saves registers on the stack, then loads the address of the memory at an offset from a6 into a1, then copies 31 to d0, then copies the memory at a0 (advancing a0) to d1, then adds d1 to d1, then copies d1 to the memory at a1 (advancing a1), then loops back while counting down d0, then restores saved registers from the stack, then returns.
 - `relocate_coordinate_tables_by_offset`: Loads 664 into d1, XORs a global word with 65535 and branches if the result is zero; otherwise stores a PC-relative long to a global variable, then adds d1 to five PC-relative longs and writes each 32-bit result as two words to consecutive chip-memory addresses in steps of 8 bytes, finally storing a constant long to another global address.
 - `initialize_coordinate_tables_from_base`: Stores a PC-relative long into a global variable, then repeatedly adds the value in d1 to five different PC-relative longs and stores each result as two words (low and high halves) into consecutive pairs of chip memory addresses spaced 8 bytes apart.
 - `adjust_table_entries_to_match_target`: Clears a global byte, saves registers, then extracts three masked fields (bits 10-8, bits 6-4, and bits 2-0) from a word at an indexed offset in a0.

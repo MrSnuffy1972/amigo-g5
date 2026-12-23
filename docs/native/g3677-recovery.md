@@ -32,7 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- 7 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- 9 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - flotte (1993)(h. mueller)[h titan]/Flotte (1993)(H. Mueller)[h Titan].adf: blocks 212-212 (bytes 108544-109056) outside the filesystem hold data, not code (opcode density 0.004, entropy 0.81)
 - flotte (1993)(h. mueller)[h titan]/Flotte (1993)(H. Mueller)[h Titan].adf: blocks 215-215 (bytes 110080-110592) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.73)
 - flotte (1993)(h. mueller)[h titan]/Flotte (1993)(H. Mueller)[h Titan].adf: blocks 217-217 (bytes 111104-111616) outside the filesystem hold data, not code (opcode density 0.004, entropy 0.54)

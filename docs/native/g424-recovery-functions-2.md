@@ -5,6 +5,8 @@
 ### Champions of Krynn - Advanced Dungeons&Dragons (1990)(SSI)[cr Defjam - CCS](Disk 1 of 3).adf:game
 (continued)
 
+- `set_word_global_one`: Stores the value 1 as a 16-bit word in the global variable at offset -2 from a5, then returns.
+- `set_word_global_two`: Stores the value 2 as a 16-bit word in the global variable at offset -2 from a5, then returns.
 - `computes_word_from_global_byte_offset`: Compares the byte at offset 12 from a5 against 2, 4 and 7, branching when it matches 2 or 4, and otherwise for 7 loads a byte from a global structure at offset 25, subtracts 14, and stores the result as a word at offset -2 from a5 before branching to another routine.
 - `store_two_in_global`: Writes the constant 2 as a 16-bit word into the global variable at offset -2 from a5, then returns.
 - `dispatch_indexed_handler_then_jump`: Subtracts 3 from d2 and clamps values above 16 to 65535, then calls the handler selected from a word table in the code by that index, and finally jumps through the pointer stored at offset 8 from a5 after restoring the frame.
@@ -1373,4 +1375,3 @@
 - `dispatch_indexed_handler_2`: Subtracts 49 from the word in d2, clamps values above 34 to 65535, and uses the result as a word index into a table of offsets to call the selected handler through a table-relative pointer, then returns.
 - `set_word_by_byte_flag`: Writes the word value 2 to the local at offset -36 from a5, then compares the byte at offset -9 from a5 with 69: if equal it branches to another routine, otherwise if that byte is nonzero it branches elsewhere, and if it is zero it writes the word value 1 to the local at offset -20 from a5 and branches to another routine.
 - `copies_byte_then_sets_word`: Copies the byte at offset -9 from a5 into the location at offset -37 from a5, calls the grid cell routine with a stack frame built from a3 and constants, then stores the word 6 at offset -20 from a5 and returns.
-- `set_state_then_dispatch_by_code`: Stores the word 3 at offset minus 36 of a5 and loads a byte from offset minus 9 into a register, subtracts 65 and clamps results above 22 to 65535, then calls the routine chosen from a word offset table.

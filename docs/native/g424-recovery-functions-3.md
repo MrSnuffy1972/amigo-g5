@@ -5,6 +5,7 @@
 ### Champions of Krynn - Advanced Dungeons&Dragons (1990)(SSI)[cr Defjam - CCS](Disk 1 of 3).adf:game
 (continued)
 
+- `set_state_then_dispatch_by_code`: Stores the word 3 at offset minus 36 of a5 and loads a byte from offset minus 9 into a register, subtracts 65 and clamps results above 22 to 65535, then calls the routine chosen from a word offset table.
 - `set_word_value_six`: Stores the word value 6 at offset -28 from a5 and returns.
 - `set_word_value_one`: Stores the word value 1 at offset -28 from a5 and returns.
 - `set_word_value_four_a`: Stores the word value 4 at offset -28 from a5 and returns.
@@ -1448,4 +1449,3 @@
 - `update_status_with_carry`: Checks if a 16-bit value at offset 6 of a structure is between 90 and 110; if so, it pushes several values onto the stack, calls another routine, and increments the 16-bit values at offsets 2 and 4 of the structure while handling arithmetic carries.
 - `initialize_subroutines_and_data`: Calls another routine with two words and one byte on the stack, then loads two 16-bit values from offsets 390 and 392 of a structure in a3 into offsets negative two and negative four of a structure in a5.
 - `iterate_and_dispatch_digit_sequence`: Iterates from 1 to 39, calculating the quotient and remainder of the current value divided by 10 to push the digits and a constant onto the stack before calling another routine.
-- `initialize_state_parameter_table`: Checks a status word in a structure and, if it does not match specific values, calls another routine twice with different parameters to set that status.

@@ -5,6 +5,7 @@
 ### Champions of Krynn - Advanced Dungeons&Dragons (1990)(SSI)[cr Defjam - CCS](Disk 1 of 3).adf:game
 (continued)
 
+- `initialize_state_parameter_table`: Checks a status word in a structure and, if it does not match specific values, calls another routine twice with different parameters to set that status.
 - `initialize_parameter_table`: Compares a word at an offset of a4 to two, and if not equal, calls a routine twice with different parameters, then calls a third routine, stores the result in a global variable, and if a word at an offset of a global variable is non-zero, calls another routine.
 - `copy_data_via_nested_loops`: Calls another routine, then uses nested loops to copy bytes from one structure to another based on two counters stored on the stack, using values from a global pointer.
 - `update_character_status_list`: Iterates through a linked list of character structures, calling other routines to update their attributes and status flags.
@@ -1374,4 +1375,3 @@
 - `call_chain_walker_and_return`: Calls the chain-walking routine through a relative branch and then returns to its caller.
 - `sets_frame_byte_to_one`: Writes the value 1 to a byte at offset -2 relative to the frame pointer a5, then returns.
 - `pushes_frame_byte_and_calls`: Pushes the byte at offset -1 from the frame pointer a5 onto the stack and calls a fixed routine with it as the argument, then returns.
-- `pushes_frame_byte_and_calls_again`: Pushes the byte at offset -1 from the frame pointer a5 onto the stack and calls a fixed routine with it as the argument, then returns.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2829312 top-level bytes in 132 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 29 of 29 units identical (bytes and relocations), 16 raw-word lines |
-| Functions named and described | pass, 5959 of 5959 named (0 author symbols), 5959 of 5959 described (425 by rule, 2505 by the local model) |
+| Functions named and described | pass, 5961 of 5961 named (0 author symbols), 5961 of 5961 described (426 by rule, 2506 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 8073 of 8073 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 14346 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 122803 of 122803 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 122824 of 122824 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1600615 |
-| code | 478004 |
-| data | 357773 |
+| code | 478066 |
+| data | 357711 |
 | padding | 28888 |
 | unused | 364032 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | run | 2 | 759 | 12 |
 | stack | 2 | 154 | 2 |
-| assign | 2 | 435 | 7 |
+| assign | 2 | 456 | 9 |
 | endcli | 2 | 208 | 3 |
 | Champions of Krynn - Advanced Dungeons&Dragons (1990)(SSI)[cr Defjam - CCS](Disk 1 of 3).adf:hdinstall | 18 | 3525 | 300 |
 | disk-validator | 1 | 386 | 1 |
@@ -125,6 +125,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_indexed_table_entries`: Loops over a list of indexed entries, storing a value from a table into a per-entry slot and calling a helper routine through a register-held pointer for each step.
 - `walks_entry_list_updating_slots`: Copies a value from one array in a0 into another indexed by fields of the structure in a1, then repeatedly advances a list pointer through the structure, calling the indirect helper and the other called routines while checking several counters and flags.
 - `relinks_list_entry_and_calls_hooks`: Stores a value from one structure into a slot of an array in a0 indexed by a field of a1, sets a counter slot to 1, moves a field of a1 into the array, and clears that field.
+- `allocate_entry_with_fallback`: Calls routine 20 via function pointer in a5 with parameters from offsets 32, 4, and 20 of the structure in a1, using handler at offset 192 of a2, and stores the result at offset 8 of that structure.
+- `indirect_jump_stub_2`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
 
 ### endcli
 
@@ -1496,7 +1498,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_negative_two_at_offset_minus_two`: Stores the 16-bit value 65534 at offset -2 relative to a5, then returns.
 - `set_word_minus_one`: Stores the value 65535 as a 16-bit word in the global variable at offset -2 from a5, then returns.
 - `clear_word_global`: Clears the 16-bit global variable at offset -2 from a5 to zero, then returns.
-- `set_word_global_one`: Stores the value 1 as a 16-bit word in the global variable at offset -2 from a5, then returns.
-- `set_word_global_two`: Stores the value 2 as a 16-bit word in the global variable at offset -2 from a5, then returns.
 
 The function list continues in: g424-recovery-functions-2.md, g424-recovery-functions-3.md, g424-recovery-functions-4.md, g424-recovery-functions-5.md.

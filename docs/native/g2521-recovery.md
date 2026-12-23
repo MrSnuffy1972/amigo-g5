@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901248 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 63 raw-word lines |
-| Functions named and described | pass, 208 of 208 named (0 author symbols), 208 of 208 described (30 by rule, 170 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1490 of 1490 (100.00%) |
+| Functions named and described | pass, 210 of 210 named (0 author symbols), 210 of 210 described (34 by rule, 168 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1531 of 1531 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5397 of 6886 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5450 of 6939 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 33697 |
-| code | 25620 |
-| data | 818873 |
+| asset | 33457 |
+| code | 25792 |
+| data | 818941 |
 | padding | 18 |
 | unused | 23040 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Escape from Colditz.adf:bootblock | 1 | 165 | 6 |
 | logged disk load from Escape from Colditz.adf boot-block load | 1 | 155 | 2 |
-| logged disk load from Escape from Colditz.adf boot-block load | 1 | 6563 | 198 |
+| logged disk load from Escape from Colditz.adf boot-block load | 1 | 6616 | 200 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 
@@ -95,6 +95,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_loop_calls`: Executes a fixed number of function calls from a table, using a loop that decrements a counter until zero.
 - `frag_move_rts`: Short code fragment that copies the memory at a3 (advancing a3) to the memory at a0 (advancing a0), then copies the memory at a3 (advancing a3) to the memory at an offset from a0 (7 times in a row), then returns.
 - `frag_lsl_lea_bra`: Short code fragment that shifts d1 left by 3, then loads the address of an indexed entry from a5 into a3, then jumps to another point in the code.
+- `frag_move_andi_bsr_dbra_rts`: Short code fragment that copies the top of the stack to d1, then masks d1 with 15, then copies a location in the code to d1, then calls frag_lsl_lea_bra, then loops back while counting down d6, then returns.
+- `frag_move_tst_bne_subq_sub_movea_jsr_rt`: Short code fragment that copies a5 to d2, then tests the memory at a5 (advancing a5), then branches if the last result was not zero, then copies a5 to d3, then subtracts 1 from d3, then subtracts d2 from d3, then copies a location in the code to d1, then copies a location in the code to a6, then calls another routine, then returns.
+- `frag_moveq_move_andi_lsr_dbra_rts`: Short code fragment that loads 7 into d7, then copies d0 to d1, then masks d1 with 15, then copies a location in the code to the memory just below a0 (moving a0 down), then shifts d0 right by 4, then loops back while counting down d7, then returns.
 - `decode_compressed_byte_stream`: The routine processes a byte buffer, handling run-length encoding by copying bytes or repeating values based on negative byte indicators.
 - `search_for_value_in_table`: The routine receives a value and a pointer to a table of 16-bit entries.
 - `decode_bitstream_to_word_table`: The routine decodes a bitstream from a byte buffer into a table of 16-bit words.
@@ -183,15 +186,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `sort_index_array`: The routine initializes an array of shorts with sequential values.
 - `sort_index_array_2`: The routine initializes an array of shorts with sequential values.
 - `store_object_data`: Calculates an index, retrieves data from a structure, and stores multiple values including a word and a longword into a table entry.
+- `frag_lea_bset_addq_andi_rts`: Short code fragment that loads the address of a location in the code into a0, then sets bit 1 of the memory at an offset from a0, then adds 1 to the memory at an offset from a0, then masks the memory at an offset from a0 with 7, then returns.
 - `frag_addq_cmpi_bne_clr_rts`: Short code fragment that adds 4 to the memory at an offset from a0, then compares the memory at an offset from a0 with 30, then branches if the last result was not zero, then clears the memory at an offset from a0, then returns.
 - `toggle_bit_and_configure_blitter`: The routine checks flags in registers and a global table, toggles a bit in a byte at an offset, and configures blitter registers if a condition is met.
 - `decode_message_lengths_2`: The routine processes a block of four-byte entries using a bitmask in a register to decide which entries to handle.
 - `decode_message_lengths`: The routine processes a block of four-byte entries using a bitmask in a register to decide which entries to handle.
 - `configure_blitter_and_check_table`: The routine checks flags in a structure and a global variable.
-- `set_bit_and_configure_blitter`: The routine sets a specific bit in a byte pointed to by a pointer, stores values in global variables, and if a condition is met, configures blitter registers with specific values.
 - `configure_and_update_table`: Configures blitter settings and updates a table entry based on comparison results, then increments a global counter and copies data to another structure.
-- `update_object_fields`: Updates object data fields from a source structure and sets a specific bit in a global counter, then performs a loop to check and modify another global variable based on a condition.
-- `initialize_object_entry`: Initializes an object entry with specific values, then loops through a table to copy data from another structure to the initialized entry.
 - `search_table_and_configure_blitter`: The routine iterates through a table of pointers, checking if coordinates fall within a range, and configures blitter registers if a match is found or after the loop completes.
 - `loop_call_routine`: The routine calls another routine repeatedly in a loop, decrementing a counter until it reaches zero.
 - `decrement_loop_counter`: Reads a global word variable and repeatedly calls another routine while decrementing the value until it reaches -1.
@@ -216,8 +217,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_tables_and_recurse`: The routine clears a table of words, adds constants to a series of integers, and updates global variables.
 - `frag_move_addq_dbra_rts`: Short code fragment that copies the memory at a0 (advancing a0) to the memory at a1, then adds 4 to a1, then loops back while counting down d7, then returns.
 - `frag_moveq_bra`: Short code fragment that loads 255 into d3, then jumps to another point in the code.
-- `process_animation_frame`: Checks if animation data is empty, calculates an index into that data, and updates global variables with animation parameters when data exists.
-- `frag_clr_bra`: Short code fragment that clears an indexed entry from a1, then jumps to another point in the code.
+- `advance_animation_frame_and_configure`: Checks bit 6 of a status byte at a5; if clear, reads a 16-bit index from offset 98 of the structure in a1 and computes a pointer to a 16-byte animation frame table entry at offset 124.
 - `reset_global_and_call`: The routine clears a global variable to zero, calls another routine, and returns a 32-bit value from register D0.
 - `configure_blitter_for_bit`: The routine compares an input byte with a value in a global array.
 - `configure_blitter_for_byte`: The routine compares an input byte with a global variable.
@@ -273,6 +273,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `combine_masked_longword_pair`: Returns a value built from the two longwords addressed by the pointer, each masked by a register value, with the first shifted left by one bit.
 - `xor_sum_table`: Iterates through a table of longwords, performing a bitwise XOR on all values, and returns the result masked by a register.
 - `update_hardware_registers`: Calculates values based on registers and a table to update several memory locations, including hardware-related offsets and a bitmask for a port.
+- `frag_move_andi_add_movea_lsl_adda_movem`: Short code fragment that copies a fixed memory address to d1, then masks d1 with 7, then adds d1 to d0, then copies an address to a3, then shifts d2 left by 4, then adds d2 to a3, then copies d0 to the memory at an offset from a3, then restores saved registers from the stack (2 times in a row), then returns.
+- `disable_flagged_audio_channel`: Selects metadata using d4, and when its high flag is set, clears that flag and writes the channel bit mask through a6 before returning.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

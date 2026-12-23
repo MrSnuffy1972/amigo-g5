@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1802240 top-level bytes in 15 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 119 of 119 named (0 author symbols), 119 of 119 described (57 by rule, 1 by the local model) |
+| Functions named and described | pass, 134 of 134 named (0 author symbols), 134 of 134 described (65 by rule, 8 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 27 of 27 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 2221 of 2221 instructions identical in start and length, 0 mismatches |
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| run | 2 | 759 | 12 |
+| run | 2 | 759 | 27 |
 | db | 2 | 210 | 12 |
 | joy_acc-handler | 3 | 276 | 23 |
 | 9 | 1 | 2 | 1 |
@@ -70,6 +70,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_and_initialize`: Copies a value from one location in a data structure to another, then initializes multiple fields in the same structure based on values from other structures, including setting a counter to zero and copying specific fields.
 - `initialize_structure_2`: Initializes multiple fields in a data structure pointed to by a1, including setting a counter to zero and copying values from the structure.
 - `initialize_structure`: Initializes multiple fields in a data structure pointed to by a1, including setting a counter to zero and copying values from the structure to memory locations.
+- `update_entity_state`: Loads entity data from memory tables, performs bit operations on flags, and updates multiple structure fields based on entity state changes.
+- `update_entity_data_3`: Processes entity state changes by loading data from memory tables, performing bit operations on flags, and updating multiple structure fields based on conditional logic and memory lookups.
+- `frag_move_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then jumps to the address in a6.
+- `frag_tst_bne_lea_move_lsr_bra`: Short code fragment that tests d3, then branches if the last result was not zero, then loads the address of the memory at an offset from a4 into a3, then copies a3 to d1, then shifts d1 right by 2, then jumps to another point in the code.
+- `load_and_check_value`: Loads a 32-bit value from a memory location, shifts it left by two bits, uses it as an index to read another value from memory, stores that value, and then checks if the loaded value is non-zero.
+- `frag_move_lsl_tst_bne_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then copies 1000 to d1, then jumps to another point in the code.
+- `frag_move_lsl_tst_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `update_entity_data_4`: Updates entity data fields including position, index, and status values based on array indexing and conditional operations, then performs a jump through an indirect table.
+- `copy_and_update_array_elements`: Copies byte values from one memory location to another using array indexing, updates loop counters, and performs conditional operations based on comparison results between memory values.
+- `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
+- `frag_clr_moveq_add_lsr_move_bra`: Short code fragment that clears the memory at an offset from a1, then loads 4 into d2, then adds a1 to d2, then shifts d2 right by 2, then copies d2 to the memory at an offset from a1, then jumps to another point in the code.
+- `clear_and_link_memory_blocks`: Clears memory locations, performs bit shifting operations, updates linked list pointers in a structure, and loops back to process the next element until a null value is encountered.
+- `frag_moveq_movea_jsr_lsl_move_bra`: Short code fragment that loads 16 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then shifts d1 left by 2, then copies an indexed entry from a0 to d2, then shifts d2 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then jumps to another point in the code.
+- `validate_and_jump`: Adds a constant to a memory value, stores the result temporarily, loads another value from memory, performs a comparison operation, and jumps to a different routine based on the comparison result.
+- `frag_move_lsl_tst_bne_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
 
 ### db
 

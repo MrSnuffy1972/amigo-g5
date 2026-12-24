@@ -8,9 +8,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (903728 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 228 of 228 named (0 author symbols), 228 of 228 described (120 by rule, 106 by the local model) |
+| Functions named and described | pass, 226 of 226 named (0 author symbols), 226 of 226 described (118 by rule, 106 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 241 of 241 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 22528 bytes, 191 functions |
+| Recovered without load address (counted in proof 1, flagged) | 22528 bytes, 189 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 3347 of 3347 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Leonardo (1989)(Starbyte).adf:bootblock | 1 | 129 | 14 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 438 | 23 |
-| Leonardo (1989)(Starbyte).adf bytes 382976-405504 (code never loaded by a reference run) | 1 | 2780 | 191 |
+| Leonardo (1989)(Starbyte).adf bytes 382976-405504 (code never loaded by a reference run) | 1 | 2780 | 189 |
 
 ## Cases handled
 
@@ -305,5 +305,3 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `insert_entry_into_sorted_table`: Takes an index from d0 and computes a position within a table at a fixed address, with each entry being 12 bytes.
 - `frag_movem_lea_moveq_btst_beq_move_dbra`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then loads 3 into d2, then tests bit d2 of d0, then branches if the last result was zero, then copies d1 to the memory at an offset from a0, then loads the address of the memory at an offset from a0 into a0, then loops back while counting down d2, then restores saved registers from the stack, then returns.
 - `frag_lea_moveq_movea_clr_dbra_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads 14 into d0, then copies the memory at a0 (advancing a0) to a1, then clears the memory at a1, then loops back while counting down d0, then returns.
-- `frag_lea_st_clr_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then sets a fixed memory address to all ones, then clears the memory at an offset from a0 (4 times in a row), then clears a fixed memory address (3 times in a row), then returns.
-- `frag_lea_sf_clr_move_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then clears a fixed memory address, then clears the memory at an offset from a0 (4 times in a row), then copies 15 to the memory at an offset from a0, then returns.

@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (922096 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 28 raw-word lines |
-| Functions named and described | pass, 177 of 177 named (0 author symbols), 177 of 177 described (79 by rule, 95 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 465 of 465 (100.00%) |
+| Functions named and described | pass, 176 of 176 named (0 author symbols), 176 of 176 described (79 by rule, 94 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1120 of 1120 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 45568 bytes, 40 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 3446 of 3472 instructions identical in start and length, 0 mismatches |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Nevermind (1989)(Psyclapse)[cr VSN].adf:bootblock | 1 | 6 | 1 |
 | logged disk load from Nevermind (1989)(Psyclapse)[cr VSN].adf boot-block load | 1 | 167 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2416 | 134 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2416 | 133 |
 | Nevermind (1989)(Psyclapse)[cr VSN].adf bytes 1024-1536 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Nevermind (1989)(Psyclapse)[cr VSN].adf bytes 2560-3584 (code never loaded by a reference run) | 1 | 84 | 11 |
 | Nevermind (1989)(Psyclapse)[cr VSN].adf bytes 6656-7168 (code never loaded by a reference run) | 1 | 88 | 2 |
@@ -43,7 +43,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - nevermind (1989)(psyclapse)[cr vsn]/Nevermind (1989)(Psyclapse)[cr VSN].adf: custom-format (non-DOS) disk, 1716 non-empty blocks: matched against track-loaded segments
 - nevermind (1989)(psyclapse)[cr vsn]/Nevermind (1989)(Psyclapse)[cr VSN].adf: the boot block reads 5632 bytes from disk offset 895488 to an address (found statically); recovered as a unit
-- runtime segment an address (play-lgpwide): 465 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpwide): 1120 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - nevermind (1989)(psyclapse)[cr vsn]/Nevermind (1989)(Psyclapse)[cr VSN].adf: bytes 1024-1536 look like code no run loaded: recovered position-independently (load address unknown)
 - nevermind (1989)(psyclapse)[cr vsn]/Nevermind (1989)(Psyclapse)[cr VSN].adf: bytes 2560-3584 look like code no run loaded: recovered position-independently (load address unknown)
 - nevermind (1989)(psyclapse)[cr vsn]/Nevermind (1989)(Psyclapse)[cr VSN].adf: bytes 6656-7168 look like code no run loaded: recovered position-independently (load address unknown)
@@ -126,7 +126,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `increment_sprite_frame_counter`: Increments a global word counter; if it exceeds 63 it sets a separate global word to four, clamps the counter to 63, and clears another global word.
 - `frag_move_addq_cmp_blt_bsr_rts`: Short code fragment that copies a location in the code to d0, then adds 1 to d0, then compares d0 with 240, then branches if the comparison was less, then copies 8 to a fixed memory address, then copies d0 to a fixed memory address, then calls another routine, then returns.
 - `frag_move_subq_bpl_clr_addi_bra`: Short code fragment that copies a location in the code to d2, then subtracts 1 from d2, then branches if the last result was not negative, then copies 12 to a fixed memory address, then clears a fixed memory address, then adds 40 to a fixed memory address, then jumps to another point in the code.
-- `clear_sprite_block_rows`: Adds 40 to a global pointer, stores the value of d2 into another global word, calls another routine, then reloads and rewinds the global pointer by 40.
 - `copy_sprite_data_blocks_2`: Increments a global byte counter masked to four bits, uses it as an index into a pointer table to select a source address, then copies six-byte records from that source into a destination buffer.
 - `initialize_display_structure_fields`: Calls another routine, then writes values into offsets of the structure in a6: stores 32 at offset 102, zero at offset 66, and 2544 at offset 64.
 - `combine_bitplane_data_words`: Copies 1097 longwords from a source area at an absolute address to a destination area at another absolute address, ORing together four words spaced 4330 bytes apart (offsets 0, 2196, 4392, and 6588) from the source for each output word.

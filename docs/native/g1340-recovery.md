@@ -41,11 +41,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
+- 2 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpwide): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-b3gdf1): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - total eclipse (1989)(incentive software)[b]/Total Eclipse (1989)(Incentive Software)[b].adf:c/SetMap: TNM Cruncher 1.1 (xfd) stream found by ancient scan (3488 -> 4500 bytes) but only 0 of 3 sampled windows are in reference RAM: not used
-- self-modifying code at an address (16 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-b3gdf1) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 3 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 jump target, 1 displacement
 
 ## Cracktros (kept, not protection)

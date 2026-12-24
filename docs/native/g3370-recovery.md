@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (985600 top-level bytes in 279 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 20 of 20 units identical (bytes and relocations), 152 raw-word lines |
-| Functions named and described | pass, 532 of 532 named (0 author symbols), 532 of 532 described (112 by rule, 289 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1642 of 1642 (100.00%) |
+| Bytes classified (994496 top-level bytes in 329 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 70 of 70 units identical (bytes and relocations), 251 raw-word lines |
+| Functions named and described | pass, 606 of 606 named (0 author symbols), 606 of 606 described (134 by rule, 315 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2763 of 2763 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 65992 bytes, 37 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 18141 of 18141 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 19501 of 19501 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 27556 |
-| code | 34676 |
-| data | 864129 |
-| padding | 37223 |
+| asset | 28128 |
+| code | 38220 |
+| data | 868907 |
+| padding | 37225 |
 | unused | 22016 |
 
 ## Code units
@@ -32,12 +32,62 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:CMX-DIAB3 | 2 | 267 | 8 |
 | CMX-DIAB3+ | 2 | 267 | 8 |
 | Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 559 | 11 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 564 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 57 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 169 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 29 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1785 | 59 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1143 | 34 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 29 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 94 | 8 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 125 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1426 | 51 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 42 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 65 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 29 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 192 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 493 | 11 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 30 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 116 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 25 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 518 | 19 |
 | Di#unpacked | 2 | 5544 | 169 |
 | Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:CMX-DIAB3#unpacked | 1 | 617 | 15 |
 | Di#unpacked | 2 | 5544 | 169 |
@@ -177,24 +227,204 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - diabolik 03 - la fuga (1993)(simulmondo)(it)[cr comax][t +1 comax]/Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:STA/3: PowerPacker Data (xfd)-packed, unpacked with ancient (16392 -> 32032 bytes)
 - diabolik 03 - la fuga (1993)(simulmondo)(it)[cr comax][t +1 comax]/Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:STA/4: PowerPacker Data (xfd)-packed, unpacked with ancient (12552 -> 32032 bytes)
 - diabolik 03 - la fuga (1993)(simulmondo)(it)[cr comax][t +1 comax]/Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:STA/5: PowerPacker Data (xfd)-packed, unpacked with ancient (17108 -> 32032 bytes)
-- runtime segment an address: 343 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 382 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500-unpk01): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 53 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 137 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500): 29 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 432 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 276 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 29 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 39 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 91 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 264 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 38 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 51 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 168 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 245 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 13 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 92 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 15 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-k2-rs-m1500): 276 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - diabolik 03 - la fuga (1993)(simulmondo)(it)[cr comax][t +1 comax]/Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:COD/Di: crunched executable decrunched by XFDMaster (PowerPacker 4.0 (xfd), 20360 -> 51084 bytes), 12 of 14 windows confirmed in reference RAM: recovered as a hunk executable
 - diabolik 03 - la fuga (1993)(simulmondo)(it)[cr comax][t +1 comax]/Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:CMX-DIAB3: crunched executable decrunched by XFDMaster (PowerPacker 4.0 (xfd), 24268 -> 74564 bytes), 14 of 15 windows confirmed in reference RAM: recovered as a hunk executable
-- diabolik 03 - la fuga (1993)(simulmondo)(it)[cr comax][t +1 comax]/Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:s/CMX-DIAB3+: PowerPacker 4.0 (xfd) stream found by ancient scan (3040 -> 15988 bytes) but only 0 of 2 sampled windows are in reference RAM: not used
+- diabolik 03 - la fuga (1993)(simulmondo)(it)[cr comax][t +1 comax]/Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:s/CMX-DIAB3+: PowerPacker 4.0 (xfd) stream found by ancient scan (3040 -> 15988 bytes) but only 1 of 2 sampled windows are in reference RAM: not used
 - COD/Di: code lead from fmtread (51084 bytes, hunk exe), 12 of 14 windows confirmed in reference RAM at an address: recovered
-- s/CMX-DIAB3+: code lead from fmtread (15988 bytes, hunk exe), 0 of 2 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
+- s/CMX-DIAB3+: code lead from fmtread (15988 bytes, hunk exe), 1 of 2 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
 - diabolik 03 - la fuga (1993)(simulmondo)(it)[cr comax][t +1 comax]/Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:COD/PL#unpacked: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - diabolik 03 - la fuga (1993)(simulmondo)(it)[cr comax][t +1 comax]/Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:COD/SC#unpacked: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - diabolik 03 - la fuga (1993)(simulmondo)(it)[cr comax][t +1 comax]/Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:PLA/ANB#unpacked: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - diabolik 03 - la fuga (1993)(simulmondo)(it)[cr comax][t +1 comax]/Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:PLA/intro#unpacked: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - diabolik 03 - la fuga (1993)(simulmondo)(it)[cr comax][t +1 comax]/Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:PLA/AN5#unpacked: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- self-modifying code at an address (56 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (56 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (53 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (44 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (61 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (45 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (59 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (31 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (16 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (64 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (48 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (32 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (47 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-k2-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
+- self-modifying code at an address (63 bytes change between runtime segment an address (play-k2-rs-m1500) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 call target
 - diabolik 03 - la fuga (1993)(simulmondo)(it)[cr comax][t +1 comax]/Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:INS/15: raw file found loaded verbatim in runtime segment an address at an address; classified through the recovered segment
+- diabolik 03 - la fuga (1993)(simulmondo)(it)[cr comax][t +1 comax]/Diabolik 03 - La Fuga (1993)(Simulmondo)(It)[cr Comax][t +1 Comax].adf:PLA/logo#unpacked: raw file found loaded verbatim in runtime segment an address at an address; classified through the recovered segment
 - 4 never-loaded region(s), 47812 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -251,16 +481,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `return_constant_4`: Returns the constant -1 in d0 to the caller without any other effect.
 - `frag_jmp`: Short code fragment that jumps to another point in the code.
-- `init_music_sample_table_2`: Searches a byte table starting at offset 952 of a structure for the smallest value by scanning up to 127 entries.
+- `initialize_audio_sample_table`: Searches a byte table for the smallest value among up to 127 entries, then builds a pointer table of 30 zeroed longword entries linked to sample start addresses indexed from a second table.
 - `frag_clr_move_rts`: Short code fragment that clears a fixed memory address (4 times in a row), then copies 15 to a fixed memory address, then returns.
-- `update_sprite_frame_and_audio`: Increments a global frame counter, resets it when it reaches a limit, then selects sprite data for four entities by dividing the counter by three and searching a 36-entry table.
-- `process_entity_command_entry`: Reads an entity descriptor, extracts a command type from its high nibbles, looks up a data table to resolve sprite pointer and dimensions, then branches on the low-nibble command type: for type 3 it calls another routine, otherwise it stores the sprite pointer into the DMA-controlled display list area and accumulates DMACON bits.
+- `update_audio_channel_positions`: Increments a global frame counter, wraps it against a limit, then selects one of four audio channels by dividing the counter by three and extracts a nibble from a command structure to look up a position value in a 37-entry threshold table.
+- `process_entity_command_dispatch_2`: Reads a command type nibble from offset 2 of the structure in a6 and dispatches through five modes: mode 0 looks up a position value by scanning a table, mode 3 calls a sub-routine, and other modes set DMA control or copy entity data into hardware registers.
 - `frag_move_andi_clr_cmp_beq_bge_rts`: Short code fragment that copies the memory at a6 to d2, then masks d2 with 4095, then copies d2 to the memory at an offset from a6, then copies the memory at an offset from a6 to d0, then clears the memory at an offset from a6, then compares d2 with d0, then branches if the last result was zero, then branches if the comparison was greater or equal, then copies 1 to the memory at an offset from a6, then returns.
-- `dispatch_entity_command_byte`: Reads a command type from the low nibble of a byte at offset 2 in the structure pointed to by a6 and dispatches on it: type 0 looks up a value in a table, type 1 adjusts a coordinate at offset 16 with clamping, type 3 moves a position toward a target stored at offsets 24 and 27, and type 4 indexes into a global table using a byte at offset 27.
+- `process_entity_command_dispatch`: Reads a command type nibble from offset 2 of the structure in a6 and dispatches through five modes: mode 0 looks up a position value by scanning a global table, mode 1 decrements the word at offset 16 with a lower-bound clamp to 113, mode 3 applies a signed velocity delta from offsets 23 and 24 to the position at offset 16, and mode 4 indexes into a global lookup table using a value from offset 27.
 - `frag_bra`: Short code fragment that jumps to another point in the code.
-- `initialize_graphics_and_wait_vpos`: Opens two libraries via the system base in a6, loads resource data into memory using offsets 266 and 148 of a global structure, then enters a loop that waits for the vertical position register to reach line 29 (or 254 on the alternate path) before calling another routine.
-- `initialize_graphics_resources`: Opens two libraries via the system base, loads two resource files into memory and stores their pointers in globals, then opens a graphics library and allocates bitmap structures storing their addresses at offsets 44 and 50 within those structures.
+- `initialize_display_with_vsync_wait`: Opens libraries via function pointers from a6, sets up display parameters including dimensions of 320 by 276 and color depth, then loops waiting for the vertical retrace bit in the VHPOSR hardware register at address a fixed address to reach a specific value before calling subroutines.
+- `open_libraries_init_graphics`: Opens several system libraries via Forbid, Permit and CloseLibrary, then opens two files by name from string tables.
 - `frag_cmpi_bne_bsr_btst_beq_dbra_rts`: Short code fragment that compares a fixed memory address with 255, then branches if the last result was not zero, then calls another routine, then tests bit 6 of a fixed memory address, then branches if the last result was zero, then loops back while counting down d7, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
@@ -275,108 +506,331 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `store_handler_address_and_configure`: Saves all data and address registers onto the supervisor stack, loads the absolute address a fixed address into a0 and then into d0, stores the low word of d0 at absolute address a fixed address and the high word at a fixed address.
+- `patch_trap_handlers_and_configure_display`: Writes short jump or return stubs into two code buffers at absolute addresses depending on flag bits in a global byte.
+- `copy_font_glyphs_to_buffer_2`: Reads two character codes from the string in a0, subtracts 32 from each to index into a font table at address an address, and copies 7 bytes per glyph into the destination buffer in a1 with a stride of 40 bytes between rows, advancing the destination pointer by one byte after each glyph.
+- `initialize_custom_registers_and_clear`: Calls a system routine to forbid tasks, reads DMACONR into a global variable ORed with 8100, then writes 16383 followed by 48064 to DMACON. It calls a text-rendering subroutine, sets the coprocessor jump address to a code buffer and zeroes COPJMP1, then loops 7 times clearing pairs of longwords starting at offset 324 of the custom register block to zero out sprite data.
+- `render_text_string_to_screen`: Loads a text string from a local table and renders it by iterating 39 characters per line across 23 lines, reading each character code from the string, subtracting 32 to index into a font glyph table at address an address, and copying 7 bytes per glyph row into the screen buffer starting at address an address with a stride of 40 bytes between rows and an additional offset of 280 bytes between lines.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `execute_function_pointer`: Saves registers to the stack, loads a pointer from offset 288 of the structure in a4, adjusts it back by 64 bytes, then calls a function pointer stored at offset 260 of that structure.
 - `process_dynamic_dispatch`: Reads a word value from a table using an index from a buffer, calculates an address offset, and executes a function pointer through a jump table before returning.
 - `return_constant`: Returns the constant an address in d0 to the caller without any other effect.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `open_libraries_install_interrupts`: Opens two libraries (referencing dos.library and graphics.library), storing their base pointers into global variables, and returns early if either fails.
-- `clear_audio_state_and_wait`: Loads a global address into a4, clears two words at offsets 348 and 350 of that structure, writes 160 to the DMA control register, then loops 32 times clearing words starting at offset 384 of the structure in a6; afterwards it sets the DMA control register to 34688 and branches into another routine.
+- `execute_function_pointer_2`: Saves registers, loads a pointer from offset 288 of the structure in a4, adjusts it back by 64 bytes, calls a function pointer at offset 260, advances the pointer by one, then calls a second function pointer at offset 264 before branching to a local subroutine and restoring registers.
+- `dispatch_via_jump_table`: Reads a word index from the buffer pointed to by offset 288 of the structure in a4, doubles it twice for a longword table entry, and computes a function address from a local jump table.
+- `return_constant_3`: Returns the constant an address in d0 to the caller without any other effect.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `initialize_and_install_interrupts`: Runs a nested delay loop, then opens the dos.library and graphics.library via exec.OpenLibrary, closing the first if the second fails.
+- `initialize_struct_and_clear_block`: Loads an address into a4, clears the word at offset 15c and sets the word at offset 15e to 1.
 - `frag_lea_move_ori_rts`: Short code fragment that loads the address of a fixed memory address into a6, then copies a fixed memory address to a fixed memory address, then copies the memory at an offset from a6 to d0, then merges 32768 into d0, then copies d0 to a fixed memory address, then does the same 3 steps again, then returns.
 - `frag_move_rte`: Short code fragment that copies d0 to d2, then copies 7 to the memory at an offset from a6, then returns from the exception.
 - `frag_move_rte_2`: Short code fragment that copies 1920 to the memory at an offset from a6, then returns from the exception.
 - `frag_move_rte_3`: Short code fragment that copies 6144 to the memory at an offset from a6, then returns from the exception.
 - `frag_move_rte_4`: Short code fragment that copies 8192 to the memory at an offset from a6, then returns from the exception.
 - `read_joystick_and_configure_timer`: Saves all registers, reads the CIAA serial data register, inverts and rotates it right by 1, then stores the result at offset 106 of the structure in a1.
-- `decrement_timers_and_update_counters`: Increments a frame counter at offset 158, decrements multiple timer fields if nonzero, resets a cyclic counter at offset 118 to 8 and advances a masked frame index when it reaches zero, then loops through eight byte timers at offset 108.
-- `allocate_all_game_buffers`: Allocates ten memory blocks via exec.AllocMem: two large blocks of an address and 70000 bytes with chip memory, two blocks of 40000 bytes with chip memory, four blocks of 32100 bytes with fast memory, one block of 3200 bytes with chip memory, one block of 3268 bytes with chip memory, and one block of 27500 bytes with chip memory.
-- `clear_and_fill_struct`: Clears a 16-element array of longwords at offset 208 of the structure in a6, then fills a 200-element array of longwords at offsets 132 and 128 of the same structure with a fixed address values.
-- `clear_and_copy_level_data_2`: Clears two 34-byte arrays at global addresses by writing zero bytes in a loop, then reads a word from offset 160 of the structure in a4, multiplies it by 56 to index into a source table, and copies 27 bytes from that source into each of the two cleared arrays.
-- `initialize_entity_from_global_table`: Reads a longword from offset 12 of a global table at a fixed address and stores it into offsets 0, 20, and 24 of the structure in a4, then sets numerous byte and word fields with constants (8, 10, 12, 200, 65535, 15, 1) across the structure.
-- `copy_word_arrays`: Copies 16 words from one memory location to another, then copies another 16 words from a second source location to the same destination array.
-- `reset_sprite_state_and_call_handler`: Clears fields at offsets 221 and 196 of the structure in a4, zeroes 32 words at a fixed global address, calls several subroutines, copies sprite data from the structure into a global buffer, then invokes a handler via a pointer at offset 120.
-- `format_character_digit`: Formats a digit from a source value into ASCII character representation with special handling for values exceeding a threshold, then writes the result to a memory location.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_move_rts_3`: Short code fragment that copies 21356 to the memory at a0 (advancing a0), then copies an address to the memory at a0 (advancing a0), then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_andi_movem_moveq_rts`: Short code fragment that masks the memory at an offset from a0 with 191, then restores saved registers from the stack, then loads 0 into d0, then returns.
+- `decrement_timers_and_update_counters`: Increments a word counter at offset 158 of the structure in a1, decrements several byte timers if nonzero, resets a cyclic counter at offset 118 to 8 and advances a masked frame index when it reaches zero, then loops through eight byte timers starting at offset 108 decrementing each.
+- `allocate_game_memory_buffers`: Allocates multiple chip memory blocks of varying sizes (an address, 70000, 40000, 32160 bytes) and fast memory blocks (32160 bytes each for four buffers, plus smaller blocks of 3200, 3300, and 27500 bytes), storing the resulting pointers into global variables and a structure at offset a fixed address.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `disable_dma_and_set_bitplane`: Calls exec.Forbid, then disables DMA by writing zero to the DMACON register at custom offset 150.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `allocate_memory_buffers_sequentially`: Calls exec.AllocMem five times in sequence, allocating blocks of sizes 32160, 3200, 3268, and 27500 bytes with various memory type flags.
+- `free_all_allocated_memory_blocks`: Checks eleven global pointer variables and, for each non-null one, frees the corresponding chip or fast memory block via exec.FreeMem with sizes ranging from 3200 to an address bytes, adjusting some pointers by subtracting a small header offset before freeing, then zeroes each pointer after freeing.
+- `clear_and_fill_pointer_arrays`: Clears sixteen longwords at offset 320 of the structure in a6 by writing zeros, then loads two pointers from offsets 132 and 128 of the structure in a4 and fills 200 entries through each pointer with the value -1.
+- `clear_arrays_copy_table_entries`: Clears two 34-byte global arrays by writing zero bytes in a loop, then reads a word at offset 160 of the structure in a4 and multiplies it by 56 to index into a source table.
+- `initialize_structure_fields_from_table_2`: Reads a longword from offset 12 of a global table and stores it at offsets 0, 20, and 24 of the structure in a4.
+- `copy_word_arrays`: Copies 16 words from one memory location to another, then copies another 16 words from a second source location to the same destination array.
+- `reset_scene_and_sync_state`: Clears sprite word entries at a global table, copies scene parameters from the structure into a global state block, calls a routine via a function pointer at offset 20756 of a loaded module, then reads back updated fields including position and direction.
+- `format_character_digit`: Formats a digit from a source value into ASCII character representation with special handling for values exceeding a threshold, then writes the result to a memory location.
+- `empty_stub_9`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_move_lea_clr_bsr_adda_rts`: Short code fragment that copies 38746 to d0, then loads the address of a fixed memory address into a0, then clears d1, then calls another routine, then adds d1 to a0, then loads the address of a fixed memory address into a1, then calls another routine, then returns.
-- `frag_move_lea_clr_bsr_rts`: Short code fragment that copies 46778 to d0, then loads the address of a fixed memory address into a0, then clears d1, then calls another routine, then returns.
-- `frag_move_lea_clr_bsr_rts_2`: Short code fragment that copies 46778 to d0, then loads the address of a fixed memory address into a0, then clears d1, then calls another routine, then returns.
-- `frag_move_lea_clr_bsr_rts_3`: Short code fragment that copies 46762 to d0, then loads the address of a location in the code into a0, then clears d1, then calls another routine, then returns.
-- `frag_move_lea_clr_bsr_rts_4`: Short code fragment that copies 46762 to d0, then loads the address of a location in the code into a0, then clears d1, then calls another routine, then returns.
-- `frag_move_lea_clr_bsr_rts_5`: Short code fragment that copies 46762 to d0, then loads the address of a location in the code into a0, then clears d1, then calls another routine, then returns.
+- `frag_move_lea_clr_bsr_rts`: Short code fragment that copies 41410 to d0, then loads the address of a fixed memory address into a0, then clears d1, then calls another routine, then returns.
+- `frag_move_lea_clr_bsr_rts_2`: Short code fragment that copies 41410 to d0, then loads the address of a fixed memory address into a0, then clears d1, then calls another routine, then returns.
+- `frag_move_lea_clr_bsr_rts_3`: Short code fragment that copies an address to d0, then loads the address of a location in the code into a0, then clears d1, then calls another routine, then returns.
+- `frag_move_lea_clr_bsr_rts_4`: Short code fragment that copies an address to d0, then loads the address of a location in the code into a0, then clears d1, then calls another routine, then returns.
+- `frag_move_lea_clr_bsr_rts_5`: Short code fragment that copies an address to d0, then loads the address of a location in the code into a0, then clears d1, then calls another routine, then returns.
 - `frag_move_lea_clr_bsr_rts_7`: Short code fragment that copies an address to d0, then loads the address of a location in the code into a0, then clears d1, then calls another routine, then returns.
-- `decode_bitstream_data`: Loads a pointer from a global location, checks if it is not zero, and if so calls another routine to process bitstream data with specific parameters.
-- `frag_move_movea_lea_clr_bsr_adda_rts`: Short code fragment that copies 38774 to d0, then copies a location in the code to a0, then loads the address of the memory at an offset from a0 into a0, then clears d1, then calls another routine, then adds d1 to a0, then copies a location in the code to a1, then calls another routine, then returns.
-- `validate_sprite_coordinate_data`: Checks two sets of coordinate fields against boundary conditions including negative values, zero flags, and range limits between 384 and 65471.
+- `copy_data_to_linked_node`: Loads a pointer from a global variable and exits if it is null.
+- `frag_move_movea_lea_clr_bsr_adda_rts`: Short code fragment that copies 41308 to d0, then copies a location in the code to a0, then loads the address of the memory at an offset from a0 into a0, then clears d1, then calls another routine, then adds d1 to a0, then copies a location in the code to a1, then calls another routine, then returns.
+- `validate_two_sprite_coordinate_slots`: Validates two sprite coordinate slots by checking each slot's byte at offset 24 against boundary conditions (negative global, zero flag at offset 14, range limits between 384 and 65471).
 - `load_pointer_with_offset`: Checks if a pointer field at offset 16 of the structure in a5 is zero, and if so, loads it with an offset read from a global table at either offset 24 or offset 84 depending on whether a byte at offset 14 is zero, adds the global base address to form an absolute pointer, then clears the byte field at offset 8.
-- `load_pointer_with_offset_second_table`: Checks if a pointer field at offset 16 of the structure in a5 is zero, and if so, loads it with an offset read from a second global table at either offset 24 or offset 88 depending on whether a byte at offset 14 is zero, adds that table's base address to form an absolute pointer, then clears the byte field at offset 8.
+- `init_pointer_from_second_table_2`: Checks if the pointer field at offset 16 of the structure in a5 is zero, and if so selects an offset from either byte 24 or byte 88 of a global table depending on whether the byte at offset 14 of the structure is zero.
 - `convert_coordinate_to_ascii`: Converts coordinate values into ASCII characters by applying bit shifts, adding constants, and handling overflow conditions for both high and low nibbles.
-- `update_frame_pointer_and_process`: Adds 64 to a global value and stores the result into a pointer field at offset 102 of the structure in a4, then calls another routine with a hardcoded address and that updated pointer to process bitstream data.
+- `copy_data_to_structure_field_node`: Reads a pointer from a global variable, adds 64 to it, and stores the result at offset 102 of the structure in a4.
 - `compare_and_update_character`: Compares source values with current character data, updates the character when differences are detected, and performs bitstream decoding operations for multiple data sets.
-- `clear_bit_and_fill_table`: Clears bit (d7 & 7) of a byte pointed to by a1, adjusts the stack pointer by -1, then sets bit (d4 & 7) of the next byte.
+- `initialize_display_hardware_registers`: Clears bit 0 of a byte at a computed offset from a1 using a mask derived from d4, decrements a word two bytes before a stack pointer in a6 by one (effectively subtracting 1), sets a corresponding bit in the next byte using a mask from d7, then calls another routine.
 - `frag_tst_bne_cmpi_eori_bsr_move_subq_rt`: Short code fragment that tests the memory at an offset from a4, then branches if the last result was not zero, then compares the memory at an offset from a4 with 64, then branches if the last result was not zero, then exclusive-ors 1 into the memory at an offset from a4, then calls another routine, then copies 2 to the memory at an offset from a4, then subtracts 1 from the memory at an offset from a4, then returns.
-- `initialize_sprite_state`: Clears 347 bytes at offset 0 of the structure in a4, copies 65 bytes from a global table to offset 36, sets multiple function pointers and data table references at offsets 124 through 292, then calls a subroutine repeatedly while storing return addresses on the stack.
-- `initialize_game_data`: Initializes game data structures by calling several routines to set up animation frames, audio volumes, and other game parameters.
+- `initialize_scene_state_and_tables`: Clears 347 bytes at the structure in a4, copies 65 bytes from a ROM table to offset 36, populates function pointer and data pointers at offsets 120-292, then calls several subroutines through a dispatch mechanism while writing sentinel values into a buffer before a4.
+- `initialize_game_data_fields`: Calls several subroutines with constants set in word fields at offsets 350 and 186 of the structure in a4, then clears multiple longword and word fields at offsets 202, 198, 206, 166, and 168.
 - `frag_moveq_move_ext_add_lea_rts`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a4 to d0, then sign-extends d0, then adds d0 to d0, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to the memory at an offset from a4, then loads the address of a fixed memory address into a0, then copies an indexed entry from a0 to the memory at an offset from a4, then returns.
 - `process_pixel_data`: Loops over 16-bit pixel values reading from a source array and writing to a destination array, extracting three nibbles from each word, summing them and dividing by 3 to compute an average, then applying different bit-shift and mask operations based on a mode value in d7 before storing the combined result.
-- `check_table_and_update_display_state`: If a flag at offset 184 of the structure in a4 is nonzero, resets fields at offsets 140 and 142 and clears a 400-byte table starting at a fixed address.
+- `initialize_display_and_process_entries`: If the word at offset 184 of the structure in a4 is nonzero, sets offset 140 to 65534, calls another routine, and clears a 400-byte table starting at a fixed address; then scans an entry table for a match with the word at offset 160, clamps a value to 63, computes a tile layout parameter stored at offset 218, selects a data block via a lookup table, sets offsets 140 and 142, and calls another routine.
 - `frag_btst_andi_subi_addi`: Short code fragment that tests bit d0 of d1, then masks d2 with 3, then subtracts 5 from d4, then adds 7 to d6.
-- `decrement_counter_and_refresh_display`: If a countdown byte at offset 194 of the structure in a4 is nonzero, decrements it, saves display fields from offsets 140 and 142, sets them to temporary values, then loops dividing a value at offset 166 by 10 and calling another routine once per digit, before restoring the saved display fields.
-- `decrement_counter_and_compute_display`: If a countdown byte at offset 193 of the structure in a4 is nonzero, decrements it, saves display fields from offsets 140 and 142, sets them to temporary values, then selects a constant (60 or 192) based on whether a word at offset 2 is below 110.
-- `run_repeated_sub_calls_with_countdown`: Checks that a byte at offset 178 in the structure pointed to by a4 is zero, saves two words at offsets 140 and 142, sets them to 15 and -1, calls another routine once, then reads a short from offset 170, clamps it between 0 and 9, and loops calling another routine that many times before restoring the saved words.
-- `display_countdown_timer_digits`: Decrements a byte at offset 192 in the structure pointed to by a4, then if a global value is nonzero, saves two words at offsets 142 and 140, sets them to -1 and 15, calls another routine with that value, computes a time remaining as an address minus a longword at offset 198, divides by 6000 to extract tens and units digits, and calls another routine multiple times to render each digit pair.
-- `check_collision_and_update`: Iterates through a table of 4-word entries starting at a global array until finding an entry whose first word matches a value at offset 80 in the structure pointed to by a4, whose fourth word matches a value at offset 22, and whose third word falls within a range centered on a computed position from the structure.
+- `decrement_counter_and_refresh_display`: If the countdown byte at offset 194 of the structure in a4 is nonzero, decrements it, saves display fields from offsets 140 and 142, sets them to temporary values, then loops dividing a value at offset 166 by 10 and calling another routine once per digit with adjusted screen coordinates based on whether a word at offset 2 is below 110, before restoring the saved display fields.
+- `decrement_counter_and_compute_display`: If a countdown byte at offset 193 of the structure in a4 is nonzero, decrements it, saves display fields from offsets 140 and 142, sets them to temporary values of 15 and 65535, then selects a constant (60 or 192) based on whether a word at offset 2 is below 110.
+- `run_repeated_sub_calls_with_countdown`: Checks that a byte at offset 178 in the structure pointed to by a4 is zero, saves two words at offsets 140 and 142, sets them to 15 and -1, calls another routine once, then reads a short from offset 170, clamps it between 0 and 9, adjusts screen coordinates when the count reaches 10, and loops calling another routine that many times before restoring the saved words.
+- `display_countdown_timer_digits`: Decrements a byte at offset 192 in the structure pointed to by a4, then if a global value is nonzero, saves two words at offsets 142 and 140, sets them to -1 and 15, calls another routine with that value, computes a time remaining as an address minus a longword at offset 198, divides by 6000 to extract tens and units digits, and calls another routine multiple times to render each digit pair at computed screen positions.
+- `scan_table_and_activate_entry`: Iterates through a table of 8-byte entries starting at a global array until finding an entry whose first word matches the value at offset 160 in the structure pointed to by a4, whose fourth word matches the value at offset 22, and whose position falls within a range computed from offsets 0 and 4 of that structure.
 - `frag_move_lea_st_movea_rts`: Short code fragment that copies a0 to the stack, then loads the address of the memory at an offset from a4 into a0, then sets an indexed entry from a0 to all ones, then copies the top of the stack to a0, then returns.
-- `dispatch_sprite_action_handler`: Saves registers d0-d7, a0-a3 and a5, then loads a pointer to a table at offset 312 of the structure in a4.
+- `find_active_slot_and_dispatch_2`: Saves registers d0-d7 and a0-a3/a5 on the stack.
 - `initialize_linked_entry_pointer_table`: Calls another routine, then clears 16 longword entries in a global table to zero.
-- `initialize_and_populate_pointer_table`: Calls another routine, then clears a 16-entry table in global memory by writing zero to each longword slot.
-- `process_type_one_entries`: Iterates over a table of 16 pointers, and for each non-null entry whose first word equals 1, reads the next word into d1 and calls a validation routine that checks whether it is non-negative and its low byte does not exceed a value indexed by the loop counter at offset 29.
-- `validate_and_swap_entry_fields`: Reads a word from the entry in a0 and checks whether it is non-negative and its low byte does not exceed a value indexed by d7w at offset 296 of the structure in a4, returning early if so.
-- `process_type_two_entries`: Iterates over a table of 16 pointers, and for each non-null entry whose first word equals 2, reads the next word into d1 and calls a routine that validates a range against a value at offset 198 of a structure and copies arrays accordingly.
-- `validate_range_and_copy_arrays`: Reads a word from the entry in a0 and checks whether it is no greater than the value at offset 198 of the structure in a4 and whether that value plus three times the unsigned word at offset 208 is at least as large as the field at offset 198.
-- `process_type_three_entries`: Iterates over a table of 16 pointers, and for each non-null entry whose first word equals 3, reads the next word into d1 and calls a routine that checks five conditions including a byte at offset 5 being zero and two words matching fields at offsets 160 and 0.
-- `validate_and_execute_entry`: Checks five conditions: a byte at offset 5 of the structure in a4 is zero, two words from the entry in a0 match fields at offsets 160 and 0 of the structure, and three additional word comparisons against fields at offsets 0 and 2 are satisfied.
+- `clear_and_populate_pointer_table`: Calls another routine, then clears 16 longword entries in a global table to zero.
+- `process_type_one_entries`: Iterates over a table of 16 pointers starting from index 15 down to 0, and for each non-null entry whose first word equals 1, reads the next word into d1 and calls a validation routine that checks whether it is non-negative and its low byte does not exceed a value indexed by the loop counter at offset 296 of the structure in a4.
+- `validate_and_swap_entry_fields`: Reads a signed word from offset 4 of the entry in a0 and returns early if it is non-negative and its low byte does not exceed a threshold indexed by d7 at offset 296 of the structure in a4.
+- `process_type_two_entries`: Iterates over a table of 16 pointers starting from index 15 down to 0, and for each non-null entry whose first word equals 2, reads the next word into d1 and calls a routine that validates a range against a value at offset 198 of a structure and copies arrays accordingly.
+- `validate_range_and_copy_arrays`: Reads an unsigned word from the entry in a0 and checks whether it is no greater than the value at offset 198 of the structure in a4 and whether that value plus three times the unsigned word at offset 208 is at least as large as the field at offset 198.
+- `process_type_three_entries`: Iterates over a table of 16 pointers starting from index 15 down to 0, and for each non-null entry whose first word equals 3, reads the next word into d1 and calls a routine that checks five conditions including a byte at offset 5 being zero and multiple words matching fields in the structure.
+- `check_bounds_and_validate_entry`: Checks five conditions: a byte at offset 5 of the structure in a4 is zero, a word in the entry matches the field at offset 160, and four additional words from the entry fall within bounds defined by fields at offsets 0 and 2.
 - `initialize_sprite_parameters`: Initializes sprite parameters by reading values from a structure, calling routines to process animation data, and setting specific byte values in the structure to configure sprite behavior.
-- `clear_color_lookup_table`: Calls another routine, then clears 32 consecutive words at a fixed global address by writing zero to each entry in a loop counting down from 31.
+- `clear_color_lookup_table`: Calls another routine with source, destination, and stride registers set, then clears 32 consecutive words at a fixed global address by writing zero to each entry in a loop counting down from 31.
 - `frag_movem_movea_move_moveq_dbra_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a4 to a0, then copies the memory at an offset from a4 to a1, then copies 199 to d0, then loads 255 into d1, then copies d1 to the memory at a0 (advancing a0), then copies d1 to the memory at a1 (advancing a1), then loops back while counting down d0, then restores saved registers from the stack, then returns.
 - `frag_bset_beq_move_cmpi`: Short code fragment that sets bit 0 of the memory at an offset from a4, then branches if the last result was zero, then copies 1 to the memory at an offset from a4, then compares the memory at an offset from a4 with 64, then branches if the last result was zero.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_andi_rts`: Short code fragment that masks the condition codes with 251, then returns.
-- `initialize_display_and_input_hardware`: Clears two arrays of 400 words each (pointed to by pointers at offsets 128 and 132 of the structure in a4) by writing 65535 to every entry.
-- `map_joystick_to_bitmask`: Loops twice reading a word at offset 12 of the structure in a6 masked with 771, accumulating specific bit values (4, 8, 2, 10, 9, 1, or 5) into d1 based on which comparison matches.
-- `decompress_arithmetic_code_stream`: Reads a bitstream from the compressed data pointed to by a0, using a 32-bit shift register refilled one word at a time and a bit-position counter in d7.
-- `decrypt_data_block_2`: Processes a block of data by performing byte substitutions using a lookup table, then advances pointers through multiple iterations of this operation.
-- `frag_movem_bsr_rts_2`: Short code fragment that saves registers on the stack, then calls another routine, then restores saved registers from the stack, then returns.
-- `swap_bytes_and_set_display_params`: Uses a lookup table pointed to by a5 to swap adjacent byte pairs across multiple rows in a loop controlled by a count derived from a0.
-- `compute_tile_scroll_offsets`: Computes tile-column and row offsets from a pixel position using a structure at a0 (tile width, height), aligns to 16-pixel boundaries, clamps against screen dimensions stored in a4 at offsets 136, 150, 152, and 154, then builds a hardware address for the playfield bitmap by combining the adjusted coordinates with row-shift values from offset 140 of a4.
-- `negate_and_adjust_offsets`: Clears the word at offset 150 of the structure in a4, negates d0 into d0, subtracts it from d6, and branches to an exit if the result is less than or equal to zero.
-- `frag_add_tst_blt_move_bra`: Short code fragment that adds d3 to d3, then tests d0, then branches if the comparison was less, then copies d0 to the memory at an offset from a4, then adds d0 to d5, then copies d7 to the memory at an offset from a4, then jumps to another point in the code.
-- `frag_clr_neg_subq_sub_ble_add_move_bra`: Short code fragment that clears the memory at an offset from a4, then negates d0, then subtracts 1 from d0, then subtracts d0 from d6, then branches if the comparison was less or equal, then adds d0 to d4, then subtracts 1 from d5, then copies a location in the code to the memory at an offset from a4, then jumps to another point in the code.
-- `frag_subi_bge_addq_clr_bra`: Short code fragment that subtracts 20 from d2, then branches if the comparison was greater or equal, then adds 1 to d6, then clears the memory at an offset from a4, then jumps to another point in the code.
-- `frag_sub_ble_move_bra`: Short code fragment that subtracts d2 from d6, then branches if the comparison was less or equal, then copies a location in the code to the memory at an offset from a4, then jumps to another point in the code.
-- `compute_scroll_offset_and_grid_layout_2`: Computes a row offset by multiplying a value by 40 and adding it to d5, then adjusts a scroll variable based on whether d1 is positive or negative.
-- `compute_scroll_offset_and_grid_layout`: Stores a value at offset 152 of the structure in a4, computes a row offset by multiplying it by 40 and adding to d5, then adjusts a scroll variable against a threshold at offset 164.
-- `initialize_grid_display_rows`: Iterates over 5 rows using bitmask flags from registers d0, d3, and d7 to conditionally set up display properties (coordinates, dimensions, and pointers) in a structure pointed to by a6.
-- `fill_grid_with_sentinel`: Reads two coordinate pairs from offsets 150 and 154 of the structure in a4, converts them into decimal digit positions by repeated division by ten, then computes a pointer into a tile map at offset 132 of a4 using a row stride of forty words.
-- `run_delayed_subroutine_loop`: Saves registers, then tests a counter in d5: if positive and nonzero it multiplies the counter by 4096 into d4 and runs an inner loop calling two subroutines per iteration; if zero or negative it skips the inner loop.
-- `adjust_color_components_toward_target`: Loops over pairs of 16-bit words pointed to by a0 and a1, extracting three nibble fields (bits 8-11, bits 4-7, and bits 0-3) from each word.
+- `clear_display_buffers_2`: Clears display buffers by writing 65535 to a series of memory locations, initializes a global variable to zero, and performs conditional operations based on a test value.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `open_libraries_install_interrupts`: Performs a nested delay loop counting down from 10 by 10, then finds the current task, opens two libraries by name (returning early if either fails), calls an initialization routine, installs two interrupt server handlers at interrupt priority levels 5 and 3, zeroes a table of 31 words starting near the library list in the executive base structure, and writes custom chip register values for display configuration.
+- `clear_table_set_flags`: Clears a 16-bit word at offset 350 in a global structure pointed to by a4 and sets the following 16-bit word at offset 352 to one, then writes 160 into a 16-bit field at offset 150 of the structure in a6.
+- `frag_lea_move_ori_rts_3`: Short code fragment that loads the address of a fixed memory address into a6, then copies a fixed memory address to a fixed memory address, then copies the memory at an offset from a6 to d0, then merges 32768 into d0, then copies d0 to a fixed memory address, then does the same 3 steps again, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `test_bit_and_store_word`: Tests bit at position (value at offset minus 4 masked to 0-63) of the longword at offset minus 8 from a0; if that bit is clear, stores the low word of d0 into a global variable and returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_ori_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then merges 32768 into d0, then copies d0 to a fixed memory address, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `test_bit_and_store_word`: Tests bit at position (value at offset minus 4 masked to 0-63) of the longword at offset minus 8 from a0; if that bit is clear, stores the low word of d0 into a global variable and returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_ori_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then merges 32768 into d0, then copies d0 to a fixed memory address, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `test_bit_and_store_word`: Tests bit at position (value at offset minus 4 masked to 0-63) of the longword at offset minus 8 from a0; if that bit is clear, stores the low word of d0 into a global variable and returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_rts_4`: Short code fragment that copies d0 to a fixed memory address, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `test_bit_and_store_word_alt`: Performs the same conditional test-and-store as another routine: checks whether a specific bit (derived from a shift count at offset minus 4 masked to 6 bits) of the longword at offset minus 8 from a0 is clear, and if so writes the low word of d0 to a global variable before returning.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_rts_4`: Short code fragment that copies d0 to a fixed memory address, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `decode_arithmetic_bitstream`: Reads bits from a bitstream pointed to by a0 using a 32-bit refill window, decoding Elias-style unary codes to determine lengths or values.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `init_input_and_serial`: Saves registers, reads the keyboard data line from CIAA PRA, inverts and rotates it by one bit, stores the result at offset 106 of the structure in a4, sets bit 6 of the custom control register, then writes decimal 60 to an offset in the serial-DMA area and clears the byte at offset 1792.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_dbra_cmpa_bcs_movem_rts`: Short code fragment that copies an indexed entry from a1 to the memory just below a1 (moving a1 down), then loops back while counting down d2, then compares a2 with a1, then branches if the carry flag is set, then restores saved registers from the stack, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `init_input_and_serial`: Saves registers, reads the keyboard data line from CIAA PRA, inverts and rotates it by one bit, stores the result at offset 106 of the structure in a4, sets bit 6 of the custom control register, then writes decimal 60 to an offset in the serial-DMA area and clears the byte at offset 1792.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_cmpa_bcs_movem_rts`: Short code fragment that compares a2 with a1, then branches if the carry flag is set, then restores saved registers from the stack, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `init_cia_keyboard_disk`: Reads CIAA serial data register, inverts and rotates it into a global variable at offset 106 of a4, sets bit 6 of CIAA CRA, then configures CIAB timer low to 60, clears timer high, sets interrupt control to 2 and command register to 25, and polls the interrupt flag until clear.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_cmpa_bcs_movem_rts`: Short code fragment that compares a2 with a1, then branches if the carry flag is set, then restores saved registers from the stack, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `init_cia_keyboard_disk`: Reads CIAA serial data register, inverts and rotates it into a global variable at offset 106 of a4, sets bit 6 of CIAA CRA, then configures CIAB timer low to 60, clears timer high, sets interrupt control to 2 and command register to 25, and polls the interrupt flag until clear.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_cmpa_bcs_movem_rts`: Short code fragment that compares a2 with a1, then branches if the carry flag is set, then restores saved registers from the stack, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `read_serial_poll_interrupt_restore`: Complements and rotates right by one bit a value in d0, stores it at offset 106 of the structure in a4, sets bit 6 of the custom control register at offset 3584, writes 60 to CIAB timer low and clears CIAB timer high, enables interrupt bit 1 via CIAA control, sets CIAB control B to 25, then tests bit 1 of the CIAA interrupt control register and branches if set.
+- `decrement_timers_and_update_counters_2`: Increments a 16-bit frame counter at offset 158 of the structure in a1, decrements a byte timer at offset 107 if nonzero, decrements a 16-bit countdown at offset 118 and when it reaches zero reloads it with 8 and advances a masked cyclic index at offset 116 (masked to 3).
+- `fall_through_entry_4`: Entry point part-way through straight-line code: runs one instruction (moveq) and then falls through into the code that follows, with no return of its own.
+- `allocate_game_data_buffers`: Allocates ten memory blocks via AllocMem with varying sizes (an address, 70000, 40000 twice, 32160 four times, 3200, 3268, and 27500 bytes) using chip or fast memory flags, storing each returned pointer into a global variable or table entry after offsetting it by 32 or 64 bytes past the raw allocation.
+- `free_all_allocated_memory`: Frees eleven previously allocated memory blocks by calling ExecLibrary FreeMem on each global pointer, adjusting the address backward by 64 bytes (or 32 bytes for the last two) before freeing.
+- `initialize_game_context_and_subsystems`: Clears 347 bytes at offset 0 of the structure in a4, copies 65 bytes from a global table to offset 36, populates pointer and function-pointer fields across the structure, conditionally allocates game data buffers when a global counter is zero, then calls a long sequence of subsystem initialization routines before storing a value into offset 136 of the structure in a6 and setting final counters at offsets 140 and 142.
+- `clear_and_fill_pointer_arrays_2`: Clears sixteen longwords at offset 320 of the structure in a6 by writing zeros, then loads two pointers from offsets 132 and 128 of the structure in a4 and fills 200 entries through each pointer with the value -1.
+- `clear_arrays_copy_table_entries_2`: Clears two 34-byte global arrays by writing zero bytes in a loop, then reads a word at offset 160 of the structure in a4 and multiplies it by 56 to index into a source table.
+- `initialize_structure_fields`: Reads a longword value from offset 12 of a table pointed to by a1 and stores it into offsets 0, 20, and 24 of the structure in a4, then sets multiple byte and word fields with constants (8, 10, 12, 200, 65535, 15, 1) or copies values from the table at offsets 0, 2, 4, 8, 16, and 18 into structure fields at various offsets.
+- `copy_word_arrays_3`: Copies 16 words from one memory location to another, then copies another 16 words from a second source location to the same destination array.
+- `reset_state_and_update_counters`: Clears a 32-word table at a fixed address, resets two bytes in the context structure, copies entity data from a global buffer into offsets of the structure pointed to by a4, conditionally increments byte counters at offset 296, then loops decrementing a counter and calling subroutines until it reaches negative one.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `iterate_and_call_helper`: Checks a negative flag and zero flag from the condition codes; if the flag is clear and the zero flag is set, it skips to decrementing a counter in d6.
+- `frag_movem_move`: Short code fragment that saves registers on the stack, then copies the memory at a0 to d0, then copies d0 to d1, then copies d0 to d2.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `increment_table_entry_and_check_flag`: Stores a long from offset 20 of a0 into offset 198 of the structure in a4, pops a word from the stack into d0, and compares it against 16.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_mulu_move_dbra_bsr_movem_rts`: Short code fragment that multiplies d5 by 4096 (unsigned), then copies d5 to d4, then loops back while counting down d4, then calls another routine (2 times in a row), then loops back while counting down d6, then restores saved registers from the stack, then returns.
+- `frag_bsr_dbra_movem_rts`: Short code fragment that calls another routine, then loops back while counting down d6, then restores saved registers from the stack, then returns.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `update_state_and_run_nested_loops`: Tests whether a stack byte is below 16 and a word at offset 168 of the structure in a4 is below 2048; if both hold, it increments a byte at offset 296 plus that index.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_dbra_bsr_movem_rts`: Short code fragment that copies d5 to d4, then loops back while counting down d4, then calls another routine (2 times in a row), then loops back while counting down d6, then restores saved registers from the stack, then returns.
+- `frag_bsr_dbra_movem_rts_2`: Short code fragment that calls another routine, then loops back while counting down d6, then restores saved registers from the stack, then returns.
+- `compare_nibble_fields_with_wrapping`: Saves registers d0-d7 and a0-a3/a5 on the stack, then loads a word from (a0) into d0/d1/d2 and a word from (a1) into d3/d4/d5.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `check_flag_and_update_globals`: Tests a byte at offset 221 of the structure in a4; if zero, it calls a function, stores a constant long into offset 128 of a6 and the result word into offset 136 of a6.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `function_epilogue_2`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `compare_nibbles_with_wrap_adjustment`: Loads a word from (a0) into d0/d1/d2 and a word from (a1) into d3/d4/d5, then masks each into three nibble fields using masks 3840, 240, and 15.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `store_word_and_update_structure_fields`: Stores d0 into offset 136 of a6, loads a global long and compares it against a long at offset 352 of a4.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `loop_adjust_nibbles_toward_target`: Loops d7 times, each iteration loading a word from (a1) and extracting three nibble fields masked with 3840, 240, and 15.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `reset_fields_and_loop_nibble_adjustment`: Compares a global long against a long at offset 176 of the structure in a4; if different, it updates that field, clears a word at offset 174, and calls two subroutines.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `loop_adjust_nibbles_toward_target`: Loops d7 times, each iteration loading a word from (a1) and extracting three nibble fields masked with 3840, 240, and 15.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `reset_fields_and_loop_nibble_adjustment`: Compares a global long against a long at offset 176 of the structure in a4; if different, it updates that field, clears a word at offset 174, and calls two subroutines.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `interpolate_nibble_coordinates`: Loops a number of times set by a counter in d7, stepping three nibble fields (bits 0-3, bits 4-7, and bits 8-11) toward their respective targets by one unit each iteration.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_moveq_bsr_clr_movem_rts`: Short code fragment that copies 15 to the memory at an offset from a4, then copies 65535 to the memory at an offset from a4, then copies 65535 to a fixed memory address, then loads 1 into d7, then calls another routine, then clears the memory at an offset from a4, then restores saved registers from the stack, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_beq_blt_subi_bra`: Short code fragment that branches if the last result was zero, then branches if the comparison was less, then subtracts 256 from d3, then jumps to another point in the code.
+- `step_nibbles_toward_targets`: Loops a number of times set by a counter in d7, incrementing a high-nibble field by 256 each outer pass while stepping two lower nibble fields toward their targets by one unit.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_moveq_bsr_clr_movem_rts_2`: Short code fragment that copies 65535 to a fixed memory address, then loads 1 into d7, then calls another routine, then clears the memory at an offset from a4, then restores saved registers from the stack, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `adjust_nibbles_with_flag_control`: Loops a number of times set by a counter in d7, adjusting a mid-nibble field up or down based on whether the V and N flags match after OR-ing d0 with 12 and shifting left.
 - `frag_move_tst_bne_rts`: Short code fragment that copies 1 to the memory at an offset from a4, then tests the memory at an offset from a4, then branches if the last result was not zero, then returns.
-- `update_pseudo_random_counter`: Reads a 16-bit value from offset 158 of the structure in a4, adds a signed word from offset 6 of the structure in a6, and doubles the result.
-- `interpolate_byte_sequence_gaps`: Walks a byte buffer starting at a0+1 for d0 iterations, comparing each byte with its predecessor; when they differ it computes the step size as the absolute difference divided by the gap length and fills in intermediate values linearly between the two biased bytes, writing them back into the buffer.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_move_moveq_bsr_clr_movem_rts_2`: Short code fragment that copies 65535 to a fixed memory address, then loads 1 into d7, then calls another routine, then clears the memory at an offset from a4, then restores saved registers from the stack, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `interpolate_dual_nibble_streams`: Loops a number of times set by a counter in d7, reading 16-bit values from two source pointers (a0 and a1), extracting three nibble fields from each, and stepping the current values toward the targets.
+- `frag_move_tst_bne_rts_3`: Short code fragment that copies 1 to the memory at an offset from a4, then tests the memory at an offset from a4, then branches if the last result was not zero, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `function_epilogue_3`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `store_nibbles_with_flag_check`: Loops a number of times set by a counter in d7, skipping a low-nibble adjustment when ZF is set or stepping it based on V and N flags otherwise.
+- `frag_move_tst_bne_rts_4`: Short code fragment that copies 1 to the memory at an offset from a4, then tests the memory at an offset from a4, then branches if the last result was not zero, then returns.
+- `frag_move_add_bcc_eori_rts_2`: Short code fragment that copies the memory at an offset from a4 to d0, then adds the memory at an offset from a6 to d0, then adds d0 to d0, then branches if the carry flag is clear, then exclusive-ors 15733 into d0, then copies d0 to the memory at an offset from a4, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `validate_two_sprite_coordinate_slots_2`: Checks two pairs of coordinate values stored at offsets in a structure; each pair is validated against boundary conditions including a negative global threshold, a zero flag, and range limits between 384 and 65471.
+- `load_pointer_with_offset_3`: Checks if a pointer field at offset 16 of the structure in a5 is zero, and if so, loads it with an offset read from a global table at either offset 24 or offset 84 depending on whether a byte at offset 14 is zero, adds the global base address to form an absolute pointer, then clears the byte field at offset 8.
+- `initialize_pointer_from_table_offset`: Checks if the longword at offset 16 of the structure in a5 is zero, and if so selects an offset from either byte 24 or byte 88 of a global table depending on whether the byte at offset 14 is zero.
+- `patch_bit_and_fill_pointers`: Clears a specific bit in the byte at a1 using a shift from d4, decrements a word two bytes before a6 by 4095, sets a bit in the next byte using d7, then calls another routine.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_clr_movem_rts`: Short code fragment that clears the memory at an offset from a4 (2 times in a row), then restores saved registers from the stack, then returns.
+- `frag_clr_move_rts_2`: Short code fragment that clears a fixed memory address (4 times in a row), then copies 15 to a fixed memory address, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `clear_color_lookup_table_3`: Calls another routine with source, destination, and stride registers set, then clears 32 consecutive words at a fixed global address by writing zero to each entry in a loop counting down from 31.
+- `fill_two_buffers_with_ones_2`: Saves all registers on the stack, loads pointers from offsets 132 and 128 of a4, then loops 199 times writing the value -1 (all bits set) as a longword to each pointer, advancing both by 4 each iteration.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_andi_rts_2`: Short code fragment that masks the condition codes with 251, then returns.
+- `clear_display_buffers_3`: Clears display buffers by writing 65535 to a series of memory locations, initializes a global variable to zero, and performs conditional operations based on a test value.
+- `decode_huffman_bitstream_backward`: Decodes a variable-length Huffman-coded bitstream read backward from a source pointer in a0, using a PC-relative lookup table at offset 2002 and an offset constant of 9 for index computation.
+- `run_nested_delayed_subroutine_passes_2`: Saves registers d0-d7, a0-a3, and a5, then tests a counter in d5; if zero or negative it skips the inner loop and runs an outer loop driven by d6 that calls one subroutine per pass.
+- `step_color_fields_toward_target_2`: Loops over pairs of 16-bit values pointed to by a0 (source) and a1 (target), advancing through memory using strides in a2 and a3, for d7 iterations.
+- `frag_move_tst_bne_rts_5`: Short code fragment that copies 1 to the memory at an offset from a4, then tests the memory at an offset from a4, then branches if the last result was not zero, then returns.
+- `frag_move_add_bcc_eori_rts_3`: Short code fragment that copies the memory at an offset from a4 to d0, then adds the memory at an offset from a6 to d0, then adds d0 to d0, then branches if the carry flag is clear, then exclusive-ors 15733 into d0, then copies d0 to the memory at an offset from a4, then returns.
+- `fill_buffer_with_interpolated_byte`: Scans a byte buffer starting at one past the pointer in a0 for d0 bytes, counting consecutive identical bytes; when a run of equal bytes ends, it calls interpolate_byte_values_across_range to linearly fill the intervening positions between the two boundary values over the run length, then continues scanning until the end address (a0 plus d0) is reached.
 - `frag_addq_bra`: Short code fragment that adds 1 to d0, then jumps to another point in the code.
-- `compute_linear_interpolation_steps`: Reads two signed bytes from a pointer in a1 (offsets -1 and 0), subtracting 128 from each to convert from biased representation, then computes the absolute difference divided by an unsigned word in d0 to determine a step size.
+- `interpolate_byte_values_across_range`: Reads two signed bytes from consecutive positions pointed to by a1, subtracting 128 from each to obtain signed values, then computes the number of steps between them divided by a divisor in d0 with rounding.
 - `frag_swap_subq_move_addi_cmp_bcc_add_db`: Short code fragment that swaps the halves of d3, then subtracts 1 from d0, then copies d1 to the memory at a0, then adds 128 to the memory at a0 (advancing a0), then compares d1 with d2, then branches if the carry flag is clear, then adds d3 to d1, then loops back while counting down d0, then jumps to another point in the code.
-- `compute_divided_swap_value`: Moves a byte from d1 into d3, subtracts d2, divides the result by an unsigned word in d0, and swaps d3.
-- `swap_and_store_incremental_bytes`: Swaps d3, decrements a word counter in d0, stores byte d1 at the address in a0 then increments that byte by 128 and post-increments a0, compares d1 against d2 branching forward if below or same, subtracts d3 from d1, and loops with dbra until the counter reaches minus one; after the loop it copies a1 into a0, zeroes d0, and branches to another routine.
+- `compute_rounded_division_quotient`: Copies d1 into d3, subtracts d2 from d3, then performs an unsigned division of d3 by d0.
+- `fill_buffer_with_repeated_byte_pattern`: Loops over a count in d0, swapping d3 into itself, decrementing the counter, storing byte d1 at address a0, adding 128 to that byte and post-incrementing a0, then comparing d2 against d1; if d1 is less than or equal to d2 it subtracts d3 from d1 before looping.
 - `toggle_flag_mute_audio_channels`: Toggles bit d0 of the byte pointed to by a0; if the bit was previously set, it runs a nested delay loop (outer counter 64, inner counter 8192) that stores the decreasing outer counter into a word at offset 356 of the structure in a4, then clears all four Amiga audio channel volume registers to zero before restoring d0-d1 from the stack and returning.
 - `increment_audio_volume_counter`: Checks whether the long value at offset 352 of the structure in a4 is nonzero; if so, it runs a loop from 0 to 64 with an inner delay of 8192 nop cycles per iteration, storing the incrementing counter into offset 348 of the same structure.
 - `frag_movem_move_bne_rts`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a4 to d0, then branches if the last result was not zero, then restores saved registers from the stack, then returns.
-- `find_min_byte_select_frame`: Scans up to 127 signed bytes at offset 952 of the structure in d0 to find the smallest value, then uses that index scaled by 1024 plus offset 1084 as a compressed data pointer.
-- `reset_audio_and_clear_pointers`: Restores registers from the stack, computes a pointer into a data table by scaling d2 and adding an offset of 1084 to a0, then loops 30 times clearing a long at each entry and storing the pointer into a list via a1.
-- `frag_clr_move_rts_2`: Short code fragment that clears a fixed memory address (4 times in a row), then copies 15 to a fixed memory address, then returns.
-- `fall_through_entry_4`: Entry point part-way through straight-line code: runs one instruction (lea.l) and then falls through into the code that follows, with no return of its own.
+- `scan_max_byte_render_30_entries`: Scans 128 bytes at offset 952 of the structure in d0 to find the maximum value, then uses that index to compute a pointer into a data table and loops 30 times rendering entries: converting a two-digit nibble value from each entry into ASCII digits stored at a global buffer, calling subroutines to decode and fill interpolated data, and advancing through the structure.
+- `reset_audio_and_clear_pointers`: Computes a pointer into a data table by scaling d2 and adding an offset of 1084 to a0, then loops 30 times clearing a long at each entry and storing the pointer into a list via a1.
+- `frag_clr_move_rts_3`: Short code fragment that clears a fixed memory address (4 times in a row), then copies 15 to a fixed memory address, then returns.
 
 ### Di#unpacked
 

@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (925200 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 17 raw-word lines |
-| Functions named and described | pass, 371 of 371 named (0 author symbols), 371 of 371 described (198 by rule, 169 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1551 of 1551 (100.00%) |
+| Functions named and described | pass, 370 of 370 named (0 author symbols), 370 of 370 described (197 by rule, 169 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1738 of 1738 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 18432 bytes, 127 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 7946 of 7946 instructions identical in start and length, 0 mismatches |
 
@@ -27,14 +27,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Battle Master (1990)(PSS).adf:bootblock | 1 | 231 | 24 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1547 | 82 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4403 | 138 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4403 | 137 |
 | Battle Master (1990)(PSS).adf bytes 11264-29696 (code never loaded by a reference run) | 1 | 1765 | 127 |
 
 ## Cases handled
 
 - battle master (1990)(pss)/Battle Master (1990)(PSS).adf: custom-format (non-DOS) disk, 1730 non-empty blocks: matched against track-loaded segments
-- runtime segment an address: 715 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 836 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 736 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1002 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - battle master (1990)(pss)/Battle Master (1990)(PSS).adf: bytes 11264-29696 look like code no run loaded: recovered position-independently (load address unknown)
 - battle master (1990)(pss)/Battle Master (1990)(PSS).adf: 1 logged loads cover 18432 bytes of the image
 - battle master (1990)(pss)/Battle Master (1990)(PSS).adf: 45 track-loaded blocks found in recovered runtime segments and classified through them
@@ -272,7 +272,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_string_and_render_text_sprite`: Copies a null-terminated string from a global pointer into a buffer at address ffed, then copies characters from a second global buffer skipping leading space bytes (value 32), appends a closing parenthesis character, stores the resulting length as a byte at address ffec, and calls a sprite rendering routine with fixed coordinates.
 - `iterate_entries_calling_handlers`: Saves all registers, then loops 9 times over consecutive byte entries starting at a fixed address.
 - `frag_lea_move_bsr_movea_btst_beq_bra`: Short code fragment that loads the address of a fixed memory address into a2, then copies d2 to the memory at a2, then calls another routine, then copies a3 to a0, then tests bit 2 of the memory at an offset from a0, then branches if the last result was zero, then copies the memory at an offset from a0 to d0, then jumps to another point in the code.
-- `frag_clr_rts`: Short code fragment that clears a fixed memory address, then returns.
 - `search_array_for_matching_byte`: Loops up to 94 times over an array of 24-byte structures starting at a fixed address, comparing the byte at offset 10 of each entry against the byte pointed to by a2.
 - `frag_cmpa_beq_bclr_rts`: Short code fragment that compares a0 with 60144, then branches if the last result was zero, then compares a0 with 60168, then branches if the last result was zero, then clears bit 2 of the memory at an offset from a0, then returns, then clears bit 2 of a fixed memory address (2 times in a row), then returns.
 - `frag_cmpa_beq_bset_rts`: Short code fragment that compares a0 with 60144, then branches if the last result was zero, then compares a0 with 60168, then branches if the last result was zero, then sets bit 2 of the memory at an offset from a0, then returns, then sets bit 2 of a fixed memory address (2 times in a row), then returns.

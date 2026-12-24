@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (952418 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 546 raw-word lines |
-| Functions named and described | pass, 732 of 732 named (0 author symbols), 732 of 732 described (130 by rule, 222 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 9190 of 9190 (100.00%) |
+| Functions named and described | pass, 733 of 733 named (0 author symbols), 733 of 733 described (130 by rule, 222 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 9238 of 9238 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 272 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 14980 of 14980 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 14986 of 14986 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 3614 |
-| code | 47184 |
-| data | 901551 |
+| code | 47204 |
+| data | 901531 |
 | padding | 69 |
 
 ## Code units
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Cybercon III (1991)(U. S. Gold).adf:bootblock | 1 | 234 | 14 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14684 | 716 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14690 | 717 |
 | logged disk load from Cybercon III (1991)(U. S. Gold).adf | 1 | 42 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | Cybercon III (1991)(U. S. Gold).adf bytes 1776-2048 beside a logged load (code never loaded by a reference run, load address unknown) | 1 | 19 | 0 |
@@ -35,7 +35,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - cybercon iii (1991)(u. s. gold)/Cybercon III (1991)(U. S. Gold).adf: custom-format (non-DOS) disk, 1758 non-empty blocks: matched against track-loaded segments
-- runtime segment an address: 8951 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 8999 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - cybercon iii (1991)(u. s. gold)/Cybercon III (1991)(U. S. Gold).adf: 27 executed PCs whose RAM was overwritten before any snapshot match its bytes 1536-1776: recovered as a unit run at an address
 - 1 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 0 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 immediate
@@ -691,8 +691,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_ori_bsr_rts_3`: Short code fragment that copies 1584 to the memory at an offset from a3, then merges 32768 into the memory at an offset from a3, then calls another routine, then returns.
 - `frag_move_movem_movea_bsr_rts`: Short code fragment that copies 1500 to the memory at an offset from a3, then saves registers on the stack, then copies a3 to a0, then calls push_node_onto_chain_head, then restores saved registers from the stack, then returns.
 - `update_table_with_logic`: Calls another routine, then checks a value at an offset of a table; if the value is positive, it calls another routine, performs a loop to check table entries, and if a condition is met, calls another routine to write a modified value to a global variable.
-- `tiny_move_rts`: Small routine of 2 instructions that copies a3 to (a4), then returns.
+- `manage_indexed_list_2`: Calls another routine, then iterates through a list starting at offset 6752, calling another routine to set an indexed byte, and either updates a global variable or stores a pointer in the list.
 - `frag_st_bsr_rts`: Short code fragment that sets a fixed memory address to all ones, then calls another routine, then calls unlink_node_from_chain, then returns.
+- `frag_move_bsr_movea_rts`: Short code fragment that copies 59446 to the memory at an offset from a0, then copies a0 to a fixed memory address, then calls push_node_onto_chain_head, then copies a0 to a3, then calls another routine, then returns.
 - `frag_move_st_rts`: Short code fragment that copies 1 to a fixed memory address, then sets a fixed memory address to all ones, then returns.
 - `scan_pointer_table`: Loops through a table of 16 pointers starting at offset 7652, checking bytes at offset 150 of the pointed-to structures and updating a global variable based on specific byte values.
 - `search_and_mark_pointer`: Searches a list of four pointers starting at offset 6752 for a match with a0, and if found, sets a byte at offset -4 relative to the pointer in a2 to 255.

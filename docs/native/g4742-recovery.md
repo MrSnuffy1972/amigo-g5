@@ -7,10 +7,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (901120 top-level bytes in 52 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 7 raw-word lines |
+| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 7 raw-word lines |
 | Functions named and described | pass, 372 of 372 named (0 author symbols), 372 of 372 described (134 by rule, 185 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 80 of 80 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 19800 bytes, 0 functions |
+| Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 8016 of 8016 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -39,13 +39,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Street Fighter (1988)(GO!)[h Enema of the Sun].adf:SlowMemLast | 8 | 219 | 10 |
 | Street Fighter (1988)(GO!)[h Enema of the Sun].adf:NoFastMem | 9 | 319 | 18 |
 | Street Fighter (1988)(GO!)[h Enema of the Sun].adf:bootblock | 1 | 18 | 1 |
-| overlay.pc1 (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
 - Street Fighter (1988)(GO!)[h Enema of the Sun]/Street Fighter (1988)(GO!)[h Enema of the Sun].adf:g/joe.pc1: The Champ data cruncher (xfd)-packed, unpacked with ancient (18015 -> 833 bytes)
-- Street Fighter (1988)(GO!)[h Enema of the Sun]/Street Fighter (1988)(GO!)[h Enema of the Sun].adf:g/overlay.pc1: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- 1 never-loaded region(s), 19800 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- Street Fighter (1988)(GO!)[h Enema of the Sun]/Street Fighter (1988)(GO!)[h Enema of the Sun].adf:g/overlay.pc1: looks code-like by opcode density but its bytes are proven data: UNITFIX: file g/overlay.pc1 (19800 bytes) proven by fmtread atari st degas elite compressed picture: fmtread fmtread-47 whole file proven: Atari ST DEGAS Elite compressed picture (.PC1): resolution word an address, 16 palette words of 12 bits, 200 lines x 4 planes of PackBits rows of exactly 40 bytes (1
 
 ## Cracktros (kept, not protection)
 

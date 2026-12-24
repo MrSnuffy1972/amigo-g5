@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (2469362 top-level bytes in 199 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 47 raw-word lines |
-| Functions named and described | pass, 1887 of 1887 named (0 author symbols), 1887 of 1887 described (467 by rule, 1350 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 28365 of 28375 (99.96%) |
+| Functions named and described | pass, 1891 of 1891 named (0 author symbols), 1891 of 1891 described (471 by rule, 1350 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 35685 of 35695 (99.97%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 76497 of 76703 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 76506 of 76712 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 204071 |
-| code | 254986 |
-| data | 2010104 |
+| code | 255022 |
+| data | 2010068 |
 | padding | 201 |
 
 ## Code units
@@ -32,10 +32,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | ramdrive.device | 3 | 436 | 37 |
 | Ram-Handler | 2 | 1804 | 48 |
 | diskfont.library | 13 | 830 | 53 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 469 | 391 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 473 | 395 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 808 | 51 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1241 | 96 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 354 | 25 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 359 | 25 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1636 | 97 |
 | PDY-STC.EXE#unpacked | 1 | 66 | 4 |
 
@@ -130,11 +130,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - SuperTennisChamps_v1.1/SuperTennisChamps_v1.1_hdf/SuprTennisChmps/data/STANxt.Ltb: StoneCracker 4.04 Data (xfd)-packed, unpacked with ancient (3524 -> 8470 bytes)
 - SuperTennisChamps_v1.1/SuperTennisChamps_v1.1_hdf/SuprTennisChmps/data/SYNEX.Ltb: StoneCracker 4.04 Data (xfd)-packed, unpacked with ancient (17640 -> 36646 bytes)
 - SuperTennisChamps_v1.1/SuperTennisChamps_v1.1_hdf/SuprTennisChmps/data/SYNEXxt.Ltb: StoneCracker 4.04 Data (xfd)-packed, unpacked with ancient (3944 -> 8470 bytes)
-- 6 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 222 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 22 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 231 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 11 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 18 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - SuperTennisChamps_v1.1/SuperTennisChamps_v1.1_hdf/SuprTennisChmps/data/PDY-STC.EXE: PowerPacker 4.0 (xfd) stream found by ancient scan (3728 -> 25300 bytes) but only 0 of 1 sampled windows are in reference RAM: not used
 - data/PDY-STC.EXE: code lead from fmtread (25300 bytes, hunk exe), 0 of 1 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
@@ -1535,6 +1535,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_vector_entry_56`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_57`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `store_byte_via_pointer_2`: Stores a single byte from a data register into a memory location pointed to by another register.
+- `jump_vector_entry_150`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_151`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_152`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `infinite_loop_halt_5`: The routine executes an unconditional infinite loop, causing the processor to halt execution at this point.
 - `fill_uninitialized_gap`: The routine is empty and contains no executable instructions.
 - `jump_vector_entry_58`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
@@ -1674,6 +1677,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_vector_entry_113`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_114`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_115`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_153`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `enter_infinite_loop_33`: The routine executes an unconditional jump to itself, creating an infinite loop that halts further execution.
 - `update_player_position_8`: Calculates a new coordinate by adding a velocity value to a current position stored in a global variable.
 - `enter_infinite_loop_34`: The routine executes a jump to itself, creating an infinite loop.
@@ -1941,7 +1945,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `init_structure_and_lookup`: Skips four padding instructions and branches to the main body, then tests d0 and returns without action when it is zero.
+- `restore_match_state`: Restores match state by clearing fields at offsets 44, 714, and 718, reading a byte from offset 508 of the structure in a0 plus offset 0 of the table in a1 into offset 43, setting offset 40 to minus one, storing the pointer from a0 at offset 4 of the global frame in a6, and setting the byte at offset 720 from bit 5 of the flags word at offset 768 of the table in a1.
 - `frag_movem_rts_2`: Short code fragment that saves registers on the stack, then restores saved registers from the stack, then returns.
 - `frag_ori_move_lea_jsr_rts`: Short code fragment that merges 192 into d1, then copies a0 to a fixed memory address, then loads the address of a location in the code into a0, then calls another routine, then returns.
 - `frag_lea_jsr_move_rts_ori_tst_beq`: Short code fragment that loads the address of a location in the code into a0, then calls another routine, then copies d0 to a fixed memory address, then returns, then merges 0 into the memory at a0 (advancing a0), then calls another routine, then tests d0, then branches if the last result was zero, then returns.

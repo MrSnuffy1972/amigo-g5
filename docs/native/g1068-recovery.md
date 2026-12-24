@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (3638448 top-level bytes in 21 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 71 raw-word lines |
-| Functions named and described | pass, 391 of 391 named (0 author symbols), 391 of 391 described (30 by rule, 330 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 784 of 784 (100.00%) |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 70 raw-word lines |
+| Functions named and described | pass, 392 of 392 named (0 author symbols), 392 of 392 described (30 by rule, 328 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 937 of 937 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 5120 bytes, 49 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6540 of 6541 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6546 of 6547 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 32279 |
-| code | 21338 |
-| data | 2871829 |
+| code | 21358 |
+| data | 2871809 |
 | padding | 810 |
 | unused | 712192 |
 
@@ -32,7 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 3 of 4).adf:bootblock | 1 | 28 | 1 |
 | Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 4 of 4).adf:bootblock | 1 | 28 | 1 |
 | logged disk load from Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf boot-block load | 1 | 116 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5414 | 335 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5420 | 336 |
 | Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf bytes 1024-6144 (code never loaded by a reference run) | 1 | 878 | 49 |
 
 ## Cases handled
@@ -42,7 +42,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - mortal kombat ii (1994)(acclaim)[cr psg](disk 3 of 4)/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 3 of 4).adf: custom-format (non-DOS) disk, 1624 non-empty blocks: matched against track-loaded segments
 - mortal kombat ii (1994)(acclaim)[cr psg](disk 4 of 4)/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 4 of 4).adf: custom-format (non-DOS) disk, 860 non-empty blocks: matched against track-loaded segments
 - mortal kombat ii (1994)(acclaim)[cr psg](disk 1 of 4)[a2]/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf: the boot block reads 18944 bytes from disk offset 817152 to an address (found statically); recovered as a unit
-- runtime segment an address: 784 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 937 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - mortal kombat ii (1994)(acclaim)[cr psg](disk 1 of 4)[a2]/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf: bytes 1024-6144 look like code no run loaded: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 2 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 immediate
 - mortal kombat ii (1994)(acclaim)[cr psg](disk 1 of 4)[a2]/Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf: 2 logged loads cover 24064 bytes of the image
@@ -376,7 +376,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `concatenate_memory_bytes`: The routine reads three consecutive bytes from a pointer and concatenates them into a single value.
 - `generate_bitmask_table`: Iterates through a list to calculate and store bitmask values and related metadata into a table.
 - `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
-- `execute_conditional_logic_loop`: Performs a sequence of assignments and conditional checks on a global variable, including a loop that executes subroutines based on the state of that variable.
+- `initialize_game_subsystems`: Loads two data tables with values 258 and 259 via copy and math routines, sets a global word to 32906, fills memory buffers, clears a block, stores byte 1 at offset 3123 and word 48 at offset 7442, then calls a sequence of subroutines checking a global status byte after each one.
 - `clear_memory_block_2`: Clears several 16-bit and 8-bit global variables and writes the values 8, 1, and 15 to specific memory locations.
 - `preserve_and_execute_sequence`: Pushes two words from global memory onto the stack, clears a word at a global address, calls several routines, and restores the original words from the stack to their global locations before returning.
 - `decrement_conditional_global`: Decrements a global variable if its bit 5 is not set.
@@ -426,7 +426,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_byte_with_flag`: Checks if a byte at a pointer in a0 is negative; if so, it fetches a value from a table using a pointer and an index, sets bit 7, and writes it to a0, or alternatively sets bit 7 of a decremented value from a global variable into a0.
 - `dispatch_indirect_call`: Checks if a global variable is equal to one; if not, it calculates an offset from a word in a global variable, loads a word from a table, and performs an indirect jump to an address loaded from a table.
 - `verify_data_integrity`: Performs several calls to another routine to verify magic constants and then enters a loop that stores values into a table based on results from another routine.
-- `verify_integrity_check`: Performs a data integrity verification operation that involves reading from a specific memory address and applying bit clearing operations based on calculated offsets.
+- `walk_instruction_table_entries`: Calls an instruction executor three times using opcodes 271 and 272 from a global pointer, then loops 7 times reading opcode-pointer pairs from a local table and calling the executor for each.
+- `test_and_copy_memory_blocks`: Tests bits in multiple memory locations using two registers, copies data from several source addresses to a destination, and calls another routine while updating global variables with various values.
 - `verify_magic_constant`: checks if a sequence of bytes in memory matches a specific constant value.
 - `copy_and_align_memory_block_2`: Performs a memory block copy and alignment operation, or executes a byte-by-byte copy if certain conditions are met.
 - `reset_global_variable_2`: Sets a global variable to zero.

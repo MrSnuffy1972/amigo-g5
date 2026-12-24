@@ -8,32 +8,32 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (9912448 top-level bytes in 53 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 22 of 22 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 1874 of 1874 named (0 author symbols), 1874 of 1874 described (122 by rule, 1607 by the local model) |
+| Functions named and described | pass, 1872 of 1872 named (0 author symbols), 1872 of 1872 described (122 by rule, 1605 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 15268 of 15268 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 7852474 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 49262 of 49373 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 47910 of 48021 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1057714 |
-| code | 149146 |
-| data | 8500534 |
-| padding | 9470 |
+| code | 150416 |
+| data | 8499260 |
+| padding | 9474 |
 | unused | 195584 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| run | 2 | 458 | 12 |
-| stack | 2 | 117 | 2 |
+| run | 2 | 759 | 12 |
+| stack | 2 | 154 | 2 |
 | ask | 2 | 183 | 5 |
-| endcli | 2 | 182 | 3 |
+| endcli | 2 | 208 | 3 |
 | echo | 2 | 241 | 10 |
 | iconx | 12 | 806 | 37 |
-| Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(De)(Disk 01 of 11).adf:atlantis | 30 | 47365 | 1802 |
+| Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(De)(Disk 01 of 11).adf:atlantis | 30 | 47404 | 1800 |
 | Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(De)(Disk 01 of 11).adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
@@ -1124,7 +1124,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `insert_linked_list_node`: The routine calls another routine three times to compute a value, stores the result in the second word of a node, then walks a linked list held in a global variable to find the insertion point before the node and links the node into the list.
 - `build_and_sort_entry_table`: The routine builds a small table of dialogue entries by repeatedly calling another routine to obtain a length and a pointer, storing up to ten entries in a global table, then sorts the entries by the length field using an insertion sort and accumulates a cumulative value for each entry.
 - `call_function_table_loop`: The routine loops a number of times given by a short stored at an offset from an uninitialized pointer and calls a function taken from an entry in a global function table on each iteration.
-- `increment_counter_loop`: The routine repeatedly calls another routine through a function pointer stored in a global variable and increments a counter until the counter reaches a limit stored in memory.
 - `compute_cstring_length`: The routine receives a pointer to a zero-terminated byte string and walks forward one byte at a time until it finds the terminating zero byte.
 - `copy_struct_array_and_tail_bytes`: The routine copies a block of structures from one memory area to another and then copies a remaining tail of words.
 - `pack_four_bytes`: The routine reads four bytes from a byte array pointed to by its parameter and packs them into a 32-bit value with the first byte as the most significant and the fourth as the least significant.
@@ -1154,7 +1153,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_other_routine_with_offset`: The routine calls another routine, passing an adjusted value derived from an incoming pointer.
 - `store_result_by_threshold`: The routine reads a word from a structure pointed to by a pointer in a register, compares it with a constant, and calls a function through a pointer in a global table.
 - `invoke_callback_based_on_flag`: The routine reads a flag from a global variable and calls a function pointer from a table.
-- `call_indirect_via_table_7`: The routine calls another routine through a pointer obtained by indexing a global variable.
 - `self_calling_stub_2`: The routine performs a self call with the same routine as argument twice and then returns.
 - `identify_device_and_open_library`: The routine calls two indirect functions from a global table, stores their return values into fields of a structure pointed to by an argument, and then conditionally writes small constants into two word fields of the same structure before invoking a third indirect function and copying a dword field into another field, returning a flag.
 - `close_device_and_library`: The routine checks a flag in a global variable and, if set, calls another routine via a function pointer table.
@@ -1679,5 +1677,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_sprite_frame_and_bounds`: The routine stores fields from three structures into a sprite descriptor at an offset from a base pointer and writes a flag byte.
 - `clear_word_at_offset`: The routine clears a 16-bit word at a fixed offset from a pointer passed in a register.
 - `read_struct_field_by_index`: The routine reads a field from a structure pointed to by the first argument, selecting the field by the low byte of the second argument.
+- `modify_memory_and_branch`: Sets bits 3 and 4 of a byte at a0, increments a6 and sets a byte at offset 54 of a2 to 36, sets the carry and overflow bits in the status register, and branches to another routine.
+- `frag_move_bra_8`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
 
 The function list continues in: g1909-recovery-functions-2.md.

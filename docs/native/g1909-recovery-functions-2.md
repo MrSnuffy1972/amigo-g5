@@ -5,8 +5,6 @@
 ### Indiana Jones and the Fate of Atlantis (1992)(LucasArts)(De)(Disk 01 of 11).adf:atlantis
 (continued)
 
-- `modify_memory_and_branch`: Sets bits 3 and 4 of a byte at a0, increments a6 and sets a byte at offset 54 of a2 to 36, sets the carry and overflow bits in the status register, and branches to another routine.
-- `frag_move_bra_8`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
 - `frag_move_bra_9`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
 - `frag_move_bra_10`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
 - `frag_move_bra_11`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.

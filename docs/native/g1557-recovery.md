@@ -6,22 +6,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901184 top-level bytes in 20 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 3 raw-word lines |
+| Bytes classified (9912384 top-level bytes in 50 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 21 of 21 units identical (bytes and relocations), 3 raw-word lines |
 | Functions named and described | pass, 1921 of 1921 named (0 author symbols), 1921 of 1921 described (130 by rule, 1669 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 13465 of 13465 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 404241 bytes, 0 functions |
+| Recovered without load address (counted in proof 1, flagged) | 7241782 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 47944 of 48055 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 241868 |
+| asset | 1445888 |
 | code | 145548 |
-| data | 495356 |
-| padding | 4588 |
-| unused | 13824 |
+| data | 7872481 |
+| padding | 9171 |
+| unused | 439296 |
 
 ## Code units
 
@@ -38,15 +38,47 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 01 of 11)[a].adf:monkey2.000 (raw code file, load address unknown) | 1 | 0 | 0 |
 | Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 01 of 11)[a].adf:monkey2.001 (raw code file, load address unknown) | 1 | 0 | 0 |
+| Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 02 of 11).adf:monkey2.002 (raw code file, load address unknown) | 1 | 0 | 0 |
+| Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 03 of 11)[a].adf:monkey2.003 (raw code file, load address unknown) | 1 | 0 | 0 |
+| Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 04 of 11)[a].adf:monkey2.004 (raw code file, load address unknown) | 1 | 0 | 0 |
+| Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 05 of 11).adf:monkey2.005 (raw code file, load address unknown) | 1 | 0 | 0 |
+| Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 06 of 11).adf:monkey2.006 (raw code file, load address unknown) | 1 | 0 | 0 |
+| Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 07 of 11).adf:monkey2.007 (raw code file, load address unknown) | 1 | 0 | 0 |
+| Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 08 of 11)[a].adf:monkey2.008 (raw code file, load address unknown) | 1 | 0 | 0 |
+| Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 09 of 11).adf:monkey2.009 (raw code file, load address unknown) | 1 | 0 | 0 |
+| Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 10 of 11).adf:monkey2.010 (raw code file, load address unknown) | 1 | 0 | 0 |
+| Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 11 of 11).adf:monkey2.011 (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 03 of 11)[a]/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 03 of 11)[a].adf:monkey2.003: high-entropy data file (7.61 bits/byte), classified as packed data
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 09 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 09 of 11).adf:monkey2.009: high-entropy data file (7.62 bits/byte), classified as packed data
 - 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - runtime segment an address (play-rs-m1500-unpk00): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 01 of 11)[a]/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 01 of 11)[a].adf:monkey2.000: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 01 of 11)[a]/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 01 of 11)[a].adf:monkey2.001: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 02 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 02 of 11).adf:monkey2.002: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 03 of 11)[a]/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 03 of 11)[a].adf:monkey2.003: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 04 of 11)[a]/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 04 of 11)[a].adf:monkey2.004: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 05 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 05 of 11).adf:monkey2.005: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 06 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 06 of 11).adf:monkey2.006: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 07 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 07 of 11).adf:monkey2.007: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 08 of 11)[a]/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 08 of 11)[a].adf:monkey2.008: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 09 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 09 of 11).adf:monkey2.009: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 10 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 10 of 11).adf:monkey2.010: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 11 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 11 of 11).adf:monkey2.011: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 5 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 5 immediate
-- 2 never-loaded region(s), 404241 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 02 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 02 of 11).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 03 of 11)[a]/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 03 of 11)[a].adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 04 of 11)[a]/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 04 of 11)[a].adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 05 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 05 of 11).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 06 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 06 of 11).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 07 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 07 of 11).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 08 of 11)[a]/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 08 of 11)[a].adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 09 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 09 of 11).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 10 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 10 of 11).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- monkey island 2 - le chuck's revenge (1992)(lucasarts)(de)(disk 11 of 11)/Monkey Island 2 - Le Chuck's Revenge (1992)(LucasArts)(De)(Disk 11 of 11).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- 12 never-loaded region(s), 7241782 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -2006,3 +2038,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `function_epilogue_4`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+
+The function list continues in: .

@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1803360 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 1052 of 1052 named (0 author symbols), 1052 of 1052 described (367 by rule, 602 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 6711 of 6711 (100.00%) |
+| Bytes classified (1803440 top-level bytes in 12 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 0 raw-word lines |
+| Functions named and described | pass, 1026 of 1026 named (0 author symbols), 1026 of 1026 described (365 by rule, 574 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 7345 of 7345 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 18444 of 18444 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 18544 of 18544 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 8424 |
-| code | 61552 |
-| data | 1706640 |
+| code | 61582 |
+| data | 1706690 |
 | padding | 2168 |
 | unused | 24576 |
 
@@ -27,12 +27,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| EndCLI | 2 | 208 | 2 |
+| EndCLI | 2 | 208 | 6 |
 | Echo | 2 | 117 | 2 |
 | Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 1 of 2).adf:QUARTEX | 3 | 1803 | 75 |
-| Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 1 of 2).adf:RR | 6 | 16228 | 805 |
+| Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 1 of 2).adf:RR | 6 | 16228 | 774 |
 | Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 166 | 166 |
 
 ## Cases handled
@@ -41,9 +42,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - rocket ranger (1988)(mirrorsoft)[cr qtx](disk 1 of 2)/Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 1 of 2).adf: file KBlocks.1 (header 410090 bytes, blocks hold 0): its blocks are judged as raw blocks outside the filesystem
 - rocket ranger (1988)(mirrorsoft)[cr qtx](disk 2 of 2)/Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 2 of 2).adf: file KBlocks.0 (header 429404 bytes, blocks hold 0): its blocks are judged as raw blocks outside the filesystem
 - rocket ranger (1988)(mirrorsoft)[cr qtx](disk 2 of 2)/Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 2 of 2).adf: file KBlocks.1 (header 420493 bytes, blocks hold 0): its blocks are judged as raw blocks outside the filesystem
-- 1 first-execution byte records contradict the logged opcode word (first an address): bad captures, the opcode word is used
 - runtime segment an address: 3 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 107 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-ip66250315c): 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 112 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - rocket ranger (1988)(mirrorsoft)[cr qtx](disk 1 of 2)/Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 1 of 2).adf: blocks 15-734 (bytes 7680-376320) outside the filesystem hold data, not code (opcode density 0.004, entropy 6.18)
 - rocket ranger (1988)(mirrorsoft)[cr qtx](disk 1 of 2)/Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 1 of 2).adf: blocks 895-1705 (bytes 458240-873472) outside the filesystem hold data, not code (opcode density 0.003, entropy 5.95)
 - rocket ranger (1988)(mirrorsoft)[cr qtx](disk 2 of 2)/Rocket Ranger (1988)(MirrorSoft)[cr QTX](Disk 2 of 2).adf: blocks 15-863 (bytes 7680-442368) outside the filesystem hold data, not code (opcode density 0.004, entropy 6.73)
@@ -65,6 +66,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `find_max_and_prepare_buffer`: The routine walks a linked list of entries to find the maximum value stored in a field and then, if a condition is met, writes a small header, fills a buffer with sequential words, and sets up a stack frame for a call.
 - `move_and_branch`: Moves the value from d1 to d0 and branches to another routine.
+- `allocate_and_initialize_entity_slot`: Computes a slot index by adding an offset to a pointer and shifting right by two, stores it at the structure pointed to by a1, then makes several calls through a dispatch function in a5 with operation codes 76, 12, 68, and 68 again to allocate or initialize resources.
+- `frag_moveq_movea_jsr_lsl_move_bra`: Short code fragment that loads 16 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then shifts d1 left by 2, then copies an indexed entry from a0 to d2, then shifts d2 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then jumps to another point in the code.
+- `allocate_node_with_incremented_index`: Adds 3 to the value at offset 4 of the structure in a1, then calls the dispatch routine in a5 with operation 20 using that value as an index.
+- `frag_move_lsl_tst_bne_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
 
 ### Echo
 
@@ -291,7 +296,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_nested_calls`: Sets up a stack frame, pushes several pointers onto the stack, calls a routine at offset minus 32120 of a4, calls a routine at offset minus 31590 of a4 twice, loads a word from offset minus 20340 of a4 into d0, and returns.
 - `clear_and_call_twice`: Clears a 16-bit word at offset -20340 from a4, calls a subroutine at offset -30074 from a4 twice, and returns.
 - `execute_handler_routine_6`: Calls a routine that loads the constant 32766 into a4 and then calls another unnamed routine.
-- `execute_unnamed_subroutine`: Calls one unnamed routine and returns.
 - `update_status_register_2`: Calls a routine that reads a byte from a global variable, performs a bitwise AND with 128, and stores the result into a byte at offset 4 of a structure.
 - `reset_entity_state`: Checks for the presence of two active pointers and executes their associated cleanup routines before clearing the pointers and a status flag in a data structure.
 - `update_blt_registers_2`: Interacts with the BLT hardware registers and calls another routine.
@@ -303,12 +307,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_subroutine_via_a4_offset`: Pushes the value at offset minus 19822 of a4 onto the stack, calls a subroutine at offset minus 32498 of a4, and returns.
 - `clear_multiple_memory_locations`: Clears four bytes at offsets minus 12738, minus 12737, minus 12582, and minus 12739 of a4, then clears a word at offset minus 2028 of a4 before returning.
 - `increment_and_store_byte_2`: Calls a subroutine at offset minus 32614 of a4 with 3 on the stack, increments d0 by 1, and stores d0 into offset minus 12738 of a4.
-- `increment_and_store_byte`: Calls a subroutine at offset minus 32614 of a4 with 3 in the stack, increments d0 by 1, stores the byte in d0 at offset minus 12738 of a4, and moves a long value from the stack into d4 before returning.
 - `call_subroutine_and_unlink`: Links a5, clears the stack, calls a subroutine at offset 3910, cleans the stack, and unlinks a5 before returning.
 - `dispatch_multiple_logic_routines`: Calls increment_and_dispatch_logic, decrement_and_call_pointer, and dispatch_multiple_routines.
 - `process_logic_routines`: Calls increment_and_dispatch_logic, decrement_and_call_pointer, and dispatch_multiple_routines, and also calls increment_and_store_byte_2 and compare_and_branch_stack.
-- `compare_and_branch_stack`: Compares a byte at offset -20403 from a4 with 6, and if they are equal, pushes a 16-bit word from a5 and the constant 37 to the stack before calling another routine; otherwise it branches to another location.
-- `process_conditional_stack_data`: Tests bit 0 of a byte at offset -20403 from a4; if set, it pushes a 16-bit word from a5 to the stack, calculates a negative value based on a byte at offset -20403 from a4, pushes that value to the stack, calls another routine, adjusts the stack pointer, and branches back to an earlier instruction.
 - `update_a4_offsets_from_a5`: Moves a word from offset 8 of a5 to offset minus 20298 of a4, moves a long from offset 10 of a5 to offset minus 20168 of a4, and clears a long at offset minus 20172 of a4 before returning.
 - `add_and_clear_a4_values`: Adds a long from offset minus 20568 of a4 to a long at offset minus 20172 of a4, then clears the long at offset minus 20568 of a4 before returning.
 - `copy_a4_long_to_another_offset`: Moves a long from offset minus 20168 of a4 to offset minus 20568 of a4 before returning.
@@ -347,8 +348,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `execute_logic_chain_sequence`: Calls execute_medium_logic_variant and then calls process_object_data_2 before returning.
 - `increment_and_call_pointer_2`: Calls call_function_with_pointer and then returns.
 - `load_and_dispatch_data_2`: Calls a routine to load a word via an offset, calculates a scaled address, and calls a routine to dispatch multiple routines.
-- `load_and_dispatch_data`: Calls load_word_via_offset, calculate_scaled_address, and dispatch_multiple_routines.
-- `load_word_via_offset`: Extends a 16-bit value from a memory location relative to a4 into a 32-bit value, shifts it left by one, and moves a word from a memory location calculated using a pointer in a4 and the shifted value into d0, then branches to an earlier instruction in this routine.
 - `handle_hunk_data`: Processes data from a hunk based on pointers provided in the input.
 - `call_dispatch_routine_2`: Links a5, clears the top of the stack, calls a routine at offset 4a64 of the program counter, and returns after unlinking a5.
 - `execute_handler_logic_2`: A routine consisting of 19 instructions that calls another routine.
@@ -370,23 +369,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `return_zero_value`: Calls return_zero and then returns.
 - `process_data_structure_2`: Calls three different routines including one that clears d0 and branches, one that performs a series of operations on data structures, and one that calls another routine when a longword from the stack is not lower than a value in d0.
 - `process_handler_data_2`: Calls a routine to clear a byte at offset minus 1 of a5 and branch, a routine to set up a stack frame and clear d4, and a routine to set d0 to zero and branch.
-- `clear_d0_and_jump`: Sets register d0 to zero and performs a short branch.
 - `process_data_structure`: Performs a series of operations on data structures.
 - `mask_and_branch_longword_2`: A 54-instruction routine that calls another routine when a longword from the stack is not lower than a value in d0.
 - `setup_stack_and_branch`: Sets up a stack frame, saves d4 to the stack, clears d4, and branches to another location.
-- `update_pointer_from_data_3`: Loads a 32-bit value from a location specified by a pointer in a data structure and stores it into a global variable, then returns.
 - `compare_audio_values`: Links a5, saves d4 and d5 to the stack, and compares a longword at offset minus 20032 of a4 against the constants 205 and 63, branching to another routine if the value is greater than or equal to 205 or less than or equal to 63, otherwise it loads the longword into d0 and branches to another routine.
-- `update_audio_volume_4`: Calls a routine, stores the result in the AUD0VOL register, and then performs a subtraction of 32 from a longword at offset -20096 of a4, testing the result to decide whether to repeat the subtraction or branch.
-- `compare_and_modify_d0`: Compares d0 to 63, and if d0 is not greater than or equal to 63, loads a longword from offset -20144 of a4 into d0, subtracts 32 from it, and branches if the result is not greater than zero; if the result was greater than zero, it reloads the longword from offset -20144 of a4 into d0, subtracts 32, and branches.
-- `set_register_and_branch`: Sets d0 to zero and branches to another location.
-- `update_audio_volume_3`: Calls a routine at a negative offset of a4, moves the result into the AUD1VOL register, and then performs a conditional branch based on a value loaded from a negative offset of a4.
-- `compare_and_load_offset_data`: Compares register d0 to 63, and if it is less than 63, loads a longword from a negative offset of a4 into d0, subtracts 64, and performs conditional branches based on the result.
-- `clears_d0_and_branches`: Sets register d0 to zero and performs a short branch to another routine.
-- `set_audio_volume_and_compare`: Calls another routine, writes the result to the audio volume register, and then performs a comparison and branch based on a value at an offset of a4.
-- `compare_and_branch_audio_offset`: Compares zero to a value in d0 and branches if d0 is greater than or equal to 63; otherwise, it loads a longword from an offset of negative 20084 from a4 into d0, subtracts 96, and branches based on the result.
-- `branch_with_zero_2`: Sets d0 to 0 and branches to another location.
-- `adjust_audio_volume_and_offset`: Calls adjust_audio_volume_registers, writes the result to the third audio volume register, increments a value at an offset from a pointer in a4 by 5, and branches to another location.
-- `adjust_audio_volume_registers`: Writes values to the second and third audio volume hardware registers.
 - `execute_dispatched_routine`: Calls calculate_scaled_address and then calls dispatch_multiple_routines.
 - `execute_routine_via_address`: Performs a sequence of operations including a call to another routine.
 - `execute_multiple_subroutines_3`: Performs a sequence of operations including calls to five different routines and loads the constant 32766 into register a4.
@@ -486,18 +472,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_hardware_resources`: Opens audio.device and ciaa.resource, allocates a signal, and calls a routine that saves registers and stores a value in a global variable, a routine that calls another routine via a short branch, and a routine that performs a logical OR on d0 with zero.
 - `release_system_resources`: Closes a device, frees a signal, and calls functions through pointers to clean up memory and state based on global flags.
 - `process_handler_table`: Restores registers from the stack, loads a pointer from an absolute address into a6, calls two subroutines, loads a pointer from offset 34 of the structure in a6 into a5, calls a routine at offset 92 of a5 if d0 is not zero, and finally loads a pointer from offset 36 of a5 into a5 before branching.
-- `restore_registers`: Restores d0 through d7 and a0 through a6 from the stack and returns.
 - `process_signals_and_table`: Calls decrement_and_branch_on_table_value, process_task_and_signals, check_and_clear_offset, and update_table_byte while interacting with CIAA registers.
-- `decrement_and_branch_on_table_value`: Tests a longword at an offset of a1 and, if non-zero, decrements it and performs conditional branches based on the result and a value at another offset of a1.
-- `process_task_signals`: Performs a sequence of 25 instructions that includes a call to another routine.
-- `process_task_and_signals`: A 38-instruction routine that calls several other routines and performs conditional branches based on values in a2 and a6.
-- `check_and_branch_on_value`: Compares d1 to d0; if they are not equal, it checks if a word at offset 14 of a2 is negative; if it is, it subtracts 1 from that word and, if the word is not zero, calls a routine at an offset of a2 and branches to an earlier location; otherwise it returns.
-- `check_and_clear_offset`: Loads a pointer from an offset of 26 in a6 into a2, tests a word at offset 14 of a2, and if non-zero calls a routine before clearing a longword at offset 436 of a6.
 - `signal_exec_task`: Loads a value from an offset of 1078 in a6, and if not zero, calls a routine at an offset of 4 from a pointer loaded from an offset of 1074 in a6, then calls the exec.Signal library function.
 - `update_audio_channels`: Iterates through a list of structures to update audio channel settings and bitmasks, potentially calling a routine for each active channel and interacting with DMA and audio hardware registers.
 - `execute_subroutine_sequence_2`: Performs a sequence of 34 instructions that includes calling another routine and setting d0 to 255 before branching to an earlier location.
-- `execute_subroutine_sequence`: Performs 26 instructions and calls a 22-instruction routine.
-- `set_and_branch_2`: Sets d0 to 255 and branches to an earlier location.
 - `update_table_byte`: Multiplies d0 by 22, adds the result to a pointer derived from an offset of 454 in a6, clears the byte at that pointer, and if the byte at offset 1 of that pointer is not 1, sets that byte to 2.
 - `execute_subroutine_2`: A routine consisting of 22 instructions.
 - `loop_and_clear_structure`: Loads a pointer from offset 26 of a6 into d0, and if not zero, clears a longword at offset 436 of a6 and a word at offset 14 of the pointer in a0, then calls another routine seven times using a loop.
@@ -510,7 +488,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_6`: Short code fragment that jumps to another point in the code.
 - `frag_bra_7`: Short code fragment that jumps to another point in the code.
 - `frag_bra_8`: Short code fragment that jumps to another point in the code.
-- `allocate_memory_block`: Calls a memory allocation routine with a size of 16744 bytes and stores the resulting pointer in a global variable.
 - `save_registers_and_clear_pointer_2`: Saves all general-purpose and address registers on the stack, loads a pointer from a fixed memory location, calls a system routine, clears the memory location, then restores all registers and returns.
 - `allocate_and_initialize_image_buffer`: Allocates a memory block of 506 bytes, then calls an indirect subroutine to initialize the buffer with 466 bytes of data from a source specified by a previous register value.
 - `frag_movea_bsr_suba_bra`: Short code fragment that copies d2 to a0, then calls another routine, then subtracts a0 from a0, then jumps to another point in the code.
@@ -539,7 +516,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_to_check_dma_condition`: Jump stub: passes control straight on to check_dma_condition.
 - `frag_bra_9`: Short code fragment that jumps to another point in the code.
 - `frag_bra_10`: Short code fragment that jumps to another point in the code.
-- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
 - `update_block_reference`: Clears d0, compares a word from offset 10 of a1 with 4, branches if greater or equal to 34086, checks if a word at offset 10 of a1 is zero, and if not, decrements it, then stores values from a1 to a2 based on the comparison result.
 - `frag_movea_move_mulu_adda_rts`: Short code fragment that copies a location in the code to a3, then copies d7 to d1, then multiplies d1 by 20 (unsigned), then adds d1 to a3, then copies the memory at an offset from a3 to the memory at an offset from a2 (2 times in a row), then copies the memory at an offset from a1 to the memory at an offset from a2 (2 times in a row), then returns.
 - `check_dma_condition`: Compares a 16-bit value at offset 16 of a structure with the immediate value 4, branches if less than, and clears a longword in d0 before returning.
@@ -563,7 +539,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_to_compare_and_clear`: Jump stub: passes control straight on to compare_and_clear.
 - `frag_bra_11`: Short code fragment that jumps to another point in the code.
 - `frag_bra_12`: Short code fragment that jumps to another point in the code.
-- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
 - `update_resource_pointer_variant`: Decrements a counter in a structure and, if it reaches zero, copies data from a table into a destination using a different offset calculation.
 - `frag_movea_move_mulu_adda_rts_2`: Short code fragment that copies a location in the code to a3, then copies d7 to d1, then multiplies d1 by 10 (unsigned), then adds d1 to a3, then copies the memory at an offset from a3 to the memory at an offset from a2 (2 times in a row), then copies the memory at an offset from a1 to the memory at an offset from a2 (2 times in a row), then returns.
 - `compare_and_clear`: Compares a 16-bit value with the constant four, branches if less than, clears a longword, then returns.
@@ -625,7 +600,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_audio_volume`: Compares a word at a negative offset from a4 to 128, then either writes a value derived from subtracting that word from 192 to the audio 1 volume register or writes a value derived from subtracting that word from 160 and shifting it left by 1 to the same register.
 - `adjust_audio_volume`: Calculates a value by subtracting a value at an offset of a4 from 160, shifts it left by 1, and writes it to the audio 1 volume register, then loops to decrement and check a counter at the same offset until it is less than or equal to 192.
 - `dispatch_parameter_and_clear_pointer`: Calls dispatch_parameter_and_xor_data, clear_and_call_pointer, calculate_scaled_address, branch_with_constant, and dispatch_multiple_routines.
-- `branch_with_constant`: Loads 17 into d0 and branches to another routine.
 - `clear_status_flags`: Clears two 16-bit words at offsets of 4f54 and 4fa6 relative to a4.
 - `load_and_branch_extended`: Links register a5, loads a longword from offset 8 of a5 into a location relative to a4, extends a word from a location relative to a4 into a longword in d0, and performs a short branch.
 - `execute_instruction_block_2`: Calls a routine to process a sequence of instructions.
@@ -964,6 +938,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `call_library_vector_144`: Library stub: loads a library base from a global variable and calls the library function at offset minus 144 of that base, returning its result to the caller.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_movem_movea_jsr_moveq_rts`: Short code fragment that saves registers on the stack, then copies a1 to a2, then copies an address to a0, then copies the memory at an offset from a2 to a1, then copies the memory at an offset from a2 to a2, then calls the routine whose address is in a2, then restores saved registers from the stack, then loads 0 into d0, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

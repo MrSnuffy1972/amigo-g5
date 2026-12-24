@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (917840 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 3 raw-word lines |
-| Functions named and described | pass, 217 of 217 named (0 author symbols), 217 of 217 described (96 by rule, 101 by the local model) |
+| Bytes classified (918168 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 3 raw-word lines |
+| Functions named and described | pass, 219 of 219 named (0 author symbols), 219 of 219 described (98 by rule, 101 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 688 of 688 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3914 of 3914 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3922 of 3922 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1790 |
-| code | 15378 |
-| data | 3076 |
+| code | 15412 |
+| data | 3370 |
 | padding | 60 |
 | unused | 897536 |
 
@@ -31,12 +31,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3242 | 177 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 587 | 35 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
 
 ## Cases handled
 
 - runtime segment an address (play-rs-m1500-unpk00): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 354 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 254 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- RAMSCAN: 2 confirmed routine segment(s) from the run-end RAM image, 328 bytes, added as run-time units
 
 ## Cracktros (kept, not protection)
 
@@ -277,3 +280,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bsr_btst_bne_subq_rts`: Short code fragment that calls another routine, then tests bit 0 of a fixed memory address, then branches if the last result was not zero, then subtracts 1 from d0, then branches if the last result was not zero, then returns.
 - `frag_btst_bne_subq_beq`: Short code fragment that tests bit 0 of a fixed memory address, then branches if the last result was not zero, then subtracts 1 from d0, then branches if the last result was zero.
 - `frag_move_rts`: Short code fragment that copies 8 to a fixed memory address, then copies 204 to a fixed memory address, then copies 2 to a fixed memory address, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_jsr_movea_rts`: Short code fragment that calls another routine, then copies the top of the stack to a0, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_movea_jsr_move_rts`: Short code fragment that copies 46224 to a0, then calls another routine, then copies the top of the stack to a0, then copies 255 to a fixed memory address, then returns.

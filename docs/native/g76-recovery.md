@@ -7,20 +7,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (532276 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 21 raw-word lines |
-| Functions named and described | pass, 783 of 783 named (0 author symbols), 783 of 783 described (237 by rule, 328 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 5561 of 5561 (100.00%) |
+| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 19 raw-word lines |
+| Functions named and described | pass, 772 of 772 named (0 author symbols), 772 of 772 described (246 by rule, 319 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 6612 of 6612 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 16146 of 16146 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 16268 of 16268 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 458426 |
-| code | 53618 |
-| data | 20004 |
-| padding | 228 |
+| code | 53688 |
+| data | 19936 |
+| padding | 226 |
 
 ## Code units
 
@@ -28,13 +28,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | BarbarianPalace.Slave | 1 | 1077 | 78 |
 | main | 1 | 19 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 101 | 100 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 113 | 112 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 121 | 46 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 80 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 246 | 6 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6960 | 243 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6960 | 220 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 51 | 29 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 372 | 16 |
 | mathtrans.library:mathtrans.library#unpacked | 3 | 7210 | 259 |
@@ -42,13 +42,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 26 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 36 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 79 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-long-mixed): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 32 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-long-mixed): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 118 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 4331 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 5372 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - 314 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 470 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - mathtrans.library: code lead from fmtread (35156 bytes, hunk exe), 13 of 15 windows confirmed in reference RAM at an address: recovered
@@ -210,6 +210,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_vector_entry_30`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_31`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_32`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_60`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_61`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_62`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `return_uninitialized_value_4`: This routine returns an uninitialized value from a register to the caller.
 - `return_undefined_value_2`: The routine is empty and returns an uninitialized value from a register.
 - `return_empty_register`: This routine returns the current value held in a data register without performing any operations.
@@ -245,6 +248,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_vector_entry_54`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_55`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_56`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_63`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_64`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_65`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_66`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_67`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_68`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_69`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_70`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+- `jump_vector_entry_71`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `undecoded_single_instruction`: The decompiler timed out, so only the listing is known: a single instruction that was executed in the reference run.
 - `execute_indirect_jump_3`: Clears bit 0 of register d1 and performs an indirect jump using the address stored at the location pointed to by a0.
 - `return_uninitialized_value_5`: This routine returns the value currently held in a data register without performing any operations.
@@ -340,16 +352,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_object_state_and_dispatch`: Checks if an object slot is active and, if not, evaluates a specific flag to move an object to new coordinates, update its entry byte, and remove it from a list.
 - `branch_to_handler`: Performs an unconditional short branch to another location.
 - `decrement_and_branch_countdown`: Decrements a longword at offset 5876 of the structure in a4 if it is non-zero, otherwise it sets a value at offset 5978 of the same structure to 5, then branches to another routine.
-- `process_state_machine_logic_4`: Evaluates a state variable to execute specific branches of logic, including iterating through a table of function pointers and clearing a sequence of values in a memory array.
-- `dispatch_and_update_state`: Pushes a pointer from a global variable onto the stack, calls another routine, and adjusts the stack pointer.
 - `process_object_state_machine`: Iterates through a state machine based on a status field, executing specific logic branches for different integer values.
 - `handle_object_removal_and_teleportation`: Checks if an object slot is inactive and has a specific flag set; if so, it updates an object field with a value from a global variable, stores a flag, removes the object from a list, updates its coordinates, and calls a library vector and a helper routine.
 - `handle_object_state_transition`: Checks a byte at offset 15 of an object structure for a specific value, and if it matches, updates a state field to 12, calls store_entry_byte_flag, and sets a flag at offset 46 of the main structure to 1 before continuing the state machine dispatch loop.
 - `dispatch_subroutine_and_branch`: Calls a subroutine and then performs an unconditional branch to another location.
 - `decrement_and_branch`: Tests a longword at offset 5876 of a structure in a4; if it is not zero, it decrements that longword by 1 and branches to another routine, otherwise it branches to a different location.
 - `set_structure_values_and_branch`: Stores the value 5 into a longword at an offset of 10584 from a6, calls a subroutine, writes 1 to an offset of 152 from a4, and then performs an unconditional branch.
-- `dispatch_state_machine_actions`: Clears object link tables and sets a state value to 3 in a structure via a4, then branches to specific subroutines based on the value of a state variable.
-- `update_object_state_and_cleanup`: Executes a state machine dispatch loop and, depending on a state value, performs object deactivation, list removal, and a series of function calls via pointers stored in a structure.
 - `call_helper_per_table_entry`: Loops over seventeen entries of a table held at a fixed offset in a structure, calling a helper with each entry.
 - `accumulate_table_entries_totals`: Initialises five local counters, then loops over up to seventeen table entries, accumulating values and calling helpers.
 - `store_entry_pointer_and_call`: Stores a table entry pointer into a slot chosen by a loop index, calls a helper with that entry and saves the helper's result in the entry.
@@ -377,21 +385,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `run_library_pair_loop`: Loops twice, making several library calls on each pass, and calls a neighbouring routine at the end.
 - `decrement_field_and_test_bit`: Decrements a counter at offset 36 of a structure, passes the lowest bit of the new value to a helper, then calls two further routines and returns a flag from the result.
 - `compare_linked_fields_then_call`: Checks a 16-bit field of one linked structure against a field of another, and calls up to six neighbouring routines depending on the comparison.
-- `adjust_linked_field_and_call`: Calls a helper, adjusts a 16-bit field of a linked structure by seven when the result allows it, and calls up to eight neighbouring routines.
-- `reset_countdown_and_call`: When a counter in the structure is below one, calls two neighbouring routines with fixed arguments and resets the counter to seven.
-- `reset_countdown_and_call_2`: Calls two neighbouring routines with fixed arguments, then sets the counter in the structure to seven.
 - `write_five_decimal_digits`: Writes a number into a buffer as decimal digits, counting down from 10000 and emitting one ASCII character per step through a helper, then calls two neighbouring routines.
 - `call_two_helpers_with_buffer`: Calls a helper with the first field of a structure and a buffer pointer, then calls a second helper with fixed values including 64 and 20.
 - `select_masked_index_and_call`: When a structure field equals minus one, takes a value from a helper, masks it to its low four bits, passes it to another helper, and calls a library function.
 - `initialize_structure_defaults`: Sets several fields of the structure to default values, copying 16-bit values from fixed offsets of the same structure into others.
 - `clear_object_link_tables`: Iterates through a table of seventeen entries to clear specific 32-bit fields in non-null entries that do not meet a specific state condition.
 - `advance_state_machine_tick`: In state 2 with a positive counter it moves ten units from that counter into a stored value and clears the timer.
-- `choose_status_code_and_count`: Sets the countdown to 10 and chooses status code 42 or 43 by comparing an object field with a table entry.
-- `tick_state3_status_counter`: Sets a countdown of 10.
-- `set_status_code_eleven`: Sets a countdown of 11 and calls one of two unnamed routines depending on whether a field of the argument object is zero.
-- `forward_single_unnamed_call`: Calls one unnamed routine and returns.
-- `clear_state_counter_and_flag`: Clears a state-dependent counter, one field when the state is 1 and another otherwise, calls an unnamed routine, and sets a completion flag to 1.
-- `clear_pending_value_and_flag`: Clears a stored value, calls an unnamed routine, and sets a completion flag to 1.
 - `run_frame_display_update`: Updates several object pointers, waits until an unnamed routine reports success, then calls library functions at offsets -270, -252 and -150 to set up two regions sized 320 by 200 and the display.
 - `resolve_round_end_countdown`: Calls two unnamed routines for each of two objects, then in state 2 either sets result code 9 and ends the phase when the countdown reaches zero, or copies two object fields into stored values and reloads the countdown to 450.
 - `process_object_proximity_events`: Compares the position fields of two objects, and when the first is at or above the second it runs a fixed sequence of unnamed display and object calls, adds 10000 to a stored counter and sets a timer to 50.
@@ -421,7 +420,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_handler_by_record_code`: Calls library function at offset -372 to get a record, and if it is set searches a four-entry table keyed by the record's code and calls the matching unnamed handler.
 - `perform_logical_or_and_branch`: Performs a bitwise OR on register d0 with itself and then branches to another routine.
 - `clear_d1_and_branch`: Clears the least significant byte of d1 and branches to another routine.
-- `process_command_and_call`: Subtracts zero from d0, performs a bitwise OR on d2 with zero, loads a pointer from a structure in a5, moves a word from offset 24 of that pointer into d0, pushes d0 onto the stack, calls another routine, increments the stack pointer, and branches to another routine.
+- `frag_bra_moveq_movea_move_bsr_addq`: Short code fragment that jumps to another point in the code, then loads 0 into d0, then copies the memory at an offset from a5 to a0, then copies the memory at an offset from a0 to d0, then copies d0 to the stack, then calls dispatch_command_code_switch, then adds 4 to a7, then jumps to another point in the code.
 - `clear_word_and_branch`: Clears a 16-bit word at offset 186 of a structure in a4 and then branches to another routine.
 - `set_flag_then_library_forward`: Sets the same flag word to 1 and calls an unnamed routine, which in turn calls library function at offset -378 for the value in the caller's frame.
 - `dispatch_command_code_switch`: Dispatches a command code below 128.
@@ -434,11 +433,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_25`: Short code fragment that jumps to another point in the code.
 - `frag_bra_26`: Short code fragment that jumps to another point in the code.
 - `frag_bra_moveq_move_clr_jsr`: Short code fragment that jumps to another point in the code (2 times in a row), then loads 1 into d0, then copies d0 to the memory at an offset from a4, then loads 5 into d0, then copies d0 to the memory at an offset from a4, then clears the memory at an offset from a4, then calls initialize_structure_defaults, then jumps to another point in the code.
-- `initialize_transform_state_c`: Stores constants 2, 5, 0, -1, and 450 into specific offsets of the structure in a4, copies two words from offsets 2304 and 2306 to offsets 10594 and 10596, zeroes offsets 10880 and 10898, then branches forward to shared continuation code.
-- `initialize_transform_state_d`: Stores constants 3, 5, and 0 into specific offsets of the structure in a4, copies two words from offsets 2304 and 2306 to offsets 10594 and 10596, zeroes offsets 10880 and 10898, then branches forward to shared continuation code.
-- `frag_cmpi_bne_move_bra`: Short code fragment that compares the memory at an offset from a4 with 6, then branches if the last result was not zero, then copies the memory at an offset from a4 to d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
-- `frag_move_moveq_bra`: Short code fragment that copies the memory at an offset from a4 to the memory at an offset from a4, then loads 6 into d0, then copies d0 to the memory at an offset from a4, then jumps to another point in the code.
-- `frag_bsr_nop_unlk_rts`: Short code fragment that calls redraw_panel_and_restore_pointers, then pauses for one no-operation step, then removes the stack frame held in a5, then returns.
+- `set_view_mode_and_redraw`: Switches the view mode by writing a value (1, 2, or 3) into a global state field at offset 396 and setting a mode counter at offset 10586 to 5, then clears or initializes related fields such as offsets 10416, 10426, 388, 392, 10594, 10596, 10880, and 10898 depending on the selected mode; for mode 1 it calls initialize_structure_defaults.
 - `set_sprite_frames_by_state`: Sets frame indices on two sprite records according to the state value, which is 1, 2 or 3, then calls an unnamed routine with fixed values 108 and 199 and a state-dependent pointer.
 - `refresh_grid_cells_when_flagged`: When its refresh flag is set, loops over a 32 by 15 grid, reads a value per cell from a table, combines it with two unnamed routine results and a library function at offset -582 masked to the low four bits, and passes each cell to an unnamed routine.
 - `fill_grid_cells_set_flag`: Loops over a 32 by 15 grid, computes each cell value from a library function at offset -582 and two unnamed routine results, decrements nonzero components, and passes each cell to an unnamed routine.
@@ -458,10 +453,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_frame_and_check_change`: If the record's flag is set, it computes a frame pointer from an unnamed routine result, copies a record field into the size field, and calls an unnamed routine.
 - `copy_header_state_field`: Copies a 16-bit value from the record's header into its state field.
 - `process_slot_and_store_offsets`: Calls a system library routine with argument 21, clears a 32-bit counter at offset -4 of the structure in a5, and returns immediately if that counter is at least 12.
-- `update_record_frame_scaled`: If the record's flag is set, it computes a frame pointer from an unnamed routine result, sets the size field to a scaled value and calls library function at offset -126.
-- `copy_structure_fields`: Copies two 16-bit values from the structure pointed to by the pointer stored at offset 8 of the a5 structure into the fields at offsets 24 and 22 of the structure pointed to by the pointer stored at offset 0 of that same pointer, then returns.
 - `test_object_flag_bit_1024`: Returns one when bit 1024 is set in the flags word of the object pointed to by the argument, otherwise zero.
-- `tiny_moveq_unlk_rts`: Small routine of 3 instructions that loads 0 into d0, then removes the stack frame held in a5, then returns.
 - `check_coordinate_passed_by_direction`: Compares the coordinate at offset 8 of two records.
 - `step_record_and_check_blocker`: Tries to step a record toward a target: when its status bit 32 is clear and no pending flag is set, it calls an unnamed routine to move it.
 - `finish_pending_step_marker`: Decrements a pending counter and, when it reaches zero, calls an unnamed routine on two objects with the code 36 unless their type is already 36.
@@ -482,10 +474,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `branch_to_offset`: Performs a short relative branch to a specific instruction located elsewhere in the code.
 - `jump_to_stub_undecompiled_three_calls_2`: Jump stub: passes control straight on to stub_undecompiled_three_calls.
 - `branch_to_slot_update`: Performs a short branch to the routine that updates round robin slots.
-- `store_word_and_branch`: Stores the value one into offset negative 2 of a structure in a5 and then branches to another routine.
 - `call_and_branch`: Pushes a pointer from offset 8 of a structure in a5 onto the stack, calls another routine, increments the stack pointer, stores the value one into offset negative 2 of a structure in a5, and branches to another routine.
-- `update_round_robin_slots`: Performs two sequences of calculating an offset using a division routine, adding it to a base address in a4, and calling a routine to advance a slot, then increments a byte at offset 23 of a structure in a5 and branches to another routine.
-- `stub_undecompiled_three_calls`: The decompiler produced no pseudo-code for this routine.
 - `handle_table_matched_event`: Looks up a code in a 12-byte per-slot table and, when it matches, plays the event.
 - `refresh_active_slot_pairs`: Loops over the 17 object slots and, for each active slot, calls two unnamed routines on it.
 - `resolve_pair_slot_interaction`: For the two tracked slots, when a slot is not flagged with bit 32 and is active, it calls an unnamed routine with the slot and its partner.

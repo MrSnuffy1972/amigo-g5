@@ -5,19 +5,6 @@
 ### D-Generation (1991)(Mindscape)[cr Nemesis][t +6 Legend](Disk 1 of 2).adf:dgen
 (continued)
 
-- `set_flag_and_branch_on`: Writes the byte 1 to the location 161 bytes past the address in a2, then branches to a shared tail at another routine's address.
-- `set_flag_byte_and_branch`: Writes the byte 1 to the location 178 bytes past the address in a2, then branches to a shared tail at another routine's address.
-- `copy_and_init_struct`: Copies four bytes from a source structure to a destination structure and increments a global counter byte.
-- `pack_sprite_bytes`: Combines the low nibble and bit 4 of the byte at offset 203 with the high nibble of the byte at offset 206 of the source structure, stores the result at offset 3 of the destination structure, and calls the sprite packing routine.
-- `jump_to_fixed_routine`: Transfers control unconditionally to a fixed absolute address with a single jump instruction and does not return to its own code.
-- `jump_to_fixed_handler_2`: Transfers control unconditionally to a fixed low-memory absolute address with a single jump instruction and does not return to its own code.
-- `jump_to_byte_search_routine`: Transfers control unconditionally to a fixed absolute address with a single jump instruction, leaving the registers untouched for the target.
-- `jump_to_doubling_routine`: Transfers control unconditionally to a fixed absolute address with a single jump instruction, passing on its register state unchanged.
-- `jump_to_byte_store_routine`: Transfers control unconditionally to a fixed absolute address with a single jump instruction, with the byte in d0 left in place for the target.
-- `branch_to_fixed_address`: Unconditionally jumps to a fixed absolute code address, so the single instruction transfers control elsewhere and never returns here.
-- `store_byte_into_state_structure`: Compares the input byte in d0 with the byte at offset 25 of the structure referenced by a global variable and sets the byte at offset 8 to 1 when they differ.
-- `initialize_fields_when_pointer_set`: When the pointer in a0 is non-null, it runs another routine, clears a byte at offset 2836 of the global structure, and loads two bytes from tables indexed by d1 into offsets 2849 and 2848.
-- `invoke_another_routine_only`: Calls another routine and then returns without touching any data of its own.
 - `clear_bit1_return_word`: Clears bit 1 of the status byte at offset 2 of the array entry selected by d0 times 4 within a global table, then returns the 16-bit word stored at offset 2 of that same entry.
 - `scan_pointer_list_for_match`: Iterates over a global pointer array of 30 entries and, for each non-null entry whose byte at offset 3 is zero, calls the routine whose address is in a0.
 - `allocate_and_fill_object_record`: Derives a 5-bit index from the byte at a0, and if that index is below 30 and a helper reports a free slot, it takes the next record counter value into the new object, fills its fields from the input bytes at offsets 0 to 2 and default constants, and calls a method from a per-type table.
@@ -488,16 +475,30 @@
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialise_custom_chip_registers`: Clears a block of global variables and a run of memory words, sets a custom chip register base, and writes the interrupt enable, interrupt request, DMA control and audio registers, then copies a block of code into low memory.
-- `disables_interrupts_and_dma`: Points a5 at the custom chip register base, writes 32767 to the interrupt enable, interrupt request and DMA control registers to clear those bits, then zeroes a custom register at offset 256 and the color register at offset 384 before returning.
-- `stores_byte_through_a4`: Writes the low byte of d0 to a location 11272 bytes below the address in a4, then returns.
-- `store_byte_to_offset`: Stores a byte from register d0 to a memory location at offset minus 2c05 from a4, then returns.
+- `save_hardware_state_wait_input_restore`: Saves DMA control, audio control, and interrupt enable registers into global variables, then calls an Exec library function at offset -72 on the timer device to read a value stored at offset 34.
+- `frag_lea_move_clr_rts`: Short code fragment that loads the address of a fixed memory address into a5, then copies 32767 to d0, then copies d0 to the memory at an offset from a5 (3 times in a row), then clears the memory at an offset from a5 (2 times in a row), then returns.
+- `frag_nop_move_rts`: Short code fragment that pauses for one no-operation step, then copies d0 to the memory at an offset from a4, then returns.
+- `frag_nop_move_rts_2`: Short code fragment that pauses for one no-operation step, then copies d0 to the memory at an offset from a4, then returns.
+- `copy_text_rows_to_screen_buffer`: For each row count in a global counter, reads successive bytes from a source pointer in a2, subtracts 32 to index into a font table, and copies 8 rows of one byte each into the destination buffer pointed to by a1 with a stride of 40 bytes per row and 192 bytes between columns.
+- `adjust_scroll_position_with_bounds`: Checks a direction flag byte at offset 1 of a global structure; if set, increments or decrements a scroll position byte at another global address by 2 depending on a second flag.
+- `process_interrupt_and_clear_request`: Checks a global state byte; if zero it calls two other routines, then decrements the state byte by 2 unless it equals 109.
+- `render_text_line_with_blt_wait`: Reads a state structure containing source pointer, row count, destination address, and a delay counter.
+- `frag_move_addq_rts`: Short code fragment that copies an address to the memory at an offset from a0, then adds 1 to the memory at an offset from a0, then adds 1 to the memory at a0, then returns.
+- `handle_input_and_render_full_screen`: Reads POTGOR to detect a button press and toggles a direction flag accordingly.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialise_audio_channel_table`: Fills a table of 30 longword entries with pointers to blocks of memory, walking an index table and writing zeroes into each block.
-- `clear_audio_volumes_and_set_register`: Calls another routine that clears the four audio channel volume registers, then writes the value 15 to the register at offset 150 of the custom chip base in a5 and returns.
-- `zeroes_audio_volume_registers`: Points a5 at the custom chip register base and clears the four audio channel volume registers at offsets 168, 184, 200 and 216, then returns.
+- `find_max_and_allocate_entry_table`: Scans 128 bytes starting at offset 952 from a base address to find the maximum byte value.
+- `frag_bsr_move_rts`: Short code fragment that calls another routine, then copies 15 to the memory at an offset from a5, then returns.
+- `frag_lea_clr_rts`: Short code fragment that loads the address of a fixed memory address into a5, then clears the memory at an offset from a5 (4 times in a row), then returns.
+- `update_audio_channel_playback`: Increments a global frame counter (resetting it when it reaches a threshold), then updates four Amiga audio channels by writing high-byte length values from a data table into the AUD0LCH through AUD3LCH hardware registers and their corresponding length registers, after computing an offset via a byte lookup shifted left by 10 plus a secondary byte value.
+- `process_object_command_entry`: Reads a command entry from a table indexed by a nibble pair extracted from the structure in a6, populates fields at offsets 4 through 18 with values from a secondary data table via a3, then dispatches based on the low nibble of offset 2: for command type 3 it calls a sub-routine, otherwise it stores DMA control and blitter configuration into custom chip registers and updates a global bitmask.
+- `frag_move_andi_clr_cmp_beq_bge_rts`: Short code fragment that copies the memory at a6 to d2, then masks d2 with 4095, then copies d2 to the memory at an offset from a6, then copies the memory at an offset from a6 to d0, then clears the memory at an offset from a6, then compares d2 with d0, then branches if the last result was zero, then branches if the comparison was greater or equal, then copies 1 to the memory at an offset from a6, then returns.
+- `dispatch_object_command_handler`: Reads a command type from the low nibble of a 16-bit field at offset 2 of the structure pointed to by a6 and branches to one of several sub-handlers (types 0 through 4, plus additional types B through F).
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `call_function_via_pointer`: Loads a pointer from an offset of 14 of a structure in a1, loads another pointer from an offset of 18 of a table at a0, and calls the second pointer.
 
 ### D-Generation (1991)(Mindscape)[cr Nemesis][t +6 Legend](Disk 1 of 2).adf:Legend#unpacked
 

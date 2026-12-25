@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (4507292 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 10 raw-word lines |
-| Functions named and described | pass, 22 of 22 named (0 author symbols), 22 of 22 described (3 by rule, 13 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 434 of 437 (99.31%) |
+| Bytes classified (4517408 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 4 raw-word lines |
+| Functions named and described | pass, 17 of 17 named (0 author symbols), 17 of 17 described (1 by rule, 7 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 437 of 437 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 516 of 521 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 540 of 540 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 16354 |
-| code | 1918 |
-| data | 4489010 |
-| padding | 10 |
+| asset | 22300 |
+| code | 1930 |
+| data | 4493175 |
+| padding | 3 |
 
 ## Code units
 
@@ -28,11 +28,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Space Ace (1990)(ReadySoft)(Disk 1 of 5)(Boot & 5)[cr PNA][t +1 PNA].adf:bootblock | 1 | 7 | 1 |
 | logged disk load from Space Ace (1990)(ReadySoft)(Disk 1 of 5)(Boot & 5)[cr PNA][t +1 PNA].adf boot-block load | 1 | 92 | 3 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 71 | 5 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 167 | 5 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 105 | 4 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 32 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 258 | 6 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 154 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 29 | 1 |
 
 ## Cases handled
@@ -47,7 +44,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Space Ace (1990)(ReadySoft)(Boot & 5)[cr PNA][t +1 PNA]/Space Ace (1990)(ReadySoft)(Disk 1 of 5)(Boot & 5)[cr PNA][t +1 PNA].adf: the boot block reads 16896 bytes from disk offset 450560 to an address (found statically); recovered as a unit
 - prefix run f150 ignored: it logged 120989 PCs the canonical run never executed (not a prefix of it)
 - prefix run f300 ignored: it logged 120989 PCs the canonical run never executed (not a prefix of it)
-- 353 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 6 first-run image unit(s) in 1 version group(s); 364 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
+- runtime segment an address (play-deep-prp8boot): 175 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-prp8boot): 149 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-prp8boot): 29 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate+address
 - Space Ace (1990)(ReadySoft)(1)[cr PNA][t +1 PNA]/Space Ace (1990)(ReadySoft)(Disk 2 of 5)(1)[cr PNA][t +1 PNA].adf: blocks 2-1759 (bytes 1024-901120) outside the filesystem hold data, not code (opcode density 0.003, entropy 6.90)
 - Space Ace (1990)(ReadySoft)(2)[cr PNA][t +1 PNA]/Space Ace (1990)(ReadySoft)(Disk 3 of 5)(2)[cr PNA][t +1 PNA].adf: blocks 2-1759 (bytes 1024-901120) outside the filesystem hold data, not code (opcode density 0.003, entropy 6.79)
 - Space Ace (1990)(ReadySoft)(3)[cr PNA][t +1 PNA]/Space Ace (1990)(ReadySoft)(Disk 4 of 5)(3)[cr PNA][t +1 PNA].adf: blocks 2-1759 (bytes 1024-901120) outside the filesystem hold data, not code (opcode density 0.002, entropy 6.67)
@@ -79,36 +79,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `save_custom_state_and_fill_table`: Saves DMACONR and INTENAR from the custom registers into global variables at offsets 4368 and 4370 in the structure pointed to by a5.
-- `zero_word_and_load_pointers`: Loads the address at offset 9600 from a0 into a1, stores a zero longword through a0 with post-increment, then loads an address at offset 4226 from a5 into a0.
-- `wait_for_button_then_open_library`: Calls another routine, then polls CIAA port A bit 6 in a loop; while that bit is set it clears the corresponding bit (selected by d2 modulo 8) in a byte pointed to by a6.
-- `frag_movea_jsr_ori`: Short code fragment that copies a0 to a1, then calls another routine, then merges 0 into d0.
-- `frag_move_moveq_rts`: Short code fragment that copies the memory at an offset from a0 to the memory at an offset from a6, then copies 32800 to the memory at an offset from a6, then loads 0 into d0, then returns.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
+- `setup_copper_list_and_dma`: Builds a copper list and a table of display values in memory, clears a block of memory and writes the custom chip registers to set up the copper, DMA and interrupt enables.
 - `wait_and_program_blitter`: Swaps two stored values, waits until the blitter busy flag clears, then writes blitter registers with masks and a fixed control word for a copy operation.
 - `program_blitter_row_entries`: Waits until the blitter is idle, writes mask and control values into its registers, then programs a sequence of row address entries computed from the inputs.
-- `copy_sprite_data_to_chip_memory`: Calls another routine, then checks a countdown byte at offset 3862 in the structure pointed to by a5; if nonzero it decrements and returns.
+- `advance_cursor_copy_record`: Counts down a delay counter and, every seventh call, advances a cursor through a byte table to its next entry.
 - `program_blitter_fill_setup`: Waits for the blitter to become idle, then writes zero and constant words to its registers and address values to its pointer fields, setting up a fixed blit.
-- `update_blitter_row_addresses`: Reads a word counter at offset 4376 in the structure pointed to by a5; if zero it decrements a word at offset 4372 and sets d7 to 23.
+- `update_wave_offsets_table`: Updates a table of positions with wrap-around steps, reversing their direction on a periodic counter.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `frag_movem_bsr_move_jsr_moveq_rts`: Short code fragment that saves registers on the stack, then calls another routine, then copies an address to a fixed memory address, then calls another routine, then restores saved registers from the stack, then loads 0 into d0, then returns.
-- `decode_arithmetic_bitstream_pixels`: Decodes an arithmetic-coded bitstream from a source buffer into a pixel buffer, using two Huffman tables to select literal-copy or run-length operations per symbol.
-- `read_run_header_and_fill_block`: Reads a 32-bit value from the source stream pointed to by a0, stores its low byte through the pointer in a5, sets the extend flag via CCR, and rotates right by one bit.
-- `decode_variable_length_run_data`: Contains two code paths.
+- `decode_bitstream_to_palette_buffer`: Copies data from a source table into a work buffer, then decodes a bitstream by reading control bits via a helper routine: for each decoded token it either copies bytes from an earlier position in the buffer (back-reference) or reads eight individual bits to form a new byte, writing results into a destination buffer.
+- `read_word_and_shift_result`: Reads a longword from the address pointed to by a0 (pre-decremented), stores its low byte into a global variable via a5, sets the condition code register to 16, rotates the loaded value right through carry, and returns.
+- `count_set_bits_in_word`: Counts the number of set bits in a 32-bit register by shifting right one bit at a time, calling another routine when the shifted value reaches zero to reload it, and accumulating the carry flag into a result register over a loop controlled by a counter.
+- `copy_data_and_poll_joystick`: Disables interrupts, copies bytes from a source table in chip RAM to a destination buffer until a fixed end address is reached, calls two subroutines, writes a value to the COLOR00 register while incrementing it, then polls bits 6 and 7 of the CIAA port A register for joystick input and branches accordingly.
+- `disable_interrupts_and_delay`: Disables interrupts by writing to the INTENA register, then busy-waits in a loop decrementing a counter from an address down to zero before returning.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `decompress_boot_data_and_reset`: Disables interrupts, copies a block of data from chip RAM to low memory via a byte loop, then calls two subroutines.
-- `disable_interrupts_and_delay`: Writes 16384 to INTENA to disable interrupts, then busy-waits by decrementing a counter loaded with a fixed address until it reaches zero.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `initialize_hardware_and_restore_registers`: Disables interrupts via INTENA, restores all data and address registers from a saved block at a fixed address, clears a global byte at 56608, then initializes CIA chips by writing control registers on both CIAs.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `configure_custom_chips_and_jump`: Disables interrupts via INTENA, sets DMACON to 3199, configures CIAB port B direction register with three successive bitwise operations, masks interrupt control registers on both CIAs, clears all pending interrupts via INTREQ, writes ADKCON twice (first 32767 then 38144), and DSKSYNC to 17545.
+- `initialize_hardware_and_jump_obfuscated`: Enables all interrupts and DMA channels, configures CIA port directions and interrupt control registers, clears eight sprite control words, copies 3968 bytes of data into chip RAM at address 256, then computes an indirect target by inverting a value read from that buffer, XORing it with a constant, adding the result to the buffer pointer, and jumping there.

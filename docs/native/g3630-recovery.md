@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (902656 top-level bytes in 48 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 64 raw-word lines |
-| Functions named and described | pass, 44 of 44 named (0 author symbols), 44 of 44 described (24 by rule, 19 by the local model) |
+| Functions named and described | pass, 57 of 57 named (0 author symbols), 57 of 57 described (31 by rule, 25 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 231 of 231 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 1557 of 1557 instructions identical in start and length, 0 mismatches |
@@ -27,8 +27,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| run | 2 | 687 | 14 |
-| endcli | 2 | 208 | 2 |
+| run | 2 | 687 | 23 |
+| endcli | 2 | 208 | 6 |
 | Final Assault (1988)(Infogrames).adf:biv | 2 | 59 | 11 |
 | Final Assault (1988)(Infogrames).adf:load | 3 | 163 | 2 |
 | Final Assault (1988)(Infogrames).adf:bootblock | 1 | 38 | 2 |
@@ -75,13 +75,26 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_and_process_3`: Initializes multiple global variables with zero or specific values, processes data pointers, and performs conditional operations based on status flags.
 - `initialize_structure`: Initializes multiple fields in a data structure with zero or specific values, processes pointers, and performs conditional operations based on a status flag.
 - `initialize_and_process`: Initializes multiple global variables with zero or specific values, processes data pointers, and performs conditional operations based on structure offsets before jumping to an unresolved address.
+- `initialize_entity`: Initializes entity data by copying values from a table, setting flags, and performing conditional operations based on stored values.
+- `frag_move_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then jumps to the address in a6.
 - `check_and_modify_flag`: Tests a bit in a global variable and conditionally modifies another global variable's byte.
 - `process_entity_data`: Loads and processes multiple data fields from a table using an index from a global variable, then stores results into a structure.
+- `frag_move_lsl_tst_bne_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then copies 1000 to d1, then jumps to another point in the code.
+- `frag_move_lsl_tst_bne_moveq_bra`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to d1, then copies d1 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to another point in the code.
+- `store_and_loop_copy`: Stores data from memory locations into global variables, performs several memory operations including storing and copying bytes, then executes a loop that copies data between memory locations based on counter values.
+- `load_and_copy_byte`: Loads a byte from a calculated offset in memory, stores it in a global variable, then performs a loop that copies bytes between memory locations based on counter values.
+- `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
+- `frag_clr_moveq_add_lsr_move_bra`: Short code fragment that clears the memory at an offset from a1, then loads 4 into d2, then adds a1 to d2, then shifts d2 right by 2, then copies d2 to the memory at an offset from a1, then jumps to another point in the code.
+- `clear_and_update_pointers`: Clears a memory location, updates several pointers and data fields, then performs conditional updates to a global variable before jumping to another routine.
 
 ### endcli
 
 - `find_max_and_prepare_buffer_2`: Walks a linked list to find the maximum value in a field, writes a header with that value, fills a buffer with sequential words, and sets up a stack frame for a subsequent call.
 - `frag_move_bra_2`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
+- `initialize_and_decrement`: Initializes a value in memory, makes several library calls with different parameters, clears a memory location, and decrements a counter if it's positive.
+- `frag_moveq_movea_jsr_lsl_move_bra`: Short code fragment that loads 16 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then shifts d1 left by 2, then copies an indexed entry from a0 to d2, then shifts d2 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then jumps to another point in the code.
+- `update_and_branch`: Updates a register with a calculated value, performs a library call, then branches to another routine based on a conditional test of the updated value.
+- `frag_move_lsl_tst_bne_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
 
 ### Final Assault (1988)(Infogrames).adf:biv
 

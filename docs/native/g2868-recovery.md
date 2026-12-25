@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (914048 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 6 raw-word lines |
-| Functions named and described | pass, 56 of 56 named (0 author symbols), 56 of 56 described (22 by rule, 32 by the local model) |
+| Functions named and described | pass, 58 of 58 named (0 author symbols), 58 of 58 described (23 by rule, 33 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 983 of 983 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1262 of 1262 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1275 of 1275 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 5873 |
-| code | 4466 |
-| data | 101499 |
+| asset | 5861 |
+| code | 4530 |
+| data | 101447 |
 | padding | 930 |
 | unused | 801280 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Beyond the Ice Palace.adf:load | 2 | 152 | 5 |
 | Beyond the Ice Palace.adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 460 | 16 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 473 | 18 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 82 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 46 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 512 | 27 |
@@ -80,9 +80,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bclr_move_rts`: Short code fragment that clears bit 6 of a fixed memory address, then copies 127 to a fixed memory address, then copies 136 to a fixed memory address, then returns.
 - `handle_keyboard_interrupt`: Reads a byte from the keyboard serial register, modifies it via bitwise operations, and writes the result to a table at an offset determined by the input, then clears an interrupt bit and returns via an exception.
 - `process_joystick_input`: Reads joystick port data, calculates a bitmask based on direction and button states, and uses a lookup table to update a global variable and several other memory locations.
+- `frag_tst_beq_clr_move_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then clears a fixed memory address, then copies 12 to a fixed memory address, then copies 11 to a fixed memory address, then copies 1 to a fixed memory address, then returns.
 - `frag_move_movea_bsr`: Short code fragment that copies a0 to the stack, then copies a fixed memory address to a6, then calls another routine, then copies the top of the stack to a0, then copies a fixed memory address to a6.
 - `execute_blt_graphics_sequence`: Calculates memory offsets, configures several hardware registers for bitblock transfer, and enters a loop that calls another routine and updates hardware registers to perform multiple graphical transfers.
 - `wait_for_bit_clear`: Loops while bit 6 of a byte at offset 2 of a structure pointed to by a5 is set, otherwise it returns.
+- `render_font_glyph_columns`: Sets up Amiga blitter registers for a 512-by-2 pixel transfer, then loops over a font data buffer converting each byte to a character index (mapping lowercase to uppercase via bitwise OR with 32, and replacing out-of-range or non-printable values with a period at index 46).
 - `initialize_and_copy_data_buffers`: Clears a large block of memory starting at a global variable and populates several structured buffers by copying data from a table.
 - `trigger_trap_and_loop`: Executes a trap instruction, clears a word in a global variable, and if the value is not three, returns; otherwise it enters an infinite loop.
 

@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (191575 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
 | Functions named and described | pass, 385 of 385 named (0 author symbols), 385 of 385 described (161 by rule, 221 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 4071 of 4071 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 4073 of 4073 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 10401 of 10401 instructions identical in start and length, 0 mismatches |
 
@@ -36,7 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - BobsGarden_v1.0/BobsGarden_v1.0.hdf: hard-disk image (AmigaDOS OFS, 192 blocks): its filesystem parses and all 8 files in it are byte-identical to the extracted tree BobsGarden_v1.0_hdf, which is recovered file by file; no block outside the filesystem holds data
 - 4 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 3906 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 3908 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - BobsGarden_v1.0/BobsGarden_v1.0_hdf/BobsGarden/BobsGarden: crunched executable decrunched by XFDMaster (LeCrunch (xfd), 37716 -> 77064 bytes), 32 of 32 windows confirmed in reference RAM: recovered as a hunk executable
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 7 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 3 jump target, 2 displacement, 2 immediate

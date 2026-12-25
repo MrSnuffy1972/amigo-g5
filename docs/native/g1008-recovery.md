@@ -6,21 +6,21 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (2763148 top-level bytes in 174 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 53 of 53 units identical (bytes and relocations), 194 raw-word lines |
-| Functions named and described | pass, 1118 of 1118 named (0 author symbols), 1118 of 1118 described (281 by rule, 668 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 7143 of 7143 (100.00%) |
+| Bytes classified (2768728 top-level bytes in 182 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 61 of 61 units identical (bytes and relocations), 221 raw-word lines |
+| Functions named and described | pass, 1240 of 1240 named (0 author symbols), 1240 of 1240 described (352 by rule, 715 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 7950 of 7959 (99.89%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 34803 of 34803 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 36262 of 36268 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 571055 |
-| code | 70306 |
-| data | 2048894 |
-| padding | 26301 |
+| code | 75268 |
+| data | 2049494 |
+| padding | 26319 |
 | unused | 46592 |
 
 ## Code units
@@ -74,9 +74,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 19 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 638 | 83 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 164 | 9 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1130 | 63 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1143 | 17 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5791 | 163 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 898 | 93 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 26 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 77 | 6 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 218 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 69 | 5 |
 | Turbo Trax (1995)(Arcane Entertainment)[cr FLT](Disk 1 of 3).adf:TurboTrax.Exe#unpacked | 6 | 7941 | 286 |
 | Turbo Trax (1995)(Arcane Entertainment)[cr FLT](Disk 1 of 3).adf:Galahad#unpacked | 1 | 503 | 28 |
 | ppmore#unpacked | 2 | 2339 | 60 |
@@ -132,7 +140,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - turbo trax (1995)(arcane entertainment)[cr flt](disk 3 of 3)/Turbo Trax (1995)(Arcane Entertainment)[cr FLT](Disk 3 of 3).adf:city/city1.PAK: ByteKiller Data (xfd)-packed, unpacked with ancient (13796 -> 129500 bytes)
 - turbo trax (1995)(arcane entertainment)[cr flt](disk 3 of 3)/Turbo Trax (1995)(Arcane Entertainment)[cr FLT](Disk 3 of 3).adf:city/2cityblocks.PAK: ByteKiller Data (xfd)-packed, unpacked with ancient (97984 -> 128480 bytes)
 - turbo trax (1995)(arcane entertainment)[cr flt](disk 3 of 3)/Turbo Trax (1995)(Arcane Entertainment)[cr FLT](Disk 3 of 3).adf:pak/EndPart.PAK: ByteKiller Data (xfd)-packed, unpacked with ancient (28780 -> 274704 bytes)
-- 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500-unpk00): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500-unpk01): 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -153,9 +160,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address (play-rs-m1500-unpk02): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500-unpk02): 172 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk04): 625 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500): 454 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500-unpk03): 164 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500-unpk04): 626 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-rs-m1500): 480 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500): 4570 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- RAM snapshot an address: 361 executed PCs whose RAM was overwritten before any snapshot match its bytes 581072-584064: recovered as a unit run at an address
+- 364 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 6 first-run image unit(s) in 1 version group(s); 338 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - turbo trax (1995)(arcane entertainment)[cr flt](disk 1 of 3)/Turbo Trax (1995)(Arcane Entertainment)[cr FLT](Disk 1 of 3).adf:TurboTrax.Exe: crunched executable decrunched by XFDMaster (PowerPacker 4.0 (xfd), 40296 -> 85360 bytes), 37 of 39 windows confirmed in reference RAM: recovered as a hunk executable
 - turbo trax (1995)(arcane entertainment)[cr flt](disk 1 of 3)/Turbo Trax (1995)(Arcane Entertainment)[cr FLT](Disk 1 of 3).adf:Galahad: crunched executable decrunched by XFDMaster (PowerPacker 4.0 (xfd), 19888 -> 53188 bytes), 12 of 13 windows confirmed in reference RAM: recovered as a hunk executable
 - turbo trax (1995)(arcane entertainment)[cr flt](disk 3 of 3)/Turbo Trax (1995)(Arcane Entertainment)[cr FLT](Disk 3 of 3).adf:c/ppmore: PowerPacker 3.0 (xfd) stream found by ancient scan (7180 -> 10412 bytes) but only 0 of 6 sampled windows are in reference RAM: not used
@@ -841,6 +851,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
+- `run_initialization_sequence_with_delays`: Loads the custom chip base address into a6, clears a global flag, calls an initialization routine, then waits for 100 iterations via another routine followed by a third call.
+- `wait_for_joystick_fire_sequence`: Decrements a counter in d0 and loops, waiting until bits 8–12 of the word at offset 4 of the structure in a6 equal a specific value, then checks bit 7 of CIAA_PRA; if that bit is clear it stores 255 into a global variable and returns.
+- `adjust_table_entries_by_nibble`: Loops over two parallel tables pointed to by a0 and a1 (entries are 4 bytes apart), comparing each pair of 16-bit words.
+- `populate_pointer_table_and_wait`: Fills four entries in a table at a fixed address with pairs of 16-bit halves of an incrementing pointer (starting at a fixed address, stepping by 5120), stores a code pointer into the structure in a6 at offset 128, then polls bits 8 through 16 of offset 4 in a6 until they equal a fixed address.
+- `frag_move_bsr_lea_tst_bne_rts`: Short code fragment that copies 2 to d0, then calls another routine, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 32 to d0, then calls another routine, then tests d1, then branches if the last result was not zero, then returns.
+- `initialize_pointer_table_and_compare`: Fills four entries in a table at a fixed address with pairs of 16-bit halves of an incrementing pointer (starting at a fixed address, stepping by 5120), then writes two word constants to global addresses.
+- `frag_move_bsr_lea_tst_bne_rts_2`: Short code fragment that copies 1 to d0, then calls another routine, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 32 to d0, then calls another routine, then tests d1, then branches if the last result was not zero, then returns.
+- `fill_address_list_with_stride`: Loops four times starting from a fixed base address, writing the low word of a running 32-bit address at offset 6 and the high word at offset 2 of each 8-byte entry in a table.
+- `frag_move_bsr_lea_tst_bne_rts_3`: Short code fragment that copies 1 to d0, then calls another routine, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 32 to d0, then calls another routine, then tests d1, then branches if the last result was not zero, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
 - `clear_memory_and_call_2`: Fills a memory range with zeros, then conditionally calls several functions based on their return values.
 - `frag_lea_movea_moveq_btst_beq_jsr_move`: Short code fragment that loads the address of a location in the code into a5, then copies a fixed memory address to a6, then loads 0 into d1, then tests bit 0 of the memory at an offset from a6, then branches if the last result was zero, then calls another routine (2 times in a row), then copies d1 to the memory at an offset from a5, then returns.
 - `call_open_library_3`: Library stub: loads its arguments and the exec library base, calls OpenLibrary and returns its result to the caller.
@@ -1090,6 +1112,140 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `increment_table_values_3`: Iterates through two arrays of words and adjusts the values in the second array to incrementally approach the values in the first array based on bitwise differences at different bit positions.
 - `manage_animation_counters`: Manages animation frame counters and timing values, updates global variables with computed results from table lookups, and performs bitwise operations on status flags during rendering cycles.
 - `update_global_values`: Updates global variables and performs bitwise operations on registers while managing state transitions based on comparison results.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `parse_audio_sample_table_2`: Iterates through a data structure to calculate sample lengths and offsets, populating a table of audio channel descriptors with volume, length, pointer, and pitch values.
+- `initialize_audio_and_dma_registers`: Enables interrupt bit 13 in the custom chip's interrupt request register, loads a value from a global variable into the blitter control register, zeroes all four audio channel volume registers (AUD0L through AUD3L), and sets the DMA control register to enable only the blitter.
+- `clamp_counter_and_decode_sprites`: Clamps a global counter to a maximum of 32 by adding a table value and resetting it if it overflows, then loads the hardware base address into a5.
+- `frag_bra_36`: Short code fragment that jumps to another point in the code.
+- `frag_bra_37`: Short code fragment that jumps to another point in the code.
+- `frag_bra_38`: Short code fragment that jumps to another point in the code.
+- `frag_bra_39`: Short code fragment that jumps to another point in the code.
+- `frag_bra_40`: Short code fragment that jumps to another point in the code.
+- `frag_bra_41`: Short code fragment that jumps to another point in the code.
+- `frag_bra_42`: Short code fragment that jumps to another point in the code.
+- `frag_bra_43`: Short code fragment that jumps to another point in the code.
+- `frag_bra_44`: Short code fragment that jumps to another point in the code.
+- `frag_bra_45`: Short code fragment that jumps to another point in the code.
+- `frag_bra_46`: Short code fragment that jumps to another point in the code.
+- `initialize_object_and_decode_data`: Decodes variable-length data from a table into four sub-structures at offsets 1750, 1808, 1866, and 1924 of the object in a0, then calls another routine four times to process entries for types 1, 2, 4, and 8.
+- `decode_variable_length_instruction`: Reads a header byte from the stream pointed to by a2, determines operand size and type from its sign and low nibble, then writes decoded values (a word length, optional data bytes, and optionally four longs copied from a table at offset 80 of the structure in a0) into the output record pointed to by a1.
+- `nop_padding_5`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `nop_padding_6`: Padding: one no-op instructions followed by a return to the caller, so calling it has no effect on any register or memory.
+- `frag_nop_bra_6`: Short code fragment that pauses for one no-operation step, then jumps to another point in the code.
+- `frag_bra_47`: Short code fragment that jumps to another point in the code.
+- `frag_bra_48`: Short code fragment that jumps to another point in the code.
+- `empty_stub_14`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_nop_bra_7`: Short code fragment that pauses for one no-operation step, then jumps to another point in the code.
+- `frag_bra_49`: Short code fragment that jumps to another point in the code.
+- `frag_bra_50`: Short code fragment that jumps to another point in the code.
+- `empty_stub_15`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_nop_bra_8`: Short code fragment that pauses for one no-operation step, then jumps to another point in the code.
+- `frag_bra_51`: Short code fragment that jumps to another point in the code.
+- `frag_bra_52`: Short code fragment that jumps to another point in the code.
+- `frag_bra_53`: Short code fragment that jumps to another point in the code.
+- `frag_clr_move_cmpi_bge_rts_2`: Short code fragment that clears the memory at an offset from a1, then copies the memory at an offset from a1 to d1, then compares d1 with 32, then branches if the comparison was greater or equal, then copies d1 to the memory at an offset from a0, then copies d1 to the memory at a0, then returns.
+- `empty_stub_16`: Empty routine: returns to the caller immediately without doing anything.
+- `dispatch_on_d0_value`: Tests the word in d0: if zero it branches to another routine, if equal to 70 it branches to yet another target.
+- `binary_search_threshold_table`: Reads a word from offset 8 of the structure in a1 as an index and computes a pointer into a table at offset 70 of the structure in a0, then performs a binary search comparing the word at offset 26 of the structure in a1 against four signed thresholds at successive offsets from that base.
+- `search_threshold_table_for_value`: Compares the word in d1 against four signed thresholds stored at successive negative offsets from a4 (at -18, -10, -6, and -4), branching to different handlers when a threshold is exceeded.
+- `frag_clr_rts_6`: Short code fragment that clears the memory at an offset from a1, then returns.
+- `branch_on_sign_byte`: Reads a word from the structure in a1 into d1, another word at offset 18 into d0, and a word from the address in a0 into d2; subtracts a global constant from d2 and loads a byte from a table indexed by that result.
+- `frag_andi_movea_add_move_rts_2`: Short code fragment that masks d1 with 15, then copies the memory at an offset from a1 to a4, then adds d1 to d1, then copies an indexed entry from a4 to the memory at an offset from a3, then returns.
+- `frag_move_rts_7`: Short code fragment that copies d0 to the memory at an offset from a3, then returns.
+- `clamp_value_min`: Copies a word from memory at offset 20 of a1 into d1, subtracts a word from memory at offset 0 of a1 from d1, masks d1 with 4095, loads 113 into d2, compares d1 with d2, branches if d1 is greater than or equal to d2, copies d2 into d1, stores d1 in memory at offset 20 of a1, then stores d1 in memory at offset 6 of a3.
+- `clamp_value_max`: Copies a word from memory at offset 20 of a1 into d1, adds a word from memory at offset 0 of a1 to d1, compares d1 with 856, branches if d1 is greater than or equal to 856, copies 856 into d1, clears the memory at offset -2 of a1, stores d1 in memory at offset 20 of a1, then stores d1 in memory at offset 6 of a3.
+- `adjust_speed_and_read_table`: Reads a word at offset 6 of the structure in a1 and negates it if the word at offset 30 is negative, storing the result back.
+- `frag_tst_bpl_neg_rts_3`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was not negative, then negates the memory at an offset from a1, then returns.
+- `clamp_position_to_maximum`: Loads a maximum value from offset 22 of the structure in a1 and returns immediately if it is zero.
+- `clamp_position_and_search_table`: Adds a word at offset 20 of the structure in a1 to d1, clamps it to d2 if greater, clears words at offsets 22 and -2 when clamped, then stores the result at offset 20.
+- `frag_bsr_bra_3`: Short code fragment that calls another routine, then jumps to another point in the code.
+- `split_word_into_fields_3`: Reads the word at offset 6 of the structure in a1; if nonzero, stores its low nibble as a word at offset 36 when that nibble is nonzero, and stores its high nibble shifted right by 2 as a byte at offset 34 when that nibble is nonzero.
+- `mask_and_test_counter_byte`: Masks the byte at offset 29 of the structure in a1 with 127 into d0, then loads the byte at offset 27 into d2.
+- `frag_tst_bpl_not_bra_5`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was not negative, then inverts d0, then jumps to another point in the code.
+- `compute_position`: Shifts d0 right by 2 bits, loads a byte from offset 64 of a0 indexed by the shifted d0 into d0, multiplies it with a word at offset 30 of a1, shifts the result right by 7 bits, checks if a byte at offset 29 of a1 is negative, negates the result if so, adds a word at offset 20 of a1 to the result, stores the final value at offset 6 of a3, and updates a byte at offset 28 of a1.
+- `frag_move_lea_tst_beq_mulu_lsr_movea_rt_2`: Short code fragment that copies a0 to the stack, then loads the address of a location in the code into a0, then tests the memory at a0, then branches if the last result was zero, then copies the memory at an offset from a1 to d1, then multiplies d1 by a location in the code (unsigned), then shifts d1 right by 5, then copies d1 to the memory at an offset from a3, then copies the top of the stack to a0, then returns.
+- `frag_bsr_2`: Short code fragment that calls another routine.
+- `clamp_byte_and_scale_result`: Adds the word at offset 0 of the structure in a1 to the byte at offset 5 into d1; if the sum is negative, zeroes d1 and clears the word at offset -2.
+- `split_nibbles_into_fields_3`: Reads the word at offset 6 of the structure in a1 and, if it is nonzero, stores its low nibble as a word at offset 42 and its high nibble shifted right by 2 as a byte at offset 40, then returns.
+- `frag_moveq_and_move_beq_add_subq_st_bra_2`: Short code fragment that loads 127 into d0, then masks d0 with the memory at an offset from a1, then copies the memory at an offset from a1 to d2, then branches if the last result was zero, then adds d0 to d0, then subtracts 1 from d2, then branches if the last result was zero, then sets d0 to all ones, then jumps to another point in the code.
+- `frag_tst_bpl_not_bra_6`: Short code fragment that tests the memory at an offset from a1, then branches if the last result was not negative, then inverts d0, then jumps to another point in the code.
+- `scale_value_from_lookup_table`: Shifts d0 right by 2, uses the result as an index into a byte table at offset 64 of the structure in a0, multiplies that byte by a word at offset 36 of the structure in a1, then shifts the product right by 7.
+- `clamp_value_and_accumulate_byte`: Clamps d0 to a maximum of 40, multiplies that value by a global constant shifted right by 5, and stores the result at offset 8 of the structure in a3.
+- `update_timers_and_shift_position`: If d0 is nonzero and the byte at offset 46 of the structure in a1 is nonzero, reads a byte from a table indexed by that value plus the byte at offset 47, adds it to offset 47, and clears offset 47 if the result is negative.
+- `frag_move_sub_ble_add_rts_3`: Short code fragment that copies the memory at an offset from a1 to d1, then subtracts d1 from the memory at an offset from a1, then branches if the comparison was less or equal, then adds d1 to d1, then adds d1 to the memory at an offset from a1, then returns.
+- `frag_move_rts_8`: Short code fragment that copies 1 to the memory at an offset from a1, then returns.
+- `frag_clr_move_add_st_rts_3`: Short code fragment that clears the memory at an offset from a1, then copies the memory at an offset from a1 to d1, then adds d1 to d1, then copies d1 to the memory at an offset from a0, then sets the memory at an offset from a0 to all ones, then returns.
+- `index_global_table_by_doubled_value`: Loads a base address from a global variable, doubles d1, adds it to the base to form an indexed pointer, and stores that pointer at offset 2 of the structure in a0.
+- `clear_fields_copy_word`: Clears a word at offset 4 of the structure in a1 and a word at offset -2 of the structure in a0, copies the word from offset 6 of a1 into offset 34 of a0, then clears a byte at offset -4 of a0 before returning.
+- `frag_bra_54`: Short code fragment that jumps to another point in the code.
+- `frag_bra_55`: Short code fragment that jumps to another point in the code.
+- `frag_bra_56`: Short code fragment that jumps to another point in the code.
+- `frag_bra_57`: Short code fragment that jumps to another point in the code.
+- `frag_bra_58`: Short code fragment that jumps to another point in the code.
+- `frag_bra_59`: Short code fragment that jumps to another point in the code.
+- `frag_bra_60`: Short code fragment that jumps to another point in the code.
+- `frag_bra_61`: Short code fragment that jumps to another point in the code.
+- `frag_clr_moveq_and_move_rts_4`: Short code fragment that clears the memory at an offset from a1, then loads 15 into d2, then masks d2 with the memory at an offset from a1, then copies d2 to the memory at an offset from a1, then returns.
+- `frag_clr_moveq_and_bne_bclr_rts_2`: Short code fragment that clears the memory at an offset from a1, then loads 1 into d2, then masks d2 with the memory at an offset from a1, then branches if the last result was not zero, then clears bit 1 of a fixed memory address, then returns.
+- `set_cia_pra_bit_and_update`: Sets bit d2 in the CIAA_PRA register.
+- `updates_position_word_and_clamps`: If d0 is nonzero, stores a word read from the table in a0 (indexed by d0 plus the word at offset 8 of a1) into the word at offset 26 of a1, then clears the word at offset 4 and masks the word at offset 6 to its low four bits, and calls the routine that computes, masks and clamps the position word at offset 20.
+- `frag_clr_moveq_and_move_rts_5`: Short code fragment that clears the memory at an offset from a1, then loads 15 into d2, then masks d2 with the memory at an offset from a1, then copies d2 to the memory at an offset from a1, then returns.
+- `clear_word_and_set_flags`: Clears a word at offset 4 of the structure in a1, masks the low nibble of the word at offset 6 into d2, stores that byte at offset 33 of a1, then tests bit 2 of the word at offset 6 and conditionally sets a byte at offset 32 of a1 before returning.
+- `frag_clr_rts_7`: Short code fragment that clears the memory at an offset from a1, then returns.
+- `frag_clr_moveq_and_mulu_addi_move_rts_2`: Short code fragment that clears the memory at an offset from a1, then loads 15 into d2, then masks d2 with the memory at an offset from a1, then multiplies d2 by 72 (unsigned), then adds 596 to d2, then copies d2 to the memory at an offset from a1, then returns.
+- `decrement_counter_and_compute`: Clears a word at offset 4 of a1, masks the low nibble of offset 6 into d2, and if nonzero decrements a byte counter at offset 49 of a1.
+- `frag_move_rts_9`: Short code fragment that copies a location in the code to the memory at an offset from a1, then returns.
+- `clear_command_and_mask_flags`: Clears the word at offset 4 of the structure in a1, masks the word at offset 6 with 15 and stores the result as a byte at offset 39, then tests bit 2 of the word at offset 6 and if set writes a nonzero byte to offset 38 before returning.
+- `process_command_entries_from_table`: Clears the byte at offset 38 of the structure in a1 and returns, or sets a default value of 36 at offset 4 and masks offset 6 with 15.
+- `reset_timer_and_scale_speed`: Stores 44 as a word at offset 4 of a1, masks the low nibble of offset 6 into d2, and if that value is zero clears words at offsets 4 and 10 of a1 and at offset 8 of a3.
+- `frag_subq_bne_clr_rts_3`: Short code fragment that subtracts 1 from the memory at a1, then branches if the last result was not zero, then clears the memory just below a1 (moving a1 down), then clears the memory at an offset from a1, then clears the memory at an offset from a3, then returns.
+- `set_value_and_load_table_word`: Stores 48 as a word at offset 4 of a1.
+- `frag_clr_rts_8`: Short code fragment that clears the memory at an offset from a1, then returns.
+- `frag_subq_bne_clr_move_bra_3`: Short code fragment that subtracts 1 from the memory at a1, then branches if the last result was not zero, then clears the memory at an offset from a1, then copies the memory at an offset from a1 to the memory at an offset from a3, then jumps to another point in the code.
+- `frag_clr_moveq_and_move_rts_6`: Short code fragment that clears the memory at an offset from a1, then loads 15 into d1, then masks d1 with the memory at an offset from a1, then copies d1 to the memory at an offset from a0, then clears the memory at an offset from a0, then returns.
+- `handle_porta_interrupt_dma`: Tests bit 1 of the CIAB_ICR register and if set writes 25 to CIAB_CRB, loads a DMA control word from a table into DMACON, stores a long value from a table into a global variable at address 78 in chip RAM, then sets bit 13 of INTREQ to acknowledge the interrupt before executing rte.
+- `configure_audio_channels_3`: Tests bit 1 of CIAB_ICR and if set writes length and location values from a data table into the AUD0LEN, AUD0LCH, AUD1LEN, AUD1LCH, AUD2LEN, AUD2LCH, AUD3LEN, and AUD3LCH registers for all four audio channels, stores a long value into a global variable at address 78 in chip RAM, then sets bit 13 of INTREQ to acknowledge the interrupt before executing rte.
+- `fall_through_entry_2`: Entry point part-way through straight-line code: runs one instruction (or.b) and then falls through into the code that follows, with no return of its own.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `tiny_nop_rte`: Small routine of 2 instructions that does nothing for one instruction, then returns from the exception.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_bsr_move_ori`: Short code fragment that calls another routine, then copies 3 to d7, then calls another routine (2 times in a row), then merges 0 into d0, then calls another routine (2 times in a row), then copies d1 to d7, then merges 0 into d0.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
+- `clear_bitmask_tiles_and_copy_sprites`: Sets bits in a hardware control byte via a pointer, polls another routine until a status byte becomes zero, then builds a table of five 32-bit entries spaced ten thousand bytes apart.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `init_tile_map_pointers`: Stores the address of a tile data table into two global pointer variables, then fills four eight-byte entries starting at offset 460 in a separate structure with word pairs derived from that base address incremented by 10240 each iteration.
+- `apply_bitmask_to_tile_table`: Reads two bytes from a0 as row and column indices to compute an offset into a tile table at a fixed address, then loops 32 times per outer iteration applying a bitmask from the structure in a3 (ORing five longwords spaced 128 bytes apart, inverting, and ANDing with each of four longwords per entry) against a replacement pattern loaded from a global table.
+- `frag_bsr_clr_ori_st_move`: Short code fragment that calls another routine, then clears a fixed memory address, then merges 0 into d0, then sets a fixed memory address to all ones, then merges 0 into d0 (3 times in a row), then copies an address to the memory at an offset from a6, then merges 0 into d0.
+- `empty_stub_17`: Empty routine: returns to the caller immediately without doing anything.
+- `fall_through_entry_3`: Entry point part-way through straight-line code: runs one instruction (ori.b) and then falls through into the code that follows, with no return of its own.
+- `copy_data_block_to_global`: Computes a source offset from a byte at offset 3 of a structure pointed to by a global pointer, subtracts 16, multiplies by 40, and uses it with an additional offset of 12 to locate the source.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `wait_for_bit_pattern_sequence`: Decrements a counter in d7 and loops until it reaches zero, polling bits 8 through 16 of the word at offset 4 of the structure in a6.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `parse_token_stream_accumulate`: Iterates through a byte stream pointed to by a0, reading two-byte tokens.
+- `scan_and_match_character_codes`: Loops through a null-terminated buffer in a0 reading bytes one at a time, skipping spaces and accumulating an OR flag when a space follows a non-space.
+- `calculate_display_window_parameters`: Computes pixel offsets from global variables and the word at offset 2 of the structure in a2, then writes display control values into the structure in a6 including dimensions at offsets 96 and 102, a color value of a fixed address at offset 68, and bit-plane configuration words at offsets 64 and 66.
+- `setup_display_window_parameters`: Computes a starting pointer from offset 8 of the structure in a2 adjusted by a pixel-coordinate-derived byte offset, calculates width and height in characters, stores them in global variables, and writes display control values into the structure in a6 including a base value at offset 100, a constant at offset 64, and shift-based masks at offsets 68 and 70.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `process_data_stream_entries`: Loops over a count stored at the start of a data buffer pointed to by a global variable, reading two bytes per iteration into separate global variables.
+- `frag_lea_move_bsr_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 16 to d0, then calls another routine, then returns.
+- `frag_lea_move_bsr_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then copies 16 to d0, then calls another routine, then returns.
+- `adjust_table_entries_by_nibble_2`: Loops over a count in d0, comparing 16-bit words from two parallel tables pointed to by a0 and a1 (entries spaced 2 bytes apart).
+- `frag_dbra_movem_rts`: Short code fragment that loops back while counting down d7, then restores saved registers from the stack, then returns.
 
 ### Turbo Trax (1995)(Arcane Entertainment)[cr FLT](Disk 1 of 3).adf:TurboTrax.Exe#unpacked
 

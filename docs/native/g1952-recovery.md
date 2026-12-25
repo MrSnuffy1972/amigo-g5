@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (4862648 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 17 of 17 named (0 author symbols), 17 of 17 described (2 by rule, 4 by the local model) |
+| Functions named and described | pass, 19 of 19 named (0 author symbols), 19 of 19 described (2 by rule, 4 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 30 of 30 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 242 of 242 instructions identical in start and length, 0 mismatches |
@@ -28,8 +28,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Kick Off 2 - Return to Europe (Europe) (Addon).adf:bootblock | 1 | 46 | 3 |
 | Kick Off 2 - Return to Europe (Europe) (Addon).ipf#adf:bootblock | 1 | 46 | 3 |
-| logged disk load from Kick Off 2 - Return to Europe (Europe) (Addon).adf boot-block load | 1 | 13 | 0 |
-| logged disk load from Kick Off 2 - Return to Europe (Europe) (Addon).ipf#adf boot-block load | 1 | 13 | 0 |
+| logged disk load from Kick Off 2 - Return to Europe (Europe) (Addon).adf boot-block load | 1 | 13 | 1 |
+| logged disk load from Kick Off 2 - Return to Europe (Europe) (Addon).ipf#adf boot-block load | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 124 | 11 |
 
 ## Cases handled
@@ -69,6 +69,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `allocate_memory_and_copy_block`: Reserves a block of memory at a fixed address through an executive allocation call, performs an executive input/output request, enables interrupts and DMA channels via their control registers, and then copies a run of longwords from a label in the program to low memory before calling another routine.
 - `invoke_unnamed_routine`: An eleven-instruction routine reached by a taken address that invokes one unnamed routine and is called by the memory-allocation-and-input/output routine; its exact actions cannot be described because the decompiler failed.
 - `enable_dma_channels`: A five-instruction routine that enables DMA channels through its control register and is reached only by a taken address; its full behaviour cannot be described because the decompiler failed.
+
+### logged disk load from Kick Off 2 - Return to Europe (Europe) (Addon).adf boot-block load
+
+- `swap_chip_rom_word_blocks`: Stores a long from d0 into the pointer in a0, raises the interrupt mask to level 4, switches the stack pointer to a local table area, then swaps 2236 words between chip RAM starting at address zero and a ROM-resident source table using a dbra loop.
+
+### logged disk load from Kick Off 2 - Return to Europe (Europe) (Addon).ipf#adf boot-block load
+
+- `swap_chip_rom_word_blocks_2`: Stores a long from d0 into the pointer in a0, raises the interrupt mask to level 4, switches the stack pointer to a local table area, then swaps 2236 words between chip RAM starting at address zero and a ROM-resident source table using a dbra loop.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

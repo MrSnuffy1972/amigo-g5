@@ -9,17 +9,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (268234 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
 | Functions named and described | pass, 160 of 160 named (0 author symbols), 160 of 160 described (43 by rule, 106 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2075 of 2075 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 2076 of 2076 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 199956 bytes, 71 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4628 of 4628 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4631 of 4631 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 8120 |
-| code | 8958 |
-| data | 251154 |
+| code | 8964 |
+| data | 251148 |
 | padding | 2 |
 
 ## Code units
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | DrMario.exe | 1 | 80 | 4 |
 | game.slave | 1 | 22 | 4 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2247 | 66 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2250 | 66 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 28 | 15 |
 | DrMario.exe#unpacked | 1 | 2251 | 71 |
 
@@ -36,9 +36,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - DrMario_v1.0/DrMario_v1.0.hdf: hard-disk image (AmigaDOS OFS, 288 blocks): its filesystem parses and all 5 files in it are byte-identical to the extracted tree DrMario_v1.0_hdf, which is recovered file by file; no block outside the filesystem holds data
 - 3 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 1976 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1977 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- DrMario_v1.0/DrMario_v1.0_hdf/DrMario/DrMario.exe: crunched executable unpacked with ancient scan (ByteKiller 3.0 (xfd), 102472 -> 199956 bytes), 74 of 76 windows confirmed in reference RAM, loaded at an address: recovered as u4
+- DrMario_v1.0/DrMario_v1.0_hdf/DrMario/DrMario.exe: crunched executable unpacked with ancient scan (ByteKiller 3.0 (xfd), 102472 -> 199956 bytes), 76 of 76 windows confirmed in reference RAM, loaded at an address: recovered as u4
 - 1 never-loaded region(s), 199956 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)

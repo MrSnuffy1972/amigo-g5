@@ -7,10 +7,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (2808288 top-level bytes in 121 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 13 of 13 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 1015 of 1015 named (36 author symbols), 1015 of 1015 described (234 by rule, 703 by the local model) |
+| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 9 raw-word lines |
+| Functions named and described | pass, 1033 of 1033 named (36 author symbols), 1033 of 1033 described (249 by rule, 706 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3440 of 3440 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 11288 bytes, 0 functions |
+| Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 31364 of 31653 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -36,10 +36,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1416 | 91 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 55 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1416 | 108 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 55 | 5 |
 | Patrician, The (1992)(Ascon)(Disk 1 of 3).adf:Patrician#unpacked | 4 | 1072 | 58 |
-| mdat.2 (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
@@ -52,12 +51,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Patrician: code lead from fmtread (97168 bytes, hunk exe), 0 of 15 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
-- patrician, the (1992)(ascon)(disk 1 of 3)/Patrician, The (1992)(Ascon)(Disk 1 of 3).adf:Songs/mdat.2: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- patrician, the (1992)(ascon)(disk 1 of 3)/Patrician, The (1992)(Ascon)(Disk 1 of 3).adf:Songs/mdat.2: looks code-like by opcode density but its bytes are proven data: UNITFIX: file Songs/mdat.2 (11288 bytes) proven by fmtread TFMX song file: fmtread fmtread-47 whole file proven: TFMX song file: 62 patterns + 39 macros, pointer tables strictly ascending, every pattern ends on a command >= an address, every macro on a stop op and the last macro 
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 59 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 55 immediate, 4 branch displacement
 - patrician, the (1992)(ascon)(disk 2 of 3)/Patrician, The (1992)(Ascon)(Disk 2 of 3).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
 - patrician, the (1992)(ascon)(disk 3 of 3)/Patrician, The (1992)(Ascon)(Disk 3 of 3).adf: blocks 1048-1089 (bytes 536576-558080) outside the filesystem hold data, not code (opcode density 0.004, entropy 6.18)
 - patrician, the (1992)(ascon)(disk 3 of 3)/Patrician, The (1992)(Ascon)(Disk 3 of 3).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
-- 1 never-loaded region(s), 11288 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -1007,6 +1005,23 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `adjust_counter`: Reads a counter value from a global variable, shifts it left by two bits, then uses it as an offset to read a word from a table.
 - `scale_table_offset_value_2`: Calculates an offset into a table using a value from a global variable multiplied by 38, retrieves a 16-bit value from offset 14 of that table entry, multiplies it by a value from a global variable, adds a value from a global variable, and stores the result in that global variable.
 - `add_and_shift_table_values_2`: Adds a 16-bit value from offset 6 of a table to a 16-bit value from offset 8 of the same table, adds this to a 16-bit value in a global variable, shifts the result left by 1, and stores it in the global variable.
+- `find_maximum_computed_value`: Initializes two global variables to zero, then computes a running total by reading a long from a table indexed by four times an index in d7, adding a constant of 5000, conditionally adding another long from the same table if a bit test against a flags word passes, and conditionally adding the value shifted right by 4 bits when two separate index comparisons match.
+- `compare_and_update`: Compares memory values with register contents using multiple conditional jumps, updates counters and memory locations based on comparison results in a complex control flow.
+- `frag_lsr_addi_divu_andi_cmpi_blt_move_r`: Short code fragment that shifts d3 right by 8, then adds 1 to d3, then divides d2 by d3 (unsigned), then masks d2 with 65535, then compares d2 with 129, then branches if the comparison was less, then copies 13 to a fixed memory address, then returns.
+- `frag_cmpi_blt_move_rts`: Short code fragment that compares d2 with 65, then branches if the comparison was less, then copies 12 to a fixed memory address, then returns.
+- `frag_cmpi_blt_move_rts_2`: Short code fragment that compares d2 with 33, then branches if the comparison was less, then copies 11 to a fixed memory address, then returns.
+- `frag_cmpi_blt_move_rts_3`: Short code fragment that compares d2 with 25, then branches if the comparison was less, then copies 10 to a fixed memory address, then returns.
+- `frag_cmpi_blt_move_rts_4`: Short code fragment that compares d2 with 20, then branches if the comparison was less, then copies 9 to a fixed memory address, then returns.
+- `frag_cmpi_blt_move_rts_5`: Short code fragment that compares d2 with 19, then branches if the comparison was less, then copies 8 to a fixed memory address, then returns.
+- `frag_move_rts_2`: Short code fragment that copies 7 to a fixed memory address, then returns.
+- `frag_move_lsr_cmp_bgt_rts`: Short code fragment that copies a fixed memory address to d2, then copies a fixed memory address to d3, then shifts d2 right by 4, then compares d3 with d2, then branches if the comparison was greater, then copies 0 to a fixed memory address, then returns.
+- `frag_lsr_divu_andi_cmpi_blt_move_rts`: Short code fragment that shifts d3 right by 8, then divides d2 by d3 (unsigned), then masks d2 with 65535, then compares d2 with 129, then branches if the comparison was less, then copies 0 to a fixed memory address, then returns.
+- `frag_cmpi_blt_move_rts_6`: Short code fragment that compares d2 with 65, then branches if the comparison was less, then copies 1 to a fixed memory address, then returns.
+- `frag_cmpi_blt_move_rts_7`: Short code fragment that compares d2 with 33, then branches if the comparison was less, then copies 2 to a fixed memory address, then returns.
+- `frag_cmpi_blt_move_rts_8`: Short code fragment that compares d2 with 25, then branches if the comparison was less, then copies 3 to a fixed memory address, then returns.
+- `frag_cmpi_blt_move_rts_9`: Short code fragment that compares d2 with 20, then branches if the comparison was less, then copies 4 to a fixed memory address, then returns.
+- `frag_cmpi_blt_move_rts_10`: Short code fragment that compares d2 with 19, then branches if the comparison was less, then copies 5 to a fixed memory address, then returns.
+- `frag_move_rts_3`: Short code fragment that copies 6 to a fixed memory address, then returns.
 - `update_accumulator_2`: Compares two calculated values derived from memory contents, swaps values if the first is less than or equal to the second, and updates multiple global variables with computed results.
 - `initialize_flags_2`: Sets a specific word value in memory to a fixed constant, updates values in tables based on comparison results, and stores processed data into global variables.
 - `initialize_flags`: Loads a word value from memory, clears bit 2 of that value, stores it back, then calls several routines and compares a value with 5 to determine if to return or continue processing.
@@ -1060,6 +1075,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_ori_tst_bne_rts`: Short code fragment that merges 0 into d1, then tests a fixed memory address, then branches if the last result was not zero, then returns.
 - `frag_move_movea_jsr_tst_bne_rts`: Short code fragment that copies an address to d0, then copies a fixed memory address to a6, then calls another routine (2 times in a row), then tests the memory at a0, then branches if the last result was not zero, then returns.
+- `shutdown_and_free_resources`: Calls two sub-routines, then closes three library handles via exec.CloseLibrary, writing a value from offset 38 of one structure to the custom coprocessor start address register and zeroing the coprocessor wait register.
 - `free_memory_block`: Checks if a memory block pointer is valid, clears the pointer and frees the block through the system memory manager when the pointer is not null.
 
 ### Patrician, The (1992)(Ascon)(Disk 1 of 3).adf:Patrician#unpacked

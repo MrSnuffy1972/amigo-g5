@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (532276 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 19 raw-word lines |
-| Functions named and described | pass, 772 of 772 named (0 author symbols), 772 of 772 described (246 by rule, 319 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 6612 of 6612 (100.00%) |
+| Functions named and described | pass, 771 of 771 named (0 author symbols), 771 of 771 described (246 by rule, 318 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 6645 of 6645 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 16268 of 16268 instructions identical in start and length, 0 mismatches |
 
@@ -34,7 +34,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 80 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 246 | 6 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6960 | 220 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6960 | 219 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 51 | 29 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 372 | 16 |
 | mathtrans.library:mathtrans.library#unpacked | 3 | 7210 | 259 |
@@ -48,7 +48,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 32 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-long-mixed): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 118 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 5372 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 5405 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - 314 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 470 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - mathtrans.library: code lead from fmtread (35156 bytes, hunk exe), 13 of 15 windows confirmed in reference RAM at an address: recovered
@@ -352,7 +352,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_object_state_and_dispatch`: Checks if an object slot is active and, if not, evaluates a specific flag to move an object to new coordinates, update its entry byte, and remove it from a list.
 - `branch_to_handler`: Performs an unconditional short branch to another location.
 - `decrement_and_branch_countdown`: Decrements a longword at offset 5876 of the structure in a4 if it is non-zero, otherwise it sets a value at offset 5978 of the same structure to 5, then branches to another routine.
-- `process_object_state_machine`: Iterates through a state machine based on a status field, executing specific logic branches for different integer values.
 - `handle_object_removal_and_teleportation`: Checks if an object slot is inactive and has a specific flag set; if so, it updates an object field with a value from a global variable, stores a flag, removes the object from a list, updates its coordinates, and calls a library vector and a helper routine.
 - `handle_object_state_transition`: Checks a byte at offset 15 of an object structure for a specific value, and if it matches, updates a state field to 12, calls store_entry_byte_flag, and sets a flag at offset 46 of the main structure to 1 before continuing the state machine dispatch loop.
 - `dispatch_subroutine_and_branch`: Calls a subroutine and then performs an unconditional branch to another location.

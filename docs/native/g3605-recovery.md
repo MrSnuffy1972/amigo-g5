@@ -51,7 +51,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- fast food! (1990)(codemasters)[cr skr]/Fast Food! (1990)(Codemasters)[cr SKR].adf:FASTFOOD: Vice: Huffman compressor with RLE-packed, unpacked with ancient (315348 -> 421356 bytes)
+- fast food! (1990)(codemasters)[cr skr]/Fast Food! (1990)(Codemasters)[cr SKR].adf:FASTFOOD: (Vice) Data Cruncher (xfd)-packed, unpacked with ancient (315348 -> 421356 bytes)
 - fast food! (1990)(codemasters)[cr skr]/Fast Food! (1990)(Codemasters)[cr SKR].adf:fx: (Vic2) Data Cruncher (xfd)-packed, unpacked with ancient (54420 -> 65536 bytes)
 - fast food! (1990)(codemasters)[cr skr]/Fast Food! (1990)(Codemasters)[cr SKR].adf:music: (Vice) Data Cruncher (xfd)-packed, unpacked with ancient (55032 -> 65536 bytes)
 - fast food! (1990)(codemasters)[cr skr]/Fast Food! (1990)(Codemasters)[cr SKR].adf:PROTEC_CODE: (Vice) Data Cruncher (xfd)-packed, unpacked with ancient (4260 -> 4096 bytes)

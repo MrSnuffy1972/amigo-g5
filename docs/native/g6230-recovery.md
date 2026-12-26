@@ -8,17 +8,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (923376 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 352 of 352 named (0 author symbols), 352 of 352 described (169 by rule, 155 by the local model) |
+| Functions named and described | pass, 362 of 362 named (0 author symbols), 362 of 362 described (173 by rule, 161 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1540 of 1540 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 102912 bytes, 57 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5574 of 5574 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 102912 bytes, 67 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 5857 of 5857 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| code | 20442 |
-| data | 626085 |
+| code | 21394 |
+| data | 625133 |
 | padding | 369 |
 | unused | 276480 |
 
@@ -37,7 +37,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2034 | 132 |
 | Full Metal Planete (1989)(Infogrames).adf bytes 22528-113664 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Full Metal Planete (1989)(Infogrames).adf bytes 114176-125952 (code never loaded by a reference run) | 1 | 675 | 57 |
+| Full Metal Planete (1989)(Infogrames).adf bytes 114176-125952 (code never loaded by a reference run) | 1 | 958 | 67 |
 
 ## Cases handled
 
@@ -431,6 +431,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_btst_bne_rts_3`: Short code fragment that tests bit 6 of the memory at an offset from a2, then branches if the last result was not zero, then returns.
 - `frag_move_rts_5`: Short code fragment that copies 33792 to the memory at an offset from a2, then returns.
 - `frag_move_rts_6`: Short code fragment that copies 1024 to the memory at an offset from a2, then returns.
+- `blit_map_viewport_with_scroll`: Looks up a map tile entry via a pointer table indexed by the low word of its parameter, reads two header bytes (a bitmask and a dimension), optionally toggles bit 7 of the first byte and calls another routine when a condition bit is set, then computes a clipped viewport region from global boundary variables.
+- `blit_map_viewport`: Computes a clipped viewport region from global boundary variables and a lookup table, then programs the Amiga blitter with two copier modes (one conditional on bit 14 of a flags word at offset 8 of the frame in a6) to copy map data into chip memory starting at a fixed address.
+- `swap_and_translate_byte_pairs_2`: Swaps bytes between two positions of a buffer, mapping each byte through a translation table at offset 6284 in chip memory as it goes.
 - `parse_percent_format_specifier`: Reads bytes sequentially from the buffer pointed to by a4, checking each against the percent character (37); if a byte is not zero and not 37 it branches away, but when 37 is found it reads the next byte and compares it to 100, branching again if they differ, otherwise calling another routine before looping back.
 - `frag_cmp_bne_bsr_bra_2`: Short code fragment that compares d0 with 108, then branches if the last result was not zero, then calls another routine, then jumps to another point in the code.
 - `pop_format_entry_call_handler`: Compares d0 against the value 115 (the character 's'); if not equal it exits.
@@ -465,3 +468,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_link_move_muls_movea_adda_unlk_rts_2`: Short code fragment that creates a stack frame in a5, then copies the memory at an offset from a5 to d0, then multiplies d0 by 20 (signed), then copies d0 to a0, then adds a fixed memory address to a0, then copies the memory at an offset from a0 to d0, then removes the stack frame held in a5, then returns.
 - `search_table_and_return_zero_on_miss`: Sets up a stack frame, saves d4, pushes the argument at offset 8 of the frame onto the stack, and calls a table-search routine that iterates up to 50 entries with a 20-byte stride.
 - `frag_move_bsr_addq_bra_2`: Short code fragment that copies d4 to the stack, then calls another routine, then adds 2 to a7, then jumps to another point in the code.
+- `function_epilogue_10`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, removes the stack frame with unlk, then returns to the caller.
+- `frag_move_jsr_addq_cmp_bne_cmpi_moveq_b`: Short code fragment that copies the memory at an offset from a5 to the stack, then calls search_table_for_matching_string_2, then adds 4 to a7, then copies d0 to d4, then compares d4 with 65535, then branches if the last result was not zero, then compares the memory at an offset from a5 with 1005, then branches if the last result was not zero, then loads 0 into d0, then jumps to another point in the code.
+- `scan_slot_table_for_active`: Loads a global pointer into a3, clears d4 as an index, and tests a long at offset 12 of the structure; if zero it branches to exit.
+- `initialize_entry_in_slot_table`: Calls another routine via a3, then computes a 512-byte-aligned value from two fields at offsets -8 and -4 of the structure in a3 and stores it at offset 12 while clearing offset 16.
+- `frag_addq_cmp_blt_moveq_bra`: Short code fragment that adds 8 to a2, then adds 1 to d5, then compares d5 with 2, then branches if the comparison was less, then loads 0 into d0, then jumps to another point in the code.
+- `submit_requests_until_success`: Repeatedly fills fields of a global structure pointed to by an absolute address (offsets 28, 36, 40, and 44) with constants and values from the caller's frame, then calls another routine passing that structure.
+- `frag_subq_tst_bgt_moveq_bra_2`: Short code fragment that subtracts 1 from d4, then tests d4, then branches if the comparison was greater, then loads 0 into d0, then jumps to another point in the code.

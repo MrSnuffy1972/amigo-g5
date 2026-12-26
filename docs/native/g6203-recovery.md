@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (922384 top-level bytes in 48 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 15 of 15 units identical (bytes and relocations), 22 raw-word lines |
-| Functions named and described | pass, 474 of 474 named (0 author symbols), 474 of 474 described (189 by rule, 202 by the local model) |
+| Byte-identical reassembly with vasm | pass, 15 of 15 units identical (bytes and relocations), 36 raw-word lines |
+| Functions named and described | pass, 479 of 479 named (0 author symbols), 479 of 479 described (190 by rule, 206 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1179 of 1179 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 31296 bytes, 111 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10292 of 11446 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 31296 bytes, 116 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 10425 of 11579 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 483091 |
-| code | 45520 |
-| data | 92405 |
+| code | 45966 |
+| data | 91959 |
 | padding | 10552 |
 | unused | 290816 |
 
@@ -39,9 +39,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1477 | 74 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1484 | 74 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
-| Evil Dawn (19xx)(Downunder Software)(PD).adf:SPACE (raw code file, load address unknown) | 1 | 3762 | 111 |
+| Evil Dawn (19xx)(Downunder Software)(PD).adf:SPACE (raw code file, load address unknown) | 1 | 3888 | 116 |
 
 ## Cases handled
 
@@ -461,7 +461,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_pattern_data`: Copies pattern data from a source location to multiple destination locations using nested loops with specific offsets and counters.
 - `frag_cmp_ori`: Short code fragment that compares d0 with d0, then merges 0 into d7 (3 times in a row).
 - `copy_tile_data_to_buffer`: Masks d0 to 4 bits, scales it by 4, and uses it to index into a table of pointers at a fixed address to load a source pointer.
-- `load_background_data`: Uses nested loops (inner up to 40 iterations, outer up to 12) to copy tile data.
+- `copy_chip_tile_block_grid`: Copies tile data from a source table at chip memory offset an address into a destination buffer at chip memory offset an address, iterating over 40 columns and 12 rows.
 - `frag_move_add_and_cmp_beq_rts`: Short code fragment that copies a fixed memory address to d0, then adds 1 to d0, then copies d0 to a fixed memory address, then masks d0 with 15, then compares d0 with 0, then branches if the last result was zero, then returns.
 - `advance_frame_counter_and_scroll`: Increments a global word counter at offset 9212 and compares it against 20; when equal, adds 20 to a second global counter at offset 9214 and checks if it reaches 160.
 - `draw_two_adjacent_map_columns`: Reads two global word values as coordinates, adds twenty to each to form the first argument pair and calls another routine, then decrements the first coordinate by one and adjusts the second by nineteen to form a second argument pair and calls the same routine again.
@@ -544,6 +544,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_and_update_global_pointer`: Reads two global variables, combines them with a shift and add to form an index in d0.
 - `frag_lea_bra_2`: Short code fragment that loads the address of the memory at an offset from a0 into a0, then jumps to another point in the code.
 - `frag_move_movea_bra_2`: Short code fragment that copies the memory at a0 (advancing a0) to d1, then copies the memory at a0 (advancing a0) to a1, then copies d1 to the memory at a1, then jumps to another point in the code.
+- `copy_tile_data_two_rows`: Copies tile data from a source table at chip memory offset an address into a destination buffer at chip memory offset 48640, iterating over 20 columns and 2 rows.
 - `validate_and_copy_bitplane_entries`: Calls another routine via an absolute jump-table address, then loads a fixed source address into a0 and a destination base into a1 and clears d7 as a counter.
 - `copy_bitplane_rows_to_work_buffer`: Saves a1 on the stack, reads a base address from offset 24 of the structure in a0 and stores it at offset 28.
 - `iterate_and_check_bitplane_pointers`: Loads a fixed source address into a0 and a destination base into a1, clears d7 as an index, then loops up to 16 times checking whether the word at (a0) equals negative one; if it does not, it branches away.
@@ -557,7 +558,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_movem_clr_cmp_ble_or_sub_bra_2`: Short code fragment that saves registers on the stack, then clears d4, then compares d1 with d3, then branches if the comparison was less or equal, then merges 2 into d4, then subtracts d3 from d1, then jumps to another point in the code.
 - `frag_sub_move_cmp_ble_or_bra_2`: Short code fragment that subtracts d1 from d3, then copies d3 to d1, then compares d0 with d2, then branches if the comparison was less or equal, then merges 1 into d4, then subtracts d2 from d0, then jumps to another point in the code.
 - `compute_table_index_from_bounds`: Subtracts d0 from d2 to get a difference, stores it in d2 and copies it to d0 as the upper bound.
-- `function_epilogue_6`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.
+- `frag_movem_clr_cmp_ble_or_sub_bra_3`: Short code fragment that saves registers on the stack, then clears d4, then compares d1 with d3, then branches if the comparison was less or equal, then merges 2 into d4, then subtracts d3 from d1, then jumps to another point in the code.
+- `frag_sub_move_cmp_ble_or_bra_3`: Short code fragment that subtracts d1 from d3, then copies d3 to d1, then compares d0 with d2, then branches if the comparison was less or equal, then merges 1 into d4, then subtracts d2 from d0, then jumps to another point in the code.
+- `compute_tile_offset_with_masking`: Subtracts d0 from d2 to get a difference value, indexes into a table at absolute address an address using the difference multiplied by 10.
+- `select_table_word_by_shifts`: Compares d1 shifted right by one against d0, adding two to d4 when d0 is greater; then compares d1 shifted left by one against d0, adding another two if still less; finally compares d0 shifted right by one against the doubled d1 value, adding a last two if d0 is greater.
 - `increment_and_reset_counters`: Starts at a global table address and loops up to 64 times over entries spaced 16 bytes apart.
 - `iterate_sprite_tile_entries`: Computes a scroll-adjusted tile value by reading a global word, shifting it left by 4, adding another global word, then shifting right by 4 and storing the result into a global variable.
 - `compute_sprite_tile_chip_address`: Reads the word at offset 2 of the structure in a0, shifts it right by 4, subtracts a global scroll value, and branches away if the result is non-negative.
@@ -577,6 +581,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_sprite_positions_from_offsets`: Loops up to 6 times over entries in a table pointed to by a0, reading x and y offsets from a1 and adding them to the coordinates stored at offsets 2 and 4 of each 16-byte entry in a global array.
 - `update_object_data_2`: Updates object data by copying values from a source buffer to an object structure, handling termination conditions and maintaining proper indexing through a loop.
 - `copy_pattern_data_2`: Copies pattern data from a source location to multiple destination locations using nested loops with specific offsets and counters.
+- `copy_chip_tile_block_grid_alt`: Copies tile data from a source table at chip memory offset an address into a destination buffer at chip memory offset an address, iterating over 40 columns and 12 rows.
 - `frag_move_add_and_cmp_beq_rts_2`: Short code fragment that copies a fixed memory address to d0, then adds 1 to d0, then copies d0 to a fixed memory address, then masks d0 with 15, then compares d0 with 0, then branches if the last result was zero, then returns.
 - `advance_scroll_counter_and_wrap`: Increments a global word counter at one address and checks if it reaches 20.
 - `draw_two_adjacent_map_columns_2`: Reads two global word values as coordinates, adds twenty to each to form the first argument pair and calls another routine, then decrements the first coordinate by one and adjusts the second by nineteen to form a second argument pair and calls the same routine again.

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (922096 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 28 raw-word lines |
-| Functions named and described | pass, 176 of 176 named (0 author symbols), 176 of 176 described (79 by rule, 94 by the local model) |
+| Functions named and described | pass, 180 of 180 named (0 author symbols), 180 of 180 described (80 by rule, 97 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1120 of 1120 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 45568 bytes, 40 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3446 of 3472 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 45568 bytes, 44 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 3509 of 3535 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 17145 |
-| code | 17080 |
-| data | 866355 |
+| code | 17332 |
+| data | 866103 |
 | padding | 12 |
 | unused | 21504 |
 
@@ -29,11 +29,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Nevermind (1989)(Psyclapse)[cr VSN].adf:bootblock | 1 | 6 | 1 |
 | logged disk load from Nevermind (1989)(Psyclapse)[cr VSN].adf boot-block load | 1 | 167 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2416 | 133 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2423 | 133 |
 | Nevermind (1989)(Psyclapse)[cr VSN].adf bytes 1024-1536 (code never loaded by a reference run) | 1 | 0 | 0 |
-| Nevermind (1989)(Psyclapse)[cr VSN].adf bytes 2560-3584 (code never loaded by a reference run) | 1 | 84 | 11 |
+| Nevermind (1989)(Psyclapse)[cr VSN].adf bytes 2560-3584 (code never loaded by a reference run) | 1 | 121 | 14 |
 | Nevermind (1989)(Psyclapse)[cr VSN].adf bytes 6656-7168 (code never loaded by a reference run) | 1 | 88 | 2 |
-| Nevermind (1989)(Psyclapse)[cr VSN].adf bytes 10752-11776 (code never loaded by a reference run) | 1 | 210 | 17 |
+| Nevermind (1989)(Psyclapse)[cr VSN].adf bytes 10752-11776 (code never loaded by a reference run) | 1 | 229 | 18 |
 | Nevermind (1989)(Psyclapse)[cr VSN].adf bytes 623104-628736 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Nevermind (1989)(Psyclapse)[cr VSN].adf bytes 629248-633856 (code never loaded by a reference run) | 1 | 111 | 1 |
 | Nevermind (1989)(Psyclapse)[cr VSN].adf bytes 634368-648704 (code never loaded by a reference run) | 1 | 31 | 1 |
@@ -52,6 +52,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - nevermind (1989)(psyclapse)[cr vsn]/Nevermind (1989)(Psyclapse)[cr VSN].adf: bytes 629248-633856 look like code no run loaded: recovered position-independently (load address unknown)
 - nevermind (1989)(psyclapse)[cr vsn]/Nevermind (1989)(Psyclapse)[cr VSN].adf: bytes 634368-648704 look like code no run loaded: recovered position-independently (load address unknown)
 - nevermind (1989)(psyclapse)[cr vsn]/Nevermind (1989)(Psyclapse)[cr VSN].adf: bytes 649728-667648 look like code no run loaded: recovered position-independently (load address unknown)
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 displacement+displacement
 - nevermind (1989)(psyclapse)[cr vsn]/Nevermind (1989)(Psyclapse)[cr VSN].adf: 9 logged loads cover 51200 bytes of the image
 - nevermind (1989)(psyclapse)[cr vsn]/Nevermind (1989)(Psyclapse)[cr VSN].adf: 18 track-loaded blocks found in recovered runtime segments and classified through them
 - nevermind (1989)(psyclapse)[cr vsn]/Nevermind (1989)(Psyclapse)[cr VSN].adf: blocks 25-1213 (bytes 12800-621568) outside the filesystem hold data, not code (opcode density 0.005, entropy 6.31)
@@ -107,7 +108,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_compressed_data_to_buffer`: Calls another routine with fixed parameters, then checks a global word; if nonzero it calls the retry routine and loops back.
 - `frag_lea_move_bsr_tst_beq_bra_4`: Short code fragment that loads the address of a fixed memory address into a0, then copies an address to d0, then copies 12284 to d3, then calls another routine, then tests a fixed memory address, then branches if the last result was zero, then calls another routine, then jumps to another point in the code, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1.
 - `decompress_run_length_data`: Reads a control byte from the source in a0: if zero it processes 16-bit words, if one it processes bytes.
-- `write_chip_and_global_config_values`: Writes eight fixed 16-bit constants to offsets 142, 144, 148, 150, 154, 160, 256, and 260 through a6, then loads a global pointer into a0 and stores the longword value an address at that address and 8000 at offset 4 from it.
+- `initialize_display_and_interrupts`: Calls a helper routine, then configures the custom chips by writing DMACON to enable DMA channels, sets BPLCON0 and BPLCON2 for the display mode, installs a vertical blank interrupt handler address into a global variable, acknowledges pending interrupts via INTREQR/INTREQ, enables specific interrupts through INTENA, and programs DIWSTRT, DIWSTOP, DDFSTRT, and DDFSTOP for window position and disk read timing.
 - `handle_vertical_blank_interrupt`: Saves all registers, reads and acknowledges the interrupt request register from custom chip memory at offset 30.
 - `frag_lea_move_dbra_rts`: Short code fragment that loads the address of a location in the code into a0, then loads the address of a fixed memory address into a1, then copies 31 to d0, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
 - `frag_lea_move_rts`: Short code fragment that loads the address of a fixed memory address into a6, then copies 32767 to the memory at an offset from a6, then copies an address to a fixed memory address, then copies the memory at an offset from a6 to the memory at an offset from a6, then returns.
@@ -225,9 +226,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_beq_subq_bne_bra`: Short code fragment that copies the memory at a0 (advancing a0) to d2, then branches if the last result was zero, then copies the memory at a0 (advancing a0) to d0, then copies d0 to the memory at a1 (advancing a1), then subtracts 1 from d2, then branches if the last result was not zero, then jumps to another point in the code.
 - `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
 - `write_chip_config_and_store_return`: Stores a long from the address in a4 into chip RAM at a fixed address, then writes a series of 16-bit configuration values (including 30, 87e0, c018, 5000, 24, 85a0, 2c34, f4d4, 38, d0) at various offsets within the structure pointed to by a6.
+- `frag_lea_move_dbra_rts_3`: Short code fragment that loads the address of a location in the code into a0, then loads the address of a fixed memory address into a1, then copies 31 to d0, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
 - `frag_lea_move_rts_3`: Short code fragment that loads the address of a fixed memory address into a6, then copies 32767 to the memory at an offset from a6, then copies an address to a fixed memory address, then copies the memory at an offset from a6 to the memory at an offset from a6, then returns.
 - `frag_move_moveq_clr_rts_2`: Short code fragment that copies 8 to the memory at an offset from a6, then loads 0 into d0, then copies a fixed memory address to d0, then clears a fixed memory address, then copies 32776 to the memory at an offset from a6, then returns.
 - `read_keyboard_mapping_table`: Sets the Copper wait register at offset 154 of the custom chip area to 8, reads a byte from a global variable, and if nonzero uses it as an index into a PC-relative table to fetch a mapped byte value.
+- `handle_cia_keyboard_interrupt`: Saves registers, acknowledges interrupts by writing to INTREQ, reads the CIA A serial data register, rotates it right by one bit, and masks the result.
+- `reset_cia_keyboard_interface`: Sets the CIA A Control Register A to enable serial transfer mode, writes nine bytes of 255 to the keyboard serial data register in a loop, then clears the serial data register and resets the control register.
 
 ### Nevermind (1989)(Psyclapse)[cr VSN].adf bytes 6656-7168 (code never loaded by a reference run)
 
@@ -237,6 +241,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Nevermind (1989)(Psyclapse)[cr VSN].adf bytes 10752-11776 (code never loaded by a reference run)
 
 - `sort_and_pack_display_buffer`: Performs a bubble-sort pass over 10 groups of 256 words each, swapping adjacent entries when the first is greater than or equal to the second at offset 514 within each group, repeating until no swaps occur.
+- `delay_using_bit_pattern_loop`: Reads a 16-bit counter from offset 766 of the structure in a6, stores the input value into that location, clears bit 1 of the byte at a5, and computes the difference between the new and old values.
 - `parse_bitfield_and_copy_blocks`: Scans backward through a data block for a nonzero byte, then tests each bit of that byte sequentially; depending on which bits are set it calls sub-routines via a function pointer in a5 to compute offsets, adds those offsets together, and copies the resulting number of bytes backward from a source buffer to a destination using two pointers.
 - `frag_moveq_jsr_cmpi_beq_addq_bra`: Short code fragment that loads 2 into d6, then calls the routine whose address is in a5, then compares d5 with 3, then branches if the last result was zero, then adds 4 to d5, then jumps to another point in the code.
 - `frag_moveq_jsr_cmpi_beq_addi_bra`: Short code fragment that loads 3 into d6, then calls the routine whose address is in a5, then compares d5 with 7, then branches if the last result was zero, then adds 7 to d5, then jumps to another point in the code.

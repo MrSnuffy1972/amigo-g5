@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (976944 top-level bytes in 109 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 14 of 14 units identical (bytes and relocations), 52 raw-word lines |
-| Functions named and described | pass, 371 of 371 named (0 author symbols), 371 of 371 described (94 by rule, 246 by the local model) |
+| Functions named and described | pass, 320 of 320 named (0 author symbols), 320 of 320 described (84 by rule, 207 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 7014 of 7014 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 88502 bytes, 119 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 15866 of 15875 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 88502 bytes, 68 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 14544 of 14553 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 78341 |
-| code | 83938 |
-| data | 786747 |
-| padding | 13582 |
+| code | 76706 |
+| data | 793983 |
+| padding | 13578 |
 | unused | 14336 |
 
 ## Code units
@@ -36,7 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2201 | 47 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 23 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
-| Beach Volley (1989)(Ocean)[cr].adf:animation.code (raw code file, load address unknown) | 1 | 1471 | 52 |
+| Beach Volley (1989)(Ocean)[cr].adf:animation.code (raw code file, load address unknown) | 1 | 149 | 1 |
 | Beach Volley (1989)(Ocean)[cr].adf:final.code (raw code file, load address unknown) | 1 | 307 | 4 |
 | Beach Volley (1989)(Ocean)[cr].adf:volley.code (raw code file, load address unknown) | 1 | 1374 | 1 |
 | Beach Volley (1989)(Ocean)[cr].adf:score.code (raw code file, load address unknown) | 1 | 364 | 11 |
@@ -105,6 +105,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - beach volley (1989)(ocean)[cr]/Beach Volley (1989)(Ocean)[cr].adf:intro.code: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying code at an address (44 bytes change between runtime segment an address (play-k3r1s0) and runtime segment an address (play-rs-m1500-unpk01)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 8 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 3 immediate, 3 immediate+address, 1 displacement, 1 immediate+displacement
+- 1 never-loaded region(s), 18042 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -399,57 +400,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Beach Volley (1989)(Ocean)[cr].adf:animation.code (raw code file, load address unknown)
 
 - `initialize_level_assets_and_graphics`: Clears a memory block starting at chip address 32000 (9999 longwords), decrements a global variable loaded from a saved value, then executes a series of conditional calls to routines that initialize graphics structures and perform blitter operations based on the value of that global variable.
-- `wait_for_raster_line_2`: Busy-waits by reading the beam position registers (VPOSR/VHPOSR) until the display beam reaches a given raster line, then returns.
-- `blit_copper_list_repeatedly`: Sets up BLT control registers for source and destination, configures a shrinking window mask, then performs a triple-nested loop of four BLT operations per iteration across 24 rows and 15 passes, calling a wait routine between each pass.
-- `increment_and_update_counters_2`: Increments a value at a global address by 17 each iteration; when it reaches or exceeds 272, resets it to zero and decrements five other globals by 2, then calls a wait routine and busy-loops 1000 times before repeating.
-- `frag_move_rts_6`: Short code fragment that copies 16384 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then copies an address to a fixed memory address, then copies 49184 to a fixed memory address, then returns.
-- `initialize_hardware_parameters_2`: Stores four pairs of 16-bit values into consecutive global words starting at two addresses, writes 47 to DMACON, copies a long from a pointer stored in a global into another global, sets COP1LCH to a fixed address, then overwrites DMACON with 33952.
-- `configure_audio_hardware_2`: Clears a word at absolute address a fixed address, sets AUD3LCH to that address, writes d0 to AUD3LEN, sets AUD3PER to 428 and AUD3VOL to 64, enables DMA channel for audio via DMACON, busy-loops 400 times, then sets AUD3LEN to 1.
-- `run_sunset_scene_animation`: Initializes three sprite structures with positions and graphic pointers from chip memory, then runs a multi-phase animation loop that moves sprites downward across the screen in two phases (first one sprite, then all three together) using raster-synchronized blitting.
-- `advance_animation_frame_state`: Increments a global word by 2 and adds d0 to another global accumulator, then increments two separate global counters.
-- `initiate_sunset_sequence`: Initializes four sprite descriptor structures with coordinates and dimensions derived from a fixed memory address, sets up global variables for position and color values, and enters a main loop that waits for vertical blanking to update these descriptors, decrementing the primary Y-coordinate over time to create a downward animation effect.
-- `frag_lea_adda_move_cmpi_bne_clr_bra`: Short code fragment that loads the address of a fixed memory address into a1, then adds a fixed memory address to a1, then copies the memory at an offset from a1 to d0, then compares d0 with 255, then branches if the last result was not zero, then clears a fixed memory address, then jumps to another point in the code.
-- `advance_sunset_scroll_offset_2`: Increments a global frame counter by two, adds it to an accumulated offset stored at offset 2 of the structure pointed to by a0, then calls another routine via a jump table.
-- `advance_sunset_scroll_offset`: Increments a global frame counter by two, adds it to an accumulated offset stored at offset 2 of the structure pointed to by a0, then calls a display setup routine.
-- `advance_sunset_animation_frame`: Adds two to a word at offset 2 of the structure pointed to by a0, increments a global frame counter, then checks whether a signed global timer value is less than -70.
-- `update_graphics_and_scroll_tables_2`: Initializes several graphics structures with coordinates and dimensions from a sprite or bitmap data area, then enters a loop that updates these structures and calls a routine to perform blitter operations.
-- `frag_move_dbra_rts_9`: Short code fragment that copies 15 to d0, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1), then loops back while counting down d0, then returns.
-- `setup_scoreboard_display`: Clears a global flag, sets up three blit structures with source addresses offset 11200, 11584, and 11968 from a graphics table base at increasing screen positions, initializes two coordinate pairs in globals, then calls copper-list and display routines.
-- `update_scoreboard_display`: Sets up two blit structures pointing into a sprite or graphics table at offsets 11200 and 11664, then loops decrementing a global frame counter from 225 toward zero while calling a display-update routine each iteration.
-- `increment_wrapping_counters`: Compares a global word variable against 290 and branches away if it is non-negative, otherwise increments a first global counter and resets it to zero when it reaches four.
-- `initialize_animation_state_entry`: Loads two global addresses into a0 and a1, then checks whether a global word variable equals 1; if not, branches away.
-- `frag_cmpi_bne_lea_move_bra`: Short code fragment that compares a fixed memory address with 2, then branches if the last result was not zero, then loads the address of the memory at an offset from a1 into a1, then copies a1 to the memory at an offset from a0, then copies 31 to the memory at an offset from a0, then jumps to another point in the code.
-- `check_transition_state_and_return`: Checks whether a global state variable equals 3; if so, advances a pointer by 13184 bytes into a structure passed in a0 and sets a field at offset 18 to 31.
-- `initialize_scene_and_start_animation`: Initializes three blit structures with source pointers and coordinates, sets two global position variables to 350 and 75, then enters a loop waiting for raster lines and updating sprite positions based on a counter.
-- `update_ball_flight_position_2`: Sets up a blit source pointer and two 16-bit screen coordinates (57 and 151), then calls a display routine.
-- `update_ball_flight_position`: Adds d0 to a global horizontal position word and increments a global frame counter by 2, then branches based on a countdown value at offset 4 of the ball state structure.
-- `frag_add_addi_bra`: Short code fragment that adds d0 to a fixed memory address, then adds 2 to a fixed memory address, then jumps to another point in the code.
-- `init_and_run_ball_flight`: Checks a global initialization flag; if zero, it sets up two blit structures with different source addresses (offset 11744 and 12800 from a base), dimensions, and position offsets, calls the blit setup routine for each, performs nested delay loops of 10 iterations with inner counts of 5000 and 9000, then sets the flag to one.
-- `frag_lea_adda_cmpi_bne_clr_bra`: Short code fragment that loads the address of a fixed memory address into a1, then adds a fixed memory address to a1, then compares the memory at an offset from a1 with 255, then branches if the last result was not zero, then clears a fixed memory address, then jumps to another point in the code.
-- `accumulate_scaled_coords_blit`: Reads two 16-bit values from the structure pointed to by a1, multiplies them by 5 and 4 respectively, adds each product to accumulated coordinates at a global buffer, increments a global counter by 4, and calls a blit setup routine.
-- `initialize_display_and_blitter_state`: Stores a word value into a global variable, calls several subroutines including one that sets up a blit with mask clear and another that scatters table values to a buffer, then writes four word constants (134, 30, 112, 142) at offsets 0, 2, 16, and 18 of a global structure.
-- `configure_blitter_for_multi_line_copy`: Sets the blitter mask to all-ones (BLTAFWM), configures BLTAMOD for no source shift and BLTDMOD for a destination modulo of 10, then computes a source pointer from a global bitmap address and a destination pointer from a base address adjusted by a value read from a global variable.
-- `compute_blt_clip_and_dimensions`: Reads a sprite descriptor structure pointed to by a0, computing a blitter source offset as width times height divided by 8, storing it along with a horizontal position and a vertical scroll value into global variables.
-- `setup_blitter_from_sprite_data`: Computes a source address by indexing into a chip-memory table at a fixed address using a global frame index multiplied by 50, then writes blitter control words (offsets 64-103) in the structure pointed to by a5 with clip boundaries of -2 and a color pattern derived from d4.
-- `frag_lea_move_adda_dbra_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then copies 15 to d0, then copies 4 to the memory at an offset from a0, then adds 4 to a0, then loops back while counting down d0, then returns.
-- `decrement_and_copy_table_2`: Decrements a global counter and, upon reaching zero, copies a sequence of 16 words from one location to another, then calls another routine.
-- `conditionally_subtract_counter_value`: Loads a 16-bit word from a global variable, masks it with 15, and compares the result against a value in d5.
-- `clears_nibble_mask_bits`: Iterates over a two-dimensional grid of words pointed to by a0 using nested loops (d7 outer rows, d6 inner columns), clearing individual 4-bit nibbles from each word based on a bitmask in d3 that shifts left by 4 each iteration.
-- `open_library_and_decompress_graphics`: Calls OldOpenLibrary through the executive base pointer loaded from a global variable, stores the returned handle into another global variable, loads an address into d0 and d4, calls a decompression routine once, then checks whether a global variable equals 0 and if so performs three additional load-and-decompress pairs before branching onward.
-- `decompress_graphics_for_mode_one`: Checks whether a global variable equals 1 and branches away if not, otherwise loads the value an address into d0 and d4, then three times calls a decompression routine with different source pointer addresses before calling another routine to copy each compressed block from a source address in a0 to a destination address in a1.
-- `decompress_graphics_for_mode_two`: Checks whether a global variable equals 2 and branches away if not, otherwise loads the value an address into d0 and d4, then three times calls a decompression routine with different source pointer addresses before calling another routine to copy each compressed block from a source address in a0 to a destination address in a1.
-- `decompress_three_graphics_blocks`: Checks whether a global variable equals 3; if not, branches away.
-- `decompress_three_data_blocks_2`: Checks whether a global variable equals 4 and branches away if not; otherwise it loads three compressed data blocks from fixed source addresses into destination buffers at offset a fixed address, decompressing each block via a helper routine, then falls through to another routine.
-- `decompress_three_data_blocks`: Checks whether a global variable equals 5 and branches away if not.
-- `decompresses_three_data_blocks`: Checks whether a global variable equals 6; if so, it decompresses three packed data blocks by repeatedly loading the size constant 32000 into d0 and d4, setting a source address in d1, calling a decompression routine, then copying from a source buffer to a destination buffer via another routine.
-- `decompresses_three_packed_data_blocks`: Repeatedly loads the constant value 20480 into d0 and copies it to d4, sets a source address in d1, calls a decompression routine, then loads a source pointer into a0 and a destination pointer into a1 and calls another routine.
-- `frag_movea_jsr_rts`: Short code fragment that copies a fixed memory address to a1, then copies a fixed memory address to a6, then calls another routine (2 times in a row), then returns.
-- `selects_audio_volume_from_table`: Loads a pointer from a global variable, offsets it by 468 bytes, then scans up to 128 consecutive bytes looking for the first entry greater than the current value stored in d1.
-- `decode_bitstream_segment_to_buffer`: Decodes a compressed bitstream segment into the downward-growing buffer pointed to by a2, reading run-length and literal tokens via bit-refill and bit-read helper routines.
-- `frag_moveq_jmp_2`: Short code fragment that loads 8 into d1, then loads 8 into d4, then jumps to another point in the code.
-- `decompress_bitstream_conditionally`: Loads 2 into d1 and calls a decompression routine, then compares the byte result in d2 against 2.
-- `decompress_bitstream_to_buffer`: Decodes a compressed bitstream into a destination buffer pointed to by a2, growing downward: it reads run-length and literal tokens from a bit buffer via helper calls at a fixed address, copying bytes backward from earlier positions in the same buffer for matches or writing decoded literal bytes.
-- `frag_move_subi_bne_rts_4`: Short code fragment that copies 65535 to d0, then copies d0 to a fixed memory address, then subtracts 1 from d0, then branches if the last result was not zero, then returns.
 
 ### Beach Volley (1989)(Ocean)[cr].adf:final.code (raw code file, load address unknown)
 

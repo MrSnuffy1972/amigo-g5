@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (906256 top-level bytes in 38 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 12 raw-word lines |
-| Functions named and described | pass, 346 of 346 named (0 author symbols), 346 of 346 described (152 by rule, 158 by the local model) |
+| Functions named and described | pass, 348 of 348 named (0 author symbols), 348 of 348 described (151 by rule, 160 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 594 of 594 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 40968 bytes, 209 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6296 of 6296 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 40968 bytes, 211 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 6357 of 6357 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 623902 |
-| code | 23624 |
-| data | 114235 |
+| code | 23870 |
+| data | 113989 |
 | padding | 8815 |
 | unused | 135680 |
 
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 129 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1014 | 128 |
-| Crystal Palace (19xx)(Computec Verlag).adf:game (raw code file, load address unknown) | 1 | 5125 | 209 |
+| Crystal Palace (19xx)(Computec Verlag).adf:game (raw code file, load address unknown) | 1 | 5186 | 211 |
 
 ## Cases handled
 
@@ -356,7 +356,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decrement_nibbles_in_table`: Decrements a global variable and, if it reaches zero, iterates through a table to decrement specific nibbles of 16-bit values at addresses pointed to by a0, updating a global variable based on changes.
 - `frag_move_andi_beq_bne_rts_2`: Short code fragment that copies the memory at an offset from a5 to d0, then masks d0 with 65536, then branches if the last result was zero, then copies the memory at an offset from a5 to d0, then masks d0 with 65536, then branches if the last result was not zero, then returns.
 - `frag_bsr_move_clr_rts_2`: Short code fragment that calls another routine, then copies 416 to the memory at an offset from a5, then copies a0 to the memory at an offset from a5, then clears the memory at an offset from a5, then copies 33184 to the memory at an offset from a5, then returns.
-- `empty_stub_2`: Empty routine: returns to the caller immediately without doing anything.
+- `apply_audio_dma_and_trigger_update`: Saves all registers, loads a global structure pointer into a6, reads the word at offset 52; if nonzero it writes that word to DMACON and then conditionally sets AUD0PER through AUD3PER each to 9 based on bits 0–3 of the same word, clears offset 52, and if the byte at offset 18 is nonzero branches to another routine that updates audio channel periods from tables and DMA control.
+- `update_audio_channels_and_dma`: Calls another routine, then conditionally calls a counter-decrement routine if the byte at offset 10 of the structure in a6 is non-negative.
 - `decrement_counter_reload_retry`: Decrements a 16-bit counter at offset 16 of the structure pointed to by a6; if still non-negative it returns immediately, otherwise it reloads the counter from a table entry loaded via a5, clears a flag byte at offset 9 of the structure, and then calls a subroutine up to eight times in sequence, exiting early whenever that flag byte becomes nonzero after any call.
 - `fall_through_entry_2`: Entry point part-way through straight-line code: runs one instruction (addq.l) and then falls through into the code that follows, with no return of its own.
 - `frag_cmpi_bcs_bne_st_move_bra`: Short code fragment that compares the memory at an offset from a0 with 144, then branches if the carry flag is set, then compares the memory at an offset from a0 with 254, then branches if the last result was not zero, then sets the memory at an offset from a0 to all ones, then copies the memory at an offset from a0 to d0, then jumps to another point in the code.
@@ -373,11 +374,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `resolve_sprite_pointer_table_2`: Reads seven 16-bit signed indices from a sprite entry buffer indexed by a value at offset 4 of the entity in a5, and for each non-negative index stores the corresponding pointer (resolved through a table at offset 38 of a6 plus chip-base a4) into the entity struct at successive offsets.
 - `resolve_sprite_pointer_table`: Reads seven 16-bit signed indices (one initially in d0, then six loaded via movem from the buffer in a0) and stores each raw value into the object structure at a5.
 - `frag_clr_movem_rts_2`: Short code fragment that clears the memory at an offset from a6, then restores saved registers from the stack, then returns.
+- `frag_lea_bsr_rts_2`: Short code fragment that loads the address of a location in the code into a5, then calls frag_movea_tst_bmi_subq_bra, then loads the address of a location in the code into a5, then calls another routine, then does the same 2 steps again (2 more times), then returns.
 - `frag_movea_tst_bmi_subq_bra`: Short code fragment that copies the memory at an offset from a5 to a4, then tests the memory at an offset from a5, then branches if the last result was negative, then subtracts 1 from the memory at an offset from a5, then jumps to another point in the code.
 - `process_pending_event_then_dispatch`: Clears bytes at offsets 60 and 61 of the structure in a5, then if the longword at offset 84 is nonzero, clears it along with offset 60, calls process_ride_event_selection, and copies byte 61 into byte 60.
 - `dispatch_opcode_from_table`: Loads a 32-bit value from a table indexed by a doubled word at offset 16 of the structure in a5, stores it into offset 12 of the structure in a6, then reads the low byte from that location and clears it.
 - `frag_addq_bra`: Short code fragment that adds 1 to the memory at an offset from a5, then jumps to another point in the code.
-- `frag_move_subq_bpl_movem_rte`: Short code fragment that copies the memory at an offset from a5 to a fixed memory address, then subtracts 1 from the memory at an offset from a5, then branches if the last result was not negative, then copies 255 to the memory at an offset from a5, then copies the memory at an offset from a5 to a fixed memory address, then restores saved registers from the stack, then returns from the exception.
+- `decrement_and_check_counter_2`: Decrements a value stored in a table and checks if it has reached zero, potentially resetting a byte or updating a global variable.
 - `frag_move_cmp_bcc_bra_3`: Short code fragment that copies the memory at an offset from a6 to d0, then compares d0 with the memory at an offset from a5, then branches if the carry flag is clear, then copies the memory at an offset from a6 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_move_cmp_bcc_bra_4`: Short code fragment that copies the memory at an offset from a6 to d0, then compares d0 with the memory at an offset from a5, then branches if the carry flag is clear, then copies the memory at an offset from a6 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_tst_beq_cmpi_subq_bra_4`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was zero, then compares the memory at an offset from a5 with 255, then branches if the last result was zero, then subtracts 1 from the memory at an offset from a5, then jumps to another point in the code.

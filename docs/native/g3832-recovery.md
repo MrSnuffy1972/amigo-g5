@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1344850 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 270 of 270 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 237 of 237 named (0 author symbols), 237 of 237 described (119 by rule, 115 by the local model) |
+| Functions named and described | pass, 269 of 269 named (0 author symbols), 269 of 269 described (135 by rule, 131 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1798 of 1798 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3665 of 3665 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4173 of 4173 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 216366 |
-| code | 13780 |
-| data | 1099250 |
-| padding | 1630 |
+| asset | 214799 |
+| code | 15568 |
+| data | 1099032 |
+| padding | 1627 |
 | unused | 13824 |
 
 ## Code units
@@ -29,10 +29,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | game.slave | 1 | 159 | 12 |
 | logged disk load from Disk.1 | 1 | 56 | 5 |
-| logged disk load from Disk.1 | 1 | 399 | 23 |
-| logged disk load from Disk.1 | 1 | 101 | 5 |
-| logged disk load from Disk.1 | 1 | 81 | 9 |
-| logged disk load from Disk.1 | 1 | 279 | 24 |
+| logged disk load from Disk.1 | 1 | 402 | 24 |
+| logged disk load from Disk.1 | 1 | 109 | 9 |
+| logged disk load from Disk.1 | 1 | 99 | 12 |
+| logged disk load from Disk.1 | 1 | 758 | 48 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 307 | 12 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
@@ -381,6 +381,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_rte_2`: Short code fragment that copies 8192 to a fixed memory address, then returns from the exception.
 - `frag_move_lea_cmp_beq_clr_movea_rts`: Short code fragment that copies a0 to the stack, then loads the address of a fixed memory address into a0, then compares d0 with an address, then branches if the last result was zero, then loads the address of a fixed memory address into a0, then copies a0 to a fixed memory address, then clears a fixed memory address, then copies the top of the stack to a0, then returns.
 - `wait_for_ciaa_fire_button_state`: Loads two pointers from global variables into a0 and a1, increments both pointed-to words by 1, then reads CIAA peripheral data register A; waits in one loop while bit 6 is clear (incrementing the counters each iteration), then waits in a second loop while bit 6 is set, before restoring registers and returning.
+- `frag_move_bsr_2`: Short code fragment that copies 13 to d0, then calls render_fragment_sprite_rows, then copies 10 to d0.
 - `render_fragment_sprite_rows`: If the low byte of d0 equals 10, resets a column counter to zero and increments a row counter.
 - `frag_move_beq_bsr_bra`: Short code fragment that copies the memory at a0 (advancing a0) to d0, then branches if the last result was zero, then calls another routine, then jumps to another point in the code.
 - `frag_subq_bne_rts`: Short code fragment that subtracts 1 from d7, then branches if the last result was not zero, then returns.
@@ -396,6 +397,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### logged disk load from Disk.1
 
 - `validate_coordinate_range_clear_flag`: Checks four global word variables against threshold constants: requires the first to be at least 26, the second non-negative, and the third at least 84.
+- `frag_move_rts_2`: Short code fragment that copies 65535 to a fixed memory address, then returns.
+- `frag_clr_rts`: Short code fragment that clears a fixed memory address, then returns.
+- `frag_move_rts_3`: Short code fragment that copies 65535 to a fixed memory address, then returns.
+- `frag_clr_rts_2`: Short code fragment that clears a fixed memory address, then returns.
 - `reset_global_state_and_fill_table`: Decrements a global word by 1, sets several global variables to fixed values including 65535, 0, and 100, then fills 16 pairs of longwords starting at address 5cdc with alternating all-ones and zero patterns.
 - `copy_word_data_to_bitplane_buffers`: Copies four words per inner iteration from a source table into two destination bitplane buffers, writing each word at offsets 0, 8000, 16000, and 24000 bytes from the current pointer.
 - `copy_word_data_to_second_bitplane_pair`: Same structure as the previous routine but uses a different base offset of 5832 into the global pointer and a second bitplane buffer at offset 32000 from that base.
@@ -406,9 +411,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_coordinate_bounds_return_flag`: Tests whether the value in d2 falls within a range derived from a global variable (offset -12 to +12) and whether d1 falls within another range (offset -3 to +7).
 - `frag_btst_neg_move_rts`: Short code fragment that tests bit d1 of d0, then negates the memory at an offset from a1, then copies 34 to a fixed memory address, then returns.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `frag_move_rts_4`: Short code fragment that copies a fixed memory address to a fixed memory address, then returns.
 - `compute_grid_byte_offset`: Takes two 16-bit coordinates in d1 and d2, adds small offsets of 2 and 7 respectively, then divides each by a power of two via right shifts (by 2 and by 4).
 - `frag_move_add_ror_sub_not_rts`: Short code fragment that copies a fixed memory address to d0, then adds a fixed memory address to d0, then rotates d0 right by 4, then subtracts a fixed memory address from d0, then rotates d0 right by 3, then adds a fixed memory address to d0, then subtracts a fixed memory address from d0, then inverts d0, then copies d0 to a fixed memory address, then returns.
 - `add_bcd_values_from_globals`: Clears the extend flag by writing zero to the condition code register, then performs two successive BCD addition operations (abcd) on bytes fetched downward from two global memory locations at 23584 and 23582.
+- `convert_number_to_decimal_string`: Converts the unsigned 16-bit value in d0 to its decimal ASCII representation, writing one digit character at a time through the pointer in a0.
+- `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `frag_rol_move_andi_addi_dbra_movem_rts`: Short code fragment that rotates d0 left by 4, then copies d0 to d1, then masks d1 with 15, then adds 48 to d1, then copies d1 to the memory at a0 (advancing a0), then loops back while counting down d4, then restores saved registers from the stack, then returns.
 - `frag_rol_move_andi_addi_dbra_movem_rts_2`: Short code fragment that rotates d0 left by 4, then copies d0 to d1, then masks d1 with 15, then adds 48 to d1, then copies d1 to the memory at a0 (advancing a0), then loops back while counting down d4, then restores saved registers from the stack, then returns.
 - `frag_movem_moveq_rol_move_andi_addi_dbr`: Short code fragment that saves registers on the stack, then loads 7 into d4, then rotates d0 left by 4, then copies d0 to d1, then masks d1 with 15, then adds 48 to d1, then copies d1 to the memory at a0 (advancing a0), then loops back while counting down d4, then restores saved registers from the stack, then returns.
@@ -417,7 +425,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `compare_and_copy_platform_string_2`: Compares seven bytes from a1 against a reference string in the program's data area; if all match it copies another seven-byte string from a different data location into the buffer at a1.
 - `frag_move_andi_bne_eori_btst_rts`: Short code fragment that copies a fixed memory address to d0, then masks d0 with 3, then branches if the last result was not zero, then copies a fixed memory address to d0, then exclusive-ors 128 into d0, then tests bit 7 of d0, then returns.
+- `frag_movea_move_dbra_rts_2`: Short code fragment that copies a fixed memory address to a0, then copies a fixed memory address to a1, then copies 3999 to d4, then copies the memory at a0 (advancing a0) to the memory at a1 (advancing a1) (2 times in a row), then loops back while counting down d4, then returns.
+- `frag_btst_bne_rts_2`: Short code fragment that tests bit 6 of the memory at an offset from a3, then branches if the last result was not zero, then returns.
+- `initialize_blitter_dma_channels`: Sets up three blitter DMA channels by writing mask registers to all-ones, control register to 2544, and then storing source pointer, destination pointer, and size for each channel into the hardware structure at chip memory offset 64.
+- `frag_lea_move_clr_dbra_rts_2`: Short code fragment that loads the address of a fixed memory address into a1, then copies 13247 to d4, then clears the memory at a1 (advancing a1) (4 times in a row), then loops back while counting down d4, then returns.
+- `blit_sprite_rows_with_clipping`: Reads a sprite X position from a global variable, selects one of four source sprite data blocks based on the low two bits, and blits 16 rows of 5-word-wide encoded sprite data into all four bitplanes using OR-then-XOR compositing.
+- `decode_bitplane_graphics_data`: Reads five words of source data from the pointer in a0 and writes them into chip memory via a computed destination pointer derived from d1 and d2 offsets.
+- `apply_or_xor_mask_to_bitplanes_2`: Reads a tile position from two global word variables, selects one of two source pattern tables (offset by 9600 bytes if a mode flag is nonzero), and computes a destination pointer into the bitplane memory pointed to by a global pointer.
 - `apply_or_xor_mask_to_bitplanes`: Reads five words from a source table pointed to by a0, then for each of 16 inner iterations applies an OR with the first word followed by an XOR with the corresponding mask word at four bitplane offsets (0, 8000, 16000, 24000) from pointer a1.
+- `blit_masked_words_to_bitplanes`: Loops 16 times, each iteration reading four 16-bit words from the source buffer in a0 and writing them into four chip-memory bitplane regions (at byte offsets 0, 8000, 16000, and 24000) of a display structure pointed to by a global variable.
+- `blit_xor_masked_words_to_bitplanes`: Computes a vertical offset by subtracting a global variable from d2, clamps it into range (branching to separate handlers for negative or too-large values), then loops 16 times reading five 16-bit words per iteration from the source in a0.
+- `frag_cmp_blt_neg_moveq_sub_mulu_adda_cl`: Short code fragment that compares d2 with 65521, then branches if the comparison was less, then negates d2, then loads 15 into d5, then subtracts d2 from d5, then multiplies d2 by 10 (unsigned), then adds d2 to a0, then clears d2, then jumps to another point in the code.
+- `frag_cmp_bgt_move_sub_mulu_bra`: Short code fragment that compares d2 with 183, then branches if the comparison was greater, then copies 183 to d5, then subtracts d2 from d5, then multiplies d2 by 160 (unsigned), then jumps to another point in the code.
+- `blit_sprite_rows_to_bitplane`: Computes a clamped row offset from a global variable, selects one of four source sprite data blocks based on the low two bits of d1, and blits up to 16 rows of 5 words each into a chip memory bitplane at the computed destination.
+- `frag_cmp_blt_neg_moveq_sub_mulu_adda_cl_2`: Short code fragment that compares d2 with 65521, then branches if the comparison was less, then negates d2, then loads 15 into d5, then subtracts d2 from d5, then multiplies d2 by 10 (unsigned), then adds d2 to a0, then clears d2, then jumps to another point in the code.
+- `frag_cmp_bgt_move_sub_mulu_bra_2`: Short code fragment that compares d2 with 183, then branches if the comparison was greater, then copies 183 to d5, then subtracts d2 from d5, then multiplies d2 by 160 (unsigned), then jumps to another point in the code.
+- `decode_and_dispatch_sprites`: Reads a type byte from the buffer in a0 and selects one of three handler addresses based on whether it is 1, 2, or another value.
+- `function_epilogue_2`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+- `frag_moveq_clr_lea_dbra_movem_rts`: Short code fragment that loads 15 into d4, then clears the memory at a1, then clears the memory at an offset from a1 (3 times in a row), then loads the address of the memory at an offset from a1 into a1, then loops back while counting down d4, then restores saved registers from the stack, then returns.
+- `fill_bitplane_from_source`: Computes a source address from two coordinate arguments and a destination address in a bitplane structure, then copies 8 bytes per row for 8 rows.
+- `set_bitplane_control_registers`: Calculates an offset into a hardware register block using a global scroll value and writes specific bit patterns to two sets of control registers.
+- `mask_bitplane_word_pairs`: Loops 137 times, reading two base pointers from a global variable offset by 1148 and 32000 bytes respectively.
+- `copy_registers_to_buffer`: Copies 68 iterations of eight 16-bit hardware registers into a contiguous buffer in memory starting at a fixed address.
+- `copy_buffer_to_registers`: Copies 68 iterations of eight 16-bit words from a source buffer in memory into hardware registers.
+- `scroll_bitplane_and_update_counters`: Checks a global flag and if clear, copies four 16-bit words from a source table into a bitplane area at a calculated offset.
+- `blit_tiles_to_bitplanes`: Reads a global index to select a source block and copies 16 rows of data across 8 columns into two bitplane areas.
 - `set_clear_bit_flag`: Stores d2 into a global word, then sets or clears a bit in a table at offset 8188 based on the low byte of d2; bit 7 determines set versus clear.
 - `process_object_data`: Reads object state data and updates multiple game object fields based on byte values from a table, including position, status, and audio settings, then increments counters.
 - `update_object_state_2`: Updates object state based on a byte value loaded from a table, stores the value to multiple locations, and increments counters.

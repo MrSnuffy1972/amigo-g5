@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 392 of 392 named (0 author symbols), 392 of 392 described (30 by rule, 328 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 937 of 937 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 5120 bytes, 49 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6546 of 6547 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6594 of 6595 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 32279 |
-| code | 21358 |
-| data | 2871809 |
+| code | 21526 |
+| data | 2871641 |
 | padding | 810 |
 | unused | 712192 |
 
@@ -28,9 +28,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf:bootblock | 1 | 49 | 2 |
-| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 2 of 4).adf:bootblock | 1 | 28 | 1 |
-| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 3 of 4).adf:bootblock | 1 | 28 | 1 |
-| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 4 of 4).adf:bootblock | 1 | 28 | 1 |
+| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 2 of 4).adf:bootblock | 1 | 44 | 1 |
+| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 3 of 4).adf:bootblock | 1 | 44 | 1 |
+| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 4 of 4).adf:bootblock | 1 | 44 | 1 |
 | logged disk load from Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf boot-block load | 1 | 116 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5420 | 336 |
 | Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf bytes 1024-6144 (code never loaded by a reference run) | 1 | 878 | 49 |

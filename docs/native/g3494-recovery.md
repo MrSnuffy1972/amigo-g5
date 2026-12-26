@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1981467 top-level bytes in 56 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 789 raw-word lines |
-| Functions named and described | pass, 710 of 710 named (0 author symbols), 710 of 710 described (288 by rule, 371 by the local model) |
+| Functions named and described | pass, 723 of 723 named (0 author symbols), 723 of 723 described (296 by rule, 376 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 3911 of 3911 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 198328 bytes, 495 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 14704 of 14714 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 198328 bytes, 507 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 14729 of 14739 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 695358 |
-| code | 59188 |
-| data | 1226882 |
+| code | 59314 |
+| data | 1226756 |
 | padding | 39 |
 
 ## Code units
@@ -28,10 +28,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | game.slave | 1 | 74 | 8 |
 | BOOT.PRG | 1 | 112 | 14 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4740 | 159 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4741 | 160 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 65 | 34 |
-| CDYNASTY.PRG#unpacked | 1 | 4870 | 194 |
-| CDYNASTY.PRG (raw code file, load address unknown) | 1 | 4853 | 301 |
+| CDYNASTY.PRG#unpacked | 1 | 4882 | 201 |
+| CDYNASTY.PRG (raw code file, load address unknown) | 1 | 4865 | 306 |
 
 ## Cases handled
 
@@ -162,6 +162,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `display_character_dialogue_sequence`: Clears two global state variables, then repeatedly loads character name strings from fixed memory addresses, copies them to a work buffer, calls a font rendering routine, and waits via a delay loop.
 - `frag_tst_beq_lea_movea_move_bra`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then loads the address of a fixed memory address into a1, then copies an address to a0, then copies 255 to d7, then jumps to another point in the code.
 - `clear_screen_and_wait_for_input`: Tests a global flag; if zero it calls setup subroutines, clears a global variable, loads font data, then enters a loop waiting on another global variable.
+- `load_font_and_clear_screen`: Unpacks bitmap data from a nibble-compressed table indexed by a global counter, copies font data into chip memory at address 75600 decimal via the blitter after selecting a coprocessor program and decompressing/scattering font data, then clears a block of 8000 longwords in chip memory starting at the same address.
 - `display_great_victory_message`: Calls three setup subroutines, loads a text string pointer and a font data address into registers, calls a text rendering routine, waits for a delay period, then calls two more subroutines before returning.
 - `frag_bsr_clr_lea_movea_move_bra`: Short code fragment that calls another routine, then clears a fixed memory address, then calls another routine (2 times in a row), then loads the address of a fixed memory address into a1, then copies an address to a0, then copies 255 to d7, then jumps to another point in the code.
 - `initialize_interrupts_and_exception`: Calls two subroutines, stores the address of a coprocessor instruction table into a global variable, then enables interrupts by writing 16383 followed by 49192 to INTENA. Stores the address of an exception handler table into a global vector at offset 20, calls another subroutine, raises the interrupt priority level to 2 in the status register, and returns.
@@ -434,12 +435,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_jsr_movea_tst_bne_adda_cmpi_r_2`: Short code fragment that copies a0 to the stack, then copies 65280 to d7, then calls another routine, then copies the top of the stack to a0, then tests a fixed memory address, then branches if the last result was not zero, then adds 400 to a0, then compares the memory at a1 with 255, then branches if the last result was not zero, then returns.
 - `scan_records_for_sentinel_byte`: Calls another routine passing a pointer in a0, then checks a global word and branches away if nonzero.
 - `run_main_game_loop_sequence`: A large routine that initializes display state by clearing global variables and calling setup subroutines, then enters a polling loop reading joystick port registers to detect button presses.
+- `frag_tst_beq_lea_movea_move_bra_2`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then loads the address of a fixed memory address into a1, then copies an address to a0, then copies 255 to d7, then jumps to another point in the code.
+- `frag_tst_bne_move_bra_2`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then copies a fixed memory address to d0, then jumps to another point in the code.
+- `load_level_and_init_display`: Reads a packed-nibble level identifier from a global variable, converts it to binary, indexes into a table of 11-byte entries to obtain a data pointer, then decompresses and interleaves a bitmap into chip RAM at address a fixed address after selecting the appropriate Copper list.
 - `start_copper_list_2`: Points the copper at a new copper list by writing its address to COP1LC, then returns.
 - `frag_movem_lea_move_clr_dbra_rts_3`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies 7999 to d7, then clears the memory at a0 (advancing a0), then loops back while counting down d7, then restores saved registers from the stack, then returns.
 - `frag_movem_lea_move_clr_dbra_rts_4`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then copies 13439 to d7, then clears the memory at a0 (advancing a0), then loops back while counting down d7, then restores saved registers from the stack, then returns.
 - `replicate_word_across_three_tables`: Loops 16 times, reading a word from the source buffer in a0, shifting it left by 1, and storing the result into three separate global tables at offsets 7c46, 7cb2, and 7d3e.
 - `frag_lea_move_lsl_dbra_rts_3`: Short code fragment that loads the address of a fixed memory address into a2, then copies 15 to d7, then copies the memory at a0 (advancing a0) to d0, then shifts d0 left by 1, then copies d0 to the memory at a2 (advancing a2), then loops back while counting down d7, then returns.
 - `select_coppper_list_by_state_2`: Tests a global flag; if zero it sets COP1LCH to one coppper list address, otherwise it compares a global variable against decimal an address to choose between two alternate coppper list addresses stored in COP1LCH. It may clear a global word at the end.
+- `frag_move_cmp_bne_bra_4`: Short code fragment that copies an address to d0, then compares d0 with a fixed memory address, then branches if the last result was not zero, then copies an address to a fixed memory address, then copies an address to a fixed memory address, then copies 31884 to a fixed memory address, then jumps to another point in the code.
+- `start_copper_list_5`: Points the copper at a new copper list by writing its address to COP1LC, then returns.
 - `frag_lea_move_clr_dbra_rts_2`: Short code fragment that loads the address of a location in the code into a0, then copies 50 to d0, then clears the memory at a0 (advancing a0), then loops back while counting down d0, then returns.
 - `frag_move_jsr_rts_2`: Short code fragment that copies 0 to d0, then calls another routine, then copies 32644 to a fixed memory address, then copies 238 to a fixed memory address, then copies 55 to a fixed memory address, then copies 127 to a fixed memory address, then copies 138 to a fixed memory address, then copies 129 to a fixed memory address, then returns.
 - `handle_interrupt_and_clear_request`: Saves all data and address registers, increments a global word counter at offset 3268, calls an external routine via absolute address, restores registers, clears interrupt request bit 5 in the custom interrupt request register, and returns from exception.
@@ -463,6 +469,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `init_disk_drive_hardware`: Stores the input pointer from a0 and word value from d0 into global variables at offsets 42890 and 42898.
 - `frag_move_lea_jsr_movea_rts_2`: Short code fragment that copies a1 to the stack, then loads the address of a fixed memory address into a1, then loads the address of a fixed memory address into a2, then calls another routine, then copies the top of the stack to a1, then returns.
 - `decompress_rle_and_interleave_bitmap`: Decodes RLE-compressed data from a fixed source address into a buffer at chip memory offset an address: positive count bytes are copied literally, negative counts cause the next byte to be repeated.
+- `frag_neg_move_subq_dbra_addq_bra`: Short code fragment that negates d0, then copies the memory at a0 to the memory at a1 (advancing a1), then subtracts 1 from d7, then loops back while counting down d0, then adds 1 to a0, then jumps to another point in the code.
+- `decompress_rle_interleave_bitmap`: Reads 200 RLE-compressed chunks of 4 words each (at 120-byte stride) from a source buffer at chip RAM address a fixed address, decompresses them into a scratch buffer at a fixed address, then calls deinterleave_and_copy_bitmap_data to rearrange the result.
 - `skip_strings_and_clear_buffer`: Loads a source address from a global variable at offset 4020 and iterates over a count stored in a global word, skipping null-terminated strings by advancing past each zero byte.
 - `frag_lea_move_dbra_bra_3`: Short code fragment that loads the address of a fixed memory address into a1, then loads the address of a fixed memory address into a0, then copies 24576 to d0, then copies a fixed memory address to d1, then loops back while counting down d1, then jumps to another point in the code.
 - `frag_lea_move_dbra_bra_4`: Short code fragment that loads the address of a fixed memory address into a1, then loads the address of a fixed memory address into a0, then copies 4000 to d0, then copies a fixed memory address to d1, then loops back while counting down d1, then jumps to another point in the code.
@@ -710,6 +718,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `iterate_table_call_check_terminator`: Loops by saving a0 to the stack, loading 65280 into d7, calling another routine, and restoring a0; if a global variable is nonzero it returns, otherwise it adds 400 to a0 and repeats while the byte at a1 is not -1.
 - `iterate_table_call_check_terminator_2`: Similar loop that saves a0, loads 65280 into d7, calls another routine, and restores a0; if a global variable is nonzero it returns, otherwise it adds 640 to a0 and repeats while the byte at a1 is not -1.
 - `run_main_game_loop`: Clears global counters and calls setup routines, then enters a loop polling joystick buttons at hardware addresses to navigate a menu selection.
+- `frag_tst_beq_lea_movea_move_bra_3`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then loads the address of a fixed memory address into a1, then copies an address to a0, then copies 255 to d7, then jumps to another point in the code.
+- `frag_tst_bne_move_bra_3`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then copies a fixed memory address to d0, then jumps to another point in the code.
+- `reset_game_state_and_clear_screen`: If a global flag at offset 3378 is zero, converts a BCD value from another global, uses it to index into a table at offset 4235 by multiplying by 11, copies data to chip RAM at an address, clears a counter, decompresses and interleaves bitmaps, fills a region with 255 bytes, loops until a flag is nonzero, converts another BCD value, then clears 8000 longwords starting at chip RAM offset an address.
 - `frag_bsr_clr_lea_movea_move_bra_2`: Short code fragment that calls clear_longword_block_at_fixed_address_2, then clears a fixed memory address, then calls frag_lea_bra_13, then calls frag_move_bra_7, then loads the address of a fixed memory address into a1, then copies an address to a0, then copies 255 to d7, then jumps to another point in the code.
 - `initialize_copper_and_display_registers`: Sets INTENA to enable interrupts, clears the INTREQ bit for vertical blank, loads COP1JMP with a coprocessor list address from a table at 7c20, triggers COPJMP1, zeroes BPLCON1 and BPL1MOD, sets DDFSTRT to decimal 56 and DDFSTOP to decimal 208, configures DIWSTRT and DIWSTOP for the display window, and enables DMA channels by writing DMACON.
 - `start_copper_list_3`: Points the copper at a new copper list by writing its address to COP1LC, then returns.
@@ -753,6 +764,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_tst_sf_rts_2`: Short code fragment that copies 2 to the memory at an offset from a6, then copies 16384 to the memory at an offset from a6, then copies 16 to the memory at an offset from a6, then tests a fixed memory address, then clears a fixed memory address, then copies 32784 to the memory at an offset from a6, then returns.
 - `frag_move_lea_jsr_movea_rts_3`: Short code fragment that copies a1 to the stack, then loads the address of a fixed memory address into a1, then loads the address of a fixed memory address into a2, then calls another routine, then copies the top of the stack to a1, then returns.
 - `decompress_and_interleave_bitmaps`: Decodes RLE-compressed data from a source buffer into a temporary area at address 69124, then deinterleaves words at offsets 0, 40, 80, and 120 into consecutive positions in a destination bitmap buffer at address an address, and finally calls a processing routine on the result.
+- `frag_neg_move_subq_dbra_addq_bra_2`: Short code fragment that negates d0, then copies the memory at a0 to the memory at a1 (advancing a1), then subtracts 1 from d7, then loops back while counting down d0, then adds 1 to a0, then jumps to another point in the code.
+- `interleave_and_decompress_bitmap_planes`: Interleaves 200 rows of 19 planar words each (stride 40 bytes) from a source buffer at chip address a fixed address into a temporary buffer at a fixed address, then calls deinterleave_and_copy_bitmap_data_2 to decompress the interleaved data.
 - `empty_stub_13`: Empty routine: returns to the caller immediately without doing anything.
 - `compare_and_dispatch_subroutine`: Loads a fixed address into a2, compares the word at one global variable with the word at another, and branches if equal.
 - `frag_lea_move_dbra_bra_5`: Short code fragment that loads the address of a fixed memory address into a1, then loads the address of a fixed memory address into a0, then copies 17000 to d0, then copies a fixed memory address to d1, then loops back while counting down d1, then jumps to another point in the code.

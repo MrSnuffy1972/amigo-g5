@@ -6,7 +6,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1649672 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (915744 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 46 raw-word lines |
 | Functions named and described | pass, 98 of 98 named (0 author symbols), 98 of 98 described (33 by rule, 63 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2368 of 2368 (100.00%) |
@@ -17,10 +17,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | class | bytes |
 |---|---|
-| asset | 17964 |
-| code | 11974 |
-| data | 1228362 |
-| padding | 716 |
+| asset | 360 |
+| code | 11180 |
+| data | 512863 |
+| padding | 685 |
 | unused | 390656 |
 
 ## Code units
@@ -41,7 +41,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address (play-k3r1s0): 485 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-k3r1s0): 193 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-k3r1s0): 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- .exe: code lead from fmtread (733928 bytes, hunk exe), 319 of 319 windows confirmed in reference RAM at an address: recovered
+- huckleberry hound in hollywood capers (1993)(quex development)/Huckleberry Hound in Hollywood Capers (1993)(Quex Development).adf:.exe: crunched executable decrunched by XFDMaster (PowerPacker 4.0 (xfd), 476104 -> 733928 bytes), 319 of 319 windows confirmed in reference RAM: recovered as a hunk executable
 
 ## Cracktros (kept, not protection)
 

@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (902432 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 457 of 457 named (0 author symbols), 457 of 457 described (174 by rule, 260 by the local model) |
+| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 21 raw-word lines |
+| Functions named and described | pass, 458 of 458 named (0 author symbols), 458 of 458 described (174 by rule, 261 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5018 of 5018 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10654 of 10654 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10670 of 10670 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 283257 |
-| code | 45560 |
-| data | 42953 |
+| asset | 282987 |
+| code | 45624 |
+| data | 43159 |
 | padding | 1254 |
 | unused | 529408 |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Action Fighter (1988)(Firebird).adf:fam.prg | 1 | 10507 | 443 |
+| Action Fighter (1988)(Firebird).adf:fam.prg | 1 | 10523 | 444 |
 | Action Fighter (1988)(Firebird).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 135 | 12 |
@@ -135,6 +135,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `check_game_state`: Evaluates multiple global variables through comparisons and conditional branches to determine if the game should proceed with specific operations or return early.
 - `initialize_audio_buffer`: Clears a memory buffer of 32 words and sets up audio channel parameters by copying data from a global variable, shifting its value, and storing the result.
 - `update_sprite_data`: Updates sprite configuration values based on game state variables and table lookups, or clears the sprite data if certain conditions are met.
+- `process_object_animation_state`: Reads an animation state index from a structure field, checks collision data, then branches on the value (0 through 6) to manage channel state, increment a score-like counter by 100, and write different word values (28, 30, 52, 48, 34, 22, 28, 50, 42, 32, 26) to offsets 6 and 104 of the object structure depending on the current state and a secondary condition.
 - `update_object_state_2`: Updates object state based on global variables and performs conditional operations including arithmetic shifts, memory writes, and state transitions.
 - `channel_initialize`: Initializes channel data by setting up various memory locations with specific values based on conditions, then calls a routine to handle channel state management.
 - `update_fighter_state_2`: Updates fighter state based on collision checks and global flags, then initializes projectile data structures.

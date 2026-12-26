@@ -5,39 +5,6 @@
 ### Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2).adf:HOM
 (continued)
 
-- `update_structure_state_2`: Calls several routines using pointers from a global table, then calculates an index into a table to check bits 1 and 2 of a word at offset 26 of a structure; if those bits are zero, it clears bits 4 and 5 of a word at offset 26 of a structure, otherwise it clears bits 4 and 5 and sets bit 3 of that same word.
-- `update_structure_status_bits`: Sets a flag in a local variable, checks a value in a table using an index derived from a structure member, and if the value is not five, modifies a 16-bit word at offset 26 of a structure by clearing bits 0 and 1 and potentially setting bit 3 based on the local flag.
-- `update_structure_state_and_loop`: Clears two bits in a 16-bit word at a specific offset within a sub-structure, then enters a loop that calls three different routines and a subroutine to update various fields in a structure.
-- `update_entity_status_bit`: Checks if two values from a structure are within specific bounds, calculates an index into a table using a multiplier and an offset, and then toggles bit 5 of a 16-bit word at offset 26 of the resulting structure element.
-- `update_status_and_call`: Clears bit 5 and sets bit 5 of a 16-bit word at an offset from a pointer in a5, then calls two routines using values from a5.
-- `configure_display_dimensions`: Sets display parameters including horizontal and vertical dimensions and map size using a series of calls, then enters a loop that monitors a status flag in a structure to trigger updates or re-initializations based on changes to specific global values.
-- `push_parameters_and_call`: Pushes a word from a global variable, the value one, and two values from a structure in a5 onto the stack, calls another routine, adjusts the stack pointer, and branches to another routine.
-- `update_display_resolution`: Checks a status flag in a structure and, if set, performs a series of calls to update display dimensions and parameters.
-- `call_external_function`: Pushes a 32-bit value from an offset of a structure in a5 onto the stack, calls a routine at an offset from a4, and then returns.
-- `clear_and_set_word`: Clears a 16-bit value at a pointer in a0 and writes the value 149 to another pointer in a0.
-- `call_routine_if_in_range`: Checks if a 16-bit word at offset 8 of a structure in a5 is between 0 and 155; if so, it clears two 32-bit values on the stack, pushes two values, calls another routine, and returns.
-- `execute_structure_operations`: Clears two 16-bit words at offsets -6 and -8 of a structure in a5, calls several subroutines using parameters from a5 and a table, and performs a table lookup using a value from a5 offset 18 multiplied by two.
-- `apply_new_icon`: Checks if a word at offset 8 of a structure in a5 is between 150 and 150 inclusive, otherwise it calls another routine with two arguments from the stack and returns.
-- `calculate_structure_values`: Clears two words at offsets -32 and -34 of a structure in a5, performs several arithmetic operations involving multiplication and subtraction using values from the structure and a table, and calls several other routines before decrementing a word at offset -20 of the structure in a5.
-- `decrement_and_branch_2`: Subtracts two from a 16-bit word loaded from a global variable, stores the result at offset -18 of a structure in a5, and branches to another routine.
-- `process_nested_loops_3`: Performs a calculation involving a multiplication and addition on a value from a structure in a5, stores the result in a structure offset, and enters a loop that updates structure values and calls other routines based on comparisons with values from a table.
-- `update_table_element_and_trigger_event`: Updates a value in a table using an index and a pointer from a structure, then checks if the old or new value equals five.
-- `clear_and_branch_4`: Clears a 16-bit word at offset -8 of a structure in a5 and branches to another routine.
-- `modify_table_bits_2`: Calculates an index into a table using values from a structure in a5, compares a word at that index with a value from the structure, and if certain conditions are met, performs bitwise AND operations on four consecutive words at specific offsets from that index before calling two other routines.
-- `update_table_elements_2`: Calls three different routines using a pointer at offset -10 of a structure in a5, increments the word at offset -8 of the structure, and if certain conditions are met by comparing values at offsets -8 and -10 against global variables, calls two more routines using a pointer from a global variable and a value from offset -6 of the structure.
-- `call_routine_if_within_limit`: Checks if a 16-bit word at offset 8 of a structure in a5 is between 0 and 7; if so, it clears two 32-bit values on the stack, pushes two values, calls another routine, and returns.
-- `perform_complex_initialization`: Calls several subroutines using parameters from a5 and a table, clears two 16-bit words at offsets -6 and -8 of a structure in a5, and performs a table lookup using a value from a5 offset 8 multiplied by four.
-- `apply_new_feature_icon`: Checks if a word at offset 8 of a structure in a5 is between 7 and 7 inclusive, otherwise it calls another routine with two arguments from the stack and returns.
-- `update_entity_grid_positions`: Calculates and updates spatial coordinates for two sets of entities by performing arithmetic on structure offsets and calling a routine to process them, then executes a nested loop that updates a 2D grid of values using a multiplier and a secondary routine.
-- `decrement_and_store_word`: Decrements a word from a global variable by two and stores the result at an offset of negative eighteen from the address in a5, then branches to another routine.
-- `execute_loop_with_calls`: Calculates a value using a multiplication and addition, calls another routine, and enters a loop that increments structure values and calls other routines until certain conditions are met.
-- `clear_and_set_small_word`: Clears a 16-bit value at a pointer in a0 and writes the value 6 to another pointer in a0.
-- `initialize_terrain_icon_table`: Initializes a table of 150 entries by calculating specific coordinate-based offsets and values for each entry, then iterates through a grid to set a flag in the table based on values found in another data structure.
-- `clear_offset_5f8`: Clears a 16-bit word at offset -1528 of a structure in a5 and branches to another routine.
-- `update_terrain_icon_indices`: Iterates through a list of terrain icons by calculating an index from a structure, updates a table with a value of one, and then performs a series of calls to update entity data and handle conditional logic based on a counter.
-- `iterate_and_clear_terrain_icons`: Iterates through a list of terrain icons using a counter, performing calculations to update an entity table and calling various routines to clear or modify icon properties.
-- `update_entity_table_and_process_logic`: Iterates through a structure to update a table of values based on indices, performs calculations involving multiplication by a global constant, and calls several subroutines to update entity states and handle data transfers.
-- `clear_offset_5fa`: Clears a 16-bit word at offset -1530 of a structure in a5 and branches to another routine.
 - `update_table_and_call_routines`: Executes a loop that calculates an index, updates a table with values from a structure in a5, and then performs a series of calls to other routines using various parameters from the structure and the stack.
 - `restore_structure_values`: Saves two 16-bit values from a structure in a5, calls three different routines using a4, and if the result of the third call does not match a global variable, restores the original 16-bit values to the structure in a5.
 - `copy_string_to_buffer`: Copies bytes from a source pointer to a destination pointer until a zero byte is encountered, including the terminator.
@@ -202,93 +169,93 @@
 - `jump_to_indirect_address_7`: Performs an indirect jump to an address stored in a location calculated by adding an offset to a global variable.
 - `call_un_lock_2`: Wrapper that calls the dos library function UnLock and returns its result to the caller.
 - `call_write`: Wrapper that calls the dos library function Write and returns its result to the caller.
-- `call_library_vector_108`: Library stub: loads a library base from a global variable and calls the library function at offset minus 108 of that base, returning its result to the caller.
+- `call_alert_2`: Library stub: loads its arguments and the exec library base, calls Alert and returns its result to the caller.
 - `call_library_vector_30_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
-- `call_library_vector_450`: Library stub: loads a library base from a global variable and calls the library function at offset minus 450 of that base, returning its result to the caller.
+- `call_close_device`: Wrapper that calls the exec library function CloseDevice and returns its result to the caller.
 - `jump_to_indirect_address_8`: Performs an indirect jump to an address stored in a location offset by minus 414 from a global variable.
-- `call_library_vector_414_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 414 of that base, returning its result to the caller.
+- `call_close_library_2`: Wrapper that calls the exec library function CloseLibrary and returns its result to the caller.
 - `execute_conditional_logic_5`: Sets up a stack frame, saves registers, pushes a longword onto the stack, calls a routine, and if the result in d0 is not negative one, it restores registers and returns.
 - `execute_conditional_call_3`: Pushes two arguments onto the stack, calls a routine, and if the result is non-zero, stores the result in a local variable and calls another routine, otherwise it returns.
 - `update_structure_and_call_routines`: Copies a longword and a byte from one structure to another, sets a byte to four and clears another byte, calls a routine, stores the result in a structure offset, and then calls another routine if a longword in the source structure is non-zero.
 - `setup_pointer_chain_3`: Pushes a pointer from a structure offset 14 onto the stack, calls another routine, increments the stack pointer by four, moves the pointer from a2 to d0, and branches to another routine.
 - `free_request_block`: If a field at offset 10 of a structure is not zero, it calls another routine, writes 255 to offset 8, writes a 32-bit fill value to offset 20, calls a routine with a byte from offset 15, and calls a routine with a value from the stack.
-- `call_library_vector_354_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 354 of that base, returning its result to the caller.
-- `call_library_vector_330`: Library stub: loads a library base from a global variable and calls the library function at offset minus 330 of that base, returning its result to the caller.
+- `call_add_port_2`: Wrapper that calls the exec library function AddPort and returns its result to the caller.
+- `call_alloc_signal`: Wrapper that calls the exec library function AllocSignal and returns its result to the caller.
 - `jump_to_indirect_address_9`: Performs an indirect jump to an address stored in a location offset by minus 198 from a global variable.
-- `call_library_vector_198_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_alloc_mem_6`: Wrapper that calls the exec library function AllocMem and returns its result to the caller.
 - `call_library_vector_120`: Library stub: loads a library base from a global variable and calls the library function at offset minus 120 of that base, returning its result to the caller.
-- `call_library_vector_456`: Library stub: loads a library base from a global variable and calls the library function at offset minus 456 of that base, returning its result to the caller.
+- `call_do_i_o`: Library stub: loads its arguments and the exec library base, calls DoIO and returns its result to the caller.
 - `call_library_vector_126`: Library stub: loads a library base from a global variable and calls the library function at offset minus 126 of that base, returning its result to the caller.
 - `jump_to_indirect_address_10`: Performs an indirect jump to an address stored in a location offset by minus 294 from a global variable.
-- `call_library_vector_294_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_find_task_3`: Wrapper that calls the exec library function FindTask and returns its result to the caller.
 - `jump_to_indirect_address_11`: Performs an indirect jump to an address stored in a location offset by minus 132 from a global variable.
 - `call_library_vector_132_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
 - `jump_to_indirect_address_12`: Performs an indirect jump to an address stored in a location offset by minus 210 from a global variable.
-- `call_library_vector_210_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
-- `call_library_vector_336`: Library stub: loads a library base from a global variable and calls the library function at offset minus 336 of that base, returning its result to the caller.
+- `call_free_mem_3`: Wrapper that calls the exec library function FreeMem and returns its result to the caller.
+- `call_free_signal`: Wrapper that calls the exec library function FreeSignal and returns its result to the caller.
 - `jump_to_indirect_address_13`: Performs an indirect jump to an address stored in a location offset by minus 372 from a global variable.
-- `call_library_vector_372_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
+- `call_get_msg_2`: Wrapper that calls the exec library function GetMsg and returns its result to the caller.
 - `setup_pointer_chain_2`: Stores the address of its pointer argument into the memory location pointed to by the argument, adds four to that stored value, clears the next word in the pointed-to block, and stores the original pointer value into the following word.
-- `call_library_vector_444`: Library stub: loads a library base from a global variable and calls the library function at offset minus 444 of that base, returning its result to the caller.
+- `call_open_device`: Library stub: loads its arguments and the exec library base, calls OpenDevice and returns its result to the caller.
 - `jump_to_indirect_address_14`: Performs an indirect jump to an address stored in a location offset by minus 552 from a global variable.
-- `call_library_vector_552_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
+- `call_open_library_3`: Wrapper that calls the exec library function OpenLibrary and returns its result to the caller.
 - `call_library_vector_138_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 138 of that base, returning its result to the caller.
-- `call_library_vector_360`: Library stub: loads a library base from a global variable and calls the library function at offset minus 360 of that base, returning its result to the caller.
+- `call_rem_port`: Wrapper that calls the exec library function RemPort and returns its result to the caller.
 - `jump_to_indirect_address_15`: Performs an indirect jump to an address stored in a location offset by minus 378 from a global variable.
-- `call_library_vector_378`: Library stub: loads a library base from a global variable and calls the library function at offset minus 378 of that base, returning its result to the caller.
-- `call_library_vector_306`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
-- `call_library_vector_474`: Library stub: loads a library base from a global variable and calls the library function at offset minus 474 of that base, returning its result to the caller.
+- `call_reply_msg`: Wrapper that calls the exec library function ReplyMsg and returns its result to the caller.
+- `call_set_signal`: Wrapper that calls the exec library function SetSignal and returns its result to the caller.
+- `call_wait_i_o`: Wrapper that calls the exec library function WaitIO and returns its result to the caller.
 - `jump_to_indirect_address_16`: Performs an indirect jump to an address stored in a location offset by minus 384 from a global variable.
-- `call_library_vector_384_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 384 of that base, returning its result to the caller.
-- `call_library_vector_30_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
-- `call_library_vector_606`: Library stub: loads a library base from a global variable and calls the library function at offset minus 606 of that base, returning its result to the caller.
-- `call_library_vector_78`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
-- `call_library_vector_246_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 246 of that base, returning its result to the caller.
-- `call_library_vector_582`: Library stub: loads a library base from a global variable and calls the library function at offset minus 582 of that base, returning its result to the caller.
-- `call_library_vector_192`: Library stub: loads a library base from a global variable and calls the library function at offset minus 192 of that base, returning its result to the caller.
-- `call_library_vector_240`: Library stub: loads a library base from a global variable and calls the library function at offset minus 240 of that base, returning its result to the caller.
-- `call_library_vector_318`: Library stub: loads a library base from a global variable and calls the library function at offset minus 318 of that base, returning its result to the caller.
-- `call_library_vector_306_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
-- `call_library_vector_396`: Library stub: loads a library base from a global variable and calls the library function at offset minus 396 of that base, returning its result to the caller.
-- `call_library_vector_342`: Library stub: loads a library base from a global variable and calls the library function at offset minus 342 of that base, returning its result to the caller.
-- `call_library_vector_348`: Library stub: loads a library base from a global variable and calls the library function at offset minus 348 of that base, returning its result to the caller.
-- `call_library_vector_354_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 354 of that base, returning its result to the caller.
-- `call_library_vector_66`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
-- `call_library_vector_234_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 234 of that base, returning its result to the caller.
-- `call_library_vector_288`: Library stub: loads a library base from a global variable and calls the library function at offset minus 288 of that base, returning its result to the caller.
-- `call_library_vector_90`: Library stub: loads a library base from a global variable and calls the library function at offset minus 90 of that base, returning its result to the caller.
-- `call_library_vector_60`: Library stub: loads a library base from a global variable and calls the library function at offset minus 60 of that base, returning its result to the caller.
-- `call_library_vector_54`: Library stub: loads a library base from a global variable and calls the library function at offset minus 54 of that base, returning its result to the caller.
+- `call_wait_port_2`: Wrapper that calls the exec library function WaitPort and returns its result to the caller.
+- `call_blt_bit_map`: Library stub: loads its arguments and the graphics library base, calls BltBitMap and returns its result to the caller.
+- `call_blt_bit_map_rast_port`: Library stub: loads its arguments and the graphics library base, calls BltBitMapRastPort and returns its result to the caller.
+- `call_close_font_2`: Wrapper that calls the graphics library function CloseFont and returns its result to the caller.
+- `call_draw`: Wrapper that calls the graphics library function Draw and returns its result to the caller.
+- `call_get_r_g_b4`: Wrapper that calls the graphics library function GetRGB4 and returns its result to the caller.
+- `call_load_r_g_b4`: Wrapper that calls the graphics library function LoadRGB4 and returns its result to the caller.
+- `call_move`: Wrapper that calls the graphics library function Move and returns its result to the caller.
+- `call_read_pixel`: Wrapper that calls the graphics library function ReadPixel and returns its result to the caller.
+- `call_rect_fill`: Wrapper that calls the graphics library function RectFill and returns its result to the caller.
+- `call_scroll_raster`: Library stub: loads its arguments and the graphics library base, calls ScrollRaster and returns its result to the caller.
+- `call_set_a_pen`: Wrapper that calls the graphics library function SetAPen and returns its result to the caller.
+- `call_set_b_pen`: Wrapper that calls the graphics library function SetBPen and returns its result to the caller.
+- `call_set_dr_md`: Wrapper that calls the graphics library function SetDrMd and returns its result to the caller.
+- `call_set_font`: Wrapper that calls the graphics library function SetFont and returns its result to the caller.
+- `call_set_rast`: Wrapper that calls the graphics library function SetRast and returns its result to the caller.
+- `call_set_r_g_b4`: Wrapper that calls the graphics library function SetRGB4 and returns its result to the caller.
+- `call_set_soft_style`: Wrapper that calls the graphics library function SetSoftStyle and returns its result to the caller.
+- `call_text`: Library stub: loads its arguments and the graphics library base, calls Text and returns its result to the caller.
+- `call_text_length`: Library stub: loads its arguments and the graphics library base, calls TextLength and returns its result to the caller.
 - `call_library_vector_270`: Library stub: loads a library base from a global variable and calls the library function at offset minus 270 of that base, returning its result to the caller.
-- `call_library_vector_96_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 96 of that base, returning its result to the caller.
-- `call_library_vector_90_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 90 of that base, returning its result to the caller.
-- `call_library_vector_78_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
-- `call_library_vector_42_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
-- `call_library_vector_396_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 396 of that base, returning its result to the caller.
-- `call_library_vector_348_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 348 of that base, returning its result to the caller.
-- `call_library_vector_54_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 54 of that base, returning its result to the caller.
-- `call_library_vector_60_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 60 of that base, returning its result to the caller.
-- `call_library_vector_66_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
-- `call_library_vector_72`: Library stub: loads a library base from a global variable and calls the library function at offset minus 72 of that base, returning its result to the caller.
-- `call_library_vector_84`: Library stub: loads a library base from a global variable and calls the library function at offset minus 84 of that base, returning its result to the caller.
-- `call_library_vector_102`: Library stub: loads a library base from a global variable and calls the library function at offset minus 102 of that base, returning its result to the caller.
-- `call_library_vector_408`: Library stub: loads a library base from a global variable and calls the library function at offset minus 408 of that base, returning its result to the caller.
-- `call_library_vector_150`: Library stub: loads a library base from a global variable and calls the library function at offset minus 150 of that base, returning its result to the caller.
-- `call_library_vector_156`: Library stub: loads a library base from a global variable and calls the library function at offset minus 156 of that base, returning its result to the caller.
-- `call_library_vector_168`: Library stub: loads a library base from a global variable and calls the library function at offset minus 168 of that base, returning its result to the caller.
-- `call_library_vector_174`: Library stub: loads a library base from a global variable and calls the library function at offset minus 174 of that base, returning its result to the caller.
-- `call_library_vector_180`: Library stub: loads a library base from a global variable and calls the library function at offset minus 180 of that base, returning its result to the caller.
-- `call_library_vector_186`: Library stub: loads a library base from a global variable and calls the library function at offset minus 186 of that base, returning its result to the caller.
-- `call_library_vector_192_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 192 of that base, returning its result to the caller.
-- `call_library_vector_198_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_204`: Library stub: loads a library base from a global variable and calls the library function at offset minus 204 of that base, returning its result to the caller.
-- `call_library_vector_216`: Library stub: loads a library base from a global variable and calls the library function at offset minus 216 of that base, returning its result to the caller.
-- `call_library_vector_222`: Library stub: loads a library base from a global variable and calls the library function at offset minus 222 of that base, returning its result to the caller.
-- `call_library_vector_432`: Library stub: loads a library base from a global variable and calls the library function at offset minus 432 of that base, returning its result to the caller.
-- `call_library_vector_264_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 264 of that base, returning its result to the caller.
-- `call_library_vector_270_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 270 of that base, returning its result to the caller.
-- `call_library_vector_276`: Library stub: loads a library base from a global variable and calls the library function at offset minus 276 of that base, returning its result to the caller.
-- `call_library_vector_288_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 288 of that base, returning its result to the caller.
+- `call_find_tool_type`: Wrapper that calls the icon library function FindToolType and returns its result to the caller.
+- `call_free_disk_object`: Wrapper that calls the icon library function FreeDiskObject and returns its result to the caller.
+- `call_get_disk_object`: Wrapper that calls the icon library function GetDiskObject and returns its result to the caller.
+- `call_add_gadget`: Wrapper that calls the intuition library function AddGadget and returns its result to the caller.
+- `call_alloc_remember`: Wrapper that calls the intuition library function AllocRemember and returns its result to the caller.
+- `call_auto_request`: Library stub: loads its arguments and the intuition library base, calls AutoRequest and returns its result to the caller.
+- `call_clear_menu_strip`: Wrapper that calls the intuition library function ClearMenuStrip and returns its result to the caller.
+- `call_clear_pointer`: Wrapper that calls the intuition library function ClearPointer and returns its result to the caller.
+- `call_close_screen`: Wrapper that calls the intuition library function CloseScreen and returns its result to the caller.
+- `call_close_window`: Wrapper that calls the intuition library function CloseWindow and returns its result to the caller.
+- `call_current_time`: Wrapper that calls the intuition library function CurrentTime and returns its result to the caller.
+- `call_double_click`: Wrapper that calls the intuition library function DoubleClick and returns its result to the caller.
+- `call_free_remember`: Wrapper that calls the intuition library function FreeRemember and returns its result to the caller.
+- `call_modify_i_d_c_m_p`: Wrapper that calls the intuition library function ModifyIDCMP and returns its result to the caller.
+- `call_modify_prop`: Library stub: loads its arguments and the intuition library base, calls ModifyProp and returns its result to the caller.
+- `call_move_window`: Wrapper that calls the intuition library function MoveWindow and returns its result to the caller.
+- `call_off_gadget`: Library stub: loads its arguments and the intuition library base, calls OffGadget and returns its result to the caller.
+- `call_off_menu`: Wrapper that calls the intuition library function OffMenu and returns its result to the caller.
+- `call_on_gadget`: Library stub: loads its arguments and the intuition library base, calls OnGadget and returns its result to the caller.
+- `call_on_menu`: Wrapper that calls the intuition library function OnMenu and returns its result to the caller.
+- `call_open_screen`: Wrapper that calls the intuition library function OpenScreen and returns its result to the caller.
+- `call_open_window`: Wrapper that calls the intuition library function OpenWindow and returns its result to the caller.
+- `call_print_i_text`: Wrapper that calls the intuition library function PrintIText and returns its result to the caller.
+- `call_refresh_gadgets`: Library stub: loads its arguments and the intuition library base, calls RefreshGadgets and returns its result to the caller.
+- `call_refresh_g_list`: Library stub: loads its arguments and the intuition library base, calls RefreshGList and returns its result to the caller.
+- `call_set_menu_strip`: Wrapper that calls the intuition library function SetMenuStrip and returns its result to the caller.
+- `call_set_pointer`: Wrapper that calls the intuition library function SetPointer and returns its result to the caller.
+- `call_set_window_titles`: Library stub: loads its arguments and the intuition library base, calls SetWindowTitles and returns its result to the caller.
+- `call_size_window`: Wrapper that calls the intuition library function SizeWindow and returns its result to the caller.
 - `call_library_vector_132_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
 - `process_bit_shift_math`: Decrements a value from offset 14 of the stack, performs a series of bitwise operations and shifts on a global longword based on the carry flag, and then either returns a 16-bit value or performs a multiplication using the high bits of a product.
 - `multiply_high_bits`: Multiplies two 16-bit values passed in registers d0 and d5 and returns the upper 16 bits of the 32-bit product.
@@ -1368,3 +1335,58 @@
 - `initialize_attribute_validation`: Clears several 16-bit global variables, calls three separate routines with different stack parameters, and stores a decremented 16-bit value from a global variable into offset -4 of a structure in a5.
 - `update_local_value`: Subtracts two from a 16-bit value loaded from a global variable, stores the result at an offset of minus two from a5, and branches to another routine.
 - `calculate_and_validate_attribute_range`: Calculates a value based on a multiplier and an offset, then performs a series of bitwise checks on a structure to determine if a specific routine should be called.
+- `toggle_table_word`: Calculates an offset into a table using a word from a global variable, checks the word at that offset, and if it is zero, sets it to one at the same offset in a different table.
+- `update_global_shorts`: Calculates an offset into a table using a value from a global variable, checks a word at that offset, and if it is not one, sets two global variables at offsets 1c6 and 1c8 to 1 and 2 respectively before branching.
+- `set_global_shorts_conditional`: If a 16-bit word at a global address is zero, it sets two 16-bit global variables at offsets 1c8 and 1c6 to 1 and 2 respectively before branching to another routine.
+- `set_global_shorts`: Writes the value 2 into two 16-bit global variables and then branches to another routine.
+- `clear_and_call_routine`: Clears two 16-bit global variables, calculates an offset into a table using a global value, pushes a value from that table and two constants onto the stack, calls a routine, and then calls another routine.
+- `toggle_table_entry_flag`: Calculates an offset into a table using a value from a global variable, checks if the word at that offset is zero, and if so, sets it to one.
+- `update_alternate_shorts`: Calculates an offset into a table using a value from a global variable, checks a word at that offset, and if it is one, sets a global variable at offset 1d0 to 1 and clears a global variable at offset 1d2 before branching.
+- `set_global_shorts_alternate_2`: If a 16-bit word at a global address is zero, it clears a 16-bit global variable at offset 1d0 and sets a 16-bit global variable at offset 1d2 to 1 before branching to another routine.
+- `set_global_shorts_alternate`: Writes the value 1 into two 16-bit global variables and then branches to another routine.
+- `clear_and_execute_handler`: Clears two 16-bit global variables, calculates an offset into a table using a global value, pushes a value from that table, a zero, and a constant onto the stack, calls a routine, and then calls another routine.
+- `toggle_table_entry`: Calculates two addresses into a table using a global 16-bit value, checks if the 16-bit word at the second address is non-zero, and if it is zero, sets the 16-bit word at the first address to 1.
+- `check_table_and_set_global`: Clears a 16-bit value at the address in a0, calculates an index into a table using a global value, checks the value at that index, and if it is not zero, writes 1 to a global variable and branches to another routine; otherwise it branches to another location.
+- `clear_and_dispatch_pointer`: Clears a 16-bit global variable, calculates an offset into a table using a global value, pushes a value from that table, a constant, and another constant onto the stack, calls a routine, and then calls another routine.
+- `update_table_entry_7`: Calculates an index by multiplying a global word by eight, checks a word at that index in a table, and if that word is zero, writes one to the same index in a second table.
+- `check_table_index`: Calculates an index by multiplying a global 16-bit value by eight, tests a word at that index in a table, and if the global value is 1, sets a 16-bit word at offset 462 to 1 and clears a 16-bit word at offset 460.
+- `check_and_set_flags`: Tests a 32-bit global variable, and if it is zero, clears two 16-bit global variables at offsets 1ce and 1cc, otherwise it branches.
+- `set_global_flags`: Sets two 16-bit global variables to one and branches to another routine.
+- `clear_and_call_routines`: Clears two 16-bit global variables, calculates an index by multiplying a global 16-bit value by eight, pushes a value from a table at that index and two constants onto the stack to call a routine via a pointer in a4, then calls another routine via a pointer in a4.
+- `execute_conditional_sequence_4`: Calls three routines via pointers in a4, using a value from the stack as an argument for the second call, and sets a global 16-bit variable to one if a specific global variable is not one.
+- `clear_and_execute_sequence`: Clears a 16-bit global variable, calls three routines via pointers in a4, and uses a value from the stack as an argument for the second call.
+- `update_field_status`: Calculates an index into a table using a value from a structure and a global multiplier, then if a specific bit is set in the table at that index, sets a word at offset 12 of a structure to 1.
+- `update_field_from_table`: Clears a 16-bit word at a location pointed to by a5, calculates an index into a table, and if a specific bit is set in the table value, sets a 16-bit word at offset 20 of a5 to 1.
+- `update_structure_field_2`: Clears a 16-bit word at offset 20 of a structure in a5, then calculates an index to access a table and sets a 16-bit word at offset 16 of a structure to one if a specific bitwise condition is met.
+- `clear_structure_field`: Clears a 16-bit word at offset 16 of a structure pointed to by a parameter.
+- `set_structure_flag`: Calculates an index using a value from a structure at offset 8 in a5 and a global variable, then sets a 16-bit word at offset 12 of a structure to one if a specific bit in a table is set.
+- `clear_structure_word`: Loads a pointer from an offset of 12 from a5, clears a 16-bit word at that address, and returns.
+- `update_table_value_3`: Calculates an index into a table, writes a word from offset 14 of a structure into offset 2 of the table entry, and if the value at offset 14 is 3, clears a word at offset 18 of a structure.
+- `search_and_update_value`: Calculates an index into a table, performs a call to another routine, and if the result is non-zero, updates a value at offset 18 of a5.
+- `prepare_search_parameters`: Calculates an index using a value from a structure at offset 8 in a5 and a global variable, clears two local variables on the stack, and branches to another routine.
+- `search_table_for_value`: Loops through a table to find an entry where the value at offset 14 is either 5 or 6, stores that value into a local variable, and returns.
+- `update_structure_bounds_and_sync`: Saves two 16-bit values from a structure into global variables, updates those globals using values from a sub-structure pointed to by an offset in the original structure, and then compares a 16-bit value from the structure against a global variable to conditionally copy that global value to an offset in the structure.
+- `sync_structure_fields_3`: Copies a 16-bit word from offset negative 2 of the structure in a5 to offset negative 10, then compares a 16-bit word from offset negative 4 with a value in a global table and updates offset negative 12 of the structure if the comparison fails.
+- `compare_and_clear_structure_field`: Copies a 16-bit word from offset negative 4 of a structure to offset negative 12 of the same structure, compares a 16-bit word from offset negative 2 to a global variable, and if the value is less than the global variable, clears a 16-bit word at offset negative 8 of the structure; otherwise it returns.
+- `copy_stack_value`: Copies a 16-bit word from an offset of minus two from a5 to an offset of minus six from a5 and branches to another routine.
+- `update_object_memory_and_iterate`: Calculates a memory address based on a product of two 16-bit values and a global constant, then performs a series of bitwise AND operations on a word at a specific offset from that address.
+- `process_stack_and_list`: Compares a 16-bit value from a structure to a global variable, and if the value is greater, it pushes several values onto the stack and calls two different routines.
+- `clear_local_variable`: Clears a 16-bit word at an offset of minus six from a5 and branches to another routine.
+- `process_object_list_2`: Performs arithmetic on values from a structure, modifies bits in a table at an offset derived from the structure, and enters a loop that calls three different routines using pointers from a global variable and a structure.
+- `process_stack_parameters`: Compares a 16-bit value from a structure to a global value; if the value is greater, it pushes two values from the structure and a decremented global value onto the stack, calls three routines, and then calls a fourth routine.
+- `execute_multiple_handlers`: Calls five different routines using a pointer from a global table, performs arithmetic on a value from a structure to update a local variable, modifies bits in a table entry, and then calls three more routines.
+- `process_event_loop`: Calls a routine via a pointer in a4, increments a global counter, and enters a loop that iterates up to 60 times to check table entries, update values, and call various routines via pointers in a4.
+- `update_event_table_entry`: Iterates through a table of 60 entries, each 10 bytes wide, to find an entry where a specific 16-bit value at offset 8 is non-zero and a 16-bit value at offset 0 is zero.
+- `increment_and_compare_value`: Increments a 16-bit value at a negative offset from a5, compares it to 60, and branches if it is less than 60; otherwise it unlinks a5 and returns.
+- `trigger_conditional_call`: Tests a global word and a word at offset 8 of a structure in a6; if both are non-zero, it calls another routine and clears the global word.
+- `trigger_conditional_handler`: Checks a global 16-bit variable and a word at offset 8 of a structure, and if both conditions are met, sets the global variable to 1 and calls another routine.
+- `update_table_entry_3`: Clears a 16-bit local variable, calculates an index into a table using a global pointer, and writes values from a5 into that table at specific offsets.
+- `increment_and_compare_counter`: Increments a 16-bit value at a negative offset from a5 and compares it to 60; if the value is less than 60, it branches to another routine, otherwise it unloads a5 and returns.
+- `process_handler_list`: Calls five different routines via pointers, then enters a loop that runs 60 times, checking a table for a match against a provided value and calling another routine if a match is found.
+- `process_entity_event_flags`: Iterates through a list of entities, calculates an index into a table using a multiplier and an offset, and then evaluates specific bits within a bitfield at that index to conditionally call various event handlers with different parameter sets.
+- `dispatch_entity_event_handlers`: Checks a global flag and then evaluates bitwise flags within an entity structure retrieved from a table to conditionally call a handler with a pointer from the structure.
+- `release_and_update_pointers`: Calls a routine with a value from offset -948 of a5, updates several word values at various offsets in a structure, calls another routine, and then enters a loop that calls a routine while d0 is non-zero.
+- `release_multiple_pointers`: Calls a routine with a pointer from offset negative 304 of a5 and clears that pointer, then checks and calls a routine with a pointer from offset negative 608 of a5 and clears it, then checks and calls a routine with a pointer from offset negative 912 of a5 and clears it, and finally calls a routine with a pointer from offset negative 916 of a5.
+- `return_if_pointer_null`: Tests a 32-bit global variable and returns immediately if it is zero, otherwise it returns.
+- `update_global_pointers`: Adds 40 to a 16-bit value from a global variable, stores it in a local variable, and calls another routine with a pointer and that local variable.
+- `setup_nested_loop_parameters`: Calls three routines using a pointer from a global variable and a stack-allocated value, then stores a decremented 16-bit value from a global variable into offset -8 of a structure in a5.

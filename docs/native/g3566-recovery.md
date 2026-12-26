@@ -8,25 +8,25 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (779818 top-level bytes in 36 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 41 raw-word lines |
-| Functions named and described | pass, 384 of 384 named (0 author symbols), 384 of 384 described (245 by rule, 101 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1211 of 1211 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 31296 bytes, 115 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4852 of 6004 instructions identical in start and length, 0 mismatches |
+| Functions named and described | pass, 385 of 385 named (0 author symbols), 385 of 385 described (246 by rule, 101 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1236 of 1236 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 31296 bytes, 118 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 4888 of 6040 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 304770 |
-| code | 24192 |
-| data | 450784 |
+| code | 24296 |
+| data | 450680 |
 | padding | 72 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| game.slave | 1 | 1346 | 93 |
+| game.slave | 1 | 1346 | 91 |
 | B | 2 | 465 | 43 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 73 | 61 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 105 | 38 |
@@ -35,13 +35,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 75 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 52 | 29 |
-| SPACE (raw code file, load address unknown) | 1 | 3859 | 115 |
+| SPACE (raw code file, load address unknown) | 1 | 3895 | 118 |
 
 ## Cases handled
 
 - EvilDawn_v1.0/EvilDawn_v1.0.hdf: hard-disk image (AmigaDOS OFS, 832 blocks): its filesystem parses and all 27 files in it are byte-identical to the extracted tree EvilDawn_v1.0_hdf, which is recovered file by file; no block outside the filesystem holds data
 - 3 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 16 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 18 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 65 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -92,8 +92,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compute_and_store_byte_logic`: Calls a function pointer from a global structure and combines its result with register values using bitwise logic.
 - `process_disk_operations`: Handles disk-related operations including checking status registers, performing calculations with disk parameters, and managing interrupt settings before returning.
 - `frag_moveq_not_ror_cmp_beq_lea_move_rts`: Short code fragment that loads 0 into d4, then inverts d0, then rotates d0 right by 1, then compares d0 with a location in the code, then branches if the last result was zero, then compares d0 with a location in the code, then branches if the last result was zero, then loads the address of a location in the code into a1, then copies a fixed memory address to the memory at a1, then returns.
-- `frag_pea_bra`: Short code fragment that pushes the address of a fixed memory address onto the stack, then jumps to another point in the code.
-- `restore_registers_and_disable_interrupts`: Tests byte d0 and branches away if zero.
 - `wait_for_vposr_change`: Compares a byte from a global variable with a byte from the custom chip vertical position register in a loop, then clears bit 5 of the CIAA control register A and returns.
 - `compute_scaled_time_into_a2_offset`: Loads a pointer from pc-relative memory, multiplies its first longword by 1440, adds the second, scales by 60, adds the third divided by 50, stores the result at offset 198 of a2 and restores registers.
 - `process_disk_command_from_structure`: Reads a byte index from offset 67 of a3 and clears a status byte at offset 31 of a1.
@@ -435,6 +433,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_movem_clr_cmp_ble_or_sub_bra`: Short code fragment that saves registers on the stack, then clears d4, then compares d1 with d3, then branches if the comparison was less or equal, then merges 2 into d4, then subtracts d3 from d1, then jumps to another point in the code.
 - `frag_sub_move_cmp_ble_or_bra`: Short code fragment that subtracts d1 from d3, then copies d3 to d1, then compares d0 with d2, then branches if the comparison was less or equal, then merges 1 into d4, then subtracts d2 from d0, then jumps to another point in the code.
 - `compute_table_index_from_bounds`: Subtracts d0 from d2 to get a difference, stores it in d2 and copies it to d0 as the upper bound.
+- `frag_movem_clr_cmp_ble_or_sub_bra_2`: Short code fragment that saves registers on the stack, then clears d4, then compares d1 with d3, then branches if the comparison was less or equal, then merges 2 into d4, then subtracts d3 from d1, then jumps to another point in the code.
+- `frag_sub_move_cmp_ble_or_bra_2`: Short code fragment that subtracts d1 from d3, then copies d3 to d1, then compares d0 with d2, then branches if the comparison was less or equal, then merges 1 into d4, then subtracts d2 from d0, then jumps to another point in the code.
+- `compute_bitwise_match_offset`: Computes a difference between two 16-bit values, determines a power-of-two alignment mask by progressively shifting and testing, then compares the masked operands to select one of four sub-offsets (0, 2, 4, or 8).
 - `adjust_index_via_shifted_comparisons_2`: Compares d1 shifted right by 1 against d0, incrementing d4 by 2 when less; then compares d1 shifted left by 1 against d0, adding another 2 if still less; finally compares d0 shifted right by 1 against d1, adding a last 2 if greater.
 - `initialize_entries_in_table`: Iterates through a table of 64 entries starting at a fixed address, each entry being 16 bytes apart.
 - `render_sprite_rows_to_chipmem_2`: Iterates over 64 sprite slots starting at a fixed table address, computing a chip memory destination from each slot's position fields.

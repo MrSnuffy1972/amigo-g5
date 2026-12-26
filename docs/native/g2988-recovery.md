@@ -68,24 +68,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `invoke_optional_handle_routines`: Calls a routine with each of several global handle values when they are set, passing one global by reference, then always calls it with a fixed handle and the incoming argument.
 - `store_arguments_and_call_helpers`: Stores its two arguments into two global variables, then calls one helper with a fixed set of arguments that includes a global address and constants.
 - `resolve_keymap_name_and_open`: Chooses a keymap name from the icon tool types, a command-line argument or the default, and converts it to lower case.
-- `call_library_vector_198`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_210`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
-- `call_library_vector_240`: Library stub: loads a library base from a global variable and calls the library function at offset minus 240 of that base, returning its result to the caller.
-- `call_library_vector_276`: Library stub: loads a library base from a global variable and calls the library function at offset minus 276 of that base, returning its result to the caller.
-- `call_library_vector_294`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
-- `call_library_vector_330`: Library stub: loads a library base from a global variable and calls the library function at offset minus 330 of that base, returning its result to the caller.
-- `call_library_vector_336`: Library stub: loads a library base from a global variable and calls the library function at offset minus 336 of that base, returning its result to the caller.
-- `call_library_vector_366`: Library stub: loads a library base from a global variable and calls the library function at offset minus 366 of that base, returning its result to the caller.
-- `call_library_vector_384`: Library stub: loads a library base from a global variable and calls the library function at offset minus 384 of that base, returning its result to the caller.
-- `call_library_vector_414`: Library stub: loads a library base from a global variable and calls the library function at offset minus 414 of that base, returning its result to the caller.
-- `call_library_vector_444`: Library stub: loads a library base from a global variable and calls the library function at offset minus 444 of that base, returning its result to the caller.
-- `call_library_vector_450`: Library stub: loads a library base from a global variable and calls the library function at offset minus 450 of that base, returning its result to the caller.
-- `call_library_vector_456`: Library stub: loads a library base from a global variable and calls the library function at offset minus 456 of that base, returning its result to the caller.
-- `call_library_vector_498`: Library stub: loads a library base from a global variable and calls the library function at offset minus 498 of that base, returning its result to the caller.
-- `call_library_vector_552`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
-- `call_library_vector_78`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
-- `call_library_vector_90`: Library stub: loads a library base from a global variable and calls the library function at offset minus 90 of that base, returning its result to the caller.
-- `call_library_vector_96`: Library stub: loads a library base from a global variable and calls the library function at offset minus 96 of that base, returning its result to the caller.
+- `call_alloc_mem`: Library stub: loads its arguments and the exec library base, calls AllocMem and returns its result to the caller.
+- `call_free_mem`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
+- `call_add_head`: Library stub: loads its arguments and the exec library base, calls AddHead and returns its result to the caller.
+- `call_find_name`: Library stub: loads its arguments and the exec library base, calls FindName and returns its result to the caller.
+- `call_find_task`: Library stub: loads its arguments and the exec library base, calls FindTask and returns its result to the caller.
+- `call_alloc_signal`: Library stub: loads its arguments and the exec library base, calls AllocSignal and returns its result to the caller.
+- `call_free_signal`: Library stub: loads its arguments and the exec library base, calls FreeSignal and returns its result to the caller.
+- `call_put_msg`: Library stub: loads its arguments and the exec library base, calls PutMsg and returns its result to the caller.
+- `call_wait_port`: Library stub: loads its arguments and the exec library base, calls WaitPort and returns its result to the caller.
+- `call_close_library_2`: Library stub: loads its arguments and the exec library base, calls CloseLibrary and returns its result to the caller.
+- `call_open_device`: Library stub: loads its arguments and the exec library base, calls OpenDevice and returns its result to the caller.
+- `call_close_device`: Library stub: loads its arguments and the exec library base, calls CloseDevice and returns its result to the caller.
+- `call_do_i_o`: Library stub: loads its arguments and the exec library base, calls DoIO and returns its result to the caller.
+- `call_open_resource`: Library stub: loads its arguments and the exec library base, calls OpenResource and returns its result to the caller.
+- `call_open_library`: Library stub: loads its arguments and the exec library base, calls OpenLibrary and returns its result to the caller.
+- `call_get_disk_object`: Library stub: loads its arguments and the icon library base, calls GetDiskObject and returns its result to the caller.
+- `call_free_disk_object`: Library stub: loads its arguments and the icon library base, calls FreeDiskObject and returns its result to the caller.
+- `call_find_tool_type`: Library stub: loads its arguments and the icon library base, calls FindToolType and returns its result to the caller.
 - `frag_move_pea_jsr_lea_rts`: Short code fragment that copies d2 to the stack, then copies the memory at an offset from a7 to d2, then pushes the address of the memory at an offset from a7 onto the stack, then copies d2 to the stack, then copies a fixed memory address to the stack, then calls another routine, then loads the address of the memory at an offset from a7 into a7, then copies the top of the stack to d2, then returns.
 - `call_global_library_function`: Calls one library function through a library base read from a global variable at a fixed offset, passing no arguments, and returns.
 - `format_string_and_checksum_buffer`: Calls RawDoFmt to format a string into a 140-byte stack buffer, then computes a rolling checksum over the buffer bytes until a null terminator is found.
@@ -101,7 +101,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `traverse_linked_list`: Traverses a linked list by following pointers until a specific value is found, then executes a function pointer from a global variable.
 - `find_das_tagged_entry`: Walks a linked list starting from the pointer at offset 120 of the structure in a2, checking each node for the four-byte tag 'DAS\0' at offset 4.
 - `copy_structured_data`: Copies several fields from a source structure into a destination buffer using multiple function calls.
-- `call_library_vector_48`: Library stub: loads a library base from a global variable and calls the library function at offset minus 48 of that base, returning its result to the caller.
+- `call_write_2`: Library stub: loads its arguments and the dos library base, calls Write and returns its result to the caller.
 - `filter_and_repack_intuiui_messages`: Calls two setup subroutines, then allocates memory via a library call and copies fields from offsets 32 and 54 of the structure in a2 into a buffer at a4 while zeroing those source fields.
 - `close_window_and_release_resources`: Allocates a window via graphics.library, unlinks eight entries from a linked list at offset 96 of the structure in a4, copies position fields into the structure in a2, then calls graphics.library to size and move the window.
 
@@ -161,7 +161,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `read_mouse_axes_with_clamping`: Reads two bytes from JOY0DAT (custom chip offset 11) to get relative X and Y mouse movement, computes deltas against previous values stored in global variables, clamps accumulated positions to ranges 0–192 for the first axis and 0–288 for the second, then stores the inverted position as a derived value into globals and two long-word fields at offsets 20 and 24 of a data area.
 - `build_moves_display_grid`: Copies bytes from a source table into a destination buffer in a nested loop (9 rows by 11 columns), advancing the source by 2 bytes per row and the destination by 14 bytes.
 - `open_dos_library_and_query`: Calls exec.OldOpenLibrary with a library name string to open dos.library, stores the returned base pointer in a global variable, then calls two functions through offsets -54 and -60 of the library base (likely function lookups), storing both results in separate globals before calling another routine via bsr.
-- `call_library_vector_48_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 48 of that base, returning its result to the caller.
+- `call_write_3`: Library stub: loads its arguments and the dos library base, calls Write and returns its result to the caller.
 - `poll_keyboard_for_specific_key`: Checks CIAA_ICR bit 3 for a keyboard interrupt, then reads CIAA_SDR; if the data register has bit 0 set it reads the scan code, pulses CIAA_CRA to acknowledge, and compares the scan code against decimal 117 (W) and 115 (U), setting a global word variable to 1 only when the key is U.
 - `handle_timer_and_keyboard_input`: Checks two bytes at offset 6 of the structure in a6 for values decimal 63 and 79, decrements a countdown counter and when it reaches zero copies a word from a table into a global using an index that wraps at 32.
 - `poll_keyboard_sci_to_buffer`: Reads the CIAA serial data register via the CIAA ICR and SDR, toggles bit 6 of the CIAA control register to acknowledge the transfer, then maps each received scan code (such as 253 through 127) to an ASCII character and appends it to a global string buffer tracked by a length counter.
@@ -290,7 +290,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `read_mouse_movement_deltas`: Reads byte values from JOY0DAT at custom offsets 10 and 11 to obtain raw mouse X and Y movement, sign-extends each delta by subtracting 256 when above 127, accumulates them into separate global position variables clamped to ranges of 0–192 for X and 0–288 for Y, then stores the inverted positions as screen coordinates in two global word variables.
 - `build_moves_display_grid_2`: Copies a 9-by-11 block of bytes from a source table into a destination buffer with a row stride of 14 bytes, then converts single-byte values from the source (at stride 13) into two-digit ASCII decimal representations at stride 26 in the same buffer.
 - `open_dos_library_and_query_2`: Calls exec.OldOpenLibrary with a name string to open dos.library, stores the returned base pointer in a global variable, then calls two function vectors at offsets -54 and -60 from that base (Expunge-related and another query), storing both results in separate globals before branching to another routine.
-- `call_library_vector_48_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 48 of that base, returning its result to the caller.
+- `call_write_4`: Library stub: loads its arguments and the dos library base, calls Write and returns its result to the caller.
 - `poll_keyboard_for_escape_key`: Checks CIAA_ICR bit 3 for a keyboard interrupt, reads the scancode from CIAA_SDR if data is available, pulses CIAA_CRA bit 6 to acknowledge, and sets a global word variable to 1 if the scancode equals 117 (the Escape key); otherwise it returns without setting the flag.
 - `cycle_animation_frames_on_timer`: Waits for a byte at offset 6 of the structure in a6 to equal 63 then 79, decrements a global countdown word each iteration; when it reaches zero it reloads from a table indexed by a cycling global offset (wrapping at 32) into a field at offset 2 of a target address.
 - `read_keyboard_scancode_buffer`: Reads the CIAA keyboard serial data register after checking the interrupt flag, toggles bit 6 then clears bit 2 of the CIAA control register A to acknowledge the interrupt, and maps each scancode byte through a long comparison chain into an ASCII character appended to a global buffer whose write index is tracked in a companion word.

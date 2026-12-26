@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1344850 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 270 of 270 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 269 of 269 named (0 author symbols), 269 of 269 described (135 by rule, 131 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1798 of 1798 (100.00%) |
+| Byte-identical reassembly with vasm | pass, 270 of 270 units identical (bytes and relocations), 9 raw-word lines |
+| Functions named and described | pass, 254 of 254 named (0 author symbols), 254 of 254 described (125 by rule, 126 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2088 of 2088 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 4173 of 4173 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 4181 of 4181 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 214799 |
-| code | 15568 |
-| data | 1099032 |
+| code | 15606 |
+| data | 1098994 |
 | padding | 1627 |
 | unused | 13824 |
 
@@ -293,7 +293,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from disk.2 | 1 | 0 | 0 |
 | logged disk load from disk.2 | 1 | 0 | 0 |
 | logged disk load from disk.2 | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1798 | 90 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1806 | 75 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 397 | 28 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 42 | 5 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 44 | 23 |
@@ -305,10 +305,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Goldrunner2_v1.0/Goldrunner2_v1.0_hdf/Goldrunner2/disk.3: raw disk image (340992 bytes, no filesystem): matched against track-loaded segments in 256-byte chunks
 - Goldrunner2_v1.0/Goldrunner2_v1.0.hdf: hard-disk image (AmigaDOS OFS, 1440 blocks): its filesystem parses and all 8 files in it are byte-identical to the extracted tree Goldrunner2_v1.0_hdf, which is recovered file by file; no block outside the filesystem holds data
 - 265 logged WHDLoad disk loads recovered as units built from the disk image bytes
-- runtime segment an address: 1273 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1550 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 360 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk00): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-sf1-unpk00): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Goldrunner2_v1.0/Goldrunner2_v1.0_hdf/Goldrunner2/Disk.1: 19 logged loads cover 107008 bytes of the image
 - Goldrunner2_v1.0/Goldrunner2_v1.0_hdf/Goldrunner2/Disk.1: chunks 418-439 (bytes 107008-112640) outside the filesystem hold data, not code (opcode density 0.000, entropy 4.17)
 - Goldrunner2_v1.0/Goldrunner2_v1.0_hdf/Goldrunner2/disk.2: 246 logged loads cover 125952 bytes of the image
@@ -557,27 +557,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
 - `copy_and_convert_color_palette`: Copies 8064 longwords from one global buffer to another in a loop, then calls several subroutines.
 - `initialize_and_copy_data_block`: Calls another routine with d1 set to 64 and d2 set to 1, then copies four longwords from a source table at a fixed address into a destination area in chip memory starting at offset 28282.
+- `frag_move_pea_bsr_lea_rts`: Short code fragment that copies 8 to a fixed memory address, then copies 1 to the stack, then copies 64 to the stack, then copies a fixed memory address to the stack, then pushes the address of a fixed memory address onto the stack, then calls another routine, then loads the address of the memory at an offset from a7 into a7, then returns.
 - `frag_move_moveq_jsr_bmi_lea_rts`: Short code fragment that copies 8 to a fixed memory address, then copies d2 to the stack, then copies d1 to the stack, then copies a fixed memory address to the stack, then copies a0 to the stack, then loads 0 into d0, then calls another routine, then branches if the last result was negative, then loads the address of the memory at an offset from a7 into a7, then returns.
 - `frag_move_moveq_jsr_bmi_lea_rts_2`: Short code fragment that copies 8 to a fixed memory address, then copies d2 to the stack, then copies d1 to the stack, then copies a fixed memory address to the stack, then copies a0 to the stack, then loads 1 into d0, then calls another routine, then branches if the last result was negative, then loads the address of the memory at an offset from a7 into a7, then returns.
 - `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
 - `set_or_clear_bit_in_table`: Stores the input value from d2 into a global variable, then uses bits 0-6 divided by 8 as a byte index and bit 7 as a set/clear flag to either set or clear the corresponding bit within a byte of a table at a fixed address.
 - `process_sound_channel_scripts`: Iterates over two sound channel slots (indices 2 and 1) using an 18-byte stride into a table at a global address, reading each slot's script pointer and opcode stream.
-- `dispatch_sound_script_opcode`: Reads an opcode byte from script data indexed by a counter, dispatching on special values (negative two through negative four) to store a word into the structure at a0, decrement a byte at offset 15, or set/clear bits in a sound-enable bitmask based on bit 1 and bit 0 of the operand.
-- `update_sound_channel_settings`: Iterates over sound effect slots using a counter in d4, interpreting opcode bytes (-1 through -4) from script data to set or clear bits in a bitmask register d7 and update playback offsets.
-- `build_display_list_entry_records`: Loops three times using a counter in d6, reading two bytes from a table indexed by the counter via a3, combining them into a 16-bit value, multiplying by 3, and clamping to a minimum of 125.
-- `frag_subi_bra_3`: Short code fragment that subtracts 1 from the memory at an offset from a0, then jumps to another point in the code.
-- `frag_move_lsl_bra_2`: Short code fragment that copies an indexed entry from a1 to d5, then shifts d5 left by 8, then copies an indexed entry from a1 to d5, then copies d5 to the memory at an offset from a0, then jumps to another point in the code.
-- `frag_move_subq_addi_bra_2`: Short code fragment that copies an indexed entry from a1 to d5, then subtracts 1 from d5, then copies d5 to the memory at an offset from a0, then adds 2 to the memory at an offset from a0, then jumps to another point in the code.
-- `test_bits_and_set_flags`: Reads a byte from memory at a1 plus an index in d1, then tests bit 1 and bit 0 of that byte.
-- `frag_bclr_bra_3`: Short code fragment that clears bit d6 of d7, then jumps to another point in the code.
-- `frag_bclr_bra_4`: Short code fragment that clears bit d6 of d7, then jumps to another point in the code.
-- `frag_subi_bra_4`: Short code fragment that subtracts 1 from the memory at an offset from a0, then jumps to another point in the code.
-- `frag_andi_lsl_move_bra_2`: Short code fragment that masks d5 with 15, then shifts d5 left by 8, then copies d6 to d5, then shifts d5 left by 1, then copies d5 to the memory at an offset from a0, then jumps to another point in the code.
-- `frag_subq_move_addi_bra_2`: Short code fragment that subtracts 1 from d6, then copies d6 to the memory at an offset from a0, then adds 2 to the memory at an offset from a0, then jumps to another point in the code.
-- `frag_move_addi_bra_2`: Short code fragment that copies d6 to the memory at an offset from a3, then adds 2 to the memory at an offset from a0, then jumps to another point in the code.
-- `frag_andi_move_bra_2`: Short code fragment that masks d5 with 15, then copies d5 to the memory at an offset from a0, then copies d6 to the memory at an offset from a0, then jumps to another point in the code.
-- `frag_andi_lsl_move_sub_bra_2`: Short code fragment that masks d5 with 15, then shifts d5 left by 8, then copies d6 to d5, then subtracts d5 from the memory at an offset from a0, then jumps to another point in the code.
-- `store_sprite_tile_indices`: Adds a masked 12-bit value from d5 to the word at offset 6 of the structure pointed to by a0, then stores bytes from offsets 13 and 6 of that structure into a lookup table in a3 indexed by the low nibbles of d2 and d3 respectively.
 - `register_entry_in_table`: Multiplies the index in d0 by 18 to compute an offset into a global table, stores the pointer from a0 at offset 0, clears the word at offset 4, stores the pointer from a1 at offset 6, and clears the word at offset 10 plus two bytes at offsets 15 and 16.
 - `frag_lea_move_clr_rts_2`: Short code fragment that loads the address of a fixed memory address into a1, then copies 255 to the memory at an offset from a1, then clears the memory at an offset from a1 (3 times in a row), then returns.
 - `frag_moveq_lea_bsr_dbra_rts_2`: Short code fragment that loads 2 into d0, then loads the address of a fixed memory address into a0, then loads the address of a fixed memory address into a1, then calls another routine, then loops back while counting down d0, then returns.
@@ -617,10 +602,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_chip_and_copy_boot_code`: Sets DMACON to 1023 and INTENA to 32767 at the custom chip base, then copies 100 bytes from a source location in ROM into chip RAM at address 256 using a byte-copy loop.
-- `fill_chip_memory_block`: Fills a region starting at address 1024 in chip RAM with the repeating 32-bit pattern 6335 by copying four longwords from a source structure (base in d7 plus offset 20) per iteration, looping 6325 times via dbra.
+- `copy_code_to_chip_ram`: Enables all DMA channels by writing 1023 to DMACON and enables interrupts by writing 32767 to INTENA, then copies 100 bytes from a source routine into chip RAM at address 598 using a byte-copy loop.
+- `copy_block_to_chip_memory`: Loads a destination pointer from a global variable, adds offset 32 to it, then copies 100 longwords (400 bytes) from that source into chip RAM at address 1024 using post-increment addressing.
 - `frag_nop_jmp`: Short code fragment that pauses for one no-operation step, then jumps to another point in the code.
-- `invoke_exec_do_io_dispatch`: Sets bit 6 of the byte pointed to by a4, writes zero into d0 and stores it at offset 44 of the structure in a1, then loads the Exec base from library offset 4 into a6 and calls DoIO through a negative offset from that base.
+- `call_dos_io_request`: Writes several immediate byte values through pointer a4 and stores zero into offset 44 of the structure in a1, then loads the Exec base from system variable offset 4 and calls the DoIO dispatch routine at offset -316 from that base.
 - `frag_move_movea_jsr_bra`: Short code fragment that copies an address to d7, then copies a fixed memory address to a6, then calls another routine, then jumps to another point in the code.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)

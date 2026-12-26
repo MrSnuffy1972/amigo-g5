@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (2768728 top-level bytes in 182 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 61 of 61 units identical (bytes and relocations), 221 raw-word lines |
-| Functions named and described | pass, 1240 of 1240 named (0 author symbols), 1240 of 1240 described (352 by rule, 715 by the local model) |
+| Bytes classified (2768802 top-level bytes in 183 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 62 of 62 units identical (bytes and relocations), 221 raw-word lines |
+| Functions named and described | pass, 1241 of 1241 named (0 author symbols), 1241 of 1241 described (352 by rule, 716 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 7950 of 7959 (99.89%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 36262 of 36268 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 36275 of 36281 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 571055 |
-| code | 75268 |
+| code | 75342 |
 | data | 2049494 |
 | padding | 26319 |
 | unused | 46592 |
@@ -88,6 +88,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Turbo Trax (1995)(Arcane Entertainment)[cr FLT](Disk 1 of 3).adf:TurboTrax.Exe#unpacked | 6 | 7941 | 286 |
 | Turbo Trax (1995)(Arcane Entertainment)[cr FLT](Disk 1 of 3).adf:Galahad#unpacked | 1 | 503 | 28 |
 | ppmore#unpacked | 2 | 2339 | 60 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 
 ## Cases handled
 
@@ -189,6 +190,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - self-modifying code at an address (52 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (52 bytes change between runtime segment an address (play-rs-m1500-unpk02) and runtime segment an address (play-rs-m1500)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (52 bytes change between runtime segment an address (play-rs-m1500) and runtime segment an address (play-rs-m1500-unpk02)): both forms recovered; writer: not identified statically (indirect store)
+- RAMSCAN: 1 confirmed routine segment(s) from the run-end RAM image, 74 bytes, added as run-time units
 - turbo trax (1995)(arcane entertainment)[cr flt](disk 1 of 3)/Turbo Trax (1995)(Arcane Entertainment)[cr FLT](Disk 1 of 3).adf:TurboTrax.Exe: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 - turbo trax (1995)(arcane entertainment)[cr flt](disk 3 of 3)/Turbo Trax (1995)(Arcane Entertainment)[cr FLT](Disk 3 of 3).adf:c/ppmore: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 
@@ -1629,3 +1631,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_table_entries`: Iterates through a table of entries using a counter from a global variable, processes valid entries by calling another routine with data from the table, and then calls a cleanup routine with a parameter from the stack.
 - `check_and_execute`: Checks for specific signal conditions and executes a function if conditions are met, clearing a global variable upon successful execution.
 - `frag_bsr_rts`: Short code fragment that calls another routine, then returns.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `load_chip_registers_and_jump`: Opens the graphics library, then loads chip memory at offset sixty-four into it, writes a small value to an absolute low-memory location and a larger value to another absolute location, sets the stack pointer near the top of fast memory, restores registers d0 through d7 and a0 through a6 from a table in chip memory, then jumps unconditionally through a vector stored at an absolute address in reset-chip-memory area.

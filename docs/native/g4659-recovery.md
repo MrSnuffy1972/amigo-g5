@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901184 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 34 of 34 named (0 author symbols), 34 of 34 described (3 by rule, 24 by the local model) |
+| Bytes classified (901120 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 0 raw-word lines |
+| Functions named and described | pass, 33 of 33 named (0 author symbols), 33 of 33 described (2 by rule, 24 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1273 of 1273 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1809 of 1809 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1808 of 1808 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 373626 |
-| code | 6926 |
-| data | 40021 |
+| code | 6924 |
+| data | 39959 |
 | padding | 867 |
 | unused | 479744 |
 
@@ -29,12 +29,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Patience III (1993)(H. Mueller).adf:PatienceIII | 2 | 1798 | 32 |
 | Patience III (1993)(H. Mueller).adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 
 ## Cases handled
 
 - 5 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - patience iii (1993)(h. mueller)/Patience III (1993)(H. Mueller).adf: blocks 212-212 (bytes 108544-109056) outside the filesystem hold data, not code (opcode density 0.004, entropy 0.81)
 - patience iii (1993)(h. mueller)/Patience III (1993)(H. Mueller).adf: blocks 215-215 (bytes 110080-110592) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.73)
 - patience iii (1993)(h. mueller)/Patience III (1993)(H. Mueller).adf: blocks 217-217 (bytes 111104-111616) outside the filesystem hold data, not code (opcode density 0.004, entropy 0.54)
@@ -91,7 +89,3 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Patience III (1993)(H. Mueller).adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `empty_stub`: Empty routine: returns to the caller immediately without doing anything.

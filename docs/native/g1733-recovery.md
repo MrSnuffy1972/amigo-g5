@@ -11,7 +11,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 199 of 199 named (0 author symbols), 199 of 199 described (54 by rule, 134 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1754 of 1755 (99.94%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3769 of 3769 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3831 of 3831 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -198,8 +198,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 186 executed addresses below an address (an address) run the game's own code, not harness stubs (their opcode words are not the fake OS's): treated as game code (LOWCODE, 15 Nov 2026)
 - vroom (1991)(lankhor)[cr vf - company][h prx][t +9 atx]/Vroom (1991)(Lankhor)[cr VF - Company][h PRX][t +9 ATX].adf: the boot block reads 15360 bytes from disk offset 653312 to an address (found statically); recovered as a unit
 - 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- prefix run f100 ignored: it logged 163300 PCs the canonical run never executed (not a prefix of it)
-- prefix run f50 ignored: it logged 163300 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address (play-deep-ip66260451c): 186 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-deep-ip66260451c): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered

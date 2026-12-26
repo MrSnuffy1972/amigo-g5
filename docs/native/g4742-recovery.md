@@ -200,15 +200,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `parse_decimal_digits_into_value`: Loops reading bytes from a pointer in a2, converting each byte through a digit-to-numeric helper; while the result is non-negative it accumulates the value by multiplying the running total by 10 and adding the digit.
 - `convert_digit_to_numeric_value`: Reads a longword from offset 4 of the stack into d1, checks whether it is between 48 and 57 inclusive (ASCII digit range), and if so subtracts 48 to convert it to its numeric value in d0.
 - `tiny_moveq_rts`: Small routine of 2 instructions that loads 255 into d0, then returns.
-- `call_library_vector_198`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_210`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
-- `call_library_vector_228`: Library stub: loads a library base from a global variable and calls the library function at offset minus 228 of that base, returning its result to the caller.
-- `call_library_vector_246`: Library stub: loads a library base from a global variable and calls the library function at offset minus 246 of that base, returning its result to the caller.
-- `call_library_vector_264`: Library stub: loads a library base from a global variable and calls the library function at offset minus 264 of that base, returning its result to the caller.
-- `call_library_vector_30`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
-- `call_library_vector_36`: Library stub: loads a library base from a global variable and calls the library function at offset minus 36 of that base, returning its result to the caller.
-- `call_library_vector_42`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
-- `call_library_vector_48`: Library stub: loads a library base from a global variable and calls the library function at offset minus 48 of that base, returning its result to the caller.
+- `call_alloc_mem`: Library stub: loads its arguments and the exec library base, calls AllocMem and returns its result to the caller.
+- `call_free_mem`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
+- `call_free_entry`: Library stub: loads its arguments and the exec library base, calls FreeEntry and returns its result to the caller.
+- `call_add_tail`: Library stub: loads its arguments and the exec library base, calls AddTail and returns its result to the caller.
+- `call_rem_tail`: Library stub: loads its arguments and the exec library base, calls RemTail and returns its result to the caller.
+- `call_open_2`: Library stub: loads its arguments and the dos library base, calls Open and returns its result to the caller.
+- `call_close_2`: Library stub: loads its arguments and the dos library base, calls Close and returns its result to the caller.
+- `call_read`: Library stub: loads its arguments and the dos library base, calls Read and returns its result to the caller.
+- `call_write_3`: Library stub: loads its arguments and the dos library base, calls Write and returns its result to the caller.
 - `run_two_step_setup`: In the Icon.Library shared library, runs a first routine on the last two arguments and, when it returns a value, runs a second routine with that value.
 - `allocate_and_copy_icon_data`: Allocates 65536 bytes of memory for a 96-byte icon structure, stores the value 10 at offset 14 of the allocated block and at the caller-supplied output pointer, then copies 10 bytes from offset 2 of that pointer into the allocated block via another routine.
 - `function_epilogue_7`: Function exit sequence shared or jumped to by a routine: puts the result in d0, restores saved registers or drops stack space, then returns to the caller.

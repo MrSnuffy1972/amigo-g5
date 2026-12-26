@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (3638448 top-level bytes in 21 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 70 raw-word lines |
-| Functions named and described | pass, 398 of 398 named (0 author symbols), 398 of 398 described (36 by rule, 328 by the local model) |
+| Functions named and described | pass, 392 of 392 named (0 author symbols), 392 of 392 described (30 by rule, 328 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 937 of 937 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 5120 bytes, 49 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 6594 of 6595 instructions identical in start and length, 0 mismatches |
@@ -28,9 +28,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf:bootblock | 1 | 49 | 2 |
-| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 2 of 4).adf:bootblock | 1 | 44 | 3 |
-| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 3 of 4).adf:bootblock | 1 | 44 | 3 |
-| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 4 of 4).adf:bootblock | 1 | 44 | 3 |
+| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 2 of 4).adf:bootblock | 1 | 44 | 1 |
+| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 3 of 4).adf:bootblock | 1 | 44 | 1 |
+| Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 4 of 4).adf:bootblock | 1 | 44 | 1 |
 | logged disk load from Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf boot-block load | 1 | 116 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5420 | 336 |
 | Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf bytes 1024-6144 (code never loaded by a reference run) | 1 | 878 | 49 |
@@ -80,20 +80,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 2 of 4).adf:bootblock
 
 - `boot_entry`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
-- `frag_tst_bne_addq_cmpi_not_rts`: Short code fragment that tests the memory at a0 (advancing a0), then branches if the last result was not zero, then adds 1 to the memory at an offset from a1 (3 times in a row), then compares the memory at an offset from a1 with 208, then branches if the last result was not zero, then inverts the memory at an offset from a0, then returns.
-- `frag_subq_cmpi_bne_not_rts`: Short code fragment that subtracts 1 from the memory at an offset from a1 (3 times in a row), then compares the memory at an offset from a1 with 52, then branches if the last result was not zero, then inverts the memory at an offset from a0, then returns.
 
 ### Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 3 of 4).adf:bootblock
 
 - `boot_entry_2`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
-- `frag_tst_bne_addq_cmpi_not_rts_2`: Short code fragment that tests the memory at a0 (advancing a0), then branches if the last result was not zero, then adds 1 to the memory at an offset from a1 (3 times in a row), then compares the memory at an offset from a1 with 208, then branches if the last result was not zero, then inverts the memory at an offset from a0, then returns.
-- `frag_subq_cmpi_bne_not_rts_2`: Short code fragment that subtracts 1 from the memory at an offset from a1 (3 times in a row), then compares the memory at an offset from a1 with 52, then branches if the last result was not zero, then inverts the memory at an offset from a0, then returns.
 
 ### Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 4 of 4).adf:bootblock
 
 - `boot_entry_3`: Disk boot block code run by Kickstart at boot: finds the dos.library resident module and returns its entry so the system boots AmigaDOS from this disk.
-- `frag_tst_bne_addq_cmpi_not_rts_3`: Short code fragment that tests the memory at a0 (advancing a0), then branches if the last result was not zero, then adds 1 to the memory at an offset from a1 (3 times in a row), then compares the memory at an offset from a1 with 208, then branches if the last result was not zero, then inverts the memory at an offset from a0, then returns.
-- `frag_subq_cmpi_bne_not_rts_3`: Short code fragment that subtracts 1 from the memory at an offset from a1 (3 times in a row), then compares the memory at an offset from a1 with 52, then branches if the last result was not zero, then inverts the memory at an offset from a0, then returns.
 
 ### logged disk load from Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf boot-block load
 

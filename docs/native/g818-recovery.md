@@ -7,10 +7,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (8101719 top-level bytes in 280 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 16 of 16 units identical (bytes and relocations), 15 raw-word lines |
-| Functions named and described | pass, 3007 of 3007 named (0 author symbols), 3007 of 3007 described (902 by rule, 1960 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 9004 of 9004 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 6173 bytes, 0 functions |
+| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 15 raw-word lines |
+| Functions named and described | pass, 3006 of 3006 named (0 author symbols), 3006 of 3006 described (902 by rule, 1959 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 9331 of 9331 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 61273 of 61274 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -19,8 +19,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | asset | 2728270 |
 | code | 188674 |
-| data | 5183666 |
-| padding | 1109 |
+| data | 5183826 |
+| padding | 949 |
 
 ## Code units
 
@@ -35,13 +35,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 172 | 172 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 291 | 291 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 6 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3330 | 110 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3330 | 109 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 53 | 29 |
-| CHARGEN2.CPS (raw code file, load address unknown) | 1 | 0 | 0 |
-| LEVEL3.SAM (raw code file, load address unknown) | 1 | 0 | 0 |
-| LEVEL7A.SAM (raw code file, load address unknown) | 1 | 0 | 0 |
-| LEVEL8.SAM (raw code file, load address unknown) | 1 | 0 | 0 |
-| LEVEL9.INF (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
@@ -52,14 +47,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 76 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 85 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 1215 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1511 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- EyeOfTheBeholder2_v1.1_0834/EyeOfTheBeholder2_v1.1_0834_hdf/EyeOfTheBeholder2/data/CHARGEN2.CPS: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- EyeOfTheBeholder2_v1.1_0834/EyeOfTheBeholder2_v1.1_0834_hdf/EyeOfTheBeholder2/data/LEVEL3.SAM: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- EyeOfTheBeholder2_v1.1_0834/EyeOfTheBeholder2_v1.1_0834_hdf/EyeOfTheBeholder2/data/LEVEL7A.SAM: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- EyeOfTheBeholder2_v1.1_0834/EyeOfTheBeholder2_v1.1_0834_hdf/EyeOfTheBeholder2/data/LEVEL8.SAM: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- EyeOfTheBeholder2_v1.1_0834/EyeOfTheBeholder2_v1.1_0834_hdf/EyeOfTheBeholder2/data/LEVEL9.INF: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- 5 never-loaded region(s), 6173 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- EyeOfTheBeholder2_v1.1_0834/EyeOfTheBeholder2_v1.1_0834_hdf/EyeOfTheBeholder2/data/CHARGEN2.CPS: looks code-like by opcode density but its bytes are proven data: UNITFIX: file data/CHARGEN2.CPS (662 bytes) proven by fmtread westwood cps: fmtread fmtread-47 whole file proven: Westwood CPS: stored size 662 == file size 662, palette 0 B, type 0 raw decodes to exactly the stored 652 bytes and uses the payload to its end
+- EyeOfTheBeholder2_v1.1_0834/EyeOfTheBeholder2_v1.1_0834_hdf/EyeOfTheBeholder2/data/LEVEL3.SAM: looks code-like by opcode density but its bytes are proven data: UNITFIX: file data/LEVEL3.SAM (606 bytes) proven by fmtread westwood cps: fmtread fmtread-47 whole file proven: Westwood CPS: stored size 606 == file size 606, palette 0 B, type 0 raw decodes to exactly the stored 596 bytes and uses the payload to its end
+- EyeOfTheBeholder2_v1.1_0834/EyeOfTheBeholder2_v1.1_0834_hdf/EyeOfTheBeholder2/data/LEVEL7A.SAM: looks code-like by opcode density but its bytes are proven data: UNITFIX: file data/LEVEL7A.SAM (302 bytes) proven by fmtread westwood cps: fmtread fmtread-47 whole file proven: Westwood CPS: stored size 302 == file size 302, palette 0 B, type 0 raw decodes to exactly the stored 292 bytes and uses the payload to its end
+- EyeOfTheBeholder2_v1.1_0834/EyeOfTheBeholder2_v1.1_0834_hdf/EyeOfTheBeholder2/data/LEVEL8.SAM: looks code-like by opcode density but its bytes are proven data: UNITFIX: file data/LEVEL8.SAM (302 bytes) proven by fmtread westwood cps: fmtread fmtread-47 whole file proven: Westwood CPS: stored size 302 == file size 302, palette 0 B, type 0 raw decodes to exactly the stored 292 bytes and uses the payload to its end
+- EyeOfTheBeholder2_v1.1_0834/EyeOfTheBeholder2_v1.1_0834_hdf/EyeOfTheBeholder2/data/LEVEL9.INF: looks code-like by opcode density but its bytes are proven data: UNITFIX: file data/LEVEL9.INF (4301 bytes) proven by fmtread westwood cps: fmtread fmtread-47 whole file proven: Westwood CPS: stored size 4299 + 2 == file size 4301, palette 0 B, type 4 LCW decodes to exactly the stored 6792 bytes and uses the payload to its end
 
 ## Cracktros (kept, not protection)
 

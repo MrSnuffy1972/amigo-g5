@@ -5,12 +5,6 @@
 ### unit:u7#packproof-None#unpacked
 (continued)
 
-- `calculate_and_store_values_2`: Performs calculations involving memory addresses and values, storing intermediate results in local memory locations.
-- `process_structure_collision`: Processes collision data for a structure, updates velocity components based on comparisons, and modifies structure coordinates when certain conditions are met.
-- `update_structure_coordinates`: Negates velocity components of a structure, performs several conditional checks on structure data, calls routines to process movement and boundary conditions, and updates position values based on calculations involving structure coordinates and memory references.
-- `check_and_negate_values`: Tests a byte value at offset 92 of a structure in a2 and branches to the end if it's non-zero.
-- `handle_boundary_conditions`: Checks boundary conditions for movement limits and updates internal counters when thresholds are exceeded, including bit flag management and conditional value adjustments.
-- `frag_cmpi_blt_jsr_btst_beq_move_add_bra`: Short code fragment that compares d1 with 300, then branches if the comparison was less, then calls another routine, then tests bit 0 of d0, then branches if the last result was zero, then copies the memory at an offset from a7 to d0, then adds d0 to the memory at an offset from a3, then jumps to another point in the code.
 - `frag_move_sub_movem_unlk_rts`: Short code fragment that copies the memory at an offset from a7 to d0, then subtracts d0 from the memory at an offset from a3, then restores saved registers from the stack, then removes the stack frame held in a5, then returns.
 - `frag_move_movea_clr_rts`: Short code fragment that copies a3 to the stack, then copies a0 to a3, then copies 2000 to the memory at an offset from a3, then clears the memory at an offset from a3 (2 times in a row), then copies the top of the stack to a3, then returns.
 - `frag_jmp_266`: Short code fragment that jumps to another point in the code.
@@ -684,8 +678,8 @@
 - `frag_jmp_360`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_361`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_362`: Short code fragment that jumps to another point in the code.
-- `call_library_vector_150`: Library stub: loads a library base from a global variable and calls the library function at offset minus 150 of that base, returning its result to the caller.
-- `call_library_vector_156`: Library stub: loads a library base from a global variable and calls the library function at offset minus 156 of that base, returning its result to the caller.
+- `call_load_seg`: Library stub: loads its arguments and the dos library base, calls LoadSeg and returns its result to the caller.
+- `call_un_load_seg`: Library stub: loads its arguments and the dos library base, calls UnLoadSeg and returns its result to the caller.
 - `execute_conditional_callbacks`: Checks a global byte flag, conditionally calls functions based on other global values, and clears flags when certain conditions are met.
 - `frag_jmp_363`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_364`: Short code fragment that jumps to another point in the code.

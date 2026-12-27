@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (947238 top-level bytes in 7 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 19 of 19 units identical (bytes and relocations), 76 raw-word lines |
-| Functions named and described | pass, 311 of 311 named (0 author symbols), 311 of 311 described (73 by rule, 71 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 5884 of 5884 (100.00%) |
+| Functions named and described | pass, 311 of 311 named (0 author symbols), 311 of 311 described (72 by rule, 72 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 6112 of 6112 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 12800 bytes, 52 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9473 of 9486 instructions identical in start and length, 4 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9478 of 9491 instructions identical in start and length, 4 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 26647 |
-| code | 58142 |
-| data | 418534 |
+| code | 58174 |
+| data | 418502 |
 | padding | 11 |
 | unused | 443904 |
 
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Rick Dangerous II (1990)(Micro Style)[cr PDX].adf boot-block load | 1 | 212 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2093 | 65 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6091 | 177 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6096 | 177 |
 | Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 11264-11776 (code never loaded by a reference run) | 1 | 33 | 2 |
 | Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 209408-209920 (code never loaded by a reference run) | 1 | 0 | 0 |
 | Rick Dangerous II (1990)(Micro Style)[cr PDX].adf bytes 216576-217088 (code never loaded by a reference run) | 1 | 102 | 10 |
@@ -53,9 +53,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - extended reference run ignored: it does not re-execute 903 of the 903 PCs the canonical run logged (66202 PCs logged; the harness no longer reproduces the game), so its PCs and RAM are not used
 - reference run failed (Karl 4 Nov 2026): run ext slid through memory (an address: 4 64 KB pages each with >= 29491 distinct PCs executed, 65536 of its 66202 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - rick dangerous ii (1990)(micro style)[cr pdx]/Rick Dangerous II (1990)(Micro Style)[cr PDX].adf: the boot block reads 5632 bytes from disk offset 5632 to an address (found statically); recovered as a unit
-- runtime segment an address (play-deep-routesrp): 1584 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-routesrp): 1638 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-deep-routesrp): 4299 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-routesrp): 4473 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - rick dangerous ii (1990)(micro style)[cr pdx]/Rick Dangerous II (1990)(Micro Style)[cr PDX].adf: bytes 11264-11776 look like code no run loaded: recovered position-independently (load address unknown)
 - rick dangerous ii (1990)(micro style)[cr pdx]/Rick Dangerous II (1990)(Micro Style)[cr PDX].adf: bytes 209408-209920 look like code no run loaded: recovered position-independently (load address unknown)
 - rick dangerous ii (1990)(micro style)[cr pdx]/Rick Dangerous II (1990)(Micro Style)[cr PDX].adf: bytes 216576-217088 look like code no run loaded: recovered position-independently (load address unknown)
@@ -194,7 +194,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_object_from_template`: Combines two input bytes and stores the result at offsets one and 48 of the structure in a6, then resolves four relative pointers from template data in a1 into absolute addresses stored at offsets 22, 30, 50, and 54.
 - `frag_move_bra`: Short code fragment that copies 0 to the memory at an offset from a6, then copies 39 to the memory at an offset from a6, then jumps to another point in the code.
 - `frag_move_bra_2`: Short code fragment that copies 0 to the memory at an offset from a6, then copies 40 to the memory at an offset from a6, then jumps to another point in the code.
-- `frag_move_bra_3`: Short code fragment that copies 0 to the memory at an offset from a6, then copies d0 to the memory at an offset from a6, then copies 0 to the memory at an offset from a6, then jumps to another point in the code.
+- `conditionally_reinitialize_object`: Stores a template pointer into the object pointer at offset 30 of the structure in a6, then checks a global variable for value 4; if equal, replaces the pointer with an alternate template, sets the word at offset 14 to 64, clears the words at offsets 34 and 78, stores d0 into offset 0, and branches to initialize_object_from_template.
 - `initialize_object_from_template_2`: Calls a scan routine and, if carry is set, initializes the object record in a6 from template data pointed to by a0.
 - `frag_move_lea_moveq_bra`: Short code fragment that copies d0 to the stack, then loads the address of a fixed memory address into a6, then loads 5 into d0, then jumps to another point in the code.
 - `scan_four_objects_for_zero_state`: Pushes d0, walks up to four 88-byte records from the absolute base 93576, and returns with carry clear if a record word is zero, carry set otherwise.

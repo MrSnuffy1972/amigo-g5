@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (4862809 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 17 of 17 named (0 author symbols), 17 of 17 described (2 by rule, 4 by the local model) |
+| Functions named and described | pass, 19 of 19 named (0 author symbols), 19 of 19 described (2 by rule, 6 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 30 of 30 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 242 of 242 instructions identical in start and length, 0 mismatches |
@@ -28,8 +28,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Kick Off 2 - The Final Whistle (Europe) (v1.9g).adf:bootblock | 1 | 46 | 3 |
 | Kick Off 2 - The Final Whistle (Europe) (v1.9g).ipf#adf:bootblock | 1 | 46 | 3 |
-| logged disk load from Kick Off 2 - The Final Whistle (Europe) (v1.9g).adf boot-block load | 1 | 13 | 0 |
-| logged disk load from Kick Off 2 - The Final Whistle (Europe) (v1.9g).ipf#adf boot-block load | 1 | 13 | 0 |
+| logged disk load from Kick Off 2 - The Final Whistle (Europe) (v1.9g).adf boot-block load | 1 | 13 | 1 |
+| logged disk load from Kick Off 2 - The Final Whistle (Europe) (v1.9g).ipf#adf boot-block load | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 124 | 11 |
 
 ## Cases handled
@@ -69,6 +69,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `init_memory_and_io`: Runs a 30-instruction setup sequence that allocates a fixed memory block and performs an input/output request through the exec library, while toggling interrupt and DMA enable bits in the hardware control registers.
 - `call_single_helper`: An eleven-instruction routine that invokes one unnamed routine and is reached by address taken, delegating its work to that other routine.
 - `toggle_dma_control`: A five-instruction routine that touches the DMA control register and is reached by address taken, performing a short hardware register manipulation before returning.
+
+### logged disk load from Kick Off 2 - The Final Whistle (Europe) (v1.9g).adf boot-block load
+
+- `swap_chip_rom_word_blocks`: Stores a long from d0 into the pointer in a0, raises the interrupt mask to level 4, switches the stack pointer to a local table area, then swaps 2236 words between chip RAM starting at address zero and a ROM-resident source table using a dbra loop.
+
+### logged disk load from Kick Off 2 - The Final Whistle (Europe) (v1.9g).ipf#adf boot-block load
+
+- `swap_chip_rom_word_blocks_2`: Stores a long from d0 into the pointer in a0, raises the interrupt mask to level 4, switches the stack pointer to a local table area, then swaps 2236 words between chip RAM starting at address zero and a ROM-resident source table using a dbra loop.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (1809552 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 34 raw-word lines |
 | Functions named and described | pass, 179 of 179 named (0 author symbols), 179 of 179 described (53 by rule, 112 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1076 of 1076 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 1077 of 1077 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 29184 bytes, 57 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 8581 of 8663 instructions identical in start and length, 0 mismatches |
 
@@ -42,12 +42,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - air support (1992)(psygnosis)[cr skr](disk 1 of 2)/Air Support (1992)(Psygnosis)[cr SKR](Disk 1 of 2).adf: custom-format (non-DOS) disk, 1697 non-empty blocks: matched against track-loaded segments
 - air support (1992)(psygnosis)[cr skr](disk 2 of 2)/Air Support (1992)(Psygnosis)[cr SKR](Disk 2 of 2).adf: custom-format (non-DOS) disk, 1281 non-empty blocks: matched against track-loaded segments
-- 330 executed addresses below an address (an address) run the game's own code, not harness stubs (their opcode words are not the fake OS's): treated as game code (LOWCODE, 15 Nov 2026)
+- 331 executed addresses below an address (an address) run the game's own code, not harness stubs (their opcode words are not the fake OS's): treated as game code (LOWCODE, 15 Nov 2026)
 - air support (1992)(psygnosis)[cr skr](disk 1 of 2)/Air Support (1992)(Psygnosis)[cr SKR](Disk 1 of 2).adf: the boot block reads 22528 bytes from disk offset 878592 to an address (found statically); recovered as a unit
 - air support (1992)(psygnosis)[cr skr](disk 1 of 2)/Air Support (1992)(Psygnosis)[cr SKR](Disk 1 of 2).adf: the boot block reads 4608 bytes from disk offset 867328 to an address (found statically); recovered as a unit
 - air support (1992)(psygnosis)[cr skr](disk 2 of 2)/Air Support (1992)(Psygnosis)[cr SKR](Disk 2 of 2).adf: the boot block reads 22528 bytes from disk offset 878592 to an address (found statically); recovered as a unit
 - air support (1992)(psygnosis)[cr skr](disk 2 of 2)/Air Support (1992)(Psygnosis)[cr SKR](Disk 2 of 2).adf: the boot block reads 1536 bytes from disk offset 1024 to an address (found statically); recovered as a unit
-- runtime segment an address: 330 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 331 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 746 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - air support (1992)(psygnosis)[cr skr](disk 2 of 2)/Air Support (1992)(Psygnosis)[cr SKR](Disk 2 of 2).adf: bytes 6144-8192 look like code no run loaded: recovered position-independently (load address unknown)
 - air support (1992)(psygnosis)[cr skr](disk 2 of 2)/Air Support (1992)(Psygnosis)[cr SKR](Disk 2 of 2).adf: bytes 12288-39424 look like code no run loaded: recovered position-independently (load address unknown)
@@ -81,6 +81,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - air support (1992)(psygnosis)[cr skr](disk 2 of 2)/Air Support (1992)(Psygnosis)[cr SKR](Disk 2 of 2).adf: blocks 1080-1154 (bytes 552960-591360) outside the filesystem hold data, not code (opcode density 0.007, entropy 4.35)
 - air support (1992)(psygnosis)[cr skr](disk 2 of 2)/Air Support (1992)(Psygnosis)[cr SKR](Disk 2 of 2).adf: blocks 1200-1274 (bytes 614400-652800) outside the filesystem hold data, not code (opcode density 0.008, entropy 4.19)
 - air support (1992)(psygnosis)[cr skr](disk 2 of 2)/Air Support (1992)(Psygnosis)[cr SKR](Disk 2 of 2).adf: blocks 1320-1715 (bytes 675840-878592) hold ASCII text
+- 1 executed PCs start inside another executed instruction (overlapping-instruction idiom): decoded and counted as instruction starts
 
 ## Cracktros (kept, not protection)
 

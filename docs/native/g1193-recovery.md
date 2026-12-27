@@ -7,10 +7,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1802408 top-level bytes in 15 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 12 raw-word lines |
-| Functions named and described | pass, 1198 of 1198 named (0 author symbols), 1198 of 1198 described (639 by rule, 96 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 20817 of 20817 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 828746 bytes, 0 functions |
+| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 12 raw-word lines |
+| Functions named and described | pass, 1186 of 1186 named (0 author symbols), 1186 of 1186 described (635 by rule, 91 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 21578 of 21578 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 263045 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 32788 of 32788 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
@@ -19,15 +19,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | asset | 1295 |
 | code | 113342 |
-| data | 1012227 |
-| padding | 4312 |
+| data | 1012238 |
+| padding | 4301 |
 | unused | 671232 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Gunboat (1991)(Accolade)[cr CSL][a2](Disk 1 of 2).adf:gb | 43 | 32569 | 1188 |
+| Gunboat (1991)(Accolade)[cr CSL][a2](Disk 1 of 2).adf:gb | 43 | 32569 | 1176 |
 | Gunboat (1991)(Accolade)[cr CSL][a2](Disk 1 of 2).adf:echo | 2 | 117 | 2 |
 | Gunboat (1991)(Accolade)[cr CSL][a2](Disk 1 of 2).adf:Crystal | 2 | 85 | 3 |
 | Gunboat (1991)(Accolade)[cr CSL][a2](Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
@@ -35,7 +35,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | Gunboat (1991)(Accolade)[cr CSL][a2](Disk 1 of 2).adf:DATAA.DAT (raw code file, load address unknown) | 1 | 0 | 0 |
-| Gunboat (1991)(Accolade)[cr CSL][a2](Disk 2 of 2).adf:DATAB.DAT (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
@@ -46,8 +45,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - gunboat (1991)(accolade)[cr csl][a2](disk 1 of 2)/Gunboat (1991)(Accolade)[cr CSL][a2](Disk 1 of 2).adf:Crystal: ByteKiller 1.3 (xfd) stream found by ancient scan (8244 -> 16307 bytes) but only 0 of 6 sampled windows are in reference RAM: not used
 - gunboat (1991)(accolade)[cr csl][a2](disk 1 of 2)/Gunboat (1991)(Accolade)[cr CSL][a2](Disk 1 of 2).adf:DATAA.DAT: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- gunboat (1991)(accolade)[cr csl][a2](disk 2 of 2)/Gunboat (1991)(Accolade)[cr CSL][a2](Disk 2 of 2).adf:DATAB.DAT: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- 2 never-loaded region(s), 828746 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- gunboat (1991)(accolade)[cr csl][a2](disk 2 of 2)/Gunboat (1991)(Accolade)[cr CSL][a2](Disk 2 of 2).adf:DATAB.DAT: looks code-like by opcode density but its bytes are proven data: UNITFIX: file DATAB.DAT (565701 bytes) proven by fmtread toc-part: fmtread fmtread-47 whole file proven: xprove toc offsets+end u32BE: table 316 B + 78 records tile 565701 bytes exactly; 43 records look packed (entropy > 7.2): table only + records that prove, recor
+- 1 never-loaded region(s), 263045 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -422,8 +421,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bsr_movem_rts`: Short code fragment that calls another routine, then copies several registers to or from memory (2 times in a row), then returns.
 - `process_entity_state`: Reads a byte from a global variable and compares it to 129; if it is 129 or greater, it checks a bit in a table and calls another routine with a modified parameter, otherwise it checks if a second byte in the global variable is negative one and returns if so.
 - `frag_move_cmpi_bcs_rts`: Short code fragment that copies a fixed memory address to d2, then compares d2 with 5, then branches if the carry flag is set, then returns.
-- `check_offset_and_call_handler`: Compares a word at offset 84 of a structure in a5 to zero; if it is zero, it sets d1 to 9, calls another routine, sets the word at offset 84 of the structure in a5 to zero, and returns; otherwise it returns immediately.
-- `frag_move_bsr_rts`: Short code fragment that copies 6 to d1, then calls another routine, then copies 1 to the memory at an offset from a5, then returns.
 - `frag_move_bra`: Short code fragment that copies 0 to the memory at an offset from a5, then copies the memory at an offset from a5 to d2, then jumps to another point in the code.
 - `frag_cmpi_bcs_rts`: Short code fragment that compares a fixed memory address with 5, then branches if the carry flag is set, then returns.
 - `update_sprite_attribute`: Reads a byte from an offset of 4674 in a6, masks it, and if it is not 2, sets it to 3 and calls another routine with a value shifted left by 8 bits.
@@ -868,29 +865,29 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bsr_rts_5`: Short code fragment that calls another routine, then returns.
 - `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_clr_moveq_rts`: Short code fragment that clears a fixed memory address, then loads 0 into d0, then returns.
-- `call_library_vector_120`: Library stub: loads a library base from a global variable and calls the library function at offset minus 120 of that base, returning its result to the caller.
-- `call_library_vector_126`: Library stub: loads a library base from a global variable and calls the library function at offset minus 126 of that base, returning its result to the caller.
-- `call_library_vector_168`: Library stub: loads a library base from a global variable and calls the library function at offset minus 168 of that base, returning its result to the caller.
-- `call_library_vector_174`: Library stub: loads a library base from a global variable and calls the library function at offset minus 174 of that base, returning its result to the caller.
-- `call_library_vector_198_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_210`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
-- `call_library_vector_252_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 252 of that base, returning its result to the caller.
-- `call_library_vector_294_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
-- `call_library_vector_306`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
-- `call_library_vector_330`: Library stub: loads a library base from a global variable and calls the library function at offset minus 330 of that base, returning its result to the caller.
-- `call_library_vector_336`: Library stub: loads a library base from a global variable and calls the library function at offset minus 336 of that base, returning its result to the caller.
-- `call_library_vector_354`: Library stub: loads a library base from a global variable and calls the library function at offset minus 354 of that base, returning its result to the caller.
-- `call_library_vector_360`: Library stub: loads a library base from a global variable and calls the library function at offset minus 360 of that base, returning its result to the caller.
-- `call_library_vector_372`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
-- `call_library_vector_378`: Library stub: loads a library base from a global variable and calls the library function at offset minus 378 of that base, returning its result to the caller.
-- `call_library_vector_414`: Library stub: loads a library base from a global variable and calls the library function at offset minus 414 of that base, returning its result to the caller.
-- `call_library_vector_444`: Library stub: loads a library base from a global variable and calls the library function at offset minus 444 of that base, returning its result to the caller.
-- `call_library_vector_450`: Library stub: loads a library base from a global variable and calls the library function at offset minus 450 of that base, returning its result to the caller.
-- `call_library_vector_456`: Library stub: loads a library base from a global variable and calls the library function at offset minus 456 of that base, returning its result to the caller.
-- `call_library_vector_468`: Library stub: loads a library base from a global variable and calls the library function at offset minus 468 of that base, returning its result to the caller.
-- `call_library_vector_474`: Library stub: loads a library base from a global variable and calls the library function at offset minus 474 of that base, returning its result to the caller.
-- `call_library_vector_552`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
-- `call_library_vector_624`: Library stub: loads a library base from a global variable and calls the library function at offset minus 624 of that base, returning its result to the caller.
+- `call_disable`: Library stub: loads its arguments and the exec library base, calls Disable and returns its result to the caller.
+- `call_enable`: Library stub: loads its arguments and the exec library base, calls Enable and returns its result to the caller.
+- `call_add_int_server`: Library stub: loads its arguments and the exec library base, calls AddIntServer and returns its result to the caller.
+- `call_rem_int_server`: Library stub: loads its arguments and the exec library base, calls RemIntServer and returns its result to the caller.
+- `call_alloc_mem_2`: Library stub: loads its arguments and the exec library base, calls AllocMem and returns its result to the caller.
+- `call_free_mem_2`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
+- `call_remove`: Library stub: loads its arguments and the exec library base, calls Remove and returns its result to the caller.
+- `call_find_task`: Library stub: loads its arguments and the exec library base, calls FindTask and returns its result to the caller.
+- `call_set_signal_2`: Library stub: loads its arguments and the exec library base, calls SetSignal and returns its result to the caller.
+- `call_alloc_signal`: Library stub: loads its arguments and the exec library base, calls AllocSignal and returns its result to the caller.
+- `call_free_signal`: Library stub: loads its arguments and the exec library base, calls FreeSignal and returns its result to the caller.
+- `call_add_port_2`: Library stub: loads its arguments and the exec library base, calls AddPort and returns its result to the caller.
+- `call_rem_port`: Library stub: loads its arguments and the exec library base, calls RemPort and returns its result to the caller.
+- `call_get_msg_2`: Library stub: loads its arguments and the exec library base, calls GetMsg and returns its result to the caller.
+- `call_reply_msg_2`: Library stub: loads its arguments and the exec library base, calls ReplyMsg and returns its result to the caller.
+- `call_close_library`: Library stub: loads its arguments and the exec library base, calls CloseLibrary and returns its result to the caller.
+- `call_open_device`: Library stub: loads its arguments and the exec library base, calls OpenDevice and returns its result to the caller.
+- `call_close_device`: Library stub: loads its arguments and the exec library base, calls CloseDevice and returns its result to the caller.
+- `call_do_i_o`: Library stub: loads its arguments and the exec library base, calls DoIO and returns its result to the caller.
+- `call_check_i_o`: Library stub: loads its arguments and the exec library base, calls CheckIO and returns its result to the caller.
+- `call_wait_i_o`: Library stub: loads its arguments and the exec library base, calls WaitIO and returns its result to the caller.
+- `call_open_library`: Library stub: loads its arguments and the exec library base, calls OpenLibrary and returns its result to the caller.
+- `call_copy_mem`: Library stub: loads its arguments and the exec library base, calls CopyMem and returns its result to the caller.
 - `configure_hardware_and_execute_state_loop`: Initializes several global variables and hardware port sequences, then enters a loop that executes different routines based on a state variable, including a complex case that processes a table of data and updates global counters.
 - `frag_bra_75`: Short code fragment that jumps to another point in the code.
 - `frag_bra_76`: Short code fragment that jumps to another point in the code.
@@ -910,7 +907,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_moveq_move_bsr_addq_bra_3`: Short code fragment that loads 5 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
 - `frag_moveq_move_bsr_addq_bra_4`: Short code fragment that loads 9 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
 - `frag_moveq_move_bsr_addq_bra_5`: Short code fragment that loads 9 into d0, then copies d0 to the stack, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
-- `process_coordinate_data`: Processes coordinate data through multiple subroutines, updates global variables based on conditional logic, and performs scaled division operations before branching to a loop.
 - `execute_conditional_logic`: Calls two routines, calls a third routine with a constant, and if a global variable is zero, calls a fourth routine with several calculated parameters.
 - `manage_state_timers_and_logic`: Decrements two global counters and conditionally calls other routines based on bitmasks in a 16-bit value, while also updating a global counter and performing table-based updates using specific parameter sets.
 - `configure_port_signals_3`: Calls a routine with the value 7, then calls another routine twice with specific four-parameter configurations involving constants.
@@ -1009,11 +1005,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_coordinate_pattern_2`: Loads a byte value from global memory, calculates an address using that value, compares the loaded value with a word from the calculated address, and updates the byte at the calculated address based on the comparison result.
 - `process_coordinate_data_recursively`: Sets up bytecode parameters for coordinate processing, initializes a counter to zero, calls recursive coordinate processing functions with different parameters, and stores word pairs to global variables.
 - `configure_and_process_coordinates`: Initializes a global variable to zero, updates a table entry with the value, stores word pairs to global variables, processes coordinate data recursively, handles conditional logic based on byte comparisons, and manages counter values with specific arithmetic operations.
-- `handle_coordinate_logic`: Clears a word value at offset 0 of a table, calls a conditional logic routine, then processes coordinate data based on a comparison result with value 1 before returning.
-- `frag_move_ext_pea_jsr_addq_bra`: Short code fragment that copies the memory at an offset from a5 to d0, then sign-extends d0, then copies d0 to the stack, then pushes the address of a fixed memory address onto the stack, then calls process_coordinate_list_recursively_2, then adds 8 to a7, then copies d0 to the memory at an offset from a5, then jumps to another point in the code.
-- `process_coordinate_data_2`: Reads coordinate values from global variables, performs arithmetic operations on them, and stores results back to global variables while calling several helper routines for processing.
 - `process_coordinate_loop`: Initializes a global variable to zero, performs arithmetic operations on stack values, and processes coordinate data in a loop until a counter reaches 12.
-- `update_tile_buffer`: Calculates a memory address based on a global variable value, writes a byte from another global variable to that location, and then calls library routines for tile processing.
 - `increment_and_call`: Calls a routine with a 16-bit parameter, increments the result if it is less than 9999, and then calls another routine with that result.
 - `sum_and_clamp_values`: Calls two routines with provided parameters, adds the results, clamps the sum to a maximum of 9999, and calls another routine with the final value.
 - `calculate_scaled_value`: Performs a loop four times where it adds the high word of a parameter to a running total multiplied by ten and shifts the parameter left by four bits each iteration before returning the total.
@@ -1070,10 +1062,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_move_2`: Short code fragment that jumps to another point in the code, then copies 146 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_move_bra_9`: Short code fragment that copies 147 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_move_bra_10`: Short code fragment that copies 145 to the memory at an offset from a5, then jumps to another point in the code.
-- `frag_move_bra_11`: Short code fragment that copies 152 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_move_bra_12`: Short code fragment that copies 153 to the memory at an offset from a5, then jumps to another point in the code.
 - `frag_move_bra_13`: Short code fragment that copies 151 to the memory at an offset from a5, then jumps to another point in the code.
-- `handle_input_events`: Processes input events by reading from a structure and writing to a global variable at offset 6.
 - `initialize_global_pointers`: Calls a routine with various constant parameters and stores the returned values into a series of global variables, occasionally calling another routine if a return value is zero.
 - `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
 - `execute_bytecode_script_sequence`: Sets a global flag and executes a sequence of bytecode instructions that configure port signals, update dual coordinates, and process coordinate lists.
@@ -1108,25 +1098,22 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `seek_to_end`: Calls a routine with a parameter from the stack and a constant value of negative one as the third argument.
 - `open_file_with_error_handling`: Calls a routine and, if the result is zero, calls another routine to update a global variable; otherwise, it sets the global variable to zero.
 - `check_status_and_return_code`: Links a5, checks if a long value at an offset of a5 is zero, checks if a 16-bit word in a global variable is zero, and if neither is true, moves the value 242 into d0 and returns.
-- `handle_io_error_and_close`: Compares the result of a routine called with three arguments from a structure in a5 against a value at offset 16 of that structure; if they differ, it stores a value from a routine call into a global variable, calls another routine with an argument from the structure, and returns that global value; otherwise, it returns zero.
-- `function_epilogue_11`: Function exit sequence shared or jumped to by a routine: puts the result in d0, removes the stack frame with unlk, then returns to the caller.
 - `read_with_error_management`: Checks two conditions before calling a routine; if the call result does not match a parameter, it calls another routine to update a global variable and then calls a third routine.
 - `verify_roster_checksum`: Opens a file, reads its contents into a global variable, and performs a XOR checksum loop over the data to validate it against a constant value.
 - `verify_checksum_and_call`: Calls a routine with a pointer and an offset, performs a loop to XOR bytes from a global buffer to calculate a checksum, and then calls another routine with the result.
-- `xor_and_call_logic`: Xors a 16-bit word at an offset of a pointer with a constant, stores a byte from that location into a global variable, and performs conditional calls.
 - `manage_data_file_access`: Manages data access by performing conditional library calls, reading values from a table based on a parameter, and calculating the difference between two consecutive 32-bit values in that table.
 - `frag_move_rts_4`: Short code fragment that copies a fixed memory address to d0, then returns.
-- `call_library_vector_66`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
-- `call_library_vector_72`: Library stub: loads a library base from a global variable and calls the library function at offset minus 72 of that base, returning its result to the caller.
-- `call_library_vector_84`: Library stub: loads a library base from a global variable and calls the library function at offset minus 84 of that base, returning its result to the caller.
-- `call_library_vector_198`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_204`: Library stub: loads a library base from a global variable and calls the library function at offset minus 204 of that base, returning its result to the caller.
-- `call_library_vector_252`: Library stub: loads a library base from a global variable and calls the library function at offset minus 252 of that base, returning its result to the caller.
-- `call_library_vector_270`: Library stub: loads a library base from a global variable and calls the library function at offset minus 270 of that base, returning its result to the caller.
-- `call_library_vector_294`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_close_screen`: Library stub: loads its arguments and the intuition library base, calls CloseScreen and returns its result to the caller.
+- `call_close_window`: Library stub: loads its arguments and the intuition library base, calls CloseWindow and returns its result to the caller.
+- `call_current_time`: Library stub: loads its arguments and the intuition library base, calls CurrentTime and returns its result to the caller.
+- `call_open_screen`: Library stub: loads its arguments and the intuition library base, calls OpenScreen and returns its result to the caller.
+- `call_open_window`: Library stub: loads its arguments and the intuition library base, calls OpenWindow and returns its result to the caller.
+- `call_screen_to_front`: Library stub: loads its arguments and the intuition library base, calls ScreenToFront and returns its result to the caller.
+- `call_set_pointer`: Library stub: loads its arguments and the intuition library base, calls SetPointer and returns its result to the caller.
+- `call_view_address`: Library stub: loads its arguments and the intuition library base, calls ViewAddress and returns its result to the caller.
 - `call_global_library_function`: Calls one library function through a library base read from a global variable at a fixed offset, passing no arguments, and returns.
-- `call_library_vector_396`: Library stub: loads a library base from a global variable and calls the library function at offset minus 396 of that base, returning its result to the caller.
-- `call_library_vector_408`: Library stub: loads a library base from a global variable and calls the library function at offset minus 408 of that base, returning its result to the caller.
+- `call_alloc_remember`: Library stub: loads its arguments and the intuition library base, calls AllocRemember and returns its result to the caller.
+- `call_free_remember`: Library stub: loads its arguments and the intuition library base, calls FreeRemember and returns its result to the caller.
 - `call_indirect_via_global`: Calls a function pointer taken from a global variable without performing other operations.
 - `call_dispatch`: Library stub: loads its arguments and the exec library base, calls Dispatch and returns its result to the caller.
 - `call_deallocate`: Library stub: loads its arguments and the exec library base, calls Deallocate and returns its result to the caller.

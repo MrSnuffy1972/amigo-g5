@@ -222,24 +222,24 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `write_system_configuration`: Attempts to open and write to a file using library calls, performing fallback attempts with different parameters if the initial file operations fail.
 - `save_system_configuration`: Attempts to write configuration data to a file using a provided pointer; if the initial write fails, it attempts to write the data using a fallback method and then calls another routine to finalize the process.
 - `return_d2_in_d0`: Moves the value from register d2 into register d0 and returns.
-- `call_library_vector_42`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
-- `call_library_vector_66`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
-- `call_library_vector_72`: Library stub: loads a library base from a global variable and calls the library function at offset minus 72 of that base, returning its result to the caller.
-- `call_library_vector_90`: Library stub: loads a library base from a global variable and calls the library function at offset minus 90 of that base, returning its result to the caller.
-- `call_library_vector_126`: Library stub: loads a library base from a global variable and calls the library function at offset minus 126 of that base, returning its result to the caller.
-- `call_library_vector_132`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
-- `call_library_vector_156`: Library stub: loads a library base from a global variable and calls the library function at offset minus 156 of that base, returning its result to the caller.
-- `call_library_vector_162`: Library stub: loads a library base from a global variable and calls the library function at offset minus 162 of that base, returning its result to the caller.
-- `call_library_vector_198`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_204`: Library stub: loads a library base from a global variable and calls the library function at offset minus 204 of that base, returning its result to the caller.
-- `call_library_vector_222`: Library stub: loads a library base from a global variable and calls the library function at offset minus 222 of that base, returning its result to the caller.
-- `call_library_vector_228`: Library stub: loads a library base from a global variable and calls the library function at offset minus 228 of that base, returning its result to the caller.
-- `call_library_vector_276`: Library stub: loads a library base from a global variable and calls the library function at offset minus 276 of that base, returning its result to the caller.
-- `call_library_vector_294`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
-- `call_library_vector_324`: Library stub: loads a library base from a global variable and calls the library function at offset minus 324 of that base, returning its result to the caller.
-- `call_library_vector_384`: Library stub: loads a library base from a global variable and calls the library function at offset minus 384 of that base, returning its result to the caller.
-- `call_library_vector_396`: Library stub: loads a library base from a global variable and calls the library function at offset minus 396 of that base, returning its result to the caller.
-- `call_library_vector_408`: Library stub: loads a library base from a global variable and calls the library function at offset minus 408 of that base, returning its result to the caller.
+- `call_add_gadget`: Library stub: loads its arguments and the intuition library base, calls AddGadget and returns its result to the caller.
+- `call_close_screen`: Library stub: loads its arguments and the intuition library base, calls CloseScreen and returns its result to the caller.
+- `call_close_window`: Library stub: loads its arguments and the intuition library base, calls CloseWindow and returns its result to the caller.
+- `call_display_alert`: Library stub: loads its arguments and the intuition library base, calls DisplayAlert and returns its result to the caller.
+- `call_get_def_prefs`: Library stub: loads its arguments and the intuition library base, calls GetDefPrefs and returns its result to the caller.
+- `call_get_prefs_2`: Library stub: loads its arguments and the intuition library base, calls GetPrefs and returns its result to the caller.
+- `call_modify_prop`: Library stub: loads its arguments and the intuition library base, calls ModifyProp and returns its result to the caller.
+- `call_move_screen`: Library stub: loads its arguments and the intuition library base, calls MoveScreen and returns its result to the caller.
+- `call_open_screen`: Library stub: loads its arguments and the intuition library base, calls OpenScreen and returns its result to the caller.
+- `call_open_window`: Library stub: loads its arguments and the intuition library base, calls OpenWindow and returns its result to the caller.
+- `call_refresh_gadgets`: Library stub: loads its arguments and the intuition library base, calls RefreshGadgets and returns its result to the caller.
+- `call_remove_gadget`: Library stub: loads its arguments and the intuition library base, calls RemoveGadget and returns its result to the caller.
+- `call_set_window_titles`: Library stub: loads its arguments and the intuition library base, calls SetWindowTitles and returns its result to the caller.
+- `call_view_address`: Library stub: loads its arguments and the intuition library base, calls ViewAddress and returns its result to the caller.
+- `call_set_prefs`: Library stub: loads its arguments and the intuition library base, calls SetPrefs and returns its result to the caller.
+- `call_remake_display`: Library stub: loads its arguments and the intuition library base, calls RemakeDisplay and returns its result to the caller.
+- `call_alloc_remember`: Library stub: loads its arguments and the intuition library base, calls AllocRemember and returns its result to the caller.
+- `call_free_remember`: Library stub: loads its arguments and the intuition library base, calls FreeRemember and returns its result to the caller.
 - `dispatch_preference_handler_4`: Calls another routine with a value from a global variable, updates two global variables with a decremented word from a global variable, and then performs a series of calls to another routine using values from a global table, a calculated offset, and various values from a global structure.
 - `dispatch_preference_handler_3`: Calls another routine, moves the result to d3, loads a longword from a global variable onto the stack, calls another routine, and then performs a comparison on a word in a1 to branch.
 - `compare_and_branch_pointer`: Swaps the contents of d2 and a1, compares a word at the address in a1 to two, swaps d2 and a1 back, and then branches based on the comparison result.
@@ -440,30 +440,30 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_seek`: Wrapper that calls the dos library function Seek and returns its result to the caller.
 - `call_un_lock_2`: Wrapper that calls the dos library function UnLock and returns its result to the caller.
 - `call_write_2`: Wrapper that calls the dos library function Write and returns its result to the caller.
-- `call_library_vector_108`: Library stub: loads a library base from a global variable and calls the library function at offset minus 108 of that base, returning its result to the caller.
+- `call_alert`: Library stub: loads its arguments and the exec library base, calls Alert and returns its result to the caller.
 - `jump_to_library_function_3`: Performs an indirect jump to a location calculated from a global variable and a constant offset.
-- `call_library_vector_414`: Library stub: loads a library base from a global variable and calls the library function at offset minus 414 of that base, returning its result to the caller.
-- `call_library_vector_198_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_294_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
-- `call_library_vector_132_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
-- `call_library_vector_210`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
-- `call_library_vector_372`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
+- `call_close_library_2`: Wrapper that calls the exec library function CloseLibrary and returns its result to the caller.
+- `call_alloc_mem_4`: Wrapper that calls the exec library function AllocMem and returns its result to the caller.
+- `call_find_task_3`: Wrapper that calls the exec library function FindTask and returns its result to the caller.
+- `call_forbid_3`: Wrapper that calls the exec library function Forbid and returns its result to the caller.
+- `call_free_mem_3`: Wrapper that calls the exec library function FreeMem and returns its result to the caller.
+- `call_get_msg_3`: Wrapper that calls the exec library function GetMsg and returns its result to the caller.
 - `jump_to_library_function_alt_2`: Performs an indirect jump to a location calculated from a global variable and a different constant offset.
-- `call_library_vector_552`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
-- `call_library_vector_378`: Library stub: loads a library base from a global variable and calls the library function at offset minus 378 of that base, returning its result to the caller.
-- `call_library_vector_306`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
-- `call_library_vector_384_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 384 of that base, returning its result to the caller.
+- `call_open_library_2`: Wrapper that calls the exec library function OpenLibrary and returns its result to the caller.
+- `call_reply_msg_2`: Wrapper that calls the exec library function ReplyMsg and returns its result to the caller.
+- `call_set_signal_2`: Wrapper that calls the exec library function SetSignal and returns its result to the caller.
+- `call_wait_port_2`: Wrapper that calls the exec library function WaitPort and returns its result to the caller.
 - `call_library_vector_390`: Library stub: loads a library base from a global variable and calls the library function at offset minus 390 of that base, returning its result to the caller.
 - `call_library_vector_192`: Library stub: loads a library base from a global variable and calls the library function at offset minus 192 of that base, returning its result to the caller.
-- `call_library_vector_96`: Library stub: loads a library base from a global variable and calls the library function at offset minus 96 of that base, returning its result to the caller.
-- `call_library_vector_90_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 90 of that base, returning its result to the caller.
-- `call_library_vector_78`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
-- `call_library_vector_66_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
-- `call_library_vector_72_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 72 of that base, returning its result to the caller.
-- `call_library_vector_198_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_204_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 204 of that base, returning its result to the caller.
-- `call_library_vector_210_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
-- `call_library_vector_282`: Library stub: loads a library base from a global variable and calls the library function at offset minus 282 of that base, returning its result to the caller.
+- `call_find_tool_type`: Wrapper that calls the icon library function FindToolType and returns its result to the caller.
+- `call_free_disk_object`: Wrapper that calls the icon library function FreeDiskObject and returns its result to the caller.
+- `call_get_disk_object`: Wrapper that calls the icon library function GetDiskObject and returns its result to the caller.
+- `call_close_screen_2`: Wrapper that calls the intuition library function CloseScreen and returns its result to the caller.
+- `call_close_window_2`: Wrapper that calls the intuition library function CloseWindow and returns its result to the caller.
+- `call_open_screen_2`: Wrapper that calls the intuition library function OpenScreen and returns its result to the caller.
+- `call_open_window_2`: Wrapper that calls the intuition library function OpenWindow and returns its result to the caller.
+- `call_open_work_bench`: Wrapper that calls the intuition library function OpenWorkBench and returns its result to the caller.
+- `call_show_title`: Wrapper that calls the intuition library function ShowTitle and returns its result to the caller.
 
 ### Assign
 
@@ -529,31 +529,31 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_limited_string_with_pad`: Copies bytes from a source pointer to a destination pointer for a given count, stopping on a zero byte, and fills any remaining space with zero bytes.
 - `process_linked_node`: Calls another routine to calculate a value, uses the result to locate a structure, and if the structure is valid and within a specific range, checks a bit in a word and calls another routine before clearing the structure's contents.
 - `multiply_32_bit_values`: Computes the full 64-bit product of two 32-bit values using the cross terms of their 16-bit halves.
-- `call_library_vector_36`: Library stub: loads a library base from a global variable and calls the library function at offset minus 36 of that base, returning its result to the caller.
-- `call_library_vector_126_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 126 of that base, returning its result to the caller.
-- `call_library_vector_144`: Library stub: loads a library base from a global variable and calls the library function at offset minus 144 of that base, returning its result to the caller.
-- `call_library_vector_54`: Library stub: loads a library base from a global variable and calls the library function at offset minus 54 of that base, returning its result to the caller.
-- `call_library_vector_30`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
-- `call_library_vector_60`: Library stub: loads a library base from a global variable and calls the library function at offset minus 60 of that base, returning its result to the caller.
-- `call_library_vector_108_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 108 of that base, returning its result to the caller.
-- `call_library_vector_414_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 414 of that base, returning its result to the caller.
-- `call_library_vector_354`: Library stub: loads a library base from a global variable and calls the library function at offset minus 354 of that base, returning its result to the caller.
+- `call_close_6`: Wrapper that calls the dos library function Close and returns its result to the caller.
+- `call_current_dir_6`: Wrapper that calls the dos library function CurrentDir and returns its result to the caller.
+- `call_exit`: Wrapper that calls the dos library function Exit and returns its result to the caller.
+- `call_input_5`: Wrapper that calls the dos library function Input and returns its result to the caller.
+- `call_open_6`: Wrapper that calls the dos library function Open and returns its result to the caller.
+- `call_output_6`: Wrapper that calls the dos library function Output and returns its result to the caller.
+- `call_alert_2`: Library stub: loads its arguments and the exec library base, calls Alert and returns its result to the caller.
+- `call_close_library_3`: Wrapper that calls the exec library function CloseLibrary and returns its result to the caller.
+- `call_add_port_3`: Wrapper that calls the exec library function AddPort and returns its result to the caller.
 - `jump_to_library_function`: Performs an indirect jump to a function located via a library base and an offset.
-- `call_library_vector_198_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_390_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 390 of that base, returning its result to the caller.
-- `call_library_vector_294_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_alloc_mem_5`: Wrapper that calls the exec library function AllocMem and returns its result to the caller.
+- `call_find_port_2`: Wrapper that calls the exec library function FindPort and returns its result to the caller.
+- `call_find_task_4`: Wrapper that calls the exec library function FindTask and returns its result to the caller.
 - `execute_indirect_jump`: Loads a pointer from a location calculated by adding a negative offset to a value in a register, then performs an indirect jump to the address stored at an offset within that pointer's target structure.
-- `call_library_vector_132_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
+- `call_forbid_4`: Wrapper that calls the exec library function Forbid and returns its result to the caller.
 - `call_library_function`: Performs an indirect jump to a library function located at an offset of minus 210 from a base address stored in a global variable.
-- `call_library_vector_210_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
+- `call_free_mem_4`: Wrapper that calls the exec library function FreeMem and returns its result to the caller.
 - `call_library_function_alt`: Performs an indirect jump to a library function located at an offset of minus 372 from a base address stored in a global variable.
-- `call_library_vector_372_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
-- `call_library_vector_552_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
-- `call_library_vector_138`: Library stub: loads a library base from a global variable and calls the library function at offset minus 138 of that base, returning its result to the caller.
-- `call_library_vector_366`: Library stub: loads a library base from a global variable and calls the library function at offset minus 366 of that base, returning its result to the caller.
-- `call_library_vector_360`: Library stub: loads a library base from a global variable and calls the library function at offset minus 360 of that base, returning its result to the caller.
-- `call_library_vector_378_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 378 of that base, returning its result to the caller.
-- `call_library_vector_384_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 384 of that base, returning its result to the caller.
+- `call_get_msg_4`: Wrapper that calls the exec library function GetMsg and returns its result to the caller.
+- `call_open_library_3`: Wrapper that calls the exec library function OpenLibrary and returns its result to the caller.
+- `call_permit_3`: Wrapper that calls the exec library function Permit and returns its result to the caller.
+- `call_put_msg_2`: Wrapper that calls the exec library function PutMsg and returns its result to the caller.
+- `call_rem_port_2`: Wrapper that calls the exec library function RemPort and returns its result to the caller.
+- `call_reply_msg_3`: Wrapper that calls the exec library function ReplyMsg and returns its result to the caller.
+- `call_wait_port_3`: Wrapper that calls the exec library function WaitPort and returns its result to the caller.
 
 ### Execute
 
@@ -662,41 +662,41 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_seek_2`: Wrapper that calls the dos library function Seek and returns its result to the caller.
 - `call_un_lock_3`: Wrapper that calls the dos library function UnLock and returns its result to the caller.
 - `call_write_3`: Wrapper that calls the dos library function Write and returns its result to the caller.
-- `call_library_vector_108_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 108 of that base, returning its result to the caller.
+- `call_alert_3`: Library stub: loads its arguments and the exec library base, calls Alert and returns its result to the caller.
 - `call_library_function_offset_414`: Calls a function pointer located at a fixed negative offset from a library base address stored in a global variable.
-- `call_library_vector_414_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 414 of that base, returning its result to the caller.
+- `call_close_library_4`: Wrapper that calls the exec library function CloseLibrary and returns its result to the caller.
 - `allocate_and_populate_object`: Calls a routine to check a condition, and if not negative one, calls another routine to obtain a pointer, then populates a structure at offsets 8, 9, 10, 14, and 15 with specific values and calls further routines.
 - `free_display_object`: Checks if a pointer at offset 10 of a structure is non-zero and calls another routine if so, then sets a byte at offset 8 to 255, a longword at offset 20 to a fixed value, and calls two library routines.
-- `call_library_vector_354_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 354 of that base, returning its result to the caller.
-- `call_library_vector_330`: Library stub: loads a library base from a global variable and calls the library function at offset minus 330 of that base, returning its result to the caller.
+- `call_add_port_4`: Wrapper that calls the exec library function AddPort and returns its result to the caller.
+- `call_alloc_signal_2`: Wrapper that calls the exec library function AllocSignal and returns its result to the caller.
 - `execute_indirect_function`: Loads a pointer from a global variable, applies a negative offset of 198 to that pointer, and calls the function located at the resulting address.
-- `call_library_vector_198_5`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
+- `call_alloc_mem_6`: Wrapper that calls the exec library function AllocMem and returns its result to the caller.
 - `execute_indirect_function_2`: Loads a pointer from a global variable, applies a negative offset of 294, and calls the function located at that address.
-- `call_library_vector_294_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
-- `call_library_vector_132_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
+- `call_find_task_5`: Wrapper that calls the exec library function FindTask and returns its result to the caller.
+- `call_forbid_5`: Wrapper that calls the exec library function Forbid and returns its result to the caller.
 - `execute_indirect_function_3`: Loads a pointer from a global variable, applies a negative offset of 210, and jumps to the resulting address.
-- `call_library_vector_210_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
-- `call_library_vector_336`: Library stub: loads a library base from a global variable and calls the library function at offset minus 336 of that base, returning its result to the caller.
-- `call_library_vector_372_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
+- `call_free_mem_5`: Wrapper that calls the exec library function FreeMem and returns its result to the caller.
+- `call_free_signal_2`: Wrapper that calls the exec library function FreeSignal and returns its result to the caller.
+- `call_get_msg_5`: Wrapper that calls the exec library function GetMsg and returns its result to the caller.
 - `setup_pointer_chain_2`: Stores the address of its pointer argument into the memory location pointed to by the argument, adds four to that stored value, clears the next word in the pointed-to block, and stores the original pointer value into the following word.
 - `execute_indirect_function_4`: Loads a pointer from a location calculated by adding a negative offset to a value in a register, then performs an indirect jump to the address found at a second negative offset from that pointer.
-- `call_library_vector_552_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
-- `call_library_vector_360_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 360 of that base, returning its result to the caller.
+- `call_open_library_4`: Wrapper that calls the exec library function OpenLibrary and returns its result to the caller.
+- `call_rem_port_3`: Wrapper that calls the exec library function RemPort and returns its result to the caller.
 - `execute_indirect_jump_2`: Performs an indirect jump to a function pointer located by applying two offsets to a value retrieved from a global variable.
-- `call_library_vector_378_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 378 of that base, returning its result to the caller.
-- `call_library_vector_306_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
+- `call_reply_msg_4`: Wrapper that calls the exec library function ReplyMsg and returns its result to the caller.
+- `call_set_signal_3`: Wrapper that calls the exec library function SetSignal and returns its result to the caller.
 - `execute_indirect_function_5`: Loads a pointer from a global variable, applies an offset of 384, and jumps to the address stored at that location.
-- `call_library_vector_384_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 384 of that base, returning its result to the caller.
+- `call_wait_port_4`: Wrapper that calls the exec library function WaitPort and returns its result to the caller.
 - `call_library_vector_390_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 390 of that base, returning its result to the caller.
 - `call_library_vector_192_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 192 of that base, returning its result to the caller.
-- `call_library_vector_96_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 96 of that base, returning its result to the caller.
-- `call_library_vector_90_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 90 of that base, returning its result to the caller.
-- `call_library_vector_78_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
-- `call_library_vector_66_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
-- `call_library_vector_72_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 72 of that base, returning its result to the caller.
-- `call_library_vector_198_6`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_204_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 204 of that base, returning its result to the caller.
-- `call_library_vector_282_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 282 of that base, returning its result to the caller.
+- `call_find_tool_type_2`: Wrapper that calls the icon library function FindToolType and returns its result to the caller.
+- `call_free_disk_object_2`: Wrapper that calls the icon library function FreeDiskObject and returns its result to the caller.
+- `call_get_disk_object_2`: Wrapper that calls the icon library function GetDiskObject and returns its result to the caller.
+- `call_close_screen_3`: Wrapper that calls the intuition library function CloseScreen and returns its result to the caller.
+- `call_close_window_3`: Wrapper that calls the intuition library function CloseWindow and returns its result to the caller.
+- `call_open_screen_3`: Wrapper that calls the intuition library function OpenScreen and returns its result to the caller.
+- `call_open_window_3`: Wrapper that calls the intuition library function OpenWindow and returns its result to the caller.
+- `call_show_title_2`: Wrapper that calls the intuition library function ShowTitle and returns its result to the caller.
 
 ### loadwb
 
@@ -1713,5 +1713,38 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_pointer_register`: Subtracts a3 from itself, loads a pointer from a negative offset of a4 into a2, and branches.
 - `traverse_pointer_chain`: Compares a pointer derived from offset 8 of a structure with a2, and if they are not equal, follows a pointer chain in a2 to update d0 before returning.
 - `move_and_branch_long`: Moves a long word from a3 to d0, then branches to another routine if d0 is zero, otherwise it moves the value at the pointer in a2 to the location pointed to by a3 and branches.
+- `call_routine_with_stack_args`: Loads a value from a global variable into a2, calculates an offset by adding 8 to the value at offset 4 of a2, pushes that offset and the pointer in a2 onto the stack, calls another routine, cleans the stack, and branches to another routine.
+- `validate_table_index`: Calculates a table offset by multiplying a 16-bit word from offset 8 of a5 by six, checks if the value is within a specific range, and if the resulting pointer is non-zero, calls another routine; otherwise it updates a global variable and returns negative one.
+- `multiply_and_call_library`: Multiplies a word from offset 8 of a5 by 6, uses the result to fetch a pointer from a table, pushes the value at that pointer to the stack, calls another routine, and then sets d0 based on a test of the original product.
+- `clear_d0_and_branch_6`: Sets d0 to 0 and branches to another routine.
+- `call_library_and_store_result`: Pushes a long word from offset 8 of a5 to the stack, calls a library routine, and if d0 is not zero, calls another library routine and stores the result in a global variable before returning.
+- `zero_d0_and_branch`: Sets register d0 to zero and performs a short branch to another routine.
+- `calculate_and_check_table_entry`: Calls another routine, multiplies the returned 16-bit word by six, and uses the result as an offset into a table to check if a specific entry is zero.
+- `conditional_global_update`: Performs a bitwise AND on a 16-bit word from offset 4 of a2 and, if the result is zero, updates a global variable with five and returns negative one.
+- `execute_library_function_with_args`: Pushes a word from offset 14 of a5, two long words from offset 10 and offset 0 of a5, and a long word from a2 onto the stack to call a library routine, then stores the result in a global variable if d0 is negative one.
+- `move_and_branch_8`: Moves a long word from register d5 to d0 and then performs a short branch.
+- `call_subroutine_and_check_bit`: Pushes the address 4096 to the stack and calls a routine, then checks bit 12 of the result; if set, it checks a global variable and potentially calls another routine before returning d0.
+- `call_and_branch_3`: Calls a routine, clears d0, and then performs a short branch.
+- `output_dos_result`: Calls a routine to perform a DOS operation, then uses the result to call a function at an offset from a global variable, and finally calls another function at a different offset from that same global variable.
+- `call_external_handler_2`: Checks if a longword at a negative offset from a4 is non-zero, calls that routine if it is, then calls another routine using a word from offset 8 of a5 as a parameter.
+- `store_extended_word`: Fetches a word from offset 8 of a5, sign-extends it to a longword, stores it in a local variable, and if a global variable is non-zero, sets d4 to zero and branches.
+- `execute_sequence_of_callbacks`: Runs a loop that calls a routine, then calculates a table offset to call another routine, followed by a series of conditional calls to routines stored at various offsets in a global structure, and finally calls a library routine if a specific bit is set in a register.
+- `execute_conditional_calls`: Checks a long word at an offset from a6; if zero, it checks another long word at a different offset, then calls a routine twice using values from the structure, including a value incremented by one and shifted left by two bits.
+- `call_library_functions`: Calls two different library functions and returns a value from an offset of a structure pointed to by a register.
+- `pop_and_return`: Moves a long value from the stack into register d4 and then returns.
+- `access_table_and_clear_pointer`: Calculates an offset by multiplying a word from offset 8 of a5 by 6, uses this to access a table, and if a specific condition is met, calls a routine and sets a global variable to 2 before returning -1.
+- `clear_on_bit_test`: Tests bit 15 of a word at offset 4 of a2; if set, it branches, otherwise it pushes a pointer from a2 to the stack, calls a routine, clears a long word at a2, and branches.
+- `call_close_4`: Wrapper that calls the dos library function Close and returns its result to the caller.
+- `call_create_proc_2`: Library stub: loads its arguments and the dos library base, calls CreateProc and returns its result to the caller.
+- `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a4, so the target is only known at run time.
+- `call_current_dir_3`: Wrapper that calls the dos library function CurrentDir and returns its result to the caller.
+- `call_delete_file_4`: Wrapper that calls the dos library function DeleteFile and returns its result to the caller.
+- `call_io_err_4`: Wrapper that calls the dos library function IoErr and returns its result to the caller.
+- `call_is_interactive_3`: Wrapper that calls the dos library function IsInteractive and returns its result to the caller.
+- `call_lock_4`: Wrapper that calls the dos library function Lock and returns its result to the caller.
+- `call_open_4`: Wrapper that calls the dos library function Open and returns its result to the caller.
+- `call_output_5`: Wrapper that calls the dos library function Output and returns its result to the caller.
+- `call_read_4`: Wrapper that calls the dos library function Read and returns its result to the caller.
+- `call_seek_3`: Wrapper that calls the dos library function Seek and returns its result to the caller.
 
 The function list continues in: g179-recovery-functions-2.md, g179-recovery-functions-3.md.

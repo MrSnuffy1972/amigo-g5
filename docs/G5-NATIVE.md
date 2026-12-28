@@ -121,7 +121,7 @@ Nothing in the engine knows about the Amiga. Its tests use synthetic data only.
 - `pack::Pack`: the asset pack (below). `palette`, `sheet`, `bitmap`, `font`, `sample(name, rate)`, `music`, `data`.
 - `script`: scripted input ("TICK key/pad/axis/mouse/button/pointer ...") for verification runs.
 - `headless::Run`: runs a game with no display for N ticks, writing frames, `state.jsonl` and the audio.
-- `frontdoor`: the pre-boot menu (M8 to M11a look, Ami-Go badge, controls sheet from `ControlSheet`), pause menu
+- `frontdoor`: the pre-boot menu (M8 to M11a look: the alive ripple, clean titles and fitted labels since 28 Dec 2026; Ami-Go badge, controls sheet from `ControlSheet`), pause menu
   and touch overlay (stick, buttons, pointer mode).
 - `platform::sdl::app_main(args, embedded_pack, &Spec)` (feature `sdl`): front door, then the game loop with vsync,
   audio queue, pause menu, touch and relative mouse. Flags: `--pack`, `--ticks`, `--out`, `--every`, `--script`,
@@ -135,6 +135,8 @@ form (easy to inspect and diff); `napack` turns it into the binary form, which t
 (`NATIVE_PACK=path.nap` at build time) or load with `--pack`.
 
 - Directory: `manifest.json` (`format: "native-asset-pack/1"`, `game`, `title`, `assets: [...]`) plus the files.
+  Optional since M11a (28 Dec 2026), for the pre-boot's title: `display_title`, `year` (number or text) and
+  `publisher`; packs without them read as before (docs/G5-PLAYABLE.md, "Added by M11a").
 - Binary `.nap`: `"NAP1"`, u32 version (1), u32 manifest length, the manifest JSON (each asset entry also gets
   `offset` and `len` into the blob area), the asset bytes, then a u64 FNV-1a 64 checksum of everything before it
   (all little-endian).

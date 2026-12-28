@@ -124,6 +124,23 @@ impl Pack {
         self.manifest["title"].as_str().unwrap_or("")
     }
 
+    /// The name the pre-boot shows for a game named `raw` (M11a): the manifest's optional `display_title`, `year`
+    /// and `publisher` fields when present, otherwise `raw` cleaned of archive and build tags. Packs without them are
+    /// read as before.
+    pub fn display_title(&self, raw: &str) -> crate::frontdoor::title::DisplayTitle {
+        let m = &self.manifest;
+        let year = match &m["year"] {
+            Value::Number(n) => Some(n.to_string()),
+            v => v.as_str().map(String::from),
+        };
+        crate::frontdoor::title::display(
+            raw,
+            m["display_title"].as_str(),
+            year.as_deref(),
+            m["publisher"].as_str(),
+        )
+    }
+
     /// The manifest entry of asset `name`, checked to be of `kind`.
     pub fn entry(&self, name: &str, kind: &str) -> Result<&Value, String> {
         let a = assets(&self.manifest)
@@ -280,6 +297,17 @@ mod tests {
         let b = p.to_bytes();
         let q = Pack::from_bytes(&b).unwrap();
         assert_eq!(q.title(), "Synthetic");
+        assert_eq!(q.display_title("Synthetic (1990)(Maker)").name, "Synthetic");
+        let mut m2 = q.manifest.clone();
+        m2["display_title"] = json!("Shown Name");
+        m2["year"] = json!(1991);
+        let d = Pack::new(m2, BTreeMap::new())
+            .unwrap()
+            .display_title("RAW (1990)(X)");
+        assert_eq!(
+            (d.name.as_str(), d.subtitle.as_deref()),
+            ("Shown Name", Some("1991"))
+        );
         assert_eq!(q.palette("pal").unwrap().colours[1], 0xFFFF_8000);
         let s = q.sheet("img").unwrap();
         assert_eq!((s.frames, s.frame_w, s.image.get(2, 1)), (2, 2, 7));

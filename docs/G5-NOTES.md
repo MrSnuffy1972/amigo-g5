@@ -647,3 +647,21 @@ Qattro passed G5 (600 ticks, no input) but the APK closed at once, ignored the p
 4. **Unknown registers.** A write-only or unknown custom register now reads $FFFF in `hardware.rs` and `intentrt.c`, as the reference harness's `chipset.c` does (CLXDAT and DSKBYTR stay 0).
 
 The G5 check itself is now stronger: at least 3000 ticks, and a stall check (the port's picture still for the last 300 frames while the reference's changed 5 or more times there fails as `fail:stall`). Packaging adds a scripted-input play check (Ryzen `playcheck.sh`).
+
+### 2026-12-28: M11a, pre-boot polish: ripple, title, labels (DONE)
+- **What**: in the native engine's front door (`rust/native_engine/src/frontdoor/`, the pre-boot every shipped build
+  uses; `amigo_g5_play` is frozen and untouched): the alive ripple (`ripple.rs`), clean display titles with a
+  publisher and year subtitle and the optional pack fields `display_title`, `year`, `publisher` (`title.rs`,
+  `Pack::display_title`), and labels that shrink, then wrap, then (last) cut, shown whole on the Controls screen
+  (`theme::fit_lines`, `pad::fit_column`). Details in docs/G5-PLAYABLE.md, "Added by M11a".
+- **Measured**: in `rust/native_engine`, `cargo fmt --check` clean; `cargo test --workspace` all pass (engine lib
+  44 tests, each game's new `preboot_fit` test at 1920x1080 and 1280x720); countdown contrast under the band 5.4:1
+  running and 4.0:1 paused (6.5 and 4.9 without it). `cargo clippy --workspace --all-targets -- -D warnings` on
+  this session's toolchain (rustc 1.100.1) fails on `needless_range_loop` in code this change does not touch
+  (`audio.rs`, `games/g608`), on main as well; with that one lint allowed it is clean. Leak check clean. Looked by
+  eye at shots of game 1907's menu and Controls screen and a synthetic two-line TOSEC title.
+- **Assumed**: the band keeps 60 fps on the Shield (about 250,000 pixel adds a frame at 1080p; not measured on a
+  device).
+- **Not done**: no change to `amigo_g5_play`; the cloud cannot repackage or install builds.
+- **For Ryzen**: repackage every shipped native game, capture `--preboot-shot /tmp/pb.png --preboot-at 1.5` for each
+  and check the Shield's fps line with the pre-boot up.

@@ -319,6 +319,60 @@ Package games 296, 336 and 608 for Windows and Android, run g6check.py, check th
 G5 headless frames, capture the pre-boot with `--preboot-shot`, then copy the builds to WinPC
 (`F:\Game Source\Amiga\Android` and `\Windows`), install the APKs on the YugeTV Shield, and send them to Karl.
 
+## Added by M11a (28 Dec 2026): pre-boot polish (ripple, title, labels)
+
+**Where it lives.** Since native stage 1 (31 Oct 2026) the pre-boot every shipped build opens on is the native
+engine's front door, `rust/native_engine/src/frontdoor/` (docs/G5-NATIVE.md); `amigo_g5_play` is the frozen translated
+build and was not changed (CLAUDE.md: history only). So M11a is built once in the engine and every native game (296,
+336, 608, 1598, 1727, 1907, 2035, 2055, 2179, 2271) picks it up on its next build.
+
+### The alive ripple (`frontdoor/ripple.rs`)
+- A band 12% of the width (230 design units) with a cos^2 profile crosses left to right every 3 s (`PERIOD_MS`),
+  entering fully off the left edge and leaving fully off the right; its strength fades in and out at the screen
+  edges. Its edges wobble sideways by up to 4 design units in a sine down the screen (wavelength 260, period 1.7 s).
+- It adds up to 18 per channel to the metal and blends up to 150/255 of neon cyan into the bevel edges and rules it
+  crosses (the exact light and dark edge colours; metal never matches them).
+- Cost: one weight per band column per frame and one offset per row, then an add per pixel inside the band only
+  (about 250,000 pixels at 1080p, none outside it). Not measured on the Shield yet.
+- Clocked by `Preboot::elapsed_ms`, which `advance(ms)` moves by real elapsed time whether the countdown runs or is
+  paused, so it runs at the same speed at any refresh rate. Start game, the auto-start and Quit set `done`: the
+  clock stops and the band is never drawn again (the same `Preboot` draws the Controls screen for the in-game pause
+  menu without it).
+- `--preboot-shot OUT.png --preboot-at T` draws the band where it is at T seconds (1.5 puts it in the middle).
+- Contrast, measured by the test at 1080p with the band centred on the countdown: ink against the brightest
+  background pixel round it is 5.4:1 running (6.5 without the band) and 4.0:1 paused (4.9 without). The test's
+  floor is 3:1 (WCAG AA for large text; the countdown is 36 px) and no more than a 30% drop.
+
+### The title (`frontdoor/title.rs`, `Pack::display_title`)
+- The native asset pack manifest takes three optional fields: `display_title`, `year` (number or text) and
+  `publisher`. Packs without them read as before. When `display_title` is absent, the build's name is cleaned:
+  TOSEC-style parenthesis and bracket tags (date, publisher, disk, language, `[cr]`, `[a]` ...) and internal build
+  tags (`clean-sheet`, `snapshot`, `translated`, also after " - ") are stripped, a trailing ", The" moves to the
+  front, a name in capitals becomes title case (roman numerals stay), and a disk-image extension goes.
+- Year and publisher, from the fields or from the TOSEC date tag and the tag after it, go on a smaller subtitle line,
+  "Publisher (year)".
+- Fitting: one line shrinking from 76 down to a floor of 44; then two lines, 48 down to 44; only then an ellipsis.
+  A single word too long for a line is broken inside it. The title, subtitle and start hint are centred together in
+  the space between the title bar and the panels, never wider than 1760 design units. The Controls screen's
+  "Controls: name" line shrinks from 52 to 32, then is cut.
+
+### The controller labels (`frontdoor/pad.rs`)
+- Each side's labels and the keyboard lines are fitted as a column at one size, so a column reads as one: one line
+  each from 28 down to a floor of 20, then up to two lines (menu) or four (Controls screen) from 28 down, then an
+  ellipsis as the last resort, with fewer lines if the column would not fit the panel's height. Lines of a label
+  left of the pad are right-aligned; the leader arrow starts at the label's vertical middle and still points at its
+  control. The pad takes 40% of the panel width (was 44%) to give the label columns room.
+- A label cut on the menu is shown whole on the Controls screen (four lines there).
+- `preboot::cut_items(title, sheet, w, h)` lists anything the menu would cut; each game's `tests/preboot_fit.rs`
+  checks its own sheet is empty at 1920x1080 and 1280x720. All ten shipped native games pass.
+
+### For Ryzen (re-run M10 packaging)
+Rebuild and repackage every shipped native game so the builds pick this up (`tools/native_package.sh` per game, as
+in docs/G5-NATIVE.md, or `native/tools/release.sh` for a new revision), then for each game capture
+`GAME --preboot-shot /tmp/pb.png --preboot-at 1.5` and look at it, and check 60 fps on the Shield with the pre-boot
+showing (the fps line in the log). Optionally add `display_title`, `year` and `publisher` to the extractors' pack
+manifests.
+
 ## M11: the multi-game launcher (Karl, 29 Oct 2026; after M10)
 Karl wants a launcher for many games, in the same LGP theme, on the Shield and on Windows: a browsable shelf of box
 art, each game with its art, a linked manual and instructions, links to videos, and (later) short instruction videos
@@ -327,4 +381,4 @@ made from our own play. It hands off to each game's own build, whose pre-boot st
   `manifest.json` with sources, match scores and video links). That media is third-party artwork and scans for
   Karl's personal use: it **never enters this repo**. The launcher code reads a media pack Ryzen builds at packaging
   time, in the same way the game pack works; tests use synthetic images only.
-- Not scheduled for an automatic run yet: M11 starts only when the routine's milestone list names it.
+- Scheduled after M11a (the routine's milestone list names it, Dec 2026).

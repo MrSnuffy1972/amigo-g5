@@ -6,7 +6,9 @@
 pub mod menu;
 pub mod pad;
 pub mod preboot;
+pub mod ripple;
 pub mod theme;
+pub mod title;
 pub mod touch;
 
 use crate::input::Action;

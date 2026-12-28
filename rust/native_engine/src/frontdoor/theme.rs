@@ -92,6 +92,100 @@ pub fn fit(f: &Font, size: f32, s: &str, w: f32) -> String {
     format!("{}...", t.trim_end())
 }
 
+/// Text fitted into a box (M11a, 28 Dec 2026): the size it is drawn at, its lines, and whether it had to be cut.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Fitted {
+    pub size: f32,
+    pub lines: Vec<String>,
+    /// True only when the last resort (an ellipsis) was needed.
+    pub cut: bool,
+}
+
+/// `s` broken into lines no wider than `w` at `size`, at spaces; a word wider than a line is broken inside it. None
+/// when it needs more than `max` lines.
+pub fn wrap(f: &Font, size: f32, s: &str, w: f32, max: usize) -> Option<Vec<String>> {
+    let mut lines: Vec<String> = Vec::new();
+    let mut cur = String::new();
+    for word in s.split_whitespace() {
+        let joined = if cur.is_empty() {
+            word.to_string()
+        } else {
+            format!("{cur} {word}")
+        };
+        if measure(f, size, &joined) <= w {
+            cur = joined;
+            continue;
+        }
+        if !cur.is_empty() {
+            lines.push(std::mem::take(&mut cur));
+        }
+        // a single word too long for a line: break it where it runs out
+        for c in word.chars() {
+            cur.push(c);
+            if measure(f, size, &cur) > w {
+                cur.pop();
+                if cur.is_empty() {
+                    return None;
+                }
+                lines.push(std::mem::replace(&mut cur, c.to_string()));
+            }
+        }
+        if lines.len() + usize::from(!cur.is_empty()) > max {
+            return None;
+        }
+    }
+    if !cur.is_empty() {
+        lines.push(cur);
+    }
+    (lines.len() <= max).then_some(lines)
+}
+
+/// Fits `s` into width `w` the M11a way (Karl's order): one line, shrinking from `size` down to `floor`; then two
+/// lines (at most `max`), again from `size` down to `floor`; only then an ellipsis on the last line at `floor`.
+/// `scale` is the canvas scale, so widths are measured as they will be drawn.
+pub fn fit_lines(
+    f: &Font,
+    size: f32,
+    floor: f32,
+    s: &str,
+    w: f32,
+    max: usize,
+    scale: f32,
+) -> Fitted {
+    let sizes = || {
+        let mut v = Vec::new();
+        let mut z = size;
+        while z > floor {
+            v.push(z);
+            z -= 1.0;
+        }
+        v.push(floor);
+        v
+    };
+    for lines in 1..=max.max(1) {
+        for z in sizes() {
+            if let Some(l) = wrap(f, z * scale, s, w * scale, lines) {
+                return Fitted {
+                    size: z,
+                    lines: l,
+                    cut: false,
+                };
+            }
+        }
+    }
+    let max = max.max(1);
+    let mut lines = wrap(f, floor * scale, s, w * scale, usize::MAX).unwrap_or_default();
+    let rest = lines
+        .split_off(max.min(lines.len()).saturating_sub(1))
+        .join(" ");
+    lines.push(fit(f, floor * scale, &rest, w * scale));
+    Fitted {
+        size: floor,
+        lines,
+        cut: true,
+    }
+}
+
 /// An ARGB picture with the design-to-device transform.
 pub struct Canvas {
     pub w: usize,
@@ -143,7 +237,7 @@ impl Canvas {
         ((x - self.ox) / self.s, (y - self.oy) / self.s)
     }
 
-    fn dev(&self, x: f32, y: f32) -> (f32, f32) {
+    pub(crate) fn dev(&self, x: f32, y: f32) -> (f32, f32) {
         (x * self.s + self.ox, y * self.s + self.oy)
     }
 

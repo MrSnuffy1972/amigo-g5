@@ -111,7 +111,7 @@ fn start(v: &[String], embedded: Option<&[u8]>, spec: &Spec) -> Result<(), Strin
             .parse()
             .map_err(|_| "--preboot-at must be seconds")?;
         return crate::frontdoor::preboot::shot(
-            &spec.info.title,
+            pack.display_title(&spec.info.title),
             &spec.info.sheet,
             touch,
             at.clamp(0.0, 30.0),
@@ -359,7 +359,7 @@ fn window(
         .map(PathBuf::from);
     let mut save = store.clone().map(Save::open).unwrap_or_else(Save::memory);
     // the front door (Karl, 14 Oct 2026: the pre-boot at every start)
-    let mut pre = Preboot::new(&info.title, &info.sheet)?;
+    let mut pre = Preboot::titled(pack.display_title(&info.title), &info.sheet)?;
     let android = cfg!(target_os = "android") && touch_arg.is_none();
     pre.touch = touch_arg.or_else(|| {
         android.then(|| {

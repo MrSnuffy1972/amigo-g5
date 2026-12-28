@@ -324,20 +324,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_create_proc`: Library stub: loads its arguments and the dos library base, calls CreateProc and returns its result to the caller.
 - `call_load_seg`: Library stub: loads its arguments and the dos library base, calls LoadSeg and returns its result to the caller.
 - `call_un_load_seg`: Library stub: loads its arguments and the dos library base, calls UnLoadSeg and returns its result to the caller.
-- `call_library_vector_198`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_204`: Library stub: loads a library base from a global variable and calls the library function at offset minus 204 of that base, returning its result to the caller.
-- `call_library_vector_210`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
-- `call_library_vector_216`: Library stub: loads a library base from a global variable and calls the library function at offset minus 216 of that base, returning its result to the caller.
-- `call_library_vector_222`: Library stub: loads a library base from a global variable and calls the library function at offset minus 222 of that base, returning its result to the caller.
-- `call_library_vector_300_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 300 of that base, returning its result to the caller.
-- `call_library_vector_360`: Library stub: loads a library base from a global variable and calls the library function at offset minus 360 of that base, returning its result to the caller.
-- `call_library_vector_390`: Library stub: loads a library base from a global variable and calls the library function at offset minus 390 of that base, returning its result to the caller.
-- `call_library_vector_492`: Library stub: loads a library base from a global variable and calls the library function at offset minus 492 of that base, returning its result to the caller.
-- `call_library_vector_498`: Library stub: loads a library base from a global variable and calls the library function at offset minus 498 of that base, returning its result to the caller.
-- `call_library_vector_540`: Library stub: loads a library base from a global variable and calls the library function at offset minus 540 of that base, returning its result to the caller.
-- `call_library_vector_564`: Library stub: loads a library base from a global variable and calls the library function at offset minus 564 of that base, returning its result to the caller.
-- `call_library_vector_570`: Library stub: loads a library base from a global variable and calls the library function at offset minus 570 of that base, returning its result to the caller.
-- `call_library_vector_576`: Library stub: loads a library base from a global variable and calls the library function at offset minus 576 of that base, returning its result to the caller.
+- `call_init_rast_port`: Library stub: loads its arguments and the graphics library base, calls InitRastPort and returns its result to the caller.
+- `call_init_v_port`: Library stub: loads its arguments and the graphics library base, calls InitVPort and returns its result to the caller.
+- `call_mrg_cop`: Library stub: loads its arguments and the graphics library base, calls MrgCop and returns its result to the caller.
+- `call_make_v_port`: Library stub: loads its arguments and the graphics library base, calls MakeVPort and returns its result to the caller.
+- `call_load_view`: Library stub: loads its arguments and the graphics library base, calls LoadView and returns its result to the caller.
+- `call_blt_clear`: Library stub: loads its arguments and the graphics library base, calls BltClear and returns its result to the caller.
+- `call_init_view`: Library stub: loads its arguments and the graphics library base, calls InitView and returns its result to the caller.
+- `call_init_bit_map`: Library stub: loads its arguments and the graphics library base, calls InitBitMap and returns its result to the caller.
+- `call_alloc_raster`: Library stub: loads its arguments and the graphics library base, calls AllocRaster and returns its result to the caller.
+- `call_free_raster`: Library stub: loads its arguments and the graphics library base, calls FreeRaster and returns its result to the caller.
+- `call_free_v_port_cop_lists`: Library stub: loads its arguments and the graphics library base, calls FreeVPortCopLists and returns its result to the caller.
+- `call_free_cpr_list`: Library stub: loads its arguments and the graphics library base, calls FreeCprList and returns its result to the caller.
+- `call_get_color_map`: Library stub: loads its arguments and the graphics library base, calls GetColorMap and returns its result to the caller.
+- `call_free_color_map`: Library stub: loads its arguments and the graphics library base, calls FreeColorMap and returns its result to the caller.
 
 ### Lancelot (1988)(Datasoft).adf:game1
 
@@ -552,10 +552,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_jmp_12`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_13`: Short code fragment that jumps to another point in the code.
 - `frag_jmp_14`: Short code fragment that jumps to another point in the code.
-- `call_library_vector_210_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
-- `call_library_vector_216_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 216 of that base, returning its result to the caller.
-- `call_library_vector_222_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 222 of that base, returning its result to the caller.
-- `call_library_vector_270_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 270 of that base, returning its result to the caller.
+- `call_mrg_cop_2`: Library stub: loads its arguments and the graphics library base, calls MrgCop and returns its result to the caller.
+- `call_make_v_port_2`: Library stub: loads its arguments and the graphics library base, calls MakeVPort and returns its result to the caller.
+- `call_load_view_2`: Library stub: loads its arguments and the graphics library base, calls LoadView and returns its result to the caller.
+- `call_wait_t_o_f`: Library stub: loads its arguments and the graphics library base, calls WaitTOF and returns its result to the caller.
 - `empty_stub_4`: Empty routine: returns to the caller immediately without doing anything.
 - `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
 - `return_immediately_empty`: Does nothing; contains only an rts instruction followed by a second rts.

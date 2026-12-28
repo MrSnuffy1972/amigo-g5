@@ -5,6 +5,8 @@
 ### game
 (continued)
 
+- `clamp_attribute_byte`: Checks if bytes at offsets 33 and 34 of a3 are both 3; if so, it compares a byte at a calculated offset in a3 against 17 and sets it to 17 if it is smaller.
+- `clamp_byte_to_word_table`: Reads a byte from the structure in a3 at offset 33, shifts it left by 5 to index a word table, and if that word is less than a byte selected from the structure at offset 17 plus twice the byte at offset -56 of a5, stores the low byte of the word into that byte position.
 - `frag_lea_cmpi_bls_moveq_asl_move_jsr_br`: Short code fragment that loads the address of a location in the code into a2, then compares d2 with 5, then branches if the comparison was lower or same (unsigned), then loads 255 into d2, then shifts d2 left by 1, then copies an indexed entry from a2 to d2, then calls another routine, then jumps to another point in the code.
 - `increment_table_counter`: If offset -4 of a5 is 7, it calls a routine to add and store a byte, then processes a table using a global pointer and updates a byte at offset 42 of a3; otherwise, it increments a value at offset -6 of a5.
 - `increment_and_clear_byte`: Pushes a3, a constant, and a pointer from a global variable onto the stack, calls a routine, then compares a byte at offset -6 from a5 with a value derived from d0 and returns; if they are not equal, it clears the byte at offset -6 from a5 and returns.
@@ -1360,4 +1362,3 @@
 - `push_parameter_and_call_handler`: Pushes a longword from a pointer at offset 8 of a stack frame onto the stack, clears the top of the stack, calls another routine, and then branches to another location.
 - `execute_indirect_function_3`: Unlinks a5, loads a pointer from the stack into a0, increments the stack pointer by 4, and jumps to the address in a0.
 - `update_metadata_on_match`: Calls another routine using a pointer from offset 8 of a5, stores the result at offset -4 of a5, and if the result matches a specific constant, updates offset 20 of the structure at offset 8 of a5 with that value and sets offset -4 of a5 to a specific negative constant before jumping to a location.
-- `dispatch_string_command`: Calls another routine to update metadata, then checks the result against four specific four-byte constants to decide whether to call one of three different function pointers stored in a structure, finally storing the result at offset 20 of that structure and performing an indirect jump.

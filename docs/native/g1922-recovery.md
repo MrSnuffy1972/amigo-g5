@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (2709296 top-level bytes in 88 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 22 raw-word lines |
-| Functions named and described | pass, 43 of 43 named (0 author symbols), 43 of 43 described (11 by rule, 1 by the local model) |
+| Bytes classified (2709168 top-level bytes in 86 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 16 of 16 units identical (bytes and relocations), 20 raw-word lines |
+| Functions named and described | pass, 42 of 42 named (0 author symbols), 42 of 42 described (11 by rule, 2 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 147 of 147 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 51641 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 567 of 567 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 562 of 562 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1575363 |
-| code | 2168 |
-| data | 711757 |
+| code | 2150 |
+| data | 711647 |
 | padding | 17576 |
 | unused | 402432 |
 
@@ -41,8 +41,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
 | 23.LFL (raw code file, load address unknown) | 1 | 0 | 0 |
 | 24.LFL (raw code file, load address unknown) | 1 | 0 | 0 |
 
@@ -61,9 +59,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address (play-rs-m1500-unpk00): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-rs-m1500-unpk00): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 15 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-rs-m1500-unpk00): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 17 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 2 of 3)/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 2 of 3).adf:Rooms/23.LFL: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 2 of 3)/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 2 of 3).adf:Rooms/24.LFL: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying code at an address (64 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
@@ -108,8 +104,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - self-modifying code at an address (32 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (48 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (62 bytes change between runtime segment an address and runtime segment an address (play-rs-m1500-unpk00)): both forms recovered; writer: not identified statically (indirect store)
-- self-modifying code at an address (62 bytes change between runtime segment an address (play-rs-m1500-unpk00) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][t +1 FLT].adf: blocks 286-330 (bytes 146432-169472) outside the filesystem hold data, not code (opcode density 0.026, entropy 6.23)
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][t +1 FLT].adf: blocks 341-348 (bytes 174592-178688) outside the filesystem hold data, not code (opcode density 0.006, entropy 6.92)
 - indiana jones and the last crusade (1989)(lucasfilm games)(disk 1 of 3)[cr flt][t +1 flt]/Indiana Jones and the Last Crusade (1989)(LucasFilm Games)(Disk 1 of 3)[cr FLT][t +1 FLT].adf: blocks 352-358 (bytes 180224-183808) outside the filesystem hold data, not code (opcode density 0.009, entropy 7.02)
@@ -286,8 +280,4 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_sprite_entries_from_table`: Loops over a count in d7, advancing the structure pointer in a6 by 54 bytes per iteration.
-
-### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
-
-- `frag_ori_lea_dbra_rts`: Short code fragment that merges 124 into the memory at a4, then merges 8 into d1, then loads the address of the memory at an offset from a6 into a6, then loops back while counting down d7, then returns.
+- `initialize_object_entry_fields`: Loops over an array of 54-byte entries pointed to by a6, decrementing a counter in d7 each iteration.

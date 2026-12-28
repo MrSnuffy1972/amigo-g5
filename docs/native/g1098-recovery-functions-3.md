@@ -5,6 +5,7 @@
 ### game
 (continued)
 
+- `dispatch_string_command`: Calls another routine to update metadata, then checks the result against four specific four-byte constants to decide whether to call one of three different function pointers stored in a structure, finally storing the result at offset 20 of that structure and performing an indirect jump.
 - `check_metadata_constants`: Calls another routine using a pointer from offset 8 of a5, stores the result at offset -4 of a5, and if the result matches one of four specific constants, sets offset -4 of a5 to a negative constant and updates offset 20 of the structure at offset 8 of a5 before branching to another routine.
 - `execute_indirect_function_with_return`: Unlinks a5, loads a pointer from the stack into a0, increments the stack pointer by 4, jumps to the address in a0, and also contains an unlinking and return sequence.
 - `branch_to_offset_6`: Performs a link operation and then branches to an offset.
@@ -1370,4 +1371,3 @@
 - `calculate_table_index`: Calls two routines, then if the second routine returns a non-zero value, fetches a byte from a table using an index derived from a byte at offset 48 of a structure in a3 multiplied by 18, and finally stores the result of dividing that byte minus 1 by 3 into offset -2 of the structure in a5.
 - `increment_pointer_value_conditionally`: Calculates the difference between two 16-bit values at offsets -4 and -2 of a structure, updates the value at offset -4 with the result, and increments a 16-bit value pointed to by offset 12 by either 2 or 3 depending on the new difference.
 - `search_and_validate_table_entry`: Iterates through a table to find an entry matching specific byte and word criteria, then updates a selection index.
-- `validate_and_select_table_entry`: Iterates through a table to find an entry that matches specific byte and word criteria, then updates a selection index.

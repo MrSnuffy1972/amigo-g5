@@ -5,6 +5,7 @@
 ### game
 (continued)
 
+- `validate_and_select_table_entry`: Iterates through a table to find an entry that matches specific byte and word criteria, then updates a selection index.
 - `load_table_entry`: Calculates an index by subtracting 10 from a word at offset -10 of a5 and multiplying by 10, uses this index to load a longword from a table into the location pointed to by offset 12 of a5, and branches to another routine if the new value is non-zero.
 - `branch_to_nearby_instruction_2`: Performs a short relative branch to the instruction located two bytes ahead.
 - `clear_d0_and_branch_8`: Clears register d0 and performs a short relative branch to the instruction immediately following this routine.
@@ -1497,4 +1498,3 @@
 - `copy_long_word_2`: Copies a 32-bit value from one global variable to another global variable, then returns.
 - `reset_and_call_routines`: Clears a byte at offset 711 of a structure pointed to by a global variable, clears a byte at offset -1 of a structure, and if a byte at a global address is zero, calls two different routines and sets a byte at a global address to 6.
 - `call_handler_with_pointer`: Loads a pointer from a global variable into offset -12 of a structure, calls a routine if the pointer is non-null, and then updates offset -12 with a value from a table using a pointer from offset 6 of a structure.
-- `execute_conditional_logic_7`: Checks bytes at global addresses and at offset -2 of a structure, then if a pointer from a global variable is non-null, it loads a word from offset 44 of a structure into a stack offset and calls a routine with a word value of 72.

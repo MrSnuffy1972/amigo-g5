@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (4448517 top-level bytes in 119 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 14 raw-word lines |
-| Functions named and described | pass, 6089 of 6089 named (0 author symbols), 6089 of 6089 described (2201 by rule, 3547 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 24979 of 24979 (100.00%) |
+| Functions named and described | pass, 6093 of 6093 named (0 author symbols), 6093 of 6093 described (2205 by rule, 3547 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 25061 of 25061 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 13319 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 113858 of 113859 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 113866 of 113867 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1215430 |
-| code | 435496 |
-| data | 2797241 |
+| code | 435536 |
+| data | 2797201 |
 | padding | 350 |
 
 ## Code units
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | game.slave | 1 | 1121 | 70 |
 | HDInstall | 19 | 3625 | 292 |
-| game | 118 | 89458 | 4178 |
+| game | 118 | 89466 | 4182 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 495 | 409 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 117 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 774 | 51 |
@@ -591,6 +591,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_rts_136`: Short code fragment that copies 59 to a fixed memory address, then returns.
 - `frag_move_rts_309`: Short code fragment that copies 39 to a fixed memory address, then returns.
 - `frag_move_rts_310`: Short code fragment that copies 122 to a fixed memory address, then returns.
+- `frag_move_rts_311`: Short code fragment that copies 120 to a fixed memory address, then returns.
+- `frag_move_rts_312`: Short code fragment that copies 99 to a fixed memory address, then returns.
+- `frag_move_rts_313`: Short code fragment that copies 118 to a fixed memory address, then returns.
+- `frag_move_rts_314`: Short code fragment that copies 98 to a fixed memory address, then returns.
 - `frag_move_rts_287`: Short code fragment that copies 110 to a fixed memory address, then returns.
 - `frag_move_rts_288`: Short code fragment that copies 109 to a fixed memory address, then returns.
 - `frag_move_rts_306`: Short code fragment that copies 44 to a fixed memory address, then returns.
@@ -1497,7 +1501,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clamp_byte_and_flag_pointer_target`: Compares a 16-bit word from a table entry selected by the byte at offset 33 from a3 with a byte at an offset from a3 derived from the byte at offset -56 from a5, storing the word's low byte there when it is smaller.
 - `clamp_byte_to_second_table_word`: Compares the 16-bit word from a second table entry selected by the byte at offset 33 from a3 with a byte at an offset from a3 derived from the byte at offset -56 from a5, and if the word is smaller, stores its low byte at that offset from a3, then returns.
 - `clamps_and_dispatches_indexed_handler`: Compares a word from a global table indexed by the byte at offset 33 of the structure in a3 with a byte in the structure, storing the smaller value into that byte when needed.
-- `clamp_attribute_byte`: Checks if bytes at offsets 33 and 34 of a3 are both 3; if so, it compares a byte at a calculated offset in a3 against 17 and sets it to 17 if it is smaller.
-- `clamp_byte_to_word_table`: Reads a byte from the structure in a3 at offset 33, shifts it left by 5 to index a word table, and if that word is less than a byte selected from the structure at offset 17 plus twice the byte at offset -56 of a5, stores the low byte of the word into that byte position.
 
 The function list continues in: g1098-recovery-functions-2.md, g1098-recovery-functions-3.md, g1098-recovery-functions-4.md, g1098-recovery-functions-5.md.

@@ -5,6 +5,7 @@
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 (continued)
 
+- `execute_conditional_logic_7`: Checks bytes at global addresses and at offset -2 of a structure, then if a pointer from a global variable is non-null, it loads a word from offset 44 of a structure into a stack offset and calls a routine with a word value of 72.
 - `execute_conditional_logic_6`: Clears a global longword, checks a byte at a global address, and if non-zero, calls a routine and checks bytes at offsets -3 and -4 of a structure in a4.
 - `frag_clr_bra_2`: Short code fragment that clears a fixed memory address, then jumps to another point in the code.
 - `reset_structure_and_clear_bytes_2`: Sets a byte at offset 711 of the structure pointed to by a global variable to 128, calls another routine, writes the constants 2 and 6 and then 1 to global words, calls another routine twice with offsets from a4, and clears six bytes at offsets 880, 881, 882, 739, 742 and 501 before returning.

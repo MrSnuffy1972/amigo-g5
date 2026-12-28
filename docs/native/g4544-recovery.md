@@ -8,10 +8,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (905744 top-level bytes in 75 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 73 of 73 units identical (bytes and relocations), 51 raw-word lines |
-| Functions named and described | pass, 320 of 320 named (0 author symbols), 320 of 320 described (120 by rule, 180 by the local model) |
+| Functions named and described | pass, 325 of 325 named (0 author symbols), 325 of 325 described (120 by rule, 180 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 292 of 292 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 5161 of 5161 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 5191 of 5191 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
@@ -99,7 +99,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 1 |
-| Nostalgium (19xx)(Triad).adf:nostalgium.exe#unpacked | 3 | 4288 | 241 |
+| Nostalgium (19xx)(Triad).adf:nostalgium.exe#unpacked | 3 | 4318 | 246 |
 
 ## Cases handled
 
@@ -1058,3 +1058,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decrement_and_wait`: Decrements a global word variable and waits for the raster line until the value reaches zero, then returns.
 - `compute_and_accumulate_differences`: Computes differences between corresponding bits of two words, adjusts those differences based on comparison results, and accumulates the adjusted values into a single word.
 - `update_copper_list_values`: Updates several values in a data structure by subtracting one value from another, adding a third value, and storing the result back to memory.
+- `frag_move_roxr_rts`: Short code fragment that copies the memory just below a0 (moving a0 down) to d0, then copies d0 to d7, then copies d7 to the memory at a5, then copies 16 to the condition codes, then rotates d0 right through the extend flag by 1, then returns.
+- `frag_move_roxr_rts_2`: Short code fragment that copies the memory just below a0 (moving a0 down) to d0, then copies d0 to d7, then copies d7 to the memory at a5, then copies 16 to the condition codes, then rotates d0 right through the extend flag by 1, then returns.
+- `frag_move_roxr_rts_3`: Short code fragment that copies the memory just below a0 (moving a0 down) to d0, then copies d0 to d7, then copies d7 to the memory at a5, then copies 16 to the condition codes, then rotates d0 right through the extend flag by 1, then returns.
+- `store_and_transform_word`: The routine stores a word into a memory location using a combination of a register and a high byte from another register, then returns a bitwise shifted version of the loaded word.
+- `store_and_transform_word_2`: The routine stores a word into a memory location using a combination of a register and a high byte from another register, then returns a bitwise shifted version of the loaded word.

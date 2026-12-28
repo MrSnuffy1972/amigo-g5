@@ -257,6 +257,13 @@ nothing could reach it: SDL's activity passed no arguments and `SDL_main` ignore
 - Every APK built by `release.sh` from this commit on carries it. Ryzen's `native/tools/g5_native.sh` runs it in the
   IntelPC emulator on the golden input; an older APK is reported as blocked (no `amigo_verify` in its dex).
 
+### LGP driving a port (`lgp-amiga/1`, 28 Dec 2026)
+
+`rust/native_engine/src/lgp_link.rs`: every game is an `lgp-amiga/1` build with `--lgp-amiga1 [--seed N]` (seed 1 when
+none is given), on the program or the headless example (`headless PACK 0 unused --lgp-amiga1 --seed 1`). Contract:
+LGP's `docs/LGP-AMIGO-INTERFACE.md`. Snapshots are the seed and the inputs, replayed on restore. Check with
+`lgp amiga link --kind rust-port -- ...` and `lgp amiga pair`.
+
 ### Toolchains (all under /srv/fast, none on Ryzen's boot drive)
 
 - Windows: llvm-mingw 20261020 (UCRT, `/srv/fast/tools/llvm-mingw`, clang 23.1.4), a rustup toolchain in

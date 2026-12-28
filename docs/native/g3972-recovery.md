@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (961452 top-level bytes in 47 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 444 of 444 named (0 author symbols), 444 of 444 described (161 by rule, 259 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 6014 of 6014 (100.00%) |
+| Functions named and described | pass, 427 of 427 named (0 author symbols), 427 of 427 described (148 by rule, 256 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 6291 of 6291 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 25069 of 25069 instructions identical in start and length, 0 mismatches |
 
@@ -33,15 +33,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Hungry Harry (1992)(Artware).adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 365 | 12 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2162 | 7 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6649 | 89 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6649 | 72 |
 | Hungry Harry (1992)(Artware).adf:HungryHarry#unpacked | 2 | 10940 | 115 |
 | muchmore#unpacked | 4 | 4001 | 192 |
 
 ## Cases handled
 
 - runtime segment an address: 196 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 1389 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address: 4204 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1451 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 4419 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - hungry harry (1992)(artware)/Hungry Harry (1992)(Artware).adf:c/muchmore: PowerPacker 4.0 (xfd) stream found by ancient scan (10184 -> 17772 bytes) but only 0 of 9 sampled windows are in reference RAM: not used
 - hungry harry (1992)(artware)/Hungry Harry (1992)(Artware).adf:HungryHarry: crunched executable decrunched by XFDMaster (PowerPacker 3.0 (xfd), 30700 -> 76508 bytes), 26 of 36 windows confirmed in reference RAM: recovered as a hunk executable
 - c/muchmore: code lead from fmtread (17772 bytes, hunk exe), 0 of 9 windows confirmed in reference RAM (hunk exe, relocatable: no RAM confirmation needed): recovered
@@ -172,30 +172,13 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `set_dma_channel_bit`: When the low six bits of the input are below four, stores the bit for that channel number in a global.
 - `frag_move_moveq_bsr_dbra_lea_clr_rts`: Short code fragment that copies d2 to the stack, then loads 15 into d2, then copies d2 to d0, then calls another routine, then loops back while counting down d2, then loads the address of a location in the code into a0, then clears the memory at a0, then copies the top of the stack to d2, then returns.
 - `build_blit_display_command`: Computes a bit mask from d0, writes it to DMACON if d0 is less than 4, and ORs it into a global bitmask.
-- `build_display_command_structure`: Adjusts a byte parameter in d1 by subtracting 12 if it exceeds 62, then looks up a word value from a table indexed by the doubled parameter.
-- `frag_tst_beq_move_bra`: Short code fragment that tests d4, then branches if the last result was zero, then copies d4 to the memory at a1 (advancing a1), then jumps to another point in the code.
-- `frag_move_add_rts`: Short code fragment that copies d3 to the memory at a1 (advancing a1), then adds d4 to d4, then adds d4 to d0, then copies d0 to the memory at an offset from a5, then copies d3 to the memory at an offset from a5, then copies d5 to the memory at a1 (advancing a1), then copies d2 to the memory at a1, then copies d5 to the memory at an offset from a5, then returns.
 - `frag_move_cmp_beq_dbra_rts`: Short code fragment that copies d0 to the stack, then copies a fixed memory address to d0, then compares d0 with a fixed memory address, then branches if the last result was zero, then loops back while counting down d1, then copies the top of the stack to d0, then returns.
 - `frag_movea_lsr_bcc_move_beq_rts`: Short code fragment that copies the memory at a1 (advancing a1) to a5, then shifts d0 right by 1, then branches if the carry flag is clear, then copies the memory at an offset from a5 to d1, then branches if the last result was zero, then copies the memory at an offset from a5 to a0, then copies d1 to the memory at a0 (advancing a0), then copies the memory at an offset from a5 to the memory at a0, then returns.
 - `enable_dma_and_load_copper`: Reads a global word and if nonzero sets bit 15 to enable DMA channels, writes the result to DMACON, then calls two sub-routines with arguments 80 and 79, loads an address from a table into a1, and tail-calls through four more sub-routine invocations.
 - `load_sprite_entity_properties`: Reads a global pointer to an entity structure, checks validity at offsets 40 and 8, increments a frame counter at offset 50 and wraps it when it reaches the value at offset 769 of the data structure.
-- `frag_cmp_bne_move_moveq_bra`: Short code fragment that compares d6 with 242, then branches if the last result was not zero, then copies d5 to the memory at a5, then loads 0 into d5, then jumps to another point in the code.
-- `frag_cmp_bne_clr_movea_bclr_bsr_addq_br`: Short code fragment that compares d6 with 254, then branches if the last result was not zero, then clears the memory at an offset from a6, then copies a location in the code to a0, then clears bit 0 of the memory at a0, then calls another routine, then adds 4 to a7, then jumps to another point in the code.
-- `handle_sprite_direction_wrap`: Compares d6 against the constant 253 and branches away if not equal.
-- `frag_cmp_bne_move_bsr_bra`: Short code fragment that compares d6 with 255, then branches if the last result was not zero, then copies d7 to d0, then calls another routine, then jumps to another point in the code.
-- `frag_addq_bra`: Short code fragment that adds 1 to a fixed memory address, then jumps to another point in the code.
-- `frag_cmp_bne_move_bra`: Short code fragment that compares d0 with 14, then branches if the last result was not zero, then copies d6 to the memory at an offset from a5, then jumps to another point in the code.
-- `frag_cmp_bne_move_bpl_andi_moveq_asl_br`: Short code fragment that compares d0 with 12, then branches if the last result was not zero, then copies d6 to d0, then branches if the last result was not negative, then masks d0 with 127, then loads 0 into d1, then copies the memory at an offset from a5 to d1, then shifts d1 left by 3, then copies d0 to an indexed entry from a4, then jumps to another point in the code.
-- `frag_btst_bne_lsr_mulu_move_andi_add_br`: Short code fragment that tests bit 4 of the memory at an offset from a4, then branches if the last result was not zero, then shifts d0 right by 4, then multiplies d0 by 10 (unsigned), then copies d6 to d1, then masks d1 with 15, then adds d1 to d0, then copies d0 to the memory at an offset from a5, then jumps to another point in the code.
-- `frag_cmp_bne_move_bra_2`: Short code fragment that compares d0 with 9, then branches if the last result was not zero, then copies d6 to the memory at an offset from a4, then jumps to another point in the code.
-- `frag_cmp_bne_move_andi_st_bra`: Short code fragment that compares d0 with 11, then branches if the last result was not zero, then copies d6 to d0, then masks d0 with 255, then copies d0 to the memory at an offset from a6, then sets a fixed memory address to all ones, then jumps to another point in the code.
-- `frag_cmp_bne_subq_bpl_tst_beq_bra`: Short code fragment that compares d0 with 3, then branches if the last result was not zero, then subtracts 1 from d5, then branches if the last result was not negative, then tests d6, then branches if the last result was zero, then jumps to another point in the code.
-- `process_sprite_and_advance_frame`: Adds two byte values from the entity structure pointed to by a5 into d5, looks up a word from a table via a pointer at offset 74 of that structure, stores it at offset 30, then calls another routine with coordinates from bytes at offsets 1 and 2 of the structure.
 - `clamp_vertical_position_minimum`: Clears three bits at (a0) using d0 as the bit index, ORs constants into offsets 400 and 290 of a0, subtracts d4 from the word at offset 18 of a5, then clamps that value to a minimum of 113 and stores it at offset 6 of a1 before branching onward.
 - `frag_add_move_bra`: Short code fragment that adds d4 to the memory at an offset from a5, then copies the memory at an offset from a5 to d5, then jumps to another point in the code.
 - `frag_tst_beq_move_divu_swap_bne_andi_ad`: Short code fragment that tests d4, then branches if the last result was zero, then copies d3 to d0, then divides d0 by 3 (unsigned), then swaps the halves of d0, then tests d0, then branches if the last result was not zero, then masks d4 with 15, then adds the memory at a5 to d4, then jumps to another point in the code.
-- `frag_subq_bne_lsr_add_bra`: Short code fragment that subtracts 1 from d0, then branches if the last result was not zero, then shifts d4 right by 4, then adds the memory at a5 to d4, then jumps to another point in the code.
-- `frag_move_subq_add_movea_bra`: Short code fragment that copies the memory at a5 to d4, then subtracts 1 from d4, then adds the memory at an offset from a4 to d4, then adds the memory at an offset from a5 to d4, then adds d4 to d4, then copies the memory at an offset from a5 to a0, then copies an indexed entry from a0 to the memory at an offset from a1, then jumps to another point in the code.
 - `frag_move_andi_bne_sub_bpl_moveq_bra`: Short code fragment that copies d4 to d1, then copies the memory at an offset from a5 to d0, then masks d1 with 240, then branches if the last result was not zero, then subtracts d4 from d0, then branches if the last result was not negative, then loads 0 into d0, then jumps to another point in the code.
 - `frag_lsr_add_cmp_ble_moveq_move_bra`: Short code fragment that shifts d1 right by 4, then adds d1 to d0, then compares d0 with 64, then branches if the comparison was less or equal, then loads 64 into d0, then copies d0 to the memory at an offset from a5, then copies d0 to the memory at an offset from a1, then jumps to another point in the code.
 - `frag_move_cmp_bge_sub_bra`: Short code fragment that copies the memory at an offset from a5 to d5, then compares d3 with 3, then branches if the comparison was greater or equal, then subtracts d4 from d5, then copies d5 to the memory at an offset from a1, then jumps to another point in the code.

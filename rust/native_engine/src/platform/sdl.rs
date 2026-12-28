@@ -118,6 +118,9 @@ fn start(v: &[String], embedded: Option<&[u8]>, spec: &Spec) -> Result<(), Strin
             out.as_ref(),
         );
     }
+    if v.iter().any(|a| a == crate::lgp_link::FLAG) {
+        return crate::lgp_link::serve_stdio(spec, &pack, opts.seed);
+    }
     if let Some(t) = get(v, "--ticks") {
         let script = match get(v, "--script") {
             Some(p) => {

@@ -21,6 +21,7 @@ pub mod game;
 pub mod gfx;
 pub mod headless;
 pub mod input;
+pub mod lgp_link;
 pub mod pack;
 #[cfg(feature = "sdl")]
 pub mod platform;

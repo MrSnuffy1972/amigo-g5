@@ -25,6 +25,12 @@ pub struct Run {
 
 /// Runs and returns the number of ticks run (fewer when the game quit).
 pub fn run(spec: &Spec, pack: &Pack, opts: &Options, r: &Run) -> Result<u32, String> {
+    // `--lgp-amiga1` turns any headless run (the program's `--ticks`, or a game's `headless` example) into the
+    // `lgp-amiga/1` build; its ticks and outputs are then LGP's to ask for.
+    if std::env::args().any(|a| a == crate::lgp_link::FLAG) {
+        crate::lgp_link::serve_stdio(spec, pack, opts.seed)?;
+        return Ok(0);
+    }
     let info = &spec.info;
     let mut game = (spec.make)(pack, opts)?;
     let mut mapper = Mapper::new(info.bindings.clone());

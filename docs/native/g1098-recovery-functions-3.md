@@ -5,6 +5,8 @@
 ### game
 (continued)
 
+- `dispatches_table_indexed_routine`: Clamps the value in d2 to a limit of 9, uses it to index a word table to get a displacement, calls the routine at that offset, then copies the byte at offset -10 from a5 into a global variable.
+- `frag_move_movea_link_unlk_rts_5`: Short code fragment that copies a4 to the stack, then copies a location in the code to a4, then creates a stack frame in a5, then removes the stack frame held in a5, then copies the top of the stack to a4, then returns.
 - `increments_counter_and_copies_longword`: Adds 1 to a global longword counter, calls one routine, copies a global longword into a second global longword, and passes that value to another routine.
 - `copy_bytes_and_set_flag`: Calls three routines to copy, process, and load bytes from a table, then checks a flag using a pointer from a global and sets a global byte to 1 if the check fails.
 - `sets_global_flag_byte`: Stores the byte value 1 into a global variable, then returns.
@@ -1368,6 +1370,3 @@
 - `frag_move_clr_jsr_rts_3`: Short code fragment that copies 14 to the stack, then clears the stack (3 times in a row), then calls update_entity_attribute_buffers, then returns.
 - `frag_move_clr_jsr_rts_4`: Short code fragment that copies 15 to the stack, then clears the stack (3 times in a row), then calls update_entity_attribute_buffers, then returns.
 - `fill_bitmap_value_1_width`: Pushes the word 13, the word 1, a zero word and a zero byte as arguments, then calls the allocation-or-fill routine, and returns.
-- `fill_bitmap_value_1_width_2`: Pushes the word 14, the word 1, a zero word and a zero byte as arguments, then calls the allocation-or-fill routine, and returns.
-- `fill_bitmap_byte_1_width`: Pushes the word 13, the word 1, a zero word and the byte 1 as arguments, then calls the allocation-or-fill routine, and returns.
-- `frag_move_clr_jsr_rts_5`: Short code fragment that copies 15 to the stack, then clears the stack (2 times in a row), then copies 1 to the stack, then calls update_entity_attribute_buffers, then returns.

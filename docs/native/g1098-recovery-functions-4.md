@@ -5,6 +5,9 @@
 ### game
 (continued)
 
+- `fill_bitmap_value_1_width_2`: Pushes the word 14, the word 1, a zero word and a zero byte as arguments, then calls the allocation-or-fill routine, and returns.
+- `fill_bitmap_byte_1_width`: Pushes the word 13, the word 1, a zero word and the byte 1 as arguments, then calls the allocation-or-fill routine, and returns.
+- `frag_move_clr_jsr_rts_5`: Short code fragment that copies 15 to the stack, then clears the stack (2 times in a row), then copies 1 to the stack, then calls update_entity_attribute_buffers, then returns.
 - `frag_move_clr_jsr_rts_6`: Short code fragment that copies 14 to the stack, then clears the stack (2 times in a row), then copies 1 to the stack, then calls update_entity_attribute_buffers, then returns.
 - `frag_lea_cmpi_bls_moveq_asl_move_jsr_rt_5`: Short code fragment that loads the address of a location in the code into a3, then compares d2 with 7, then branches if the comparison was lower or same (unsigned), then loads 255 into d2, then shifts d2 left by 1, then copies an indexed entry from a3 to d2, then calls dispatches_special_command_codes, then copies 12 to the stack, then calls another routine, then returns.
 - `frag_move_jsr_rts_15`: Short code fragment that copies 16 to the stack, then calls execute_parameterized_calls_3, then copies 4 to the memory at an offset from a5, then copies 5 to the memory at an offset from a5, then copies 9 to the stack, then calls dispatches_special_command_codes, then returns.
@@ -1504,6 +1507,3 @@
 - `copy_string_to_stack_buffers`: Copies a null-terminated string from a table at offset 67 of a base pointer into an 82-byte stack buffer, capped at 81 characters, and copies a second string from offset 69 into a 78-byte stack buffer.
 - `copy_string_and_update_pointer`: Copies 80 bytes from a source to a destination in a loop, checks a byte in a structure, and if certain conditions are met, updates a local byte and a pointer in a structure.
 - `copies_string_and_calls_routine`: Copies up to 81 bytes of a string from a global base into a stack buffer, stopping at the terminating zero byte, then calls another routine and stores its 16-bit result into the frame at a fixed negative offset.
-- `copy_strings_and_set_flags`: Copies up to 80 bytes of a null-terminated string from a table at offset 103 into a stack buffer, then sets a local flag to 1.
-- `checks_stats_then_dispatches`: Scans eight bytes of a global structure starting at offset 74, setting a local flag when any byte is less than the byte eight positions later at offset 82.
-- `bulk_copy_and_process`: Performs eleven sequential loops that copy 40 bytes from various offsets of a source structure to offsets of a destination structure in a stack frame.

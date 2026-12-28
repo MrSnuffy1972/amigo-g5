@@ -5,6 +5,9 @@
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 (continued)
 
+- `copy_strings_and_set_flags`: Copies up to 80 bytes of a null-terminated string from a table at offset 103 into a stack buffer, then sets a local flag to 1.
+- `checks_stats_then_dispatches`: Scans eight bytes of a global structure starting at offset 74, setting a local flag when any byte is less than the byte eight positions later at offset 82.
+- `bulk_copy_and_process`: Performs eleven sequential loops that copy 40 bytes from various offsets of a source structure to offsets of a destination structure in a stack frame.
 - `execute_multiple_calls_5`: Copies a longword within a stack frame, calls a routine with three parameters, calls another routine, calls a third routine with several parameters, and if two bytes at offsets 230 and 42 of a structure are not equal, updates a value in a stack frame.
 - `dispatch_multiple_routines`: Performs a series of calls to various routines using parameters from a structure and the stack, including a loop that uses a value from a global variable, and finally calls a routine with three parameters.
 - `frag_move_bra_38`: Short code fragment that copies the memory at an offset from a5 to d2, then jumps to another point in the code.

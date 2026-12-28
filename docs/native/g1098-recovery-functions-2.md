@@ -5,6 +5,12 @@
 ### game
 (continued)
 
+- `frag_move_rts_24`: Short code fragment that copies 27 to a fixed memory address, then returns.
+- `frag_move_rts_25`: Short code fragment that copies 16 to a fixed memory address, then returns.
+- `dispatch_event_table`: Clears a byte at a global address, then calculates an index based on d2 and calls a routine from a table in a3.
+- `frag_move_rts_26`: Short code fragment that copies 1 to a fixed memory address, then returns.
+- `frag_move_rts_27`: Short code fragment that copies 2 to a fixed memory address, then returns.
+- `frag_move_rts_28`: Short code fragment that copies 3 to a fixed memory address, then returns.
 - `clears_flag_and_dispatches`: Clears the byte at a fixed global variable address to zero, then pushes the word constant 252 onto the stack as an argument and calls another routine that dispatches special command codes, before returning.
 - `copy_word_between_frame_pointers`: Loads a pointer from the argument at offset 8 relative to the frame pointer a5 and copies the word at offset -6 from that pointer onto itself, then returns.
 - `dispatch_table_and_events`: Calculates an index into a table, calls a routine from that table, and if a condition is met, calls a routine via a pointer and potentially calls another routine to handle input events.
@@ -1374,5 +1380,3 @@
 - `load_and_dispatch_indexed_routine`: Saves a byte from a global variable, and if a byte at a global address is non-zero, copies a global pointer to another global variable, calls process_data_loop, calls load_conditional_bytes_from_table, and branches to another routine using a value from a table.
 - `clear_flag_and_recurse_conditionally`: Saves the address register a4 on the stack, clears a global variable to 0, calls another routine, then sets the global variable to 1.
 - `copy_global_word_and_call`: Copies a word between a global variable and a local slot in the frame, calls another routine with that value, then writes the local back to the global.
-- `dispatches_table_indexed_routine`: Clamps the value in d2 to a limit of 9, uses it to index a word table to get a displacement, calls the routine at that offset, then copies the byte at offset -10 from a5 into a global variable.
-- `frag_move_movea_link_unlk_rts_5`: Short code fragment that copies a4 to the stack, then copies a location in the code to a4, then creates a stack frame in a5, then removes the stack frame held in a5, then copies the top of the stack to a4, then returns.

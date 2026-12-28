@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1806544 top-level bytes in 120 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 25 of 25 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 628 of 628 named (0 author symbols), 628 of 628 described (165 by rule, 364 by the local model) |
+| Byte-identical reassembly with vasm | pass, 25 of 25 units identical (bytes and relocations), 9 raw-word lines |
+| Functions named and described | pass, 628 of 628 named (0 author symbols), 628 of 628 described (166 by rule, 364 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 437 of 437 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 538872 bytes, 2 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 25802 of 25802 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 25803 of 25805 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 971699 |
-| code | 88452 |
-| data | 367201 |
+| code | 88466 |
+| data | 367187 |
 | padding | 28984 |
 | unused | 350208 |
 
@@ -33,7 +33,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Pharoah (1989)(Martech)(Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
 | Pharoah (1989)(Martech)(Disk 2 of 2).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 794 | 30 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 140 | 7 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 143 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 80 | 1 |
 | Pharoah (1989)(Martech)(Disk 2 of 2).adf:VIRUS#unpacked | 1 | 931 | 2 |
 | Pharoah (1989)(Martech)(Disk 1 of 2).adf:NIL2.SND (raw code file, load address unknown) | 1 | 0 | 0 |
@@ -55,9 +55,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- runtime segment an address (play-lgpc02): 32 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpc02): 113 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-lgpc02): 72 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-nr280525): 32 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-nr280525): 113 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-nr280525): 72 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - pharoah (1989)(martech)(disk 2 of 2)/Pharoah (1989)(Martech)(Disk 2 of 2).adf:VIRUS: crunched executable unpacked with ancient scan (Il Scuro/Defjam Compacted (xfd), 95532 -> 423936 bytes), 72 of 72 windows confirmed in reference RAM, loaded at an address: recovered as u8
 - pharoah (1989)(martech)(disk 1 of 2)/Pharoah (1989)(Martech)(Disk 1 of 2).adf:NIL2.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - pharoah (1989)(martech)(disk 1 of 2)/Pharoah (1989)(Martech)(Disk 1 of 2).adf:NIL4.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
@@ -75,6 +75,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - pharoah (1989)(martech)(disk 2 of 2)/Pharoah (1989)(Martech)(Disk 2 of 2).adf:NOCE75.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - pharoah (1989)(martech)(disk 2 of 2)/Pharoah (1989)(Martech)(Disk 2 of 2).adf:FOUET75.SND: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - pharoah (1989)(martech)(disk 2 of 2)/Pharoah (1989)(Martech)(Disk 2 of 2).adf:galop.snd: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 operand
 - pharoah (1989)(martech)(disk 2 of 2)/Pharoah (1989)(Martech)(Disk 2 of 2).adf:VIRUS: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 - 17 never-loaded region(s), 538872 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
@@ -608,61 +609,61 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_seek`: Library stub: loads its arguments and the dos library base, calls Seek and returns its result to the caller.
 - `call_io_err`: Library stub: loads its arguments and the dos library base, calls IoErr and returns its result to the caller.
 - `call_execute`: Library stub: loads its arguments and the dos library base, calls Execute and returns its result to the caller.
-- `call_library_vector_132`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
-- `call_library_vector_138`: Library stub: loads a library base from a global variable and calls the library function at offset minus 138 of that base, returning its result to the caller.
-- `call_library_vector_168`: Library stub: loads a library base from a global variable and calls the library function at offset minus 168 of that base, returning its result to the caller.
-- `call_library_vector_198`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_210`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
-- `call_library_vector_216`: Library stub: loads a library base from a global variable and calls the library function at offset minus 216 of that base, returning its result to the caller.
-- `call_library_vector_294`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
-- `call_library_vector_306`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
-- `call_library_vector_330`: Library stub: loads a library base from a global variable and calls the library function at offset minus 330 of that base, returning its result to the caller.
-- `call_library_vector_336`: Library stub: loads a library base from a global variable and calls the library function at offset minus 336 of that base, returning its result to the caller.
-- `call_library_vector_354`: Library stub: loads a library base from a global variable and calls the library function at offset minus 354 of that base, returning its result to the caller.
-- `call_library_vector_360`: Library stub: loads a library base from a global variable and calls the library function at offset minus 360 of that base, returning its result to the caller.
-- `call_library_vector_372`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
-- `call_library_vector_444`: Library stub: loads a library base from a global variable and calls the library function at offset minus 444 of that base, returning its result to the caller.
-- `call_library_vector_456`: Library stub: loads a library base from a global variable and calls the library function at offset minus 456 of that base, returning its result to the caller.
-- `call_library_vector_462`: Library stub: loads a library base from a global variable and calls the library function at offset minus 462 of that base, returning its result to the caller.
-- `call_library_vector_468`: Library stub: loads a library base from a global variable and calls the library function at offset minus 468 of that base, returning its result to the caller.
-- `call_library_vector_474`: Library stub: loads a library base from a global variable and calls the library function at offset minus 474 of that base, returning its result to the caller.
-- `call_library_vector_552`: Library stub: loads a library base from a global variable and calls the library function at offset minus 552 of that base, returning its result to the caller.
+- `call_forbid`: Library stub: loads its arguments and the exec library base, calls Forbid and returns its result to the caller.
+- `call_permit`: Library stub: loads its arguments and the exec library base, calls Permit and returns its result to the caller.
+- `call_add_int_server`: Library stub: loads its arguments and the exec library base, calls AddIntServer and returns its result to the caller.
+- `call_alloc_mem`: Library stub: loads its arguments and the exec library base, calls AllocMem and returns its result to the caller.
+- `call_free_mem`: Library stub: loads its arguments and the exec library base, calls FreeMem and returns its result to the caller.
+- `call_avail_mem`: Library stub: loads its arguments and the exec library base, calls AvailMem and returns its result to the caller.
+- `call_find_task`: Library stub: loads its arguments and the exec library base, calls FindTask and returns its result to the caller.
+- `call_set_signal`: Library stub: loads its arguments and the exec library base, calls SetSignal and returns its result to the caller.
+- `call_alloc_signal`: Library stub: loads its arguments and the exec library base, calls AllocSignal and returns its result to the caller.
+- `call_free_signal`: Library stub: loads its arguments and the exec library base, calls FreeSignal and returns its result to the caller.
+- `call_add_port`: Library stub: loads its arguments and the exec library base, calls AddPort and returns its result to the caller.
+- `call_rem_port`: Library stub: loads its arguments and the exec library base, calls RemPort and returns its result to the caller.
+- `call_get_msg`: Library stub: loads its arguments and the exec library base, calls GetMsg and returns its result to the caller.
+- `call_open_device`: Library stub: loads its arguments and the exec library base, calls OpenDevice and returns its result to the caller.
+- `call_do_i_o`: Library stub: loads its arguments and the exec library base, calls DoIO and returns its result to the caller.
+- `call_send_i_o`: Library stub: loads its arguments and the exec library base, calls SendIO and returns its result to the caller.
+- `call_check_i_o`: Library stub: loads its arguments and the exec library base, calls CheckIO and returns its result to the caller.
+- `call_wait_i_o`: Library stub: loads its arguments and the exec library base, calls WaitIO and returns its result to the caller.
+- `call_open_library`: Library stub: loads its arguments and the exec library base, calls OpenLibrary and returns its result to the caller.
 - `frag_movem_movea_jsr_rts`: Short code fragment that saves registers on the stack, then copies a fixed memory address to a6, then copies the memory at an offset from a7 to a0, then copies several registers to or from memory, then copies the memory at an offset from a7 to a1, then copies several registers to or from memory, then calls another routine, then restores saved registers from the stack, then returns.
-- `call_library_vector_36`: Library stub: loads a library base from a global variable and calls the library function at offset minus 36 of that base, returning its result to the caller.
-- `call_library_vector_198_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_204`: Library stub: loads a library base from a global variable and calls the library function at offset minus 204 of that base, returning its result to the caller.
-- `call_library_vector_210_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
-- `call_library_vector_216_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 216 of that base, returning its result to the caller.
-- `call_library_vector_222`: Library stub: loads a library base from a global variable and calls the library function at offset minus 222 of that base, returning its result to the caller.
-- `call_library_vector_228`: Library stub: loads a library base from a global variable and calls the library function at offset minus 228 of that base, returning its result to the caller.
-- `call_library_vector_234`: Library stub: loads a library base from a global variable and calls the library function at offset minus 234 of that base, returning its result to the caller.
-- `call_library_vector_270`: Library stub: loads a library base from a global variable and calls the library function at offset minus 270 of that base, returning its result to the caller.
-- `call_library_vector_300`: Library stub: loads a library base from a global variable and calls the library function at offset minus 300 of that base, returning its result to the caller.
-- `call_library_vector_306_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 306 of that base, returning its result to the caller.
-- `call_library_vector_342`: Library stub: loads a library base from a global variable and calls the library function at offset minus 342 of that base, returning its result to the caller.
-- `call_library_vector_348`: Library stub: loads a library base from a global variable and calls the library function at offset minus 348 of that base, returning its result to the caller.
-- `call_library_vector_354_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 354 of that base, returning its result to the caller.
-- `call_library_vector_360_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 360 of that base, returning its result to the caller.
-- `call_library_vector_366`: Library stub: loads a library base from a global variable and calls the library function at offset minus 366 of that base, returning its result to the caller.
-- `call_library_vector_372_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
-- `call_library_vector_378`: Library stub: loads a library base from a global variable and calls the library function at offset minus 378 of that base, returning its result to the caller.
-- `call_library_vector_390`: Library stub: loads a library base from a global variable and calls the library function at offset minus 390 of that base, returning its result to the caller.
-- `call_library_vector_402`: Library stub: loads a library base from a global variable and calls the library function at offset minus 402 of that base, returning its result to the caller.
-- `call_library_vector_456_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 456 of that base, returning its result to the caller.
-- `call_library_vector_462_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 462 of that base, returning its result to the caller.
-- `call_library_vector_492`: Library stub: loads a library base from a global variable and calls the library function at offset minus 492 of that base, returning its result to the caller.
-- `call_library_vector_498`: Library stub: loads a library base from a global variable and calls the library function at offset minus 498 of that base, returning its result to the caller.
-- `call_library_vector_540`: Library stub: loads a library base from a global variable and calls the library function at offset minus 540 of that base, returning its result to the caller.
-- `call_library_vector_564`: Library stub: loads a library base from a global variable and calls the library function at offset minus 564 of that base, returning its result to the caller.
-- `call_library_vector_570`: Library stub: loads a library base from a global variable and calls the library function at offset minus 570 of that base, returning its result to the caller.
-- `call_library_vector_576`: Library stub: loads a library base from a global variable and calls the library function at offset minus 576 of that base, returning its result to the caller.
-- `call_library_vector_594`: Library stub: loads a library base from a global variable and calls the library function at offset minus 594 of that base, returning its result to the caller.
-- `call_library_vector_72`: Library stub: loads a library base from a global variable and calls the library function at offset minus 72 of that base, returning its result to the caller.
-- `call_library_vector_78`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
-- `call_library_vector_198_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 198 of that base, returning its result to the caller.
-- `call_library_vector_204_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 204 of that base, returning its result to the caller.
-- `call_library_vector_270_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 270 of that base, returning its result to the caller.
-- `call_library_vector_282`: Library stub: loads a library base from a global variable and calls the library function at offset minus 282 of that base, returning its result to the caller.
+- `call_blt_template`: Library stub: loads its arguments and the graphics library base, calls BltTemplate and returns its result to the caller.
+- `call_init_rast_port`: Library stub: loads its arguments and the graphics library base, calls InitRastPort and returns its result to the caller.
+- `call_init_v_port`: Library stub: loads its arguments and the graphics library base, calls InitVPort and returns its result to the caller.
+- `call_mrg_cop`: Library stub: loads its arguments and the graphics library base, calls MrgCop and returns its result to the caller.
+- `call_make_v_port`: Library stub: loads its arguments and the graphics library base, calls MakeVPort and returns its result to the caller.
+- `call_load_view`: Library stub: loads its arguments and the graphics library base, calls LoadView and returns its result to the caller.
+- `call_wait_blit`: Library stub: loads its arguments and the graphics library base, calls WaitBlit and returns its result to the caller.
+- `call_set_rast`: Library stub: loads its arguments and the graphics library base, calls SetRast and returns its result to the caller.
+- `call_wait_t_o_f`: Library stub: loads its arguments and the graphics library base, calls WaitTOF and returns its result to the caller.
+- `call_blt_clear`: Library stub: loads its arguments and the graphics library base, calls BltClear and returns its result to the caller.
+- `call_rect_fill`: Library stub: loads its arguments and the graphics library base, calls RectFill and returns its result to the caller.
+- `call_set_a_pen`: Library stub: loads its arguments and the graphics library base, calls SetAPen and returns its result to the caller.
+- `call_set_b_pen`: Library stub: loads its arguments and the graphics library base, calls SetBPen and returns its result to the caller.
+- `call_set_dr_md`: Library stub: loads its arguments and the graphics library base, calls SetDrMd and returns its result to the caller.
+- `call_init_view`: Library stub: loads its arguments and the graphics library base, calls InitView and returns its result to the caller.
+- `call_c_bump`: Library stub: loads its arguments and the graphics library base, calls CBump and returns its result to the caller.
+- `call_c_move`: Library stub: loads its arguments and the graphics library base, calls CMove and returns its result to the caller.
+- `call_c_wait`: Library stub: loads its arguments and the graphics library base, calls CWait and returns its result to the caller.
+- `call_init_bit_map`: Library stub: loads its arguments and the graphics library base, calls InitBitMap and returns its result to the caller.
+- `call_wait_b_o_v_p`: Library stub: loads its arguments and the graphics library base, calls WaitBOVP and returns its result to the caller.
+- `call_own_blitter`: Library stub: loads its arguments and the graphics library base, calls OwnBlitter and returns its result to the caller.
+- `call_disown_blitter`: Library stub: loads its arguments and the graphics library base, calls DisownBlitter and returns its result to the caller.
+- `call_alloc_raster`: Library stub: loads its arguments and the graphics library base, calls AllocRaster and returns its result to the caller.
+- `call_free_raster`: Library stub: loads its arguments and the graphics library base, calls FreeRaster and returns its result to the caller.
+- `call_free_v_port_cop_lists`: Library stub: loads its arguments and the graphics library base, calls FreeVPortCopLists and returns its result to the caller.
+- `call_free_cpr_list`: Library stub: loads its arguments and the graphics library base, calls FreeCprList and returns its result to the caller.
+- `call_get_color_map`: Library stub: loads its arguments and the graphics library base, calls GetColorMap and returns its result to the caller.
+- `call_free_color_map`: Library stub: loads its arguments and the graphics library base, calls FreeColorMap and returns its result to the caller.
+- `call_u_copper_list_init`: Library stub: loads its arguments and the graphics library base, calls UCopperListInit and returns its result to the caller.
+- `call_close_window`: Library stub: loads its arguments and the intuition library base, calls CloseWindow and returns its result to the caller.
+- `call_close_work_bench`: Library stub: loads its arguments and the intuition library base, calls CloseWorkBench and returns its result to the caller.
+- `call_open_screen`: Library stub: loads its arguments and the intuition library base, calls OpenScreen and returns its result to the caller.
+- `call_open_window`: Library stub: loads its arguments and the intuition library base, calls OpenWindow and returns its result to the caller.
+- `call_set_pointer`: Library stub: loads its arguments and the intuition library base, calls SetPointer and returns its result to the caller.
+- `call_show_title`: Library stub: loads its arguments and the intuition library base, calls ShowTitle and returns its result to the caller.
 - `call_global_library_function`: Calls one library function through a library base read from a global variable at a fixed offset, passing no arguments, and returns.
 
 ### Pharoah (1989)(Martech)(Disk 2 of 2).adf:VIRUS
@@ -696,48 +697,48 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `clear_globals_enable_dma`: Clears four 32-bit global variables to zero and writes a value of 15 to the DMA controller register to enable the DMA channels, then returns.
 - `frag_tst_bne_subi_neg_asr_move_bra`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then subtracts 8192 from d1, then negates d1, then shifts d1 right by 2, then copies d1 to a fixed memory address, then jumps to another point in the code.
-- `select_and_copy_record`: Looks up a record in a table using an index, then compares its value against four global thresholds to select one of four destination slots.
+- `select_and_copy_entity`: Looks up an entity record from a table using an index, compares its priority against four global thresholds to select a destination slot, and copies the record data into that slot after adding a global offset to one field.
 - `frag_movem_or_add_rts`: Short code fragment that copies several registers to or from memory, then merges the memory at an offset from a1 into d6, then adds a location in the code to d4, then copies several registers to or from memory, then restores saved registers from the stack, then returns.
 - `frag_tst_bpl_btst_bne_move_add_movem_rt`: Short code fragment that tests the memory at an offset from a0, then branches if the last result was not negative, then tests bit 6 of the memory at an offset from a0, then branches if the last result was not zero, then copies the memory at an offset from a0 to d4, then adds a location in the code to d4, then copies d4 to the memory at an offset from a1, then restores saved registers from the stack, then returns.
 - `frag_cmp_bgt_lea_bra`: Short code fragment that compares d1 with d2, then branches if the comparison was greater, then compares d1 with d3, then branches if the comparison was greater, then compares d1 with the memory at an offset from a0, then branches if the comparison was greater, then loads the address of a location in the code into a1, then jumps to another point in the code.
 - `frag_cmp_bgt_lea_bra_2`: Short code fragment that compares d2 with d3, then branches if the comparison was greater, then compares d2 with the memory at an offset from a0, then branches if the comparison was greater, then loads the address of a location in the code into a1, then jumps to another point in the code.
 - `frag_cmp_bgt_lea_bra_3`: Short code fragment that compares d3 with the memory at an offset from a0, then branches if the comparison was greater, then loads the address of a location in the code into a1, then jumps to another point in the code.
-- `refresh_audio_channel_periods`: Loads four audio data tables into a0 and sets a1 to each of the four Amiga audio channel base registers (AUD0LCH through AUD3LCH), then calls an audio playback update routine three times to process each channel's entries.
-- `update_audio_playback_state`: Loops through audio playback entries pointed to by a0, decrementing a counter at offset 0 each iteration; when the counter reaches zero it loads the next entry from a table indexed by the value at offset 6 and copies its parameters back into the structure.
-- `blit_font_glyph_or_planes`: Computes a destination address in chip RAM from column and row parameters, then looks up an 8-byte glyph pattern from a font table indexed by character code minus 32.
-- `apply_bitmask_or_all_planes`: Loops eight times, reading a byte from a1, right-shifting it by the negated value in d1 and OR-ing the result into four word-sized destinations at offsets 0, 7998, 15998, and 23998 from a0.
-- `blit_font_glyph_mixed_planes_a`: Computes a chip-RAM destination from column and row parameters and fetches an 8-byte glyph from a font table.
-- `apply_bitmask_and_or_mixed_a`: Loops eight times, reading a byte from a1, right-shifting by the negated shift amount in d1, then AND-ing the complement into offsets 0 and 7998 while OR-ing the shifted value into offset 15998 and AND-ing the complement into offset 23998.
-- `blit_font_glyph_mixed_planes_b`: Computes a chip-RAM destination from column and row parameters and fetches an 8-byte glyph from a font table.
-- `apply_bitmask_and_or_mixed_b`: Loops eight times, reading a byte from a1, right-shifting by the negated shift amount in d1, then AND-ing the complement into offset 0 while OR-ing the shifted value into offsets 7998, 15998, and 23998.
-- `blit_font_glyph_mixed_planes_c`: Computes a chip-RAM destination from column and row parameters and fetches an 8-byte glyph from a font table.
-- `apply_bitmask_and_or_mixed_c`: Loops eight times, reading a byte from a1, right-shifting by the negated shift amount in d1, then AND-ing the complement into offset 0, OR-ing the value into offsets 7998 and 15998, and AND-ing the complement into offset 23998.
-- `blit_font_glyph_mixed_planes_d`: Computes a chip-RAM destination from column and row parameters and fetches an 8-byte glyph from a font table.
-- `apply_bitmask_or_and_mixed`: Loops eight times, reading a byte from a1, right-shifting by the negated shift amount in d1, then OR-ing the value into offsets 0 and 7998 while AND-ing the complement into offsets 15998 and 23998.
-- `blit_font_glyph_mixed_planes_e`: Computes a chip-RAM destination from column and row parameters and fetches an 8-byte glyph from a font table.
-- `apply_bitmask_and_or_mixed_d`: Loops eight times, reading a byte from a1, right-shifting by the negated shift amount in d1, then AND-ing the complement into offset 0, OR-ing the value into offset 7998, and AND-ing the complement into offsets 15998 and 23998.
-- `blit_mask_or_and_planes`: Computes a destination address in the bitmap pointed to by a global pointer from coordinates in d1 and d2, then loops eight times reading bytes from a font table at a fixed offset, shifting each byte by a computed bit offset, OR-ing the result into the first of four planar bitmaps spaced 8000 bytes apart while AND-ing the complement into the other three, advancing the destination by 40 bytes per iteration.
-- `apply_bitmask_or_and_mixed_b`: Loops eight times, reading a byte from a1, right-shifting by the negated shift amount in d1, then OR-ing the value into offset 0 while AND-ing the complement into offsets 7998 and 15998, and OR-ing the value into offset 23998.
-- `blit_mask_and_all_planes`: Computes a destination address in the bitmap pointed to by a global pointer from coordinates in d1 and d2, then loops eight times reading bytes from a font table at a fixed offset, shifting each byte by a computed bit offset, AND-ing the complement of that value into all four planar bitmaps spaced 8000 bytes apart, advancing the destination by 40 bytes per iteration.
-- `apply_bitmask_and_all_planes`: Loops eight times, reading a byte from a1, right-shifting by the negated shift amount in d1, then AND-ing the complement of that value into all four word destinations at offsets 0, 7998, 15998, and 23998.
-- `blit_mask_or_and_three_planes`: Computes a destination address in the bitmap pointed to by a global pointer from coordinates in d1 and d2, then loops eight times reading bytes from a font table at a fixed offset, shifting each byte by a computed bit offset, OR-ing the result into the first planar bitmap while AND-ing the complement into the other three planes spaced 8000 bytes apart, advancing the destination by 40 bytes per iteration.
-- `apply_bitmask_or_and_mixed_c`: Loops eight times, reading a byte from a1, right-shifting by the negated shift amount in d1, then OR-ing the value into offset 0 while AND-ing the complement into offsets 7998, 15998, and 23998.
+- `initialize_audio_channels`: Loads the address of a data table into a0 and the base address of the four audio channel registers (AUD0LCH through AUD3LCH) into a1, then calls a subroutine three times with successive table pointers and register bases spaced 16 bytes apart to set up each audio channel's playback parameters.
+- `update_audio_playback_state`: Reads a repeat count from the structure at a0 and loops that many times, each iteration either advancing playback by adding an offset to a position field (clamping it to 4095) or loading a new entry from a table indexed by a type field.
+- `blit_char_or_all_planes`: Validates that d1 is below 314 and the row in d2 is below 193, computes a destination pointer into chip memory from a global base address using column and row offsets, then selects a 10-byte character pattern from a font table indexed by d0 minus 32.
+- `apply_bitmask_or_all_planes`: Loops eight times, reading two bytes from a1 each iteration: one shifted right by a variable amount and one shifted left.
+- `blit_char_and_or_mixed_a`: Validates column and row bounds, computes a chip memory destination and a font table source pointer from d0 minus 32 multiplied by 10.
+- `apply_bitmask_and_or_mixed_a`: Loops eight times reading two shifted bytes from a1.
+- `blit_char_and_or_mixed_b`: Validates column and row bounds, computes a chip memory destination from a global base and a font source offset by d0 minus 32 times 10.
+- `apply_bitmask_and_or_mixed_b`: Loops eight times reading two shifted bytes from a1.
+- `blit_char_and_or_mixed_c`: Validates column and row bounds, computes a chip memory destination and font source pointer.
+- `apply_bitmask_and_or_mixed_c`: Loops eight times reading two shifted bytes from a1.
+- `blit_char_or_and_mixed`: Validates column and row bounds, computes a chip memory destination and font source pointer from d0 minus 32 times 10.
+- `apply_bitmask_or_and_mixed`: Loops eight times reading two shifted bytes from a1.
+- `blit_char_and_or_mixed_d`: Validates column and row bounds, computes a chip memory destination and font source pointer.
+- `apply_bitmask_and_or_mixed_d`: Loops eight times reading two shifted bytes from a1.
+- `blit_char_or_and_mixed_b`: Validates column and row bounds, computes a chip memory destination and font source pointer from d0 minus 32 times 10.
+- `apply_bitmask_or_and_mixed_b`: Loops eight times reading two shifted bytes from a1.
+- `clear_bitmask_across_bitplanes`: After bounds-checking coordinates in d1 and d2, computes a destination pointer into the bitplane memory from a global base pointer and calculates a source pointer into a character bitmap table.
+- `apply_bitmask_and_all_planes`: Loops eight times reading two shifted bytes from a1.
+- `blit_bitmask_to_playfield`: Validates a column (d1 < 314) and row (d2 < 193), computes a playfield address from the global bitmap pointer using row stride of 40 words and column offset, then selects one byte from a ten-byte-per-character pattern table at a fixed address indexed by d0 minus 32.
+- `apply_bitmask_or_first_and_all`: Loops eight times reading two shifted bytes from a1.
 - `frag_tst_bne_move_clr_rts`: Short code fragment that tests a fixed memory address, then branches if the last result was not zero, then copies 65535 to a fixed memory address, then copies 11796 to a fixed memory address, then copies a fixed memory address to a fixed memory address, then clears a fixed memory address, then copies 4 to a fixed memory address, then copies 65535 to a fixed memory address, then returns.
 - `frag_jsr_tst_bne_rts`: Short code fragment that calls another routine, then tests a fixed memory address, then branches if the last result was not zero, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `install_interrupt_vectors_and_mask`: Sets INTENA to 32767, installs handler addresses into six vector slots in the Amiga's interrupt vector table (offsets 8, 12, 20, 96, 104, and 108), then configures CIAA and CIAB interrupt control registers by writing 119 and 136 to CIAA_ICR and 127 to CIAB_ICR.
+- `install_interrupt_vectors_and_enable_cia`: Disables interrupts by writing to INTENA, then installs handler addresses into the 68000 exception vectors at offsets 8, 12, 20, 96, 104, and 108.
 - `tiny_rte`: Small routine of 1 instruction that returns from the exception.
-- `handle_bitplane_blitter_interrupt`: On bit 6 of INTREQR, acknowledges it and reprograms the blitter for a scroll by adding 8000 to the depth pointer; if a countdown reaches zero or blitter is busy, disables interrupts.
-- `handle_keyboard_interrupt`: Reads the CIAA interrupt request register and branches on bit 3 for a keyboard event or bit 1 for another CIA event.
+- `handle_vblank_and_blitter_interrupts`: Serves as a custom chip interrupt handler that checks INTREQR for bits 5 and 6.
+- `handle_keyboard_interrupt`: Reads the CIAA interrupt control register and branches on bit 3 or bit 1; when bit 3 is set it reads the keyboard serial data register, sets up timer values in the CIAA timer registers, resets the interrupt request, then stores or clears a byte in a global table indexed by the shifted key code and acknowledges the custom interrupt.
 - `frag_lea_move_rts`: Short code fragment that loads the address of a fixed memory address into a1, then copies 128 to the memory at a1, then copies 128 to the memory at an offset from a1, then returns.
-- `frag_movea_movem_move_andi_rts`: Short code fragment that copies an address to a1, then copies several registers to or from memory, then copies the memory at a1 to d2, then masks d2 with 3, then returns.
+- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `frag_move_andi_rts`: Short code fragment that copies a fixed memory address to d0, then masks d0 with 3, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `initialize_display_and_sprites`: Stores two base addresses into global variables, then populates two sprite descriptor tables by writing word pairs derived from those addresses with increments of 8064 between entries.
+- `initialize_display_and_sprites`: Stores two chip memory addresses into global variables, then populates two sprite descriptor tables at fixed offsets with word-sized position pairs derived from those addresses incremented by 8000 each step.
 
 ### Pharoah (1989)(Martech)(Disk 2 of 2).adf:VIRUS#unpacked
 

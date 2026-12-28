@@ -6,7 +6,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (902656 top-level bytes in 48 containers) | pass, 100.000%, 0 unknown |
+| Bytes classified (902656 top-level bytes in 49 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 64 raw-word lines |
 | Functions named and described | pass, 57 of 57 named (0 author symbols), 57 of 57 described (31 by rule, 25 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 231 of 231 (100.00%) |
@@ -17,9 +17,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | class | bytes |
 |---|---|
-| asset | 646028 |
+| asset | 630086 |
 | code | 4774 |
-| data | 82875 |
+| data | 98817 |
 | padding | 9747 |
 | unused | 159232 |
 
@@ -40,6 +40,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ## Cases handled
 
 - final assault (1988)(infogrames)/Final Assault (1988)(Infogrames).adf: file          (header 297 bytes, blocks hold 0): its blocks are judged as raw blocks outside the filesystem
+- final assault (1988)(infogrames)/Final Assault (1988)(Infogrames).adf:journal.pc1: The Champ data cruncher (xfd)-packed, unpacked with ancient (15942 -> 1292 bytes)
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 7 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpwide): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered

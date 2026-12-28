@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901120 top-level bytes in 20 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 536 of 536 named (50 author symbols), 536 of 536 described (86 by rule, 162 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1639 of 1639 (100.00%) |
+| Functions named and described | pass, 535 of 535 named (49 author symbols), 535 of 535 described (86 by rule, 162 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 1948 of 1948 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 14324 of 14324 instructions identical in start and length, 0 mismatches |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Defender (1994)(Ratsoft).adf:Defender | 6 | 5015 | 51 |
+| Defender (1994)(Ratsoft).adf:Defender | 6 | 5015 | 50 |
 | More | 19 | 2321 | 79 |
 | Assign | 2 | 435 | 7 |
 | EndCLI | 2 | 208 | 3 |
@@ -86,7 +86,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `vblint`: Sets the global flag word to 32 to mark that a vertical blank has happened.
 - `copint`: Runs once per frame when the frame-done flag is set: it switches screens, applies the scroll value and cycles an animation counter, then draws icons.
 - `keyboardint`: Reads a keyboard byte from the serial data register when a flag is set, decodes the key number and its press or release bit, and records it in the last-key variable and the key state table.
-- `key_j1`: Clears the last-key variable and one key-state byte, then waits for the keyboard handshake flag and sets the handshake value to acknowledge it.
 - `enemy`: Iterates through a list of enemy structures to update their positions and handle state changes.
 - `scores`: Adds an amount to the score held as packed decimal digits, applying decimal correction to each byte.
 - `set_bomb`: When a bomb slot is free, the frame parity matches and the source is within a horizontal window of the map position, it writes the bomb's horizontal position and a start height into that slot.

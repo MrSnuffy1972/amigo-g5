@@ -8,8 +8,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901184 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 1 raw-word lines |
-| Functions named and described | pass, 83 of 83 named (0 author symbols), 83 of 83 described (11 by rule, 68 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2185 of 2185 (100.00%) |
+| Functions named and described | pass, 82 of 82 named (0 author symbols), 82 of 82 described (11 by rule, 67 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 3372 of 3372 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 6160 of 6160 instructions identical in start and length, 0 mismatches |
 
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Bomber 2000 (1993)(H. Mueller)(De).adf:Bomber-2000 | 2 | 6149 | 81 |
+| Bomber 2000 (1993)(H. Mueller)(De).adf:Bomber-2000 | 2 | 6149 | 80 |
 | Bomber 2000 (1993)(H. Mueller)(De).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 
@@ -98,7 +98,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_object_cycle`: Updates object coordinates with boundary wrapping, manages animation frame counters, and triggers rendering operations when specific conditions are met including coordinate validation.
 - `update_bomb_state`: Updates bomb state information including counters and coordinates, processes object rendering and clipping, and manages object lifecycle based on state flags and boundary checks.
 - `update_movement_counter_2`: Updates a movement counter and handles boundary conditions for object positioning, including resetting counters when they reach zero or exceed defined limits.
-- `update_movement_counter`: Updates a movement counter and handles boundary conditions for object positioning, including resetting counters when they reach zero or exceed maximum values.
 - `adjust_position_bounds_2`: Adjusts position coordinates based on boundary checks and updates related counters, managing object movement within defined limits using conditional logic and counter decrements.
 - `adjust_position_bounds`: Adjusts position coordinates based on boundary checks and updates related counters, managing object movement within defined limits using conditional branching.
 - `process_object_animation_2`: Manages object animation states by updating counters, handling frame transitions, and writing data to a global structure when specific conditions are met.

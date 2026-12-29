@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (970264 top-level bytes in 89 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 41 of 41 units identical (bytes and relocations), 224 raw-word lines |
-| Functions named and described | pass, 478 of 478 named (0 author symbols), 478 of 478 described (154 by rule, 296 by the local model) |
+| Byte-identical reassembly with vasm | pass, 40 of 40 units identical (bytes and relocations), 224 raw-word lines |
+| Functions named and described | pass, 486 of 486 named (0 author symbols), 486 of 486 described (156 by rule, 302 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 8975 of 8975 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 13314 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 14812 of 14814 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 1024 bytes, 0 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 15007 of 15009 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 724204 |
-| code | 58202 |
-| data | 92399 |
+| code | 58308 |
+| data | 92293 |
 | padding | 13027 |
 | unused | 82432 |
 
@@ -27,15 +27,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| TYPE | 2 | 434 | 12 |
+| TYPE | 2 | 434 | 15 |
 | WM | 2 | 3 | 1 |
 | Rotox (1990)(U. S. Gold)[cr Mayhem - Inner City].adf:rox1pb | 1 | 233 | 14 |
 | Rotox (1990)(U. S. Gold)[cr Mayhem - Inner City].adf:bootblock | 1 | 10 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2808 | 89 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2808 | 91 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4358 | 119 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4380 | 119 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 11 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 980 | 29 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 980 | 31 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2207 | 46 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 1 |
@@ -49,7 +49,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 57 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 979 | 44 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 981 | 44 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 36 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
@@ -57,7 +57,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 31 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 14 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1466 | 62 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1466 | 63 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 49 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
@@ -66,7 +66,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 57 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 27 | 2 |
-| Rotox (1990)(U. S. Gold)[cr Mayhem - Inner City].adf:maths.tab (raw code file, load address unknown) | 1 | 0 | 0 |
 | Rotox (1990)(U. S. Gold)[cr Mayhem - Inner City].adf:oldstyle.fnt (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
@@ -107,7 +106,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address (play-k3r1s0): 23 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - 27 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 0 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
-- rotox (1990)(u. s. gold)[cr mayhem - inner city]/Rotox (1990)(U. S. Gold)[cr Mayhem - Inner City].adf:maths.tab: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- rotox (1990)(u. s. gold)[cr mayhem - inner city]/Rotox (1990)(U. S. Gold)[cr Mayhem - Inner City].adf:maths.tab: looks code-like by opcode density but its bytes are proven data: UNITFIX: file maths.tab (12290 bytes) proven by fmtread table: fmtread fmtread-47 whole file proven: xprove mathtab: 2 segment(s) tile 12290 bytes exactly: sin w2> A=65536 N=16384 sin-f32 floor x4097; sqrt w4> S=131072 c=1 floor x1024
 - rotox (1990)(u. s. gold)[cr mayhem - inner city]/Rotox (1990)(U. S. Gold)[cr Mayhem - Inner City].adf:oldstyle.fnt: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - self-modifying code at an address (46 bytes change between runtime segment an address (play-k3r1s0) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-k3r1s0)): both forms recovered; writer: not identified statically (indirect store)
@@ -142,7 +141,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - self-modifying code at an address (35 bytes change between runtime segment an address (play-k3r1s0) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (39 bytes change between runtime segment an address and runtime segment an address (play-k3r1s0)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 9 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 6 immediate, 1 jump target, 1 immediate+address, 1 displacement
-- 2 never-loaded region(s), 13314 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
+- 1 never-loaded region(s), 1024 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -169,6 +168,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_bitmaps_and_counters`: Stores a value of 1 at offset 616 of the structure in a2, then repeatedly calls a routine via a5 with size 232 and source pointers from offsets 216, 220, and 148 of that structure.
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
 - `frag_move_movea_jsr_jmp`: Short code fragment that copies 232 to d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then jumps to the address in a6.
+- `read_line_with_echo_check`: Checks a flag at offset 612 in the structure pointed to by a2; if zero, returns immediately.
+- `read_input_until_newline`: Reads a character via a routine called through a5 with operation code 16 on a handle from offset 224 of the structure in a2.
+- `free_multiple_resource_handles`: Checks two global pointers at offsets 604 and 608 in the structure pointed to by a2; if nonzero, loads each as an argument and calls a routine via a5 twice per pointer with operation code 12 on handles from offsets 244/252 and 248/256.
 
 ### WM
 
@@ -267,6 +269,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_cmp_beq_addi_move_clr_bra`: Short code fragment that compares d1 with d2, then branches if the last result was zero, then adds 1 to d1, then copies d0 to the memory at a0 (advancing a0), then clears d0, then jumps to another point in the code.
 - `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `update_global_byte_from_key_code`: Stores the low byte of d0 into a global variable; if bit 7 is clear, performs a table lookup from a base address indexed by the lower 7 bits of d0 and stores the result in another global byte, then sets a flag.
+- `seek_disk_track_with_retry`: Clears a global counter, then loops: sets CIAA direction via CIAB at a fixed address, tests bit 2 of CIAA_PRA for track-zero.
+- `frag_moveq_bsr_rts`: Short code fragment that loads 2 into d6, then calls pulse_disk_data_bit, then calls reset_disk_track_counter, then calls seek_disk_track_by_stepping, then returns.
 - `set_ciab_direction_and_clear_bit`: Sets bits 3 through 7 of the CIA-A Peripheral Data register at a fixed address (configuring those pins as outputs), then clears bit 3 plus a variable offset stored in a global word at PC-relative address 8540 from the same data register.
 - `process_disk_file_entry`: Initializes CIAA and CIAB data-direction registers, patches a self-modifying code operand by adding 28416 to a global pointer, then calls subroutines for disk initialization and file lookup.
 - `seek_disk_track_by_division`: Divides the input value in d0 by 11 (using divu), compares the quotient with a global variable at offset a fixed address, and returns immediately if they match.
@@ -439,6 +443,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `increment_masked_variable`: Increments a global word variable and masks it with 63 (bitwise AND), then decrements a counter in d7.
 - `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_lea_move_clr_dbra_rts_2`: Short code fragment that loads the address of a fixed memory address into a0, then copies 50 to d0, then clears the memory at a0 (advancing a0) (3 times in a row), then loops back while counting down d0, then returns.
+- `scale_and_store_sprite_position`: Scales two coordinate values in d0 and d1 by multiplying each by 200 then dividing by a size value in d2.
+- `frag_move_movem_rts`: Short code fragment that copies a0 to the memory at a2 (advancing a2), then copies d0 to the memory at a2 (advancing a2), then copies d1 to the memory at a2 (advancing a2), then copies d2 to the memory at a2 (advancing a2), then copies d3 to the memory at a2 (advancing a2), then restores saved registers from the stack, then returns.
 - `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
 - `function_epilogue_4`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `scale_and_draw_coordinate`: Checks that a value in d2 is positive; if so it multiplies two coordinates in d0 and d1 by 200 and divides by d2 to scale them.
@@ -704,6 +710,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_movem_bra`: Short code fragment that copies several registers to or from memory (2 times in a row), then jumps to another point in the code.
 - `write_audio_channel_parameters`: Writes eight specific word constants into a structure pointed to by a6 at offsets 256, 142, 144, 146, 148, 264, 266, and 150, setting values including 16896, 11393, 62657, 56, 208, two zeros, and 34272.
 - `configure_audio_voice_parameters`: Writes the value 16896 to offset 256 of the structure in a6, then checks a global byte flag; if nonzero it calls subroutines to write audio channel parameters and populate source word lists, stores several constant values into globals, clears a flag, writes 32 to offset 150 of the structure in a6, and calls one more routine before returning.
+- `build_copper_list_entries`: Loops four times writing pairs of 16-bit words into the buffer pointed to by a0: each pair consists of a y-coordinate starting at 224 and incrementing by 4, and a value read from a global variable whose upper and lower halves are stored separately.
 - `set_audio_voice_frequency_and_volume`: Calls a setup subroutine, then writes specific values into the structure pointed to by a6: 26112 at offset 256, 8257 at offset 142, 16577 at offset 144, 48 at offset 146, and 220 at offset 148; stores several constants into global variables, calls a routine to populate dual source word lists, sets a volume-related field to 255, and writes 32 to offset 150 of the structure in a6.
 - `build_dual_source_word_list`: Loops twice, each iteration writing eight words to the buffer in a0: pairs of incrementing offsets starting from 224 and high/low halves of two source addresses (one from a global longword at a fixed address, one initialized to a fixed address), with each address incremented by 12760 per iteration.
 - `populate_single_source_word_list`: Loops four times, writing four words per iteration into the buffer in a0: pairs of incrementing offsets starting from 224 and high/low halves of a global longword at a fixed address that increases by 8000 each iteration.

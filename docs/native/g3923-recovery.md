@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (4093428 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 22 of 22 units identical (bytes and relocations), 5 raw-word lines |
-| Functions named and described | pass, 534 of 534 named (0 author symbols), 534 of 534 described (371 by rule, 145 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 4506 of 4509 (99.93%) |
+| Functions named and described | pass, 543 of 543 named (0 author symbols), 543 of 543 described (378 by rule, 147 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 5239 of 5242 (99.94%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6874 of 6874 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6938 of 6938 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 10829 |
-| code | 30332 |
-| data | 2261221 |
+| code | 30610 |
+| data | 2260943 |
 | padding | 70 |
 | unused | 1790976 |
 
@@ -47,7 +47,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.1 | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6100 | 444 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6164 | 453 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 52 | 28 |
 
 ## Cases handled
@@ -55,7 +55,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - HighwayHawks_v1.0_2538/HighwayHawks_v1.0_2538.hdf: hard-disk image (AmigaDOS OFS, 4352 blocks): its filesystem parses and all 6 files in it are byte-identical to the extracted tree HighwayHawks_v1.0_2538_hdf, which is recovered file by file; no block outside the filesystem holds data
 - HighwayHawks_v1.0_2538/HighwayHawks_v1.0_2538_hdf/HighwayHawks/Disk.1: the boot block reads 5632 bytes from disk offset 16896 to an address (found statically); recovered as a unit
 - 18 logged WHDLoad disk loads recovered as units built from the disk image bytes
-- runtime segment an address: 4245 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 4978 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 displacement
 - HighwayHawks_v1.0_2538/HighwayHawks_v1.0_2538_hdf/HighwayHawks/Disk.1: 18 logged loads cover 0 bytes of the image
@@ -437,6 +437,17 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `toggle_bits_in_bitmapped_region`: If a word in a3 is nonzero it computes the complement against 127, pushes that value onto the stack, calls a helper routine, then calls another routine with values from a4 and a5.
 - `toggle_bits_in_bitmap_loop`: Loops d7 times, each iteration processing a long value in d1.
 - `process_sprite_list_entries`: Iterates over a linked list of sprite entries starting from a table at a fixed address, filtering by type or flag bits, then computes screen coordinates from a global offset and checks whether each entry falls within a rectangular region.
+- `frag_jsr_clr_rts_2`: Short code fragment that calls frag_jsr, then clears d0, then returns.
+- `return_constant_2`: Returns the constant 1 in d0 to the caller without any other effect.
+- `return_constant_3`: Returns the constant 1 in d0 to the caller without any other effect.
+- `frag_jsr_clr_rts_3`: Short code fragment that calls frag_jsr, then clears d0, then returns.
+- `frag_jsr_clr_rts_4`: Short code fragment that calls frag_jsr, then clears d0, then returns.
+- `decrement_audio_counters_and_trigger_dma`: Reads a byte from a global variable at offset 56127, subtracts decimal 32 via abcd, and writes the result back; if the result is below decimal 96 it branches away.
+- `frag_btst_bne_bset_clr_rts`: Short code fragment that tests bit 2 of a fixed memory address, then branches if the last result was not zero, then sets bit 5 of a fixed memory address, then clears a fixed memory address, then clears d0, then returns.
+- `frag_bset_bne_clr_move_jsr_rts`: Short code fragment that sets bit 2 of a fixed memory address, then branches if the last result was not zero, then clears a fixed memory address, then copies an address to a fixed memory address, then copies an address to a fixed memory address, then calls process_sprite_list_entries, then clears d0, then returns.
+- `check_flag_decrement_counter_trigger_dma`: Tests bit 2 of a global byte at offset 53894 and branches away if set; otherwise reads a global byte at offset 42170, subtracts decimal 3 via abcd, and branches to another routine if no borrow occurs.
+- `frag_jsr_move_rts`: Short code fragment that calls start_audio_dma_channel_three, then copies 1 to d0, then returns.
+- `frag_jsr_clr_rts_5`: Short code fragment that calls frag_jsr, then clears d0, then returns.
 - `frag_jsr_clr_rts`: Short code fragment that calls another routine, then clears d0, then returns.
 - `frag_cmpi_beq_move_jsr_rts`: Short code fragment that compares a fixed memory address with 1, then branches if the last result was zero, then compares a fixed memory address with 3, then branches if the last result was zero, then copies 750 to a fixed memory address, then calls another routine, then copies 1 to d0, then returns.
 - `frag_addi_cmpi_ble_move_jsr_rts`: Short code fragment that adds 6 to a fixed memory address, then compares a fixed memory address with 42, then branches if the comparison was less or equal, then copies 42 to a fixed memory address, then calls another routine, then copies 1 to d0, then returns.
@@ -456,8 +467,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `compute_scaled_offset_value`: Adds 350 to the input in d0, arithmetic-shifts right by 4, and tests for zero.
 - `compute_second_scaled_offset`: Adds 350 to the input in d0, arithmetic-shifts right by 4, and tests for zero.
 - `advance_object_position_and_check_bounds`: Adds a global delta to a position accumulator and clamps it to negative one if overflow occurs.
-- `frag_move_jmp_2`: Short code fragment that copies the memory at an offset from a0 to d0, then jumps to another point in the code.
-- `frag_bclr_jsr_suba_rts`: Short code fragment that clears bit 2 of a fixed memory address, then calls another routine, then subtracts 4 from a2, then returns.
 - `update_projectile_position_and_check`: Updates a projectile's vertical position by adding a scaled velocity offset, computes a screen coordinate from a depth value using two multiplicative scaling steps (one with factor at offset 38 and one with a distance-based term), stores the result at offset 20 of the structure in a0.
 - `update_entity_track_and_direction`: Clears bit 3 of the flags at offset 2 of the entity in a0, then if bit 1 is set decrements a countdown word at offset 30 by a global variable and, when non-negative, indexes a terrain table scaled by that value to compute a clamped direction or slope stored at offset 26 before branching onward.
 - `find_index_in_word_table`: Loops up to 14 times, comparing a 16-bit value in d0 against successive words pointed to by a1.

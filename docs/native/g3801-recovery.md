@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (901138 top-level bytes in 29 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 13 raw-word lines |
-| Functions named and described | pass, 454 of 454 named (48 author symbols), 454 of 454 described (156 by rule, 226 by the local model) |
+| Functions named and described | pass, 453 of 453 named (48 author symbols), 453 of 453 described (156 by rule, 225 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 14515 of 14515 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 3584 bytes, 3 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 18385 of 18385 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 3584 bytes, 2 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 18635 of 18635 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 415597 |
-| code | 66364 |
-| data | 144555 |
+| code | 67260 |
+| data | 143659 |
 | padding | 6846 |
 | unused | 267776 |
 
@@ -28,9 +28,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | GFL Championship Football (1986)(Activision).adf:football | 223 | 18258 | 449 |
-| GFL Championship Football (1986)(Activision).adf:bootblock | 1 | 10 | 1 |
+| GFL Championship Football (1986)(Activision).adf:bootblock | 1 | 260 | 1 |
 | GFL Championship Football (1986)(Activision).adf bytes 827904-830464 (code never loaded by a reference run) | 1 | 70 | 2 |
-| GFL Championship Football (1986)(Activision).adf bytes 888832-889856 (code never loaded by a reference run) | 1 | 43 | 1 |
+| GFL Championship Football (1986)(Activision).adf bytes 888832-889856 (code never loaded by a reference run) | 1 | 43 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 
 ## Cases handled
@@ -515,10 +515,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `negate_value_and_call_library`: Negates the sum of a 16-bit value pointed to by a1 and the zero-extended byte in the condition code flags register, storing the result back through a1.
 - `call_library_vector_156`: Library stub: loads a library base from a global variable and calls the library function at offset minus 156 of that base, returning its result to the caller.
-
-### GFL Championship Football (1986)(Activision).adf bytes 888832-889856 (code never loaded by a reference run)
-
-- `cleanup_and_reply_message`: Calls another routine at an absolute address, then if a global message pointer is non-null, conditionally closes two library handles via function pointers at offsets -36 from a6, calls Forbid on the Exec library, replies to the message using ReplyMsg with that pointer, and restores registers d1-d6/a0-a6 and the stack frame before returning.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

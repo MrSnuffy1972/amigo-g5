@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (908016 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 53 of 53 named (0 author symbols), 53 of 53 described (4 by rule, 3 by the local model) |
+| Functions named and described | pass, 56 of 56 named (0 author symbols), 56 of 56 described (5 by rule, 3 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 1129 of 1129 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3652 of 3652 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3672 of 3672 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 48454 |
-| code | 10924 |
-| data | 732926 |
+| code | 10978 |
+| data | 732872 |
 | unused | 115712 |
 
 ## Code units
@@ -28,7 +28,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf:bootblock | 1 | 28 | 2 |
 | logged disk load from James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf boot-block load | 1 | 1438 | 5 |
-| logged disk load from James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf boot-block load | 1 | 222 | 8 |
+| logged disk load from James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf boot-block load | 1 | 242 | 11 |
 | logged disk load from James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf boot-block load | 1 | 107 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1857 | 36 |
 
@@ -78,6 +78,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_hardware_register`: Modifies bits in a hardware register through direct memory access.
 - `frag_bset_bra`: Short code fragment that sets bit 1 of the memory at a1, then jumps to another point in the code.
 - `configure_hardware_registers`: Clears specific bits in a byte, sets another bit, writes constant values to multiple memory offsets, and waits for a bit to be set.
+- `xor_checksum_longword_run`: XORs a run of longwords starting at the input address into one accumulator, with the count taken from the high bits of a word argument.
+- `combine_masked_longword_pair`: Combines two adjacent longwords by masking each with a mask register and OR-ing the results, shifting the first one left by one bit.
+- `wait_for_raster_line`: Busy-waits by reading the beam position registers (VPOSR/VHPOSR) until the display beam reaches a given raster line, then returns.
 
 ### logged disk load from James Pond 2 - Codename Robocod (1991)(Millennium)[cr SKR][t +3 PNS].adf boot-block load
 

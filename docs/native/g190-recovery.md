@@ -8,19 +8,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1703200 top-level bytes in 11 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 8 raw-word lines |
-| Functions named and described | pass, 221 of 221 named (0 author symbols), 221 of 221 described (38 by rule, 177 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3381 of 3381 (100.00%) |
+| Functions named and described | pass, 227 of 227 named (0 author symbols), 227 of 227 described (39 by rule, 178 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 4313 of 4313 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6056 of 6056 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6097 of 6097 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 299199 |
-| code | 21534 |
-| data | 1210891 |
-| padding | 56 |
+| asset | 298803 |
+| code | 21678 |
+| data | 1211141 |
+| padding | 58 |
 | unused | 171520 |
 
 ## Code units
@@ -36,7 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | logged disk load from Disk.1 | 1 | 0 | 0 |
 | logged disk load from Disk.2 | 1 | 0 | 0 |
 | logged disk load from Disk.2 | 1 | 0 | 0 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 258 | 22 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 299 | 28 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 48 | 26 |
 
@@ -275,8 +275,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_btst_bne_beq_rts_2`: Short code fragment that copies a fixed memory address to d0, then tests bit 6 of d0, then branches if the last result was not zero, then copies a fixed memory address to d0, then tests bit 6 of d0, then branches if the last result was zero, then returns.
 - `jump_vector_entry`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `empty_stub`: Empty routine: returns to the caller immediately without doing anything.
+- `pulse_ciab_motor_pin`: Sets bit 3 (motor pin) on CIAPRA, sets bit 7 (data direction) on CIAPRA to make it an output, waits briefly, clears bit 3, waits longer, then re-sets bit 3 before returning.
 - `nop_operation`: This routine is empty and performs no operations.
+- `frag_move_bsr_subq_bne_rts`: Short code fragment that copies d0 to the stack, then calls another routine, then copies the top of the stack to d0, then subtracts 1 from d0, then branches if the last result was not zero, then returns.
 - `return_immediately_4`: the routine is empty and performs no operations before returning.
+- `wait_intreq_bit_then_clear`: Polls the interrupt request register until bit 1 is set, then writes the value 2 to the interrupt request clear register and returns.
+- `frag_move_btst_bne_beq_rts_3`: Short code fragment that copies a fixed memory address to d0, then tests bit 4 of d0, then branches if the last result was not zero, then copies a fixed memory address to d0, then tests bit 4 of d0, then branches if the last result was zero, then returns.
+- `frag_lea_andi_cmpi_bhi_move_rts`: Short code fragment that loads the address of a location in the code into a0, then masks d0 with 127, then compares d0 with 70, then branches if the comparison was higher (unsigned), then copies an indexed entry from a0 to d0, then returns.
+- `frag_tst_bne_addq_rts`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was not zero, then adds 1 to the memory at an offset from a5, then returns.
 - `initialize_data_block`: calls another routine and then writes several constant values to various offsets within a data structure.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)

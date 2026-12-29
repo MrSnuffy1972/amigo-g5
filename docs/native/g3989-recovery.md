@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1027876 top-level bytes in 125 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 16 of 16 units identical (bytes and relocations), 21 raw-word lines |
-| Functions named and described | pass, 319 of 319 named (0 author symbols), 319 of 319 described (90 by rule, 218 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 2187 of 2187 (100.00%) |
+| Functions named and described | pass, 313 of 313 named (0 author symbols), 313 of 313 described (84 by rule, 218 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 2627 of 2627 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 9215 of 9229 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 9363 of 9377 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 429046 |
-| code | 23558 |
-| data | 412260 |
+| code | 24020 |
+| data | 411798 |
 | padding | 29892 |
 | unused | 133120 |
 
@@ -38,7 +38,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Imagems (1990)(Brainwave Entertainment)[cr TRSi].adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 567 | 15 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 232 | 19 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 957 | 43 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1105 | 37 |
 | Imagems (1990)(Brainwave Entertainment)[cr TRSi].adf:IMAGEMS_Finale#unpacked | 3 | 475 | 17 |
 | Imagems (1990)(Brainwave Entertainment)[cr TRSi].adf:IMAGEMS_Start#unpacked | 1 | 562 | 14 |
 | Imagems (1990)(Brainwave Entertainment)[cr TRSi].adf:IMAGEMS_Menue#unpacked | 3 | 1044 | 50 |
@@ -49,7 +49,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - 3 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
 - runtime segment an address: 457 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-deep-cy60a): 185 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-deep-cy60a): 529 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-cy60a): 956 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - imagems (1990)(brainwave entertainment)[cr trsi]/Imagems (1990)(Brainwave Entertainment)[cr TRSi].adf:IMAGEMS_Intro: Imploder (xfd) stream found by ancient scan (36200 -> 113892 bytes) but only 0 of 38 sampled windows are in reference RAM: not used
 - imagems (1990)(brainwave entertainment)[cr trsi]/Imagems (1990)(Brainwave Entertainment)[cr TRSi].adf:IMAGEMS: Imploder (xfd) stream found by ancient scan (2304 -> 9532 bytes) but only 2 of 5 sampled windows are in reference RAM: not used
 - imagems (1990)(brainwave entertainment)[cr trsi]/Imagems (1990)(Brainwave Entertainment)[cr TRSi].adf:IMAGEMS_Finale: crunched executable decrunched by XFDMaster (Imploder (xfd), 42544 -> 79552 bytes), 18 of 33 windows confirmed in reference RAM: recovered as a hunk executable
@@ -218,7 +218,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_beq_movea_jmp_rts`: Short code fragment that copies a location in the code to d0, then branches if the last result was zero, then copies d0 to a0, then copies the memory at an offset from a0 to d0, then branches if the last result was zero, then copies d0 to a0, then copies the memory at a0 to d1, then copies a location in the code to a6, then jumps to another point in the code, then returns.
 - `open_graphics_library_and_configure_cop`: Opens graphics.library via exec.OpenLibrary using a name from a table.
 - `open_intuition_library_and_call_function`: Opens intuition.library via exec.OpenLibrary with flags 37 (37) using a name from a table, storing the base in a global variable.
-- `call_library_vector_252`: Library stub: loads a library base from a global variable and calls the library function at offset minus 252 of that base, returning its result to the caller.
+- `call_screen_to_front`: Wrapper that calls the intuition library function ScreenToFront and returns its result to the caller.
 - `frag_movea_jsr_jmp`: Short code fragment that copies a location in the code to a6, then copies a location in the code to a0, then calls another routine, then copies a fixed memory address to a6, then copies a location in the code to a1, then jumps to another point in the code.
 - `frag_lea_move_movea_jsr_tst_beq_moveq_r`: Short code fragment that loads the address of a location in the code into a0, then copies an indexed entry from a0 to d1, then copies a location in the code to a6, then calls another routine, then tests d0, then branches if the last result was zero, then loads 0 into d1, then returns, then loads 255 into d1, then returns.
 - `call_library_vector_156`: Library stub: loads a library base from a global variable and calls the library function at offset minus 156 of that base, returning its result to the caller.
@@ -237,24 +237,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `decrement_or_load_countdown_from_table`: Tests a global 16-bit counter; if it is negative, it loads a new value from a word at the address pointed to by a pointer in a table, advances the pointer by 2, and returns zero.
 - `process_display_entry_with_countdown`: Loads five 16-bit parameters from a data table into a control structure at offsets 0 through 8 and sets a frame counter at offset 10 to 14.
 - `frag_lea_move_addi_cmp_bgt_moveq_rts`: Short code fragment that loads the address of a fixed memory address into a0, then copies a location in the code to d0, then adds 44 to d0, then compares d0 with 255, then branches if the comparison was greater, then copies d0 to the memory at a0, then copies d0 to the memory at an offset from a0, then adds 32 to a fixed memory address, then loads 0 into d0, then returns.
-- `frag_move_subi_addi_cmpi_bne_moveq_rts`: Short code fragment that copies 255 to the memory at a0, then subtracts 256 from d0, then copies d0 to the memory at an offset from a0, then adds 32 to a fixed memory address, then compares a fixed memory address with 256, then branches if the last result was not zero, then loads 255 into d0, then returns.
 - `frag_lea_bsr_move_moveq_rts`: Short code fragment that loads the address of a fixed memory address into a0, then calls another routine (2 times in a row), then copies 100 to a fixed memory address, then calls another routine, then loads 255 into d0, then returns.
 - `initialize_scroll_and_dispatch_frame`: Computes a scroll offset by multiplying a global counter by 200 and stores four blitter address pairs into a table, then writes a vertical scroll control word at offset 144 of the structure in a5.
+- `decrement_frame_delay_counter`: Decrements a 16-bit global delay counter; when it reaches zero, checks whether the byte at a global pointer is non-negative, and if so calls a tile-processing routine before returning.
 - `build_padded_text_line_buffer`: Fills a 16-byte buffer with spaces, counts non-zero bytes from offset 408 of the structure in a6, then copies 4 bytes from a table at offset 588 into the space-padded buffer centered by half the remaining count, followed by copying those non-zero bytes.
 - `decrement_timer_check_boundaries`: Decrements a global countdown variable by one and reloads it with 3 when it reaches zero or below.
 - `update_coil_display_state`: Decrements a global countdown timer; if it reaches zero, reads a direction index and input flags masked with 771 to cycle through four coil states (0 to 3), setting the timer to 10 on state change.
+- `process_dialog_and_menu_selection`: Renders dialog tiles via blitter helpers, copies four bytes from a source table into a 16-space-padded buffer, then scans an array of string pointers at offset 352 of the game state to find a matching entry and stores its index at offset 10.
 - `frag_bsr_moveq_rts`: Short code fragment that calls another routine (2 times in a row), then loads 4 into d0, then returns.
 - `update_counter_with_direction_input`: Reads a direction value from a table, adjusts a global counter by adding or subtracting a scaled amount based on the input mode (multiplying by a speed factor when nonzero), clamps the result between 1 and 99 with wraparound, then stores it back to a global variable at offset 420 of a structure.
-- `frag_cmp_blt_move_bra`: Short code fragment that compares d0 with 99, then branches if the comparison was less, then copies 99 to a fixed memory address, then jumps to another point in the code.
-- `increment_counter_with_wraparound`: Reads offset 12 of the structure in a5, masks it with 771, and compares against 256.
-- `frag_cmp_bne_lea_subq_bgt_move_bra`: Short code fragment that compares d1 with 1, then branches if the last result was not zero, then loads the address of a location in the code into a0, then subtracts 5 from the memory at a0, then branches if the comparison was greater, then copies 99 to the memory at a0, then jumps to another point in the code.
-- `frag_cmp_bne_lea_addq_cmpi_ble_move_bra`: Short code fragment that compares d1 with 3, then branches if the last result was not zero, then loads the address of a location in the code into a0, then adds 1 to the memory at a0, then compares the memory at a0 with 99, then branches if the comparison was less or equal, then copies 1 to the memory at a0, then jumps to another point in the code.
-- `decrement_counter_and_refresh_display`: Compares d1 against 768 and branches if not equal.
 - `copy_tile_labels_and_process_entries`: Calls a formatting subroutine with a global counter value, then computes an offset into a data structure using that counter multiplied by 80.
 - `frag_bsr_moveq_rts_2`: Short code fragment that calls another routine (2 times in a row), then loads 255 into d0, then returns.
 - `handle_input_and_update_display`: Reads a masked value from offset 4 of the structure in a5 and compares it against a fixed constant to gate processing.
-- `frag_tst_beq_move_subq_moveq_bsr_lea_br`: Short code fragment that tests d2, then branches if the last result was zero, then copies 32 to the memory just below a0 (moving a0 down), then subtracts 1 from d2, then loads 1 into d6, then calls another routine, then loads the address of a location in the code into a1, then loads 0 into d6, then calls another routine, then jumps to another point in the code.
-- `frag_moveq_lea_bsr_subq_bra`: Short code fragment that loads 0 into d6, then loads the address of a location in the code into a1, then calls another routine, then loads the address of the memory at an offset from a0 into a1, then subtracts 1 from d2, then loads 0 into d6, then jumps to another point in the code.
 - `fill_blitter_list_from_bitmaps`: Loops d6 times, computing a pixel offset from d0 and d2 shifted left by 3, then stores blitter control words at offsets 64 through 88 of the structure in a5 with source pointers derived from two bitmap tables indexed by the offset divided by 8.
 - `fill_blitter_list_with_tile_data`: Loops d6 times, reading a byte from the buffer in a1 to select a tile entry by subtracting 31 and multiplying by 144, then stores blitter control words at offsets 64 through 88 of the structure in a5 with pointers into a tile data table and a bitmap table.
 - `poll_cia_keyboard_interrupt`: Tests bit 3 of the CIAA interrupt control register and returns immediately if clear; otherwise reads the CIAA serial data register, complements and rotates it through d3, sets bit 6 of the CIAA control register A to start a transfer, waits in a loop comparing a byte at offset 6 of the structure in a5 against itself three times, then clears bit 6 of the control register and returns zero.

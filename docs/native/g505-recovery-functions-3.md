@@ -5,6 +5,32 @@
 ### Halls of Montezuma (1990)(SSG)[cr CSL](Disk 1 of 2).adf:HOM
 (continued)
 
+- `sync_structure_fields_3`: Copies a 16-bit word from offset negative 2 of the structure in a5 to offset negative 10, then compares a 16-bit word from offset negative 4 with a value in a global table and updates offset negative 12 of the structure if the comparison fails.
+- `compare_and_clear_structure_field`: Copies a 16-bit word from offset negative 4 of a structure to offset negative 12 of the same structure, compares a 16-bit word from offset negative 2 to a global variable, and if the value is less than the global variable, clears a 16-bit word at offset negative 8 of the structure; otherwise it returns.
+- `copy_stack_value`: Copies a 16-bit word from an offset of minus two from a5 to an offset of minus six from a5 and branches to another routine.
+- `update_object_memory_and_iterate`: Calculates a memory address based on a product of two 16-bit values and a global constant, then performs a series of bitwise AND operations on a word at a specific offset from that address.
+- `process_stack_and_list`: Compares a 16-bit value from a structure to a global variable, and if the value is greater, it pushes several values onto the stack and calls two different routines.
+- `clear_local_variable`: Clears a 16-bit word at an offset of minus six from a5 and branches to another routine.
+- `process_object_list_2`: Performs arithmetic on values from a structure, modifies bits in a table at an offset derived from the structure, and enters a loop that calls three different routines using pointers from a global variable and a structure.
+- `process_stack_parameters`: Compares a 16-bit value from a structure to a global value; if the value is greater, it pushes two values from the structure and a decremented global value onto the stack, calls three routines, and then calls a fourth routine.
+- `execute_multiple_handlers`: Calls five different routines using a pointer from a global table, performs arithmetic on a value from a structure to update a local variable, modifies bits in a table entry, and then calls three more routines.
+- `process_event_loop`: Calls a routine via a pointer in a4, increments a global counter, and enters a loop that iterates up to 60 times to check table entries, update values, and call various routines via pointers in a4.
+- `update_event_table_entry`: Iterates through a table of 60 entries, each 10 bytes wide, to find an entry where a specific 16-bit value at offset 8 is non-zero and a 16-bit value at offset 0 is zero.
+- `increment_and_compare_value`: Increments a 16-bit value at a negative offset from a5, compares it to 60, and branches if it is less than 60; otherwise it unlinks a5 and returns.
+- `trigger_conditional_call`: Tests a global word and a word at offset 8 of a structure in a6; if both are non-zero, it calls another routine and clears the global word.
+- `trigger_conditional_handler`: Checks a global 16-bit variable and a word at offset 8 of a structure, and if both conditions are met, sets the global variable to 1 and calls another routine.
+- `update_table_entry_3`: Clears a 16-bit local variable, calculates an index into a table using a global pointer, and writes values from a5 into that table at specific offsets.
+- `increment_and_compare_counter`: Increments a 16-bit value at a negative offset from a5 and compares it to 60; if the value is less than 60, it branches to another routine, otherwise it unloads a5 and returns.
+- `process_handler_list`: Calls five different routines via pointers, then enters a loop that runs 60 times, checking a table for a match against a provided value and calling another routine if a match is found.
+- `process_entity_event_flags`: Iterates through a list of entities, calculates an index into a table using a multiplier and an offset, and then evaluates specific bits within a bitfield at that index to conditionally call various event handlers with different parameter sets.
+- `dispatch_entity_event_handlers`: Checks a global flag and then evaluates bitwise flags within an entity structure retrieved from a table to conditionally call a handler with a pointer from the structure.
+- `release_and_update_pointers`: Calls a routine with a value from offset -948 of a5, updates several word values at various offsets in a structure, calls another routine, and then enters a loop that calls a routine while d0 is non-zero.
+- `release_multiple_pointers`: Calls a routine with a pointer from offset negative 304 of a5 and clears that pointer, then checks and calls a routine with a pointer from offset negative 608 of a5 and clears it, then checks and calls a routine with a pointer from offset negative 912 of a5 and clears it, and finally calls a routine with a pointer from offset negative 916 of a5.
+- `return_if_pointer_null`: Tests a 32-bit global variable and returns immediately if it is zero, otherwise it returns.
+- `update_global_pointers`: Adds 40 to a 16-bit value from a global variable, stores it in a local variable, and calls another routine with a pointer and that local variable.
+- `setup_nested_loop_parameters`: Calls three routines using a pointer from a global variable and a stack-allocated value, then stores a decremented 16-bit value from a global variable into offset -8 of a structure in a5.
+- `decrement_and_store_value`: Loads a 16-bit value from a global variable, subtracts 2, stores the result at a negative offset from a5, and branches to another location.
+- `iterate_and_call_routine_2`: Calls another routine with a pointer to offset -8 of a structure in a5, then enters a loop that increments offset -6 and compares it to a sum of global variables, and if a second condition involving offset -8 and another sum of global variables is met, calls a routine via a pointer in a4 and returns.
 - `call_handler_with_params`: Pushes several values onto the stack and calls a routine via a pointer found in a global table.
 - `call_handler_with_params_alt`: Pushes two identical values and a global variable onto the stack before calling a routine via a pointer from a global table.
 - `empty_c_function_35`: Compiled C function with no body: sets up a stack frame with link, removes it with unlk and returns without doing any work.
@@ -496,7 +522,11 @@
 - `push_and_call_offsets`: Pushes four 16-bit words from offsets -10, -8, -6, and -4 of a structure in a5 onto the stack, calls another routine, and then branches to another routine.
 - `execute_table_updates`: Fetches a word from a table using an index derived from offset -2 of a5, calls a routine via a4, and then uses a second value from the same table to fetch data from a structure in a global table to call another routine if offset 12 of a5 is not zero.
 - `push_offset_words`: Pushes two 16-bit words from offsets 10 and 12 of the structure in a5 onto the stack, calls another routine, and then branches to another routine.
+- `generate_trampoline_entries`: Generates trampoline entries by copying data from tables, performing arithmetic operations, and writing jump instructions to memory locations.
+- `function_epilogue_5`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
 - `open_library_and_traverse_list`: Opens a library, calls a routine, and if successful, uses a pointer from a4 to traverse a linked list of structures, eventually storing a long value into a location found by following the list.
+- `store_long_word`: Stores a long word from register d0 into the memory location pointed to by register a0 and returns.
+- `call_alert`: Wrapper that calls the exec library function Alert and returns its result to the caller.
 - `jump_to_write_wrapper`: Performs an indirect jump to a routine that calls a write function.
 - `call_copy_mem_2`: Wrapper that calls the exec library function CopyMem and returns its result to the caller.
 - `call_blt_clear`: Wrapper that calls the graphics library function BltClear and returns its result to the caller.
@@ -565,6 +595,7 @@
 - `manipulate_cia_timer_and_return_bit`: Checks bit 3 of a value at offset 30 from a pointer in a5; if set, it reads a byte from a CIAA register, performs a bitwise rotation and shift on its complement, sets bit 6 of the CIAA control register, executes a loop that decrements a counter 1536 times, and clears bit 6 of the CIAA control register before returning the transformed value; otherwise, it returns the transformed value.
 - `clear_bit_on_condition_2`: Checks bit 3 of a word at offset 30 of a structure, and if that bit is set it runs a delay loop of 1536 iterations and then clears bit 6 of the keyboard serial register.
 - `update_graphics_library_pointers`: Loads a library base from a global variable and copies two pointers from that library base into a global structure, then calls a routine using the library base.
+- `frag_movem_move_btst_beq_jsr_rte`: Short code fragment that saves registers on the stack, then copies the memory at an offset from a5 to d0, then tests bit 4 of d0, then branches if the last result was zero, then copies 16 to the memory at an offset from a5, then calls another routine, then restores saved registers from the stack, then returns from the exception.
 - `initialize_structure_fields_5`: Loads a pointer to a memory address, calls another routine to retrieve a value, and then populates several fields in a structure pointed to by a5 with that value and certain constants, before calling another routine again and returning.
 - `frag_btst_bne_rts`: Short code fragment that tests bit 14 of the memory at an offset from a5, then branches if the last result was not zero, then returns.
 - `initialize_game_state`: Initializes game state variables including joystick input handling, timer counters, and data structure offsets.
@@ -580,7 +611,36 @@
 - `populate_memory_from_calculation`: Uses a loop to call a routine that performs a calculation, and stores the resulting word into a memory location pointed to by a0, decrementing a counter until finished.
 - `calculate_scaled_division_2`: Performs a complex calculation involving masking, multiplication, and division, and returns a value that is a combination of the quotient and remainder, otherwise it returns.
 - `clear_buffer_loop`: Clears a sequence of words in a buffer by looping through a pointer and setting a certain number of words to zero.
+- `initialize_audio_buffers_2`: Searches through a data block for a specific byte value, then calculates an offset to clear 30 longwords in a table and clears several hardware audio volume registers and global bytes.
+- `mt_end_2`: Stops the ProTracker music replay by silencing all four audio channels and switching audio DMA off.
+- `frag_movem_lea_addq_move_cmp_blt_clr_br`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then adds 1 to a fixed memory address, then copies a location in the code to d0, then compares d0 with a location in the code, then branches if the comparison was less, then clears a fixed memory address, then jumps to another point in the code.
+- `update_audio_channels`: Loads command data from memory tables and passes it to an input handler routine for each of four audio channels, updating hardware registers AUD0LCH through AUD3LCH.
+- `validate_and_divide_index`: Loads a byte value from a memory location, divides it by three using signed division, swaps the word result, tests the result, and branches based on comparison checks.
+- `frag_moveq_move_andi_bra`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then jumps to another point in the code.
+- `frag_move_bra`: Short code fragment that copies the memory at an offset from a6 to d2, then jumps to another point in the code.
+- `validate_and_process_index`: Processes an index value through a lookup table, performs comparison checks, and advances through a loop until a termination condition is reached.
+- `frag_move_rts`: Short code fragment that copies d2 to the memory at an offset from a5, then returns.
+- `configure_audio_output`: Initializes audio data pointers, performs bit manipulation on a counter value, clears a DMA control register, and sets multiple audio channel registers with values from memory.
 - `process_audio_data`: Processes audio data by copying values from memory to registers, performing arithmetic operations on frequency and length values, then writing results to hardware registers.
+- `handle_audio_command`: Processes audio command data by loading values from structure offsets, performing bit operations, and calling an update routine when specific conditions are met.
+- `update_dma_control`: Updates DMA control registers by copying word values from a structure to hardware registers, clearing a byte field, and performing bit operations on a global variable.
+- `configure_audio_channels`: Configures audio channel registers by loading values from memory tables, updating DMA control registers, and managing counters for audio playback.
 - `update_position`: Updates a position value based on input and direction flags, then stores the result in a global variable at offset 6 of a5.
+- `frag_clr_rts`: Short code fragment that clears the memory at an offset from a6, then returns.
+- `manage_position_counter`: Manages a position counter by loading values from structure fields, performing addition or subtraction based on a flag, comparing with bounds, and updating the output register.
+- `adjust_position_bounds`: Subtracts a value from a memory location, compares it with another value, and updates position data based on comparison results, then returns.
+- `calculate_and_update_phase`: Calculates a phase value by performing multiplication and bit shifting operations on stored data, then updates a structure field with the result.
+- `subtract_and_advance_phase`: Subtracts d2 from d0 and stores the result in offset 6 of a structure in a5, then advances a phase byte in the structure by an amount taken from the high nibble of a neighbouring byte.
+- `frag_move_rts_2`: Short code fragment that copies the memory at an offset from a6 to the memory at an offset from a5, then returns.
 - `handle_input_command`: Processes input commands by reading values from global variables, performing arithmetic operations, and updating position or counter values based on command type.
+- `update_position_2`: Loads a byte from offset 3 of a structure, shifts it right by 4 bits, tests the result, and branches to an exit if zero.
+- `frag_moveq_move_andi_sub_bpl_clr_rts`: Short code fragment that loads 0 into d0, then copies the memory at an offset from a6 to d0, then masks d0 with 15, then subtracts d0 from the memory at an offset from a6, then branches if the last result was not negative, then clears the memory at an offset from a6, then copies the memory at an offset from a6 to the memory at an offset from a5, then returns.
+- `decrement_position_clamp_minimum`: Subtracts a byte parameter from a 16-bit position.
+- `clamp_coordinate`: Reads a byte from offset 3 of a structure, adds it to a word at offset 16 of the same structure, then masks the result with 4095.
+- `handle_command`: Reads a byte from offset 2 of a structure, masks it with 15, compares it against several constants, and branches to different routines based on the comparison results.
+- `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 - `update_joystick_state`: Updates the joystick output state in a hardware register based on a value from a global variable, and clears or sets bits in other global variables depending on conditions.
+- `frag_not_rts`: Short code fragment that inverts a fixed memory address, then returns.
+- `frag_move_subq_not_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then subtracts 1 from d0, then copies d0 to a fixed memory address, then inverts a fixed memory address, then returns.
+- `frag_cmpi_ble_move_rts`: Short code fragment that compares the memory at an offset from a6 with 64, then branches if the comparison was less or equal, then copies 64 to the memory at an offset from a6, then copies the memory at an offset from a6 to the memory at an offset from a5, then returns.
+- `frag_move_andi_beq_clr_rts`: Short code fragment that copies the memory at an offset from a6 to d0, then masks d0 with 31, then branches if the last result was zero, then clears a fixed memory address, then copies d0 to a fixed memory address, then returns.

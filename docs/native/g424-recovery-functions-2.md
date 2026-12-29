@@ -5,20 +5,6 @@
 ### Champions of Krynn - Advanced Dungeons&Dragons (1990)(SSI)[cr Defjam - CCS](Disk 1 of 3).adf:game
 (continued)
 
-- `set_word_global_one`: Stores the value 1 as a 16-bit word in the global variable at offset -2 from a5, then returns.
-- `set_word_global_two`: Stores the value 2 as a 16-bit word in the global variable at offset -2 from a5, then returns.
-- `computes_word_from_global_byte_offset`: Compares the byte at offset 12 from a5 against 2, 4 and 7, branching when it matches 2 or 4, and otherwise for 7 loads a byte from a global structure at offset 25, subtracts 14, and stores the result as a word at offset -2 from a5 before branching to another routine.
-- `store_two_in_global`: Writes the constant 2 as a 16-bit word into the global variable at offset -2 from a5, then returns.
-- `dispatch_indexed_handler_then_jump`: Subtracts 3 from d2 and clamps values above 16 to 65535, then calls the handler selected from a word table in the code by that index, and finally jumps through the pointer stored at offset 8 from a5 after restoring the frame.
-- `dispatch_through_stored_pointer`: Unlinks the stack frame, restores a4 and a0 from the stack, drops the saved longword, and jumps to the address stored at offset 8 from a5, using the function pointer as a computed call.
-- `loops_dispatching_nonzero_flag_entries`: Iterates over eight indices, checking the flag byte at offset 254 plus each index in the structure in a1.
-- `accumulate_scaled_table_value_2`: When the byte at offset 94 from a3 is below 5, adds to the word at offset -4 from a5 the product of the word at offset -6 plus 8 and a byte from the table at offset 254 from a3 indexed by the byte at offset -7 from a5 plus 1; otherwise it uses that table byte without the plus 1.
-- `accumulate_scaled_table_value`: Loads the 16-bit value at offset -6 from a5, adds 8, multiplies it by the unsigned byte looked up in the table at offset 254 from a3 indexed by the byte at offset -7 from a5, and adds the product to the 16-bit global at offset -4 from a5, then returns.
-- `accumulate_scaled_table_value_copy`: Performs the same computation as another routine: adds 8 to the 16-bit value at offset -6 from a5, multiplies it by the table byte selected by the byte at offset -7 from a5 through the table at offset 254 from a3, and adds the product to the 16-bit global at offset -4 from a5, then returns.
-- `accumulate_table_product_plus_ten`: Adds 10 to the 16-bit value at offset -6 from a5, multiplies it by the unsigned table byte at offset 254 from a3 selected by the byte at offset -7 from a5, and adds the product to the 16-bit global at offset -4 from a5, then returns.
-- `accumulate_table_product_plus_one`: Adds 10 to the 16-bit value at offset -6 from a5, then multiplies it by the table byte at offset 254 from a3 (selected by the byte at offset -7 from a5) increased by 1, adds the product to the 16-bit global at offset -4 from a5, and returns.
-- `accumulate_scaled_table_product`: Reads a 16-bit word at offset -6 from a5 and adds 8 to it, multiplies the result by one more than a byte from a table in a3 indexed by the byte at offset -7 from a5, and adds the product to the 16-bit word at offset -4 from a5.
-- `accumulate_table_scaled_by_four`: Adds 4 to the 16-bit word at offset -6 from a5, multiplies it by the byte from a table in a3 indexed by the byte at offset -7 from a5, and adds the product to the 16-bit word at offset -4 from a5.
 - `accumulate_table_scaled_by_six`: Adds 6 to the 16-bit word at offset -6 from a5, multiplies it by the byte from a table in a3 indexed by the byte at offset -7 from a5, and adds the product to the 16-bit word at offset -4 from a5.
 - `clamp_index_call_table_handler`: Loads the address of a word offset table, clamps the value in d2 to a range of 0 through 7 (substituting 255 otherwise), and doubles it to form a word index.
 - `dispatch_indexed_handlers_recursively`: Loops over a per-index byte counter kept in the structure at a5, and for each index whose flag byte in the table at a3 (offset 254 plus the index) is nonzero, it calls a handler selected through a word-offset dispatch table and recurses into another routine with the index stored on the stack.
@@ -1375,3 +1361,23 @@
 - `dispatch_indexed_handler_2`: Subtracts 49 from the word in d2, clamps values above 34 to 65535, and uses the result as a word index into a table of offsets to call the selected handler through a table-relative pointer, then returns.
 - `set_word_by_byte_flag`: Writes the word value 2 to the local at offset -36 from a5, then compares the byte at offset -9 from a5 with 69: if equal it branches to another routine, otherwise if that byte is nonzero it branches elsewhere, and if it is zero it writes the word value 1 to the local at offset -20 from a5 and branches to another routine.
 - `copies_byte_then_sets_word`: Copies the byte at offset -9 from a5 into the location at offset -37 from a5, calls the grid cell routine with a stack frame built from a3 and constants, then stores the word 6 at offset -20 from a5 and returns.
+- `set_state_then_dispatch_by_code`: Stores the word 3 at offset minus 36 of a5 and loads a byte from offset minus 9 into a register, subtracts 65 and clamps results above 22 to 65535, then calls the routine chosen from a word offset table.
+- `set_word_value_six`: Stores the word value 6 at offset -28 from a5 and returns.
+- `set_word_value_one`: Stores the word value 1 at offset -28 from a5 and returns.
+- `set_word_value_four_a`: Stores the word value 4 at offset -28 from a5 and returns.
+- `set_word_value_four_b`: Stores the word value 4 at offset -28 from a5 and returns.
+- `set_word_value_five`: Stores the word value 5 at offset -28 from a5 and returns.
+- `set_word_value_two`: Stores the word value 2 at offset -28 from a5 and returns.
+- `set_word_to_three`: Stores the word value 3 into a global variable addressed relative to a5, then returns.
+- `set_word_to_one`: Stores the word value 1 into a global variable addressed relative to a5, then returns.
+- `dispatch_indexed_then_set_state`: Subtracts 65 from the word in d2, clamps values above 22 to 65535, and calls the routine selected by that index from a word offset table.
+- `set_word_to_five`: Stores the word value 5 into a global variable addressed relative to a5, then returns.
+- `dispatch_indexed_then_init`: Loads the byte at a5 offset -9 into d2, clamps values above 83 to 65535, and calls the routine selected by that index from a word offset table.
+- `set_byte_two_and_init_flags`: Stores the byte value 2 at offset 324 of the structure in a3, then calls the initialization routine with a3 saved and restored around the call.
+- `set_byte_one_and_init_flags`: Stores the byte value 1 at offset 324 of the structure in a3, then calls the initialization routine with a3 saved and restored around the call.
+- `copy_byte_and_set_globals`: Reads the byte at offset 324 of the structure in a3, zero-extends it into a global word variable, sets another global word to 1, and writes the byte 32 into a global byte variable.
+- `store_word_into_structure_byte`: Copies the low byte of a global word variable into the byte at offset 324 of the structure in a3, sets a global word to 1, and writes the byte 32 into a global byte variable.
+- `dispatch_indexed_handler_then_init`: Clamps the word in d2 to 255 when it exceeds 83, doubles it, indexes a table of 16-bit offsets to call a handler, then calls the initialization routine with a3 saved and restored around the call.
+- `compute_nibbles_and_dispatch`: Reads a byte from the table at offset 326 of the structure in a3 indexed by the word at a5 offset -28 minus one, and passes it through a computation to store a word at a5 offset -32 and a nibble-shifted value at a5 offset -34.
+- `increment_masked_counter_then_jump`: If the byte at a5 offset -29 is zero it branches onward; otherwise it reads the word at a5 offset -34, adds 1, masks it to its low four bits, and stores it back there before branching onward.
+- `advance_nibble_counter_and_store`: Increments a global word counter and masks it to its low four bits, then writes a byte combining that counter with a global word shifted left by four into a table in the structure at a3, indexed by a global word minus one.

@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 5961 of 5961 named (0 author symbols), 5961 of 5961 described (426 by rule, 2506 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 8073 of 8073 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 14346 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 122824 of 122824 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 122832 of 122832 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1600615 |
-| code | 478066 |
-| data | 357711 |
+| code | 478098 |
+| data | 357679 |
 | padding | 28888 |
 | unused | 364032 |
 
@@ -51,7 +51,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1499 | 43 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 28 | 3 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 4 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7543 | 396 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7551 | 396 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1649 | 124 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 134 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2271 | 44 |
@@ -180,30 +180,30 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `forward_one_arg_library_36`: Loads one stack argument into d0, loads a library base pointer from a program-counter-relative table into a6, moves the return address down one stack slot, and jumps to a library vector at offset -36 from a6.
 - `initialize_and_copy_resource_data`: Performs a series of calls to library routines to retrieve data, then enters a loop to copy bytes from a source table to a destination buffer while performing conditional checks on the byte values.
 - `store_value_from_a4`: Loads a 32-bit value from an offset of 16 bytes below a register into a memory location relative to the program counter.
-- `call_library_vector_396`: Library stub: loads a library base from a global variable and calls the library function at offset minus 396 of that base, returning its result to the caller.
+- `call_alloc_remember`: Library stub: loads its arguments and the intuition library base, calls AllocRemember and returns its result to the caller.
 - `forward_library_call_two_args`: Loads two stack arguments into a0 and a1, loads a library base pointer from a global variable into a6, moves the return address over the second argument slot, and jumps to the function at offset -84 from that base.
-- `call_library_vector_90_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 90 of that base, returning its result to the caller.
-- `call_library_vector_102`: Library stub: loads a library base from a global variable and calls the library function at offset minus 102 of that base, returning its result to the caller.
-- `call_library_vector_108`: Library stub: loads a library base from a global variable and calls the library function at offset minus 108 of that base, returning its result to the caller.
-- `call_library_vector_114`: Library stub: loads a library base from a global variable and calls the library function at offset minus 114 of that base, returning its result to the caller.
+- `call_display_alert`: Library stub: loads its arguments and the intuition library base, calls DisplayAlert and returns its result to the caller.
+- `call_double_click`: Library stub: loads its arguments and the intuition library base, calls DoubleClick and returns its result to the caller.
+- `call_draw_border`: Library stub: loads its arguments and the intuition library base, calls DrawBorder and returns its result to the caller.
+- `call_draw_image`: Library stub: loads its arguments and the intuition library base, calls DrawImage and returns its result to the caller.
 - `forward_library_call_byte_arg`: Loads a pointer into a0, zero-extends the byte argument at stack offset 4 into d0, loads a library base pointer from a global variable into a6, moves the return address over the argument slot, and jumps to the function at offset -408 from that base.
 - `forward_library_call_one_arg`: Loads one stack argument into a0, loads a library base pointer from a global variable into a6, moves the return address over the argument slot, and jumps to the function at offset -330 from that base.
-- `call_library_vector_216`: Library stub: loads a library base from a global variable and calls the library function at offset minus 216 of that base, returning its result to the caller.
+- `call_print_i_text`: Library stub: loads its arguments and the intuition library base, calls PrintIText and returns its result to the caller.
 - `forward_library_call_short_offset`: Loads one stack argument into a0, loads a library base pointer from a global variable into a6, moves the return address over the argument slot, and jumps to the function at offset -66 from that base.
-- `call_library_vector_78`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
+- `call_close_work_bench`: Wrapper that calls the intuition library function CloseWorkBench and returns its result to the caller.
 - `execute_indirect_function_call`: Loads a pointer from the stack into a register, calculates a target address relative to the current program counter, and performs an indirect jump to that address.
-- `call_library_vector_426`: Library stub: loads a library base from a global variable and calls the library function at offset minus 426 of that base, returning its result to the caller.
+- `call_get_screen_data`: Library stub: loads its arguments and the intuition library base, calls GetScreenData and returns its result to the caller.
 - `jump_to_library_offset`: Loads the first stack argument into a0, fetches a pointer from a global variable into a6, copies the return address over the first argument slot, pops one longword, and jumps through a library vector at offset -378 from a6.
 - `jump_to_library_offset_three_args`: Loads a stack argument into a0, a word from the stack into d0 and another word into d1, fetches a library base from a global variable into a6, moves the return address over the last argument slot, pops two longwords, and jumps through a library vector at offset -162 from a6.
 - `dispatch_pointer_from_stack`: Loads a pointer from offset 4 of the stack into a0 and jumps to an address calculated by subtracting 198 from a location relative to the program counter.
-- `call_library_vector_210`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
-- `call_library_vector_384_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 384 of that base, returning its result to the caller.
-- `call_library_vector_390_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 390 of that base, returning its result to the caller.
+- `call_open_work_bench`: Wrapper that calls the intuition library function OpenWorkBench and returns its result to the caller.
+- `call_remake_display`: Wrapper that calls the intuition library function RemakeDisplay and returns its result to the caller.
+- `call_rethink_display`: Wrapper that calls the intuition library function RethinkDisplay and returns its result to the caller.
 - `jump_to_library_offset_246`: Loads the first stack argument into a0, fetches a library base from a global variable into a6, moves the return address over the argument slot, pops one longword, and jumps through a library vector at offset -246 from a6.
 - `jump_to_library_offset_252`: Loads the first stack argument into a0, fetches a library base from a global variable into a6, moves the return address over the argument slot, pops one longword, and jumps through a library vector at offset -252 from a6.
 - `dispatch_byte_from_stack`: Loads a byte from offset 4 of the stack into d0, loads a pointer from offset 6 of the stack into a0, and jumps to an address calculated by subtracting 282 from a location relative to the program counter.
-- `call_library_vector_336`: Library stub: loads a library base from a global variable and calls the library function at offset minus 336 of that base, returning its result to the caller.
-- `call_library_vector_342`: Library stub: loads a library base from a global variable and calls the library function at offset minus 342 of that base, returning its result to the caller.
+- `call_w_bench_to_back`: Wrapper that calls the intuition library function WBenchToBack and returns its result to the caller.
+- `call_w_bench_to_front`: Wrapper that calls the intuition library function WBenchToFront and returns its result to the caller.
 - `dispatch_pointer_from_stack_offset_4`: Loads a pointer from offset 4 of the stack into a0 and jumps to an address calculated by subtracting 450 from a location relative to the program counter.
 - `dispatch_pointer_from_stack_offset_4_alt`: Loads a pointer from offset 4 of the stack into a0 and jumps to an address calculated by subtracting 354 from a location relative to the program counter.
 - `jump_to_library_offset_48`: Loads the first stack argument into a0, fetches a library base from a global variable into a6, moves the return address over the argument slot, pops one longword, and jumps through a library vector at offset -48 from a6.
@@ -217,9 +217,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_to_library_offset_234_byte`: Loads a pointer from the stack into a0, zero-extends the byte argument from the stack into d0, fetches a library base from a global variable into a6, moves the return address over the argument slot, pops three words, and jumps through a library vector at offset -234 from a6.
 - `jump_to_library_offset_258`: Loads two stack arguments into a0 and a1, fetches a library base from a global variable into a6, moves the return address over the last argument slot, pops two longwords, and jumps through a library vector at offset -258 from a6.
 - `tail_jumps_library_offset_270`: Copies four 16-bit stack arguments and a 32-bit return address into registers and the stack, then jumps through a library base at a negative offset of 270 bytes and does not return to its caller directly.
-- `call_library_vector_276_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 276 of that base, returning its result to the caller.
+- `call_set_window_titles`: Library stub: loads its arguments and the intuition library base, calls SetWindowTitles and returns its result to the caller.
 - `tail_jumps_library_offset_288`: Loads a 32-bit pointer and two 16-bit values from the stack into a0, d0 and d1, then jumps through a library base at a negative offset of 288 bytes after moving the return address up over the arguments.
-- `call_library_vector_294`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_view_address`: Wrapper that calls the intuition library function ViewAddress and returns its result to the caller.
 - `tail_jumps_library_offset_300`: Loads a 32-bit pointer from the stack into a0, then jumps through a library base at a negative offset of 300 bytes after shifting the return address up over the single argument.
 - `tail_jumps_library_offset_318`: Loads a pointer and three 16-bit stack values into a0, d0, d1 and d2 and d3, then jumps through a library base at a negative offset of 318 bytes.
 - `tail_jumps_library_offset_306`: Loads a 32-bit pointer from the stack into a0, then jumps through a library base at a negative offset of 306 bytes after moving the return address up over the argument.
@@ -238,12 +238,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatches_indirect_on_low_five_bits`: Reads a word argument from the stack, keeps its low 5 bits in d0, pops a code address into a0, drops the stack argument and jumps to that address.
 - `dispatches_indirect_on_bits_five_to_ten`: Reads a word argument from the stack, shifts it right by 5 bits, keeps the low 6 bits in d0, pops a code address into a0, drops the stack argument and jumps to that address.
 - `dispatches_indirect_on_bits_eleven_to`: Reads a word argument from the stack, shifts it right by 11 bits into d0, keeps the low 5 bits, pops a code address into a0, drops the stack argument and jumps to that address.
-- `call_library_vector_462`: Library stub: loads a library base from a global variable and calls the library function at offset minus 462 of that base, returning its result to the caller.
-- `call_library_vector_42_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
+- `call_activate_gadget`: Library stub: loads its arguments and the intuition library base, calls ActivateGadget and returns its result to the caller.
+- `call_add_gadget`: Library stub: loads its arguments and the intuition library base, calls AddGadget and returns its result to the caller.
 - `tail_jumps_with_five_arguments`: Loads two pointers and two words from the stack into a0, a1, d0 and d1 and a pointer into a2, then moves the return address over the last argument, releases the stack frame and jumps through a library vector at a negative offset from a6 loaded from a global variable.
 - `tail_jumps_with_eight_arguments`: Loads three pointers and five words from the stack into address registers a0 to a2 and data registers d0 to d4, moves the return address over the last argument, releases the stack frame and jumps through a library vector at a negative offset from a6 loaded from a global variable.
-- `call_library_vector_174`: Library stub: loads a library base from a global variable and calls the library function at offset minus 174 of that base, returning its result to the caller.
-- `call_library_vector_186`: Library stub: loads a library base from a global variable and calls the library function at offset minus 186 of that base, returning its result to the caller.
+- `call_off_gadget`: Library stub: loads its arguments and the intuition library base, calls OffGadget and returns its result to the caller.
+- `call_on_gadget`: Library stub: loads its arguments and the intuition library base, calls OnGadget and returns its result to the caller.
 - `execute_library_call`: Executes two different library calls using the Amiga OS library interface, passing parameters through the stack and handling return values from each call.
 - `frag_movea_move_addq_jmp_5`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then adds 8 to a7, then jumps to another point in the code.
 - `frag_movea_move_ext_lea_jmp`: Short code fragment that copies the memory at an offset from a7 to a0, then copies the memory at an offset from a7 to a1, then copies the memory at an offset from a7 to d0, then sign-extends d0, then copies a location in the code to a6, then copies the top of the stack to the memory at an offset from a7, then loads the address of the memory at an offset from a7 into a7, then jumps to another point in the code.
@@ -267,27 +267,27 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_library_offset_102_then_jump`: Loads the second and first stack arguments into d1 and d2, loads a library base pointer into a6, calls the library entry at offset -102 and negates the low byte of d0, then pops a return address into a0 and jumps to it.
 - `call_library_offset_108_then_jump`: Loads the second and first stack arguments into d1 and d2, loads a library base pointer into a6, calls the library entry at offset -108 and negates the low byte of d0, then pops a return address into a0 and jumps to it.
 - `call_and_jump_table`: Loads d1 and d2 from the stack, calls a routine at an offset of minus 114 from a6, negates the byte in d0, and jumps to a pointer popped from the stack.
-- `call_library_vector_54`: Library stub: loads a library base from a global variable and calls the library function at offset minus 54 of that base, returning its result to the caller.
-- `call_library_vector_132`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
+- `call_input`: Wrapper that calls the dos library function Input and returns its result to the caller.
+- `call_io_err`: Wrapper that calls the dos library function IoErr and returns its result to the caller.
 - `call_and_jump_table_short`: Loads d1 from the stack, calls a routine at an offset of minus 216 from a6, negates the byte in d0, and jumps to a pointer popped from the stack.
 - `jump_relative_offset_long`: Loads d1 and d2 from the stack, sets a6 to the current program counter, and performs an indirect jump to an offset of minus 84 from a6.
 - `jump_relative_offset_short`: Loads d1 and d2 from the stack, sets a6 to the current program counter, and performs an indirect jump to an offset of minus 30 from a6.
-- `call_library_vector_60`: Library stub: loads a library base from a global variable and calls the library function at offset minus 60 of that base, returning its result to the caller.
+- `call_output`: Wrapper that calls the dos library function Output and returns its result to the caller.
 - `jump_library_offset_210`: Moves the first stack argument into d1, loads a library base pointer from a PC-relative location into a6, shifts the return address down one slot on the stack and removes the top slot, then jumps to the library entry at offset -210 from a6 without returning here.
-- `call_library_vector_42`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
+- `call_read`: Library stub: loads its arguments and the dos library base, calls Read and returns its result to the caller.
 - `call_and_jump_table_mid`: Loads d1 and d2 from the stack, calls a routine at an offset of minus 78 from a6, negates the byte in d0, and jumps to a pointer popped from the stack.
-- `call_library_vector_66`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
+- `call_seek`: Library stub: loads its arguments and the dos library base, calls Seek and returns its result to the caller.
 - `call_and_jump_table_large`: Loads d1 and d2 from the stack, calls a routine at an offset of minus 180 from a6, negates the byte in d0, and jumps to a pointer popped from the stack.
 - `call_library_offset_186_then_jump`: Loads the second and first stack arguments into d1 and d2, loads a library base pointer into a6, calls the library entry at offset -186 and negates the low byte of d0, then pops a return address into a0 and jumps to it.
 - `jump_relative_offset_small`: Loads d1 from the stack, sets a6 to the current program counter, and performs an indirect jump to an offset of minus 90 from a6.
 - `call_and_jump_table_very_large`: Loads d1 and d2 from the stack, calls a routine at an offset of minus 204 from a6, negates the byte in d0, and jumps to a pointer popped from the stack.
-- `call_library_vector_48`: Library stub: loads a library base from a global variable and calls the library function at offset minus 48 of that base, returning its result to the caller.
+- `call_write`: Library stub: loads its arguments and the dos library base, calls Write and returns its result to the caller.
 - `call_and_jump_table_with_stack_adjust`: Loads d1, d2, and d3 from the stack, calls a routine at an offset of minus 222 from a6, negates the byte in d0, and jumps to a pointer popped from the stack after adjusting the stack pointer.
 - `jump_via_d1`: Loads a long value from the stack into d1 and jumps to an address offset by a constant from a value loaded into a6.
 - `jump_library_offset_156`: Moves the first stack argument into d1, loads a library base pointer from a PC-relative location into a6, shifts the return address down one slot on the stack and removes the top slot, then jumps to the library entry at offset -156 from a6 without returning here.
 - `jump_library_offset_192`: Moves the first stack argument into d1, loads a library base pointer from a PC-relative location into a6, shifts the return address down one slot on the stack and removes the top slot, then jumps to the library entry at offset -192 from a6 without returning here.
 - `store_pointer_from_a4`: Loads a 32-bit value from an offset of minus 8 from a4 and stores it at a PC-relative address.
-- `call_library_vector_138_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 138 of that base, returning its result to the caller.
+- `call_create_proc`: Library stub: loads its arguments and the dos library base, calls CreateProc and returns its result to the caller.
 - `forward_call_to_library_offset`: Copies the first argument from the stack into d1, then moves the last stack argument up by one slot, pops one longword and jumps through a library vector at offset -198 from a library base held in a global variable.
 - `forward_call_to_library_vector`: Copies the first stack argument into d1, loads a library base from a global variable, moves the last stack argument up one slot, pops one longword and jumps through a library vector at offset -174 from that base.
 - `jump_library_offset_144`: Moves the first stack argument into d1, loads a library base pointer from a PC-relative location into a6, shifts the return address down one slot on the stack and removes the top slot, then jumps to the library entry at offset -144 from a6 without returning here.
@@ -423,7 +423,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_indirect_jump_word`: Loads two 16-bit words from the stack into d0 and d1, then jumps to an address calculated using a value from a table and an offset of 492.
 - `dispatch_indirect_jump_word_8`: Loads two pointers from the stack into a0 and two 16-bit words into d0 and d1, then jumps to an address calculated using a value from a table and an offset of 498.
 - `dispatch_indirect_jump_a1`: Loads a pointer from the stack into a1 and jumps to an address calculated using a value from a table and an offset of 198.
-- `call_library_vector_468`: Library stub: loads a library base from a global variable and calls the library function at offset minus 468 of that base, returning its result to the caller.
+- `call_init_tmp_ras`: Library stub: loads its arguments and the graphics library base, calls InitTmpRas and returns its result to the caller.
 - `tail_jumps_with_seven_arguments`: Loads a pointer into a1 and six words from the stack into d0 to d5, moves the return address over the last argument, releases the stack frame and jumps through a library vector at a negative offset from a6 loaded from a global variable.
 - `tail_jumps_with_pointer_and_word`: Loads a pointer into a1 and a word into d0 from the stack, moves the return address over the last argument, pops the stack and jumps through a library vector at a negative offset from a6 loaded from a global variable.
 - `load_global_via_a4_alt`: Loads a 32-bit value from a memory location offset by 16 from a4 into a global variable and returns.
@@ -515,7 +515,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_jump_table_offset_246_with_d0`: Loads a longword from an offset of 4 from the stack into d0 and a pointer from an offset of 8 into a0, then jumps to an address calculated by adding a negative offset of 582 to a global variable.
 - `dispatch_jump_table_offset_168`: Loads a pointer from the stack into a1, then jumps to an address calculated by adding a negative offset of 360 to a global variable.
 - `dispatch_jump_table_offset_cc`: Loads a pointer from the stack into a0, then jumps to an address calculated by adding a negative offset of 204 to a global variable.
-- `call_library_vector_192`: Library stub: loads a library base from a global variable and calls the library function at offset minus 192 of that base, returning its result to the caller.
+- `call_load_r_g_b4`: Library stub: loads its arguments and the graphics library base, calls LoadRGB4 and returns its result to the caller.
 - `dispatch_jump_table_offset_de`: Loads a pointer from the stack into a1, then jumps to an address calculated by adding a negative offset of 222 to a global variable.
 - `dispatch_jump_table_offset_d8_with_a1`: Loads a pointer from an offset of 4 from the stack into a1 and a pointer from an offset of 8 into a0, then jumps to an address calculated by adding a negative offset of 216 to a global variable.
 - `dispatch_jump_table_offset_d2`: Loads a pointer from the stack into a1, then jumps to an address calculated by adding a negative offset of 210 to a global variable.
@@ -531,7 +531,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_via_jump_table`: Loads two 16-bit words from the stack into registers, then performs an indirect jump using an offset from a table located at the program counter.
 - `dispatch_via_jump_table_with_pointer`: Loads a pointer from the stack into register a0, two 16-bit words into registers d0 and d1, and performs an indirect jump using an offset from a table located at the program counter.
 - `dispatch_via_pointer`: Loads a pointer from the stack into register a1 and performs an indirect jump using an offset from a table located at the program counter.
-- `call_library_vector_468_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 468 of that base, returning its result to the caller.
+- `call_init_tmp_ras_2`: Library stub: loads its arguments and the graphics library base, calls InitTmpRas and returns its result to the caller.
 - `tail_jump_library_vector_args`: Loads six 16-bit and 32-bit values from the stack into a1 and d0 through d5, fetches a library base from a pc-relative location, moves the return address up over the arguments, and jumps through a vector at offset -396.
 - `forwards_call_through_offset_table`: Takes the 32-bit value at offset 6 from the stack pointer and the 16-bit value at offset 4 as arguments, loads a pointer from a fixed program-counter-relative location and jumps through a function vector at a negative offset from that pointer, copying the return address over the top stack slot before popping it.
 - `empty_stub_5`: Empty routine: returns to the caller immediately without doing anything.
@@ -555,18 +555,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_from_offset`: Loads a 32-bit value from an offset of negative 20 from a4 and stores it at a location relative to the program counter.
 - `pass_stack_parameters`: Copies several values from the stack into registers d0 through d7 and a0, loads a pointer from a fixed offset relative to the program counter into a6, and jumps to an address at a negative offset from a6.
 - `pass_stack_parameters_2`: Loads several words and two long words from the stack into registers, updates the stack pointer, and calls a routine via a jump table.
-- `call_library_vector_300`: Library stub: loads a library base from a global variable and calls the library function at offset minus 300 of that base, returning its result to the caller.
+- `call_blt_clear`: Library stub: loads its arguments and the graphics library base, calls BltClear and returns its result to the caller.
 - `pass_stack_parameters_extended`: Loads several words, two long words, and one byte from the stack into registers, updates the stack pointer, and calls a routine via a jump table.
 - `pass_stack_parameters_short`: Loads two long words and four words from the stack into registers, updates the stack pointer, and calls a routine via a jump table.
 - `loads_six_arguments_and_jumps`: Loads a pointer into a0, a pointer into a1, and six word values into d0 through d5 from the stack, fetches a library base from a constant-relative location into a6, moves the return address to the top of the stack, adjusts the stack pointer by 20 bytes, and jumps to a library vector at offset -36 from a6.
 - `jumps_through_library_vector_2`: Fetches a library base from a constant-relative location into a6 and jumps to a library vector at offset -552 from a6.
-- `call_library_vector_462_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 462 of that base, returning its result to the caller.
-- `call_library_vector_456`: Library stub: loads a library base from a global variable and calls the library function at offset minus 456 of that base, returning its result to the caller.
+- `call_disown_blitter`: Wrapper that calls the graphics library function DisownBlitter and returns its result to the caller.
+- `call_own_blitter`: Wrapper that calls the graphics library function OwnBlitter and returns its result to the caller.
 - `jump_library_offset_minus_276`: Loads the first stack argument into a1, loads a library base from a global variable into a6, shifts the return address up over the argument slot, pops it, and jumps to the entry at offset -276 from a6.
 - `jump_library_offset_minus_294`: Loads the first stack argument into a1, loads a library base from a global variable into a6, shifts the return address up over the argument slot, pops it, and jumps to the entry at offset -294 from a6.
-- `call_library_vector_384_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 384 of that base, returning its result to the caller.
-- `call_library_vector_228`: Library stub: loads a library base from a global variable and calls the library function at offset minus 228 of that base, returning its result to the caller.
-- `call_library_vector_270`: Library stub: loads a library base from a global variable and calls the library function at offset minus 270 of that base, returning its result to the caller.
+- `call_v_beam_pos`: Wrapper that calls the graphics library function VBeamPos and returns its result to the caller.
+- `call_wait_blit`: Wrapper that calls the graphics library function WaitBlit and returns its result to the caller.
+- `call_wait_t_o_f`: Wrapper that calls the graphics library function WaitTOF and returns its result to the caller.
 - `copy_long_word`: Copies a long word from an offset of negative 8 from the address in a4 to a location offset 4 from the program counter.
 - `jump_via_offset_36_2`: Loads a long word from the stack into d1, then jumps to a routine located at an offset of negative 36 from a pointer stored in a global variable.
 - `jump_via_offset_120_2`: Loads a long word from the stack into d1, then jumps to a routine located at an offset of negative 120 from a pointer stored in a global variable.
@@ -576,50 +576,50 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_and_jump_via_offset_102`: Calls a routine at an offset of negative 102 from a global variable using d1 and d2 from the stack, negates the byte in d0, and then jumps to a routine popped from the stack with an 8-byte stack adjustment.
 - `call_and_jump_via_offset_108`: Calls a routine at an offset of negative 108 from a global variable using d1 and d2 from the stack, negates the byte in d0, and then jumps to a routine popped from the stack with an 8-byte stack adjustment.
 - `call_and_jump_via_offset_114`: Calls a routine at an offset of negative 114 from a global variable using d1 and d2 from the stack, negates the byte in d0, and then jumps to a routine popped from the stack with an 8-byte stack adjustment.
-- `call_library_vector_54_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 54 of that base, returning its result to the caller.
-- `call_library_vector_132_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 132 of that base, returning its result to the caller.
+- `call_input_2`: Wrapper that calls the dos library function Input and returns its result to the caller.
+- `call_io_err_2`: Wrapper that calls the dos library function IoErr and returns its result to the caller.
 - `call_and_jump_via_offset_216`: Calls a routine at an offset of negative 216 from a global variable, negates the byte in d0, and then jumps to a routine popped from the stack.
 - `dispatch_jump_table_84`: Loads two 32-bit values from the stack into d1 and d2, then performs an indirect jump to an address calculated using a constant offset from the program counter.
 - `dispatch_jump_table_30`: Loads two 32-bit values from the stack into d1 and d2, then performs an indirect jump to an address calculated using a constant offset from the program counter.
-- `call_library_vector_60_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 60 of that base, returning its result to the caller.
+- `call_output_2`: Wrapper that calls the dos library function Output and returns its result to the caller.
 - `calls_library_vector_with_argument`: Loads a long argument into d1 from the stack, fetches a library base pointer from a fixed program-counter-relative location into a6, then tail-jumps through a vector at a negative offset from that base after moving the return address down the stack.
-- `call_library_vector_42_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
+- `call_read_2`: Library stub: loads its arguments and the dos library base, calls Read and returns its result to the caller.
 - `call_negate_and_jump`: Loads two 32-bit values from the stack into d1 and d2, calls a routine at a negative offset from the program counter, negates the byte in d0, and then jumps to an address popped from the stack.
-- `call_library_vector_66_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 66 of that base, returning its result to the caller.
+- `call_seek_2`: Library stub: loads its arguments and the dos library base, calls Seek and returns its result to the caller.
 - `call_negate_and_jump_large_offset`: Loads two 32-bit values from the stack into d1 and d2, calls a routine at a large negative offset from the program counter, negates the byte in d0, and then jumps to an address popped from the stack.
 - `calls_library_then_negates_result`: Loads two long arguments into d1 and d2 from the stack, fetches a library base pointer into a6 from a program-counter-relative location, calls a library vector, negates the low byte of d0, restores a return address from the stack into a0 and adjusts the stack, then jumps to the address in a0.
 - `dispatch_jump_table_90`: Loads a 32-bit value from the stack into d1, then performs an indirect jump to an address calculated using a constant offset from the program counter.
 - `call_negate_and_jump_cc`: Loads two 32-bit values from the stack into d1 and d2, calls a routine at a negative offset from the program counter, negates the byte in d0, and then jumps to an address popped from the stack.
-- `call_library_vector_48_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 48 of that base, returning its result to the caller.
+- `call_write_2`: Library stub: loads its arguments and the dos library base, calls Write and returns its result to the caller.
 - `call_negate_and_jump_triple_reg`: Loads three 32-bit values from the stack into d1, d2, and d3, calls a routine at a negative offset from the program counter, negates the byte in d0, and then jumps to an address popped from the stack.
 - `dispatch_jump_table_22`: Loads a 32-bit value from the stack into d1, then performs an indirect jump to an address calculated using a constant offset from the program counter.
 - `calls_library_vector_with_long`: Loads a long argument into d1 from the stack, fetches a library base pointer into a6 from a program-counter-relative location, moves the return address down the stack, and tail-jumps through a vector at a negative offset from that base.
 - `calls_second_library_vector_with_long`: Loads a long argument into d1 from the stack, fetches a library base pointer into a6 from a program-counter-relative location, moves the return address down the stack, and tail-jumps through a different vector at a negative offset from that base.
 - `copy_long_word_2`: Copies a 32-bit word from an offset of -16 of a structure in a4 to a location relative to the program counter and returns.
-- `call_library_vector_396_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 396 of that base, returning its result to the caller.
+- `call_alloc_remember_2`: Library stub: loads its arguments and the intuition library base, calls AllocRemember and returns its result to the caller.
 - `jump_via_offset`: Performs an indirect jump using a pointer retrieved from a global variable with an offset of -84.
-- `call_library_vector_90`: Library stub: loads a library base from a global variable and calls the library function at offset minus 90 of that base, returning its result to the caller.
-- `call_library_vector_102_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 102 of that base, returning its result to the caller.
-- `call_library_vector_108_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 108 of that base, returning its result to the caller.
-- `call_library_vector_114_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 114 of that base, returning its result to the caller.
+- `call_display_alert_2`: Library stub: loads its arguments and the intuition library base, calls DisplayAlert and returns its result to the caller.
+- `call_double_click_2`: Library stub: loads its arguments and the intuition library base, calls DoubleClick and returns its result to the caller.
+- `call_draw_border_2`: Library stub: loads its arguments and the intuition library base, calls DrawBorder and returns its result to the caller.
+- `call_draw_image_2`: Library stub: loads its arguments and the intuition library base, calls DrawImage and returns its result to the caller.
 - `forward_library_call_with_byte`: Loads a pointer and a byte argument from the stack into registers, loads a library base from a global, moves the return address over the last argument, and jumps to a library function at a negative offset.
 - `forward_library_call_with_pointer`: Loads a pointer argument from the stack into a0, loads a library base from a global, replaces the argument slot with the return address, and jumps to a library function at a negative offset.
-- `call_library_vector_216_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 216 of that base, returning its result to the caller.
+- `call_print_i_text_2`: Library stub: loads its arguments and the intuition library base, calls PrintIText and returns its result to the caller.
 - `jump_via_offset_2`: Performs an indirect jump using a pointer retrieved from a global variable with an offset of -66.
-- `call_library_vector_78_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 78 of that base, returning its result to the caller.
+- `call_close_work_bench_2`: Wrapper that calls the intuition library function CloseWorkBench and returns its result to the caller.
 - `jump_via_offset_3`: Performs an indirect jump using a pointer retrieved from a global variable with an offset of -96.
-- `call_library_vector_426_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 426 of that base, returning its result to the caller.
+- `call_get_screen_data_2`: Library stub: loads its arguments and the intuition library base, calls GetScreenData and returns its result to the caller.
 - `forward_library_call_two_slots`: Loads a pointer argument from the stack into a0, loads a library base from a global, moves the return address into the argument slot, and jumps to a library function at a negative offset.
 - `forward_library_call_three_args`: Loads a pointer and two word arguments from the stack into a0, d0 and d1, loads a library base from a global, moves the return address over the last argument, and jumps to a library function at a negative offset.
 - `jump_via_offset_4`: Performs an indirect jump using a pointer retrieved from a global variable with an offset of -198.
-- `call_library_vector_210_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 210 of that base, returning its result to the caller.
-- `call_library_vector_384`: Library stub: loads a library base from a global variable and calls the library function at offset minus 384 of that base, returning its result to the caller.
-- `call_library_vector_390_4`: Library stub: loads a library base from a global variable and calls the library function at offset minus 390 of that base, returning its result to the caller.
+- `call_open_work_bench_2`: Wrapper that calls the intuition library function OpenWorkBench and returns its result to the caller.
+- `call_remake_display_2`: Wrapper that calls the intuition library function RemakeDisplay and returns its result to the caller.
+- `call_rethink_display_2`: Wrapper that calls the intuition library function RethinkDisplay and returns its result to the caller.
 - `tail_jumps_through_library_vector_2`: Loads the first stack argument into a0, loads a base pointer from the program counter-relative word into a6, moves the return address down over the argument slot, pops the stack by one longword, and then jumps through the vector at offset -246 from a6 without returning here.
 - `tail_jumps_through_library_vector_252`: Loads the first stack argument into a0, loads a base pointer from the program counter-relative word into a6, moves the return address down over the argument slot, pops the stack by one longword, and then jumps through the vector at offset -252 from a6 without returning here.
 - `jump_via_offset_5`: Performs an indirect jump using a pointer retrieved from a global variable with an offset of -282.
-- `call_library_vector_336_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 336 of that base, returning its result to the caller.
-- `call_library_vector_342_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 342 of that base, returning its result to the caller.
+- `call_w_bench_to_back_2`: Wrapper that calls the intuition library function WBenchToBack and returns its result to the caller.
+- `call_w_bench_to_front_2`: Wrapper that calls the intuition library function WBenchToFront and returns its result to the caller.
 - `jump_via_offset_6`: Performs an indirect jump using a pointer retrieved from a global variable with an offset of -450.
 - `jump_via_offset_7`: Performs an indirect jump using a pointer retrieved from a global variable with an offset of -354.
 - `tail_jumps_through_library_vector_48`: Loads the first stack argument into a0, loads a base pointer from the program counter-relative word into a6, moves the return address down over the argument slot, pops the stack by one longword, and then jumps through the vector at offset -48 from a6 without returning here.
@@ -633,9 +633,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `zero_extends_byte_then_tail_jumps`: Loads a pointer from the stack into a0, clears d0, copies the byte argument at offset 4 from the stack into the low byte of d0, loads a base pointer into a6, moves the return address over the arguments, pops six bytes, and jumps through the vector at offset -234 from a6.
 - `tail_jumps_with_two_pointer_args`: Loads two stack pointer arguments into a0 and a1, loads a base pointer into a6, moves the return address over the arguments, pops eight bytes, and jumps through the vector at offset -258 from a6.
 - `dispatch_multiple_words`: Loads pointers into a0 and a1 from offsets 16 and 12 of the stack, moves words from offsets 10, 8, 6, and 4 into d0, d1, d2, and d3, stores the stack pointer at offset 16 of the structure in a6, and jumps to an offset relative to a6.
-- `call_library_vector_276`: Library stub: loads a library base from a global variable and calls the library function at offset minus 276 of that base, returning its result to the caller.
+- `call_set_window_titles_2`: Library stub: loads its arguments and the intuition library base, calls SetWindowTitles and returns its result to the caller.
 - `tail_jumps_with_pointer_and_two_words`: Loads a pointer from the stack into a0, reads two word arguments into d0 and d1, loads a base pointer into a6, moves the return address over the arguments, pops eight bytes, and jumps through the vector at offset -288 from a6.
-- `call_library_vector_294_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 294 of that base, returning its result to the caller.
+- `call_view_address_2`: Wrapper that calls the intuition library function ViewAddress and returns its result to the caller.
 - `tail_jumps_through_vector_300`: Loads the first stack argument into a0, loads a base pointer into a6, moves the return address down over the argument slot, pops one longword, and jumps through the vector at offset -300 from a6 without returning here.
 - `tail_jumps_with_four_word_args`: Loads a pointer into a0 from the stack, reads four word arguments into d0 through d3, loads a base pointer into a6, moves the return address over the arguments, removes twelve bytes from the stack, and jumps through the vector at offset -318 from a6.
 - `tail_jumps_through_vector_306`: Loads the first stack argument into a0, loads a base pointer into a6, moves the return address down over the argument slot, pops one longword, and jumps through the vector at offset -306 from a6 without returning here.
@@ -737,7 +737,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `restore_stack_and_jump_3`: Unlocks a5, pops two addresses from the stack into a4 and a0, increments the stack pointer by 4, and jumps to the address in a0.
 - `store_value_to_global`: Loads a PC-relative address into a0 and stores a longword from an offset of 20 from the address in a4 into an offset of 4 from a0, then returns.
 - `dispatch_indirect_jump_a1_2`: Loads a pointer from offset 4 of the stack into a1 and jumps to an address calculated using a relative offset from the current program counter.
-- `call_library_vector_372`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
+- `call_c_move`: Library stub: loads its arguments and the graphics library base, calls CMove and returns its result to the caller.
 - `library_call_pointer_and_words`: Loads a pointer into a1, a 16-bit value into d0 and another 16-bit value into d1 from the stack, loads a library base into a6, moves the return address into the stack slot at offset 8, pops one long, and jumps to the library function at offset -378 from that base.
 - `library_call_single_pointer`: Loads one pointer argument into a0 from the stack, loads a library base into a6, moves the return address into the stack slot at offset 4, pops one long, and jumps to the library function at offset -546 from that base.
 - `pop_return_indirect_jump`: Pops a code address from the stack into a0, discards one long from the stack, and jumps through a0 to an unresolved target.
@@ -804,9 +804,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_library_call_negative_246`: Loads the second stack argument into a1, the word at offset 6 into d0 and the word at offset 4 into d1, then loads a library base into a6 from a global variable, moves the return address down over the arguments and jumps to a library function at offset -246 from that base.
 - `dispatch_library_call_three_words`: Loads a pointer argument into a1, three word arguments into d0, d1 and d2, copies d2 into d3, then loads a library base into a6 from a global variable, moves the return address down and jumps to a library function at offset -180 from that base.
 - `dispatch_library_call_four_words`: Loads a pointer argument into a1, four word arguments into d0 through d3, then loads a library base into a6 from a global variable, moves the return address down over the arguments and jumps to a library function at offset -180 from that base.
-- `call_library_vector_330`: Library stub: loads a library base from a global variable and calls the library function at offset minus 330 of that base, returning its result to the caller.
+- `call_flood`: Library stub: loads its arguments and the graphics library base, calls Flood and returns its result to the caller.
 - `dispatch_library_call_negative_240`: Loads the second stack argument into a1, the word at offset 6 into d0 and the word at offset 4 into d1, then loads a library base into a6 from a global variable, moves the return address down over the arguments and jumps to a library function at offset -240 from that base.
-- `call_library_vector_336_3`: Library stub: loads a library base from a global variable and calls the library function at offset minus 336 of that base, returning its result to the caller.
+- `call_poly_draw`: Library stub: loads its arguments and the graphics library base, calls PolyDraw and returns its result to the caller.
 - `dispatch_library_call_negative_318`: Loads the second stack argument into a1, the word at offset 6 into d0 and the word at offset 4 into d1, then loads a library base into a6 from a global variable, moves the return address down over the arguments and jumps to a library function at offset -318 from that base.
 - `dispatch_indirect_jump_18`: Loads a pointer from an offset of a6 into a1, moves four words from the stack into d0, d1, d2, and d3, stores a word from the stack into an offset of a1, and performs an indirect jump using a value from a6.
 - `dispatch_indirect_jump_short_2`: Loads a pointer from an offset of a7 into a1, moves a word from the stack into d0, loads a pointer from the program counter into a6, stores a word from the stack into an offset of a1, and performs an indirect jump using a value from a6.
@@ -1498,5 +1498,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_negative_two_at_offset_minus_two`: Stores the 16-bit value 65534 at offset -2 relative to a5, then returns.
 - `set_word_minus_one`: Stores the value 65535 as a 16-bit word in the global variable at offset -2 from a5, then returns.
 - `clear_word_global`: Clears the 16-bit global variable at offset -2 from a5 to zero, then returns.
+- `set_word_global_one`: Stores the value 1 as a 16-bit word in the global variable at offset -2 from a5, then returns.
+- `set_word_global_two`: Stores the value 2 as a 16-bit word in the global variable at offset -2 from a5, then returns.
+- `computes_word_from_global_byte_offset`: Compares the byte at offset 12 from a5 against 2, 4 and 7, branching when it matches 2 or 4, and otherwise for 7 loads a byte from a global structure at offset 25, subtracts 14, and stores the result as a word at offset -2 from a5 before branching to another routine.
+- `store_two_in_global`: Writes the constant 2 as a 16-bit word into the global variable at offset -2 from a5, then returns.
+- `dispatch_indexed_handler_then_jump`: Subtracts 3 from d2 and clamps values above 16 to 65535, then calls the handler selected from a word table in the code by that index, and finally jumps through the pointer stored at offset 8 from a5 after restoring the frame.
+- `dispatch_through_stored_pointer`: Unlinks the stack frame, restores a4 and a0 from the stack, drops the saved longword, and jumps to the address stored at offset 8 from a5, using the function pointer as a computed call.
+- `loops_dispatching_nonzero_flag_entries`: Iterates over eight indices, checking the flag byte at offset 254 plus each index in the structure in a1.
+- `accumulate_scaled_table_value_2`: When the byte at offset 94 from a3 is below 5, adds to the word at offset -4 from a5 the product of the word at offset -6 plus 8 and a byte from the table at offset 254 from a3 indexed by the byte at offset -7 from a5 plus 1; otherwise it uses that table byte without the plus 1.
+- `accumulate_scaled_table_value`: Loads the 16-bit value at offset -6 from a5, adds 8, multiplies it by the unsigned byte looked up in the table at offset 254 from a3 indexed by the byte at offset -7 from a5, and adds the product to the 16-bit global at offset -4 from a5, then returns.
+- `accumulate_scaled_table_value_copy`: Performs the same computation as another routine: adds 8 to the 16-bit value at offset -6 from a5, multiplies it by the table byte selected by the byte at offset -7 from a5 through the table at offset 254 from a3, and adds the product to the 16-bit global at offset -4 from a5, then returns.
+- `accumulate_table_product_plus_ten`: Adds 10 to the 16-bit value at offset -6 from a5, multiplies it by the unsigned table byte at offset 254 from a3 selected by the byte at offset -7 from a5, and adds the product to the 16-bit global at offset -4 from a5, then returns.
+- `accumulate_table_product_plus_one`: Adds 10 to the 16-bit value at offset -6 from a5, then multiplies it by the table byte at offset 254 from a3 (selected by the byte at offset -7 from a5) increased by 1, adds the product to the 16-bit global at offset -4 from a5, and returns.
+- `accumulate_scaled_table_product`: Reads a 16-bit word at offset -6 from a5 and adds 8 to it, multiplies the result by one more than a byte from a table in a3 indexed by the byte at offset -7 from a5, and adds the product to the 16-bit word at offset -4 from a5.
+- `accumulate_table_scaled_by_four`: Adds 4 to the 16-bit word at offset -6 from a5, multiplies it by the byte from a table in a3 indexed by the byte at offset -7 from a5, and adds the product to the 16-bit word at offset -4 from a5.
 
 The function list continues in: g424-recovery-functions-2.md, g424-recovery-functions-3.md, g424-recovery-functions-4.md, g424-recovery-functions-5.md.

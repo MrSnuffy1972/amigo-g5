@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (903342 top-level bytes in 17 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 12 raw-word lines |
-| Functions named and described | pass, 60 of 60 named (0 author symbols), 60 of 60 described (14 by rule, 40 by the local model) |
+| Functions named and described | pass, 61 of 61 named (0 author symbols), 61 of 61 described (14 by rule, 41 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 343 of 343 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 117388 bytes, 24 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 2353 of 2353 instructions identical in start and length, 0 mismatches |
+| Recovered without load address (counted in proof 1, flagged) | 117388 bytes, 25 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 2629 of 2629 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 184168 |
-| code | 8482 |
-| data | 328045 |
+| code | 9484 |
+| data | 327043 |
 | padding | 2743 |
 | unused | 379904 |
 
@@ -37,7 +37,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 34 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 81 | 5 |
-| Castle Master II - The Crypt (1991)(Domark)[cr QTX].adf:intro (raw code file, load address unknown) | 1 | 1415 | 24 |
+| Castle Master II - The Crypt (1991)(Domark)[cr QTX].adf:intro (raw code file, load address unknown) | 1 | 1691 | 25 |
 
 ## Cases handled
 
@@ -48,7 +48,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - RAM snapshot an address: 24 executed PCs whose RAM was overwritten before any snapshot match its bytes 525232-525360: recovered as a unit run at an address
 - 52 executed PCs ran code that was later overwritten: recovered from their logged first-execution bytes as 1 first-run image unit(s) in 1 version group(s); 96 unexecuted gap bytes taken from the RAM snapshot; 0 not decodable
 - castle master ii - the crypt (1991)(domark)[cr qtx]/Castle Master II - The Crypt (1991)(Domark)[cr QTX].adf:intro: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
-- 1 never-loaded region(s), 117388 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
 
@@ -133,6 +132,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clear_and_fill_buffer`: Clears a global counter and fills a buffer with values from a register, using loop counters and conditional branches to control the operation.
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
 - `update_global_counter`: Decrements a global counter and sets a bit in a memory location when the counter reaches zero.
+- `setup_video_buffers_2`: Sets up chip memory pointers for display buffers, opens graphics.library, loads copper list data into chipset registers, and conditionally allocates two bitmaps via graphics library calls.
 - `clear_planes_data`: Clears memory locations in four planes by writing zero values at specific offsets from a base address, repeating this process for 189 iterations.
 - `draw_shifted_planes_four`: Draws bit-shifted data into four destination planes using a mask, with the specific plane update logic determined by a table of four source words.
 - `copy_shifted_longs_to_planes_2`: Reads four longwords from a table, shifts them left by bits from a global variable, and writes each shifted value to a different plane buffer.

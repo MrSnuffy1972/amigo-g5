@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (921070 top-level bytes in 42 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 9 raw-word lines |
-| Functions named and described | pass, 961 of 961 named (0 author symbols), 961 of 961 described (362 by rule, 599 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 5541 of 5541 (100.00%) |
+| Functions named and described | pass, 961 of 961 named (0 author symbols), 961 of 961 described (363 by rule, 598 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 5567 of 5567 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 80682 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 11660 of 11660 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 11661 of 11661 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 670242 |
-| code | 45078 |
-| data | 205682 |
+| code | 45084 |
+| data | 205676 |
 | padding | 68 |
 
 ## Code units
@@ -28,14 +28,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Kult.slave | 1 | 1857 | 123 |
 | KULT | 2 | 9378 | 484 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 374 | 325 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 375 | 325 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 51 | 29 |
 | PUZZL.BIN (raw code file, load address unknown) | 1 | 0 | 0 |
 
 ## Cases handled
 
-- 1 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address: 134 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- runtime segment an address: 135 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 9 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Kult_v1.1b_0661/Kult/data/PUZZL.BIN: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
 - 1 never-loaded region(s), 80682 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
@@ -991,7 +991,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `jump_vector_entry_38`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_39`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_40`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
-- `branch_to_routine`: Unconditionally branches to another routine and does not return.
+- `frag_jsr_bra`: Short code fragment that calls another routine, then jumps to another point in the code.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

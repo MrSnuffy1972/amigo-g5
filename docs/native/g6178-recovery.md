@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (911120 top-level bytes in 10 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 0 raw-word lines |
 | Functions named and described | pass, 208 of 208 named (0 author symbols), 208 of 208 described (49 by rule, 123 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 1646 of 1646 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 1772 of 1772 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 5301 of 5301 instructions identical in start and length, 0 mismatches |
 
@@ -36,7 +36,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- runtime segment an address: 1078 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 1204 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 320 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - dragon tiles v2.5 (1992)(s. smith)(sw)/Dragon Tiles v2.5 (1992)(S. Smith)(SW).adf:DRAGONTILES: crunched executable decrunched by XFDMaster (Imploder (xfd), 67504 -> 277280 bytes), 52 of 57 windows confirmed in reference RAM: recovered as a hunk executable
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 address+address

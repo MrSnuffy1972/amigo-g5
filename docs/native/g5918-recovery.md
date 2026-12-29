@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (901248 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 330 raw-word lines |
-| Functions named and described | pass, 390 of 390 named (0 author symbols), 390 of 390 described (157 by rule, 177 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 3988 of 3988 (100.00%) |
-| Recovered without load address (counted in proof 1, flagged) | 6144 bytes, 30 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 7474 of 7474 instructions identical in start and length, 0 mismatches |
+| Byte-identical reassembly with vasm | pass, 6 of 6 units identical (bytes and relocations), 331 raw-word lines |
+| Functions named and described | pass, 392 of 392 named (0 author symbols), 392 of 392 described (158 by rule, 178 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 4283 of 4283 (100.00%) |
+| Recovered without load address (counted in proof 1, flagged) | 6144 bytes, 31 functions |
+| Independent decoder cross-check (Ghidra against capstone) | 7503 of 7503 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 40324 |
-| code | 35418 |
-| data | 777876 |
+| code | 35530 |
+| data | 777764 |
 | padding | 14 |
 | unused | 47616 |
 
@@ -28,11 +28,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | file | hunks | instructions | functions |
 |---|---|---|---|
 | adidas Championship Tie-Break (1990-06-21)(Ocean)[cr].adf:bootblock | 1 | 9 | 1 |
-| logged disk load from adidas Championship Tie-Break (1990-06-21)(Ocean)[cr].adf boot-block load | 1 | 7330 | 357 |
+| logged disk load from adidas Championship Tie-Break (1990-06-21)(Ocean)[cr].adf boot-block load | 1 | 7357 | 358 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 1 |
 | adidas Championship Tie-Break (1990-06-21)(Ocean)[cr].adf bytes 799744-800256 (code never loaded by a reference run) | 1 | 1 | 1 |
-| adidas Championship Tie-Break (1990-06-21)(Ocean)[cr].adf blocks 1563-1573 (bytes 800256-805888) (code never loaded by a reference run, load address unknown) | 1 | 132 | 29 |
+| adidas Championship Tie-Break (1990-06-21)(Ocean)[cr].adf blocks 1563-1573 (bytes 800256-805888) (code never loaded by a reference run, load address unknown) | 1 | 134 | 30 |
 
 ## Cases handled
 
@@ -51,7 +51,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - adidas Championship Tie-Break (1990-06-21)(Ocean)[cr]/adidas Championship Tie-Break (1990-06-21)(Ocean)[cr].adf: blocks 1112-1178 (bytes 569344-603648) outside the filesystem hold data, not code (opcode density 0.002, entropy 4.66)
 - adidas Championship Tie-Break (1990-06-21)(Ocean)[cr]/adidas Championship Tie-Break (1990-06-21)(Ocean)[cr].adf: blocks 1186-1549 (bytes 607232-793600) outside the filesystem hold data, not code (opcode density 0.002, entropy 4.66)
 - adidas Championship Tie-Break (1990-06-21)(Ocean)[cr]/adidas Championship Tie-Break (1990-06-21)(Ocean)[cr].adf: blocks 1551-1554 (bytes 794112-796160) outside the filesystem hold data, not code (opcode density 0.000, entropy 0.84)
-- adidas Championship Tie-Break (1990-06-21)(Ocean)[cr].adf blocks 1563-1573 (bytes 800256-805888) (code never loaded by a reference run, load address unknown): never-loaded code-like bytes recovered position-independently (load address unknown, 660 of 5632 bytes decode)
+- adidas Championship Tie-Break (1990-06-21)(Ocean)[cr].adf blocks 1563-1573 (bytes 800256-805888) (code never loaded by a reference run, load address unknown): never-loaded code-like bytes recovered position-independently (load address unknown, 666 of 5632 bytes decode)
 - 1 never-loaded region(s), 512 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)
@@ -385,6 +385,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `call_blt_bit_map`: Wrapper that calls the graphics library function BltBitMap and returns its result to the caller.
 - `frag_bsr_rts_3`: Short code fragment that calls another routine, then returns.
 - `frag_bsr_rts_4`: Short code fragment that calls another routine, then returns.
+- `copy_bytes_build_pointer_table`: Takes an index in d0, uses it to look up a source offset and a byte count from a table at a global pointer, copies that many bytes to a buffer at a fixed address, stores the count minus one at a fixed address, then calls find_max_byte_and_scale.
 - `frag_movem_lea_moveq_btst_beq_move_dbra`: Short code fragment that saves registers on the stack, then loads the address of a fixed memory address into a0, then loads 3 into d2, then tests bit d2 of d0, then branches if the last result was zero, then copies d1 to the memory at an offset from a0, then loads the address of the memory at an offset from a0 into a0, then loops back while counting down d2, then restores saved registers from the stack, then returns.
 - `update_audio_channel_timers`: Increments a global counter; when it reaches six, resets it and calls another routine.
 - `frag_lea_moveq_movea_clr_dbra_rts`: Short code fragment that loads the address of a fixed memory address into a0, then loads 14 into d0, then copies the memory at a0 (advancing a0) to a1, then clears the memory at a1, then loops back while counting down d0, then returns.
@@ -472,3 +473,4 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_tst_beq_addi_andi_bne_jsr_rts_2`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then adds 1 to a fixed memory address, then masks a fixed memory address with 31, then branches if the last result was not zero, then calls another routine, then returns.
 - `call_stub_6`: Call stub: calls a routine at a fixed address outside this code unit, then returns to its own caller.
 - `frag_tst_beq_move_jsr_rts_2`: Short code fragment that tests a fixed memory address, then branches if the last result was zero, then copies 0 to a fixed memory address, then calls another routine, then returns.
+- `tiny_ori_rts`: Small routine of 2 instructions that merges 140 into d6, then returns.

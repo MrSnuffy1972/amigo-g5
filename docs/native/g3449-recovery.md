@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (3646880 top-level bytes in 35 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 19 of 19 units identical (bytes and relocations), 108 raw-word lines |
 | Functions named and described | pass, 378 of 378 named (0 author symbols), 378 of 378 described (88 by rule, 226 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 5055 of 5055 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 5066 of 5066 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 157156 bytes, 47 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 9500 of 9502 instructions identical in start and length, 0 mismatches |
 
@@ -53,18 +53,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - dragonstone (1994)(core)(m3)(disk 2 of 4)/Dragonstone (1994)(Core)(M3)(Disk 2 of 4).adf: custom-format (non-DOS) disk, 1684 non-empty blocks: matched against track-loaded segments
 - dragonstone (1994)(core)(m3)(disk 3 of 4)/Dragonstone (1994)(Core)(M3)(Disk 3 of 4).adf: custom-format (non-DOS) disk, 1562 non-empty blocks: matched against track-loaded segments
 - dragonstone (1994)(core)(m3)(disk 4 of 4)/Dragonstone (1994)(Core)(M3)(Disk 4 of 4).adf: custom-format (non-DOS) disk, 1672 non-empty blocks: matched against track-loaded segments
-- runtime segment an address (play-deep-routesrp): 422 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-routesrp): 424 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-deep-routesrp-unpk02): 371 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-deep-routesrp-unpk00): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-deep-routesrp-unpk02): 322 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-routesrp-unpk02): 323 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-deep-routesrp): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-deep-routesrp-unpk02): 682 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-routesrp-unpk02): 683 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-deep-routesrp-unpk02): 341 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-deep-routesrp): 28 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-deep-routesrp-unpk00): 1025 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-deep-routesrp): 1065 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-routesrp): 1070 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-deep-routesrp): 10 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
-- runtime segment an address (play-deep-routesrp): 787 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-routesrp): 789 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying code at an address (53 bytes change between runtime segment an address (play-deep-routesrp-unpk02) and runtime segment an address (play-deep-routesrp-unpk00)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (53 bytes change between runtime segment an address (play-deep-routesrp-unpk00) and runtime segment an address (play-deep-routesrp-unpk02)): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying code at an address (42 bytes change between runtime segment an address (play-deep-routesrp-unpk02) and runtime segment an address (play-deep-routesrp)): both forms recovered; writer: not identified statically (indirect store)

@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (980418 top-level bytes in 335 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 48 of 48 units identical (bytes and relocations), 227 raw-word lines |
-| Functions named and described | pass, 500 of 500 named (0 author symbols), 500 of 500 described (134 by rule, 299 by the local model) |
+| Functions named and described | pass, 501 of 501 named (0 author symbols), 501 of 501 described (134 by rule, 300 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2061 of 2074 (99.37%) |
 | Recovered without load address (counted in proof 1, flagged) | 103380 bytes, 38 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 17280 of 17288 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 17288 of 17296 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 78867 |
-| code | 28746 |
-| data | 828289 |
+| code | 28768 |
+| data | 828267 |
 | padding | 34788 |
 | unused | 9728 |
 
@@ -42,7 +42,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 451 | 20 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 455 | 21 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 32 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 16 | 1 |
@@ -61,7 +61,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 15 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 59 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 17 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 35 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 39 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 21 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 26 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 2 |
@@ -450,6 +450,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `process_sprite_tile_data`: Processes sprite tile data by reading parameters from offsets in a4, performing multiplication and coordinate calculations, then writing computed values into a structure at offset 64 of a6 across multiple fields including position, dimensions, and tile references.
+- `adjust_packed_bcd_nibble_wise`: Pushes all data and address registers, then reads two 16-bit words from pointers in a0 and a1.
 - `decompose_packed_word_coordinates`: Saves registers d0-d7/a0-a3/a5 on the stack, extracts the low nibble of d0 into d3 and shifts d0 right by 4 to get a row index.
 - `frag_neg_sub_ble_add_blt_move_bra`: Short code fragment that negates d0, then subtracts d0 from d6, then branches if the comparison was less or equal, then adds d0 to d4, then subtracts the memory at an offset from a4 from d2, then branches if the comparison was less, then subtracts d2 from d6, then branches if the comparison was less or equal, then copies an address to d2, then jumps to another point in the code.
 - `frag_add_tst_blt_move_bra_2`: Short code fragment that adds d3 to d3, then tests d0, then branches if the comparison was less, then adds d0 to d5, then copies d7 to the memory at an offset from a4, then jumps to another point in the code.

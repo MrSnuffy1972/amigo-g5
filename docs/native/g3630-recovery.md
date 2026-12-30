@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (902656 top-level bytes in 48 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 64 raw-word lines |
+| Bytes classified (902712 top-level bytes in 51 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 80 raw-word lines |
 | Functions named and described | pass, 57 of 57 named (0 author symbols), 57 of 57 described (31 by rule, 25 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 231 of 231 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1557 of 1557 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1577 of 1577 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 646028 |
-| code | 4774 |
-| data | 82875 |
+| code | 4816 |
+| data | 82889 |
 | padding | 9747 |
 | unused | 159232 |
 
@@ -36,6 +36,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 24 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 0 | 0 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 353 | 11 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 0 |
 
 ## Cases handled
 
@@ -48,6 +51,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - self-modifying code at an address (64 bytes change between runtime segment an address (play-lgpwide) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 3 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 branch displacement, 1 jump target
 - final assault (1988)(infogrames)/Final Assault (1988)(Infogrames).adf: blocks 11-21 (bytes 5632-11264) outside the filesystem hold data, not code (opcode density 0.002, entropy 4.70)
+- 3 static segment(s), 56 bytes: code static descent found outside every recovered unit (RECOV_STATIC)
 - final assault (1988)(infogrames)/Final Assault (1988)(Infogrames).adf:biv: a hunk has very high entropy (packed payload); its depacker is recovered as code, the payload as data
 
 ## Cracktros (kept, not protection)

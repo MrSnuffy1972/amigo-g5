@@ -331,3 +331,52 @@ fn keys_and_legacy_tokens_reach_the_game_once() {
     // negative control: a key with no binding does not count a Start
     assert_ne!(state_hash(frame("K44")), state_hash(frame("K20")));
 }
+
+#[cfg(feature = "lgp-remote")]
+#[test]
+fn a_client_drives_the_build_over_a_local_socket_and_only_a_local_one() {
+    use native_engine::lgp_link::{listen_from, serve_listen};
+    use std::io::{BufRead, BufReader, Write};
+    use std::net::{TcpListener, TcpStream};
+    let port = TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let server = std::thread::spawn(move || {
+        serve_listen(
+            &spec(false, false),
+            &pack(),
+            Some(7),
+            &format!("tcp:127.0.0.1:{port}"),
+        )
+    });
+    let mut c = loop {
+        match TcpStream::connect(("127.0.0.1", port)) {
+            Ok(c) => break c,
+            Err(_) => std::thread::sleep(std::time::Duration::from_millis(20)),
+        }
+    };
+    let mut r = BufReader::new(c.try_clone().unwrap());
+    let mut line = String::new();
+    r.read_line(&mut line).unwrap();
+    assert!(line.starts_with("lgp-amiga/1 "), "{line}");
+    c.write_all(b"step 3\nquit\n").unwrap();
+    line.clear();
+    r.read_line(&mut line).unwrap();
+    assert!(line.starts_with("ok"), "{line}");
+    server.join().unwrap().unwrap();
+
+    // Refused: an address others could reach, a name with no scheme, and the flag without an address.
+    for bad in ["tcp:0.0.0.0:0", "127.0.0.1:1", "tcp:nonsense"] {
+        assert!(
+            serve_listen(&spec(false, false), &pack(), None, bad).is_err(),
+            "{bad}"
+        );
+    }
+    let args = vec!["x".to_string(), "--lgp-listen".to_string()];
+    assert!(listen_from(&args, &spec(false, false), &pack(), None)
+        .unwrap()
+        .is_err());
+    assert!(listen_from(&args[..1], &spec(false, false), &pack(), None).is_none());
+}

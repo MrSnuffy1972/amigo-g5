@@ -10,6 +10,8 @@
 #              beside the prebuilt libSDL2.so and libc++_shared.so, the pack as the asset gamepack.bin, SDL's Java
 #              activity, phone and TV launcher entries, debug-signed. Package org.amigo.g5.<id>.nativegame unless
 #              --package is given (a different package from the translated G5 build, so both can be installed).
+#   --lgp-remote: TEST BUILDS ONLY (with --android): the APK also serves lgp-amiga/1 on a local socket when started
+#              with amigo_verify "--lgp-listen abstract:NAME" (LGP tools/lgp_tcp.py over `adb forward`).
 #   --linux: OUTDIR/<game>-native (x86_64 Linux), SDL2 and the pack built in.
 #   --windows: OUTDIR/windows/<game>-native.exe beside SDL2.dll, the pack built in (on the Ryzen host, llvm-mingw).
 #   NATIVE_VERSION_CODE / NATIVE_VERSION_NAME: the APK versionCode and versionName (default 1 and 1.0); release.sh
@@ -17,14 +19,14 @@
 # The APK stages follow tools/g5_package.sh (Java, manifest, resources, signing); only the native library differs.
 # Exit: 0 built, 2 bad arguments, 1 a build step failed.
 set -euo pipefail
-GAME=""; PACK=""; NAME=""; OUT=""; ANDROID=0; LINUX=0; WINDOWS=0; PKG=""; DRY=0
-usage() { echo "usage: native_package.sh --game ID --pack PACK.nap --name NAME --out OUTDIR [--android] [--linux] [--windows] [--package P] [--dry-run]" >&2; exit 2; }
+GAME=""; PACK=""; NAME=""; OUT=""; ANDROID=0; LINUX=0; WINDOWS=0; PKG=""; DRY=0; REMOTE=0
+usage() { echo "usage: native_package.sh --game ID --pack PACK.nap --name NAME --out OUTDIR [--android] [--linux] [--windows] [--package P] [--lgp-remote] [--dry-run]" >&2; exit 2; }
 while [ $# -gt 0 ]; do
   case "$1" in --game|--pack|--name|--out|--package) [ $# -ge 2 ] || usage;; esac
   case "$1" in
   --game) GAME=$2; shift 2;; --pack) PACK=$2; shift 2;; --name) NAME=$2; shift 2;; --out) OUT=$2; shift 2;;
   --package) PKG=$2; shift 2;; --android) ANDROID=1; shift;; --linux) LINUX=1; shift;; --windows) WINDOWS=1; shift;;
-  --dry-run) DRY=1; shift;; *) echo "native_package.sh: unknown argument $1" >&2; usage;; esac
+  --dry-run) DRY=1; shift;; --lgp-remote) REMOTE=1; shift;; *) echo "native_package.sh: unknown argument $1" >&2; usage;; esac
 done
 [ -n "$GAME" ] && [ -n "$PACK" ] && [ -n "$NAME" ] && [ -n "$OUT" ] || usage
 [[ "$GAME" =~ ^g[0-9]+$ ]] || { echo "native_package.sh: --game is the crate name under rust/games (g296)" >&2; exit 2; }
@@ -85,7 +87,7 @@ if [ $ANDROID = 1 ]; then
     TU=$(echo "$T" | tr 'a-z-' 'A-Z_')
     ( cd "$WS" && run env -u NATIVE_PACK "CARGO_TARGET_${TU}_LINKER=$TC/bin/$CC" \
         "CARGO_TARGET_${TU}_RUSTFLAGS=-L native=/opt/sdl2-android/$a" \
-        cargo build --release --offline --locked --target "$T" -p "${GAME}_android" )
+        cargo build --release --offline --locked --target "$T" -p "${GAME}_android" $([ $REMOTE = 0 ] || echo "--features ${GAME}_android/lgp-remote") )
     mkdir -p "$W/apk/lib/$a"
     run cp "$TD/$T/release/libmain.so" "$OUT/unstripped/$a-libmain.so"
     run "$TC/bin/llvm-strip" -o "$W/apk/lib/$a/libmain.so" "$OUT/unstripped/$a-libmain.so"
@@ -107,13 +109,16 @@ public class GameActivity extends org.libsdl.app.SDLActivity {
         java.io.File d = getExternalFilesDir(null);
         String files = (d != null ? d : getFilesDir()).getAbsolutePath();
         String[] v = a.trim().replace("@FILES@", files).split(" +");
-        java.util.Set<String> ok = new java.util.HashSet<>(java.util.Arrays.asList("--ticks", "--out", "--every", "--script", "--seed"));
+        java.util.Set<String> ok = new java.util.HashSet<>(java.util.Arrays.asList("--ticks", "--out", "--every", "--script", "--seed"@LGP_ARG@));
         if (v.length % 2 != 0) return new String[0];
         for (int i = 0; i < v.length; i += 2) if (!ok.contains(v[i])) return new String[0];
-        return java.util.Arrays.asList(v).contains("--ticks") ? v : new String[0];
+        return java.util.Arrays.asList(v).contains("--ticks")@LGP_OR@ ? v : new String[0];
     }
 }
 JAVA
+  # the two marks above: empty in a shipping build, so its activity refuses --lgp-listen
+  LGP_ARG=""; LGP_OR=""; if [ $REMOTE = 1 ]; then LGP_ARG=', "--lgp-listen"'; LGP_OR=' || java.util.Arrays.asList(v).contains("--lgp-listen")'; fi
+  sed -i "s/@LGP_ARG@/$LGP_ARG/; s#@LGP_OR@#$LGP_OR#" "$W/java/org/amigo/GameActivity.java"
   if [ $DRY = 1 ]; then echo "+ javac ... d8 ..."
   else
     javac -nowarn --release 11 -classpath "$JAR" -d "$W/classes" $(find "$W/java" -name '*.java') 2> "$W/javac.log" \

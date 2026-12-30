@@ -118,6 +118,9 @@ fn start(v: &[String], embedded: Option<&[u8]>, spec: &Spec) -> Result<(), Strin
             out.as_ref(),
         );
     }
+    if let Some(done) = crate::lgp_link::listen_from(v, spec, &pack, opts.seed) {
+        return done;
+    }
     if v.iter().any(|a| a == crate::lgp_link::FLAG) {
         return crate::lgp_link::serve_stdio(spec, &pack, opts.seed);
     }

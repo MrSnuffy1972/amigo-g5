@@ -507,3 +507,64 @@ pub fn serve_stdio(spec: &Spec, pack: &Pack, seed: Option<u32>) -> Result<(), St
         std::io::BufWriter::new(std::io::stdout().lock()),
     )
 }
+
+/// The argument that serves `lgp-amiga/1` on a local socket (feature `lgp-remote`).
+pub const LISTEN_FLAG: &str = "--lgp-listen";
+
+/// Serves one client on `addr`, then returns. `abstract:NAME` is a Linux or Android abstract socket (what
+/// `adb forward tcp:0 localabstract:NAME` reaches, needing no Android permission); `tcp:127.0.0.1:PORT` is TCP.
+/// Only this machine is listened to: any other TCP address is refused.
+#[cfg(feature = "lgp-remote")]
+pub fn serve_listen(spec: &Spec, pack: &Pack, seed: Option<u32>, addr: &str) -> Result<(), String> {
+    let seed = seed.unwrap_or(DEFAULT_SEED);
+    let io = |e: std::io::Error| format!("listening on {addr}: {e}");
+    if let Some(a) = addr.strip_prefix("tcp:") {
+        let a: std::net::SocketAddr = a.parse().map_err(|_| format!("not an address: {a}"))?;
+        if !a.ip().is_loopback() {
+            return Err(format!("{a} is not a loopback address"));
+        }
+        let (c, _) = std::net::TcpListener::bind(a)
+            .map_err(io)?
+            .accept()
+            .map_err(io)?;
+        c.set_nodelay(true).map_err(io)?;
+        let r = std::io::BufReader::new(c.try_clone().map_err(io)?);
+        return serve(spec, pack, seed, r, std::io::BufWriter::new(c));
+    }
+    #[cfg(any(target_os = "linux", target_os = "android"))]
+    if let Some(name) = addr.strip_prefix("abstract:") {
+        #[cfg(target_os = "android")]
+        use std::os::android::net::SocketAddrExt;
+        #[cfg(target_os = "linux")]
+        use std::os::linux::net::SocketAddrExt;
+        use std::os::unix::net::{SocketAddr, UnixListener};
+        let a = SocketAddr::from_abstract_name(name).map_err(io)?;
+        let (c, _) = UnixListener::bind_addr(&a)
+            .map_err(io)?
+            .accept()
+            .map_err(io)?;
+        let r = std::io::BufReader::new(c.try_clone().map_err(io)?);
+        return serve(spec, pack, seed, r, std::io::BufWriter::new(c));
+    }
+    Err(format!("{addr}: use abstract:NAME or tcp:127.0.0.1:PORT"))
+}
+
+/// What a runner does with its arguments: `None` when they hold no `--lgp-listen`.
+pub fn listen_from(
+    args: &[String],
+    spec: &Spec,
+    pack: &Pack,
+    seed: Option<u32>,
+) -> Option<Result<(), String>> {
+    let i = args.iter().position(|a| a == LISTEN_FLAG)?;
+    let Some(addr) = args.get(i + 1) else {
+        return Some(Err("--lgp-listen needs an address".into()));
+    };
+    #[cfg(feature = "lgp-remote")]
+    return Some(serve_listen(spec, pack, seed, addr));
+    #[cfg(not(feature = "lgp-remote"))]
+    {
+        let _ = (addr, spec, pack, seed);
+        Some(Err("this build was made without lgp-remote".into()))
+    }
+}

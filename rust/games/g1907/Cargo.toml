@@ -17,6 +17,8 @@ native_engine = { path = "../../native_engine", default-features = false }
 serde_json = "1"
 
 [features]
+# test builds only (tools/native_package.sh --lgp-remote)
+lgp-remote = ["native_engine/lgp-remote"]
 default = ["desktop"]
 sdl = ["native_engine/sdl"]
 desktop = ["sdl", "native_engine/desktop"]

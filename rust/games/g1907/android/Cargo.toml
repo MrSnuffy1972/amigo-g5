@@ -13,3 +13,7 @@ path = "src/lib.rs"
 
 [dependencies]
 g1907 = { path = "..", default-features = false, features = ["sdl"] }
+
+[features]
+# test builds only (tools/native_package.sh --lgp-remote)
+lgp-remote = ["g1907/lgp-remote"]

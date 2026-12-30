@@ -5,6 +5,17 @@
 ### game
 (continued)
 
+- `frag_move_rts_306`: Short code fragment that copies 44 to a fixed memory address, then returns.
+- `frag_move_rts_307`: Short code fragment that copies 46 to a fixed memory address, then returns.
+- `frag_move_rts_21`: Short code fragment that copies 32 to a fixed memory address, then returns.
+- `frag_move_rts_22`: Short code fragment that copies 8 to a fixed memory address, then returns.
+- `frag_move_rts_23`: Short code fragment that copies 13 to a fixed memory address, then returns.
+- `frag_move_rts_24`: Short code fragment that copies 27 to a fixed memory address, then returns.
+- `frag_move_rts_25`: Short code fragment that copies 16 to a fixed memory address, then returns.
+- `dispatch_event_table`: Clears a byte at a global address, then calculates an index based on d2 and calls a routine from a table in a3.
+- `frag_move_rts_26`: Short code fragment that copies 1 to a fixed memory address, then returns.
+- `frag_move_rts_27`: Short code fragment that copies 2 to a fixed memory address, then returns.
+- `frag_move_rts_28`: Short code fragment that copies 3 to a fixed memory address, then returns.
 - `clears_flag_and_dispatches`: Clears the byte at a fixed global variable address to zero, then pushes the word constant 252 onto the stack as an argument and calls another routine that dispatches special command codes, before returning.
 - `copy_word_between_frame_pointers`: Loads a pointer from the argument at offset 8 relative to the frame pointer a5 and copies the word at offset -6 from that pointer onto itself, then returns.
 - `dispatch_table_and_events`: Calculates an index into a table, calls a routine from that table, and if a condition is met, calls a routine via a pointer and potentially calls another routine to handle input events.
@@ -697,6 +708,10 @@
 - `calculate_offset_and_update`: Calculates a value by adding a byte from a table to a product of another byte from a table and 6, stores this in a structure in a5, and updates the value to 1 or 0 based on specific conditions before performing an indirect jump.
 - `dispatch_indirect_address`: Unlinks a5, pops two 32-bit values from the stack into a4 and a0, increments the stack pointer by 8, and jumps to the address in a0.
 - `dispatch_via_table_7`: If a global variable is zero, it copies a value from one global variable to another, then uses a byte from a table to perform an indirect jump via a scaled index.
+- `dispatch_entity_event_result`: Calls dispatch_indexed_routine, then calls process_entity_event_and_dispatch with event code 19, a pointer to offset 82 of a4, and two flag bytes.
+- `frag_move_rts_152`: Short code fragment that copies a fixed memory address to a fixed memory address, then returns.
+- `traverse_linked_list_forward`: Loops starting from a global index: stores a global entity pointer into a slot in a table at that index, then checks offset 198 of the stored entity for a non-zero next-pointer.
+- `empty_stub_53`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_movea_clr_rts_8`: Short code fragment that copies the memory at an offset from a5 to a3, then clears the memory at a3, then returns.
 - `dispatch_via_table`: Decrements d4 by 1, checks if it is less than or equal to 2, and if not, uses a scaled version of d4 to fetch an address from a table and calls it; otherwise, it performs a stack cleanup and jumps to an address popped from the stack.
 - `dispatch_event_structure_data`: Checks a global byte against five and verifies a value in a table using an index derived from a structure offset.
@@ -981,6 +996,7 @@
 - `frag_move_bra_6`: Short code fragment that copies the memory at an offset from a3 to d0, then jumps to another point in the code.
 - `empty_stub_50`: Empty routine: returns to the caller immediately without doing anything.
 - `frag_moveq_move_bra_24`: Short code fragment that loads 0 into d2, then copies the memory at an offset from a3 to d2, then copies d2 to d0, then jumps to another point in the code.
+- `accumulate_bitmask_from_flags`: Clears a local byte accumulator, then tests seven signed-byte flags at offsets 79, 74, 80, 76, 81, 77, and 78 of the structure in a3; for each non-positive flag it calls add_and_store_byte with the corresponding bitmask value (1, 2, 4, 8, 16, 64, 128) to OR that bit into the accumulator.
 - `clear_byte_and_dispatch_handler`: Clears the byte at the address stored in the pointer at offset 12 of the frame in a5, sets d0 to zero, then branches to a shared exit path.
 - `update_and_branch_on_status`: Pushes a6 to the stack, links the frame, subtracts 12544 from a word at offset 14 of the frame and stores the result back to that offset, then branches to another routine if the new value is non-zero, otherwise it clears a word at offset -4 and branches elsewhere.
 - `frag_move_rts_146`: Short code fragment that copies 1 to a fixed memory address, then returns.
@@ -1368,11 +1384,3 @@
 - `frag_move_jsr_rts_11`: Short code fragment that copies 10 to the stack, then calls dispatches_special_command_codes, then returns.
 - `frag_lea_subq_cmpi_bls_moveq_asl_move_j_8`: Short code fragment that loads the address of a location in the code into a3, then subtracts 8 from d2, then compares d2 with 2, then branches if the comparison was lower or same (unsigned), then loads 255 into d2, then shifts d2 left by 1, then copies an indexed entry from a3 to d2, then calls another routine, then returns.
 - `call_load_table_pointer`: Call stub: calls load_table_pointer, then returns to its own caller.
-- `validate_and_jump_to_parameter`: Checks a byte at offset 230 of a structure pointed to by a global variable, and if it is zero, pushes two 16-bit values from global addresses, pushes a byte from a global address, calls validate_and_execute_jump, and stores the result in a global byte.
-- `process_and_call_structure_element`: Calls process_structure_element_index using a global address, calls execute_parameterized_data, increments a 16-bit value at offset 2 of the structure, and if the value at offset 0 is less than or equal to the value at offset 2, calls call_with_scaled_value.
-- `dispatches_conditional_helper_calls`: Clears a local byte, passes a constant word and a table value to one routine, and passes the address of the local byte to another to fill it in.
-- `load_and_dispatch_indexed_routine`: Saves a byte from a global variable, and if a byte at a global address is non-zero, copies a global pointer to another global variable, calls process_data_loop, calls load_conditional_bytes_from_table, and branches to another routine using a value from a table.
-- `clear_flag_and_recurse_conditionally`: Saves the address register a4 on the stack, clears a global variable to 0, calls another routine, then sets the global variable to 1.
-- `copy_global_word_and_call`: Copies a word between a global variable and a local slot in the frame, calls another routine with that value, then writes the local back to the global.
-- `dispatches_table_indexed_routine`: Clamps the value in d2 to a limit of 9, uses it to index a word table to get a displacement, calls the routine at that offset, then copies the byte at offset -10 from a5 into a global variable.
-- `frag_move_movea_link_unlk_rts_5`: Short code fragment that copies a4 to the stack, then copies a location in the code to a4, then creates a stack frame in a5, then removes the stack frame held in a5, then copies the top of the stack to a4, then returns.

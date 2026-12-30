@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (908688 top-level bytes in 4 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 4 of 4 units identical (bytes and relocations), 2 raw-word lines |
-| Functions named and described | pass, 36 of 36 named (0 author symbols), 36 of 36 described (8 by rule, 24 by the local model) |
+| Bytes classified (909718 top-level bytes in 5 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 5 of 5 units identical (bytes and relocations), 2 raw-word lines |
+| Functions named and described | pass, 38 of 38 named (0 author symbols), 38 of 38 described (8 by rule, 26 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 431 of 431 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 1201 of 1201 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1434 of 1434 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 661 |
-| code | 5030 |
+| code | 6060 |
 | data | 897363 |
 | padding | 2 |
 | unused | 5632 |
@@ -31,6 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 252 | 7 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 794 | 23 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 12 | 3 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 233 | 2 |
 
 ## Cases handled
 
@@ -40,6 +41,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 8 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - dragon ninja (1988)(imagine)[cr qtx]/Dragon Ninja (1988)(Imagine)[cr QTX].adf: blocks 2-10 (bytes 1024-5632) outside the filesystem hold data, not code (opcode density 0.020, entropy 2.61)
 - dragon ninja (1988)(imagine)[cr qtx]/Dragon Ninja (1988)(Imagine)[cr QTX].adf: blocks 22-1759 (bytes 11264-901120) outside the filesystem hold data, not code (opcode density 0.004, entropy 6.99)
+- 1 static segment(s), 1030 bytes: code static descent found outside every recovered unit (RECOV_STATIC)
 
 ## Cracktros (kept, not protection)
 
@@ -99,3 +101,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `bcd_adjust`: Performs binary-coded decimal adjustment on byte values using the add with carry instruction.
 - `frag_clr_move_rts_2`: Short code fragment that clears a fixed memory address (2 times in a row), then copies 0 to a fixed memory address (4 times in a row), then copies 15 to a fixed memory address, then returns.
 - `function_epilogue`: Function exit sequence shared or jumped to by a routine: restores saved registers or drops stack space, then returns to the caller.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `process_sound_channel_commands`: Dispatches on the low nibble of byte offset 2 in the structure at a6: value one selects a pitch or volume from a lookup table indexed by a nibble and stores it at offset 6 of the structure in a5, while value two adds or subtracts a nibble amount to a word at offset 0 of that structure.
+- `update_sprite_dma_entry`: Reads a four-byte entry from a table indexed by a counter in d1, extracts a nibble from byte offset 2 to index into a lookup table and a data table via a3, then adjusts positions of up to sixteen entries in the data table based on a global mode value.

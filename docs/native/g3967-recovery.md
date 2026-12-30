@@ -7,27 +7,27 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (2737032 top-level bytes in 325 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 240 of 240 units identical (bytes and relocations), 93 raw-word lines |
+| Byte-identical reassembly with vasm | pass, 240 of 240 units identical (bytes and relocations), 95 raw-word lines |
 | Functions named and described | pass, 312 of 312 named (0 author symbols), 312 of 312 described (164 by rule, 133 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 4613 of 4627 (99.70%) |
 | Recovered without load address (counted in proof 1, flagged) | 217334 bytes, 17 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8165 of 8215 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 8240 of 8291 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 974208 |
-| code | 28752 |
-| data | 1696045 |
-| padding | 12427 |
+| code | 28970 |
+| data | 1695826 |
+| padding | 12428 |
 | unused | 25600 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Hugo - Skaermtrolden (19xx)(Silverrock)(Dk)(Disk 1 of 3)[cr Amiga Masters].adf:type | 2 | 117 | 2 |
+| Hugo - Skaermtrolden (19xx)(Silverrock)(Dk)(Disk 1 of 3)[cr Amiga Masters].adf:type | 2 | 193 | 2 |
 | Hugo - Skaermtrolden (19xx)(Silverrock)(Dk)(Disk 1 of 3)[cr Amiga Masters].adf:hugo | 4 | 368 | 12 |
 | Hugo - Skaermtrolden (19xx)(Silverrock)(Dk)(Disk 1 of 3)[cr Amiga Masters].adf:bootblock | 1 | 10 | 1 |
 | Hugo - Skaermtrolden (19xx)(Silverrock)(Dk)[cr Amiga Masters][t +2 AFL](Disk 3 of 3).adf:bootblock | 1 | 10 | 1 |

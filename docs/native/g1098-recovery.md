@@ -7,20 +7,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (4448517 top-level bytes in 119 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 14 raw-word lines |
-| Functions named and described | pass, 6017 of 6017 named (0 author symbols), 6017 of 6017 described (2189 by rule, 3488 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 27260 of 27260 (100.00%) |
+| Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 15 raw-word lines |
+| Functions named and described | pass, 6184 of 6184 named (0 author symbols), 6184 of 6184 described (2251 by rule, 3590 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 27342 of 27342 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 13319 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 113899 of 113900 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 114702 of 114703 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1215430 |
-| code | 435634 |
-| data | 2797103 |
-| padding | 350 |
+| code | 445458 |
+| data | 2787277 |
+| padding | 352 |
 
 ## Code units
 
@@ -28,12 +28,12 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | game.slave | 1 | 1121 | 70 |
 | HDInstall | 19 | 3625 | 292 |
-| game | 118 | 89499 | 4106 |
+| game | 118 | 90064 | 4181 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 495 | 409 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 117 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 774 | 51 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2933 | 141 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2108 | 79 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2158 | 81 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3495 | 187 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2502 | 151 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4288 | 281 |
@@ -525,8 +525,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `clamp_and_update_indexed_byte`: Compares a byte at an offset in a structure with values from a table indexed by bytes in the structure, updating the byte with the smaller value, and then calls another routine if a specific byte is greater than five.
 - `frag_moveq_move_cmpi_bhi_movea_bra`: Short code fragment that loads 0 into d2, then copies the memory at an offset from a3 to d2, then compares d2 with 4, then branches if the comparison was higher (unsigned), then copies the memory at an offset from a3 to a2, then copies 1 to the memory at an offset from a2, then jumps to another point in the code.
 - `set_structure_byte`: Fetches a pointer from offset 208 of a structure in a3 and sets a byte at offset 212 of the pointed-to structure to 1, then returns.
+- `branch_to_event_handler_with_index`: Compares d2 against 5; if greater than 5 it sets d2 to negative one, doubles it, loads a word from a jump table at a PC-relative address, and calls that address via jsr.
 - `update_attribute_counters_loop`: Calls update_entity_attribute_counters, then enters a loop that loads a value from a table into a local variable and, if that value is non-zero, sets a byte at an offset within a structure pointed to by a pointer in a3.
 - `process_complex_event_structure`: Sets several bytes to 1 in a structure pointed to by a pointer at offset 208 of a3, then performs a series of conditional operations including string copying, UI text context initialization, entity attribute processing, and event dispatching based on various structure members and global pointers.
+- `render_entity_selection_screen`: Copies 40 bytes from a buffer at offset 93 of the structure in a4 to a local stack buffer, then loops up to 8 times reading entries from a table at offset 74 of a global pointer and converting each entry's byte value to a string via a number-to-string routine.
 - `frag_move_movea_link_jsr_tst_bne_bra`: Short code fragment that copies a4 to the stack, then copies a location in the code to a4, then creates a stack frame in a5, then calls process_event_and_update_status, then copies d0 to d2, then tests d2, then branches if the last result was not zero, then jumps to another point in the code.
 - `process_structure_task_and_dispatch_data`: Checks a global pointer and, if non-zero, copies data from a structure into a buffer using a loop, then calls several routines to copy strings and execute tasks based on the structure's contents.
 - `dispatch_parameter_records`: Copies a string from a structure in a3 to a buffer in a4 using a limit of 15, copies another string from offset 192 of a4 with a limit of 19, dispatches data, processes multiple strings from a global pointer, and manages linked list nodes.
@@ -590,6 +592,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `process_conditional_byte_update`: If a word at offset -4 of a structure is seven, it calls a routine to add and store a byte, then performs a comparison using another routine to update a byte in a structure; otherwise, it follows logic to decrement a value or find a string end.
 - `decrement_and_call_routine`: Tests a word at offset -6 of a5, and if it is not zero, pushes several values onto the stack and calls a routine using a pointer from a global variable, then decrements the word at offset -6 of a5 before returning.
 - `frag_subq_rts_10`: Short code fragment that subtracts 1 from the memory at an offset from a5, then returns.
+- `apply_entity_attribute_changes`: Copies up to six word-sized values from a local stack buffer into the attribute sub-structure at offset 16 of a global entity pointer, then stores two additional bytes at offsets 28 and 42.
 - `update_entity_status_byte_2`: Loads a pointer from a stack-based structure, reads a byte from offset 81 of the pointed-to structure, and if that byte equals 1, writes the value 4 to offset 79 of the structure; otherwise it writes the value 0 to offset 79.
 - `update_entity_stat_and_index`: Calculates an offset into a table using a value from a structure, compares a value at that offset with a field in the structure, and if smaller, performs a series of calculations involving division and table lookups to update various fields in the structure and calls add_and_store_byte, load_and_branch_to_table, and update_entity_and_index.
 - `update_entity_and_index`: Calculates a value by dividing a byte from a structure in a3 by a value from a5, calls load_and_branch_to_table, stores the result, calls add_and_store_byte twice, performs a comparison and conditional store, calls update_entity_stat_from_table and evaluate_and_update_index, and finally jumps to an address from the stack.
@@ -639,6 +642,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_addq_rts_16`: Short code fragment that adds 3 to the memory at an offset from a5, then returns.
 - `frag_addq_rts_17`: Short code fragment that adds 4 to the memory at an offset from a5, then returns.
 - `increment_stack_offset`: Adds 5 to a 16-bit value at offset -2 of a5 and returns.
+- `dispatch_entity_subroutine_by_type`: Subtracts 17 from d2 and compares against 8; if within range it loads a word from a jump table indexed by the adjusted value and calls that address via jsr.
 - `adjust_fixed_point_values`: Multiplies a value at offset 16 of a structure by 200 using fixed-point math and enters a loop that iteratively reduces this value by subtracting amounts retrieved from a table and another fixed-point calculation.
 - `process_negative_value_reduction_loop`: If a value at offset 16 of a structure is negative, it is converted to a positive value and a loop is entered that decrements this value using results from multiply_32bit_fixed_point_2.
 - `process_event_and_dispatch_logic`: Checks a global status flag and calls a routine to process an event; if successful, it performs complex calculations involving table lookups and bitwise operations to update offsets and indices within a structure, eventually calling several dispatch routines to execute logic based on loaded data.
@@ -1183,6 +1187,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_pea_bsr_rts_2`: Short code fragment that copies the memory at an offset from a5 to the stack, then pushes the address of the memory at an offset from a5 onto the stack, then calls another routine, then returns.
 - `dispatch_masked_byte_4`: Extracts a byte from an offset of 70 within a structure pointed to by a pointer at offset 14 of the structure in a5, calls another routine, and then uses the returned byte to index into a table to perform an indirect jump.
 - `sets_global_flag_and_calls_routine`: Stores the value 1 into a global variable and then calls another routine before returning.
+- `frag_tst_bne_move_clr_jsr_rts`: Short code fragment that tests the memory at an offset from a5, then branches if the last result was not zero, then copies the memory at an offset from a5 to the stack, then copies 23 to the stack, then clears the stack, then calls validate_structure_pointers, then returns.
 - `dispatch_via_table_4`: Compares d2 to 9, and if d2 is greater than 9, sets d2 to 65535.
 - `update_entity_attribute_and_dispatch`: Calculates a value by subtracting a byte at offset 70 of a structure from 127, stores the result at offset 69 of that structure, and then performs a series of conditional checks on bytes at offsets 56, 58, and 60 of the structure to call various subroutines or dispatch via a jump table.
 - `clear_byte_and_branch_2`: Loads a pointer from offset 12 of a structure in a5 into a3, clears a byte at offset 58 of that structure, and then either calls another routine after pushing a pointer and a zero byte onto the stack or branches to another location based on a test of a byte at offset -1 of the structure in a5.
@@ -1474,16 +1479,5 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_rts_314`: Short code fragment that copies 98 to a fixed memory address, then returns.
 - `frag_move_rts_287`: Short code fragment that copies 110 to a fixed memory address, then returns.
 - `frag_move_rts_288`: Short code fragment that copies 109 to a fixed memory address, then returns.
-- `frag_move_rts_306`: Short code fragment that copies 44 to a fixed memory address, then returns.
-- `frag_move_rts_307`: Short code fragment that copies 46 to a fixed memory address, then returns.
-- `frag_move_rts_21`: Short code fragment that copies 32 to a fixed memory address, then returns.
-- `frag_move_rts_22`: Short code fragment that copies 8 to a fixed memory address, then returns.
-- `frag_move_rts_23`: Short code fragment that copies 13 to a fixed memory address, then returns.
-- `frag_move_rts_24`: Short code fragment that copies 27 to a fixed memory address, then returns.
-- `frag_move_rts_25`: Short code fragment that copies 16 to a fixed memory address, then returns.
-- `dispatch_event_table`: Clears a byte at a global address, then calculates an index based on d2 and calls a routine from a table in a3.
-- `frag_move_rts_26`: Short code fragment that copies 1 to a fixed memory address, then returns.
-- `frag_move_rts_27`: Short code fragment that copies 2 to a fixed memory address, then returns.
-- `frag_move_rts_28`: Short code fragment that copies 3 to a fixed memory address, then returns.
 
 The function list continues in: g1098-recovery-functions-2.md, g1098-recovery-functions-3.md, g1098-recovery-functions-4.md, g1098-recovery-functions-5.md.

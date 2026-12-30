@@ -5,21 +5,6 @@
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 (continued)
 
-- `pushes_frame_byte_and_calls_again`: Pushes the byte at offset -1 from the frame pointer a5 onto the stack and calls a fixed routine with it as the argument, then returns.
-- `dispatch_table_loop_calls`: Repeatedly reads a 16-bit index from a word table in the global area, clamps it to a maximum of 80 by substituting -1 when it is larger, and calls the routine at the table-relative address it selects.
-- `calls_two_routines_then_branches`: Calls two routines at fixed absolute addresses in sequence, then branches unconditionally to a location just past the start of this block without storing or reading any data itself.
-- `call_chain_walker_then_jump`: Calls the chain-walking routine, then pops the frame link and two saved values from the stack and jumps through a pointer held at offset 8 from the frame base.
-- `build_message_pair_and_draw`: Copies a fixed 80-column string from a global text table into a stack buffer and a 15-character string into a second buffer, selecting alternate text (a status-dependent 15-character string) when a flag is set and scanning a 58-byte global table for specific code values.
-- `copy_text_and_dispatch_entries`: Copies one zero-terminated string from a global text table into an 80-byte stack buffer and passes it to a drawing or output routine, choosing between two table entries based on a flag byte on the stack.
-- `copy_string_then_dispatch_loop_2`: Copies a zero-terminated string from a global text table into a 80-byte stack buffer, then calls two routines to draw or output it and loops repeatedly while a flag byte at offset -2 from a5 stays non-zero.
-- `passes_frame_address_to_routine`: Pushes the address of a local buffer at offset -89 from the frame pointer a5 onto the stack and calls a fixed routine with it, then returns.
-- `pass_stack_slots_to_routine`: Pushes the addresses of two stack-frame slots at offsets -1 and -2 from a5 onto the stack, then calls another routine with them as arguments before returning.
-- `conditionally_calls_routine_on_flag`: Tests the byte at offset -89 from the frame pointer a5 and calls a fixed routine only when that byte is zero, otherwise it returns.
-- `call_stub`: Call stub: calls a routine at a fixed address outside this code unit, then returns to its own caller.
-- `dispatch_indexed_then_store_byte`: Compares d2 against 86 and, when it is higher, clamps d2 to -1 and doubles it, reads a word from the table addressed by a3 at that index and jumps through it with a computed call.
-- `pass_byte_then_pointer`: Pushes a byte from a global variable at offset -87 from a5 onto the stack and calls another routine, then pushes a long from a global variable at a fixed address and calls a second routine.
-- `scan_entities_and_clear_pointers`: Walks a linked list starting from a global variable, following the link at offset 398 of each node and setting a flag at offset 404 and a byte at offset 409 for entries whose pointer at offset 402 is nonzero.
-- `processes_linked_entity_list`: Walks a linked list whose current node pointer is kept at offset -4 from a5, and for each node whose entity field at offset 402 is nonzero it stores that value on the stack and calls another routine, then clears the field.
 - `copies_global_longword_to_itself`: Copies the longword in one global variable into another global variable, restores the frame and returns.
 - `accumulate_entries_then_render`: Walks a linked list of entries via a next pointer at offset 398, tallying counts for entries whose byte at offset 236 is at least 128 and whose flag at offset 407 is clear, using a helper call per entry to accumulate into two frame words.
 - `increments_counter_follows_link`: Adds 1 to the word at offset -8 from a5, loads a pointer from offset -4 from a5 into a3, copies the long at offset 398 of that structure into offset -4 from a5, then branches unconditionally to a point in another routine.
@@ -271,7 +256,7 @@
 - `forward_library_call_offset_48`: Places stack arguments into a0 and a1, loads a library base from a PC-relative slot into a6, adjusts the stack so the return address lands on the second argument slot, and jumps to the library routine at offset -48 from a6.
 - `store_pointer_to_global`: Stores a 32-bit value from an offset of a structure in a6 into a global variable.
 - `forward_single_arg_library_call`: Loads one stack argument into a1, fetches a library base from a PC-relative slot into a6, moves the return address over the argument on the stack, and jumps to the library routine at offset -366 from a6.
-- `call_library_vector_372_2`: Library stub: loads a library base from a global variable and calls the library function at offset minus 372 of that base, returning its result to the caller.
+- `call_c_move_2`: Library stub: loads its arguments and the graphics library base, calls CMove and returns its result to the caller.
 - `forward_three_arg_library_call`: Loads a1 from the stack, places the word arguments at the next two stack slots into d0 and d1, fetches a library base from a PC-relative slot into a6, rewrites the stack return address, and jumps to the library routine at offset -378 from a6.
 - `forward_library_call_offset_546`: Loads one stack argument into a0, fetches a library base from a PC-relative slot into a6, moves the return address over the argument, and jumps to the library routine at offset -546 from a6.
 - `pop_return_address_and_jump`: Pops the top stack longword into a0, discards the 4-byte slot beneath it by adding 4 to the stack pointer, and jumps to the address in a0.

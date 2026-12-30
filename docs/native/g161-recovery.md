@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (1191504 top-level bytes in 31 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 6 raw-word lines |
-| Functions named and described | pass, 864 of 864 named (0 author symbols), 864 of 864 described (415 by rule, 15 by the local model) |
+| Functions named and described | pass, 863 of 863 named (0 author symbols), 863 of 863 described (415 by rule, 14 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5435 of 5435 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 10736 of 10866 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 10792 of 10922 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 289383 |
-| code | 38198 |
-| data | 863752 |
+| code | 38702 |
+| data | 863248 |
 | padding | 171 |
 
 ## Code units
@@ -29,14 +29,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | game.slave | 1 | 1972 | 127 |
 | Boot | 1 | 43 | 1 |
 | Comic | 5 | 1111 | 69 |
-| Exit | 2 | 117 | 2 |
+| Exit | 2 | 208 | 2 |
 | Loader | 1 | 68 | 1 |
 | ReadMe | 1 | 47 | 1 |
 | Spidey | 8 | 6409 | 251 |
 | Music | 2 | 413 | 10 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 384 | 339 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 235 | 25 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 250 | 24 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 53 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 65 | 36 |
 
 ## Cases handled
@@ -900,7 +900,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_tst_beq_movea_jmp`: Short code fragment that tests d1, then branches if the last result was zero, then copies d1 to a1, then copies a fixed memory address to a6, then jumps to another point in the code.
 - `empty_stub_6`: Empty routine: returns to the caller immediately without doing anything.
 - `swap_global_pointers`: Swaps the values of two global variables, sets a byte at a global variable to zero, and sets a word at another global variable to one.
-- `fill_memory_block`: Fills a memory block with word values by processing four iterations of data, updating a counter and pointer in each loop iteration before storing final addresses in global variables.
 - `copy_word_sequence`: Copies 16 words from a source pointed to by a0 to a destination starting at a global variable, where each word is also written to an offset of 32 from the destination pointer, using a loop.
 - `set_handler_data_3`: The routine checks a pointer argument and, if non-zero, calls a function obtained from a global variable table.
 - `reset_object_flags_3`: The routine clears a byte at an offset in a structure pointed to by a parameter and sets two 32-bit fields to all ones, then calls another routine via an indirect pointer from a global variable and returns its result, or returns a constant if the parameter is zero.

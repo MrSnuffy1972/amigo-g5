@@ -204,7 +204,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `store_routine_results`: Calls another routine repeatedly, storing each returned value into a series of distinct longword locations in a global structure.
 - `copy_string_normalizing_spaces`: Copies a null-terminated string to a global buffer while collapsing runs of spaces into single spaces and trimming a leading newline.
 - `invoke_callbacks_when_flag_set`: Invokes three function pointers through a global object only when a flag is set, then returns the value produced by the third call.
-- `call_library_vector_408`: Library stub: loads a library base from a global variable and calls the library function at offset minus 408 of that base, returning its result to the caller.
+- `call_old_open_library_2`: Wrapper that calls the exec library function OldOpenLibrary and returns its result to the caller.
 - `return_constant`: Returns the constant an address in d0 to the caller without any other effect.
 - `call_function_pointer`: Calls a function pointer stored at a fixed offset from its own address and returns zero if the call returns zero.
 - `call_free_mem`: Wrapper that calls the exec library function FreeMem and returns its result to the caller.
@@ -345,7 +345,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `update_global_state`: Stores the value passed in register A0 into a global variable and writes the result of a called routine into a second global variable.
 - `call_table_then_secondary`: Invokes a routine through a pointer in a global table, storing its result in a global variable, and calls a second routine when the first result is non-zero.
 - `execute_indirect_function`: Calls a routine address stored in a global table and clears a related global variable, returning the result from the called routine.
-- `call_library_vector_36`: Library stub: loads a library base from a global variable and calls the library function at offset minus 36 of that base, returning its result to the caller.
+- `call_close`: Library stub: loads its arguments and the dos library base, calls Close and returns its result to the caller.
 - `read_byte_increment_index`: Reads a byte from a buffer using an incrementing index, clamping the index at a maximum and returning the byte or a sentinel value when the buffer is exhausted.
 - `increment_and_read_byte`: Increments a global counter and returns a byte read from a location computed from an incoming register and value.
 - `read_byte_if_zero`: Reads a byte from a buffer using an incrementing index and returns it when the input value is zero and the byte is a null terminator.
@@ -358,7 +358,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `loop_call_until_zero`: Saves the input value and repeatedly invokes another routine while decrementing a local copy, stopping when that copy reaches zero.
 - `compare_word_values`: Saves d1-d3 and a1/a6 to the stack, loads a word from a PC-relative address into d1, loads a pointer from a PC-relative address into a1, compares d1 to 2048, branches if d1 is less than 2048, compares d1 to a PC-relative word, branches if d1 is less than that word, stores the word from d1 into a PC-relative location, and branches to another routine.
 - `process_byte_loop`: Moves a byte from a structure in a1 at an offset determined by d1 to a structure in a0 and increments a0, increments d1, decrements d0, and if d0 is not zero, loops back to an earlier instruction; otherwise, it stores d1 in a global variable and branches to another routine.
-- `call_library_vector_42`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
+- `call_read`: Library stub: loads its arguments and the dos library base, calls Read and returns its result to the caller.
 - `return_constant_7`: Returns the constant an address in d0 to the caller without any other effect.
 - `poll_function_pointer_2`: Repeatedly calls a function pointer located at a fixed offset from the routine's address until the call returns a non-zero value, spinning in place between attempts.
 - `invoke_indirect_routine`: Invokes an indirect routine located at a fixed offset from the routine's address through a recovered jump table and then returns.

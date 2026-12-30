@@ -11,15 +11,15 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Functions named and described | pass, 14 of 14 named (0 author symbols), 14 of 14 described (2 by rule, 5 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 261 of 261 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 329 of 329 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 338 of 338 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 87158 |
-| code | 1196 |
-| data | 10934 |
+| code | 1234 |
+| data | 10896 |
 | padding | 728 |
 | unused | 802816 |
 
@@ -29,7 +29,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | ECO - A Game of Survival (1987)(Ocean)[cr Defjam][KS1.2].adf:DEFJAM | 1 | 185 | 5 |
 | ECO - A Game of Survival (1987)(Ocean)[cr Defjam][KS1.2].adf:bootblock | 1 | 18 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 43 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 52 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 79 | 3 |
 

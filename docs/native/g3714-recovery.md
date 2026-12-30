@@ -8,18 +8,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (915676 top-level bytes in 45 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 75 raw-word lines |
-| Functions named and described | pass, 365 of 365 named (0 author symbols), 365 of 365 described (135 by rule, 216 by the local model) |
+| Functions named and described | pass, 367 of 367 named (0 author symbols), 367 of 367 described (135 by rule, 217 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 2178 of 2178 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 491520 bytes, 193 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 8823 of 9146 instructions identical in start and length, 2 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 8866 of 9189 instructions identical in start and length, 2 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 3985 |
-| code | 12018 |
-| data | 472847 |
+| code | 12176 |
+| data | 472689 |
 | padding | 5962 |
 | unused | 420864 |
 
@@ -32,7 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Frankenstein (1992)(Zeppelin).adf:Frankenstein | 2 | 79 | 3 |
 | Frankenstein (1992)(Zeppelin).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2102 | 132 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 57 | 4 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 100 | 6 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 309 | 13 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 18 | 1 |
 | Frankenstein (1992)(Zeppelin).adf:QUARTEX.an address#unpacked (raw code file, load address unknown) | 1 | 0 | 0 |
@@ -255,6 +255,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `load_and_trap_exception_vector`: Loads the address of a data block 10 bytes ahead into a0, stores that pointer into a global long-word at offset 128, then executes a software trap instruction number 0.
 - `initialize_display_and_load_graphics`: Disables interrupts and DMA via custom registers, then clears all 32 color registers in a loop.
 - `copy_display_and_init_graphics`: Copies 4000 words from chip RAM at address 1024 into four interleaved destination buffers spaced 32768 bytes apart in fast RAM, then configures Amiga custom registers for display geometry (DDFSTRT, DDFSTOP, DIWSTRT, DIWSTOP), sets a COPPER list pointer, waits for the vertical retrace beam position to clear, and toggles DMA via DMACON with a COPJMP1 kick.
+- `wait_for_joystick_fire_then_clear_counter`: Loops polling bit 4 of the joystick fire button register at offset 4097 from a4, calling a pulse-pair routine with argument 1 while the button is held.
+- `send_pulse_pairs_with_delay`: Reads a byte from a global variable and sets bit 7 or bits 7 and 1 in it, then writes the inverted values to the byte at offset 256 of the structure in a4 a number of times given by a 16-bit register, inserting a fixed 520-iteration delay loop after each write.
 - `frag_jsr_clr_rts`: Short code fragment that calls another routine, then clears d0, then returns.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)

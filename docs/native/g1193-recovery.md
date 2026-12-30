@@ -7,27 +7,27 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (1802408 top-level bytes in 15 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 12 raw-word lines |
-| Functions named and described | pass, 1186 of 1186 named (0 author symbols), 1186 of 1186 described (635 by rule, 91 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 21578 of 21578 (100.00%) |
+| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 9 raw-word lines |
+| Functions named and described | pass, 1182 of 1182 named (0 author symbols), 1182 of 1182 described (634 by rule, 89 by the local model) |
+| Executed addresses (reference run) in recovered, described code | pass, 21702 of 21702 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 263045 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 32788 of 32788 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 32803 of 32803 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1295 |
-| code | 113342 |
-| data | 1012238 |
-| padding | 4301 |
+| code | 113410 |
+| data | 1012176 |
+| padding | 4295 |
 | unused | 671232 |
 
 ## Code units
 
 | file | hunks | instructions | functions |
 |---|---|---|---|
-| Gunboat (1991)(Accolade)[cr CSL][a2](Disk 1 of 2).adf:gb | 43 | 32569 | 1176 |
+| Gunboat (1991)(Accolade)[cr CSL][a2](Disk 1 of 2).adf:gb | 43 | 32584 | 1172 |
 | Gunboat (1991)(Accolade)[cr CSL][a2](Disk 1 of 2).adf:echo | 2 | 117 | 2 |
 | Gunboat (1991)(Accolade)[cr CSL][a2](Disk 1 of 2).adf:Crystal | 2 | 85 | 3 |
 | Gunboat (1991)(Accolade)[cr CSL][a2](Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
@@ -750,30 +750,34 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_20`: Short code fragment that jumps to another point in the code.
 - `frag_bra_21`: Short code fragment that jumps to another point in the code.
 - `frag_bra_move`: Short code fragment that jumps to another point in the code, then copies 27 to a fixed memory address, then jumps to another point in the code.
+- `jump_to_process_input_status_2`: Jump stub: passes control straight on to process_input_status_2.
+- `jump_to_frag_bra_move_subq_beq_clr`: Jump stub: passes control straight on to frag_bra_move_subq_beq_clr.
+- `jump_to_frag_bra_move_subq_beq_clr_2`: Jump stub: passes control straight on to frag_bra_move_subq_beq_clr.
+- `jump_to_frag_bra_move_subq_beq_clr_3`: Jump stub: passes control straight on to frag_bra_move_subq_beq_clr.
+- `jump_to_frag_bra_move_subq_beq_clr_4`: Jump stub: passes control straight on to frag_bra_move_subq_beq_clr.
 - `frag_bra_22`: Short code fragment that jumps to another point in the code.
 - `frag_bra_23`: Short code fragment that jumps to another point in the code.
-- `frag_ori_bclr_bra`: Short code fragment that merges 0 into the memory at a6 (advancing a6), then clears bit d0 of the memory at an offset from a0, then merges an address into the memory at a5 (advancing a5), then merges 29 into d0, then jumps to another point in the code.
+- `jump_to_frag_bra_move_subq_beq_clr_5`: Jump stub: passes control straight on to frag_bra_move_subq_beq_clr.
+- `jump_to_frag_bra_move_subq_beq_clr_6`: Jump stub: passes control straight on to frag_bra_move_subq_beq_clr.
+- `frag_ori_bra`: Short code fragment that merges 29 into d0, then jumps to another point in the code.
+- `jump_to_frag_bra_move_subq_beq_clr_7`: Jump stub: passes control straight on to frag_bra_move_subq_beq_clr.
 - `frag_bra_24`: Short code fragment that jumps to another point in the code.
 - `frag_bra_25`: Short code fragment that jumps to another point in the code.
-- `frag_ori_bra`: Short code fragment that merges 0 into the memory at an offset from a7, then merges 173 into d0, then jumps to another point in the code.
+- `jump_to_frag_bra_move_subq_beq_clr_8`: Jump stub: passes control straight on to frag_bra_move_subq_beq_clr.
+- `frag_ori_bra_2`: Short code fragment that merges 173 into d0, then jumps to another point in the code.
 - `frag_bra_26`: Short code fragment that jumps to another point in the code.
 - `frag_bra_27`: Short code fragment that jumps to another point in the code.
-- `frag_ori_bra_2`: Short code fragment that merges 0 into the memory at an offset from a5, then merges 191 into d0, then jumps to another point in the code.
+- `jump_to_frag_bra_move_subq_beq_clr_9`: Jump stub: passes control straight on to frag_bra_move_subq_beq_clr.
+- `frag_ori_bra_25`: Short code fragment that merges 191 into d0, then jumps to another point in the code.
+- `jump_to_frag_bra_move_subq_beq_clr_10`: Jump stub: passes control straight on to frag_bra_move_subq_beq_clr.
+- `jump_to_frag_bra_move_subq_beq_clr_11`: Jump stub: passes control straight on to frag_bra_move_subq_beq_clr.
 - `frag_bra_28`: Short code fragment that jumps to another point in the code.
 - `frag_bra_29`: Short code fragment that jumps to another point in the code.
+- `jump_to_frag_bra_move_subq_beq_clr_12`: Jump stub: passes control straight on to frag_bra_move_subq_beq_clr.
+- `jump_to_frag_bra_move_subq_beq_clr_13`: Jump stub: passes control straight on to frag_bra_move_subq_beq_clr.
+- `jump_to_frag_bra_move_subq_beq_clr_14`: Jump stub: passes control straight on to frag_bra_move_subq_beq_clr.
 - `frag_bra_30`: Short code fragment that jumps to another point in the code.
 - `frag_bra_move_subq_beq_clr`: Short code fragment that jumps to another point in the code, then copies a fixed memory address to d0, then subtracts 3 from d0, then branches if the last result was zero, then copies 13 to a fixed memory address, then copies 1 to a fixed memory address, then jumps to another point in the code, then clears a fixed memory address, then jumps to another point in the code.
-- `frag_move_moveq_bra`: Short code fragment that copies 55 to a fixed memory address, then loads 1 into d0, then copies d0 to a fixed memory address (2 times in a row), then jumps to another point in the code.
-- `frag_moveq_move_bra_clr`: Short code fragment that loads 0 into d0, then copies d0 to a fixed memory address (2 times in a row), then jumps to another point in the code, then copies 1 to a fixed memory address, then jumps to another point in the code, then clears a fixed memory address, then jumps to another point in the code.
-- `frag_move_moveq_bra_2`: Short code fragment that copies 57 to a fixed memory address, then loads 1 into d0, then copies d0 to a fixed memory address (2 times in a row), then jumps to another point in the code.
-- `manage_status_flags`: Clears global variables at offsets 37f, 37d, and sets offset 37e to zero.
-- `frag_move_moveq_bra_3`: Short code fragment that copies 49 to a fixed memory address, then loads 1 into d0, then copies d0 to a fixed memory address (2 times in a row), then jumps to another point in the code.
-- `frag_moveq_move_bra_clr_2`: Short code fragment that loads 0 into d0, then copies d0 to a fixed memory address (2 times in a row), then jumps to another point in the code, then copies 1 to a fixed memory address, then jumps to another point in the code, then clears a fixed memory address, then jumps to another point in the code.
-- `frag_move_moveq_bra_4`: Short code fragment that copies 51 to a fixed memory address, then loads 1 into d0, then copies d0 to a fixed memory address (2 times in a row), then jumps to another point in the code.
-- `frag_moveq_move_bra`: Short code fragment that loads 0 into d0, then copies d0 to a fixed memory address (2 times in a row), then jumps to another point in the code.
-- `frag_move_subq_bne_bra`: Short code fragment that copies a fixed memory address to d0, then subtracts 3 from d0, then branches if the last result was not zero, then copies 1 to a fixed memory address, then jumps to another point in the code.
-- `frag_move_bra_7`: Short code fragment that copies 8 to a fixed memory address, then jumps to another point in the code.
-- `process_input_status_2`: Processes input status by calling another routine to read hardware registers, then stores a processed bitmask and two related values into a structure pointed to by a register.
 - `process_linked_list`: Repeatedly calls a routine using a pointer retrieved from an offset of a global variable, continuing as long as the result is non-zero, then clears a global variable multiple times.
 - `calls_routine_with_bit_shifted_parameter`: Calls another routine using a function pointer from a global variable, passing a value from the first word of a structure shifted left by three bits, the second word of that structure, and several constant values.
 - `execute_callback_chain_4`: Performs a series of conditional checks on global variables and structure fields to call various routines, including managing memory, processing port lists, traversing callback lists, and calling library functions via specific offsets.
@@ -1023,13 +1027,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_45`: Short code fragment that jumps to another point in the code.
 - `frag_bra_46`: Short code fragment that jumps to another point in the code.
 - `frag_bra_47`: Short code fragment that jumps to another point in the code.
-- `frag_move_andi_bra`: Short code fragment that copies a fixed memory address to d0, then masks d0 with 2, then copies d0 to a fixed memory address, then jumps to another point in the code.
 - `frag_clr_bra_move_andi`: Short code fragment that clears a fixed memory address, then jumps to another point in the code, then copies a fixed memory address to d0, then masks d0 with 1, then copies d0 to a fixed memory address, then jumps to another point in the code.
 - `frag_move_bra_15`: Short code fragment that copies 1 to a fixed memory address, then jumps to another point in the code.
-- `frag_move_ori_bra`: Short code fragment that copies a fixed memory address to d0, then merges 1 into d0, then copies d0 to a fixed memory address, then jumps to another point in the code.
-- `frag_move_bra_16`: Short code fragment that copies 2 to a fixed memory address, then jumps to another point in the code.
-- `frag_move_ori_bra_2`: Short code fragment that copies a fixed memory address to d0, then merges 2 into d0, then copies d0 to a fixed memory address, then jumps to another point in the code.
-- `configure_execution_parameters`: Configures execution parameters based on input values, updates table entries, performs scaled division operations, and manages coordinate list processing with various offsets and conditions.
 - `iterate_coordinate_list_recursively`: Iterates through a byte list by performing recursive calls and updates a global variable to zero.
 - `process_coordinate_list_recursively_2`: Iterates through a list of bytes, performing recursive calls using values from the list and a running sum, and continues until it encounters a byte with the high bit set.
 - `count_list_elements`: Iterates through a list of bytes starting at a pointer, incrementing a counter for every byte encountered that is less than 128, and then calls another routine with the pointer and the calculated count.
@@ -1060,10 +1059,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_bra_37`: Short code fragment that jumps to another point in the code.
 - `frag_bra_38`: Short code fragment that jumps to another point in the code.
 - `frag_bra_move_2`: Short code fragment that jumps to another point in the code, then copies 146 to the memory at an offset from a5, then jumps to another point in the code.
-- `frag_move_bra_9`: Short code fragment that copies 147 to the memory at an offset from a5, then jumps to another point in the code.
-- `frag_move_bra_10`: Short code fragment that copies 145 to the memory at an offset from a5, then jumps to another point in the code.
-- `frag_move_bra_12`: Short code fragment that copies 153 to the memory at an offset from a5, then jumps to another point in the code.
-- `frag_move_bra_13`: Short code fragment that copies 151 to the memory at an offset from a5, then jumps to another point in the code.
+- `frag_bra_move_3`: Short code fragment that jumps to another point in the code, then copies 146 to the memory at an offset from a5, then jumps to another point in the code.
 - `initialize_global_pointers`: Calls a routine with various constant parameters and stores the returned values into a series of global variables, occasionally calling another routine if a return value is zero.
 - `empty_stub_7`: Empty routine: returns to the caller immediately without doing anything.
 - `execute_bytecode_script_sequence`: Sets a global flag and executes a sequence of bytecode instructions that configure port signals, update dual coordinates, and process coordinate lists.

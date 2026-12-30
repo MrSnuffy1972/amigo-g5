@@ -136,6 +136,14 @@ fn read(mut b: &[u8]) -> Result<Vec<(String, Vec<u8>)>, String> {
 use Req::{Restore, L};
 
 #[test]
+fn state_gives_the_games_values_as_they_are_now() {
+    let reqs = [L("input L"), L("step 2"), L("state"), L("quit")];
+    let out = talk(&spec(false, false), 1, &reqs);
+    let a = read(&out).unwrap();
+    assert_eq!(a[3].0, "state x=fffffffffffffffe keys=0");
+}
+
+#[test]
 fn every_verb_answers_as_lgp_reads_it() {
     let reqs = [
         L("step 2"),
@@ -160,7 +168,7 @@ fn every_verb_answers_as_lgp_reads_it() {
             "lgp-amiga/1 50 1",
             "ok 2",
             "pc -",
-            "state -",
+            "state x=0 keys=0",
             "frame 2 2 2 16",
             "audio 0 44100 2 7056",
             "audio 2 44100 2 0",

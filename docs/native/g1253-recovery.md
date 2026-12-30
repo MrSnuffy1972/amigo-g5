@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (7683052 top-level bytes in 36 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 14 of 14 units identical (bytes and relocations), 817 raw-word lines |
 | Functions named and described | pass, 1402 of 1402 named (0 author symbols), 1402 of 1402 described (458 by rule, 861 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 11571 of 11571 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 12093 of 12093 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 932633 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 28377 of 28421 instructions identical in start and length, 0 mismatches |
 
@@ -48,7 +48,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - Plan9FromOuterSpace_v1.2a/Plan9FromOuterSpace_v1.2a_hdf/Plan9FromOuterSpace/data/GDisk1.dat: high-entropy data file (7.68 bits/byte), classified as packed data
 - Plan9FromOuterSpace_v1.2a/Plan9FromOuterSpace_v1.2a_hdf/Plan9FromOuterSpace/data/p9p_a.cmp: high-entropy data file (7.78 bits/byte), classified as packed data
 - 27 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
-- runtime segment an address (play-rs-m1500): 87 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-deep-sfsfw1-1): 87 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 104 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -206,9 +206,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `frag_move_bsr_tst_beq_bra`: Short code fragment that copies 1006 to d2, then calls another routine, then tests d0, then branches if the last result was zero, then calls another routine, then jumps to another point in the code.
 - `empty_stub_3`: Empty routine: returns to the caller immediately without doing anything.
 - `call_library_vector_30`: Library stub: loads a library base from a global variable and calls the library function at offset minus 30 of that base, returning its result to the caller.
-- `call_library_vector_42`: Library stub: loads a library base from a global variable and calls the library function at offset minus 42 of that base, returning its result to the caller.
-- `call_library_vector_48`: Library stub: loads a library base from a global variable and calls the library function at offset minus 48 of that base, returning its result to the caller.
-- `call_library_vector_36`: Library stub: loads a library base from a global variable and calls the library function at offset minus 36 of that base, returning its result to the caller.
+- `call_read`: Library stub: loads its arguments and the dos library base, calls Read and returns its result to the caller.
+- `call_write`: Library stub: loads its arguments and the dos library base, calls Write and returns its result to the caller.
+- `call_close`: Wrapper that calls the dos library function Close and returns its result to the caller.
 - `call_close_library`: Wrapper that calls the exec library function CloseLibrary and returns its result to the caller.
 
 ### plan9
@@ -1066,9 +1066,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
-- `verify_xor_checksum_and_walk_tree`: If a global pointer is null, it walks a linked tree of 5-byte header nodes using a checksum-based decode routine and stores the final node pointer back to the global.
-- `xor_bytes_and_subtract_from_word`: Reads four bytes sequentially from the buffer in a0, XOR-accumulates them into d0, then reads a 16-bit word and subtracts the accumulated byte value from it.
-- `decode_bytes_with_xor_constants`: Reads four bytes from offsets 0 through 3 of the structure in a2, each XORed with a distinct constant (decimal 170, 120, 85, and 255 respectively).
+- `verify_or_traverse_record_chain`: When d0 is nonzero, it computes a hash from the decoded structure in a2 and pointer values, then loops through bytes of the buffer in a4 comparing each byte (combined with an index and XORed with the hash) against expected values stored after offset 5 of the record; returns -1 on mismatch or 0 on full match.
+- `checksum_and_subtract_from_word`: Reads four bytes from the buffer in a0, XOR-accumulates them into d0, then reads a 16-bit word from the next two bytes and subtracts the accumulated XOR value from it, returning the result in d0.
+- `decode_bytes_with_xor_constants`: Reads four bytes at offsets 0 through 3 of the structure in a2, each XORed with a distinct constant (170, 120, 85, and 255 respectively), placing offset-3 result into a1, offset-2 result into a0, offset-1 result into d1, and offset-0 result into d0.
 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 

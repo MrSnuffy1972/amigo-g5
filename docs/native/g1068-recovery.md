@@ -7,19 +7,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | proof | result |
 |---|---|
 | Bytes classified (3638448 top-level bytes in 21 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 70 raw-word lines |
-| Functions named and described | pass, 398 of 398 named (0 author symbols), 398 of 398 described (36 by rule, 328 by the local model) |
+| Byte-identical reassembly with vasm | pass, 7 of 7 units identical (bytes and relocations), 69 raw-word lines |
+| Functions named and described | pass, 396 of 396 named (0 author symbols), 396 of 396 described (35 by rule, 328 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 937 of 937 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 5120 bytes, 49 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 6594 of 6595 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 6583 of 6583 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| asset | 32279 |
-| code | 21526 |
-| data | 2871641 |
+| asset | 32339 |
+| code | 21496 |
+| data | 2871611 |
 | padding | 810 |
 | unused | 712192 |
 
@@ -32,7 +32,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 3 of 4).adf:bootblock | 1 | 44 | 3 |
 | Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 4 of 4).adf:bootblock | 1 | 44 | 3 |
 | logged disk load from Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf boot-block load | 1 | 116 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5420 | 336 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5408 | 334 |
 | Mortal Kombat II (1994)(Acclaim)[cr PSG](Disk 1 of 4)[a2].adf bytes 1024-6144 (code never loaded by a reference run) | 1 | 878 | 49 |
 
 ## Cases handled
@@ -381,7 +381,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `refill_bit_buffer_from_a3_stream`: Adds d1 back into d7, shifts d6 right by d7, swaps d6, advances a3 by four and loads two bytes backwards into d6 with a byte swap, then resets d7 to sixteen minus d1.
 - `concatenate_memory_bytes`: The routine reads three consecutive bytes from a pointer and concatenates them into a single value.
 - `generate_bitmask_table`: Iterates through a list to calculate and store bitmask values and related metadata into a table.
-- `undecodable_bytes`: Undecodable bytes (unverified code): the bytes at this entry do not decode as valid 68000 code, so the decompiler stopped here and no behaviour is claimed.
 - `initialize_game_subsystems`: Loads two data tables with values 258 and 259 via copy and math routines, sets a global word to 32906, fills memory buffers, clears a block, stores byte 1 at offset 3123 and word 48 at offset 7442, then calls a sequence of subroutines checking a global status byte after each one.
 - `clear_memory_block_2`: Clears several 16-bit and 8-bit global variables and writes the values 8, 1, and 15 to specific memory locations.
 - `preserve_and_execute_sequence`: Pushes two words from global memory onto the stack, clears a word at a global address, calls several routines, and restores the original words from the stack to their global locations before returning.
@@ -410,7 +409,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `fetch_scaled_table_value`: Calls return_clamped_byte, doubles the result, and uses it as an offset to fetch a word from a table in a0.
 - `clamp_global_variable_range`: Adds a 16-bit value from a register to a global variable, then clamps the resulting value between 0 and 9 before storing it back to the global variable.
 - `load_value_from_table`: Uses a returned index to fetch a longword from a table and stores it in a global variable.
-- `frag_moveq_tst_bmi_addq_rts`: Short code fragment that loads 0 into d0, then tests a fixed memory address, then branches if the last result was negative, then adds 1 to d0, then tests a fixed memory address, then branches if the last result was negative, then adds 1 to d0, then returns.
 - `check_status_flags`: Checks two word-sized global variables and returns 0, 1, or 2 based on whether they are non-zero.
 - `increment_and_clamp_value`: Increments a word in a global variable and resets it to 0 if the result is 9 or greater.
 - `zero_multiple_globals`: Sets a global variable to zero multiple times.

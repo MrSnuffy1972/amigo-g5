@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901360 top-level bytes in 48 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 8 raw-word lines |
+| Bytes classified (901694 top-level bytes in 50 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 9 raw-word lines |
 | Functions named and described | pass, 1316 of 1316 named (93 author symbols), 1316 of 1316 described (620 by rule, 602 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 767 of 767 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 19174 bytes, 15 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 26087 of 26089 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 26190 of 26192 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 241484 |
-| code | 87846 |
+| code | 88180 |
 | data | 176358 |
 | padding | 12696 |
 | unused | 382976 |
@@ -35,11 +35,14 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Blitzkrieg - Battle at the Ardennes (1987)(CDS).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 40 | 1 |
 | dec 16 0800 germans (raw code file, load address unknown) | 1 | 173 | 15 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 99 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 0 |
 
 ## Cases handled
 
 - runtime segment an address: 40 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - blitzkrieg - battle at the ardennes (1987)(cds)/Blitzkrieg - Battle at the Ardennes (1987)(CDS).adf:wgames/dec 16 0800 germans: raw code file no run loaded verbatim: recovered position-independently (load address unknown)
+- 2 static segment(s), 334 bytes: code static descent found outside every recovered unit (RECOV_STATIC)
 - 1 never-loaded region(s), 19174 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)

@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (923744 top-level bytes in 2 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 2 of 2 units identical (bytes and relocations), 1 raw-word lines |
+| Bytes classified (923832 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 1 raw-word lines |
 | Functions named and described | pass, 3 of 3 named (0 author symbols), 3 of 3 described (3 by rule, 0 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 5 of 5 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 922624 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 26 of 26 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 46 of 46 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| code | 74 |
-| data | 923670 |
+| code | 142 |
+| data | 923690 |
 
 ## Code units
 
@@ -26,6 +26,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 26 | 3 |
 | Tearaway Thomas (1992)(Soundware)[o].adf blocks 2-1803 (bytes 1024-923648) (code never loaded by a reference run, load address unknown) | 1 | 0 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 20 | 0 |
 
 ## Cases handled
 
@@ -35,9 +36,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - reference crashes at an address (OSHLE RUNAWAY: PC reached an address after an address (op 732E) A7=an address (A7)=an address, slid to exec.library -an address): 581 executed addresses of the slide through empty memory after it (an address) are not game code and are excluded from proof 4
 - prefix run f150 ignored: it logged 120730 PCs the canonical run never executed (not a prefix of it)
 - prefix run f300 ignored: it logged 120730 PCs the canonical run never executed (not a prefix of it)
-- runtime segment an address (play-lgpwide): 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address (play-lgpc04): 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate
 - Tearaway Thomas (1992)(Soundware)[o].adf blocks 2-1803 (bytes 1024-923648) (code never loaded by a reference run, load address unknown): never-loaded code-like bytes recovered position-independently (load address unknown, 0 of 922624 bytes decode)
+- 1 static segment(s), 88 bytes: code static descent found outside every recovered unit (RECOV_STATIC)
 - 1 never-loaded region(s), 922624 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)

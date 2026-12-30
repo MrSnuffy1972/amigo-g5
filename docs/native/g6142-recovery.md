@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (921024 top-level bytes in 6 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 8 of 8 units identical (bytes and relocations), 72 raw-word lines |
-| Functions named and described | pass, 177 of 177 named (0 author symbols), 177 of 177 described (82 by rule, 85 by the local model) |
+| Bytes classified (921344 top-level bytes in 8 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 10 of 10 units identical (bytes and relocations), 73 raw-word lines |
+| Functions named and described | pass, 178 of 178 named (0 author symbols), 178 of 178 described (82 by rule, 85 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 592 of 592 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3069 of 3069 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3160 of 3160 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 77238 |
-| code | 12350 |
-| data | 825605 |
+| code | 12648 |
+| data | 825627 |
 | padding | 199 |
 | unused | 5632 |
 
@@ -35,6 +35,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 26 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 523 | 29 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 534 | 27 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 43 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 48 | 0 |
 
 ## Cases handled
 
@@ -52,6 +54,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - cosmic pirate (1988)(zippo games)/Cosmic Pirate (1988)(Zippo Games).adf: blocks 24-29 (bytes 12288-15360) outside the filesystem hold data, not code (opcode density 0.012, entropy 5.09)
 - cosmic pirate (1988)(zippo games)/Cosmic Pirate (1988)(Zippo Games).adf: blocks 170-695 (bytes 87040-356352) outside the filesystem hold data, not code (opcode density 0.004, entropy 5.88)
 - cosmic pirate (1988)(zippo games)/Cosmic Pirate (1988)(Zippo Games).adf: blocks 697-1759 (bytes 356864-901120) outside the filesystem hold data, not code (opcode density 0.002, entropy 6.35)
+- 2 static segment(s), 320 bytes: code static descent found outside every recovered unit (RECOV_STATIC)
 
 ## Cracktros (kept, not protection)
 
@@ -261,3 +264,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `copy_sprite_words_and_wait`: Writes d2 to DMACON, then copies 11 words from a source table (offset by d0) into the structure pointed to by a1.
 - `spin_short_delay_loop`: Counts a loop variable down from five hundred and twelve to zero and returns, giving a short busy-wait delay.
 - `enable_dma_then_delay`: Writes to DMACON with bit 15 set to enable DMA channels, then calls another routine that counts a loop variable down from five hundred and twelve to zero as a short busy-wait delay before returning.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `frag_divu_swap_addi_move_clr_dbra_rts`: Short code fragment that divides d0 by 10 (unsigned), then swaps the halves of d0, then adds 48 to d0, then copies d0 to the memory at a1 (advancing a1), then clears d0, then swaps the halves of d0, then loops back while counting down d2, then returns.

@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (901264 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 11 of 11 units identical (bytes and relocations), 4 raw-word lines |
+| Bytes classified (901272 top-level bytes in 14 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 12 of 12 units identical (bytes and relocations), 4 raw-word lines |
 | Functions named and described | pass, 153 of 153 named (0 author symbols), 153 of 153 described (46 by rule, 99 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 640 of 640 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 3188 of 3188 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 3189 of 3189 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 232 |
-| code | 10280 |
+| code | 10288 |
 | data | 111899 |
 | padding | 3173 |
 | unused | 775680 |
@@ -38,6 +38,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Total Eclipse (1989)(Incentive Software)[b].adf:bootblock | 1 | 18 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 0 |
 
 ## Cases handled
 
@@ -47,6 +48,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - total eclipse (1989)(incentive software)[b]/Total Eclipse (1989)(Incentive Software)[b].adf:c/SetMap: TNM Cruncher 1.1 (xfd) stream found by ancient scan (3488 -> 4500 bytes) but only 0 of 3 sampled windows are in reference RAM: not used
 - self-modifying code at an address (16 bytes change between runtime segment an address (play-deep-b3gdf1) and runtime segment an address): both forms recovered; writer: not identified statically (indirect store)
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 3 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 2 jump target, 1 displacement
+- 1 static segment(s), 8 bytes: code static descent found outside every recovered unit (RECOV_STATIC)
 
 ## Cracktros (kept, not protection)
 

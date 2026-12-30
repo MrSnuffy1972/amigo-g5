@@ -16,6 +16,9 @@ sdl2 = { version = "0.37", optional = true }
 
 [features]
 default = ["desktop"]
+# `--lgp-listen`: the lgp-amiga/1 build side on a local socket, so a desktop drives a running app (Android over
+# `adb forward`). For test builds only: a shipping build is made without it.
+lgp-remote = []
 sdl = ["dep:sdl2"]
 # SDL2 built from source and linked in, so a desktop binary needs no DLL (as the G5 play binary, docs/G5-PLAYABLE.md).
 # Android turns this off and links the prebuilt libSDL2.so the APK carries.

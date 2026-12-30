@@ -27,7 +27,12 @@ pub struct Run {
 pub fn run(spec: &Spec, pack: &Pack, opts: &Options, r: &Run) -> Result<u32, String> {
     // `--lgp-amiga1` turns any headless run (the program's `--ticks`, or a game's `headless` example) into the
     // `lgp-amiga/1` build; its ticks and outputs are then LGP's to ask for.
-    if std::env::args().any(|a| a == crate::lgp_link::FLAG) {
+    let args: Vec<String> = std::env::args().collect();
+    if let Some(done) = crate::lgp_link::listen_from(&args, spec, pack, opts.seed) {
+        done?;
+        return Ok(0);
+    }
+    if args.iter().any(|a| a == crate::lgp_link::FLAG) {
         crate::lgp_link::serve_stdio(spec, pack, opts.seed)?;
         return Ok(0);
     }

@@ -220,7 +220,10 @@ impl Assets {
             let period = int(&e["period"])? as u16;
             let name = e["name"].as_str().ok_or("sfx: no name")?;
             sfx.push(Sfx {
-                sample: p.sample(name, PAULA_CLOCK / period.max(1) as f32 * frame_clock_scale())?,
+                sample: p.sample(
+                    name,
+                    PAULA_CLOCK / period.max(1) as f32 * frame_clock_scale(),
+                )?,
                 period,
                 volume: int(&e["volume"])?.clamp(0, 64) as u8,
                 duration: int(&e["duration"])? as u16,
@@ -312,7 +315,10 @@ mod tests {
             assert_eq!(s, 1.0, "the off switch gives the plain clock");
             return;
         }
-        assert!((s * 882.0 - ORIGINAL_FRAME_CC * 44100.0 / PAULA_CLOCK as f64).abs() < 0.01, "{s}");
+        assert!(
+            (s * 882.0 - ORIGINAL_FRAME_CC * 44100.0 / PAULA_CLOCK as f64).abs() < 0.01,
+            "{s}"
+        );
         assert!((s - 1.0038).abs() < 0.0001, "{s}");
     }
 

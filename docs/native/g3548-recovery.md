@@ -6,19 +6,19 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (1802416 top-level bytes in 67 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 26 of 26 units identical (bytes and relocations), 4 raw-word lines |
-| Functions named and described | pass, 405 of 405 named (0 author symbols), 405 of 405 described (141 by rule, 200 by the local model) |
+| Bytes classified (1802626 top-level bytes in 71 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 30 of 30 units identical (bytes and relocations), 4 raw-word lines |
+| Functions named and described | pass, 395 of 395 named (0 author symbols), 395 of 395 described (136 by rule, 195 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 738 of 738 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 13367 of 13367 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 13402 of 13402 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 64369 |
-| code | 42246 |
+| code | 42456 |
 | data | 1149602 |
 | padding | 14231 |
 | unused | 531968 |
@@ -35,11 +35,11 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Path | 2 | 117 | 2 |
 | KickMem | 1 | 13 | 1 |
 | Assign | 1 | 938 | 7 |
-| EndCLI | 2 | 208 | 6 |
-| Dir | 2 | 903 | 42 |
+| EndCLI | 2 | 208 | 3 |
+| Dir | 2 | 903 | 38 |
 | Cls | 3 | 19 | 1 |
 | Execute | 1 | 1182 | 33 |
-| CD | 2 | 494 | 15 |
+| CD | 2 | 494 | 12 |
 | EndIf | 1 | 2 | 1 |
 | If | 2 | 480 | 17 |
 | IconX | 2 | 404 | 8 |
@@ -53,6 +53,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Eskadra (1996)(LK Avalon)(Pl)[b](Disk 1 of 2).adf:bootblock | 1 | 10 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 5 | 5 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 13 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 0 |
 
 ## Cases handled
 
@@ -72,6 +76,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - runtime segment an address: 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address: 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - eskadra (1996)(lk avalon)(pl)[b](disk 2 of 2)/Eskadra (1996)(LK Avalon)(Pl)[b](Disk 2 of 2).adf: boot area holds bytes but the checksum is invalid, so Kickstart never runs it
+- 4 static segment(s), 210 bytes: code static descent found outside every recovered unit (RECOV_STATIC)
 
 ## Cracktros (kept, not protection)
 
@@ -270,9 +275,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `find_max_and_prepare_buffer_5`: Walks a linked list of entries to find the maximum value stored in a field, then allocates a buffer via a system call, writes the maximum as its first long word followed by sequential words starting from a fixed address incremented by two each step.
 - `frag_move_bra_5`: Short code fragment that copies d1 to d0, then jumps to another point in the code.
 - `reset_gfx_display_resources`: Sets flags in a structure via an OR operation, then makes multiple indirect calls through a function pointer to reset display-related fields including clearing entries at computed offsets, updating counters at offsets 564 and 568, and decrementing a reference count at offset 4 of a table indexed by a scaled value.
-- `frag_moveq_movea_jsr_lsl_move_bra`: Short code fragment that loads 16 into d0, then copies the memory at an offset from a2 to a4, then calls the routine whose address is in a5, then shifts d1 left by 2, then copies an indexed entry from a0 to d2, then shifts d2 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then jumps to another point in the code.
-- `add_offset_call_and_check_result`: Adds 3 to the long at offset 4 of the structure in a1 and stores the result in d2, then loads the long at offset 0 into d1.
-- `frag_move_lsl_tst_bne_moveq_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies an indexed entry from a0 to the memory at an offset from a1, then tests the memory at an offset from a1, then branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
 
 ### Dir
 
@@ -291,13 +293,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `dispatch_event_type_codes`: Reads a 32-bit event type code at offset 552 of the structure in a1 and compares it against six constant values (35, 37, 39, 40, 63, 124), branching to one of several handler routines based on which value matches.
 - `frag_moveq_add_bra`: Short code fragment that loads 1 into d1, then adds the memory at an offset from a1 to d1, then jumps to another point in the code.
 - `frag_bra_5`: Short code fragment that jumps to another point in the code.
-- `copy_bytes_between_table_positions`: Reads a byte from the table in a0 at an index derived from d1 and another from d2, stores them into offsets 8, 12, and 16 of the structure in a1, then loops copying a byte from one position in the table to another using indices from the structure fields.
-- `frag_move_add_lsl_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then adds the memory at an offset from a1 to d1, then copies the memory at a1 to d2, then shifts d2 left by 2, then copies d1 to an indexed entry from a0, then jumps to the address in a6.
 - `initialize_directory_search_state`: Clears offset 12 of the structure in a1, computes an index from d2 shifted left by 2 minus 1 and stores it at offset 16.
 - `frag_addq_move_cmp_bge_moveq_jmp`: Short code fragment that adds 1 to the memory at an offset from a1, then copies the memory at an offset from a1 to d1, then compares d1 with the memory at an offset from a1, then branches if the comparison was greater or equal, then loads 255 into d1, then jumps to the address in a6.
 - `populate_directory_entry_from_disk`: Writes two bytes from offsets 11 and 15 of the structure in a1 into a buffer indexed by offset 0 shifted left by 2.
-- `copy_byte_and_call_handler_per_element`: Copies a byte from the table in a0 at an index derived from d2 to another position derived from d1, then reads a value from the structure in a1 into offset 8.
-- `indirect_jump_stub`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
 - `allocate_memory_blocks_conditionally`: Calls an allocation routine via a5 with operation code 16 and size 1, storing the result in offset 4 of the structure in a1.
 - `frag_move_lsl_jmp`: Short code fragment that copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at an offset from a2 to an indexed entry from a0, then copies the memory at an offset from a1 to d1, then shifts d1 left by 2, then copies the memory at a1 to an indexed entry from a0, then copies the memory at an offset from a1 to the memory at an offset from a2, then jumps to the address in a6.
 - `frag_bne_moveq_jmp`: Short code fragment that branches if the last result was not zero, then loads 0 into d1, then jumps to the address in a6.
@@ -366,9 +364,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - `initialize_cdrom_drive_state`: Toggles a bit at the address in a3, computes word-offset pointers into the drive structure at a1 (storing them at offsets 208, 212, and 444) and copies two of those values into the state block at a2 (offsets 608 and 612).
 - `send_cd_rom_disk_commands`: Sends multiple sub-commands to a CD-ROM device handler by calling through a function pointer in a5 with command code 728 decimal.
 - `issue_cd_rom_disk_commands`: Sends a sequence of command 728 (decimal) to a device handler through a function pointer in a5, issuing multiple sub-commands with parameters from offsets in the structures pointed to by a1 and a2.
-- `compare_and_update_state_fields`: Compares the long values at offsets 604 and 600 of the structure in a2, calling through a5 with various arguments when they differ or when offset 608 is nonzero.
-- `initialize_entry_and_call_handler`: Stores an indexed long from a table in a0 into offset 4 of the structure in a1, then stores the index at offset 40 and a value from offset 612 of a2 at offset 44.
-- `indirect_jump_stub_2`: Jump stub: passes control to an address held in or computed from register a6, so the target is only known at run time.
 - `finalize_directory_entry_allocation`: If d4 is nonzero branches ahead; otherwise writes a zero byte into the buffer in a0 indexed by d2 shifted left by 2, decrements offset 8 of the structure in a1, and if that field is not zero branches to another routine.
 - `resolve_directory_entry_indices`: Copies offset 0 of the structure in a1 into offset 12, then if nonzero branches to another routine.
 - `initialize_directory_entry_fields`: Calls a helper three times via function pointer to read values into offsets 16, 20, and 28 of the structure in a1.

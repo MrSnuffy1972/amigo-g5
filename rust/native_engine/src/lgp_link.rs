@@ -335,6 +335,23 @@ fn take<'a>(b: &mut &'a [u8], n: usize) -> Result<&'a [u8], String> {
 /// The reply line and its payload.
 type Reply = (String, Vec<u8>);
 
+/// The game's named values as `NAME=HEX` words, negative numbers in two's complement; `state -` when it names none.
+/// A name holding a space or `=` would break the line, so it is left out.
+fn state_line(s: &Session) -> String {
+    let words: Vec<String> = s
+        .game
+        .state()
+        .into_iter()
+        .filter(|(k, _)| !k.is_empty() && !k.contains(|c: char| c.is_whitespace() || c == '='))
+        .map(|(k, v)| format!("{k}={:x}", v as u64))
+        .collect();
+    if words.is_empty() {
+        "state -".into()
+    } else {
+        format!("state {}", words.join(" "))
+    }
+}
+
 struct Server<'a> {
     spec: &'a Spec,
     pack: &'a Pack,
@@ -358,7 +375,7 @@ impl Server<'_> {
                 return Ok(ok_tick(&self.s));
             }
             "pc" => return Ok(("pc -".into(), Vec::new())),
-            "state" => return Ok(("state -".into(), Vec::new())),
+            "state" => return Ok((state_line(&self.s), Vec::new())),
             _ => {}
         }
         if self.broken {

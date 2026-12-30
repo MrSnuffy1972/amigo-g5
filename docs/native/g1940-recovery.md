@@ -8,7 +8,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|
 | Bytes classified (902112 top-level bytes in 3 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 3 of 3 units identical (bytes and relocations), 0 raw-word lines |
-| Functions named and described | pass, 15 of 15 named (0 author symbols), 15 of 15 described (3 by rule, 4 by the local model) |
+| Functions named and described | pass, 14 of 14 named (0 author symbols), 14 of 14 described (3 by rule, 3 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 131 of 131 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 276 of 276 instructions identical in start and length, 0 mismatches |
@@ -27,7 +27,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 |---|---|---|---|
 | Kick Off 2 - Return to Europe v2.1e (1991)(Anco)[cr QTX][a].adf:bootblock | 1 | 52 | 4 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 9 | 2 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 215 | 9 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 215 | 8 |
 
 ## Cases handled
 
@@ -64,7 +64,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 ### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
 
 - `process_input_state`: Calls a function through a global pointer, updates that pointer with a value derived from bitwise operations on a memory location, and performs multiple lookups in a table based on bits from hardware registers to determine a final value.
-- `update_pointer_arithmetic`: Calculates a new pointer address based on a global variable and updates two consecutive word-sized values in memory using bitwise shifts and additions.
 - `reset_keyboard_interrupt_state`: Reads a byte from the keyboard serial data register into a global variable, clears two adjacent global variables, and updates the interrupt enable and request registers before calling the keyboard input handler and returning.
 - `frag_move_bsr_beq_rts`: Short code fragment that copies d0 to the stack, then calls another routine, then branches if the last result was zero, then calls another routine, then copies the top of the stack to d0, then returns.
 - `frag_move_beq_moveq_rts`: Short code fragment that copies a fixed memory address to d0, then branches if the last result was zero, then loads 255 into d0, then returns.

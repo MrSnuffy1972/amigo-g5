@@ -34,8 +34,6 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - extended reference run ignored: it does not re-execute 27 of the 591 PCs the canonical run logged (121294 PCs logged; the harness no longer reproduces the game), so its PCs and RAM are not used
 - reference run failed (Karl 4 Nov 2026): run ext slid through memory (an address: 8 64 KB pages each with >= 29491 distinct PCs executed, 121294 of its 121294 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - reference crashes at an address (OSHLE RUNAWAY: PC reached an address after an address (op 732E) A7=an address (A7)=an address, slid to exec.library -an address): 581 executed addresses of the slide through empty memory after it (an address) are not game code and are excluded from proof 4
-- prefix run f150 ignored: it logged 120730 PCs the canonical run never executed (not a prefix of it)
-- prefix run f300 ignored: it logged 120730 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address (play-lgpc04): 6 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 immediate
 - Tearaway Thomas (1992)(Soundware)[o].adf blocks 2-1803 (bytes 1024-923648) (code never loaded by a reference run, load address unknown): never-loaded code-like bytes recovered position-independently (load address unknown, 0 of 922624 bytes decode)

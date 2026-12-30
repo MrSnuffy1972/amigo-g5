@@ -414,7 +414,7 @@ fn random_scenario(seed: u64) -> Scenario {
     }
     let cop = s.cop;
     s.list(cop, &l);
-    for f in 0..2 {
+    for frame in s.frames.iter_mut().take(2) {
         let mut w: Vec<(i32, u16, u16)> = (0..r.below(30))
             .map(|_| {
                 let reg = if r.chance(40) {
@@ -426,7 +426,7 @@ fn random_scenario(seed: u64) -> Scenario {
             })
             .collect();
         w.sort_by_key(|x| x.0);
-        s.frames[f] = w;
+        *frame = w;
     }
     s
 }

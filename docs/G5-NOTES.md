@@ -647,3 +647,11 @@ Qattro passed G5 (600 ticks, no input) but the APK closed at once, ignored the p
 4. **Unknown registers.** A write-only or unknown custom register now reads $FFFF in `hardware.rs` and `intentrt.c`, as the reference harness's `chipset.c` does (CLXDAT and DSKBYTR stay 0).
 
 The G5 check itself is now stronger: at least 3000 ticks, and a stall check (the port's picture still for the last 300 frames while the reference's changed 5 or more times there fails as `fail:stall`). Packaging adds a scripted-input play check (Ryzen `playcheck.sh`).
+
+## 30 Dec 2026: clippy 1.100 fix in the display_diff test (scheduled run, no milestone)
+
+M11a is open as PR #16 and not merged, so no new milestone was started. Running the gate on PR #16 merged with main
+under rustc 1.100.1 showed one failure, already on main and outside PR #16: clippy's `needless_range_loop` in
+`rust/amigo_g5/tests/display_diff.rs` (the loop that fills the two random frame write lists). The loop now walks
+`s.frames.iter_mut().take(2)`; the random draws happen in the same order, so the generated cases are unchanged.
+With this fix and PR #16 together, leakcheck, the synthetic tests and fmt, clippy and test in both Rust workspaces pass.

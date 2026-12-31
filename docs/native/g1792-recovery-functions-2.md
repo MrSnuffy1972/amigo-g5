@@ -1,6 +1,6 @@
 # Game 1792 (civilization v855.01 (1992)(microprose)(de)[a]): code recovery summary
 
-## Functions (part 2 of 2)
+## Functions (part 2 of 3)
 
 ### Civilization v855.01 (1992)(MicroProse)(De)[a](Disk 1 of 4).adf:game
 (continued)
@@ -1499,3 +1499,18 @@
 - `jump_vector_entry_34`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_37`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
 - `jump_vector_entry_35`: Jump-table entry: a single absolute jump that passes control straight on to a fixed address elsewhere in memory.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `dispatch_event_parameters_2`: Extracts a pointer and two 16-bit values from a structure at offset 8 of the structure in a5, pushes them onto the stack with a constant value of one, and calls another routine.
+- `draw_city_production_panel_2`: Draws a city management screen panel by rendering a title bar, population display, and citizen role assignments with up/down adjustment arrows.
+- `process_complex_state_logic_2`: Calls a routine, checks if a global variable is not equal to 2, and then calls two more routines; if bit 0 of a global variable is clear, it calls a routine with a value from a pointer, performs a calculation involving a bit-shifted value and a global variable, and calls four additional routines before returning.
+- `render_ad_screen_assets_2`: Executes a sequence of subroutines to handle offset-based execution, state management, bit block transfers, and palette updates.
+- `process_turn_unit_actions`: Processes unit actions for each player turn, iterating through units at coordinates from a table at 48248, checking terrain and movement validity via helper routines, and executing combat or movement operations based on unit type and position.
+- `compute_city_production_ratings`: For each of eight cities, computes a production value by combining terrain data with city-specific modifiers from multiple lookup tables, then stores per-city resource flags and a computed byte into global arrays.
+- `draw_city_production_panel`: Draws a city management screen panel by rendering a title bar, population display, citizen role assignments (with up/down adjustment arrows), production unit selection with cost calculations from a price table, and several status text fields.
+- `update_sprite_animation_state_2`: Calculates new animation frame indices and timing values for a set of sprites based on a pseudo-random sequence.
+- `calculate_iterative_sum_2`: The routine performs an iterative loop to calculate a value based on a counter and a global constant, then returns a derived result.
+- `format_ascii_nibbles_3`: Calls another routine to swap nibbles and format ASCII data, then performs a string copy with a limit and an absolute value calculation.
+- `process_unit_combat_resolution`: Iterates over unit entries in a table at 48248 (stride 28 bytes), checks terrain flags, movement costs, and combat strength values from multiple data tables (58340, 57264, 58628, a fixed address) to resolve attacks between units.
+- `manage_recursive_state_4`: Sets a global flag, performs a recursive call based on a global variable, and executes several other routines before clearing the flag.

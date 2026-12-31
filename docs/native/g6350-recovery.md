@@ -6,18 +6,18 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (905152 top-level bytes in 36 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 37 of 37 units identical (bytes and relocations), 47 raw-word lines |
-| Functions named and described | pass, 75 of 75 named (0 author symbols), 75 of 75 described (27 by rule, 36 by the local model) |
+| Bytes classified (905450 top-level bytes in 39 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 40 of 40 units identical (bytes and relocations), 50 raw-word lines |
+| Functions named and described | pass, 76 of 76 named (0 author symbols), 76 of 76 described (27 by rule, 37 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 535 of 537 (99.63%) |
 | Recovered without load address (counted in proof 1, flagged) | 0 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 958 of 975 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 1046 of 1063 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
-| code | 3392 |
+| code | 3690 |
 | data | 2670 |
 | padding | 18 |
 | unused | 899072 |
@@ -63,6 +63,9 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 10 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 8 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 22 | 2 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 7 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 75 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 0 |
 
 ## Cases handled
 
@@ -70,6 +73,8 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - reference run failed (Karl 4 Nov 2026): run ext slid through memory (an address: 8 64 KB pages each with >= 29491 distinct PCs executed, 121294 of its 121294 PCs), a runaway, not game code; the run is not used (re-run it: pipeline.py extend regenerates ext when its RAM is moved aside)
 - munsters, the (1988)(addictive)/Munsters, The (1988)(Addictive).adf: the boot block reads 3584 bytes from disk offset 5632 to an address (found statically); recovered as a unit
 - 2 executed PCs run code whose absolute operand the game patches at run time (first an address): mapped to the file bytes they came from
+- prefix run f150 ignored: it logged 121266 PCs the canonical run never executed (not a prefix of it)
+- prefix run f300 ignored: it logged 121266 PCs the canonical run never executed (not a prefix of it)
 - runtime segment an address (play-deep-nr6mixed): 1 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-deep-nr6mixed-unpk00): 5 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-deep-nr6mixed): 2 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
@@ -184,6 +189,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - self-modifying code at an address (46 bytes change between runtime segment an address and runtime segment an address (play-deep-nr6mixed)): both forms recovered; writer: runtime segment an address (play-deep-nr6mixed) +68, runtime segment an address (play-deep-nr6mixed) +28
 - self-modifying operands (static SMC idiom recogniser, 12 Nov 2026): 1 instruction(s) whose operand field other code writes or takes the address of, to be lifted to variables (work/smc.json): 1 branch displacement
 - munsters, the (1988)(addictive)/Munsters, The (1988)(Addictive).adf: 1 logged loads cover 0 bytes of the image
+- 3 static segment(s), 298 bytes: code static descent found outside every recovered unit (RECOV_STATIC)
 
 ## Cracktros (kept, not protection)
 
@@ -381,3 +387,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 - `frag_bra_2`: Short code fragment that jumps to another point in the code.
 - `configure_interrupts_and_read_ports`: A 21-instruction routine that reads CIAA_PRA for joystick or fire button status, reads CIAB_PRA, writes to the INTENA register to enable or disable interrupts, accesses a custom chip register at offset 0, and calls another unidentified routine.
+
+### run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM)
+
+- `calculate_and_setup_blitter`: Computes a chip memory offset from parameters at offsets 0, 2, and 4 of the structure in a5 using multiplication by 6 and bit shifts, then configures the blitter control registers (BLTCON0, BLTCON1, BLTAMOD, BLTDMOD, BLTSIZE) with source pointer from the structure at offset 6, destination pointer computed from a4, and size derived from the parameter at offset 10.

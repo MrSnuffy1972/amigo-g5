@@ -6,20 +6,20 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 | proof | result |
 |---|---|
-| Bytes classified (4448517 top-level bytes in 119 containers) | pass, 100.000%, 0 unknown |
-| Byte-identical reassembly with vasm | pass, 18 of 18 units identical (bytes and relocations), 15 raw-word lines |
-| Functions named and described | pass, 6184 of 6184 named (0 author symbols), 6184 of 6184 described (2251 by rule, 3590 by the local model) |
+| Bytes classified (4449251 top-level bytes in 123 containers) | pass, 100.000%, 0 unknown |
+| Byte-identical reassembly with vasm | pass, 22 of 22 units identical (bytes and relocations), 23 raw-word lines |
+| Functions named and described | pass, 6231 of 6231 named (0 author symbols), 6231 of 6231 described (2262 by rule, 3624 by the local model) |
 | Executed addresses (reference run) in recovered, described code | pass, 27342 of 27342 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 13319 bytes, 0 functions |
-| Independent decoder cross-check (Ghidra against capstone) | 114702 of 114703 instructions identical in start and length, 0 mismatches |
+| Independent decoder cross-check (Ghidra against capstone) | 116855 of 116856 instructions identical in start and length, 0 mismatches |
 
 ## Bytes by class (top level)
 
 | class | bytes |
 |---|---|
 | asset | 1215430 |
-| code | 445458 |
-| data | 2787277 |
+| code | 446230 |
+| data | 2787239 |
 | padding | 352 |
 
 ## Code units
@@ -31,7 +31,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | game | 118 | 90064 | 4181 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 495 | 409 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 117 | 1 |
-| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2933 | 141 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2945 | 187 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 4 | 1 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 2158 | 81 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 3495 | 187 |
@@ -44,6 +44,10 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 6 | 2 |
 | run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 62 | 36 |
 | walldef1.dax (raw code file, load address unknown) | 1 | 0 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 1 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 53 | 1 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 77 | 0 |
+| run-time segment (code the game unpacked, copied or loaded; carved from reference-run RAM) | 1 | 39 | 0 |
 
 ## Cases handled
 
@@ -69,6 +73,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 - DeathKnightsOfKrynn_v1.1_0987/DeathKnightsOfKrynn_v1.1_0987_hdf/DeathKnightsOfKrynn/data/Save/CHRDATA1.wiz: raw file found loaded verbatim in runtime segment an address at an address; classified through the recovered segment
 - DeathKnightsOfKrynn_v1.1_0987/DeathKnightsOfKrynn_v1.1_0987_hdf/DeathKnightsOfKrynn/data/Save/CHRDATA2.wiz: raw file found loaded verbatim in runtime segment an address at an address; classified through the recovered segment
 - DeathKnightsOfKrynn_v1.1_0987/DeathKnightsOfKrynn_v1.1_0987_hdf/DeathKnightsOfKrynn/data/Save/vaultA.dat: raw file found loaded verbatim in runtime segment an address at an address; classified through the recovered segment
+- 4 static segment(s), 734 bytes: code static descent found outside every recovered unit (RECOV_STATIC)
 - 1 never-loaded region(s), 13319 bytes, recorded as UNVERIFIED DATA (under 5% of bytes decode as instruction flows; Karl 4 Nov 2026, 5% from 5 Nov)
 
 ## Cracktros (kept, not protection)

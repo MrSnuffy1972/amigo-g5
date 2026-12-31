@@ -9,7 +9,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 | Bytes classified (903984 top-level bytes in 13 containers) | pass, 100.000%, 0 unknown |
 | Byte-identical reassembly with vasm | pass, 9 of 9 units identical (bytes and relocations), 68 raw-word lines |
 | Functions named and described | pass, 101 of 101 named (0 author symbols), 101 of 101 described (21 by rule, 70 by the local model) |
-| Executed addresses (reference run) in recovered, described code | pass, 427 of 427 (100.00%) |
+| Executed addresses (reference run) in recovered, described code | pass, 430 of 430 (100.00%) |
 | Recovered without load address (counted in proof 1, flagged) | 355556 bytes, 72 functions |
 | Independent decoder cross-check (Ghidra against capstone) | 3611 of 3682 instructions identical in start and length, 0 mismatches |
 
@@ -39,7 +39,7 @@ Step 1 of the native-port process: every byte of the game recovered into named, 
 
 ## Cases handled
 
-- runtime segment an address: 305 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
+- runtime segment an address: 308 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpc02): 11 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - runtime segment an address (play-lgpc02): 4 executed PCs in code the game unpacked, copied or loaded at run time, carved from reference-run RAM and recovered
 - Pipeline (Softworx)/Pipeline (Softworx).adf:ORACLE: crunched executable unpacked with ancient scan (ByteKiller 1.3 (xfd), 24856 -> 76928 bytes), 16 of 16 windows confirmed in reference RAM, loaded at an address: recovered as u7
